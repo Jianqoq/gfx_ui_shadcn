@@ -1,0 +1,387 @@
+{
+  "mode": "light",
+  "nodes": [
+    {
+      "box": {
+        "height": 38.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 72.0
+      },
+      "id": "basic",
+      "owner": "ElementId(NodeId(4294967303))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 56.1845703125,
+        "x": 24.0,
+        "y": 72.0
+      },
+      "id": "basic-label",
+      "owner": "ElementId(NodeId(4294967306))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 364.0966796875,
+        "y": 72.0
+      },
+      "id": "basic-value",
+      "owner": "ElementId(NodeId(4294967308))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 104.0
+      },
+      "id": "basic-track",
+      "owner": "ElementId(NodeId(4294967304))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 24.0,
+        "y": 104.0
+      },
+      "id": "basic-indicator",
+      "owner": "ElementId(NodeId(4294967305))"
+    },
+    {
+      "box": {
+        "height": 56.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 72.0
+      },
+      "id": "extra",
+      "owner": "ElementId(NodeId(4294967310))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 144.12890625,
+        "x": 444.0,
+        "y": 72.0
+      },
+      "id": "extra-label",
+      "owner": "ElementId(NodeId(4294967313))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 784.0966796875,
+        "y": 72.0
+      },
+      "id": "extra-value",
+      "owner": "ElementId(NodeId(4294967315))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 122.0
+      },
+      "id": "extra-track",
+      "owner": "ElementId(NodeId(4294967311))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 444.0,
+        "y": 122.0
+      },
+      "id": "extra-indicator",
+      "owner": "ElementId(NodeId(4294967312))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 104.0
+      },
+      "id": "extra-empty",
+      "owner": "ElementId(NodeId(4294967317))"
+    },
+    {
+      "box": {
+        "height": 38.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 232.0
+      },
+      "id": "custom",
+      "owner": "ElementId(NodeId(4294967318))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 51.3994140625,
+        "x": 24.0,
+        "y": 232.0
+      },
+      "id": "custom-label",
+      "owner": "ElementId(NodeId(4294967321))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 80.7529296875,
+        "x": 315.2470703125,
+        "y": 232.0
+      },
+      "id": "custom-value",
+      "owner": "ElementId(NodeId(4294967323))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 264.0
+      },
+      "id": "custom-track",
+      "owner": "ElementId(NodeId(4294967319))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 24.0,
+        "y": 264.0
+      },
+      "id": "custom-indicator",
+      "owner": "ElementId(NodeId(4294967320))"
+    },
+    {
+      "box": {
+        "height": 88.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 232.0
+      },
+      "id": "nested",
+      "owner": "ElementId(NodeId(4294967325))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 37.419921875,
+        "x": 444.0,
+        "y": 232.0
+      },
+      "id": "nested-label",
+      "owner": "ElementId(NodeId(4294967328))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 784.0966796875,
+        "y": 232.0
+      },
+      "id": "nested-value",
+      "owner": "ElementId(NodeId(4294967330))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 314.0
+      },
+      "id": "nested-track",
+      "owner": "ElementId(NodeId(4294967326))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 444.0,
+        "y": 314.0
+      },
+      "id": "nested-indicator",
+      "owner": "ElementId(NodeId(4294967327))"
+    },
+    {
+      "box": {
+        "height": 38.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 264.0
+      },
+      "id": "inner",
+      "owner": "ElementId(NodeId(4294967332))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 34.2958984375,
+        "x": 444.0,
+        "y": 264.0
+      },
+      "id": "inner-label",
+      "owner": "ElementId(NodeId(4294967335))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 784.0966796875,
+        "y": 264.0
+      },
+      "id": "inner-value",
+      "owner": "ElementId(NodeId(4294967337))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 296.0
+      },
+      "id": "inner-track",
+      "owner": "ElementId(NodeId(4294967333))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 93.0,
+        "x": 444.0,
+        "y": 296.0
+      },
+      "id": "inner-indicator",
+      "owner": "ElementId(NodeId(4294967334))"
+    },
+    {
+      "box": {
+        "height": 38.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 392.0
+      },
+      "id": "rtl",
+      "owner": "ElementId(NodeId(4294967339))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 82.4619140625,
+        "x": 313.5380859375,
+        "y": 392.0
+      },
+      "id": "rtl-label",
+      "owner": "ElementId(NodeId(4294967342))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 269.634765625,
+        "y": 392.0
+      },
+      "id": "rtl-value",
+      "owner": "ElementId(NodeId(4294967344))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 424.0
+      },
+      "id": "rtl-track",
+      "owner": "ElementId(NodeId(4294967340))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 247.1999969482422,
+        "y": 424.0
+      },
+      "id": "rtl-indicator",
+      "owner": "ElementId(NodeId(4294967341))"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 392.0
+      },
+      "id": "padded",
+      "owner": "ElementId(NodeId(4294967346))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 105.205078125,
+        "x": 444.0,
+        "y": 392.0
+      },
+      "id": "padded-label",
+      "owner": "ElementId(NodeId(4294967349))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 31.9033203125,
+        "x": 784.0966796875,
+        "y": 392.0
+      },
+      "id": "padded-value",
+      "owner": "ElementId(NodeId(4294967351))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 456.0
+      },
+      "id": "padded-track",
+      "owner": "ElementId(NodeId(4294967347))"
+    },
+    {
+      "box": {
+        "height": 6.0,
+        "width": 148.8000030517578,
+        "x": 444.0,
+        "y": 456.0
+      },
+      "id": "padded-indicator",
+      "owner": "ElementId(NodeId(4294967348))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 424.0
+      },
+      "id": "padded-parent",
+      "owner": "ElementId(NodeId(4294967353))"
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 146.40000915527344,
+        "x": 447.0,
+        "y": 427.0
+      },
+      "id": "padded-custom-indicator",
+      "owner": "ElementId(NodeId(4294967354))"
+    }
+  ],
+  "phase": "initial",
+  "style": "vega"
+}

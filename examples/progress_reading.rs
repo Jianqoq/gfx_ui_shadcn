@@ -11,11 +11,23 @@ use gfx_ui_shadcn::{
         prelude::*,
         var::StateCell,
     },
-    progress::{Progress, ProgressProps},
+    progress::{Progress, ProgressLabel, ProgressProps, ProgressValue, ProgressValueProps},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
 use std::time::Duration;
+#[component(hierarchy:progress {label {label_text} value})]
+struct ReadingRow {
+    #[child]
+    progress: Progress,
+    #[child]
+    label: ProgressLabel,
+    #[child]
+    label_text: Text,
+    #[child]
+    value: ProgressValue,
+}
+
 #[component(hierarchy:root {heading rows})]
 struct Scene {
     #[child]
@@ -60,7 +72,7 @@ impl WidgetInit for Scene {
             let theme = theme.clone();
             self.rows
                 .handle()
-                .push_with::<Progress, _>(move |progress, _| {
+                .push_with::<ReadingRow, _>(move |row, ctx| {
                     let id = case["id"].as_str().unwrap();
                     let value = match &case["value"] {
                         serde_json::Value::Null => None,
@@ -72,26 +84,30 @@ impl WidgetInit for Scene {
                         }),
                         value => value.as_f64(),
                     };
-                    progress.configure(
+                    row.progress.configure(
+                        ctx,
                         &theme,
                         &StateCell::new(value),
                         ProgressProps {
-                            label: if id == "unnamed" { "" } else { id },
                             min: case["min"].as_f64().unwrap(),
                             max: case["max"].as_f64().unwrap(),
-                            show_value: id != "unnamed",
                             ..Default::default()
                         },
                     )?;
-                    progress
+                    row.label.configure(ctx, &theme)?;
+                    row.label_text.text(id.to_owned());
+                    row.label.visible(id != "unnamed");
+                    row.value
+                        .configure(ctx, &theme, ProgressValueProps::default())?;
+                    row.value.visible(id != "unnamed");
+                    row.progress
                         .position(absolute())
                         .inset_left(px(24. + 420. * (index / 7) as f32))
                         .inset_top(px(72. + 68. * (index % 7) as f32))
                         .width(px(372.))
                         .automation_id(id);
-                    progress.track.root.automation_id(format!("{id}-track"));
-                    progress
-                        .track
+                    row.progress.track.root.automation_id(format!("{id}-track"));
+                    row.progress
                         .indicator
                         .root
                         .automation_id(format!("{id}-indicator"));

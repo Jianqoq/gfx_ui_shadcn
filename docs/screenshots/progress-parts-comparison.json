@@ -1,0 +1,34 @@
+{
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": 4,
+      "parts": 38
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": 4,
+      "parts": 38
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": 4,
+      "parts": 38
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": 4,
+      "parts": 38
+    }
+  ],
+  "boxes": 608,
+  "track_samples": 640,
+  "max_box_delta": 0.013671875,
+  "max_rgb_delta": 0,
+  "status": "in_progress",
+  "scope": "Independent part composition and settled state updates. No full transition, overlap painter order, Intl or DPR parity claim."
+}

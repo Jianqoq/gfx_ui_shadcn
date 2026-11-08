@@ -1,294 +1,277 @@
-//! Base Progress keeps the authored value distinct from the indicator's normalized geometry.
-use crate::{
-    bindings::Bindings,
-    theme::{FONT_FAMILY, Theme},
-};
+//! Native Progress parts, using real logical ancestry and caller-authored content.
+mod context;
+mod part;
+mod reading;
+mod skin;
+mod value;
+use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{
-    Brush,
     build::{BuildContext, Widget},
-    elements::{Rect, Text},
+    elements::{DynChildren, Text},
+    ids::ElementId,
     layout::StyleExt,
+    lib::taffy,
     macros::component,
     prelude::*,
-    props::BorderRadius,
-    semantics::{SemanticNumericRange, SemanticRole},
-    text::{FontFeatures, TextWeight, TextWrap},
-    var::{DerivedCell, StateCell},
+    semantics::{SemanticRole, SemanticTargets},
+    var::{Derived, DerivedCell, StateCell},
 };
+pub use reading::{ProgressReading, ProgressStatus};
 use std::rc::Rc;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ProgressStatus {
-    Indeterminate,
-    Progressing,
-    Complete,
-}
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct ProgressReading {
-    pub value: Option<f64>,
-    pub percent: Option<f64>,
-    pub status: ProgressStatus,
-}
-impl ProgressReading {
-    pub fn new(value: Option<f64>, min: f64, max: f64) -> anyhow::Result<Self> {
-        Ok(Self::in_domain(value, SemanticNumericRange::new(min, max)?))
-    }
-    fn in_domain(value: Option<f64>, domain: SemanticNumericRange) -> Self {
-        let finite = value.filter(|v| v.is_finite());
-        Self {
-            value,
-            // Base normalizes only geometry. Preserve its operation order and IEEE-754
-            // results; clamping here also changed value text and falsely reported completion.
-            percent: finite
-                .map(|value| (value - domain.min()) * 100.0 / (domain.max() - domain.min())),
-            status: match finite {
-                Some(value) if value == domain.max() => ProgressStatus::Complete,
-                Some(_) => ProgressStatus::Progressing,
-                None => ProgressStatus::Indeterminate,
-            },
-        }
-    }
-    pub fn formatted(self) -> String {
-        match self.value {
-            None => String::new(),
-            Some(value) if value.is_nan() => "NaN%".into(),
-            Some(f64::INFINITY) => "∞%".into(),
-            Some(f64::NEG_INFINITY) => "-∞%".into(),
-            Some(value) => format!("{:.0}%", value.round()),
-        }
-    }
-}
 pub type ProgressFormatter = Rc<dyn Fn(ProgressReading) -> String>;
+pub type ProgressAriaFormatter = Rc<dyn Fn(&str, Option<f64>) -> String>;
+pub type ProgressValueFormatter = Rc<dyn Fn(&ProgressDisplay) -> String>;
+#[derive(Clone, Debug, PartialEq)]
+pub struct ProgressDisplay {
+    pub reading: ProgressReading,
+    pub formatted_value: String,
+    pub value_text: String,
+}
+impl Default for ProgressDisplay {
+    fn default() -> Self {
+        Self {
+            reading: ProgressReading::new(None, 0., 100.).unwrap(),
+            formatted_value: String::new(),
+            value_text: "indeterminate progress".into(),
+        }
+    }
+}
+impl ProgressDisplay {
+    /// Base passes "indeterminate" to a custom Value renderer when the raw value is null.
+    pub fn value_argument(&self) -> &str {
+        if self.reading.value.is_none() {
+            "indeterminate"
+        } else {
+            &self.formatted_value
+        }
+    }
+}
 #[derive(Clone)]
 pub struct ProgressProps<'a> {
-    pub label: &'a str,
     pub accessible_name: Option<&'a str>,
     pub min: f64,
     pub max: f64,
-    pub show_value: bool,
     pub formatter: Option<ProgressFormatter>,
+    pub aria_formatter: Option<ProgressAriaFormatter>,
+    pub value_text: Option<&'a str>,
 }
 impl Default for ProgressProps<'_> {
     fn default() -> Self {
         Self {
-            label: "",
             accessible_name: None,
-            min: 0.0,
-            max: 100.0,
-            show_value: false,
+            min: 0.,
+            max: 100.,
             formatter: None,
+            aria_formatter: None,
+            value_text: None,
         }
     }
 }
-
-#[component(hierarchy:root,initialize:initialize)]
-pub struct ProgressLabel {
-    #[child]
-    pub root: Text,
-    #[default(Bindings::default())]
-    bindings: Bindings,
+#[derive(Clone, Default)]
+pub struct ProgressValueProps {
+    pub formatter: Option<ProgressValueFormatter>,
+    /// Author arbitrary native children and bind them to display(); only the generated text is hidden.
+    pub custom: bool,
 }
-impl ProgressLabel {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
-    }
-    pub fn configure(&mut self, theme: &Theme, label: &str) {
-        self.bindings.clear();
-        let tokens = theme.tokens.clone();
-        self.root
-            .text(label.to_owned())
-            .font_size(14.0)
-            .line_height(20.0)
-            .weight(TextWeight::MEDIUM)
-            .family(FONT_FAMILY)
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().foreground)
-            }));
-        self.root.wrap(TextWrap::None);
-    }
+macro_rules! plain {
+    ($name:ident,$kind:ident) => {
+        #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
+        pub struct $name {
+            #[child]
+            pub root: DynChildren,
+            #[default(None)]
+            part: Option<part::Part>,
+        }
+        impl $name {
+            fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                let part = part::Part::new(ctx, self.root.as_ref(), part::Kind::$kind)?;
+                skin::initialize(ctx, &mut self.root, &part, part::Kind::$kind)?;
+                self.part = Some(part);
+                Ok(())
+            }
+            fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                self.part.as_ref().unwrap().prepare(ctx, self.id())
+            }
+            pub fn configure(
+                &mut self,
+                ctx: &mut BuildContext,
+                theme: &Theme,
+            ) -> gfx_ui::errors::Result<()> {
+                self.part.as_ref().unwrap().configure(ctx, theme)
+            }
+            pub fn display(&self) -> Derived<ProgressDisplay> {
+                self.part.as_ref().unwrap().display()
+            }
+        }
+    };
 }
-#[component(hierarchy:root,initialize:initialize)]
+plain!(ProgressLabel, Label);
+plain!(ProgressTrack, Track);
+plain!(ProgressIndicator, Indicator);
+#[component(hierarchy:root {text},initialize:initialize,prepare:prepare)]
 pub struct ProgressValue {
     #[child]
-    pub root: Text,
-    #[default(Bindings::default())]
-    bindings: Bindings,
+    pub root: DynChildren,
+    #[child]
+    pub text: Text,
+    #[default(None)]
+    part: Option<part::Part>,
+    #[default(None)]
+    text_source: Option<Provider>,
 }
 impl ProgressValue {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        let part = part::Part::new(ctx, self.root.as_ref(), part::Kind::Value)?;
+        skin::initialize(ctx, &mut self.root, &part, part::Kind::Value)?;
+        self.part = Some(part);
+        self.root.semantics_handle().set_excluded(true);
+        self.text_source = Some(Provider::children_host(ctx, self.text.as_ref())?);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.part.as_ref().unwrap().prepare(ctx, self.id())
+    }
+    pub fn display(&self) -> Derived<ProgressDisplay> {
+        self.part.as_ref().unwrap().display()
     }
     pub fn configure(
         &mut self,
+        ctx: &mut BuildContext,
         theme: &Theme,
-        reading: &DerivedCell<ProgressReading>,
-        formatter: Option<ProgressFormatter>,
-    ) {
-        self.bindings.clear();
-        let tokens = theme.tokens.clone();
-        let reading = reading.clone();
-        let text = self
-            .bindings
-            .value([reading.dependency()], move || match &formatter {
-                Some(f) => f(reading.get_val()),
-                None => reading.get_val().formatted(),
-            });
-        self.root
-            .text(&text)
-            .font_size(14.0)
-            .line_height(20.0)
-            .weight(TextWeight::NORMAL)
-            .font_features(FontFeatures::tabular_numbers())
-            .family(FONT_FAMILY)
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().muted_foreground)
-            }));
-        self.root.wrap(TextWrap::None);
+        props: ProgressValueProps,
+    ) -> gfx_ui::errors::Result<()> {
+        let node = self.part.as_ref().unwrap();
+        node.configure(ctx, theme)?;
+        if props.custom {
+            self.text.visible(false);
+            return Ok(());
+        }
+        let text = value::bind(
+            &node.bindings,
+            &node.reading.display,
+            props.formatter,
+            node.reading.connected.clone(),
+        );
+        self.text.text(&text);
+        self.text.visible(
+            &node
+                .bindings
+                .cell([text.dependency()], move || !text.get_ref().is_empty()),
+        );
+        Ok(())
     }
 }
-#[component(hierarchy:root,initialize:initialize)]
-pub struct ProgressIndicator {
-    #[child]
-    pub root: Rect,
-    #[default(Bindings::default())]
-    bindings: Bindings,
-}
-impl ProgressIndicator {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
-    }
-    pub fn configure(&mut self, theme: &Theme, reading: &DerivedCell<ProgressReading>) {
-        self.bindings.clear();
-        let tokens = theme.tokens.clone();
-        let reading = reading.clone();
-        self.root
-            .height(pct(100.0))
-            .flex_shrink(1.0)
-            .width(&self.bindings.cell([reading.dependency()], move || {
-                // A negative/nonfinite CSS width is omitted, not replaced by a painted zero.
-                reading
-                    .get_val()
-                    .percent
-                    // Divide in f64 before narrowing; a finite ratio can have a percentage
-                    // above f32::MAX. Reject unrepresentable native dimensions after conversion.
-                    .map(|percent| (percent / 100.0) as f32)
-                    .filter(|fraction| fraction.is_finite() && *fraction >= 0.0)
-                    .map(gfx_ui::lib::taffy::Dimension::percent)
-                    .unwrap_or_else(gfx_ui::lib::taffy::Dimension::auto)
-            }))
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().primary)
-            }));
-    }
-}
-#[component(hierarchy:root {indicator},initialize:initialize)]
-pub struct ProgressTrack {
-    #[child]
-    #[clip]
-    pub root: Rect,
-    #[child]
-    pub indicator: ProgressIndicator,
-    #[default(Bindings::default())]
-    bindings: Bindings,
-}
-impl ProgressTrack {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
-    }
-    pub fn configure(&mut self, theme: &Theme, reading: &DerivedCell<ProgressReading>) {
-        self.bindings.clear();
-        let tokens = theme.tokens.clone();
-        let style = theme.style.clone();
-        let height = self.bindings.cell([style.dependency()], move || {
-            if style.get_val() == crate::style::Style::Nova {
-                4.0
-            } else {
-                6.0
-            }
-        });
-        let h = height.clone();
-        self.root
-            .height(&self.bindings.cell([h.dependency()], move || {
-                gfx_ui::lib::taffy::Dimension::length(h.get_val())
-            }))
-            .width(pct(100.0))
-            .flex_direction(flex_row())
-            .flex_shrink(0.0)
-            .border_radius(&self.bindings.cell([height.dependency()], move || {
-                BorderRadius::all(height.get_val() / 2.0)
-            }))
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().muted)
-            }));
-        self.indicator.configure(theme, reading);
-    }
-}
-#[component(hierarchy:root {heading {label value} track},initialize:initialize)]
+#[component(hierarchy:root {track {indicator}},initialize:initialize,prepare:prepare)]
 pub struct Progress {
     #[child]
-    pub root: Rect,
-    #[child]
-    heading: Rect,
-    #[child]
-    pub label: ProgressLabel,
-    #[child]
-    pub value: ProgressValue,
+    pub root: DynChildren,
     #[child]
     pub track: ProgressTrack,
+    #[child]
+    pub indicator: ProgressIndicator,
+    #[default(None)]
+    context: Option<context::Root>,
+    #[default(None)]
+    attributes: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    source_order: Option<Rc<std::cell::Cell<Option<u64>>>>,
+}
+fn append_default_track(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    track: ElementId,
+) -> gfx_ui::errors::Result<bool> {
+    let mut children = ctx.tree.children(owner)?;
+    if children.last() == Some(&track) || !children.contains(&track) {
+        return Ok(false);
+    }
+    // This is the source's appended generated child, not a layout offset or a rewrite of
+    // caller order. Static and dynamically committed authored children keep their order.
+    children.retain(|id| *id != track);
+    children.push(track);
+    ctx.tree.set_children(owner, &children)?;
+    Ok(true)
 }
 impl Progress {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.context = Some(context::Root::new(ctx, self.root.as_mut())?);
+        self.attributes = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.bindings.attach(ctx, self.id())?;
+        let root = self.context.as_ref().unwrap();
+        let flow = root.flow.source();
+        let direction = self.bindings.cell([flow.dependency()], move || {
+            flow.get_val().unwrap_or_default()
+        });
+        self.root
+            .display(flex())
+            .flex_direction(flex_row())
+            .flex_wrap(taffy::FlexWrap::Wrap)
+            .gap(px(12.))
+            .layout_direction(&direction)
+            .semantic_role(SemanticRole::ProgressBar);
+        let labels = root.model.label.clone();
+        self.root
+            .semantic_labelled_by(SemanticTargets::computed(move || {
+                labels.get_val().into_iter().collect()
+            }));
+        let status = root.model.status.clone();
+        let attributes = self.bindings.value([status.dependency()], move || {
+            part::attributes(part::Kind::Root, status.get_val())
+        });
+        self.attributes
+            .as_ref()
+            .unwrap()
+            .bind(ctx, attributes.as_state())?;
+        self.track.configure(ctx, &root.model.theme)?;
+        self.indicator.configure(ctx, &root.model.theme)?;
+        let owner = self.id();
+        let track = self.track.id();
+        let stamp = Rc::new(std::cell::Cell::new(None));
+        self.source_order = Some(stamp.clone());
+        ctx.on_layout_inputs_prepared(owner, move |ctx| {
+            let revision = ctx.tree.structure_generation();
+            if stamp.get() == Some(revision) {
+                return Ok(false);
+            }
+            let children = ctx.tree.children(owner)?;
+            let retry = children.last() != Some(&track) && children.contains(&track);
+            if !retry {
+                stamp.set(Some(revision));
+            }
+            Ok(retry)
+        })?;
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let stamp = self.source_order.as_ref().unwrap().clone();
+        if stamp.get() != Some(ctx.tree.structure_generation()) {
+            append_default_track(ctx, self.id(), self.track.id())?;
+            stamp.set(Some(ctx.tree.structure_generation()));
+        }
+        self.context.as_ref().unwrap().prepare(ctx)
+    }
+    pub fn reading(&self) -> DerivedCell<ProgressReading> {
+        let source = self.context.as_ref().unwrap().model.display.clone();
+        DerivedCell::computed_eq([source.dependency()], move || source.get_ref().reading)
+    }
+    pub fn display(&self) -> Derived<ProgressDisplay> {
+        let source = self.context.as_ref().unwrap().model.display.clone();
+        Derived::computed_eq([source.dependency()], move || {
+            source.get_ref().as_ref().clone()
+        })
     }
     pub fn configure(
         &mut self,
+        ctx: &mut BuildContext,
         theme: &Theme,
         value: &StateCell<Option<f64>>,
         props: ProgressProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        let domain = SemanticNumericRange::new(props.min, props.max).map_err(anyhow::Error::new)?;
-        let name = props.accessible_name.unwrap_or(props.label);
-        self.bindings.clear();
-        let source = value.clone();
-        let reading = self.bindings.cell([source.dependency()], move || {
-            ProgressReading::in_domain(source.get_val(), domain)
-        });
-        self.root
-            .width(pct(100.0))
-            .flex_direction(flex_column())
-            .gap(px(12.0))
-            .semantic_role(SemanticRole::ProgressBar)
-            .accessible_name(name)
-            .semantic_numeric_range(domain);
-        self.heading
-            .width(pct(100.0))
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .justify_content(justify_space_between())
-            .gap(px(12.0))
-            .visible(!props.label.is_empty() || props.show_value);
-        self.label.configure(theme, props.label);
-        self.label.visible(!props.label.is_empty());
-        self.value.configure(theme, &reading, props.formatter);
-        self.value.visible(props.show_value);
-        self.track.configure(theme, &reading);
-        let semantics = self.root.semantics_handle();
-        self.bindings.watch(value, move |value| {
-            let reading = ProgressReading::in_domain(value, domain);
-            // Native automation requires finite numbers. Keep nonfinite authored inputs in
-            // the reading/text, but clear the platform numeric value rather than inventing 0.
-            match value.filter(|value| value.is_finite()) {
-                Some(value) => semantics.set_value(value),
-                None => semantics.clear_value(),
-            }
-            semantics.set_value_text(if value.is_none() {
-                "indeterminate progress".to_owned()
-            } else {
-                reading.formatted()
-            });
-        });
-        Ok(())
+        let root = self.context.as_ref().unwrap();
+        self.track.part.as_ref().unwrap().validate(ctx)?;
+        self.indicator.part.as_ref().unwrap().validate(ctx)?;
+        root.bind(ctx, theme, value, props)
     }
 }

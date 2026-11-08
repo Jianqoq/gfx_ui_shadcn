@@ -1,14 +1,17 @@
 //! Frozen official Base output, captured before fixing native value normalization.
 #[path = "support/context.rs"]
 mod font_context;
+#[path = "support/progress.rs"]
+mod scene;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
+        layout::StyleExt,
         semantics::{AutomationValue, SemanticRole},
         testing::semantic_snapshot,
         var::StateCell,
     },
-    progress::{Progress, ProgressProps, ProgressReading, ProgressStatus},
+    progress::{ProgressProps, ProgressReading, ProgressStatus},
     theme::Theme,
 };
 use serde_json::Value;
@@ -64,8 +67,8 @@ fn actual_progress_semantics_keep_source_values_and_readable_text_through_transi
     font_context::with_fonts(|ctx| {
         let theme = Theme::default();
         let value = StateCell::new(None);
-        let mut progress = Progress::build(ctx).unwrap();
-        let id = progress.id();
+        let mut case = scene::Case::build(ctx).unwrap();
+        let id = case.id();
         let source = oracle();
         for row in source["profiles"][0]["rows"].as_array().unwrap() {
             if row["id"] == "unnamed" {
@@ -73,20 +76,21 @@ fn actual_progress_semantics_keep_source_values_and_readable_text_through_transi
             }
             let input = number(&row["value"]);
             value.set(input);
-            progress
-                .configure(
-                    &theme,
-                    &value,
-                    ProgressProps {
-                        label: "Uploading",
-                        min: number(&row["min"]).unwrap(),
-                        max: number(&row["max"]).unwrap(),
-                        show_value: true,
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            let snapshot = semantic_snapshot(&mut *progress, ctx, (300.0, 80.0)).unwrap();
+            case.configure(
+                ctx,
+                &theme,
+                &value,
+                ProgressProps {
+                    accessible_name: Some("Uploading"),
+                    min: number(&row["min"]).unwrap(),
+                    max: number(&row["max"]).unwrap(),
+                    ..Default::default()
+                },
+                "Uploading",
+                true,
+            )
+            .unwrap();
+            let snapshot = semantic_snapshot(&mut *case, ctx, (300.0, 80.0)).unwrap();
             let node = snapshot
                 .nodes
                 .iter()
@@ -110,25 +114,27 @@ fn actual_progress_semantics_keep_source_values_and_readable_text_through_transi
                 row["id"]
             );
             assert_eq!(
-                progress.value.root.get_buffer().lines[0].text(),
+                case.value.text.get_buffer().lines[0].text(),
                 row["text"].as_str().unwrap()
             );
-            assert_eq!(progress.id(), id);
+            assert_eq!(case.id(), id);
         }
     });
 }
 #[test]
 fn source_allows_an_unnamed_progress_root_without_inventing_label_text() {
     font_context::with_fonts(|ctx| {
-        let mut progress = Progress::build(ctx).unwrap();
-        progress
-            .configure(
-                &Theme::default(),
-                &StateCell::new(Some(45.0)),
-                ProgressProps::default(),
-            )
-            .unwrap();
-        let snapshot = semantic_snapshot(&mut *progress, ctx, (300.0, 80.0)).unwrap();
+        let mut case = scene::Case::build(ctx).unwrap();
+        case.configure(
+            ctx,
+            &Theme::default(),
+            &StateCell::new(Some(45.0)),
+            ProgressProps::default(),
+            "",
+            false,
+        )
+        .unwrap();
+        let snapshot = semantic_snapshot(&mut *case, ctx, (300.0, 80.0)).unwrap();
         let node = snapshot
             .nodes
             .iter()
@@ -136,48 +142,50 @@ fn source_allows_an_unnamed_progress_root_without_inventing_label_text() {
             .unwrap();
         assert!(node.name.as_deref().is_none_or(str::is_empty));
         assert_eq!(node.value_text.as_deref(), Some("45%"));
-        assert!(progress.label.root.get_buffer().lines[0].text().is_empty());
+        assert!(!case.label.is_visible());
     });
 }
 #[test]
 fn official_progress_reading_inputs_and_behavior_sources_remain_hash_pinned() {
     use sha2::{Digest, Sha256};
-    let source = oracle();
-    for (relative, expected) in source["sources"].as_object().unwrap() {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
-        assert_eq!(
-            format!("{:x}", Sha256::digest(std::fs::read(path).unwrap())),
-            expected.as_str().unwrap(),
-            "{relative}"
-        );
+    let parts: Value =
+        serde_json::from_str(include_str!("fixtures/progress-parts-browser.json")).unwrap();
+    for source in [oracle(), parts] {
+        for (relative, expected) in source["sources"].as_object().unwrap() {
+            let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
+            assert_eq!(
+                format!("{:x}", Sha256::digest(std::fs::read(path).unwrap())),
+                expected.as_str().unwrap(),
+                "{relative}"
+            );
+        }
     }
 }
 
 #[test]
 fn native_indicator_narrows_the_ratio_after_dividing_and_never_publishes_infinite_dimensions() {
-    use gfx_ui_shadcn::gfx_ui::{
-        layout::StyleExt,
-        lib::taffy::{Dimension, Style},
-    };
+    use gfx_ui_shadcn::gfx_ui::lib::taffy::{Dimension, Style};
     font_context::with_fonts(|ctx| {
         let value = StateCell::new(Some(1e38));
-        let mut progress = Progress::build(ctx).unwrap();
-        progress
-            .configure(
-                &Theme::default(),
-                &value,
-                ProgressProps {
-                    max: 1.,
-                    ..Default::default()
-                },
-            )
-            .unwrap();
+        let mut case = scene::Case::build(ctx).unwrap();
+        case.configure(
+            ctx,
+            &Theme::default(),
+            &value,
+            ProgressProps {
+                max: 1.,
+                ..Default::default()
+            },
+            "",
+            false,
+        )
+        .unwrap();
         // Inspect the real declaration before layout. Official Taffy can independently
         // overflow when multiplying astronomical but finite ratios by the host width.
-        let projected: Style<String> = progress.track.indicator.root.style().clone().into();
+        let projected: Style<String> = case.progress.indicator.root.style().clone().into();
         assert_eq!(projected.size.width, Dimension::percent(1e38));
         value.set(Some(1e100));
-        let projected: Style<String> = progress.track.indicator.root.style().clone().into();
+        let projected: Style<String> = case.progress.indicator.root.style().clone().into();
         assert_eq!(projected.size.width, Dimension::auto());
     });
 }

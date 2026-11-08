@@ -1,0 +1,6811 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/label/ProgressLabel.js": "d05d95f2a683fd9597b5415b37a9200544f5a1aa963687e051ad9b52e3a456af",
+    "reference/node_modules/@base-ui/react/utils/useRegisteredLabelId.js": "5bb3140172600cb0ac733ecb68cdd549e00b5f2f008059a13b75a6973b24da1f",
+    "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
+    "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js": "2f367a6e6787d958368220bd637f2e5ce28cf7a3f84259082c7a2b9dc8fb53b2",
+    "reference/progress-parts.tsx": "754acbfb4b8329163f3c1e459ea9b52edbd7112c9ddae5d0d0024802e41b62e7",
+    "reference/progress-parts.html": "def9c066e686de62caea6e5d7bcc3145aa529b61feb93256184becac175f04aa",
+    "reference/capture-progress-parts.mjs": "2be194d0779a3cec39514561d801e4de38acb554917f122116776efbc2b235d9",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects40% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "40% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer40%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 247.203125,
+                "y": 424,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 146.390625,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects80% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "80% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer80%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 98.40625,
+                "y": 424,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 292.796875,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 396,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored trackx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 816,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objectsindeterminate loadedx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 256.265625,
+                "y": 232,
+                "width": 139.734375,
+                "height": 20
+              },
+              "text": "indeterminate loaded",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "OuterInner25%xx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 816,
+                "y": 232,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 301.53125,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited heightx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 816,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 366,
+                "height": 14
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects-0% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "-0% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer-0%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects40% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "40% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer40%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 247.203125,
+                "y": 424,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 146.390625,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 148.796875,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects80% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "80% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer80%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 98.40625,
+                "y": 424,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 292.796875,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 297.59375,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 396,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored trackx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 816,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objectsindeterminate loadedx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 256.265625,
+                "y": 232,
+                "width": 139.734375,
+                "height": 20
+              },
+              "text": "indeterminate loaded",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "OuterInner25%xx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 816,
+                "y": 232,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 301.53125,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited heightx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 816,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 366,
+                "height": 14
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "indeterminate"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 52
+              },
+              "text": "Empty authored track-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 120,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Objects-0% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "-0% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 84
+              },
+              "text": "Outer-0%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 36
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 312,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 36
+              },
+              "text": "RTL transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 68
+              },
+              "text": "Inherited height-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 4
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects40% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "40% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer40%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 247.203125,
+                "y": 424,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 146.390625,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects80% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "80% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer80%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 98.40625,
+                "y": 424,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 292.796875,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 396,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored trackx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 816,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objectsindeterminate loadedx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 256.265625,
+                "y": 232,
+                "width": 139.734375,
+                "height": 20
+              },
+              "text": "indeterminate loaded",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "OuterInner25%xx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 816,
+                "y": 232,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 301.53125,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited heightx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 816,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 366,
+                "height": 14
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects-0% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "-0% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer-0%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects40% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "40% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer40%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 247.203125,
+                "y": 424,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height40%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "40%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 146.390625,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 148.796875,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects80% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "80% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer80%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 98.40625,
+                "y": 424,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height80%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "80%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 292.796875,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 297.59375,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 396,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored trackx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 816,
+                "y": 72,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objectsindeterminate loadedx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 256.265625,
+                "y": 232,
+                "width": 139.734375,
+                "height": 20
+              },
+              "text": "indeterminate loaded",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "OuterInner25%xx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 816,
+                "y": 232,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transferx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 301.53125,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited heightx",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 816,
+                "y": 392,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 366,
+                "height": 14
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "indeterminate"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "nodes": [
+            {
+              "id": "basic",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-label",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 56.1875,
+                "height": 20
+              },
+              "text": "Transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-value",
+              "box": {
+                "x": 364.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-track",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "basic-indicator",
+              "box": {
+                "x": 24,
+                "y": 104,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 372,
+                "height": 56
+              },
+              "text": "Empty authored track-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-label",
+              "box": {
+                "x": 444,
+                "y": 72,
+                "width": 144.125,
+                "height": 20
+              },
+              "text": "Empty authored track",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-value",
+              "box": {
+                "x": 784.09375,
+                "y": 72,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-empty",
+              "box": {
+                "x": 444,
+                "y": 104,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-track",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "extra-indicator",
+              "box": {
+                "x": 444,
+                "y": 122,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Objects-0% loadedx",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-label",
+              "box": {
+                "x": 24,
+                "y": 232,
+                "width": 51.40625,
+                "height": 20
+              },
+              "text": "Objects",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-value",
+              "box": {
+                "x": 315.234375,
+                "y": 232,
+                "width": 80.765625,
+                "height": 20
+              },
+              "text": "-0% loaded",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-track",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "custom-indicator",
+              "box": {
+                "x": 24,
+                "y": 264,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 372,
+                "height": 88
+              },
+              "text": "Outer-0%Inner25%xx",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-label",
+              "box": {
+                "x": 444,
+                "y": 232,
+                "width": 37.421875,
+                "height": 20
+              },
+              "text": "Outer",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-value",
+              "box": {
+                "x": 784.09375,
+                "y": 232,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 372,
+                "height": 38
+              },
+              "text": "Inner25%x",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-label",
+              "box": {
+                "x": 444,
+                "y": 264,
+                "width": 34.296875,
+                "height": 20
+              },
+              "text": "Inner",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-value",
+              "box": {
+                "x": 784.09375,
+                "y": 264,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "25%",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-track",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "inner-indicator",
+              "box": {
+                "x": 444,
+                "y": 296,
+                "width": 93,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-track",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "nested-indicator",
+              "box": {
+                "x": 444,
+                "y": 314,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl",
+              "box": {
+                "x": 24,
+                "y": 392,
+                "width": 372,
+                "height": 38
+              },
+              "text": "RTL transfer-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-label",
+              "box": {
+                "x": 313.53125,
+                "y": 392,
+                "width": 82.46875,
+                "height": 20
+              },
+              "text": "RTL transfer",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-value",
+              "box": {
+                "x": 269.625,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-track",
+              "box": {
+                "x": 24,
+                "y": 424,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "rtl-indicator",
+              "box": {
+                "x": 396,
+                "y": 424,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 372,
+                "height": 70
+              },
+              "text": "Inherited height-0%x",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-label",
+              "box": {
+                "x": 444,
+                "y": 392,
+                "width": 105.21875,
+                "height": 20
+              },
+              "text": "Inherited height",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-value",
+              "box": {
+                "x": 784.09375,
+                "y": 392,
+                "width": 31.90625,
+                "height": 20
+              },
+              "text": "-0%",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-parent",
+              "box": {
+                "x": 444,
+                "y": 424,
+                "width": 372,
+                "height": 20
+              },
+              "text": "",
+              "status": null
+            },
+            {
+              "id": "padded-custom-indicator",
+              "box": {
+                "x": 447,
+                "y": 427,
+                "width": 0,
+                "height": 20
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-track",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 372,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            },
+            {
+              "id": "padded-indicator",
+              "box": {
+                "x": 444,
+                "y": 456,
+                "width": 0,
+                "height": 6
+              },
+              "text": "",
+              "status": "progressing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

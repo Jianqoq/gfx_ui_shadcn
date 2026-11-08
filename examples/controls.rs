@@ -15,7 +15,7 @@ use gfx_ui_shadcn::{
         text::TextWeight,
         var::StateCell,
     },
-    progress::{Progress, ProgressProps},
+    progress::{Progress, ProgressLabel, ProgressProps, ProgressValue, ProgressValueProps},
     switch::{Switch, SwitchProps, SwitchSize},
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
@@ -110,7 +110,7 @@ impl SwitchExample {
         Ok(())
     }
 }
-#[component(hierarchy:root {heading checks switch_heading switches progress advance disabled_button})]
+#[component(hierarchy:root {heading checks switch_heading switches progress {progress_label {progress_text} progress_value} advance disabled_button})]
 struct Panel {
     #[child]
     root: Rect,
@@ -124,6 +124,12 @@ struct Panel {
     switches: DynChildren,
     #[child]
     progress: Progress,
+    #[child]
+    progress_label: ProgressLabel,
+    #[child]
+    progress_text: Text,
+    #[child]
+    progress_value: ProgressValue,
     #[child]
     advance: Button,
     #[child]
@@ -201,15 +207,13 @@ impl Panel {
                     row.configure(ctx, &theme, &prefix, name, &state, size)
                 })?;
         }
-        self.progress.configure(
-            &theme,
-            &self.value,
-            ProgressProps {
-                label: "Uploading",
-                show_value: true,
-                ..Default::default()
-            },
-        )?;
+        theme.provide_text_style(ctx, self.id())?;
+        self.progress
+            .configure(ctx, &theme, &self.value, ProgressProps::default())?;
+        self.progress_label.configure(ctx, &theme)?;
+        self.progress_text.text("Uploading".to_owned());
+        self.progress_value
+            .configure(ctx, &theme, ProgressValueProps::default())?;
         self.progress.automation_id(format!("{prefix}-progress"));
         let value = self.value.clone();
         self.advance.configure(

@@ -273,3 +273,35 @@ formatting and strict all-target Clippy. Four actual native/browser profiles com
 (maximum 0.009369px) and 280 exact color samples. Complete composition, Intl, state attributes,
 direction and transition gates remain in_progress. The earlier App hold still applies; the exact
 published commit is sent only as a verified candidate for a later isolated dependency upgrade.
+
+## Progress parts and dynamic-range candidate — 2026-11-08
+
+The App acknowledged source-reading component 93f5742a2720f438155d42a46f860aa47d27160f and the
+fac55d1a/f43de35a/3691b054 candidate chain, and continues to HOLD adoption for a later isolated
+integration. Its latest reported App main is 41d2cabb2def9b560aec389bf8b58d770bd2ec95 and Worker
+main is cb913be2e68b227706706d4dba426420c666e674. It retains accepted dependencies
+3a7aec034a8fb5eb9f51e78d6f091512d19fa2e3 / f9120a831a81e666bc3344d04dff314aba9db1ca /
+1fb6f7602bc99d5a19dfec421b19e56c532a059b. Its reported 558 UI, 54 Host and 652 Worker plus
+11 library Release tests and 33 native cases belong to that baseline, not this candidate.
+
+The isolated codex/progress-native-parts branch now consumes published renderer
+9710f5b877729e6f8e3669a017e000ee4e1b5a05, branch codex/native-dynamic-child-range. The renderer
+fix preserves trailing static children during dynamic mutation; it changes no public API or painter
+order and keeps official Taffy/Cosmic dependencies. Renderer and macro crates pass 1,817 Release
+tests in 39 suites (three pre-existing ignores), four documentation tests (one original ignore),
+formatting and strict all-target Release Clippy.
+
+Progress has a material native API change: configure receives BuildContext; Label and Value are
+caller-authored parts, replacing ProgressProps label/show_value conveniences. Readable formatting
+and custom Value content use ProgressDisplay and explicit formatter hooks. See progress-parts.md
+and examples/progress_parts.rs. Tileink remains 3691b054d103f4e7f2e57ea114cb92a2a50f7733.
+App manifests/main and all three locks remain untouched here; only this component's lock is updated.
+Send the exact verified component/renderer pair once its final verification and publication finish.
+
+This final Progress-parts workspace passes 1,223 Release library/integration tests in 115 suites,
+with five original ignores, including the compiled/running copied-source consumer. Formatting,
+documentation tests and strict workspace/all-target Release Clippy pass. Nine actual native windows
+produce 608 new part boxes and 640 exact ink samples, plus the original 168-box/280-sample reading
+recheck and Controls interactions. Value callbacks also wait for a real mounted root and support
+safe synchronous source updates. The exact published revision and proof hashes accompany the one
+authorized App notification; the earlier HOLD is preserved.

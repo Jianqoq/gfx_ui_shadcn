@@ -48,12 +48,13 @@ attributes and actual indicator geometry. The first capture preceded the native 
 reproduced three failing regressions; the final two-column geometry capture keeps the same
 source values. Tests never regenerate expectations from native code.
 
-Remaining work includes arbitrary caller-authored part composition and root/label associations,
-state attributes, consumer style precedence, locale/Intl format options, custom aria-value text,
-layout-direction and transition behavior, invalid browser domain handling and complete raster/
-DPR review. The current native convenience template and English default numeric formatting are
-not full translations of those contracts. Reversed/nonfinite native domains are still rejected;
-the documented boundary is not evidence of source parity.
+At this source-value checkpoint, remaining gates included arbitrary part composition, Label
+associations, state attributes, style precedence, custom aria-value text and direction. The later
+[native-parts report](progress-parts.md) records their independent evidence and the current
+remaining transition, Intl, browser-domain, style and raster/DPR boundaries. It also replaces this
+checkpoint's fixed convenience template. English default numeric formatting still does not implement
+the full locale/Intl contract. Reversed/nonfinite native domains are still rejected; the documented
+boundary is not evidence of source parity.
 
 The full registry remains 64 components with five verified. This checkpoint does not promote
 Progress, Empty or the entire port.
