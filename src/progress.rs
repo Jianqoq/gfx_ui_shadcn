@@ -200,6 +200,7 @@ impl Progress {
         self.attributes = Some(Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())?;
         let root = self.context.as_ref().unwrap();
+        skin::border(&mut self.root, &self.bindings, &root.model.theme);
         let flow = root.flow.source();
         let direction = self.bindings.cell([flow.dependency()], move || {
             flow.get_val().unwrap_or_default()

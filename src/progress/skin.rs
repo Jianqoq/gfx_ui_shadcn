@@ -1,5 +1,5 @@
 use super::part::{Kind, Part};
-use crate::style::Style;
+use crate::{bindings::Bindings, style::Style, theme::Theme};
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
@@ -17,6 +17,7 @@ pub(super) fn initialize(
     kind: Kind,
 ) -> gfx_ui::errors::Result<()> {
     let theme = &part.theme;
+    border(root, &part.defaults, theme);
     let flow = part.flow.source();
     root.layout_direction(&part.defaults.cell([flow.dependency()], {
         let flow = flow.clone();
@@ -120,6 +121,16 @@ pub(super) fn initialize(
         }
     }
     Ok(())
+}
+pub(super) fn border(root: &mut DynChildren, bindings: &Bindings, theme: &Theme) {
+    // The official universal border-border rule supplies color before callers add widths.
+    // Install it once: Rect's transparent default hid borders, while rebinding would erase
+    // a consumer's own color. The stable theme facade still follows live token changes.
+    let tokens = theme.tokens.clone();
+    root.surface_mut()
+        .border_color(bindings.value([tokens.dependency()], move || {
+            Brush::Solid(tokens.get_val().border)
+        }));
 }
 fn direction(flow: Option<taffy::Direction>) -> TextAlignDirection {
     if flow == Some(taffy::Direction::Rtl) {

@@ -1,0 +1,9 @@
+{
+  "profiles": 4,
+  "boxes": 120,
+  "border_samples": 120,
+  "max_box_delta": 0.0,
+  "max_rgb_delta": 0.0,
+  "status": "in_progress",
+  "scope": "Universal zero-width defaults, caller-added widths, live border tokens and caller colors across controller rebinding. No transition, full Intl, AT or raster-parity claim."
+}

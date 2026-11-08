@@ -327,3 +327,21 @@ compiled/running source consumer, formatting, documentation tests and strict all
 Clippy. Eight actual native windows retain 192 domain boxes / 320 exact samples plus the prior
 168 reading boxes / 280 exact samples. No dependency revision is changed. The exact component
 commit is sent once published; the App HOLD and its own integration authority remain in place.
+
+## App raw-domain acknowledgement and consumer styles — 2026-11-08
+
+The App recorded component a9fe4c8950c06c3d05534caf855e4d2258aac69e with renderer
+9710f5b877729e6f8e3669a017e000ee4e1b5a05 and Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733, and continues HOLD. Its documentation-only
+App/main commit 6de52224edae0278a08aeafc259b0fbfd9dc877d leaves accepted dependencies,
+manifests, all three locks and the verified executable unchanged. No repeated baseline run was needed.
+
+The isolated codex/progress-source-styling follow-up retains those exact dependency pins. It
+supplies the omitted universal border color on all five Progress surfaces, preserving zero default
+widths and consumer overrides. Public APIs and App manifests/locks are unchanged. The final
+verified component revision is sent once published, as a candidate for later isolated integration.
+
+This candidate passes 1,230 Release tests in 117 suites (five original ignores), the compiled/running
+source-copy consumer, formatting, strict all-target Release Clippy, documentation tests and 23
+evidence-tool tests. Four actual native windows match 120 boxes and 120 border samples exactly.
+These are border-contract results; Progress and the full registry retain their incomplete status.
