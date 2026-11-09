@@ -1,0 +1,12 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-slider-visibility)
+    Finished `release` profile [optimized] target(s) in 2.69s
+     Running tests\slider_visibility.rs (G:\Code\northstar-trading-app\target\shadcn-visibility-build\release\deps\slider_visibility-219e57d236e41d7c.exe)
+
+running 4 tests
+test corrected_geometry_references_keep_original_oracles_and_finite_cache_lifetimes ... ok
+test successful_first_measurement_keeps_its_original_resize_cache_semantics ... ok
+test upstream_visibility_defect_is_preserved_as_independent_source_evidence ... ok
+test zero_scalar_survives_initial_hidden_or_zero_width_then_visible_without_remount_or_value_change ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+

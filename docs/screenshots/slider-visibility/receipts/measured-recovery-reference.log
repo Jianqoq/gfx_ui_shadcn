@@ -1,0 +1,5 @@
+(node:44544) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44544) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+lifecycle: 24 scenes / 176 states / 4 explicitly recorded reference-only recoveries
+projection: 20 scenes / 140 states / 8 explicitly recorded reference-only recoveries

@@ -1,0 +1,15 @@
+(node:28860) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28860) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+nova/light/root-hidden: hidden 0%, hidden 0%
+nova/light/ancestor-hidden: hidden 0%, hidden 0%
+nova/light/zero-width: hidden 0%, hidden 0%
+nova/dark/root-hidden: hidden 0%, hidden 0%
+nova/dark/ancestor-hidden: hidden 0%, hidden 0%
+nova/dark/zero-width: hidden 0%, hidden 0%
+vega/light/root-hidden: hidden 0%, hidden 0%
+vega/light/ancestor-hidden: hidden 0%, hidden 0%
+vega/light/zero-width: hidden 0%, hidden 0%
+vega/dark/root-hidden: hidden 0%, hidden 0%
+vega/dark/ancestor-hidden: hidden 0%, hidden 0%
+vega/dark/zero-width: hidden 0%, hidden 0%

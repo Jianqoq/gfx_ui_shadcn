@@ -1,0 +1,20 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-slider-visibility)
+    Finished `release` profile [optimized] target(s) in 1m 52s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-visibility-build\release\deps\gfx_ui_shadcn-c7e445703b5e4c7d.exe)
+
+running 12 tests
+test slider::native::tests::controlled_shape_edits_retain_surviving_thumb_identity_and_idle_frames_do_not_rebuild ... ok
+test slider::native::tests::field::root_preserves_the_official_group_role_for_all_field_scenarios ... ok
+test slider::native::tests::identity::live_value_identity_matches_84_source_states_after_resize_and_signed_zero_publications ... ok
+test slider::native::tests::lifecycle::dynamically_added_thumb_lifetimes_match_176_measured_reference_states ... ok
+test slider::native::tests::native_initial_parts_match_all_100_official_scene_boxes_without_clamping_array_values ... ok
+test slider::native::tests::paint::expanded_targets_follow_live_style_and_inherited_clipping ... ok
+test slider::native::tests::paint::focus_layers_change_hit_order_without_reordering_semantics_layout_or_identity ... ok
+test slider::native::tests::paint::nova_expanded_thumb_target_keeps_original_pointer_coordinates_and_semantic_box ... ok
+test slider::native::tests::projection::retained_projection_matches_140_measured_states_across_resize_shape_orientation_and_zero_sizes ... ok
+test slider::native::tests::projection::source_oracles_keep_their_official_sources_and_inputs_hash_verified ... ok
+test slider::native::tests::reconfiguration_updates_existing_thumb_skin_without_replacing_its_identity ... ok
+test slider::native::tests::value_publications_preserve_custom_track_geometry ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 3.18s
+

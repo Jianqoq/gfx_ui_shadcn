@@ -185,3 +185,19 @@ Isolated-worktree browser source dependencies were restored by their pinned SHA2
 no oracle assertions or recorded captures were changed. Native App light/dark picker commit/cancel
 and the renderer-owned inspector window are validated by the consumer. Full registry completion
 and unrelated Progress/Currency/Unit work remain outside this integration.
+
+
+## Isolated initial-hidden Slider correction — 2026-11-09
+
+Candidate codex/slider-visibility-e4d99ec starts at accepted component
+e4d99ec9edfa8d8ab6725fc33726f83fef08f984. Renderer stays
+341566696f8be1f6d8e354cc4f073154df2b6bc6; Tileink stays
+1fb6f7602bc99d5a19dfec421b19e56c532a059b; Motion stays ed9807a0d35ecf6eb7270b73649fed67b7fce72f.
+No manifest, lock, public API, Root ARIA or alignment candidate is included.
+The App owner requested this isolated fix and will validate its red zero-allocation
+regression, real window and full Release checks before changing three locks.
+This checkpoint passes 1226 Release tests / 110 suites / five original ignores,
+strict all-target Clippy, 33 Python tests and the 12-window / 60-state final matrix.
+The literal source defect remains preserved; the 316-state measured reference
+records its explicit validation-only interventions. All other candidates stay HOLD.
+No App files were modified. See slider-visibility.md and its validation bundle.

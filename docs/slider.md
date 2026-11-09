@@ -863,3 +863,11 @@ The fresh [native form report](screenshots/slider-native-fieldset-forms.json) re
 all 34 ordinary form scenes / 374 states with zero differences in its recorded
 scope. The 48-scene / 432-state new fieldset projection is a native semantic test;
 it does not replace the still-required physical Field/label/track window sequence.
+
+
+## Initial-hidden zero-value recovery
+
+See [the isolated visibility fix](slider-visibility.md). A cached invalid first-born
+edge measurement now recovers once valid extents exist. The pinned official wrapper
+has the same initial-hidden defect; this is explicitly a root-cause bug correction,
+not an assertion of bug-for-bug parity. Valid finite cache semantics stay intact.

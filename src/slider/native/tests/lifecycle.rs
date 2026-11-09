@@ -2,13 +2,15 @@
 use super::projection::{check_box, value};
 use super::*;
 #[test]
-fn dynamically_added_thumb_lifetimes_match_176_official_resize_states() {
+fn dynamically_added_thumb_lifetimes_match_176_measured_reference_states() {
     let cases: Vec<Value> = serde_json::from_str(include_str!(
         "../../../../tests/fixtures/slider-lifecycle-cases.json"
     ))
     .unwrap();
+    // Keep the literal defect oracle unchanged. This measured source reference records
+    // oracle-only controlled invalidation/restoration and proves finite caches/IDs unchanged.
     let oracle: Value = serde_json::from_str(include_str!(
-        "../../../../tests/fixtures/slider-lifecycle-browser.json"
+        "../../../../tests/fixtures/slider-recovery-lifecycle-browser.json"
     ))
     .unwrap();
     let mut differences = Vec::new();

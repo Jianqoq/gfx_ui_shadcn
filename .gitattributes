@@ -6,3 +6,4 @@ reference/** -text whitespace=cr-at-eol
 tests/fixtures/** -text whitespace=cr-at-eol
 *.png -text
 upstream/manifest.json text eol=lf
+docs/screenshots/slider-visibility/receipts/** -text whitespace=cr-at-eol,-blank-at-eof

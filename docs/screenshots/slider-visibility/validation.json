@@ -1,0 +1,95 @@
+{
+  "scope": "Isolated invalid measurement recovery; explicit correction of confirmed pinned upstream bug. Root ARIA and alignment candidates excluded.",
+  "component_base_revision": "e4d99ec9edfa8d8ab6725fc33726f83fef08f984",
+  "full_component_parity": false,
+  "full_port_complete": false,
+  "registry_status_counts": {
+    "in_progress": 59,
+    "verified": 5
+  },
+  "dependencies": {
+    "cosmic-text": {
+      "version": "0.19.0",
+      "source": "git+https://github.com/pop-os/cosmic-text.git?rev=5ea7aae78611652a6c88ba84d8ef3e3099fb32cf#5ea7aae78611652a6c88ba84d8ef3e3099fb32cf"
+    },
+    "gfx_motion": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb7270b73649fed67b7fce72f#ed9807a0d35ecf6eb7270b73649fed67b7fce72f"
+    },
+    "gfx_ui": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=341566696f8be1f6d8e354cc4f073154df2b6bc6#341566696f8be1f6d8e354cc4f073154df2b6bc6"
+    },
+    "taffy": {
+      "version": "0.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    "tileink": {
+      "version": "0.1.2",
+      "source": "git+https://github.com/Jianqoq/tileink.git?rev=1fb6f7602bc99d5a19dfec421b19e56c532a059b#1fb6f7602bc99d5a19dfec421b19e56c532a059b"
+    }
+  },
+  "manifest_and_lock_unchanged": true,
+  "release": {
+    "passed": 1226,
+    "failed": 0,
+    "original_ignored": 5,
+    "suites": 110,
+    "command": "cargo test --release --locked --workspace --features dx12 --lib --bins --tests -- --test-threads=1",
+    "docs_exit": 0,
+    "fmt_exit": 0,
+    "strict_workspace_all_target_clippy_exit": 0
+  },
+  "tools": {
+    "python_tests": 33,
+    "reference_tests": 8,
+    "components": 64,
+    "exports": 387
+  },
+  "actual_windows": {
+    "scenes": 12,
+    "states": 60,
+    "native_photos": 60,
+    "browser_measured_recovery_photos": 12
+  },
+  "independent_measured_geometry": {
+    "lifecycle": {
+      "scenes": 24,
+      "states": 176,
+      "reference_only_recoveries": 4
+    },
+    "projection": {
+      "scenes": 20,
+      "states": 140,
+      "reference_only_recoveries": 8
+    }
+  },
+  "manual_review": [
+    "native-slider-visibility-nova-light-root-hidden-shown.png",
+    "native-slider-visibility-vega-dark-ancestor-hidden-shown.png"
+  ],
+  "evidence_sha256": "0185df5895d11e89ea48d3d7f63d4238eadf2b891428a06ef503725b506146fe",
+  "native_executable_sha256": "d224e4ff98c685e1a638bda36ab687d65a79ad5b9c5628bb58b0912fba4c63a9",
+  "receipts": {
+    "docs/screenshots/slider-visibility/receipts/workspace-release.log": "b3d5e2d61e78d0ed16743eface2a0572826ef05be217057117416cdb9f8a300c",
+    "docs/screenshots/slider-visibility/receipts/documentation.log": "83bbb7ed6c942b64340c251e856a08ed1b30c70792a0ef2c9882ab89c0cc9bb6",
+    "docs/screenshots/slider-visibility/receipts/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/screenshots/slider-visibility/receipts/strict-clippy.log": "dbb11f9db2f21462e3f8865f55e3185aee5de8e71341cb6f06529ed50e18fa8f",
+    "docs/screenshots/slider-visibility/receipts/semantic-regressions.log": "4a98cbf2915142abf18e04274bfb136fc575b51d8685b597ac128a7b1c851600",
+    "docs/screenshots/slider-visibility/receipts/slider-geometry.log": "d474ecb38a9d40890ad23fe7231ae67eb79f46db3235e28b5cfac3b3cb39b27c",
+    "docs/screenshots/slider-visibility/receipts/failed-first.log": "6309cb5a9480af1012b2233902f754169af74d90b1ccea108a38e859b5dcdf0e",
+    "docs/screenshots/slider-visibility/receipts/upstream-defect.log": "596c7106e8aa51ceb09b9ff356fdd7133598a8342b4f46310de6e7e2c1b47797",
+    "docs/screenshots/slider-visibility/receipts/measured-recovery-reference.log": "d6544437ab8d1c51dceaf52a44f04eb63661c50fb8ec8368f486072cd799a7e5",
+    "docs/screenshots/slider-visibility/receipts/literal-defect-expectations.log": "db7b2e9a2edd2cc6771565a21815f6d639e85545c33e04ec628ec84a0674dfb9",
+    "docs/screenshots/slider-visibility/receipts/native-build.log": "a34c55e8d5fb95cf971e9f061c46207c99f511a6c13ecfc7a31f55629b2f143e",
+    "docs/screenshots/slider-visibility/receipts/native-windows.log": "94fc06da47d9f3204ab7565f827d21802f35d87452747eafe02c5744175042bb",
+    "docs/screenshots/slider-visibility/receipts/native-comparison.log": "09e46dc69dd09d1b95c4d446b6e2e0757e9376ef59aa1ecf8bda475c24c26287",
+    "docs/screenshots/slider-visibility/receipts/python-checkers.log": "8edc03feee72fa660d98a734998b095647a02b1da625b3a0016c7d77d539a5af",
+    "docs/screenshots/slider-visibility/receipts/reference-integrity.log": "ebf38ea99b2c8312b55e5b0bd2f54d473fadfee44b3a0bdf60776144eaca9a01",
+    "docs/screenshots/slider-visibility/receipts/exports.log": "acd48e9ae8ed0dcfb7273c1674eb21cf91a63f6602a589dd9683fe63a0f856ed"
+  },
+  "limitations": [
+    "Not literal defect-source parity. Reference-only controlled invalidations are explicitly recorded; native/App never use them.",
+    "Full port/platform accessibility remain active gates. App must independently accept this revision before lock changes."
+  ]
+}
