@@ -1,0 +1,82 @@
+[
+  {
+    "id": "background",
+    "text": "MMMM",
+    "ink": [
+      23,
+      23,
+      23
+    ],
+    "foreground": null,
+    "start": 0,
+    "end": 4
+  },
+  {
+    "id": "plain",
+    "text": "MMMM",
+    "ink": [
+      23,
+      23,
+      23
+    ],
+    "foreground": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "start": 0,
+    "end": 4
+  },
+  {
+    "id": "transparent",
+    "text": "MMMM",
+    "ink": [
+      23,
+      23,
+      23
+    ],
+    "foreground": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "start": 0,
+    "end": 4
+  },
+  {
+    "id": "colored",
+    "text": "Fifty five",
+    "ink": [
+      196,
+      38,
+      44
+    ],
+    "foreground": [
+      245,
+      200,
+      30,
+      255
+    ],
+    "start": 0,
+    "end": 10
+  },
+  {
+    "id": "partial",
+    "text": "office",
+    "ink": [
+      23,
+      23,
+      23
+    ],
+    "foreground": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "start": 2,
+    "end": 3
+  }
+]

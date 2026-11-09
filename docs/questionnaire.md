@@ -30,6 +30,12 @@ submits the actual native form data.
   the first frame. Answer styling resolves against Nova or Vega and live theme tokens, with
   color retargeting through Motion. The control width and height stay independent of hover.
 
+The Input part's selection background and glyph foreground follow the current theme's Primary
+and Primary foreground tokens, matching its explicit source selection classes. Reconfiguration
+retires the old theme observer. Generic Input/Textarea keep their ordinary selection defaults.
+The regression covers theme updates/rebinding; the shared Badge selection-ink scene separately
+checks actual glyph replacement. Highlight decoration/font-range geometry remains a separate gate.
+
 ## Verification
 
 Run the example with `SHADCN_CAPTURE=1` and choose `nova-light-720`, `vega-dark-520`, or any

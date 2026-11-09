@@ -219,7 +219,8 @@ former component-local pointer adapter and manual member list. Pure focus paint 
 Input pseudo-content is fenced by the actual editor root. The source-installed consumer exercises
 the same API. [Shared document contract and remaining work](document-selection.md)
 
-The 104 source policy cases include ancestor declarations and child overrides. Selected-glyph
-foreground paint, general whitespace starts, atomic All, independent-surface handoff, portal
+The 104 source policy cases include ancestor declarations and child overrides. Explicit selected
+glyph ink has a separate 20-case source/native checkpoint in the shared document contract.
+Font-range extents and highlight decorations, general whitespace starts, atomic All, independent-surface handoff, portal
 ancestry and broader formatting remain open before verified parity. No browser runtime,
 duplicated text buffer or extra label focus target is used.

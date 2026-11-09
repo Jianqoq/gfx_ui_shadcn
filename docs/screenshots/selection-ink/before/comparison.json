@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "scope": "foreground colors and range locality; not complete glyph raster parity",
+  "cases": [
+    {
+      "case": "nova-light-background",
+      "foreground_extrema": {
+        "browser": [
+          23,
+          23,
+          23
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-light-plain",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          255
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-light-transparent",
+      "foreground_extrema": {
+        "browser": [
+          0,
+          105,
+          202
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-light-colored",
+      "foreground_extrema": {
+        "browser": [
+          245,
+          200,
+          30
+        ],
+        "native": [
+          196,
+          105,
+          44
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-light-partial",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          253
+        ],
+        "native": [
+          82,
+          153,
+          219
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-dark-background",
+      "foreground_extrema": {
+        "browser": [
+          23,
+          23,
+          23
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-dark-plain",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          255
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-dark-transparent",
+      "foreground_extrema": {
+        "browser": [
+          0,
+          105,
+          202
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-dark-colored",
+      "foreground_extrema": {
+        "browser": [
+          245,
+          200,
+          30
+        ],
+        "native": [
+          196,
+          105,
+          44
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "nova-dark-partial",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          253
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-light-background",
+      "foreground_extrema": {
+        "browser": [
+          23,
+          23,
+          23
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-light-plain",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          255
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-light-transparent",
+      "foreground_extrema": {
+        "browser": [
+          0,
+          105,
+          202
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-light-colored",
+      "foreground_extrema": {
+        "browser": [
+          245,
+          200,
+          30
+        ],
+        "native": [
+          196,
+          105,
+          44
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-light-partial",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          253
+        ],
+        "native": [
+          82,
+          153,
+          219
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-dark-background",
+      "foreground_extrema": {
+        "browser": [
+          23,
+          23,
+          23
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-dark-plain",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          255
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-dark-transparent",
+      "foreground_extrema": {
+        "browser": [
+          0,
+          105,
+          202
+        ],
+        "native": [
+          23,
+          23,
+          23
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-dark-colored",
+      "foreground_extrema": {
+        "browser": [
+          245,
+          200,
+          30
+        ],
+        "native": [
+          196,
+          105,
+          44
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    },
+    {
+      "case": "vega-dark-partial",
+      "foreground_extrema": {
+        "browser": [
+          255,
+          255,
+          253
+        ],
+        "native": [
+          23,
+          105,
+          202
+        ]
+      },
+      "outside_changes": {
+        "browser": 0,
+        "native": 0
+      }
+    }
+  ],
+  "failures": [
+    "nova-light-plain: native foreground (23, 105, 202) differs from [255, 255, 255]",
+    "nova-light-transparent: native retained original ink under transparent foreground (179)",
+    "nova-light-colored: native foreground (196, 105, 44) differs from [245, 200, 30]",
+    "nova-light-partial: native did not apply the explicit foreground",
+    "nova-dark-plain: native foreground (23, 105, 202) differs from [255, 255, 255]",
+    "nova-dark-transparent: native retained original ink under transparent foreground (179)",
+    "nova-dark-colored: native foreground (196, 105, 44) differs from [245, 200, 30]",
+    "nova-dark-partial: native did not apply the explicit foreground",
+    "vega-light-plain: native foreground (23, 105, 202) differs from [255, 255, 255]",
+    "vega-light-transparent: native retained original ink under transparent foreground (179)",
+    "vega-light-colored: native foreground (196, 105, 44) differs from [245, 200, 30]",
+    "vega-light-partial: native did not apply the explicit foreground",
+    "vega-dark-plain: native foreground (23, 105, 202) differs from [255, 255, 255]",
+    "vega-dark-transparent: native retained original ink under transparent foreground (179)",
+    "vega-dark-colored: native foreground (196, 105, 44) differs from [245, 200, 30]",
+    "vega-dark-partial: native did not apply the explicit foreground"
+  ]
+}

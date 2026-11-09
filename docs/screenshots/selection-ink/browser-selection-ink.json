@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/badge.tsx": "cad65ac68df79093dc7e9655a94cc60011a2f82b45fc42a0ad74a6e6323c4389",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/selection-ink.tsx": "ba5c7a08eeab4b918dbdaa522847e5db41dffaaaf8a04191ea51efd86c891921",
+    "reference/capture-selection-ink.mjs": "7a705a41a68eca17ba10373ab119627e0e1dbfd7b716a2a0c8a6d9b369f1f0d2",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/selection-ink-cases.json": "465dbba71ddd12c753a1790fff5189bf575aa9293fe6d92bd248b1a7ea17d347",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "reference/selection-ink.html": "23e3c34f8f8f5b44bd1cbab156f64bb2a8b53127383a647a6e218671cb593db5",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package.json": "dae48f0d5517fae5a0434a8deb8e0582e29e56175c120ae9b4a43e05b1d83d1c",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/generated/components/badge.tsx": "cecc770a613595c49ab7c72dd0f884289cbbd8d464b4bf3450eac8f28c42d2fc",
+    "reference/generated/nova/badge.tsx": "42e53341f35cf6dfa6ce8966aa22aa566bbd5b44e95a9a162bbd9804387933fa",
+    "reference/generated/vega/badge.tsx": "42e53341f35cf6dfa6ce8966aa22aa566bbd5b44e95a9a162bbd9804387933fa"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "background",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 26,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(23, 23, 23)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              26,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "plain",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 66,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              66,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "transparent",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 106,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              106,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "colored",
+          "selected": "Fifty five",
+          "box": {
+            "x": 33,
+            "y": 146,
+            "width": 49.984375,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(245, 200, 30)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(196, 38, 44)",
+          "selection_rects": [
+            [
+              33,
+              146,
+              49.984375,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "selected": "f",
+          "box": {
+            "x": 33,
+            "y": 186,
+            "width": 32.90625,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              44.3125,
+              186,
+              4.609375,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "background",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 26,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(23, 23, 23)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              26,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "plain",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 66,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              66,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "transparent",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 106,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              106,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "colored",
+          "selected": "Fifty five",
+          "box": {
+            "x": 33,
+            "y": 146,
+            "width": 49.984375,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(245, 200, 30)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(196, 38, 44)",
+          "selection_rects": [
+            [
+              33,
+              146,
+              49.984375,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "selected": "f",
+          "box": {
+            "x": 33,
+            "y": 186,
+            "width": 32.90625,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              44.3125,
+              186,
+              4.609375,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "background",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 26,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(23, 23, 23)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              26,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "plain",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 66,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              66,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "transparent",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 106,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              106,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "colored",
+          "selected": "Fifty five",
+          "box": {
+            "x": 33,
+            "y": 146,
+            "width": 49.984375,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(245, 200, 30)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(196, 38, 44)",
+          "selection_rects": [
+            [
+              33,
+              146,
+              49.984375,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "selected": "f",
+          "box": {
+            "x": 33,
+            "y": 186,
+            "width": 32.90625,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              44.3125,
+              186,
+              4.609375,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "background",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 26,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(23, 23, 23)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              26,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "plain",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 66,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              66,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "transparent",
+          "selected": "MMMM",
+          "box": {
+            "x": 33,
+            "y": 106,
+            "width": 43.8125,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              33,
+              106,
+              43.8125,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "colored",
+          "selected": "Fifty five",
+          "box": {
+            "x": 33,
+            "y": 146,
+            "width": 49.984375,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(245, 200, 30)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(196, 38, 44)",
+          "selection_rects": [
+            [
+              33,
+              146,
+              49.984375,
+              15
+            ]
+          ]
+        },
+        {
+          "id": "partial",
+          "selected": "f",
+          "box": {
+            "x": 33,
+            "y": 186,
+            "width": 32.90625,
+            "height": 16
+          },
+          "selection": {
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(0, 105, 202)"
+          },
+          "ink": "rgb(23, 23, 23)",
+          "selection_rects": [
+            [
+              44.3125,
+              186,
+              4.609375,
+              15
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

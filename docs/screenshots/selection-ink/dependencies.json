@@ -1,0 +1,38 @@
+{
+  "gfx_ui": [
+    {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=442b051428de898bf627ad6f0c4b4c982cbbc87a#442b051428de898bf627ad6f0c4b4c982cbbc87a"
+    }
+  ],
+  "macros": [
+    {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=442b051428de898bf627ad6f0c4b4c982cbbc87a#442b051428de898bf627ad6f0c4b4c982cbbc87a"
+    }
+  ],
+  "tileink": [
+    {
+      "version": "0.1.2",
+      "source": "git+https://github.com/Jianqoq/tileink.git?rev=64a4aedbbe54dd7ea65be2029a49d9ad81fc55db#64a4aedbbe54dd7ea65be2029a49d9ad81fc55db"
+    }
+  ],
+  "gfx_motion": [
+    {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb7270b73649fed67b7fce72f#ed9807a0d35ecf6eb7270b73649fed67b7fce72f"
+    }
+  ],
+  "taffy": [
+    {
+      "version": "0.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    }
+  ],
+  "cosmic-text": [
+    {
+      "version": "0.19.0",
+      "source": "git+https://github.com/pop-os/cosmic-text.git?rev=5ea7aae78611652a6c88ba84d8ef3e3099fb32cf#5ea7aae78611652a6c88ba84d8ef3e3099fb32cf"
+    }
+  ]
+}

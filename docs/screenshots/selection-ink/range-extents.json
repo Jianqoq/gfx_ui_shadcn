@@ -1,0 +1,122 @@
+[
+  {
+    "profile": "nova-light",
+    "case": "background",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-light",
+    "case": "plain",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-light",
+    "case": "transparent",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-light",
+    "case": "colored",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-light",
+    "case": "partial",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-dark",
+    "case": "background",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-dark",
+    "case": "plain",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-dark",
+    "case": "transparent",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-dark",
+    "case": "colored",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "nova-dark",
+    "case": "partial",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-light",
+    "case": "background",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-light",
+    "case": "plain",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-light",
+    "case": "transparent",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-light",
+    "case": "colored",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-light",
+    "case": "partial",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-dark",
+    "case": "background",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-dark",
+    "case": "plain",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-dark",
+    "case": "transparent",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-dark",
+    "case": "colored",
+    "source_height": 15,
+    "native_height": 16.0
+  },
+  {
+    "profile": "vega-dark",
+    "case": "partial",
+    "source_height": 15,
+    "native_height": 16.0
+  }
+]

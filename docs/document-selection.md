@@ -131,10 +131,37 @@ gate; the new default policy and membership tests do not claim to resolve it.
 [Native policy dark](screenshots/native-badge-selection-policy-nova-dark.png) ·
 [Native mixed document range](screenshots/native-badge-selection-commands-vega-light.png)
 
-This is not full browser selection parity. Selected-glyph foreground still uses
-the original glyph color; the examples verify range/background and extraction,
-not that foreground parity. Whitespace-start and general container-to-glyph
+Explicit selected-glyph foreground now has a shared native Text paint path; see
+the selection-ink checkpoint below. This is not full browser selection parity.
+Whitespace-start and general container-to-glyph
 resolution, automatic handoff between independent read-only surfaces,
 partial-click atomic user-select:all, rendered portal order/ancestry, and the
 remaining source hosts need broader integration. The full-label All source case
 does not prove atomic selection. Button, Badge and the full port remain in progress.
+
+## Explicit selected glyph ink
+
+[Source/native evidence and failure-to-fix captures](screenshots/selection-ink/evidence.json)
+
+The SDK's Text::selection_foreground(brush) overrides glyph ink only inside a visible
+selection. Text::clear_selection_foreground() and None in selection_handle().foreground_state()
+restore each original span color. A background-only selection preserves original ink, as the
+installed official Badge/Chromium capture demonstrates. Ordinary component selection is not
+silently changed to white.
+
+The runnable examples/selection_ink.rs uses the real Badge, its public Text label and prepared
+selection handles. The browser reference imports the pinned official Badge unchanged. Four
+Nova/Vega light/dark profiles exercise background-only, explicit white, transparent, custom
+colored and partial-ligature selections. The pixel verifier rejects changed/missing source
+inputs, original ink disguised as white, old ink under transparent foreground, and changes
+outside the actual range. This checks glyph color and locality, not full raster equality.
+
+One optional shared Text cache retains prepared glyphs only while explicit foreground is enabled.
+Pointer range and visibility updates reuse those layouts without another shaper or text load.
+Tileink shares glyph keys across disjoint brush domains and enforces their local bounds after
+retained scaling/rotation, so transparent foreground is a replacement rather than an overlay.
+
+Native line-box selection extents can still differ from Chromium's font Range rectangles.
+Highlight decoration colors, platform/UA default selection paint and the broader document
+interaction gates above remain open. This checkpoint does not promote Badge, Card, Input,
+Questionnaire or the full port to verified parity.
