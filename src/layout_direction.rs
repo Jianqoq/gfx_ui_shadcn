@@ -83,5 +83,7 @@ pub fn use_layout_direction(
     ctx: &mut BuildContext,
     owner: &impl Widget,
 ) -> gfx_ui::errors::Result<LayoutDirectionReading> {
-    Ok(LayoutDirectionReading(scoped::Reading::new(ctx, owner)?))
+    Ok(LayoutDirectionReading(scoped::Reading::new_source(
+        ctx, owner,
+    )?))
 }

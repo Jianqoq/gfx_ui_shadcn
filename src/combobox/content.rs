@@ -62,6 +62,7 @@ pub struct ComboboxContent<
     #[widget_trace]
     pub(super) inner: Box<Surface<W>>,
     layout: AnchoredLayout,
+    boundary: crate::portal_boundary::Boundary,
     bindings: Bindings,
     data: Provider,
     _children_host: Provider,
@@ -75,6 +76,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = Surface::<W>::build(ctx)?;
+        let boundary =
+            crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
         let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
@@ -99,6 +102,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         Ok(Box::new(Self {
             inner,
             layout,
+            boundary,
             bindings,
             data,
             _children_host: children_host,
@@ -113,6 +117,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         ctx: &mut BuildContext,
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
+        self.boundary.prepare(ctx)?;
         self.scale.set_if_changed(ctx.scale_factor());
         if let Some(reference) = &self.reference {
             reference.refresh(ctx.tree)?;

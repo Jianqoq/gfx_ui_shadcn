@@ -445,3 +445,13 @@ then python tools/compare_card_form.py docs/screenshots.
 [Native Card form](screenshots/native-card-form-nova-light-initial.png) ·
 [Official Card form](screenshots/browser-card-form-nova-light-initial.png) ·
 [Interaction/layout report](screenshots/card-form-comparison.json).
+
+
+## Physical Portal composition
+
+Card selectors and inherited spacing now follow the projected physical source tree.
+A Portal Footer no longer changes its logical Card or inherits its spacing, and
+a Portal subtree does not inherit an outer small-Card selector. The CSS named
+Header container and inline direction opt into that same boundary; React-style
+direction context retains logical ownership. See [the root-cause and reproduction
+record](card-portals.md), including the remaining CSS/font/target-container gates.

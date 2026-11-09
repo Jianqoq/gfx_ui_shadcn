@@ -27,7 +27,8 @@ struct Registry<V: Value> {
     groups: RefCell<HashMap<u64, Weak<roots::RootsEntry<V>>>>,
     owners: RefCell<HashMap<ElementId, OwnerEntries>>,
     revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64)>>,
+    prepared: Cell<Option<(u64, u64, u64)>>,
+    source: RefCell<Option<crate::data::Reading>>,
     redraw: Weak<Cell<bool>>,
 }
 impl<V: Value> Registry<V> {
@@ -43,6 +44,7 @@ impl<V: Value> Registry<V> {
             owners: RefCell::default(),
             revision: Cell::new(0),
             prepared: Cell::new(None),
+            source: RefCell::new(None),
             redraw,
         }))
     }
@@ -61,8 +63,18 @@ impl<V: Value> Registry<V> {
             redraw.set(true);
         }
     }
+    fn key(&self, ctx: &BuildContext) -> (u64, u64, u64) {
+        (
+            ctx.tree.structure_generation(),
+            self.revision.get(),
+            self.source
+                .borrow()
+                .as_ref()
+                .map_or(0, crate::data::Reading::presence_revision),
+        )
+    }
     fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        let key = (ctx.tree.structure_generation(), self.revision.get());
+        let key = self.key(ctx);
         if self.prepared.get() == Some(key) {
             return Ok(());
         }
@@ -75,7 +87,7 @@ impl<V: Value> Registry<V> {
         for group in groups {
             group.prepare_roots(ctx)?;
         }
-        let key = (ctx.tree.structure_generation(), self.revision.get());
+        let key = self.key(ctx);
         let mut providers: HashMap<ElementId, Rc<ProviderEntry<V>>> = HashMap::new();
         for entry in self
             .providers
@@ -99,19 +111,29 @@ impl<V: Value> Registry<V> {
             .filter(|r| r.alive.get() && ctx.tree.has_node(r.owner))
             .collect();
         let mut changes = Vec::with_capacity(readings.len());
+        let source = self.source.borrow().clone();
         for reading in readings {
-            let provider = ctx
-                .tree
-                .node(reading.owner)?
-                .ancestors()
-                .skip(usize::from(reading.ancestors_only))
-                .find_map(|node| providers.get(&node.id()).cloned());
+            let skip = usize::from(reading.ancestors_only);
+            let provider = if reading.physical {
+                source
+                    .as_ref()
+                    .expect("physical reading owns a source projection")
+                    .source_ancestors(ctx, reading.owner)?
+                    .skip(skip)
+                    .find_map(|id| providers.get(&id).cloned())
+            } else {
+                ctx.tree
+                    .node(reading.owner)?
+                    .ancestors()
+                    .skip(skip)
+                    .find_map(|node| providers.get(&node.id()).cloned())
+            };
             changes.push((reading, provider));
         }
         // No registry borrow survives publication. Cache first: observers may retire a scope.
         self.prepared.set(Some(key));
         for (reading, provider) in changes {
-            if self.revision.get() != key.1 {
+            if self.key(ctx) != key {
                 break;
             }
             if reading.alive.get() {
@@ -142,6 +164,7 @@ impl<V: Value> ProviderEntry<V> {
 struct ReadingEntry<V: Value> {
     owner: ElementId,
     ancestors_only: bool,
+    physical: bool,
     lease: u64,
     alive: Cell<bool>,
     provider: Cell<Option<u64>>,
@@ -239,26 +262,39 @@ pub(crate) struct Reading<V: Value> {
 }
 impl<V: Value> Reading<V> {
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        Self::register(ctx, owner, false)
+        Self::register(ctx, owner, false, false)
     }
-    pub fn new_ancestor(
+    pub fn new_source_ancestor(
         ctx: &mut BuildContext,
         owner: &impl Widget,
     ) -> gfx_ui::errors::Result<Self> {
-        Self::register(ctx, owner, true)
+        Self::register(ctx, owner, true, true)
+    }
+    /// CSS inheritance uses source ancestry; React-style contexts use new().
+    pub fn new_source(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        Self::register(ctx, owner, false, true)
     }
     fn register(
         ctx: &mut BuildContext,
         owner: &impl Widget,
         ancestors_only: bool,
+        physical: bool,
     ) -> gfx_ui::errors::Result<Self> {
         let registry = Registry::<V>::get(ctx, owner)?;
         let shared = registry.upgrade().expect("window owns context registry");
         shared.ensure_cleanup(ctx, owner.id())?;
         let lease = shared.lease();
+        if physical && shared.source.borrow().is_none() {
+            let projection = crate::data::Reading::new(
+                ctx,
+                Rc::downgrade(&owner.get_base().get_redraw_signal()),
+            );
+            shared.source.replace(Some(projection));
+        }
         let entry = Rc::new(ReadingEntry {
             owner: owner.id(),
             ancestors_only,
+            physical,
             lease,
             alive: Cell::new(true),
             provider: Cell::new(None),

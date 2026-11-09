@@ -72,7 +72,7 @@ pub struct SelectContent<
     #[widget_trace]
     inner: Box<Surface<W>>,
     owner: Owner,
-    fieldset: crate::fieldset::Portal,
+    boundary: crate::portal_boundary::Boundary,
     bindings: Bindings,
     model: Option<Model<T>>,
     published: bool,
@@ -88,7 +88,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = Surface::<W>::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
-        let fieldset = crate::fieldset::Portal::new(ctx, inner.popup.as_ref())?;
+        let boundary =
+            crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let scroll = Scroll::new(ctx, inner.id())?;
@@ -133,7 +134,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         Ok(Box::new(Self {
             inner,
             owner,
-            fieldset,
+            boundary,
             bindings,
             model: None,
             published: false,
@@ -302,7 +303,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     }
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
         self.owner.validate(ctx)?;
-        self.fieldset.prepare(ctx)?;
+        self.boundary.prepare(ctx)?;
         self.layout.prepare(ctx)?;
         if let Some(m) = &self.model {
             if !self.published {

@@ -1,0 +1,311 @@
+{
+  "scope": "4 actual DX12 windows / 12 states; 156 part boxes, actual prepared spacing/font sizes, stable identity and solid surface/border samples; excludes glyph raster/optical sizing, custom portal targets and complete CSS inheritance",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "default",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "73038f6e8ece232ec2970a95e06e40102291ea71628ac1539f178b29fdc51386",
+          "browser_sha256": "b1f19be59cc5f920b6e98b99aeb9758b185a90ace82fc93caa8917876e42d50d"
+        },
+        {
+          "phase": "small",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "90d1814f7e7395946cfaaf436b32fa0d2bec38edec8904a91a47e9f0cc531bb4",
+          "browser_sha256": "33c6903b16a253bb56134861a3e7cbfdbeba18a23e3de1559d02791f09c34b76"
+        },
+        {
+          "phase": "spacing",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "0c5f67469d3cd4da1ccc6f6c429e3369b1a327f17e6e50a95f189a212f0d8a71",
+          "browser_sha256": "b368069f7732283997375e798f6433fc5db821df509e10eadb0fdf92000bb1fb"
+        }
+      ],
+      "native_report_sha256": "a8ff76ea11370fbb9941749c19c744e9510a2794ee808c7a18c5a6a8d021aa6b"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "default",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "88563e5757d5dda51d7ef35c1e4496c0d93fd00fd21fc269b8566ff7bf4a9d91",
+          "browser_sha256": "739f09699266c01901a1cac84878eb859ac73e161cfcb4540af427961abc8963"
+        },
+        {
+          "phase": "small",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "206e45655aa85826e6c8bcf62b3663d1e74988146c6a56b93ebcd04f0aac7910",
+          "browser_sha256": "2d34b9e7655eae7ed7a34ed3efbaa4a4129df1e20ff987580cc256f77bafb537"
+        },
+        {
+          "phase": "spacing",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "53074d6d7e8c1fefa920a138476f7a3ba8f4024d7fb45bc6aac84ad8b1263b7d",
+          "browser_sha256": "3348008723c58e107cea54e94ad2227e8f6ad9ff33f19feb107ccdf6098a359b"
+        }
+      ],
+      "native_report_sha256": "d5398d684ec572aa7958d7a5124d733748dc10cfb0cf868ff8e47d9cb21723e9"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "default",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "5d080658421dedda8eb559d7aa66668eeddef170a2e25ca778f1cc432b090fd9",
+          "browser_sha256": "7b5c627a5089c78af6d4f3fbff4ae1e1995e36b35bda35fbe054c3b38d3069bc"
+        },
+        {
+          "phase": "small",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "cd0d3a1468993cb0c2f3db9f20cf2b4977ce7c1620a52d3231115d2a56a7b804",
+          "browser_sha256": "635eaa0e759ebde2d1883ac406693570b8a077b2a9277887c2570c9c3d28a5a1"
+        },
+        {
+          "phase": "spacing",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "35f49f5b4602486259c7e7d7ad9667e354c6666278e4806f21b957efc464955b",
+          "browser_sha256": "cb3bc346eeaebe618c138a0955a322a9121ca15428d674dffe49a135aa121973"
+        }
+      ],
+      "native_report_sha256": "7176751efb8732228041252fb701d30ac9b697827a9a162e96d2fa795afcc37c"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "default",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "e7b55b2cde6a4144ccd88a6a735a4550a7380e7f00569d13c1acb9e0c7376414",
+          "browser_sha256": "5768829efad4d62e02570955740756b14234f9730207012d80941c0b9880f343"
+        },
+        {
+          "phase": "small",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "c04f322f17d565c38fc727a789ca8f112d926d83b92899a8d7c88af5a4e67146",
+          "browser_sha256": "1a27aa3488bce74df639b0298af00002d61349aad7a85587f25bbd98f27d92d6"
+        },
+        {
+          "phase": "spacing",
+          "boxes": 13,
+          "box_deltas": {
+            "card": 0.0,
+            "header": 0.0,
+            "title": 0.0,
+            "content": 0.0,
+            "portal": 0.0,
+            "floating-title": 0.0,
+            "floating-description": 0.0,
+            "floating-action": 0.0029296875,
+            "floating-footer": 0.0,
+            "inner-card": 0.0,
+            "inner-header": 0.0,
+            "inner-title": 0.0,
+            "inner-footer": 0.0
+          },
+          "solid_samples": 5,
+          "solid_max_channel_delta": 0,
+          "native_sha256": "8fdca8cad3a8bf28ac178ccec6173a342a02628b0fa5a8afe0bceecedf7022db",
+          "browser_sha256": "db4578a21611c6f666ec5688cd34a5de3833ca53c25e9ec0e28befdb54d41836"
+        }
+      ],
+      "native_report_sha256": "c8ef1fd048e4e5a576346fb915df9341337f4b2a4f9456ce5863db26b35d7a86"
+    }
+  ],
+  "states": 12,
+  "boxes": 156
+}

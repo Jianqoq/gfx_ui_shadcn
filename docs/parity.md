@@ -386,22 +386,22 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 30 | 285 |
+| card | in_progress | src/card.rs | 35 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 7 | 33 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
-| combobox | in_progress | src/combobox.rs | 17 | 72 |
+| combobox | in_progress | src/combobox.rs | 18 | 72 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
-| dialog | in_progress | src/dialog.rs | 10 | 21 |
+| dialog | in_progress | src/dialog.rs | 11 | 21 |
 | direction | in_progress | src/direction.rs | 4 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
-| dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
+| dropdown-menu | in_progress | src/dropdown_menu.rs | 6 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
 | field | in_progress | src/field.rs | 13 | 67 |
-| hover-card | in_progress | src/hover_card.rs | 4 | 8 |
+| hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 11 | 59 |
@@ -413,15 +413,15 @@ component to verified parity.
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
-| navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
+| navigation-menu | in_progress | src/navigation_menu.rs | 6 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
-| popover | in_progress | src/popover.rs | 8 | 8 |
+| popover | in_progress | src/popover.rs | 9 | 8 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
-| select | in_progress | src/select.rs | 22 | 188 |
+| select | in_progress | src/select.rs | 23 | 188 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
@@ -436,7 +436,7 @@ component to verified parity.
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
-| tooltip | in_progress | src/tooltip.rs | 10 | 40 |
+| tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
 ## Installed-source browser reference correction

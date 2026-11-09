@@ -1,0 +1,26 @@
+{
+  "native_scenes": 16,
+  "native_states": 160,
+  "native_actions": 64,
+  "native_control_readings": 2240,
+  "source_scenes": 16,
+  "full_matrix_complete": true,
+  "differences": [],
+  "recorded_scope_differences": 0,
+  "reference_sha256": "74809689c80d646be92baaf97eee2ff31111e004e995211a1e426a3d5c8e33f5",
+  "full_component_parity": false,
+  "scope": [
+    "actual Dialog/Popover/HoverCard/Tooltip portal scopes",
+    "nested native FieldSet and first legend",
+    "authored native disability",
+    "logical direction remains inherited",
+    "span/checkbox interaction inside a disabled FieldSet",
+    "actual portal button pointer input"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry",
+    "custom portal containers",
+    "Field/Label pointer-inert groups"
+  ]
+}

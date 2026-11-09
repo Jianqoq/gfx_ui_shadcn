@@ -59,9 +59,12 @@ fn ancestor_queries_skip_their_own_container_and_follow_reparenting() {
         inner.value().set(Some(140));
         sibling.value().set(Some(190));
 
-        let from_root = Reading::<Option<u32>>::new_ancestor(ctx, tree.root.as_ref()).unwrap();
-        let from_inner = Reading::<Option<u32>>::new_ancestor(ctx, tree.left.as_ref()).unwrap();
-        let from_child = Reading::<Option<u32>>::new_ancestor(ctx, tree.child.as_ref()).unwrap();
+        let from_root =
+            Reading::<Option<u32>>::new_source_ancestor(ctx, tree.root.as_ref()).unwrap();
+        let from_inner =
+            Reading::<Option<u32>>::new_source_ancestor(ctx, tree.left.as_ref()).unwrap();
+        let from_child =
+            Reading::<Option<u32>>::new_source_ancestor(ctx, tree.child.as_ref()).unwrap();
         assert_eq!(from_root.value().get_val(), None);
         assert_eq!(from_inner.value().get_val(), Some(260));
         assert_eq!(from_child.value().get_val(), Some(140));
@@ -245,5 +248,50 @@ fn removing_only_a_context_consumer_leaves_other_ancestry_resolution_for_prepara
         survivor.prepare(ctx).unwrap();
         provider.value().set(23);
         assert_eq!(survivor.value().get_val(), 23);
+    });
+}
+
+#[test]
+fn physical_scopes_invalidate_on_portal_lease_changes_without_rebuilding_the_tree() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let outer = Provider::<u32>::new(ctx, tree.root.as_ref()).unwrap();
+        let left = Provider::<u32>::new(ctx, tree.left.as_ref()).unwrap();
+        outer.value().set(9);
+        left.value().set(7);
+        let logical = Reading::<u32>::new(ctx, tree.child.as_ref()).unwrap();
+        let physical = Reading::<u32>::new_source(ctx, tree.child.as_ref()).unwrap();
+        let ancestor = Reading::<u32>::new_source_ancestor(ctx, tree.child.as_ref()).unwrap();
+        assert_eq!(physical.value().get_val(), 7);
+        let topology = ctx.tree.structure_generation();
+        let portal =
+            crate::data::source::Portal::new(ctx, tree.left.as_ref(), tree.child.as_ref()).unwrap();
+        physical.prepare(ctx).unwrap();
+        assert_eq!(ctx.tree.structure_generation(), topology);
+        assert_eq!(logical.value().get_val(), 7);
+        assert_eq!(physical.value().get_val(), 0);
+        assert_eq!(ancestor.value().get_val(), 0);
+        let local = Provider::<u32>::new(ctx, tree.child.as_ref()).unwrap();
+        local.value().set(13);
+        physical.prepare(ctx).unwrap();
+        assert_eq!(physical.value().get_val(), 13);
+        assert_eq!(logical.value().get_val(), 13);
+        assert_eq!(ancestor.value().get_val(), 0);
+        drop(local);
+        physical.prepare(ctx).unwrap();
+        assert_eq!(physical.value().get_val(), 0);
+        assert_eq!(logical.value().get_val(), 7);
+        drop(portal);
+        physical.prepare(ctx).unwrap();
+        assert_eq!(physical.value().get_val(), 7);
+        assert_eq!(ancestor.value().get_val(), 7);
+        ctx.tree
+            .set_children(tree.right.id(), &[tree.child.id()])
+            .unwrap();
+        physical.prepare(ctx).unwrap();
+        assert_eq!(physical.value().get_val(), 9);
+        assert_eq!(logical.value().get_val(), 9);
+        left.value().set(99);
+        assert_eq!(physical.value().get_val(), 9);
     });
 }

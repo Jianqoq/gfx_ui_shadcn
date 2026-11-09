@@ -1,4 +1,4 @@
-//! Card-specific selectors use source attributes and the real retained layout ancestry.
+//! Card selectors follow physical source ancestry; logical ownership can cross Portals.
 use super::{CardProps, CardSize, CardSpacing, container::HeaderContainer};
 use crate::{
     data::{Attributes, Provider, Reading},
@@ -95,11 +95,10 @@ impl PartFamily for Family {
         let mut image_cards = HashSet::new();
 
         for (&id, entry) in live {
-            let node = ctx.tree.node(id)?;
             let mut nearest = None;
             let mut small = false;
-            for ancestor in node.ancestors().skip(1) {
-                if let Some(&(spacing, ancestor_small)) = cards.get(&ancestor.id()) {
+            for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
+                if let Some(&(spacing, ancestor_small)) = cards.get(&ancestor) {
                     nearest = nearest.or(spacing);
                     small |= ancestor_small;
                 }
@@ -122,8 +121,8 @@ impl PartFamily for Family {
         // including caller-authored hosts and hidden elements. A renamed part keeps its skin.
         let slots = ["card-action", "card-description", "card-footer"];
         for (id, slot) in data.matching_values(ctx, "slot", &slots) {
-            for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                let Some(parent) = live.get(&ancestor.id()) else {
+            for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
+                let Some(parent) = live.get(&ancestor) else {
                     continue;
                 };
                 let f = facts.get_mut(&parent.id).unwrap();

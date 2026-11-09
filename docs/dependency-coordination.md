@@ -701,3 +701,40 @@ The source/default Windows 1x focus subset is proven; custom-border/arbitrary-DP
 Tooltip/font/raster acceptance remain open. Formal status stays 5/64. Preserve the App's accepted
 graph and HOLD until its owner explicitly accepts a verified candidate; this change edits no App
 manifest or version lock.
+
+
+## Physical Portal source ancestry candidate
+
+This candidate builds from component 8b9d13e1181701142c66c74bdf4ceb1c7ed3c543
+with unchanged renderer d5d5e34f987a277be3454ed89c5f38a661f615ba. Tileink remains
+2ac9c89fe567dac12d4af5af441e117eb5fa7a1e and Motion remains
+ed9807a0d35ecf6eb7270b73649fed67b7fce72f. Taffy/Cosmic Text remain official;
+no SDK source, App manifest or App lock is changed by this checkpoint.
+
+All seven actual Portal surface implementations now share physical source/native
+boundaries. Card spacing, small-title and descendant-slot selectors, named Header
+container queries and CSS inline direction stop at that boundary. Logical React-style
+contexts remain logical. Failed-first regressions also fix omitted native FieldSet
+resets in Combobox, the shared menu surface and NavigationMenu. No public API is
+removed and no per-frame layout/tree rebuilding is introduced.
+
+Final validation passes 1,394 Release tests/132 suites (five original ignores),
+the actual copied-source consumer compile/run, docs, fmt and strict workspace
+all-target Release Clippy. Fifty-eight evidence and eight reference-integrity tests
+pass. Twenty actual native windows cover 12 new Card states/156 boxes plus the prior
+160 FieldSet states/64 trusted actions/2,240 readings. The Card box maximum is
+0.0029296875px; all 60 solid paint probes match exactly. The frozen
+[proof](screenshots/card-portal-native.json) binds final executables, input snapshots,
+terminal receipts and archived captures.
+
+Formal completion remains 5/64. Complete CSS/text/body inheritance across Portals,
+other families' structural selectors, custom target containers and the separate
+font optical/raster/DPR gates remain open. Complete port acceptance and legacy
+retirement are still required.
+
+The App's latest accepted publication is main 0c621b0ae1eaf5607e289c1d260efb4decd64a67,
+with 639 UI Release checks and 70 Host checks reported by its owner. Its accepted
+component e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer
+341566696f8be1f6d8e354cc4f073154df2b6bc6, Tileink
+1fb6f7602bc99d5a19dfec421b19e56c532a059b and Motion ed9807a0 remain unchanged.
+Continue HOLD until the App owner explicitly accepts a verified revision pair.

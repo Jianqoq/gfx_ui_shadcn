@@ -60,10 +60,13 @@ pub fn use_card_header_inline_size(
     ctx: &mut BuildContext,
     owner: &impl Widget,
 ) -> gfx_ui::errors::Result<CardHeaderInlineSize> {
-    let reading = scoped::Reading::<InlineSize>::new_ancestor(ctx, owner)?;
+    let reading = scoped::Reading::<InlineSize>::new_source_ancestor(ctx, owner)?;
     let source = reading.value();
     let width = DerivedCell::computed_eq([source.dependency()], move || {
         source.get_val().0.map(f32::from_bits)
     });
     Ok(CardHeaderInlineSize { reading, width })
 }
+
+#[cfg(test)]
+mod tests;

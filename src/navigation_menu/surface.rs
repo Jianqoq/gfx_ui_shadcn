@@ -93,6 +93,7 @@ pub struct NavigationMenuPositioner {
     #[widget_trace]
     inner: Box<PositionerView>,
     bindings: Bindings,
+    boundary: crate::portal_boundary::Boundary,
     position: StateCell<Position>,
     flow: StateCell<Direction>,
     direction: StateCell<Direction>,
@@ -119,6 +120,11 @@ type Projection = Rc<dyn Fn(&mut SceneCtx, Option<bool>) -> anyhow::Result<()>>;
 impl NavigationMenuPositioner {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = PositionerView::build(ctx)?;
+        let boundary = crate::portal_boundary::Boundary::new(
+            ctx,
+            inner.root.as_ref(),
+            inner.carrier.as_ref(),
+        )?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         inner
@@ -161,6 +167,7 @@ impl NavigationMenuPositioner {
         Ok(Box::new(Self {
             inner,
             bindings,
+            boundary,
             position: StateCell::new(Position::default()),
             flow: StateCell::new(Direction::Ltr),
             direction: StateCell::new(Direction::Ltr),
@@ -409,6 +416,7 @@ impl NavigationMenuPositioner {
     }
 
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.boundary.prepare(ctx)?;
         if let Some(viewport) = ctx.viewport_size() {
             self.viewport.set_if_changed(viewport);
         }

@@ -672,7 +672,12 @@
         "examples/card_alignment.rs",
         "examples/card_form.rs",
         "tests/root_text_overrides.rs",
-        "examples/text_style.rs"
+        "examples/text_style.rs",
+        "tests/card_portal_composition.rs",
+        "tests/card_portal_css_scope.rs",
+        "tests/portal_css_boundaries.rs",
+        "src/card/container/tests.rs",
+        "src/data/source/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -1194,7 +1199,8 @@
         "src/combobox/trigger/tests.rs",
         "src/combobox/model/query.rs",
         "src/data/tests.rs",
-        "src/input_group_context/tests.rs"
+        "src/input_group_context/tests.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-combobox-nova-light-selected.png",
@@ -1443,7 +1449,8 @@
         "examples/dialogs/scenario.rs",
         "examples/dialogs/scroll.rs",
         "reference/capture-dialog-scroll.mjs",
-        "reference/compare-dialog-scroll.mjs"
+        "reference/compare-dialog-scroll.mjs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
@@ -1604,7 +1611,8 @@
         "src/dropdown_menu/model.rs",
         "examples/dropdown_menu/capture.rs",
         "tools/compare_dropdown_menu.py",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-dropdown-menu-nova-light-submenu-key.png",
@@ -1782,7 +1790,8 @@
         "tests/hover_card.rs",
         "src/dialog/hover/controller/tests.rs",
         "src/anchored/tests.rs",
-        "src/anchored_view/inputs.rs"
+        "src/anchored_view/inputs.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-hover-cards-nova-light-default.png",
@@ -2596,7 +2605,8 @@
         "examples/navigation_menu/capture.rs",
         "reference/capture-navigation-menu.mjs",
         "tools/compare_navigation_menu.py",
-        "src/hover_corridor.rs"
+        "src/hover_corridor.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-navigation-menu-nova-light-keyboard-open.png",
@@ -2672,7 +2682,8 @@
         "src/dialog/hover/controller/tests.rs",
         "src/hover_corridor.rs",
         "examples/popovers/hover.rs",
-        "tools/compare_popover_hover.py"
+        "tools/compare_popover_hover.py",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-popovers-nova-light.png",
@@ -3416,7 +3427,8 @@
         "src/select/model/tests/geometry.rs",
         "tests/select/semantics.rs",
         "src/select/form.rs",
-        "tests/select/form.rs"
+        "tests/select/form.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",
@@ -4242,7 +4254,8 @@
         "src/dialog/passive.rs",
         "src/dialog/dismiss.rs",
         "src/scoped/tests.rs",
-        "src/anchored_view/inputs.rs"
+        "src/anchored_view/inputs.rs",
+        "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-tooltips-nova-light-ltr-ltr.png",

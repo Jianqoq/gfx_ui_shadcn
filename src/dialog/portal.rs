@@ -32,11 +32,15 @@ pub struct DialogPortalView<W: Widget + StyleExt + 'static> {
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
-    fieldset: Option<crate::fieldset::Portal>,
+    boundary: Option<crate::portal_boundary::Boundary>,
 }
 impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.fieldset = Some(crate::fieldset::Portal::new(ctx, self.surface.as_ref())?);
+        self.boundary = Some(crate::portal_boundary::Boundary::new(
+            ctx,
+            self.root.as_ref(),
+            self.surface.as_ref(),
+        )?);
         self.bindings.attach(ctx, self.id())?;
         self.root
             .color(Color::TRANSPARENT)
@@ -70,7 +74,7 @@ impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.fieldset.as_ref().unwrap().prepare(ctx)
+        self.boundary.as_ref().unwrap().prepare(ctx)
     }
     fn configure_viewport(&mut self, source: Option<&StateCell<(f32, f32)>>) {
         self.bindings.clear();

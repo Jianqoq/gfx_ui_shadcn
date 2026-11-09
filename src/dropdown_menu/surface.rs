@@ -155,6 +155,7 @@ pub struct DropdownMenuContent<C: Widget + StyleExt + 'static = DynChildren> {
     #[widget_trace]
     inner: Box<Surface<C>>,
     layout: AnchoredLayout,
+    boundary: crate::portal_boundary::Boundary,
     scroll: Rc<Scroll>,
     max_height: StateCell<LengthPercentageAuto>,
     fit: Option<Fit>,
@@ -168,6 +169,8 @@ pub type DropdownMenuSubContent<C = DynChildren> = DropdownMenuContent<C>;
 impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
     fn build_content(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = Surface::<C>::build(ctx)?;
+        let boundary =
+            crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
         let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
         let scroll = Rc::new(Scroll::default());
         let max_height = StateCell::new(LengthPercentageAuto::auto());
@@ -226,6 +229,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         Ok(Box::new(Self {
             inner,
             layout,
+            boundary,
             scroll,
             max_height,
             fit: None,
@@ -247,6 +251,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         self.layout.accepted.clone()
     }
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.boundary.prepare(ctx)?;
         self.layout.prepare(ctx)?;
         self.inner.before_compute_layout(ctx, visible)
     }

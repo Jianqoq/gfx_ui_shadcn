@@ -87,3 +87,15 @@ type-alias cleanup and invariant-only test rename were retested with the six new
 portal regressions and eight Field layout tests. Existing Nova/light and Vega/dark
 modal, nonmodal and AlertDialog native scenarios also pass; their exact binaries
 are retained in [the dialog regression record](screenshots/portal-dialog-regression.json).
+
+
+## Shared source/native boundary
+
+The Card/Portal review replaces the original FieldSet-only adapter with one
+physical boundary shared by all actual Portal surface implementations. Combobox,
+the shared DropdownMenu/ContextMenu/Menubar surface and NavigationMenu had separate
+implementations that omitted the native reset. Their failed-first public-constructor
+regressions reproduce both inherited CSS RTL and disabled native Inputs. These
+surfaces now use the same source projection and native reset, preserving logical
+DirectionProvider context. [Card Portal scopes](card-portals.md) records the
+algorithm, lifetime/cache invariants and limits; NativeSelect remains separate.

@@ -1,5 +1,6 @@
 //! Native data-* attributes for structural selectors, independent of paint visibility and semantics.
 mod presence;
+pub(crate) mod source;
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -91,6 +92,19 @@ impl Index {
         host
     }
 
+    fn boundary(&self, id: ElementId) -> source::Boundary {
+        let entries = self.entries.borrow();
+        entries
+            .get(&id)
+            .into_iter()
+            .flat_map(|owners| owners.values())
+            .filter_map(Weak::upgrade)
+            .filter(|entry| entry.alive.get())
+            .map(|entry| entry.boundary.get())
+            .find(|boundary| *boundary != source::Boundary::None)
+            .unwrap_or_default()
+    }
+
     fn presence_changed(&self) {
         self.presence_revision
             .set(self.presence_revision.get().wrapping_add(1));
@@ -112,6 +126,7 @@ struct Entry {
     values: RefCell<Attributes>,
     present: Cell<Option<bool>>,
     children_host: Cell<bool>,
+    boundary: Cell<source::Boundary>,
     source: RefCell<Option<State<Attributes>>>,
     index: Weak<Index>,
     bindings: Bindings,
@@ -166,7 +181,7 @@ impl Entry {
                 }
             }
             drop(entries);
-            if self.present.get().is_some() {
+            if self.present.get().is_some() || self.boundary.get() != source::Boundary::None {
                 index.presence_changed();
             } else {
                 index.changed();
@@ -208,6 +223,7 @@ impl Provider {
             values: RefCell::default(),
             present: Cell::new(None),
             children_host: Cell::new(false),
+            boundary: Cell::new(source::Boundary::None),
             source: RefCell::default(),
             index: reading.0,
             bindings: Bindings::default(),
@@ -273,12 +289,9 @@ impl Reading {
         else {
             return Ok(None);
         };
-        Ok(ctx
-            .tree
-            .node(id)?
-            .ancestors()
+        Ok(self
+            .source_ancestors(ctx, id)?
             .skip(1)
-            .map(|ancestor| ancestor.id())
             .find(|&ancestor| !index.is_assembly_host(ancestor)))
     }
 
@@ -300,7 +313,7 @@ impl Reading {
         pending.reverse();
         let mut edges = None;
         while let Some(id) = pending.pop() {
-            if !index.mounted(ctx, id) {
+            if !index.mounted(ctx, id) || index.boundary(id) != source::Boundary::None {
                 continue;
             }
             if index.is_assembly_host(id) {

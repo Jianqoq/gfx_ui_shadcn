@@ -1,0 +1,1175 @@
+{
+  "actions": [
+    {
+      "action": "span",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 1,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "action": "checkbox-pointer",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": true,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 1,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "action": "checkbox-space",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 1,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "action": "portal",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 1,
+        "span": 1,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    }
+  ],
+  "capture_completed": true,
+  "frame": "docs/screenshots/card-portal-native-portal-fieldset-vega-dark-dialog.png",
+  "full_component_parity": false,
+  "mode": "dark",
+  "name": "dialog",
+  "phases": [
+    {
+      "op": "initial",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "host-enabled",
+      "state": {
+        "checkboxInputDisabled": false,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": false,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "local-disabled",
+      "state": {
+        "checkboxInputDisabled": false,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": false,
+          "local": true,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "own-disabled",
+      "state": {
+        "checkboxInputDisabled": false,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "legend-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "legend-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "plain-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "plain-input",
+            "nativeDisabled": true
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": false,
+          "local": true,
+          "own": true
+        }
+      }
+    },
+    {
+      "op": "host-disabled",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "legend-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "legend-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "plain-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "plain-input",
+            "nativeDisabled": true
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": true,
+          "own": true
+        }
+      }
+    },
+    {
+      "op": "own-enabled",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": true,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "direction-ltr",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "body-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "ltr",
+          "legend": "ltr",
+          "outside": "ltr",
+          "plain": "ltr"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "ltr",
+          "host": true,
+          "local": true,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "local-enabled",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "ltr",
+          "legend": "ltr",
+          "outside": "ltr",
+          "plain": "ltr"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "ltr",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "direction-rtl",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    },
+    {
+      "op": "restored",
+      "state": {
+        "checkboxInputDisabled": true,
+        "checked": false,
+        "controls": [
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "body-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "legend-input",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-button",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-checkbox",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": true,
+            "focusable": false,
+            "name": "outside-input",
+            "nativeDisabled": true
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "outside-span",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-button",
+            "nativeDisabled": false
+          },
+          {
+            "disabled": false,
+            "focusable": true,
+            "name": "plain-input",
+            "nativeDisabled": false
+          }
+        ],
+        "directions": {
+          "body": "rtl",
+          "legend": "rtl",
+          "outside": "rtl",
+          "plain": "rtl"
+        },
+        "portal": 0,
+        "span": 0,
+        "state": {
+          "direction": "rtl",
+          "host": true,
+          "local": false,
+          "own": false
+        }
+      }
+    }
+  ],
+  "reference_sha256": "74809689c80d646be92baaf97eee2ff31111e004e995211a1e426a3d5c8e33f5",
+  "style": "vega"
+}
