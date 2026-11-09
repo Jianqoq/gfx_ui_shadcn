@@ -1,0 +1,121 @@
+{
+  "phases": [
+    {
+      "hits": [
+        {
+          "pixel": [
+            245,
+            158,
+            11
+          ],
+          "point": {
+            "x": 40.0,
+            "y": 40
+          },
+          "slot": "progress-indicator"
+        },
+        {
+          "pixel": [
+            22,
+            163,
+            74
+          ],
+          "point": {
+            "x": 240.0,
+            "y": 40
+          },
+          "slot": "progress-track"
+        }
+      ],
+      "phase": 0
+    },
+    {
+      "hits": [
+        {
+          "pixel": [
+            37,
+            99,
+            235
+          ],
+          "point": {
+            "x": 40.0,
+            "y": 40
+          },
+          "slot": "progress-label"
+        },
+        {
+          "pixel": [
+            37,
+            99,
+            235
+          ],
+          "point": {
+            "x": 240.0,
+            "y": 40
+          },
+          "slot": "progress-label"
+        }
+      ],
+      "phase": 1
+    },
+    {
+      "hits": [
+        {
+          "pixel": [
+            245,
+            158,
+            11
+          ],
+          "point": {
+            "x": 40.0,
+            "y": 40
+          },
+          "slot": "progress-indicator"
+        },
+        {
+          "pixel": [
+            22,
+            163,
+            74
+          ],
+          "point": {
+            "x": 240.0,
+            "y": 40
+          },
+          "slot": "progress-track"
+        }
+      ],
+      "phase": 2
+    },
+    {
+      "hits": [
+        {
+          "pixel": [
+            37,
+            99,
+            235
+          ],
+          "point": {
+            "x": 40.0,
+            "y": 40
+          },
+          "slot": "progress-label"
+        },
+        {
+          "pixel": [
+            37,
+            99,
+            235
+          ],
+          "point": {
+            "x": 240.0,
+            "y": 40
+          },
+          "slot": "progress-label"
+        }
+      ],
+      "phase": 3
+    }
+  ],
+  "profile": "vega-dark"
+}

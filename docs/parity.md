@@ -416,7 +416,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
-| progress | in_progress | src/progress.rs | 95 | 368 |
+| progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -427,7 +427,7 @@ component to verified parity.
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 7 | 0 |
-| sonner | in_progress | src/sonner.rs | 5 | 9 |
+| sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | in_progress | src/switch.rs | 5 | 33 |
 | table | in_progress | src/table.rs | 3 | 8 |

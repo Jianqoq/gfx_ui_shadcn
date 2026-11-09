@@ -1,0 +1,843 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/generated/components/progress.tsx": "3d949dd430a2e69519c9aa66f40ea671270d7ef8635bc75c3f9ce100f6794c6c",
+    "reference/generated/nova/progress.tsx": "3f0a6cd19323ede38d0e4658298273debc21b62e4c34489d7abd3888646567f8",
+    "reference/generated/vega/progress.tsx": "0821df0a4f31af43e9923b869a4a529a7df403ab3e5fc060699a8cd234f000e9",
+    "reference/progress-overlap.tsx": "9af3e8d730cc82e0bd59c2d8e3078fbac124544eb34e642a7217d86adbd4471c",
+    "reference/progress-overlap.html": "6f519d3178d861dd35d05c8b7229fd132d4af1cae2456c37dc10bd4854f80b11",
+    "reference/capture-progress-overlap.mjs": "fd37bd63bcdfb3195aa090a9b80dc09decde48b0ef11148417fd5af5916732d5"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": 0,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": 0,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": 0,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": 0,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-indicator"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-track"
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "children": [
+            "progress-label",
+            "progress-value",
+            "progress-track"
+          ],
+          "boxes": {
+            "progress": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-label": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-track": {
+              "x": 20,
+              "y": 20,
+              "width": 300,
+              "height": 40
+            },
+            "progress-indicator": {
+              "x": 20,
+              "y": 20,
+              "width": 150,
+              "height": 40
+            }
+          },
+          "hits": [
+            {
+              "point": {
+                "x": 40,
+                "y": 40
+              },
+              "slot": "progress-label"
+            },
+            {
+              "point": {
+                "x": 240,
+                "y": 40
+              },
+              "slot": "progress-label"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

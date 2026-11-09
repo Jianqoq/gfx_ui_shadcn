@@ -508,3 +508,22 @@ The independent codex/progress-integration branch merges 16fb9cd with 66205215 a
 combined fc3fdf62 renderer, Tileink 3691b054 and Motion ed9807a0. Full tests and sixteen actual
 native windows pass; detailed measurements and immutable source identities are recorded in
 [the combined candidate report](progress-integration.md). Existing App adoption remains HOLD.
+
+## Root-alias order and Sonner integration candidate — 2026-11-08
+
+This candidate combines the Progress/locale baseline eb004193 with published Sonner e4d99ec9.
+It pins renderer ad2421602bdffedea2c48f9020eeb24ad60aebda and Tileink
+2ac9c89fe567dac12d4af5af441e117eb5fa7a1e. Generated transparent root aliases share one native
+sibling paint/reverse-hit order. Persistent overlay comparison includes previous output damage;
+local redraw and unchanged zero-damage fast paths are verified. No component-specific Track
+priority, forced full redraw, extra animation sampler, Taffy fork or Cosmic Text fork is added.
+
+The final Git graph passes 1,327 component/CLI Release tests, the source-installed consumer,
+53 tool tests and thirty native windows. It preserves Sonner custom-width/stack transforms and
+modal-branch input/semantics. Full results and remaining gates are in
+[Progress overlap](progress-overlap.md). Five of the 64 components remain fully verified.
+
+The App's reported baseline is main 16b221fe269a3bbf7dff46ad2c023e4f4c6820ff with component
+e4d99ec9, renderer 34156669 and Tileink 1fb6f760. Its UI/host Release counts are 598/66 with
+38 native DX12 checks. This candidate does not update that graph; adoption remains HOLD until
+the App accepts and verifies an immutable matching pair.

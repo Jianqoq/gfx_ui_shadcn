@@ -120,7 +120,9 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<SonnerViewport>> 
         .accessible_name("Notifications altKey+T")
         .automation_id("sonner-viewport");
     inner.set_pointer_events(PointerEvents::None);
+    // The notification portal is a global branch, not modal background content.
     let interaction = inner.interaction_handle();
+    interaction.set_modal_branch(true);
     interaction.set_focus_target(true);
     interaction.set_tab_stop(false);
     interaction.set_tab_capture(true);

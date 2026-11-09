@@ -1,0 +1,4 @@
+idle: true
+roots: 1
+nodes: 1
+- node=4294967298 role=Dialog orientation=None automation_id=Some("modal") name=Some("Chart settings") value=Some(Text("{\"copies\":0,\"toasts\":1}")) value_text=None numeric_range=None bounds=(0, 0, 820, 560) enabled=true focused=false invokable=false clickable=false checked=None pressed=None selected=None expanded=None expandable=false active_descendant=None item_count=None index_scrollable=false clips_children=false modal=false controls=[] labelled_by=[] described_by=[] error_message=None read_only=None required=None multiline=None has_popup=None multiselectable=None

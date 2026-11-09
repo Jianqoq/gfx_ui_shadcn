@@ -1,0 +1,870 @@
+[
+  {
+    "phase": "single",
+    "focus": null,
+    "rows": {
+      "save": {
+        "bounds": {
+          "x": 440,
+          "y": 462.3125,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 479.3125,
+            "width": 132.6875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 500.8125,
+            "width": 132.6875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 491.15625,
+            "width": 16,
+            "height": 16
+          },
+          "action": {
+            "x": 733.15625,
+            "y": 487.15625,
+            "width": 45.84375,
+            "height": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "collapsed",
+    "focus": null,
+    "rows": {
+      "error": {
+        "bounds": {
+          "x": 440,
+          "y": 462.3125,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 479.3125,
+            "width": 119.875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 500.8125,
+            "width": 119.875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 491.15625,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 456.3125,
+            "width": 20,
+            "height": 20
+          }
+        }
+      },
+      "warning": {
+        "bounds": {
+          "x": 448.9000244140625,
+          "y": 450.1546936035156,
+          "width": 338.199951171875,
+          "height": 70.00314331054688
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 486.9000244140625,
+            "y": 466.3046875,
+            "width": 167.4671630859375,
+            "height": 18.524993896484375
+          },
+          "description": {
+            "x": 486.9000244140625,
+            "y": 486.7297058105469,
+            "width": 167.4671630859375,
+            "height": 17.278106689453125
+          },
+          "icon": {
+            "x": 462.20001220703125,
+            "y": 477.5562438964844,
+            "width": 15.20001220703125,
+            "height": 15.20001220703125
+          },
+          "close": {
+            "x": 443.20001220703125,
+            "y": 444.4547119140625,
+            "width": 19,
+            "height": 19
+          },
+          "cancel": {
+            "x": 721.6687622070312,
+            "y": 473.7562561035156,
+            "width": 49.28125,
+            "height": 22.79998779296875
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 457.79998779296875,
+          "y": 437.99688720703125,
+          "width": 320.4000244140625,
+          "height": 66.3187255859375
+        },
+        "visible": false,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 493.79998779296875,
+            "y": 453.296875,
+            "width": 119.41876220703125,
+            "height": 17.54998779296875
+          },
+          "description": {
+            "x": 493.79998779296875,
+            "y": 472.6468811035156,
+            "width": 119.41876220703125,
+            "height": 16.368743896484375
+          },
+          "icon": {
+            "x": 470.3999938964844,
+            "y": 463.95623779296875,
+            "width": 14.399993896484375,
+            "height": 14.4000244140625
+          },
+          "action": {
+            "x": 721.640625,
+            "y": 460.35626220703125,
+            "width": 41.2593994140625,
+            "height": 21.5999755859375
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "expanded",
+    "focus": null,
+    "rows": {
+      "error": {
+        "bounds": {
+          "x": 440,
+          "y": 462.3125,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 479.3125,
+            "width": 119.875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 500.8125,
+            "width": 119.875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 491.15625,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 456.3125,
+            "width": 20,
+            "height": 20
+          }
+        }
+      },
+      "warning": {
+        "bounds": {
+          "x": 440,
+          "y": 374.625,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 391.625,
+            "width": 176.28125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 413.125,
+            "width": 176.28125,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 403.46875,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 368.625,
+            "width": 20,
+            "height": 20
+          },
+          "cancel": {
+            "x": 727.125,
+            "y": 399.46875,
+            "width": 51.875,
+            "height": 24
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 440,
+          "y": 286.9375,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": false,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 303.9375,
+            "width": 132.6875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 325.4375,
+            "width": 132.6875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 315.78125,
+            "width": 16,
+            "height": 16
+          },
+          "action": {
+            "x": 733.15625,
+            "y": 311.78125,
+            "width": 45.84375,
+            "height": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "updated",
+    "focus": null,
+    "rows": {
+      "error": {
+        "bounds": {
+          "x": 440,
+          "y": 462.3125,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 479.3125,
+            "width": 119.875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 500.8125,
+            "width": 119.875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 491.15625,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 456.3125,
+            "width": 20,
+            "height": 20
+          }
+        }
+      },
+      "warning": {
+        "bounds": {
+          "x": 440,
+          "y": 338.25,
+          "width": 356,
+          "height": 110.0625
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 355.25,
+            "width": 241.125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 376.75,
+            "width": 241.125,
+            "height": 54.5625
+          },
+          "icon": {
+            "x": 454,
+            "y": 385.28125,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 332.25,
+            "width": 20,
+            "height": 20
+          },
+          "cancel": {
+            "x": 727.125,
+            "y": 381.28125,
+            "width": 51.875,
+            "height": 24
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 440,
+          "y": 250.5625,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": false,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 267.5625,
+            "width": 132.6875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 289.0625,
+            "width": 132.6875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 279.40625,
+            "width": 16,
+            "height": 16
+          },
+          "action": {
+            "x": 733.15625,
+            "y": 275.40625,
+            "width": 45.84375,
+            "height": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "promoted",
+    "focus": "outside",
+    "rows": {
+      "warning": {
+        "bounds": {
+          "x": 440,
+          "y": 425.9375,
+          "width": 356,
+          "height": 110.0625
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 442.9375,
+            "width": 241.125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 464.4375,
+            "width": 241.125,
+            "height": 54.5625
+          },
+          "icon": {
+            "x": 454,
+            "y": 472.96875,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 419.9375,
+            "width": 20,
+            "height": 20
+          },
+          "cancel": {
+            "x": 727.125,
+            "y": 468.96875,
+            "width": 51.875,
+            "height": 24
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 448.9000244140625,
+          "y": 414.6890563964844,
+          "width": 338.199951171875,
+          "height": 104.55935668945312
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 486.9000244140625,
+            "y": 448.1171875,
+            "width": 126.0531005859375,
+            "height": 18.524993896484375
+          },
+          "description": {
+            "x": 486.9000244140625,
+            "y": 468.54217529296875,
+            "width": 126.0531005859375,
+            "height": 17.27813720703125
+          },
+          "icon": {
+            "x": 462.20001220703125,
+            "y": 459.3687438964844,
+            "width": 15.20001220703125,
+            "height": 15.20001220703125
+          },
+          "action": {
+            "x": 727.3984375,
+            "y": 455.5687561035156,
+            "width": 43.55157470703125,
+            "height": 22.79998779296875
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "keyboard",
+    "focus": "viewport",
+    "rows": {
+      "warning": {
+        "bounds": {
+          "x": 440,
+          "y": 425.9375,
+          "width": 356,
+          "height": 110.0625
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 442.9375,
+            "width": 241.125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 464.4375,
+            "width": 241.125,
+            "height": 54.5625
+          },
+          "icon": {
+            "x": 454,
+            "y": 472.96875,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 419.9375,
+            "width": 20,
+            "height": 20
+          },
+          "cancel": {
+            "x": 727.125,
+            "y": 468.96875,
+            "width": 51.875,
+            "height": 24
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 440,
+          "y": 338.25,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": true,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 355.25,
+            "width": 132.6875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 376.75,
+            "width": 132.6875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 454,
+            "y": 367.09375,
+            "width": 16,
+            "height": 16
+          },
+          "action": {
+            "x": 733.15625,
+            "y": 363.09375,
+            "width": 45.84375,
+            "height": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "escape",
+    "focus": "viewport",
+    "rows": {
+      "warning": {
+        "bounds": {
+          "x": 440,
+          "y": 425.9375,
+          "width": 356,
+          "height": 110.0625
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 480,
+            "y": 442.9375,
+            "width": 241.125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 480,
+            "y": 464.4375,
+            "width": 241.125,
+            "height": 54.5625
+          },
+          "icon": {
+            "x": 454,
+            "y": 472.96875,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 434,
+            "y": 419.9375,
+            "width": 20,
+            "height": 20
+          },
+          "cancel": {
+            "x": 727.125,
+            "y": 468.96875,
+            "width": 51.875,
+            "height": 24
+          }
+        }
+      },
+      "save": {
+        "bounds": {
+          "x": 448.9000244140625,
+          "y": 414.6890563964844,
+          "width": 338.199951171875,
+          "height": 104.55935668945312
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "oklch(1 0 0)",
+        "foreground": "oklch(0.145 0 0)",
+        "border": "oklch(0.922 0 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 486.9000244140625,
+            "y": 448.1171875,
+            "width": 126.0531005859375,
+            "height": 18.524993896484375
+          },
+          "description": {
+            "x": 486.9000244140625,
+            "y": 468.54217529296875,
+            "width": 126.0531005859375,
+            "height": 17.27813720703125
+          },
+          "icon": {
+            "x": 462.20001220703125,
+            "y": 459.3687438964844,
+            "width": 15.20001220703125,
+            "height": 15.20001220703125
+          },
+          "action": {
+            "x": 727.3984375,
+            "y": 455.5687561035156,
+            "width": 43.55157470703125,
+            "height": 22.79998779296875
+          }
+        }
+      }
+    }
+  },
+  {
+    "phase": "empty",
+    "focus": null,
+    "rows": {}
+  },
+  {
+    "phase": "placement",
+    "focus": null,
+    "rows": {
+      "right": {
+        "bounds": {
+          "x": 440,
+          "y": 462.3125,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "rgb(236, 253, 243)",
+        "foreground": "rgb(0, 138, 46)",
+        "border": "rgb(191, 252, 217)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 656.03125,
+            "y": 479.3125,
+            "width": 99.96875,
+            "height": 19.5
+          },
+          "description": {
+            "x": 656.03125,
+            "y": 500.8125,
+            "width": 99.96875,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 766,
+            "y": 491.15625,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 782,
+            "y": 456.3125,
+            "width": 20,
+            "height": 20
+          }
+        }
+      },
+      "center": {
+        "bounds": {
+          "x": 232,
+          "y": 24,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "rgb(255, 240, 240)",
+        "foreground": "rgb(230, 0, 0)",
+        "border": "rgb(255, 224, 225)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 451.75,
+            "y": 41,
+            "width": 96.25,
+            "height": 19.5
+          },
+          "description": {
+            "x": 451.75,
+            "y": 62.5,
+            "width": 96.25,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 558,
+            "y": 52.84375,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 574,
+            "y": 18,
+            "width": 20,
+            "height": 20
+          }
+        }
+      },
+      "left": {
+        "bounds": {
+          "x": 24,
+          "y": 24,
+          "width": 356,
+          "height": 73.6875
+        },
+        "visible": true,
+        "expanded": false,
+        "radius": "10px",
+        "background": "rgb(240, 248, 255)",
+        "foreground": "rgb(9, 115, 220)",
+        "border": "rgb(221, 231, 253)",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "parts": {
+          "title": {
+            "x": 218.6875,
+            "y": 41,
+            "width": 121.3125,
+            "height": 19.5
+          },
+          "description": {
+            "x": 218.6875,
+            "y": 62.5,
+            "width": 121.3125,
+            "height": 18.1875
+          },
+          "icon": {
+            "x": 350,
+            "y": 52.84375,
+            "width": 16,
+            "height": 16
+          },
+          "close": {
+            "x": 366,
+            "y": 18,
+            "width": 20,
+            "height": 20
+          }
+        }
+      }
+    }
+  }
+]
