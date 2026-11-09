@@ -1,0 +1,64 @@
+{
+    "scope":  "Windows UIA from only the newly spawned native example; actual speech is not measured",
+    "style":  "nova",
+    "mode":  "light",
+    "case":  "label-and-reference",
+    "native_executable_sha256":  "094d3019a6d39a7e13767b4ad66d6906e25eb3b0b387893ef6d86cdfd041cdb3",
+    "full_component_parity":  false,
+    "nodes":  [
+                  {
+                      "id":  "scene",
+                      "role":  "ControlType.Group",
+                      "name":  "",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "label-a",
+                      "role":  "ControlType.Group",
+                      "name":  "Trade risk",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "label-b",
+                      "role":  "ControlType.Group",
+                      "name":  "Allocation",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "desc-a",
+                      "role":  "ControlType.Group",
+                      "name":  "Choose allocation.",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "desc-b",
+                      "role":  "ControlType.Group",
+                      "name":  "Percent of account.",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "slider",
+                      "role":  "ControlType.Group",
+                      "name":  "Group fallback",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "",
+                      "role":  "ControlType.Slider",
+                      "name":  "Allocation",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "",
+                      "role":  "ControlType.Slider",
+                      "name":  "Allocation",
+                      "help":  ""
+                  },
+                  {
+                      "id":  "status",
+                      "role":  "ControlType.Group",
+                      "name":  "",
+                      "help":  ""
+                  }
+              ]
+}

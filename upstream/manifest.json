@@ -3869,7 +3869,8 @@
         "src/slider/value_text/tests.rs",
         "src/number_format/format/tests.rs",
         "tests/slider_format.rs",
-        "tests/slider_alignment.rs"
+        "tests/slider_alignment.rs",
+        "tests/slider_accessibility.rs"
       ],
       "visual_captures": [
         "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",
@@ -3879,7 +3880,11 @@
         "docs/screenshots/slider-alignment/native-slider-alignment-nova-light-center-range-initial.png",
         "docs/screenshots/slider-alignment/native-slider-alignment-vega-dark-center-vertical-initial.png",
         "docs/screenshots/slider-alignment/native-slider-alignment-nova-dark-edge-center-loop-center.png",
-        "docs/screenshots/slider-alignment/native-slider-alignment-vega-light-pointer-direct-drag-edge.png"
+        "docs/screenshots/slider-alignment/native-slider-alignment-vega-light-pointer-direct-drag-edge.png",
+        "docs/screenshots/slider-accessibility/native-slider-accessibility-nova-light-referenced-label-initial.png",
+        "docs/screenshots/slider-accessibility/native-slider-accessibility-nova-dark-label-and-reference-relations.png",
+        "docs/screenshots/slider-accessibility/native-slider-accessibility-vega-light-ordered-labels-initial.png",
+        "docs/screenshots/slider-accessibility/native-slider-accessibility-vega-dark-vertical-disabled-restore.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

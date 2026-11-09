@@ -85,18 +85,30 @@ fn composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quie
                 .filter(|n| n.role == SemanticRole::Slider)
                 .collect();
             assert_eq!(ranges.len(), 4, "SV has two axes; hue/alpha each have one");
-            for name in [
-                "Saturation (%)",
-                "Brightness (%)",
-                "Hue (degrees)",
-                "Alpha (0–255)",
-            ] {
+            for name in ["Saturation (%)", "Brightness (%)"] {
                 assert_eq!(
                     ranges
                         .iter()
                         .filter(|n| n.name.as_deref() == Some(name))
                         .count(),
                     1
+                );
+            }
+            // Hue/alpha are composed official Sliders: the named Root group labels its
+            // range through labelled_by, rather than rewriting Root aria-label as Thumb text.
+            for name in ["Hue (degrees)", "Alpha (0–255)"] {
+                let group = native
+                    .nodes
+                    .iter()
+                    .find(|n| n.role == SemanticRole::Group && n.name.as_deref() == Some(name))
+                    .expect("Missing named channel group");
+                assert_eq!(
+                    ranges
+                        .iter()
+                        .filter(|n| n.labelled_by == vec![group.id] && n.name.is_none())
+                        .count(),
+                    1,
+                    "Channel input must reference its named group"
                 );
             }
             let hex = native

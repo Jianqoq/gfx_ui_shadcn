@@ -1,0 +1,9 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2m 01s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-e5f13c0338720875.exe)
+
+running 1 test
+test color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 760 filtered out; finished in 0.03s
+

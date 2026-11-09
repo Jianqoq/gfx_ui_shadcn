@@ -22,13 +22,18 @@ use gfx_ui::{
     prelude::*,
     props::BorderRadius,
     scene::scene_ctx::SceneCtx,
-    semantics::SemanticRole,
+    semantics::{SemanticRole, SemanticTargets},
     var::StateCell,
 };
 use std::{cell::RefCell, rc::Rc};
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Default)]
 pub struct SliderProps<'a> {
+    /// Root aria-label names the group, not its nested range inputs.
     pub accessible_name: &'a str,
+    /// Root aria-labelledby is shared by the group and every physical input.
+    pub labelled_by: Option<SemanticTargets>,
+    /// Root aria-describedby remains on the group only.
+    pub described_by: Option<SemanticTargets>,
 }
 #[component(hierarchy:root {control {track {indicator} thumbs}})]
 struct Surface {
@@ -57,7 +62,7 @@ pub struct Slider {
     children: Vec<DynChildId>,
     layers: layers::Layers,
     theme: Option<Theme>,
-    name: String,
+    labelled_by: Option<SemanticTargets>,
     configured: Option<SliderSnapshot>,
     control_committed: bool,
     styled: Option<Style>,
@@ -86,7 +91,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
         children: Vec::new(),
         layers,
         theme: None,
-        name: String::new(),
+        labelled_by: None,
         configured: None,
         control_committed: false,
         styled: None,
@@ -143,7 +148,22 @@ impl Slider {
         self.bindings
             .watch(&theme.motion, move |v| output.set_if_changed(v));
         let theme = &skin;
-        self.name = props.accessible_name.to_owned();
+        // Base forwards Root aria-label/describedby only to its group; only labelledby
+        // is context for the private thumbs. Copying one name to all inputs changes the API.
+        self.inner.root.accessible_name(props.accessible_name);
+        let semantics = self.inner.root.semantics_handle();
+        match &props.labelled_by {
+            Some(labels) => semantics.set_labelled_by(labels.clone()),
+            None => semantics.clear_labelled_by(),
+        }
+        match props.described_by {
+            Some(descriptions) => semantics.set_described_by(descriptions),
+            None => semantics.clear_described_by(),
+        }
+        self.labelled_by = props.labelled_by;
+        for part in self.parts.borrow().iter() {
+            part.set_labelled_by(self.labelled_by.clone());
+        }
         self.configured = None;
         // Base UI Root is a group distinct from its nested, focusable range inputs.
         // Leaving it generic loses the source's composite accessibility boundary.
@@ -284,9 +304,6 @@ impl Slider {
                     }));
             }
         }
-        for part in self.parts.borrow().iter() {
-            part.name.set_if_changed(self.name.clone());
-        }
         let handle = self.inner.thumbs.handle();
         // Stable physical ordinals survive value changes, sorting, swaps and controlled shape edits.
         while self.children.len() > s.thumb_count {
@@ -298,7 +315,7 @@ impl Slider {
         while self.children.len() < s.thumb_count {
             let ordinal = self.children.len();
             let part = Rc::new(thumb::Part::new(ordinal, self.control_committed));
-            part.name.set(self.name.clone());
+            part.set_labelled_by(self.labelled_by.clone());
             self.parts.borrow_mut().push(part.clone());
             let model = self.model.context();
             let pointer = self.pointer.clone();

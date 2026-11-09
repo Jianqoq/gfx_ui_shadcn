@@ -806,3 +806,20 @@ Release checks and its historical/native flows validated. It continues accepting
 e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer 341566696f8be1f6d8e354cc4f073154df2b6bc6,
 Tileink 1fb6f760 and Motion ed9807a0. Preserve that accepted graph and HOLD; do not auto-adopt
 or merge this candidate. Formal full-port completion remains 5/64.
+
+
+## Public Slider Root metadata candidate — 2026-11-09
+
+Candidate codex/slider-accessibility-c404439 extends c404439bb2bbe86f5d28b52e14cf1d8c18d1408d.
+Renderer stays da158a60d80695304e455798358696e4f5f317d0; Tileink stays
+64a4aedbbe54dd7ea65be2029a49d9ad81fc55db; Motion stays ed9807a0d35ecf6eb7270b73649fed67b7fce72f.
+SliderProps gains independent labelled_by/described_by sources and is Clone, not
+Copy. Root aria-label/described_by stay on the group; only labelled_by reaches
+private inputs. ColorPicker uses its named channel group as the actual range label.
+1429 Release tests / 140 suites / five original ignores, strict all-target Clippy,
+93 Python / eight reference tests and 32 real windows / 256 states pass in their
+recorded scope. Actual own-process Windows UIA still reports the weaker fallback
+name and missing help: two common SDK bridge defects are isolated separately.
+This is structural metadata evidence, not completed native platform acceptance.
+Continue HOLD: App accepted-pair and its separate zero-value Slider fix do not change.
+The complete registry remains five verified / 59 in progress. See slider-accessibility.md.

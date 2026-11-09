@@ -265,12 +265,17 @@ impl ColorPicker {
             (&mut self.alpha, &self.alpha_state, "Alpha (0–255)", true),
         ] {
             let current = self.model.as_ref().unwrap().context();
+            // The official Slider forwards Root labelled_by to its numeric inputs.
+            // Name the channel group and use that group as the range's real label.
+            let channel_label = slider.id();
             slider.configure(
                 ctx,
                 theme,
                 state,
                 SliderProps {
                     accessible_name: name,
+                    labelled_by: Some([channel_label].into()),
+                    ..Default::default()
                 },
                 SliderEvents {
                     on_value_change: Some(Rc::new(move |change| {

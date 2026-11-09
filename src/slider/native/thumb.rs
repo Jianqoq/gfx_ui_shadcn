@@ -3,7 +3,10 @@ use super::*;
 use gfx_ui::{
     ids::ElementId,
     input::{ElementState, Key, NamedKey},
-    semantics::{AutomationValue, SemanticNumericRange, SemanticOrientation, SemanticRole},
+    semantics::{
+        AutomationValue, SemanticNumericRange, SemanticOrientation, SemanticRole, SemanticTargets,
+        SemanticsHandle,
+    },
 };
 use std::cell::Cell;
 mod input;
@@ -20,11 +23,26 @@ pub(super) struct Part {
     pub measurement: Cell<Option<layout::Measurement>>,
     pub visible: StateCell<bool>,
     pub position: StateCell<(f32, f32)>,
-    pub name: gfx_ui::var::State<String>,
+    labelled_by: RefCell<Option<SemanticTargets>>,
+    semantics: RefCell<Option<SemanticsHandle>>,
     pub hover: StateCell<bool>,
     pub pressed: StateCell<bool>,
 }
 impl Part {
+    pub fn set_labelled_by(&self, labels: Option<SemanticTargets>) {
+        if let Some(semantics) = self.semantics.borrow().as_ref() {
+            match &labels {
+                Some(labels) => semantics.set_labelled_by(labels.clone()),
+                None => semantics.clear_labelled_by(),
+            }
+        }
+        self.labelled_by.replace(labels);
+    }
+    fn install_semantics(&self, semantics: SemanticsHandle) {
+        self.semantics.replace(Some(semantics));
+        let labels = self.labelled_by.borrow().clone();
+        self.set_labelled_by(labels);
+    }
     pub fn new(ordinal: usize, observe_resize: bool) -> Self {
         Self {
             ordinal,
@@ -38,7 +56,8 @@ impl Part {
             measurement: Cell::new(None),
             visible: StateCell::new(false),
             position: StateCell::new((0., 0.)),
-            name: gfx_ui::var::State::default(),
+            labelled_by: RefCell::default(),
+            semantics: RefCell::default(),
             hover: StateCell::default(),
             pressed: StateCell::default(),
         }
@@ -176,8 +195,8 @@ impl Thumb {
         self.inner
             .numeric
             .surface_mut()
-            .semantic_role(SemanticRole::Slider)
-            .accessible_name(&part.name);
+            .semantic_role(SemanticRole::Slider);
+        part.install_semantics(self.inner.numeric.semantics_handle());
         let hover = part.hover.clone();
         self.inner.visual.on_hovered(ctx, move |_| {
             hover.set_if_changed(true);

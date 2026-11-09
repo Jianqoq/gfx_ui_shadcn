@@ -70,6 +70,7 @@ fn native_initial_parts_match_all_100_official_scene_boxes_without_clamping_arra
                     &state,
                     SliderProps {
                         accessible_name: "Risk",
+                        ..Default::default()
                     },
                     events,
                 )

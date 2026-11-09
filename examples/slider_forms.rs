@@ -119,6 +119,7 @@ impl WidgetInit for Scene {
             &state,
             SliderProps {
                 accessible_name: "Risk",
+                ..Default::default()
             },
             events,
         )?;

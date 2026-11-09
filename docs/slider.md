@@ -6,7 +6,8 @@ Root override is now available as SliderState.thumb_alignment; see [alignment](s
 and the CLI can install its source and required dependencies. Installation is distinct from
 verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
 transactions, form projection and typed locale/format options have bounded evidence. Full Field interaction,
-public Root ARIA/label composition, raster/motion and high-DPI acceptance still need completion.
+public Root metadata now has [bounded evidence](slider-accessibility.md). Platform name resolution,
+automatic label composition, raster/motion and high-DPI acceptance still need completion.
 
 ## Authoritative evidence
 

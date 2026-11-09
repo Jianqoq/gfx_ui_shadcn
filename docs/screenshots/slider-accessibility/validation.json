@@ -1,0 +1,89 @@
+{
+  "scope": "Public Root metadata projection and correct ColorPicker composition. Actual platform priority/help defects are explicitly retained for separate SDK correction.",
+  "component_base_revision": "c404439bb2bbe86f5d28b52e14cf1d8c18d1408d",
+  "full_component_parity": false,
+  "full_port_complete": false,
+  "full_port_verified_components": 5,
+  "pinned_components": 64,
+  "dependencies": {
+    "cosmic-text": {
+      "version": "0.19.0",
+      "source": "git+https://github.com/pop-os/cosmic-text.git?rev=5ea7aae78611652a6c88ba84d8ef3e3099fb32cf#5ea7aae78611652a6c88ba84d8ef3e3099fb32cf"
+    },
+    "gfx_motion": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb7270b73649fed67b7fce72f#ed9807a0d35ecf6eb7270b73649fed67b7fce72f"
+    },
+    "gfx_ui": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=da158a60d80695304e455798358696e4f5f317d0#da158a60d80695304e455798358696e4f5f317d0"
+    },
+    "taffy": {
+      "version": "0.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    "tileink": {
+      "version": "0.1.2",
+      "source": "git+https://github.com/Jianqoq/tileink.git?rev=64a4aedbbe54dd7ea65be2029a49d9ad81fc55db#64a4aedbbe54dd7ea65be2029a49d9ad81fc55db"
+    }
+  },
+  "release": {
+    "passed": 1429,
+    "failed": 0,
+    "original_ignored": 5,
+    "suites": 140,
+    "docs_exit": 0,
+    "fmt_exit": 0,
+    "strict_workspace_all_targets_clippy_exit": 0,
+    "command": "cargo test --release --locked --workspace --features dx12 --lib --bins --tests -- --test-threads=1"
+  },
+  "tools": {
+    "python_tests": 93,
+    "reference_tests": 8,
+    "exports": 387
+  },
+  "native_scenes": 32,
+  "native_states": 256,
+  "manual_review": [
+    "native-slider-accessibility-nova-light-referenced-label-initial.png",
+    "browser-slider-accessibility-nova-light-referenced-label-initial.png"
+  ],
+  "known_native_platform_failures": [
+    {
+      "property": "name",
+      "browser": "Allocation",
+      "windows_uia": "Group fallback"
+    },
+    {
+      "property": "description",
+      "browser": "Percent of account.",
+      "windows_uia": ""
+    }
+  ],
+  "platform_computed_name_acceptance": false,
+  "evidence_sha256": "dddb23af563795fc75949f8611e32dfb40e374feaa84900acb05607db087b417",
+  "native_executable_sha256": "094d3019a6d39a7e13767b4ad66d6906e25eb3b0b387893ef6d86cdfd041cdb3",
+  "receipts": {
+    "docs/screenshots/slider-accessibility/receipts/workspace-release.log": "e5f32ccc81f25fdcf554953c4819e8f5f40465deb102972d75edc0ab6bd13b0e",
+    "docs/screenshots/slider-accessibility/receipts/documentation.log": "9c5139b54fb7d97f09078f44c22a0636db48c0af043b753985e4388b983e2ac5",
+    "docs/screenshots/slider-accessibility/receipts/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/screenshots/slider-accessibility/receipts/strict-clippy.log": "3a661b7af297951b7f343914c079cac0440725fa4e9a2cc30bae8f4a95f88552",
+    "docs/screenshots/slider-accessibility/receipts/semantic-matrix.log": "69152c887dcf6a721eb9c87929f9ac191f8f21917b8acfd75552f5fabc879a03",
+    "docs/screenshots/slider-accessibility/receipts/failed-first.log": "9520a865731020677d38702c162b37c1f0fa6116c8cbe4ad577dcd615c49d655",
+    "docs/screenshots/slider-accessibility/receipts/browser-capture.log": "d14499f41e8d7802c16bd2eb1f317be8d269e6bc696f470a6a8c03a7e4b58466",
+    "docs/screenshots/slider-accessibility/receipts/native-build.log": "aec030e57f0b3f930791355ac227973043772961d5297320a55a20a81085afd6",
+    "docs/screenshots/slider-accessibility/receipts/native-windows.log": "f2168e4ce3d6d5292f597e16f77339993abee3a6bea53b984e205552fa9c3d76",
+    "docs/screenshots/slider-accessibility/receipts/native-comparison.log": "b7eb2c7ccc60b045c8455e2bd73b3a3a3fe95c3dc5b4bd316e79bc8f276d1e4e",
+    "docs/screenshots/slider-accessibility/receipts/python-checkers.log": "0a5faab31bdbe8f26e7aaa9df98086697abc5f0a97710c924cc57497c6127f64",
+    "docs/screenshots/slider-accessibility/receipts/reference-integrity.log": "499be71b4c6ae927e798b74bd9af5a515ca7c0aae24a35164a341424b4b2a4ee",
+    "docs/screenshots/slider-accessibility/receipts/exports.log": "acd48e9ae8ed0dcfb7273c1674eb21cf91a63f6602a589dd9683fe63a0f856ed",
+    "docs/screenshots/slider-accessibility/receipts/color-channel-failed-first.log": "b970e1a4d5a5aa47779bf3db96a445ff605bd1536fc1b3d90860e609f0bc264a",
+    "docs/screenshots/slider-accessibility/receipts/color-channel-fixed.log": "ae7ba8d7b203104e3887b5b2ff3d158f63885792f5cf8f69973067e3540afb00",
+    "docs/screenshots/slider-accessibility/receipts/consumer-failure.log": "9a898d51cab9bad9437b2489b16371615ddd0e8b7f809c3abab9b662039c9b33",
+    "docs/screenshots/slider-accessibility/receipts/windows-uia.json": "769a3a5d442a7696353abcabb16f8ccd14b87887eaa5831329d96493e808e4b4"
+  },
+  "limitations": [
+    "Windows name priority and HelpText remain confirmed SDK defects on this pinned pair.",
+    "Duplicate HTML IDREF spoken-name behavior and full Field/raster/Motion/DPI parity remain open. App stays HOLD."
+  ]
+}

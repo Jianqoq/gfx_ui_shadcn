@@ -1,0 +1,12 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2.77s
+     Running tests\slider_accessibility.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_accessibility-c7e71893442ee91b.exe)
+
+running 4 tests
+test accessible_name_names_the_group_without_labelling_each_nested_range ... ok
+test public_root_metadata_matches_every_official_phase_without_value_events_or_remounts ... ok
+test reconfiguration_retires_old_relations_and_failed_configuration_is_atomic ... ok
+test root_accessibility_source_is_complete_and_hashes_are_unchanged ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+

@@ -1,5 +1,5 @@
 //! Retained Slider parts and value transactions translated directly from the pinned Base UI source.
-//! Locale/format and full native fidelity remain in progress; source installation is available.
+//! Full native fidelity remains in progress; source installation is available.
 mod math;
 pub use math::{
     SliderCollision, SliderCollisionBehavior, SliderCollisionResult, SliderKey, SliderScale,

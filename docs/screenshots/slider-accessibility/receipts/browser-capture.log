@@ -1,0 +1,36 @@
+(node:51552) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51552) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+nova/light/default: captured
+nova/light/root-label: captured
+nova/light/referenced-label: captured
+nova/light/label-and-reference: captured
+nova/light/ordered-labels: captured
+nova/light/empty-relations: captured
+nova/light/missing-relations: captured
+nova/light/vertical-disabled: captured
+nova/dark/default: captured
+nova/dark/root-label: captured
+nova/dark/referenced-label: captured
+nova/dark/label-and-reference: captured
+nova/dark/ordered-labels: captured
+nova/dark/empty-relations: captured
+nova/dark/missing-relations: captured
+nova/dark/vertical-disabled: captured
+vega/light/default: captured
+vega/light/root-label: captured
+vega/light/referenced-label: captured
+vega/light/label-and-reference: captured
+vega/light/ordered-labels: captured
+vega/light/empty-relations: captured
+vega/light/missing-relations: captured
+vega/light/vertical-disabled: captured
+vega/dark/default: captured
+vega/dark/root-label: captured
+vega/dark/referenced-label: captured
+vega/dark/label-and-reference: captured
+vega/dark/ordered-labels: captured
+vega/dark/empty-relations: captured
+vega/dark/missing-relations: captured
+vega/dark/vertical-disabled: captured
+32 source scenes / 256 states

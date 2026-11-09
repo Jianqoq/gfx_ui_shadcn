@@ -1,0 +1,647 @@
+[
+  {
+    "name": "default",
+    "initial": {
+      "value": [
+        20,
+        70
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "root-label",
+    "initial": {
+      "value": 35,
+      "label": "Portfolio risk"
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "referenced-label",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "labels": [
+        "label-a"
+      ],
+      "descriptions": [
+        "desc-a"
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "label-and-reference",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "label": "Group fallback",
+      "labels": [
+        "label-b"
+      ],
+      "descriptions": [
+        "desc-b"
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "ordered-labels",
+    "initial": {
+      "value": [
+        10,
+        40,
+        90
+      ],
+      "label": "Fallback",
+      "labels": [
+        "label-b",
+        "label-a",
+        "label-b"
+      ],
+      "descriptions": [
+        "desc-b",
+        "desc-a",
+        "desc-b"
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty-relations",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "label": "Only group",
+      "labels": [],
+      "descriptions": []
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "missing-relations",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "label": "Fallback",
+      "labels": [
+        "missing",
+        "label-a"
+      ],
+      "descriptions": [
+        "missing",
+        "desc-b"
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "vertical-disabled",
+    "initial": {
+      "value": [
+        25,
+        75
+      ],
+      "orientation": "vertical",
+      "disabled": true,
+      "label": "Disabled group",
+      "labels": [
+        "label-a",
+        "label-b"
+      ],
+      "descriptions": [
+        "desc-a"
+      ]
+    },
+    "changes": [
+      {
+        "label": "text",
+        "patch": {
+          "labelText": "Updated risk",
+          "descriptionText": "Updated explanation"
+        }
+      },
+      {
+        "label": "relations",
+        "patch": {
+          "labels": [
+            "label-b",
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b",
+            "desc-a"
+          ]
+        }
+      },
+      {
+        "label": "group-name",
+        "patch": {
+          "label": "Updated group"
+        }
+      },
+      {
+        "label": "clear",
+        "patch": {
+          "labels": null,
+          "descriptions": null
+        }
+      },
+      {
+        "label": "three",
+        "patch": {
+          "value": [
+            15,
+            45,
+            85
+          ]
+        }
+      },
+      {
+        "label": "empty",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            25,
+            75
+          ],
+          "labels": [
+            "label-a"
+          ],
+          "descriptions": [
+            "desc-b"
+          ]
+        }
+      }
+    ]
+  }
+]

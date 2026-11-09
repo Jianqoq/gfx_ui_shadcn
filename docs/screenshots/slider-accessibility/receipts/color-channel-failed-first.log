@@ -1,0 +1,24 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2m 13s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-e5f13c0338720875.exe)
+
+running 1 test
+test color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces ... FAILED
+
+failures:
+
+---- color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces stdout ----
+
+thread 'color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces' (21968) panicked at src\color_picker\view\tests.rs:105:17:
+assertion `left == right` failed: Channel input must reference its named group
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 760 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--lib`
