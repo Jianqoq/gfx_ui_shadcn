@@ -17,3 +17,4 @@ tools/generate_cldr_units.py -text whitespace=cr-at-eol
 tools/generate_number_symbols.py -text whitespace=cr-at-eol
 # Immutable native/browser/check receipts retain their captured bytes.
 docs/screenshots/popup-pixel-policy/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/screenshots/navigation-indicator/** -text whitespace=cr-at-eol,-blank-at-eof

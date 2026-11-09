@@ -179,6 +179,9 @@ impl Scene {
             .position(absolute())
             .width(pct(100.0))
             .inset_top(px(36.0));
+        if let Some(height) = super::dimension("SHADCN_INDICATOR_HEIGHT")? {
+            indicator.root.height(px(height));
+        }
         strip.guides.root.automation_id("guides-item");
         let guides = strip.guides.context(ctx, &menu, Section::Guides)?;
         strip.guides.body_mut().configure(

@@ -1,0 +1,1086 @@
+{
+  "schema": 1,
+  "scope": "Root ROI differences. Open states include the overlapping popup and do not isolate indicator pixels. No acceptance threshold or completion claim.",
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 0,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.1555297668799336
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 0,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 13,
+      "rms_channel_error": 2.0109851572505435
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 2,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 14,
+      "rms_channel_error": 1.1563584007382202
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 2,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 14,
+      "rms_channel_error": 2.000957625144651
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 4,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 11,
+      "rms_channel_error": 1.0712187351535918
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 4,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 11,
+      "rms_channel_error": 1.9451285058356838
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 7,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0907131485472215
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 7,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.9406915068872266
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.2333178004613676
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 2.0449920139611186
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 14,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6989318615762461
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 14,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.6499158227686108
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 20,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6989318615762461
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 20,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.6087643100727913
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 10,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        114
+      ],
+      "max_channel_error": 5,
+      "rms_channel_error": 0.2754306972098739
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 10,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        114
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 2.7007874543479384
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 20,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        124
+      ],
+      "max_channel_error": 0,
+      "rms_channel_error": 0.0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "radius": 10,
+      "height": 20,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        124
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 6.405532211446399
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 0,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 9,
+      "rms_channel_error": 1.0252246428597722
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 0,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 9,
+      "rms_channel_error": 1.0252246428597722
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 2,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.076866937472644
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 2,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.076866937472644
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 4,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.013636272523697
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 4,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.013636272523697
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 7,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0562107262945775
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 7,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0562107262945775
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.16488643596041
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.16488643596041
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 14,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.7111590022187596
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 14,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.7111590022187596
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 20,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.7111590022187596
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 20,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.7111590022187596
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 10,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        114
+      ],
+      "max_channel_error": 6,
+      "rms_channel_error": 0.27473428472446815
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 10,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        114
+      ],
+      "max_channel_error": 5,
+      "rms_channel_error": 0.2795727446304984
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 20,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        111,
+        124
+      ],
+      "max_channel_error": 0,
+      "rms_channel_error": 0.0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "radius": 10,
+      "height": 20,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        111,
+        124
+      ],
+      "max_channel_error": 15,
+      "rms_channel_error": 9.163081848674999
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 0,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0832362038819943
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 0,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 13,
+      "rms_channel_error": 1.9587496870964234
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 2,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 14,
+      "rms_channel_error": 1.084012995809633
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 2,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 14,
+      "rms_channel_error": 1.9497042856153344
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 4,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 11,
+      "rms_channel_error": 1.0041999344839196
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 4,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 11,
+      "rms_channel_error": 1.9033905597369192
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 7,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0216511360396188
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 7,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.9007352821459944
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.1561575743385228
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.9966301576736705
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 14,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.655204494255747
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 14,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.6524647441442526
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 20,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.655204494255747
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 20,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.6236882817719773
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 10,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        114
+      ],
+      "max_channel_error": 5,
+      "rms_channel_error": 0.2581988897471611
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 10,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        114
+      ],
+      "max_channel_error": 28,
+      "rms_channel_error": 3.395778722371811
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 20,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        124
+      ],
+      "max_channel_error": 0,
+      "rms_channel_error": 0.0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "radius": 10,
+      "height": 20,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        124
+      ],
+      "max_channel_error": 28,
+      "rms_channel_error": 5.085547621721245
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 0,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 9,
+      "rms_channel_error": 0.9610833767236797
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 0,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 9,
+      "rms_channel_error": 0.9610833767236797
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 2,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.009494767567595
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 2,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 12,
+      "rms_channel_error": 1.009494767567595
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 4,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 0.9502200111472797
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 4,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 0.9502200111472797
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 7,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 0.9901308736858041
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 7,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 0.9901308736858041
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0920074904262451
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 10,
+      "rms_channel_error": 1.0920074904262451
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 14,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6666666666666666
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 14,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6666666666666666
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 20,
+      "height": 6,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6666666666666666
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 20,
+      "height": 6,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        110
+      ],
+      "max_channel_error": 7,
+      "rms_channel_error": 0.6666666666666666
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 10,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        114
+      ],
+      "max_channel_error": 6,
+      "rms_channel_error": 0.25754604700900835
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 10,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        114
+      ],
+      "max_channel_error": 20,
+      "rms_channel_error": 1.2423503303957155
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 20,
+      "phase": "closed",
+      "root_roi": [
+        24,
+        104,
+        123,
+        124
+      ],
+      "max_channel_error": 0,
+      "rms_channel_error": 0.0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "radius": 10,
+      "height": 20,
+      "phase": "open",
+      "root_roi": [
+        24,
+        104,
+        123,
+        124
+      ],
+      "max_channel_error": 20,
+      "rms_channel_error": 6.462479119009698
+    }
+  ]
+}

@@ -19,6 +19,18 @@ use gfx_ui_shadcn::{
 };
 use std::time::Duration;
 
+fn dimension(key: &str) -> anyhow::Result<Option<f32>> {
+    let value = std::env::var(key)
+        .ok()
+        .map(|raw| raw.parse::<f32>())
+        .transpose()?;
+    anyhow::ensure!(
+        value.is_none_or(|v| v.is_finite() && v >= 0.),
+        "{key} must be finite and nonnegative"
+    );
+    Ok(value)
+}
+
 struct Case {
     style: String,
     mode: String,
@@ -77,6 +89,11 @@ impl WidgetInit for scene::Scene {
                 Style::Nova
             },
         );
+        if let Some(radius) = dimension("SHADCN_RADIUS")? {
+            let mut tokens = theme.tokens.get_val();
+            tokens.radius = radius;
+            theme.tokens.set(tokens);
+        }
         theme.motion.set(
             if std::env::var_os("SHADCN_CAPTURE").is_some()
                 && std::env::var_os("SHADCN_ANIMATE").is_none()

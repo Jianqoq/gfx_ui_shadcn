@@ -1,6 +1,7 @@
 //! Native shadcn Base navigation with one shared, anchored link viewport.
 mod action;
 mod content;
+mod indicator;
 mod model;
 mod state;
 mod surface;
@@ -10,11 +11,12 @@ pub use crate::{
     separator::Orientation,
 };
 pub use action::{
-    NavigationMenuIndicator, NavigationMenuLink, NavigationMenuLinkEvents, NavigationMenuLinkProps,
-    NavigationMenuLinkScope, NavigationMenuTrigger, NavigationMenuTriggerProps,
-    NavigationMenuTriggerStyle, navigation_menu_trigger_style,
+    NavigationMenuLink, NavigationMenuLinkEvents, NavigationMenuLinkProps, NavigationMenuLinkScope,
+    NavigationMenuTrigger, NavigationMenuTriggerProps, NavigationMenuTriggerStyle,
+    navigation_menu_trigger_style,
 };
 pub use content::{NavigationMenuContent, NavigationMenuContentContext};
+pub use indicator::NavigationMenuIndicator;
 pub use model::{NavigationMenuContext, NavigationMenuItemContext};
 pub use state::{
     NavigationMenuActivationDirection, NavigationMenuChangeEvent, NavigationMenuChangeHandler,

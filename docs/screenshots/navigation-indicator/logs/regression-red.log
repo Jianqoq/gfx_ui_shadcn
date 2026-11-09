@@ -1,0 +1,47 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 1m 52s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-458acd8346abc240.exe)
+
+running 4 tests
+test navigation_menu::action::indicator_tests::indicator_corner_declarations_and_live_geometry_match_the_official_browser ... FAILED
+test navigation_menu::action::indicator_tests::indicator_default_clip_is_live_and_remains_owned_by_the_caller ... FAILED
+test navigation_menu::action::indicator_tests::indicator_keeps_the_official_two_layer_shadow_stack ... FAILED
+test navigation_menu::action::indicator_tests::indicator_theme_rebinding_keeps_live_corners_without_recreating_the_arrow ... FAILED
+
+failures:
+
+---- navigation_menu::action::indicator_tests::indicator_corner_declarations_and_live_geometry_match_the_official_browser stdout ----
+
+thread 'navigation_menu::action::indicator_tests::indicator_corner_declarations_and_live_geometry_match_the_official_browser' (27344) panicked at src\navigation_menu\action\indicator_tests.rs:66:17:
+"nova" "light" radius 0: native 2, browser 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- navigation_menu::action::indicator_tests::indicator_default_clip_is_live_and_remains_owned_by_the_caller stdout ----
+
+thread 'navigation_menu::action::indicator_tests::indicator_default_clip_is_live_and_remains_owned_by_the_caller' (2644) panicked at src\navigation_menu\action\indicator_tests.rs:161:9:
+assertion failed: indicator.root.declared_children_clip().unwrap().is_some()
+
+---- navigation_menu::action::indicator_tests::indicator_keeps_the_official_two_layer_shadow_stack stdout ----
+
+thread 'navigation_menu::action::indicator_tests::indicator_keeps_the_official_two_layer_shadow_stack' (53688) panicked at src\navigation_menu\action\indicator_tests.rs:108:17:
+assertion `left == right` failed
+  left: []
+ right: [RectShadowLayer { shadow: RectShadow { offset_x: 0.0, offset_y: 4.0, std_dev: 3.0, kind: Outer, spread: -1.0, radius: None, strength: 1.0 }, color: Solid(Color { r: 0, g: 0, b: 0, a: 25 }) }, RectShadowLayer { shadow: RectShadow { offset_x: 0.0, offset_y: 2.0, std_dev: 2.0, kind: Outer, spread: -2.0, radius: None, strength: 1.0 }, color: Solid(Color { r: 0, g: 0, b: 0, a: 25 }) }]
+
+---- navigation_menu::action::indicator_tests::indicator_theme_rebinding_keeps_live_corners_without_recreating_the_arrow stdout ----
+
+thread 'navigation_menu::action::indicator_tests::indicator_theme_rebinding_keeps_live_corners_without_recreating_the_arrow' (33200) panicked at src\navigation_menu\action\indicator_tests.rs:139:9:
+assertion `left == right` failed
+  left: [2.0, 2.0, 2.0, 2.0]
+ right: [8.4, 0.0, 0.0, 0.0]
+
+
+failures:
+    navigation_menu::action::indicator_tests::indicator_corner_declarations_and_live_geometry_match_the_official_browser
+    navigation_menu::action::indicator_tests::indicator_default_clip_is_live_and_remains_owned_by_the_caller
+    navigation_menu::action::indicator_tests::indicator_keeps_the_official_two_layer_shadow_stack
+    navigation_menu::action::indicator_tests::indicator_theme_rebinding_keeps_live_corners_without_recreating_the_arrow
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 750 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--lib`

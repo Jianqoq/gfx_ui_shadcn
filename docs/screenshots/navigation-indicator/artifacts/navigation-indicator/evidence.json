@@ -1,0 +1,1233 @@
+{
+  "schema": 1,
+  "native_binary_sha256": "684328092ec0926b18cf31e036d03d96adfaf7de53a1ad38280970f968da2626",
+  "oracle_sha256": "61b55e7b116d505de6392fcf5ac14389c5c22bf81b78e50162abfde82a6a0c35",
+  "profiles": [
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 0,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-0-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-0-h6-closed.png",
+            "sha256": "e1b09989dd50b2d45f882e2bab8b634ad5211a2b222b70f643aaeb660efdfed3"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-0-h6-closed.png",
+            "sha256": "3587e7915634a1b215cd2faed694ca93659d2fbf9a18ffdf1f2be1993d617efb"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-0-h6-open.png",
+            "sha256": "237eb65f9489a66a509260b6134a3401377ae85b2aaf8ecf7b56d2e846c4caaf"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-0-h6-open.png",
+            "sha256": "14a6d937bbd026a17b4629f298aed08fdcbba53a90fd9162eda9bd284e8fb5c5"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 2,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-2-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-2-h6-closed.png",
+            "sha256": "34f694273dd936db8c140dcb4c64514bd11064a926526a4dd21d1f43f398e48c"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-2-h6-closed.png",
+            "sha256": "bf999bf36752ad5d01557694ab2a597f924db63bc3fb596be279806031e991b8"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-2-h6-open.png",
+            "sha256": "ab3fd385192f4a26a5a9250858cd00d0579db2f52bd2567165ea0ff1e3ed392a"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-2-h6-open.png",
+            "sha256": "cb7c12c2ed355f2cb821796e4a0700a203d98b984fd0e94d283622075172ee61"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 4,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-4-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-4-h6-closed.png",
+            "sha256": "da6a2d50aa3f816e3daaaa86063fea208e8b3a0c6a369a46c06130706d6e9f6f"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-4-h6-closed.png",
+            "sha256": "7ed7a987705f3503a83ac7100083b51b0fdae7f19cf402806568fe1b419b1f65"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-4-h6-open.png",
+            "sha256": "ddce29de1e5c1a1753ed9cce83b4d0f13651e604fad4f77314138957f225e987"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-4-h6-open.png",
+            "sha256": "28d601360c09fcfbbea2f652646bc15bf549994022839b3fd971f4438d6d32a9"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 7,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-7-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-7-h6-closed.png",
+            "sha256": "8d3371d77d979766c5cf4c763a1bbabfd68c96bc787498a4af73670d1c4f8bf7"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-7-h6-closed.png",
+            "sha256": "de4fb2f80d5d890457e97916e690559d5327ab9d88f483aa73f50c1a626d023a"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-7-h6-open.png",
+            "sha256": "d4520b5b0ade27b5ee1a2bbab27a014fa5bb920524ded2e47fefb9930ab707ba"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-7-h6-open.png",
+            "sha256": "4d82e06dac81137458df1efa9af0c6fe12b3a51816eaa36fd387b7de7a504404"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 10,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-10-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h6-closed.png",
+            "sha256": "c778d14aa6ae78f85666d854ae8fa3ebd974117e17c4c370f2ab5a9b5b492f1b"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h6-closed.png",
+            "sha256": "80ce8f41ef1a2c75673951b305826661f20c57d610f59d938f154ba6d0d456d0"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h6-open.png",
+            "sha256": "edaebaaef3a7fd50acb759b2a8ae89ed06a85bc040ee3cfb7ef3e428fd28f3d2"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h6-open.png",
+            "sha256": "edf8a3ea1c793df741a573a2b9783ce9eb91d91e3d30de70f1614be61c43ef7e"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 14,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-14-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-14-h6-closed.png",
+            "sha256": "1aece85e45fc2d8e0ed822255f4cbfc94438e640272dedd626a614ec7b41a8b6"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-14-h6-closed.png",
+            "sha256": "b03c764076a2d5ab040d22e3bd59b69e1507d72b9438b9fc8f820d3e00c8bd69"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-14-h6-open.png",
+            "sha256": "d030d102523584dddab2d8ad8054b19f080646d9343272530c83305e344d7107"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-14-h6-open.png",
+            "sha256": "8e3ecf52fe9af759a180fc46f3d6e8a7e9776f536684e53afc79869c61bec8e5"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 20,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-light-20-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-20-h6-closed.png",
+            "sha256": "c9dd05096bb6263c764b40e246ad52da9af0406682ac8da261edf4e98b74a3a5"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-20-h6-closed.png",
+            "sha256": "e469144ef1af4d495e09d482975b42fcfd3fb772780aeb2bce2005d74f12720d"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-20-h6-open.png",
+            "sha256": "20965b2c7dc3239fed87ddf2833da41c141df1dec7c36fbdfe1a73dc8489f5e2"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-20-h6-open.png",
+            "sha256": "f7a3910cb525e257efbb946c8b74ed7dea00c200884b9a76ed9ff80620f53245"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 10,
+        "height": 10
+      },
+      "states": 25,
+      "report": "nova-light-10-h10.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h10-closed.png",
+            "sha256": "0a55c46099e1c968655affb41046c0b26d4436d17f5e186eec4c8b01e57f1004"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h10-closed.png",
+            "sha256": "fa4ede2fb0e9d9fd1f82bebd73b38ad77fc02b0187d60412889f34f74796e662"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h10-open.png",
+            "sha256": "9b25e0ccca6b96c70704e8de0ca0dc447f8a3193ef393a937ea31b3a1964b7f3"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h10-open.png",
+            "sha256": "bb26accc1bed1cbbfe4353e3bb545ebc24c1ceb848a7ddee01119f86c930e777"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "light",
+        "radius": 10,
+        "height": 20
+      },
+      "states": 25,
+      "report": "nova-light-10-h20.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h20-closed.png",
+            "sha256": "19acf10009e5cd2f295b32d5b7a6c91ea4d94071a0494a10ec5ce8b617ba5f0b"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h20-closed.png",
+            "sha256": "d02e3d2c7d80382b4709a7495891c4a25a8a188b09e5c637e67fc1188b1dd142"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-light-10-h20-open.png",
+            "sha256": "96d2e595cb595d0228df67ee41eacd9bd33a32264d54a91e18e1dfc1c86114b1"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-light-10-h20-open.png",
+            "sha256": "2504459811e341033e9d9b9f666fc71b17611d1f087211e432964a6e144deeeb"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 0,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-0-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-0-h6-closed.png",
+            "sha256": "7912c0bc58301ef4866a71795878b932b444cc75eb7eccfdc5780baa0230ce05"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-0-h6-closed.png",
+            "sha256": "2eb9ae75392b94d32aeac09c2302d121132c559073d68a1c654252d735878709"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-0-h6-open.png",
+            "sha256": "8376af6282ac552bd304e8ab91dbcd012f704debdc8746b966e1b8eba6d2eb2c"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-0-h6-open.png",
+            "sha256": "ae7884dbbf319ef5262594ce4432b018b67de7dd2ba653b8c8d8843e9853cdad"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 2,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-2-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-2-h6-closed.png",
+            "sha256": "bccb7a07988442d519397494af469094e1e955821e493d34e5c0310bb9af86eb"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-2-h6-closed.png",
+            "sha256": "f35557da584d6d27bd5495d93e4b23745b71de362916cce7b1d325f7ec3e0ddd"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-2-h6-open.png",
+            "sha256": "24c134a65c67a4f054576f51df79f98a67994e2b32a124a926b9ecd9924b556e"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-2-h6-open.png",
+            "sha256": "46427a0e45bdde49a54efa2f080791f27be0d4a58d1e4427cfeeecaebee5fe9c"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 4,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-4-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-4-h6-closed.png",
+            "sha256": "929c4bcd26105627336abe8cb81df0b0bbed9e6e58ddcb42257610a4074e8859"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-4-h6-closed.png",
+            "sha256": "086c288dbb39e77cd9ed5d93aa0b55289d4294bc7d9a9ac1a415d8eac86a647b"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-4-h6-open.png",
+            "sha256": "bf2a76651c8226f4a0499fbe964188ba7d9277dd23f3878bb2e1d38b2fd21b97"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-4-h6-open.png",
+            "sha256": "8b9c7c2b4c506c0befff8aa5709d769c0655a36307bae6bc1cbd1e869283fcbf"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 7,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-7-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-7-h6-closed.png",
+            "sha256": "cedef8fc2bbe378464d02b637038b9681ce1e83f0c2d3c35886421122692a911"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-7-h6-closed.png",
+            "sha256": "f43c7d30018de1a93da6c375d8f43f8a0de3b190991c6047f8a0e00edda5404e"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-7-h6-open.png",
+            "sha256": "24945241503e79a78531dfb3c7717b0afb617e0a7335e8188da177cf41d1ce1c"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-7-h6-open.png",
+            "sha256": "28d18e6ede665da097cf1ef1199b2a1002031376fdd3d8682e9abc1ddac87c70"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 10,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-10-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h6-closed.png",
+            "sha256": "b08a2a92897139a657cd5105423a7c85c3755d91c8d513c7f76a62da9c540fa6"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h6-closed.png",
+            "sha256": "f55402b8b44c05a648d6ea47dbf89008d859d2919bc87295d69070b92cdfaa73"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h6-open.png",
+            "sha256": "ff9f258c2c30632a9e02b9b7fe9d8f66e408d0b58af5adfd2461d584e8e2146c"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h6-open.png",
+            "sha256": "8924d75dffadfeaf7ac65d5991aedd3605f6b78bc04a0e6bfb9635d5736e82fb"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 14,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-14-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-14-h6-closed.png",
+            "sha256": "286e0830dd7b57119b903eff9c32fd987ad371bedee7582a694b78a59610b364"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-14-h6-closed.png",
+            "sha256": "b9d39f2dc5028f025c7f36c0d1e37cdc9d0e30465e27d064b5fbeed031427c14"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-14-h6-open.png",
+            "sha256": "cce2a891574dd94fdf8e2d932fca031631422415e6cc3a0b13af5c1ee23c3d22"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-14-h6-open.png",
+            "sha256": "fa82b01ead5b132fbb689802342645d86a0ae2348fd0c0374517f9467e03b1f4"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 20,
+        "height": 6
+      },
+      "states": 25,
+      "report": "nova-dark-20-h6.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-20-h6-closed.png",
+            "sha256": "30795b2d7de684ee119e2507601a30aa6e3787a9aefcce508e7bccf4fd1faf6e"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-20-h6-closed.png",
+            "sha256": "c13fae187262e3b3e570b5df9e5c39b09f6ffb582c81853625e5c3d4bca28b61"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-20-h6-open.png",
+            "sha256": "6ddcc428dd4da1d34b784bf6b523f80fe29ca636e57d8d08ef95a445c4244ac8"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-20-h6-open.png",
+            "sha256": "7129f195e410528876a44c18fe347deef55f44c967e9582945f75346e9c615e9"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 10,
+        "height": 10
+      },
+      "states": 25,
+      "report": "nova-dark-10-h10.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h10-closed.png",
+            "sha256": "38d0257802adfb45d88b4f7e023c0e6040625933c43f7851f9634ffdcc28c9a2"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h10-closed.png",
+            "sha256": "b51a1c8cde1f83144b79dce96f63b3e1d4b3e50b5e3c965d2d990a998eef2318"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h10-open.png",
+            "sha256": "537993f7a060275ddf5f71ad37187c60678cde08fcad0fc3b4867562563040d5"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h10-open.png",
+            "sha256": "036b708b2a73012548d2a9b591c0a3208bdaeec8097fd627465a6e7ef9e4a501"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "nova",
+        "mode": "dark",
+        "radius": 10,
+        "height": 20
+      },
+      "states": 25,
+      "report": "nova-dark-10-h20.json",
+      "report_sha256": "40e7b0e52cc041930e0b958c8d47be25f0ece648aea1e15a5c5a2ab047fcf473",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h20-closed.png",
+            "sha256": "31cfd161aa2ee1e7e14b925aedf24aa061a730b0e6ee66784a549df6736a8739"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h20-closed.png",
+            "sha256": "d295667c05ed514316ae6056c462abc0fb2cc315ee404ba1a9e1250bfaf13178"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-nova-dark-10-h20-open.png",
+            "sha256": "23bf1895757e2067eb7ac23737dadbc7566d0e7ddc02496132d55c5fc1b5d005"
+          },
+          "native": {
+            "path": "navigation-indicator\\nova-dark-10-h20-open.png",
+            "sha256": "036b708b2a73012548d2a9b591c0a3208bdaeec8097fd627465a6e7ef9e4a501"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 0,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-0-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-0-h6-closed.png",
+            "sha256": "8c86b5635cfaa83eae5a191bb8894e02dff7b907992416d90c2adc1fd08acc3a"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-0-h6-closed.png",
+            "sha256": "f19d3cb156790c95a665f8f8f0caf33e7cfa1b7478e36ac6266ab689c3b2502e"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-0-h6-open.png",
+            "sha256": "c5dc450c1dad73e24ec6018709a79a4cbed4e27e1ae6c488c11e429af426e970"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-0-h6-open.png",
+            "sha256": "6bb7a4b28977e26bbcb9ca46a0c1f8cc67374ec4e155671e499452c740895475"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 2,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-2-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-2-h6-closed.png",
+            "sha256": "45c3a6832282d6c0722011db0a722146c0da9fd5c51291b973a572bb8b42d228"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-2-h6-closed.png",
+            "sha256": "63ad262e247c7f0f6761f4d3379f6c7faa59912555996c058a6ffe526146fe72"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-2-h6-open.png",
+            "sha256": "fe8e3bb915c6fcc22c76e88148e1165ddc59a620fc2935df1a5f6542f7fcd855"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-2-h6-open.png",
+            "sha256": "ea3b0f581b6c15a7fe60d25478b5ac10a207d2ec1b1f5c296e4232150d542d29"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 4,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-4-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-4-h6-closed.png",
+            "sha256": "98bf3132917937d545c57cacc45d7dbab5f8a695e291520d39b2ec2e1e4faafd"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-4-h6-closed.png",
+            "sha256": "d42c89e0cf5cf50a6e2ae324460a13bb1fa04b4733f64b51c5c4880eda4660c9"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-4-h6-open.png",
+            "sha256": "f75f9b9c997e5690a5c9b0a8b55b080f7fdd8836877b198e675c5d72a316b831"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-4-h6-open.png",
+            "sha256": "b73f1dace752f36c17b188ea2ee7e09428dd51b89bb6c2de07863c785e44bc94"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 7,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-7-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-7-h6-closed.png",
+            "sha256": "15bc3807e2a07aff44cbfe7c1224b9633e23738cda44fe1402316b819e9e2655"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-7-h6-closed.png",
+            "sha256": "2819131f11e52f5e67275913a4f7c440d261b4661facb2cec1406214f74025f5"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-7-h6-open.png",
+            "sha256": "d3a427408bf649cbabe9b13438f80348187f9ec4c7592213aafa952effdf5282"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-7-h6-open.png",
+            "sha256": "63b85628058159eff918c3aecb96e3bc012dec125780a3b2344c948c530f8cd2"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 10,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-10-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h6-closed.png",
+            "sha256": "0431d63db0d6232bd151036b03f9038cf45520a4586710a825ee0eceb1aeddd1"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h6-closed.png",
+            "sha256": "011912198e88ccb584d7acecdbfe70ec27199e99673010968598640d8df21bfa"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h6-open.png",
+            "sha256": "c362a3f0d7c6f5c8ad03011a8011489fc27cb3358abde07e7679e6f584d94906"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h6-open.png",
+            "sha256": "0070eca436ce2e39ea7db0d3f8d4b1f06fc8d8f7a43876758401d5123eda867e"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 14,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-14-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-14-h6-closed.png",
+            "sha256": "352cc52232b6460b67badd7168ddfe427b9f554e2f3480a91e9fbf25017f1078"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-14-h6-closed.png",
+            "sha256": "f4f2c9ab8db1f54c7906511cdda511eacc0338ac914b2cf4a00c465e8a2089d2"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-14-h6-open.png",
+            "sha256": "1d4f9b56597cd18175ebb12d93dd0a83b91218876224e1b8cf40fcbd027bcb0d"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-14-h6-open.png",
+            "sha256": "9f620b9994572a5d7845d3eb967410feabbe691b2d906e8361ad3a3d6746e5b2"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 20,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-light-20-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-20-h6-closed.png",
+            "sha256": "95f9f24d2e5f7664f1259e066f6f29bf52d855ee3afcf96eb13a6ae18688b9a9"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-20-h6-closed.png",
+            "sha256": "21d91609f9f779a8ed55709e2fd8a614fd3766342e3f65d85cf9876695392d6d"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-20-h6-open.png",
+            "sha256": "ab7b3c3666aeb1d6cd6b68fc9b7ce216a39860137be40660273dd44ce4d00a8a"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-20-h6-open.png",
+            "sha256": "aa9e4a271d9f8433fdb37e15aac599b75b269e8e68c8a47464ccba921d87d41f"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 10,
+        "height": 10
+      },
+      "states": 25,
+      "report": "vega-light-10-h10.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h10-closed.png",
+            "sha256": "60884d32f61dba3f7b9ef5567deae1541f0948b0c79a091aa75f42f6efae50df"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h10-closed.png",
+            "sha256": "4d10f6451551a169fe63bea2f18aeef75c450d455a8eed546cfbaf4db42c8305"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h10-open.png",
+            "sha256": "af5893b357b31065f40ab3fcc8f9a78e8778ac80ade02d1f45d1862b2193b782"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h10-open.png",
+            "sha256": "10c21e411bd0fe468c3c4a70fe05f92af0b215a4396ba32f15b8d7cf7fcb8b40"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "light",
+        "radius": 10,
+        "height": 20
+      },
+      "states": 25,
+      "report": "vega-light-10-h20.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h20-closed.png",
+            "sha256": "3200947937efcf7e096722c11a0a37e5eebeb74c4b8268c45f80ee9ded30ce07"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h20-closed.png",
+            "sha256": "c5a031d0a97d4ef5b61e24a455217f0914cb0ac6e11d4c9f406728ede2af1ee6"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-light-10-h20-open.png",
+            "sha256": "542d54d590d97829c448665c09b4530819ef746b17f97e5437833ad320d5db50"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-light-10-h20-open.png",
+            "sha256": "880bb9a58c231da062f785e729a93a91abd9f345a1e26d17d99facd794bdc638"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 0,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-0-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-0-h6-closed.png",
+            "sha256": "51afbc39a838a16f13dd828bcc68b2d2f1d7ef7c7c94be25f3426feb745647db"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-0-h6-closed.png",
+            "sha256": "4f2dee487ace728d6c02bab96a6c4a91f649336ce39a5d5b9ba6c4b4de013bc6"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-0-h6-open.png",
+            "sha256": "b38518af230562d1c8651ac406118ec37ffd33493a300af86e6998a36c0819a5"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-0-h6-open.png",
+            "sha256": "0ac787ec81a415ce30e1bc53d4a811872be996d44d1016a924d626002eacf8b4"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 2,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-2-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-2-h6-closed.png",
+            "sha256": "188bda8a0ccb1321bd9a6d4fbd184c1f3a87dcfa44e7f8d45ea9a1b65519b837"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-2-h6-closed.png",
+            "sha256": "18b5236a8fabe243e97904f31f47944e769ee7a2f20c13f0c587906962c98385"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-2-h6-open.png",
+            "sha256": "eb3946aa82edc6ffb974e9aba88b0b8757061ade6351ede5425261614e638a36"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-2-h6-open.png",
+            "sha256": "461faf43048a74fa54ccc6f34f46d155a6a64354dab194f1c3bfce23d6f283b6"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 4,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-4-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-4-h6-closed.png",
+            "sha256": "6b5470d1ca46a040f97cac49d9b549c4f381fa84128419c2d12b54cc46d668a2"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-4-h6-closed.png",
+            "sha256": "8d99fd81091aced404319faff6d121efb393af43678d474ac50ec8b2b79a6805"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-4-h6-open.png",
+            "sha256": "f249928a813a23853f21ddf71a63aadc266e204746d0b51897566274aedf8b84"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-4-h6-open.png",
+            "sha256": "bf556268a2294d664e6840aa0b28310ef89a214cbf096c716c55ff35c758fc93"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 7,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-7-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-7-h6-closed.png",
+            "sha256": "9f99249952a44b47c340def75264618ec9653d81b0071904e1e9af06399826d9"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-7-h6-closed.png",
+            "sha256": "ff6a0992e86b78f38b922f8a7ee6c66b4d3178cb38f7923dafca8b375ed6afc3"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-7-h6-open.png",
+            "sha256": "5dab6da18640de694c411015429d5d84744eb79717e23748733ef7de30f6a852"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-7-h6-open.png",
+            "sha256": "6cd3f35ef7888b6339f48b0a66b1defc0b63c272ad7b9c0a32acb13afe261c0a"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 10,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-10-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h6-closed.png",
+            "sha256": "e7046d450e12215f5ddfe2fb14d171f1db7e35ae161fb3c7dc251303933fefbc"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h6-closed.png",
+            "sha256": "9519c366a5742f9adc882efef2aa9a8bb7b892b5656e6bdf040818b97c267006"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h6-open.png",
+            "sha256": "eef7db04359a7f67fc5c1f015df5edd223fbe5e157474cd10c30ab6765e09c91"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h6-open.png",
+            "sha256": "a8dd44573192a3c85ddd17f8920fede8d50a780cb171adf75d1a4fea15c389f2"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 14,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-14-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-14-h6-closed.png",
+            "sha256": "0088e8476a25ed8353aa720edb4164b24ab79d3ed3ce34d6f85cfd448ac74c9e"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-14-h6-closed.png",
+            "sha256": "1afd42b6eec5070e1d42f1409396b7c7236c41863f62970aa4751d8174eeece8"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-14-h6-open.png",
+            "sha256": "1ab4e53b7b312a7781ca2e6173c5a62a40bef527171ac8328a6f972b94aefdb3"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-14-h6-open.png",
+            "sha256": "fa01aa7e616fcc1c424c923a7393f795867dd03808b606d78d74e5553548d153"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 20,
+        "height": 6
+      },
+      "states": 25,
+      "report": "vega-dark-20-h6.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-20-h6-closed.png",
+            "sha256": "cf62b2b7d19df997bd8adbd2cbc1cc6d4ac3986612633a5350d8ef89f590d893"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-20-h6-closed.png",
+            "sha256": "1e807527ddb78f85ab7f39590b80a2b40407314b9d1c0403f3e46b5f8d9fe504"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-20-h6-open.png",
+            "sha256": "2ce8c683800cf94e81c524332a25d7e3d4b8642be16bd5d0a513b8a778efa7de"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-20-h6-open.png",
+            "sha256": "562bf34d71fd37586461cdd5776205cd3ef232cabb8039145719e22c0c1bf525"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 10,
+        "height": 10
+      },
+      "states": 25,
+      "report": "vega-dark-10-h10.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h10-closed.png",
+            "sha256": "7e34f5193b17eb80a54c30c0b986cf549a8c5c4747b79c68aadb43ceb7cd63d7"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h10-closed.png",
+            "sha256": "3e25078782cf89f448d2d1def5dffee595051a82646ad8be49c62ef55921dccb"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h10-open.png",
+            "sha256": "37ad48228349d867947be2d11c6e4fa989612a1e421dfb67e36751f1538db827"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h10-open.png",
+            "sha256": "a428c2622c9a1ebe62d0345325b0e1b7583310f86bc709b755baf3bf5787329e"
+          }
+        }
+      }
+    },
+    {
+      "profile": {
+        "style": "vega",
+        "mode": "dark",
+        "radius": 10,
+        "height": 20
+      },
+      "states": 25,
+      "report": "vega-dark-10-h20.json",
+      "report_sha256": "5473c240e6a4bf6c963a011e615841c0349448570bf01150674f07385cfc8123",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "closed": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h20-closed.png",
+            "sha256": "2bb2da611303e708b781227314ca652c72d231653846110f1a1dd03fc56434f8"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h20-closed.png",
+            "sha256": "5f3b8b0ff682a45555bdfd3e6fb0f60096b360386424c049fe73d54e81167440"
+          }
+        },
+        "open": {
+          "browser": {
+            "path": "browser-navigation-indicator-vega-dark-10-h20-open.png",
+            "sha256": "bc86bd7b1045d7c4db77be56c1f26b86282881f49a4f25ff6fbf879ca4d6e137"
+          },
+          "native": {
+            "path": "navigation-indicator\\vega-dark-10-h20-open.png",
+            "sha256": "a428c2622c9a1ebe62d0345325b0e1b7583310f86bc709b755baf3bf5787329e"
+          }
+        }
+      }
+    }
+  ],
+  "scope": "real native windows and screenshots; geometry and styling have separate Release regressions",
+  "raster_parity_complete": false
+}

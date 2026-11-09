@@ -1,0 +1,16 @@
+✔ barrel aliases and type-only exports preserve the real public names (8.1409ms)
+✔ private hooks stay private while public component aliases and recipes are recorded (2.8182ms)
+✔ direct runtime declarations and default exports are not silently lost (180.3888ms)
+✔ unresolved star exports fail instead of declaring an empty public contract (1.6128ms)
+✔ reference generation covers every pinned component and public runtime export (227.4061ms)
+✔ fixed official registry contains only component initialization defaults (11.4631ms)
+✔ actual reference generation excludes website mobile active opacity and page layout rules (3.4141ms)
+✔ browser oracle inputs retain the exact bytes measured by their captures (1031.9802ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1308.1498

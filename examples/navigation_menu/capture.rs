@@ -52,7 +52,7 @@ async fn record(
     if case.direction == Direction::Ltr
         && case.orientation == Orientation::Horizontal
         && !case.edge
-        && matches!(phase, "keyboard-open" | "hover-switch")
+        && matches!(phase, "closed" | "keyboard-open" | "hover-switch")
     {
         ui.screenshot_full().await?.save(format!(
             "artifacts/native-navigation-menu-{}-{}-{phase}.png",

@@ -1,4 +1,4 @@
-//! Native trigger, link and indicator with the installed recipes.
+//! Native trigger and link with the installed recipes.
 mod skin;
 use super::{
     AnchorRect, NavigationMenuContentContext, NavigationMenuContext, NavigationMenuItemContext,
@@ -6,7 +6,6 @@ use super::{
 };
 use crate::{bindings::Bindings, native_alias::native_alias, theme::Theme};
 use gfx_ui::{
-    Color,
     build::{BuildContext, Widget},
     elements::{Rect, Svg, SvgDocument, Text},
     input::CursorIcon,
@@ -15,7 +14,6 @@ use gfx_ui::{
     lib::peniko::kurbo::Affine,
     macros::{WidgetTrace, component},
     prelude::*,
-    props::BorderRadius,
     scene::{event_ctx::EventCtx, scene_ctx::SceneCtx},
     semantics::SemanticRole,
     var::StateCell,
@@ -437,49 +435,4 @@ fn bind_navigation_events<T: Clone + PartialEq + 'static>(
         }
         Ok(())
     });
-}
-
-#[component(hierarchy:root {arrow}, initialize:initialize)]
-pub struct NavigationMenuIndicator {
-    #[child]
-    #[clip]
-    pub root: Rect,
-    #[child]
-    #[view_transform]
-    arrow: Rect,
-    #[default(Bindings::default())]
-    bindings: Bindings,
-}
-impl NavigationMenuIndicator {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())?;
-        self.root
-            .color(Color::TRANSPARENT)
-            .height(px(6.0))
-            .flex_direction(flex_row())
-            .justify_content(justify_center())
-            .align_items(align_end())
-            .overflow_x(gfx_ui::lib::taffy::Overflow::Clip)
-            .overflow_y(gfx_ui::lib::taffy::Overflow::Clip);
-        self.root.semantics_handle().set_excluded(true);
-        self.arrow
-            .width(px(8.0))
-            .height(px(8.0))
-            .flex_shrink(0.0)
-            .border_radius(BorderRadius::all(2.0))
-            .translate(
-                Affine::translate((0.0, 3.6))
-                    * Affine::rotate_about(std::f64::consts::FRAC_PI_4, (4.0, 4.0)),
-            );
-        Ok(())
-    }
-
-    pub fn configure(&mut self, theme: &Theme) {
-        self.bindings.clear();
-        let tokens = theme.tokens.clone();
-        self.arrow
-            .color(self.bindings.value([tokens.dependency()], move || {
-                gfx_ui::Brush::Solid(tokens.get_val().border)
-            }));
-    }
 }

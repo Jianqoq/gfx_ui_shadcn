@@ -1,0 +1,2898 @@
+{
+  "schema": 1,
+  "binary_sha256": "684328092ec0926b18cf31e036d03d96adfaf7de53a1ad38280970f968da2626",
+  "scenes": [
+    {
+      "scene": "instant-nova-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "animated-nova-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-nova-light-rtl-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-nova-light-ltr-vertical",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        }
+      ],
+      "matched_bounds": 263,
+      "maximum_geometry_error_px": 0.0127
+    },
+    {
+      "scene": "instant-nova-light-ltr-horizontal-edge",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-nova-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "animated-nova-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-nova-dark-rtl-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-nova-dark-ltr-vertical",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        }
+      ],
+      "matched_bounds": 263,
+      "maximum_geometry_error_px": 0.0127
+    },
+    {
+      "scene": "instant-nova-dark-ltr-horizontal-edge",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "animated-vega-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-light-rtl-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-light-ltr-vertical",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        }
+      ],
+      "matched_bounds": 263,
+      "maximum_geometry_error_px": 0.0127
+    },
+    {
+      "scene": "instant-vega-light-ltr-horizontal-edge",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "animated-vega-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-dark-rtl-horizontal",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    },
+    {
+      "scene": "instant-vega-dark-ltr-vertical",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        }
+      ],
+      "matched_bounds": 263,
+      "maximum_geometry_error_px": 0.0127
+    },
+    {
+      "scene": "instant-vega-dark-ltr-horizontal-edge",
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "no-wrap",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "docs",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "overview",
+          "events": [
+            "explore:list-navigation"
+          ]
+        },
+        {
+          "phase": "content-next",
+          "focus": "details",
+          "events": []
+        },
+        {
+          "phase": "escape",
+          "focus": "explore",
+          "events": [
+            "-:escape-key"
+          ]
+        },
+        {
+          "phase": "tab-next-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "guide-keyboard-open",
+          "focus": "start",
+          "events": [
+            "guides:list-navigation"
+          ]
+        },
+        {
+          "phase": "back-to-trigger",
+          "focus": "guides",
+          "events": []
+        },
+        {
+          "phase": "tab-into-popup",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "tab-second-link",
+          "focus": "releases",
+          "events": []
+        },
+        {
+          "phase": "tab-third-link",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "tab-next-item",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "focus-out",
+          "focus": "after",
+          "events": [
+            "-:focus-out"
+          ]
+        },
+        {
+          "phase": "hover-open",
+          "focus": "after",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "patient-click",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "hover-switch",
+          "focus": "start",
+          "events": [
+            "guides:trigger-hover"
+          ]
+        },
+        {
+          "phase": "hover-bridge",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "link-stays-open",
+          "focus": "releases",
+          "events": [
+            "/releases"
+          ]
+        },
+        {
+          "phase": "link-closes",
+          "focus": "guides",
+          "events": [
+            "/examples",
+            "-:link-press"
+          ]
+        },
+        {
+          "phase": "content-resized",
+          "focus": "guides",
+          "events": [
+            "explore:trigger-hover"
+          ]
+        },
+        {
+          "phase": "outside-press",
+          "focus": "after",
+          "events": [
+            "-:focus-out",
+            "after"
+          ]
+        }
+      ],
+      "matched_bounds": 375,
+      "maximum_geometry_error_px": 0.02441
+    }
+  ]
+}

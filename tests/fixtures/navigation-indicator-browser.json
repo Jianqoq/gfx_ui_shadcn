@@ -1,0 +1,3183 @@
+{
+  "schema": 1,
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/navigation-menu.tsx": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/navigation-menu.tsx": "3b53f2c0954cc8efb62520fca5495ce4a42194803d0656a9c51293114b33e4cb",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/capture-navigation-indicator.mjs": "44c0815d225021ae51e2bb829c2ea65887c5cda2be546ce1c939b0dd83423898"
+  },
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-0-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-2-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-4-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-7-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-14-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-20-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h10-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h20-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-0-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-2-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-4-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-7-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-14-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-20-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h10-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-light-10-h20-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-0-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-2-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-4-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-7-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-14-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-20-h6-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h10-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h20-closed.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-0-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-2-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-4-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-7-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-14-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-20-h6-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h10-open.png"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 86.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 61.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-nova-dark-10-h20-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-0-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-2-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-4-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-7-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-14-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-20-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h10-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "closed",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h20-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-0-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-2-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-4-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-7-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-14-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-20-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h10-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "open",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(0.922 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-light-10-h20-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-0-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-2-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-4-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-7-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-14-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-20-h6-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h10-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "closed",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h20-closed.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 0,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-0-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 2,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          1.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-2-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 4,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          2.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-4-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 7,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          4.2,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-7-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 14,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          8.4,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-14-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 20,
+      "height": 6,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 6
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 103.93689727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 3.59375,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-20-h6-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 10,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 10
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 110.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313705444335938
+        },
+        "width": 8,
+        "height": 8,
+        "top": 6,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h10-open.png"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "open",
+      "radius": 10,
+      "height": 20,
+      "root": {
+        "box": {
+          "x": 24,
+          "y": 104,
+          "width": 98.25,
+          "height": 20
+        },
+        "overflowX": "hidden",
+        "overflowY": "hidden",
+        "transform": "none",
+        "rotate": "none",
+        "opacity": "1",
+        "state": null
+      },
+      "arrow": {
+        "box": {
+          "x": 67.46814727783203,
+          "y": 126.34314727783203,
+          "width": 11.313705444335938,
+          "height": 11.313713073730469
+        },
+        "width": 8,
+        "height": 8,
+        "top": 12,
+        "transform": "none",
+        "rotate": "45deg",
+        "origin": "4px 4px",
+        "corners": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "fill": "oklch(1 0 0 / 0.1)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px"
+      },
+      "screenshot": "browser-navigation-indicator-vega-dark-10-h20-open.png"
+    }
+  ]
+}
