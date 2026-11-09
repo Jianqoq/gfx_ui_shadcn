@@ -335,10 +335,7 @@ impl NavigationMenuPositioner {
                     * Affine::translate((-origin.0, -origin.1))
             },
         ));
-        let f = self.fade.clone();
-        self.inner
-            .popup
-            .pixel_snap_scope(&b.cell([f.dependency()], move || f.get_val() == 1.0));
+        // A fade does not own descendant fitting; preserve explicit caller policy on configure.
         let pose = visual.panels.clone();
         self.inner
             .carrier

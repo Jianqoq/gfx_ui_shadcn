@@ -204,3 +204,54 @@ aligned instead of leaving independent pins behind.
 The merged integration passes 1,167 release tests with five existing ignores, including the
 independent copied-source consumer, plus formatting and strict workspace/all-target Clippy.
 The App verifies its native light/dark resting pixels and interruptible page transitions separately.
+
+## Stable pixel fitting across popup presentation
+
+Popup opacity, translation and zoom never own descendant pixel-fitting permission.
+The primitive's default scope permission remains stable during entry, interruption,
+reversal, completion and exit. An application may bind a popup's scope explicitly;
+reconfiguring the component must preserve that binding, including opt-out. This does
+not force snapping on exact-data children, alter logical layout or replace authored
+CSS transforms with rounded movement.
+
+The root cause was progress-derived scope gates in shared anchored content, Dialog
+presentation, Select and Navigation Menu. They disabled fitting until exactly 1.0
+and detached a caller's policy when configured again. Removing those gates fixes
+policy ownership rather than compensating with font offsets or another animation
+sampler. The renderer's existing fitting/presentation path remains responsible for
+raster placement; authored timing and source geometry are unchanged.
+
+The six public-component regressions in tests/popup_pixel_policy.rs cover Popover,
+Hover Card, Tooltip, Dialog, retained Select and Navigation Menu. Controlled-progress
+cases include fractional samples, reversal, endpoint-adjacent overshoot and completion;
+unchanged text retains node identity and shaped glyph storage. All cases verify that
+a caller's live opt-out/opt-in binding survives reconfiguration. These tests prove
+policy and retained shaping semantics, not complete browser raster or optical-axis
+equivalence; the independent native visual and source geometry gates remain required.
+
+### Native regression checkpoint — 2026-11-09
+
+The final component graph passes 1,405 Release tests in 135 suites with the five original
+ignores, including the copied-source consumer compile/run. Formatting, strict workspace/
+all-target Release Clippy and documentation checks pass, as do 64 evidence-tool and eight
+official reference-integrity tests. The existing Alert Dialog geometry regression now also
+requires stable fitting permission across its progress samples; it no longer codifies the
+retired progress gate.
+
+A fresh unchanged-source Chromium capture and the actual DX12 navigation_menu executable
+cover 16 instant scenes plus four normal animated scenes: 20 native windows, 472 interaction
+states and 7,052 compared boxes. The maximum measured settled geometry difference is
+0.02441px under the existing 0.07px check. Highlight samples and disabled-text contrast pass
+the existing pixel checks. Focus, events, expansion, selection, direction, collision, popup
+handoffs and exit behavior agree. The original early hover sample retains its established
+geometry exclusion while in flight; no limit or oracle was changed for this checkpoint.
+
+[The frozen source/executable-bound evidence](screenshots/popup-pixel-policy/evidence.json)
+archives raw native/browser states, receipts, screenshots and source hashes under a new
+directory. Earlier evidence stays unchanged. Use the existing Navigation Menu capture and
+comparison commands in navigation-menu.md; SHADCN_ANIMATE=1 selects its normal Motion path.
+
+This is a Navigation Menu interaction/settled-geometry regression plus six-family policy
+coverage. It is not a full animation-frame, SVG, optical-axis, antialiasing or all-component
+visual acceptance result. Formal registry acceptance remains five of 64 components; the
+original 387-export scope and App HOLD are unchanged. No App source or version lock changed.

@@ -233,11 +233,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .shadows(scope.value([p.dependency(), t.dependency()], move || {
             super::shadows::layers(p.get_val(), &t.get_val())
         }));
-    // Fit resting UI ink, but preserve continuous fractional motion throughout the transition.
-    let paint = progress.clone();
-    surface
-        .popup
-        .pixel_snap_scope(&scope.cell([paint.dependency()], move || paint.get_val() == 1.0));
+    // Presentation progress must not replace the caller's stable descendant fitting policy.
     let (paint, size, p) = (progress.clone(), size.clone(), presentation.clone());
     let movement_dependencies = movement.map(|movement| {
         let [remembered, preview] = movement.dependencies();

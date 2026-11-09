@@ -133,10 +133,11 @@ fn standalone_content_uses_320px_at_the_narrow_breakpoint_and_keeps_its_context_
                 progress.set(p);
                 semantic_snapshot(&mut *content, ctx, (width, 720.0)).unwrap();
                 assert_eq!(content.root.root.content.popup.get_size(), extent);
-                assert_eq!(
+                // Shared Dialog presentation preserves policy throughout motion, including
+                // the Alert variant; progress must never toggle caller-owned fitting permission.
+                assert!(
                     content.popup_mut().get_base().pixel_snap_scope_enabled(),
-                    p == 1.0,
-                    "fractional motion must not inherit resting paint fitting"
+                    "fractional motion must preserve descendant fitting permission"
                 );
             }
         }

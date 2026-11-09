@@ -1,0 +1,34 @@
+
+running 6 tests
+navigation_menu_preserves_fitting_permission_and_live_caller_policy_when_reconfigured --- FAILED
+closed_select_preserves_fitting_permission_and_live_caller_policy_when_reconfigured --- FAILED
+... 5/6
+dialog_keeps_fitting_and_the_callers_live_policy_across_progress_and_reconfiguration --- FAILED
+
+failures:
+
+---- navigation_menu_preserves_fitting_permission_and_live_caller_policy_when_reconfigured stdout ----
+
+thread 'navigation_menu_preserves_fitting_permission_and_live_caller_policy_when_reconfigured' (56788) panicked at tests\popup_pixel_policy.rs:259:9:
+navigation fade must not disable fitting permission
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- closed_select_preserves_fitting_permission_and_live_caller_policy_when_reconfigured stdout ----
+
+thread 'closed_select_preserves_fitting_permission_and_live_caller_policy_when_reconfigured' (42720) panicked at tests\popup_pixel_policy.rs:217:9:
+select's closed progress must not disable fitting permission
+
+---- dialog_keeps_fitting_and_the_callers_live_policy_across_progress_and_reconfiguration stdout ----
+
+thread 'dialog_keeps_fitting_and_the_callers_live_policy_across_progress_and_reconfiguration' (27232) panicked at tests\popup_pixel_policy.rs:148:13:
+dialog progress 0 disabled descendant fitting
+
+
+failures:
+    closed_select_preserves_fitting_permission_and_live_caller_policy_when_reconfigured
+    dialog_keeps_fitting_and_the_callers_live_policy_across_progress_and_reconfiguration
+    navigation_menu_preserves_fitting_permission_and_live_caller_policy_when_reconfigured
+
+test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--test popup_pixel_policy`

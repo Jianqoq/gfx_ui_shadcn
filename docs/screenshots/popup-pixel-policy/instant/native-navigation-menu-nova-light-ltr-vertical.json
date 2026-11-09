@@ -1,0 +1,4712 @@
+[
+  {
+    "events": [],
+    "focus": null,
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "closed"
+  },
+  {
+    "events": [],
+    "focus": "explore",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab"
+  },
+  {
+    "events": [],
+    "focus": "guides",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "next"
+  },
+  {
+    "events": [],
+    "focus": "docs",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "skip-disabled"
+  },
+  {
+    "events": [],
+    "focus": "docs",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "no-wrap"
+  },
+  {
+    "events": [],
+    "focus": "docs",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "home"
+  },
+  {
+    "events": [
+      "explore:list-navigation"
+    ],
+    "focus": "overview",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 116.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "overview",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "details",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "keyboard-open"
+  },
+  {
+    "events": [
+      "explore:list-navigation"
+    ],
+    "focus": "details",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 116.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "overview",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "details",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "content-next"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key"
+    ],
+    "focus": "explore",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "escape"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key"
+    ],
+    "focus": "guides",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab-next-trigger"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "start",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "guide-keyboard-open"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "guides",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "back-to-trigger"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "start",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab-into-popup"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "releases",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab-second-link"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "examples",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab-third-link"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation"
+    ],
+    "focus": "disabled",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 116.0,
+          "width": 260.0,
+          "x": 24.0,
+          "y": 148.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "start",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 188.0
+        },
+        "controls": null,
+        "current": true,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "releases",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 252.0,
+          "x": 28.0,
+          "y": 224.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "examples",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "tab-next-item"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation",
+      "-:focus-out"
+    ],
+    "focus": "after",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "focus-out"
+  },
+  {
+    "events": [
+      "explore:list-navigation",
+      "-:escape-key",
+      "guides:list-navigation",
+      "-:focus-out",
+      "explore:trigger-hover"
+    ],
+    "focus": "after",
+    "nodes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 66.1806640625,
+          "x": 24.0,
+          "y": 12.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "before",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "nav",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 144.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "list",
+        "invokable": false,
+        "role": "List",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 86.2509765625,
+          "x": 24.0,
+          "y": 68.0
+        },
+        "controls": "popup",
+        "current": null,
+        "disabled": false,
+        "expanded": true,
+        "focusable": true,
+        "id": "explore",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "guides-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 82.8330078125,
+          "x": 24.0,
+          "y": 104.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": false,
+        "focusable": true,
+        "id": "guides",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "disabled-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 140.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": true,
+        "expanded": false,
+        "focusable": true,
+        "id": "disabled",
+        "invokable": false,
+        "role": "Button",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 94.1806640625,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "docs-item",
+        "invokable": false,
+        "role": "ListItem",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 54.1796875,
+          "x": 24.0,
+          "y": 176.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "docs",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "positioner",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "popup",
+        "invokable": false,
+        "role": "Navigation",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 80.0,
+          "width": 220.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": false,
+        "id": "explore-content",
+        "invokable": false,
+        "role": "Generic",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 116.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "overview",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 36.0,
+          "width": 212.0,
+          "x": 28.0,
+          "y": 152.0
+        },
+        "controls": null,
+        "current": false,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "details",
+        "invokable": true,
+        "role": "Link",
+        "visible": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 54.9560546875,
+          "x": 470.0,
+          "y": 68.0
+        },
+        "controls": null,
+        "current": null,
+        "disabled": false,
+        "expanded": null,
+        "focusable": true,
+        "id": "after",
+        "invokable": true,
+        "role": "Button",
+        "visible": true
+      }
+    ],
+    "phase": "hover-open"
+  }
+]

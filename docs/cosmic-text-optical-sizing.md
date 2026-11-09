@@ -77,3 +77,26 @@ preserves the new native captures separately from earlier checkpoint reports. Th
 command is the regular comparison followed by requiring default_auto_ink_bound_passes to be true;
 it currently fails with the native 224px / browser 210px title. The ordinary comparator retains
 both independent browser conditions rather than accepting optical-none as the default source.
+
+## Official API and issue recheck — 2026-11-09
+
+The official default-branch src/font/mod.rs blob
+26564ab8c0aa280cea7b2f57c1df341a12fa9d8a still constructs a location using only wght.
+Font::new accepts database, face ID and weight; the cached font identity has no optical
+size coordinate and Attrs has no public variation-axis input. Rechecking the public
+API did not reveal a supported way to route opsz through the existing official shaping
+and rasterization path. This observation does not justify switching to a fork.
+
+[Issue 229](https://github.com/pop-os/cosmic-text/issues/229) is closed, but the linked
+[PR 371](https://github.com/pop-os/cosmic-text/pull/371) concerns kerning and ligature
+features. Its closure is not evidence that optical-size variations were implemented.
+[Issue 406](https://github.com/pop-os/cosmic-text/issues/406), concerning variable
+axes including optical size, remains open at this check. Limited pull-request searches
+for opsz and font variations returned no matching result; that search alone cannot
+establish absence of every possible upstream fix.
+
+The component and renderer continue using the pinned official dependency. The default
+browser oracle, its optical:auto behavior and comparison thresholds stay unchanged.
+The independently recorded Portal failure (Inter 18px/500: browser 123.328125px,
+native 125.4287109375px) therefore remains an explicit fidelity gap. See
+[Portal evidence](portal-text-inheritance.md); no registry acceptance status is promoted.

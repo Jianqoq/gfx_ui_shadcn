@@ -283,12 +283,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         });
         let p = self.progress.clone();
         self.inner.popup.opacity(&p);
-        let p = self.progress.clone();
-        self.inner.popup.pixel_snap_scope(
-            &self
-                .bindings
-                .cell([p.dependency()], move || p.get_val() == 1.),
-        );
+        // Opacity/zoom preserve descendant fitting and the caller's live scope binding.
         super::skin_popup::apply(
             ctx,
             self.inner.popup.as_mut(),

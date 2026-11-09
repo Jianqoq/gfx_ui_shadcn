@@ -283,8 +283,8 @@ impl AnchoredLayout {
                 }
             }),
         );
-        let paint = progress.clone();
-        popup.pixel_snap_scope(&b.cell([paint.dependency()], move || paint.get_val() == 1.0));
+        // Progress changes presentation, never the caller's fitting permission. Switching the
+        // policy at completion jumps fractional text/edges and detaches explicit caller bindings.
         Ok(())
     }
 }
