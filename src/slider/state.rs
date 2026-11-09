@@ -27,6 +27,8 @@ pub struct SliderState {
     pub css_direction: StateCell<Direction>,
     /// Language preferences for readable numeric values; raw values and form entries stay numeric.
     pub locale: State<super::NumberLocale>,
+    /// Optional native ECMA-402 options; None differs from an explicit empty decimal format.
+    pub format: State<Option<super::NumberFormatOptions>>,
 }
 impl Default for SliderState {
     fn default() -> Self {
@@ -39,6 +41,7 @@ impl Default for SliderState {
             collision: StateCell::default(),
             css_direction: StateCell::default(),
             locale: State::default(),
+            format: State::default(),
         }
     }
 }
@@ -107,6 +110,9 @@ impl SliderState {
                 bindings.on_retire(move || drop(watch));
             }
         }
+        let format_changed = changed.clone();
+        let format_watch = self.format.watch(move || format_changed());
+        bindings.on_retire(move || drop(format_watch));
         let locale_changed = changed.clone();
         let locale_watch = self.locale.watch(move || locale_changed());
         bindings.on_retire(move || drop(locale_watch));
@@ -191,6 +197,10 @@ impl SliderScale {
     }
 }
 impl SliderSnapshot {
+    /// Base Thumb indexes live values; Root's raw array shape independently controls proposals.
+    pub(super) fn thumb_index(&self, ordinal: usize) -> usize {
+        if self.values.len() > 1 { ordinal } else { 0 }
+    }
     pub(super) fn same_view(&self, other: &Self) -> bool {
         self.value.same_property(&other.value)
             && same_numbers(&self.values, &other.values)

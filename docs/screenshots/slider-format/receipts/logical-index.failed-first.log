@@ -1,0 +1,64 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 1m 36s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-e5f13c0338720875.exe)
+
+running 1 test
+
+thread 'slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path' (24320) panicked at src\slider\model\tests.rs:469:67:
+called `Result::unwrap()` on an `Err` value: Slider thumb index is outside the current value array
+
+Stack backtrace:
+   0: std::backtrace_rs::backtrace::win64::trace
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1: std::backtrace_rs::backtrace::trace_unsynchronized
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2: std::backtrace::Backtrace::create
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\backtrace.rs:331
+   3: std::backtrace::Backtrace::capture
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\backtrace.rs:296
+   4: <anyhow::Error>::msg::<&str>
+   5: <gfx_ui_shadcn::slider::math::SliderScale>::keyboard
+   6: <gfx_ui_shadcn::slider::model::Model>::key
+   7: gfx_ui::testing::with_build_context::<(), gfx_ui_shadcn::slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path::{closure#0}>
+   8: <gfx_ui::elements::canvas_view::CanvasScene>::new::<<gfx_ui::elements::canvas_view::CanvasScene as core::default::Default>::default::{closure#0}>::{closure#0}
+   9: core::ops::function::FnOnce::call_once
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\core\src\ops\function.rs:250
+  10: test::__rust_begin_short_backtrace<enum2$<core::result::Result<tuple$<>,alloc::string::String> >,enum2$<core::result::Result<tuple$<>,alloc::string::String> > (*)()>
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\test\src\lib.rs:724
+  11: test::run_test_in_process
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\test\src\lib.rs:747
+  12: test::run_test::closure$0
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\test\src\lib.rs:668
+  13: test::run_test::closure$1
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\test\src\lib.rs:698
+  14: std::sys::backtrace::__rust_begin_short_backtrace<test::run_test::closure_env$1,tuple$<> >
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\sys\backtrace.rs:166
+  15: std::thread::lifecycle::spawn_unchecked::closure$1::closure$0
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\thread\lifecycle.rs:70
+  16: core::panic::unwind_safe::impl$25::call_once
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\core\src\panic\unwind_safe.rs:275
+  17: std::panicking::catch_unwind::do_call
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\panicking.rs:575
+  18: std::panicking::catch_unwind
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\panicking.rs:543
+  19: std::panic::catch_unwind
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\panic.rs:359
+  20: std::thread::lifecycle::spawn_unchecked::closure$1
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\thread\lifecycle.rs:68
+  21: core::ops::function::FnOnce::call_once<std::thread::lifecycle::spawn_unchecked::closure_env$1<test::run_test::closure_env$1,tuple$<> >,tuple$<> >
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\core\src\ops\function.rs:250
+  22: std::sys::thread::windows::impl$0::new::thread_start
+             at /rustc/14210df0e27ccd7d9e6a05b8085cbd438e4bbc65/library\std\src\sys\thread\windows.rs:58
+  23: BaseThreadInitThunk
+  24: RtlUserThreadStart
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path ... FAILED
+
+failures:
+
+failures:
+    slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 760 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--lib`

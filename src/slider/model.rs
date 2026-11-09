@@ -47,6 +47,7 @@ struct Inner {
     configuration: RefCell<Option<Configuration>>,
     view: State<Option<SliderSnapshot>>,
     value_text: RefCell<super::value_text::Reading>,
+    format: RefCell<Option<super::NumberFormatOptions>>,
     gesture: RefCell<Option<gesture::Gesture>>,
     dragging: Cell<bool>,
     captured: StateCell<bool>,
@@ -104,6 +105,7 @@ impl Model {
             configuration: RefCell::default(),
             view: State::new(None),
             value_text: RefCell::default(),
+            format: RefCell::default(),
             gesture: RefCell::default(),
             dragging: Cell::new(false),
             captured: StateCell::new(false),
@@ -160,13 +162,19 @@ impl Model {
         let raw = state.value().unwrap_or(SliderValue::Scalar(scale.min));
         let values = raw.values(scale)?;
         let mut value_text = super::value_text::Reading::default();
-        value_text.prepare(&state.locale.get_ref(), &values, state.thumb_count(&raw))?;
+        value_text.prepare(
+            &state.locale.get_ref(),
+            state.format.get_ref().as_ref(),
+            &values,
+            state.thumb_count(&raw),
+        )?;
         self.0.bindings.clear();
         self.stop();
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
         self.0.value_text.borrow_mut().replace(value_text);
+        self.0.format.replace(state.format.get_ref().clone());
         self.0.configuration.replace(Some(Configuration {
             state: state.clone(),
             events,
@@ -216,10 +224,21 @@ impl Model {
         let value = state.value().unwrap_or(SliderValue::Scalar(scale.min));
         let values = value.values(scale)?;
         let thumb_count = state.thumb_count(&value);
-        self.0
-            .value_text
-            .borrow_mut()
-            .prepare(&state.locale.get_ref(), &values, thumb_count)?;
+        // Base's useValueAsRef effect commits after a successful thumb reading. Read it
+        // once per transaction; neither per-thumb retries nor failed frames advance it.
+        {
+            let mut format = self.0.format.borrow_mut();
+            self.0.value_text.borrow_mut().prepare(
+                &state.locale.get_ref(),
+                format.as_ref(),
+                &values,
+                thumb_count,
+            )?;
+            let requested = state.format.get_ref();
+            if *format != *requested {
+                *format = requested.clone();
+            }
+        }
         let snapshot = SliderSnapshot {
             thumb_count,
             value,
@@ -292,11 +311,7 @@ impl Model {
         if s.disabled || ordinal >= s.thumb_count || s.values.is_empty() {
             return Ok(false);
         }
-        let index = if matches!(s.value, SliderValue::Array(_)) {
-            ordinal
-        } else {
-            0
-        };
+        let index = s.thumb_index(ordinal);
         let Some(value) =
             s.scale
                 .keyboard(&s.value, index, key, self.0.direction.get_val(), shift)?
@@ -326,11 +341,7 @@ impl Model {
         let Some(s) = view.as_ref() else {
             return Ok(None);
         };
-        let index = if matches!(s.value, SliderValue::Scalar(_)) {
-            0
-        } else {
-            ordinal
-        };
+        let index = s.thumb_index(ordinal);
         Ok(s.values.get(index).map(|value| ThumbReading {
             value: *value,
             scale: s.scale,
@@ -344,7 +355,7 @@ impl Model {
             return Ok(false);
         }
         let range = matches!(s.value, SliderValue::Array(_));
-        let index = if range { ordinal } else { 0 };
+        let index = s.thumb_index(ordinal);
         let value = s.scale.input_value(value, index, range, &s.values)?;
         if !s.scale.valid_distance(&value) {
             return Ok(false);
@@ -367,6 +378,7 @@ impl Model {
         self.stop();
         self.0.bindings.clear();
         self.0.configuration.borrow_mut().take();
+        self.0.format.borrow_mut().take();
         self.0.value_text.borrow_mut().replace(Default::default());
     }
 }

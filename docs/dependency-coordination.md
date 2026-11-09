@@ -757,3 +757,27 @@ last reported main 3820de2ec6974d4c579c1876c789e85b43995ed6 while continuing HOL
 on its accepted e4d99ec9 / 34156669 / 1fb6f760 pair. No App source, manifest or
 dependency lock was changed by this chat. Continue HOLD; do not auto-adopt or
 merge this candidate.
+
+## Slider formats and logical thumb indices candidate — HOLD
+
+This candidate starts from component 10d48f64aaa258e5c6a99140a60c8d309f1483e6
+and keeps renderer da158a60d80695304e455798358696e4f5f317d0, Tileink
+64a4aedbbe54dd7ea65be2029a49d9ad81fc55db and Motion ed9807a0.
+It adds reactive SliderState.format with typed number options, preserves the pinned source's
+post-render options-reference ordering, and shares logical thumb indexing across view, keyboard,
+input, direct press and form paths. Invalid replacements remain atomic; failed frames cannot
+commit an options effect. No App code or dependency lock changes.
+
+The final component workspace passes 1,422 Release checks / 138 suites (five existing ignores),
+including actual source-copy consumer compile/run; docs, fmt and strict all-target Clippy pass.
+The official 55-case/four-profile matrix covers 1,004 valid states and 24 expected rejections.
+The final binary completes 196 native windows / 980 states; source geometry stays within
+0.015251px. Seventy-seven checker and eight reference tests plus all 387 exports pass.
+See slider.md and screenshots/slider-format/validation.json for the bound scope and limitations.
+Formal full-port completion remains 5/64.
+
+The App owner reported main 838a38d85b018da4829d83a6e1dc35b4d984e1c5 with 665 UI /
+76 Host Release checks and separate historical/native flows validated. Its accepted shadcn
+e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer
+341566696f8be1f6d8e354cc4f073154df2b6bc6, Tileink 1fb6f760 and Motion ed9807a0
+remain unchanged. Continue HOLD; do not auto-adopt or merge this candidate.

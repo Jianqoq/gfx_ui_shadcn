@@ -43,20 +43,8 @@ fn decimal(value: f64) -> Decimal {
     };
     result
 }
-/// Intl's default decimal policy, shared by range descriptions without format options.
-#[derive(Debug)]
-pub(crate) struct DefaultDecimalFormatter(NumberFormatter);
-impl DefaultDecimalFormatter {
-    pub fn new(locale: &NumberLocale) -> anyhow::Result<Self> {
-        Ok(Self(NumberFormatter::new(
-            locale,
-            &NumberFormatOptions::default(),
-        )?))
-    }
-    pub fn format(&self, value: f64) -> anyhow::Result<String> {
-        anyhow::ensure!(value.is_finite(), "Formatted control values must be finite");
-        Ok(self.0.format(value))
-    }
-}
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod oracle_options;

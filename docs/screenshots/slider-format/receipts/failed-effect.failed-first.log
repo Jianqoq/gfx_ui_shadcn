@@ -1,0 +1,19 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2.71s
+     Running tests\slider_format.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_format-9a0268f16c53d367.exe)
+
+running 1 test
+
+thread 'rejected_live_readings_do_not_commit_options_on_a_failed_frame' (48488) panicked at tests\slider_format.rs:389:9:
+a render retry must not commit an effect from the failed reading
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rejected_live_readings_do_not_commit_options_on_a_failed_frame ... FAILED
+
+failures:
+
+failures:
+    rejected_live_readings_do_not_commit_options_on_a_failed_frame
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test slider_format`

@@ -443,3 +443,67 @@ fn rejected_candidates_cannot_replace_a_committed_slider_configuration() {
         assert_eq!(original.value(), Some(SliderValue::Array(vec![21., 70.])));
     });
 }
+
+#[test]
+fn retained_single_value_thumbs_share_the_official_logical_index_in_every_path() {
+    with_build_context(|ctx| {
+        for action in ["key", "input", "press", "form"] {
+            let state = SliderState::new(SliderValue::Array(vec![10., 80.]));
+            let events = Rc::new(RefCell::new(Vec::new()));
+            let output = events.clone();
+            let (_root, model) = configured(
+                ctx,
+                &state,
+                SliderEvents {
+                    on_value_change: Some(Rc::new(move |change| {
+                        output.borrow_mut().push(change.clone());
+                        Ok(ChangeDecision::Accept)
+                    })),
+                    ..Default::default()
+                },
+            );
+            state.set_value(SliderValue::Array(vec![25.]));
+            assert_eq!(model.snapshot().unwrap().thumb_count, 2);
+            let expected = match action {
+                "key" => {
+                    assert!(model.key(1, SliderKey::Right, false).unwrap());
+                    Some(SliderValue::Array(vec![26.]))
+                }
+                "input" => {
+                    assert!(model.input(1, 27.).unwrap());
+                    Some(SliderValue::Array(vec![27.]))
+                }
+                "press" => {
+                    // A blank-track tie still refers to a physical ordinal. Only a direct
+                    // thumb's own event publishes its shared logical index.
+                    assert!(!model.press(1, false, 30.).unwrap());
+                    assert!(model.press(1, true, 25.).unwrap());
+                    assert_eq!(model.active_index(), Some(0));
+                    assert!(model.move_to(30.).unwrap());
+                    model.release(false).unwrap();
+                    Some(SliderValue::Scalar(30.))
+                }
+                "form" => {
+                    let form = model.context().form_snapshot(Some("allocation")).unwrap();
+                    assert_eq!(form.input_values, ["25", "25"]);
+                    assert_eq!(
+                        form.entries,
+                        [
+                            ("allocation".into(), "25".into()),
+                            ("allocation".into(), "25".into())
+                        ]
+                    );
+                    None
+                }
+                _ => unreachable!(),
+            };
+            if let Some(value) = expected {
+                assert_eq!(state.value().unwrap(), value, "{action}: callback shape");
+                assert_eq!(events.borrow().len(), 1);
+                assert_eq!(events.borrow()[0].active_thumb_index, 0);
+            } else {
+                assert!(events.borrow().is_empty());
+            }
+        }
+    });
+}

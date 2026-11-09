@@ -17,7 +17,7 @@ class ReadableValueEvidence(unittest.TestCase):
         self.source = next(scene for scene in oracle["reports"] if scene["name"] == "range")
         self.native = {field: self.source[field] for field in ("style", "mode", "name")}
         self.native["phases"] = []
-        for phase in self.source["phases"][:2]:
+        for phase in self.source["phases"]:
             state = phase["state"]
             self.native["phases"].append({"op": phase["op"], "state": {
                 "events": 0, "raw_bits": state["value_bits"], "entries": state["entries"],
@@ -36,7 +36,7 @@ class ReadableValueEvidence(unittest.TestCase):
             COMPARE.compare_scene(self.source, packet)
 
     def test_matching_semantic_packet_is_accepted(self):
-        self.assertEqual(len(COMPARE.compare_scene(self.source, self.native)), 2)
+        self.assertEqual(len(COMPARE.compare_scene(self.source, self.native)), 5)
 
     def test_numeric_nan_and_infinite_geometry_are_rejected(self):
         for value in [float("nan"), float("inf"), -float("inf")]:
@@ -54,6 +54,10 @@ class ReadableValueEvidence(unittest.TestCase):
         self.reject(lambda packet: packet["phases"][1]["state"]["thumbs"][0].update(id="replacement"))
         self.reject(lambda packet: packet["phases"][1]["state"]["thumbs"][0].update(focused=False))
         self.reject(lambda packet: packet["phases"][1]["state"]["thumbs"][0]["box"].update(x=0))
+
+    def test_stale_format_text_and_missing_clear_are_rejected(self):
+        self.reject(lambda packet: packet["phases"][3]["state"]["thumbs"][0].update(text="20.125 start range"))
+        self.reject(lambda packet: packet["phases"].pop(3))
 
     def test_missing_reordered_or_extra_states_are_rejected(self):
         self.reject(lambda packet: packet["phases"].pop())

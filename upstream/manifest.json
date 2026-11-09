@@ -3865,9 +3865,17 @@
         "src/slider/native/pointer.rs",
         "tests/slider_zero.rs",
         "tests/slider_value_text.rs",
-        "src/number_format/tests.rs"
+        "src/number_format/tests.rs",
+        "src/slider/value_text/tests.rs",
+        "src/number_format/format/tests.rs",
+        "tests/slider_format.rs"
       ],
-      "visual_captures": [],
+      "visual_captures": [
+        "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",
+        "docs/screenshots/slider-format/native-slider-format-nova-dark-negative-zero-initial.png",
+        "docs/screenshots/slider-format/native-slider-format-vega-light-vertical-range-initial.png",
+        "docs/screenshots/slider-format/native-slider-format-vega-dark-unit-long-clear.png"
+      ],
       "status": "in_progress",
       "recipe_exports": []
     },

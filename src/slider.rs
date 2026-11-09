@@ -15,7 +15,12 @@ pub use state::{
 };
 mod model;
 mod value_text;
-pub use crate::number_format::NumberLocale;
+pub use crate::number_format::{
+    NumberCompactDisplay, NumberCurrencyDisplay, NumberCurrencySign, NumberFormatOptions,
+    NumberGrouping, NumberLocale, NumberLocaleMatcher, NumberNotation, NumberRoundingMode,
+    NumberRoundingPriority, NumberSignDisplay, NumberStyle, NumberTrailingZeroDisplay,
+    NumberUnitDisplay,
+};
 pub use model::SliderContext;
 
 mod native;

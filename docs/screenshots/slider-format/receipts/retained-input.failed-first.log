@@ -1,0 +1,23 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2.54s
+     Running tests\slider_format.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_format-9a0268f16c53d367.exe)
+
+running 3 tests
+
+thread 'retained_uncontrolled_thumbs_share_index_zero_after_values_shrink_to_one' (43580) panicked at tests\slider_format.rs:258:13:
+assertion `left == right` failed
+  left: Some(Number(80.0))
+ right: Some(Number(25.0))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test retained_uncontrolled_thumbs_share_index_zero_after_values_shrink_to_one ... FAILED
+test initial_explicit_formats_apply_to_range_scalar_and_multiple_thumb_values ... ok
+test all_official_format_scenes_match_native_values_forms_and_live_publications ... ok
+
+failures:
+
+failures:
+    retained_uncontrolled_thumbs_share_index_zero_after_values_shrink_to_one
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.65s
+
+error: test failed, to rerun pass `--test slider_format`

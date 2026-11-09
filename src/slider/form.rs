@@ -1,7 +1,7 @@
 //! Form projection follows the nested range inputs; raw display/proposal values remain separate.
 mod decimal;
 mod range;
-use super::{SliderContext, SliderValue};
+use super::SliderContext;
 use crate::form::ValidationError;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SliderFormSnapshot {
@@ -29,11 +29,7 @@ impl SliderContext {
         // The Control div's own disabled flag alone cannot describe that native input state.
         let will_validate = !snapshot.input_disabled && snapshot.thumb_count != 0;
         for ordinal in 0..snapshot.thumb_count {
-            let index = if matches!(snapshot.value, SliderValue::Array(_)) {
-                ordinal
-            } else {
-                0
-            };
+            let index = snapshot.thumb_index(ordinal);
             let projected = range::project(snapshot.values.get(index).copied(), snapshot.scale);
             if will_validate && error.is_none() {
                 error = if projected.underflow {

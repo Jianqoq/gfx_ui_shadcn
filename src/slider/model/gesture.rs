@@ -14,8 +14,8 @@ impl Model {
         if s.disabled || ordinal >= s.thumb_count || s.values.is_empty() {
             return Ok(false);
         }
-        let mut index = if direct_thumb && !matches!(s.value, SliderValue::Array(_)) {
-            0
+        let mut index = if direct_thumb {
+            s.thumb_index(ordinal)
         } else {
             ordinal
         };

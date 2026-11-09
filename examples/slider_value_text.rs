@@ -1,4 +1,6 @@
-//! Actual native windows for the official default-decimal Slider value-text cases.
+//! Real native acceptance for all valid official Slider locale/format/value publications.
+#[path = "../tests/support/slider_format.rs"]
+mod oracle;
 use gfx_ui_shadcn::{
     checkable::ChangeDecision,
     gfx_ui::{
@@ -13,10 +15,7 @@ use gfx_ui_shadcn::{
         semantics::{AutomationValue, SemanticRole},
         var::State,
     },
-    slider::{
-        NumberLocale, Slider, SliderContext, SliderEvents, SliderProps, SliderScale, SliderState,
-        SliderValue,
-    },
+    slider::{Slider, SliderContext, SliderEvents, SliderOrientation, SliderProps, SliderState},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -31,7 +30,6 @@ fn choice() -> (String, String, String) {
         std::env::var("SHADCN_SLIDER_CASE").unwrap_or_else(|_| "range".into()),
     )
 }
-
 #[component(hierarchy:root {slider status}, prepare:prepare)]
 struct Scene {
     #[child]
@@ -40,8 +38,6 @@ struct Scene {
     slider: Slider,
     #[child]
     status: Rect,
-    #[default(SliderState::default())]
-    state: SliderState,
     #[default(None)]
     report: Option<SliderContext>,
     #[default(Rc::new(Cell::new(0)))]
@@ -53,15 +49,14 @@ impl Scene {
     fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         if let Some(report) = &self.report {
             let snapshot = report.snapshot()?;
-            let raw = match &snapshot.value {
-                SliderValue::Scalar(value) => std::slice::from_ref(value),
-                SliderValue::Array(values) => values,
-            };
-            self.status_value.set_if_changed(json!({
-                "raw_bits": raw.iter().map(|value| format!("{:016x}", value.to_bits())).collect::<Vec<_>>(),
-                "entries": report.form_snapshot(Some("allocation"))?.entries,
-                "events": self.changes.get(),
-            }).to_string());
+            self.status_value.set_if_changed(
+                json!({
+                    "raw_bits": oracle::bits(&snapshot.value),
+                    "entries": report.form_snapshot(Some("allocation"))?.entries,
+                    "events": self.changes.get(),
+                })
+                .to_string(),
+            );
         }
         Ok(())
     }
@@ -78,41 +73,11 @@ impl WidgetInit for Scene {
             .find(|case| case["name"] == name)
             .ok_or_else(|| anyhow::anyhow!("Unknown Slider case {name}"))?;
         anyhow::ensure!(
-            (spec.get("format").is_none()
-                || (spec["value"]
-                    .as_array()
-                    .is_some_and(|value| value.len() == 2)
-                    && spec["format"]
-                        .as_object()
-                        .is_some_and(|format| format.is_empty())))
-                && spec.get("error").is_none(),
-            "This window covers default decimal value text; explicit format/error cases use separate gates"
+            spec.get("error").is_none() && spec.get("phase_error").is_none(),
+            "Rejected publications are exercised by slider_format's complete source matrix; this window captures valid native states"
         );
-        let value = if let Some(value) = spec["value"].as_f64() {
-            SliderValue::Scalar(value)
-        } else {
-            SliderValue::Array(
-                spec["value"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .map(|value| value.as_f64().unwrap())
-                    .collect(),
-            )
-        };
-        self.state = SliderState::controlled(State::new(value));
-        self.state.scale.set(SliderScale {
-            min: spec["min"].as_f64().unwrap_or(0.),
-            max: spec["max"].as_f64().unwrap_or(100.),
-            step: spec["step"].as_f64().unwrap_or(0.001),
-            ..Default::default()
-        });
-        let locale = if let Some(locales) = spec["locale"].as_array() {
-            NumberLocale::new(locales.iter().map(|tag| tag.as_str().unwrap()))
-        } else {
-            NumberLocale::from(spec["locale"].as_str().unwrap_or("en-US"))
-        };
-        self.state.locale.set(locale.clone());
+        let state = oracle::state(spec);
+        let initial_locale = oracle::locale(spec);
         let theme = Theme::new(
             if mode == "dark" {
                 Mode::Dark
@@ -135,7 +100,7 @@ impl WidgetInit for Scene {
         self.slider.configure(
             ctx,
             &theme,
-            &self.state,
+            &state,
             SliderProps::default(),
             SliderEvents {
                 on_value_change: Some(Rc::new(move |_| {
@@ -154,6 +119,9 @@ impl WidgetInit for Scene {
             .inset_top(px(48.))
             .width(px(320.))
             .automation_id("slider");
+        if state.orientation.get_val() == SliderOrientation::Vertical {
+            self.slider.width(px(32.)).height(px(128.));
+        }
         self.report = Some(self.slider.context());
         self.status
             .width(px(1.))
@@ -161,28 +129,35 @@ impl WidgetInit for Scene {
             .color(gfx_ui::Color::TRANSPARENT)
             .automation_id("status")
             .semantic_value(&self.status_value);
-        let state = self.state.clone();
         let owner = self.root.id();
-        let changed_locale = if locale.locales() == ["de-DE"] {
-            "ar-EG"
-        } else {
-            "de-DE"
-        };
-        let command = Command::new("slider.locale", "Change the numeric language", move |_| {
-            state.locale.set(changed_locale.into());
-            Ok(())
-        });
+        let commands: Vec<_> = ["locale", "format", "clear", "values"]
+            .into_iter()
+            .map(|op| {
+                let state: SliderState = state.clone();
+                let locale = initial_locale.clone();
+                Command::new(
+                    format!("slider.{op}"),
+                    format!("Publish Slider {op}"),
+                    move |_| {
+                        oracle::action(&state, &locale, op);
+                        Ok(())
+                    },
+                )
+            })
+            .collect();
         self.root.on_mounted(ctx, move |event| {
-            event.build_context()?.register_command(owner, &command)?;
+            let mut ctx = event.build_context()?;
+            for command in &commands {
+                ctx.register_command(owner, command)?;
+            }
             Ok(())
         });
         Ok(())
     }
 }
-
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, name) = choice();
-    let prefix = format!("artifacts/native-slider-value-text-{style}-{mode}-{name}");
+    let prefix = format!("artifacts/native-slider-format-{style}-{mode}-{name}");
     ui.wait_for_id("slider").visible().await?;
     ui.move_mouse((580., 220.)).await?;
     ui.wait_until_idle(Duration::from_secs(5)).await?;
@@ -190,7 +165,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     if initial
         .nodes
         .iter()
-        .any(|node| node.role == SemanticRole::Slider)
+        .any(|n| n.role == SemanticRole::Slider && n.focusable)
     {
         ui.find(AutomationSelector::by_role(SemanticRole::Slider).nth(0))
             .await?
@@ -198,15 +173,13 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             .await?;
     }
     let mut phases = Vec::new();
-    for op in ["initial", "locale"] {
-        if op == "locale" {
-            ui.invoke_command("slider.locale").await?;
+    for op in ["initial", "locale", "format", "clear", "values"] {
+        if op != "initial" {
+            ui.invoke_command(format!("slider.{op}")).await?;
         }
         ui.wait_until_idle(Duration::from_secs(5)).await?;
         let snapshot = ui.semantics_snapshot().await?;
-        let status = snapshot
-            .unique_node_by_automation_id("status")
-            .ok_or_else(|| anyhow::anyhow!("Missing native status"))?;
+        let status = snapshot.unique_node_by_automation_id("status").unwrap();
         let Some(AutomationValue::Text(text)) = &status.value else {
             anyhow::bail!("Missing native reading")
         };
@@ -222,9 +195,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
                 json!({
                     "id":format!("{:?}", node.id),
                     "value":match &node.value {Some(AutomationValue::Number(value)) => Some(*value), _ => None},
-                    "text":node.value_text,
-                    "value_settable":node.value_settable,
-                    "focused":node.focused,
+                    "text":node.value_text, "value_settable":node.value_settable, "focused":node.focused,
                     "box":{"x":bounds.x,"y":bounds.y,"width":bounds.width,"height":bounds.height},
                 })
             }).collect());
@@ -241,17 +212,16 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             "native_executable_sha256":format!("{:x}", Sha256::digest(std::fs::read(std::env::current_exe()?)?)),
         }))?,
     )?;
-    println!("Two real native readable-value states: {style}/{mode}/{name}");
+    println!("Five native format states: {style}/{mode}/{name}");
     Ok(())
 }
-
 #[app(hierarchy:window,args:())]
 struct Demo {
     window: Window<Scene>,
 }
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
-        title: "Native Slider readable values".into(),
+        title: "Native Slider formatting".into(),
         width: 600,
         height: 240,
         pixel_align: false,
@@ -264,8 +234,8 @@ fn main() -> anyhow::Result<()> {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,
-            AutomationScenario::new("slider-value-text")
-                .step("Compare retained readable values", capture),
+            AutomationScenario::new("slider-format")
+                .step("Retained numeric and readable values", capture),
         );
     }
     AppRunner::new(Demo { window }).run(())

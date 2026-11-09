@@ -10,15 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main(executable):
     cases = json.loads((ROOT / "tests/fixtures/slider-value-text-cases.json").read_text(encoding="utf-8"))
-    eligible = [case["name"] for case in cases if "error" not in case and (
-        "format" not in case or (isinstance(case["value"], list) and len(case["value"]) == 2 and case["format"] == {})
-    )]
+    eligible = [case["name"] for case in cases if "error" not in case and "phase_error" not in case]
+    assert len(eligible) == 49
     artifacts = ROOT / "artifacts"
     artifacts.mkdir(exist_ok=True)
     for style in ("nova", "vega"):
         for mode in ("light", "dark"):
             for name in eligible:
-                prefix = "native-slider-value-text-" + "-".join((style, mode, name))
+                prefix = "native-slider-format-" + "-".join((style, mode, name))
                 packet = artifacts / (prefix + ".json")
                 packet.unlink(missing_ok=True)
                 environment = dict(os.environ, SHADCN_STYLE=style, SHADCN_MODE=mode, SHADCN_SLIDER_CASE=name, SHADCN_CAPTURE="1")

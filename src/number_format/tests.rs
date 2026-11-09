@@ -1,4 +1,7 @@
 use super::*;
+fn default_formatter(locale: &NumberLocale) -> anyhow::Result<NumberFormatter> {
+    NumberFormatter::new(locale, &NumberFormatOptions::default())
+}
 
 #[test]
 fn default_decimal_matches_the_unmodified_official_helper_locale_matrix() {
@@ -25,7 +28,7 @@ fn default_decimal_matches_the_unmodified_official_helper_locale_matrix() {
                     .map(|tag| tag.as_str().unwrap()),
             )
         };
-        let formatter = DefaultDecimalFormatter::new(&locale);
+        let formatter = default_formatter(&locale);
         if report.get("error").is_some() {
             assert!(
                 formatter.is_err(),
@@ -43,7 +46,7 @@ fn default_decimal_matches_the_unmodified_official_helper_locale_matrix() {
         for sample in report["values"].as_array().unwrap() {
             let value =
                 f64::from_bits(u64::from_str_radix(sample["bits"].as_str().unwrap(), 16).unwrap());
-            let actual = formatter.format(value).unwrap();
+            let actual = formatter.format(value);
             let expected = sample["text"].as_str().unwrap();
             if actual != expected {
                 let official = cldr["reports"]
@@ -117,11 +120,11 @@ fn native_locale_defaults_match_independent_official_cldr_49_patterns() {
     let mut failures = Vec::new();
     for report in source["reports"].as_array().unwrap() {
         let locale = report["locale"].as_str().unwrap();
-        let formatter = DefaultDecimalFormatter::new(&locale.into()).unwrap();
+        let formatter = default_formatter(&locale.into()).unwrap();
         for sample in report["values"].as_array().unwrap() {
             let value =
                 f64::from_bits(u64::from_str_radix(sample["bits"].as_str().unwrap(), 16).unwrap());
-            let actual = formatter.format(value).unwrap();
+            let actual = formatter.format(value);
             if actual != sample["text"].as_str().unwrap() {
                 failures.push(format!(
                     "{locale}/{value:?}: {actual:?} != {:?}",
@@ -154,8 +157,8 @@ fn decimal_defaults_preserve_local_digits_grouping_rounding_and_signed_zero() {
         ("en-US", 9.9995, "10"),
         ("en-US", f64::MAX, &f64::MAX.to_string()),
     ] {
-        let formatter = DefaultDecimalFormatter::new(&locale.into()).unwrap();
-        let actual = formatter.format(value).unwrap();
+        let formatter = default_formatter(&locale.into()).unwrap();
+        let actual = formatter.format(value);
         if value == f64::MAX {
             assert_eq!(actual.replace(',', ""), expected);
         } else {
@@ -166,17 +169,17 @@ fn decimal_defaults_preserve_local_digits_grouping_rounding_and_signed_zero() {
 
 #[test]
 fn javascript_exponent_spellings_preserve_large_and_subnormal_finite_inputs() {
-    let formatter = DefaultDecimalFormatter::new(&"en-US".into()).unwrap();
+    let formatter = default_formatter(&"en-US".into()).unwrap();
     for value in [1e21_f64, 1e300, f64::MAX] {
         assert_eq!(
-            formatter.format(value).unwrap().replace(',', ""),
+            formatter.format(value).replace(',', ""),
             value.to_string(),
             "finite {value:?} must not fail when its shortest form has e+"
         );
     }
     for value in [1e-7, f64::MIN_POSITIVE, f64::from_bits(1)] {
-        assert_eq!(formatter.format(value).unwrap(), "0");
-        assert_eq!(formatter.format(-value).unwrap(), "-0");
+        assert_eq!(formatter.format(value), "0");
+        assert_eq!(formatter.format(-value), "-0");
     }
 }
 
@@ -185,19 +188,15 @@ fn well_formed_unregistered_long_language_subtags_fall_back_after_validation() {
     for unknown in ["abcde-US", "abcdefgh"] {
         let locale = NumberLocale::new([unknown, "de-DE"]);
         assert_eq!(
-            DefaultDecimalFormatter::new(&locale)
-                .unwrap()
-                .format(1234.5)
-                .unwrap(),
+            default_formatter(&locale).unwrap().format(1234.5),
             "1.234,5"
         );
     }
-    assert!(DefaultDecimalFormatter::new(&NumberLocale::new(["en-US", "abcde_INVALID"])).is_err());
+    assert!(default_formatter(&NumberLocale::new(["en-US", "abcde_INVALID"])).is_err());
     assert_eq!(
-        DefaultDecimalFormatter::new(&"en-t-abcde".into())
+        default_formatter(&"en-t-abcde".into())
             .unwrap()
-            .format(1234.5)
-            .unwrap(),
+            .format(1234.5),
         "1,234.5"
     );
 }
@@ -205,26 +204,23 @@ fn well_formed_unregistered_long_language_subtags_fall_back_after_validation() {
 #[test]
 fn locale_lists_validate_every_tag_and_try_the_next_supported_language() {
     let locale = NumberLocale::new(["zz-ZZ", "de-DE"]);
-    let formatter = DefaultDecimalFormatter::new(&locale).unwrap();
-    assert_eq!(formatter.format(1234.5).unwrap(), "1.234,5");
+    let formatter = default_formatter(&locale).unwrap();
+    assert_eq!(formatter.format(1234.5), "1.234,5");
     let english = NumberLocale::new(["en-US", "de-DE"]);
     assert_eq!(
-        DefaultDecimalFormatter::new(&english)
-            .unwrap()
-            .format(1234.5)
-            .unwrap(),
+        default_formatter(&english).unwrap().format(1234.5),
         "1,234.5"
     );
-    assert!(DefaultDecimalFormatter::new(&NumberLocale::new(["en-US", "bad_locale"])).is_err());
-    assert!(DefaultDecimalFormatter::new(&"".into()).is_err());
-    assert!(DefaultDecimalFormatter::new(&"bad_locale".into()).is_err());
+    assert!(default_formatter(&NumberLocale::new(["en-US", "bad_locale"])).is_err());
+    assert!(default_formatter(&"".into()).is_err());
+    assert!(default_formatter(&"bad_locale".into()).is_err());
 }
 
 #[test]
-fn nonfinite_numbers_are_rejected_without_changing_a_prepared_formatter() {
-    let formatter = DefaultDecimalFormatter::new(&"en-US".into()).unwrap();
-    for value in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
-        assert!(formatter.format(value).is_err());
-    }
-    assert_eq!(formatter.format(1.25).unwrap(), "1.25");
+fn default_decimal_uses_actual_intl_nonfinite_text() {
+    let formatter = default_formatter(&"en-US".into()).unwrap();
+    assert_eq!(formatter.format(f64::NAN), "NaN");
+    assert_eq!(formatter.format(f64::INFINITY), "∞");
+    assert_eq!(formatter.format(f64::NEG_INFINITY), "-∞");
+    assert_eq!(formatter.format(1.25), "1.25");
 }

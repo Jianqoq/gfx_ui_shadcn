@@ -4,8 +4,8 @@ The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Tra
 with edge-aligned thumbs and the installed Nova/Vega recipes. The native module is `src/slider.rs`
 and the CLI can install its source and required dependencies. Installation is distinct from
 verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
-transactions and form projection have bounded evidence. Explicit format options, full Field interaction,
-raster/motion and high-DPI acceptance still need completion.
+transactions, form projection and typed locale/format options have bounded evidence. Full Field interaction,
+custom aria-valuetext, raster/motion and high-DPI acceptance still need completion.
 
 ## Authoritative evidence
 
@@ -157,28 +157,83 @@ Some initially unused invalid locales first throw when those previous options ar
 The recorder observes actual inputs and errors; it does not prevalidate unused options with
 an independent formatter. Those results are preserved as source facts.
 
-Native default decimal descriptions and live language preferences now use the independent
-readable-value channel. Set `SliderState.locale` with `NumberLocale::from("de-DE")` or an ordered
-`NumberLocale::new(["de-DE", "en-US"])`; its empty default uses the platform locale. Constructors
-keep their existing signatures; direct `SliderState` struct literals must include the new field.
-The descriptions cache locale preparation and value bits separately from the numeric
-view, preserve negative zero, and never rewrite actions, form entries, focus, authored track sizes
-or thumb identity. Invalid replacement configuration is rejected before replacing subscriptions.
-The actual native projection covers 120 initial/language states across four profiles, plus four
-expected invalid-locale errors. Scalar/single/empty/longer arrays retain the source's lazy
-validation and absent default descriptions. Two-value empty format options are equivalent to this
-default policy; general explicit format options are not implemented yet.
+Native descriptions now share the complete typed number formatter with Progress. Set
+`SliderState.locale` to `NumberLocale::from("de-DE")` or an ordered locale list;
+the empty default uses the platform locale. `SliderState.format` is
+`State<Option<NumberFormatOptions>>`, with the same public option types exported from `slider`.
+For example:
 
-See [the default formatter's data, algorithms and independent oracles](number-format.md).
-The source-only 220-scene file remains broader evidence than the implemented default seam.
-Currency/unit/percent/notation/digit options, custom aria-valuetext and the live explicit-format
-reference-effect behavior above remain open gates. Slider stays in_progress.
+```rust
+use gfx_ui_shadcn::slider::{NumberFormatOptions, NumberStyle, SliderState};
 
-The [fresh native readable-value report](screenshots/slider-value-text-native.json) records
-60 actual windows / 120 states / 120 captures on the current renderer. The maximum geometry delta
-from the official source is 0.015236px (inside the existing 0.025px Taffy boundary); each window's
-before/after native PNG bytes are identical. The report binds the executable, exact official
-oracle and current source hashes. It does not claim browser raster or explicit format-option parity.
+let state = SliderState::default();
+state.locale.set("en-US".into());
+state.format.set(Some(NumberFormatOptions {
+    style: NumberStyle::Currency,
+    currency: Some("USD".into()),
+    ..Default::default()
+}));
+```
+
+`None` and `Some(NumberFormatOptions::default())` are distinct. Only two-value ranges get
+default descriptions; explicit options also format scalars and other cardinalities. Preserve
+the official start/end suffixes only for two values. Unused locale/options are not validated
+when no rendered numeric input needs text. The public runtime accepts typed options; the
+development-only JSON decoder is shared by number-format tests and native acceptance fixtures.
+
+This fixes the missing runtime options path, rather than approximating currency/units with
+component-local string concatenation. The shared formatter covers decimal, percent, currency,
+units, notation, grouping, rounding and numbering systems; see [number-format.md](number-format.md)
+and its official-data/browser differential oracles.
+
+The native model commits the options reference once per dirty publication, after successfully
+preparing that publication's reading from the previous reference. This preserves the pinned source's observable
+format-only effect ordering above. Stable frames, per-thumb reads and failed readings do not
+advance it again. A failed render cannot
+silently commit options and recover just because the framework retries; reconfiguration resets the
+error boundary with a validated candidate. Unchanged options are not cloned on every value tick.
+Preparing locale/options and formatting numeric bits have separate retained caches. Formatting
+publishes only readable semantics, without rebuilding thumbs, overwriting authored dimensions,
+changing numeric/form values or emitting change/commit callbacks. Invalid replacement options
+are rejected before retiring the committed configuration or its subscriptions.
+
+A failed-first regression also found a live-cardinality error: an uncontrolled two-thumb template
+can retain two physical inputs after its value becomes a one-element array. Base maps both to
+logical index zero. Checking the raw scalar/array variant instead left the second input's
+previous number behind. Native semantic, layout, keyboard, direct-input, direct-thumb and form
+paths now share the live logical index. This is a root-cause correction: successful entries duplicate index zero for retained
+single-value inputs, while the Root's raw scalar/array callback shape remains independent. A blank-track
+nearest-thumb tie still uses its physical ordinal, as the pinned Control does.
+
+`tests/slider_format.rs` replaces the old default-only matrix with all 55 official cases in all
+four profiles: 1,004 valid states plus 24 expected source rejection states, with no skipped
+format cases. It checks exact text, original IEEE-754 bits (including signed zero), successful
+entries, retained input identity, numeric actions/limits, unchanged formatting geometry and
+stable-frame behavior. Reconfiguration tests cover rejected options and retired source watchers.
+
+[The new native format evidence](screenshots/slider-format/evidence.json) records the 49 valid
+cases through initial, locale, format, clear and numeric-value updates in all four profiles.
+Its checker requires every phase, exact text/bits/forms/focus and retained inputs, compares
+source geometry within the documented 0.025px Taffy boundary, and requires identical native
+PNG bytes through the first four formatting-only phases. The six cases with rejection phases
+are covered by the complete native semantic matrix, not claimed as window/raster evidence.
+This does not prove complete browser-raster, custom aria-valuetext, Field, motion or high-DPI
+parity. Slider and the full port remain in progress.
+
+The final [validation receipt](screenshots/slider-format/validation.json) binds 1,422 passing
+workspace Release tests in 138 suites (five existing ignores), the independent source-installed
+consumer compile/run, documentation, formatting and strict workspace/all-target Release Clippy.
+Seventy-seven evidence-tool and eight official-reference tests pass; all 64 components / 387
+runtime exports remain accounted for. The final executable completes all 196 windows / 980 states,
+with maximum source geometry delta 0.015251px. Source and resource hashes cover the entire native
+crate, and historical bundles retain their original bytes. Formal completion remains 5/64.
+
+The [earlier default-only native report](screenshots/slider-value-text-native.json) remains
+immutable evidence for its recorded source/executable combination: 60 windows / 120 states,
+with a maximum geometry delta of 0.015236px. It is not relabelled as current explicit-format
+coverage.
+
+Earlier default-only validation checkpoint:
 
 This checkpoint passes 1,179 workspace Release tests in 105 suites (five existing ignores),
 including the independent copied-source consumer, plus documentation validation, formatting,

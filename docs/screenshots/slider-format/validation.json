@@ -1,0 +1,87 @@
+{
+  "scope": "Slider typed number-format/runtime index checkpoint; full component and full port fidelity remain incomplete.",
+  "full_component_parity": false,
+  "full_port_verified_components": 5,
+  "pinned_component_count": 64,
+  "component_base_revision": "10d48f64aaa258e5c6a99140a60c8d309f1483e6",
+  "dependencies": {
+    "cosmic-text": {
+      "version": "0.19.0",
+      "source": "git+https://github.com/pop-os/cosmic-text.git?rev=5ea7aae78611652a6c88ba84d8ef3e3099fb32cf#5ea7aae78611652a6c88ba84d8ef3e3099fb32cf"
+    },
+    "gfx_motion": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb7270b73649fed67b7fce72f#ed9807a0d35ecf6eb7270b73649fed67b7fce72f"
+    },
+    "gfx_ui": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=da158a60d80695304e455798358696e4f5f317d0#da158a60d80695304e455798358696e4f5f317d0"
+    },
+    "taffy": {
+      "version": "0.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    "tileink": {
+      "version": "0.1.2",
+      "source": "git+https://github.com/Jianqoq/tileink.git?rev=64a4aedbbe54dd7ea65be2029a49d9ad81fc55db#64a4aedbbe54dd7ea65be2029a49d9ad81fc55db"
+    }
+  },
+  "native_executable_sha256": "61cd8be6dd4e42d1325e120f81e24d2d2efcc83d2cba7e93b50a22ae94903a61",
+  "evidence_sha256": "b2cbc39cdcc374c2fe9a9b245fc770fed99a6bd27e37743c53aed052ef822039",
+  "official_matrix": {
+    "cases": 55,
+    "profiles": 4,
+    "valid_states": 1004,
+    "expected_rejections": 24
+  },
+  "native_windows": {
+    "scenes": 196,
+    "states": 980,
+    "captures": 980,
+    "maximum_geometry_delta_px": 0.01525115966796875
+  },
+  "final_release": {
+    "passed": 1422,
+    "failed": 0,
+    "original_ignored": 5,
+    "suites": 138,
+    "source_install_consumer": "compiled and ran",
+    "documentation_exit": 0,
+    "fmt_exit": 0,
+    "strict_workspace_all_targets_clippy_exit": 0,
+    "native_example_build_exit": 0
+  },
+  "tools": {
+    "python_tests": 77,
+    "reference_tests": 8,
+    "public_runtime_exports": 387
+  },
+  "manual_visual_review": [
+    "native-slider-format-nova-light-currency-accounting-initial.png",
+    "native-slider-format-nova-dark-negative-zero-initial.png",
+    "native-slider-format-vega-light-vertical-range-initial.png",
+    "native-slider-format-vega-dark-unit-long-clear.png"
+  ],
+  "receipts": {
+    "docs/screenshots/slider-format/receipts/clippy-release.log": "38315f0c99b0064aa7e7dd32df3caff86d8a114f76967d47eb00a2c95f321dc4",
+    "docs/screenshots/slider-format/receipts/documentation.log": "d38e6ea6d69ddb377e4a4380b22926f3864806998a850d5e28c8459dfc09f014",
+    "docs/screenshots/slider-format/receipts/exports.log": "71264597900c508cc3373d14159b1aad1319b804a9df39e15e39b0ed63029dd6",
+    "docs/screenshots/slider-format/receipts/failed-effect.failed-first.log": "48c62fec7e317f36e16dbeb653f59a1b39253e1fcb16f7bb2fdb9298e38e0936",
+    "docs/screenshots/slider-format/receipts/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/screenshots/slider-format/receipts/inventory.log": "53c73a93b6bfd0930ea90ea0923f94edc89e9fb4240a9088da1c2db83545a2f4",
+    "docs/screenshots/slider-format/receipts/logical-index.failed-first.log": "813e4ad63ca9eb642df2b19f635357b9d3fe44120bddc27855fd14607693a21a",
+    "docs/screenshots/slider-format/receipts/missing-options.failed-first.log": "5a8d5266629657e27b98c13a1b41ec6a9edf36c0dee6ea945ea814eda7bcf8c5",
+    "docs/screenshots/slider-format/receipts/native-build.log": "507eea93a2e765f5ab2feb9d9459a6bb40939943b823cfe100ceb2eeacf68919",
+    "docs/screenshots/slider-format/receipts/native-comparison.log": "c6d75610c6b11efe7fb8ffc0e6b7771fcb69815b74305a5c48069d0c3ea79f02",
+    "docs/screenshots/slider-format/receipts/native-windows.log": "223897d35f498caf583df2c3a7b2a2759f4a6355413c2bb004cb73d513d5dec2",
+    "docs/screenshots/slider-format/receipts/python-checkers.log": "4b0dfb49904f3d915d3d40491cfb51e847b88c9c91e4db65738e1b450ee4f86a",
+    "docs/screenshots/slider-format/receipts/reference-integrity.log": "dc6f03ef7d2f509f0624367339406958d6c00a0c46b223ac395234aa64b72974",
+    "docs/screenshots/slider-format/receipts/retained-input.failed-first.log": "b9d6a83f0dcf445105593684914c2ec71f312ef43a83f212862baf5b4593b104",
+    "docs/screenshots/slider-format/receipts/workspace-release.log": "1b833f0b09c36014faa44b12c249866881450dafdd7c55336f6dfca0cbda45b6"
+  },
+  "limitations": [
+    "Only the 49 valid cases claim real window/raster capture evidence; rejected publications have semantic test coverage.",
+    "Full browser raster, custom aria-valuetext, Field interaction, Motion and high-DPI Slider fidelity remain open.",
+    "App stays on its owner-accepted dependency graph; no App source, manifest or lock changes."
+  ]
+}

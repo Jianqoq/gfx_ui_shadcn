@@ -12,8 +12,7 @@ use gfx_ui_shadcn::{
     slider::{
         NumberLocale, Slider, SliderEvents, SliderProps, SliderScale, SliderState, SliderValue,
     },
-    style::Style,
-    theme::{Mode, Theme},
+    theme::Theme,
 };
 use serde_json::Value;
 
@@ -91,122 +90,6 @@ fn actual_range_thumbs_publish_official_readable_values_beside_raw_numbers() {
             "official default range",
         );
     });
-}
-
-#[test]
-fn unformatted_values_and_live_locales_match_all_official_profiles_without_form_changes() {
-    let cases: Vec<Value> =
-        serde_json::from_str(include_str!("fixtures/slider-value-text-cases.json")).unwrap();
-    let source: Value =
-        serde_json::from_str(include_str!("fixtures/slider-value-text-browser.json")).unwrap();
-    let mut checked = 0;
-    let mut errors = 0;
-    for report in source["reports"].as_array().unwrap() {
-        let spec = cases
-            .iter()
-            .find(|spec| spec["name"] == report["name"])
-            .unwrap();
-        // Currency/unit/explicit digit options have a separate, still-open implementation gate.
-        if spec.get("format").is_some()
-            && !(spec["value"]
-                .as_array()
-                .is_some_and(|value| value.len() == 2)
-                && spec["format"]
-                    .as_object()
-                    .is_some_and(|format| format.is_empty()))
-        {
-            continue;
-        }
-        with_build_context(|ctx| {
-            let value = if let Some(value) = spec["value"].as_f64() {
-                SliderValue::Scalar(value)
-            } else {
-                SliderValue::Array(
-                    spec["value"]
-                        .as_array()
-                        .unwrap()
-                        .iter()
-                        .map(|value| value.as_f64().unwrap())
-                        .collect(),
-                )
-            };
-            let state = SliderState::new(value);
-            state.scale.set(SliderScale {
-                min: spec["min"].as_f64().unwrap_or(0.),
-                max: spec["max"].as_f64().unwrap_or(100.),
-                step: spec["step"].as_f64().unwrap_or(0.001),
-                ..Default::default()
-            });
-            let initial_locale = if let Some(locales) = spec["locale"].as_array() {
-                NumberLocale::new(locales.iter().map(|tag| tag.as_str().unwrap()))
-            } else {
-                NumberLocale::from(spec["locale"].as_str().unwrap_or("en-US"))
-            };
-            state.locale.set(initial_locale.clone());
-            let theme = Theme::new(
-                if report["mode"] == "dark" {
-                    Mode::Dark
-                } else {
-                    Mode::Light
-                },
-                if report["style"] == "vega" {
-                    Style::Vega
-                } else {
-                    Style::Nova
-                },
-            );
-            let mut slider = Slider::build(ctx).unwrap();
-            let configured = slider.configure(
-                ctx,
-                &theme,
-                &state,
-                SliderProps::default(),
-                SliderEvents::default(),
-            );
-            if report["phases"][0].get("error").is_some() {
-                assert!(configured.is_err(), "{}", spec["name"]);
-                errors += 1;
-                return;
-            }
-            configured.unwrap();
-            slider.width(px(320.));
-            let original_value = state.value();
-            let original_form = slider.context().form_snapshot(Some("allocation")).unwrap();
-            for (phase, locale) in [
-                ("initial", initial_locale.clone()),
-                (
-                    "locale",
-                    NumberLocale::from(if initial_locale.locales() == ["de-DE"] {
-                        "ar-EG"
-                    } else {
-                        "de-DE"
-                    }),
-                ),
-            ] {
-                state.locale.set(locale);
-                let snapshot = frames::idle(slider.as_mut(), ctx, (400., 100.)).unwrap();
-                let expected = report["phases"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .find(|entry| entry["op"] == phase)
-                    .unwrap();
-                let label = format!(
-                    "{}/{}/{}/{}",
-                    report["style"], report["mode"], spec["name"], phase
-                );
-                assert_source(&snapshot, &expected["state"], &label);
-                assert_eq!(state.value(), original_value, "{label}");
-                assert_eq!(
-                    slider.context().form_snapshot(Some("allocation")).unwrap(),
-                    original_form,
-                    "{label}: locale changed successful entries or validation"
-                );
-                checked += 1;
-            }
-        });
-    }
-    assert_eq!((checked, errors), (120, 4));
 }
 
 #[test]

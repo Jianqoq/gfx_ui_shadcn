@@ -35,7 +35,7 @@ fn update_thumb(
     if !part.ready.get() {
         return false;
     }
-    let index = if s.values.len() > 1 { part.ordinal } else { 0 };
+    let index = s.thumb_index(part.ordinal);
     let Some(value) = s.values.get(index) else {
         return false;
     };
