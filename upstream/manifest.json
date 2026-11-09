@@ -3868,13 +3868,18 @@
         "src/number_format/tests.rs",
         "src/slider/value_text/tests.rs",
         "src/number_format/format/tests.rs",
-        "tests/slider_format.rs"
+        "tests/slider_format.rs",
+        "tests/slider_alignment.rs"
       ],
       "visual_captures": [
         "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",
         "docs/screenshots/slider-format/native-slider-format-nova-dark-negative-zero-initial.png",
         "docs/screenshots/slider-format/native-slider-format-vega-light-vertical-range-initial.png",
-        "docs/screenshots/slider-format/native-slider-format-vega-dark-unit-long-clear.png"
+        "docs/screenshots/slider-format/native-slider-format-vega-dark-unit-long-clear.png",
+        "docs/screenshots/slider-alignment/native-slider-alignment-nova-light-center-range-initial.png",
+        "docs/screenshots/slider-alignment/native-slider-alignment-vega-dark-center-vertical-initial.png",
+        "docs/screenshots/slider-alignment/native-slider-alignment-nova-dark-edge-center-loop-center.png",
+        "docs/screenshots/slider-alignment/native-slider-alignment-vega-light-pointer-direct-drag-edge.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

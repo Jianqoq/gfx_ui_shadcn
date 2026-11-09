@@ -1,0 +1,79 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 2.55s
+     Running tests\slider_alignment.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_alignment-dc92232ff9690bae.exe)
+
+running 1 test
+
+thread 'every_property_only_scene_matches_official_center_edge_and_client_edge_geometry' (60156) panicked at tests\slider_alignment.rs:175:5:
+676 alignment differences:
+"nova"/"light"/"default-range"/"center"/range.x: native 82.7, official 80
+"nova"/"light"/"default-range"/"center"/range.width: native 115.5, official 120
+"nova"/"light"/"default-range"/"center"/thumb.x: native 76.7, official 74
+"nova"/"light"/"default-range"/"center"/thumb.x: native 192.2, official 194
+"nova"/"light"/"default-range"/"edge"/range.x: native 82.7, official 83.59375
+"nova"/"light"/"default-range"/"edge"/range.width: native 115.5, official 114
+"nova"/"light"/"default-range"/"edge"/thumb.x: native 76.7, official 77.59375
+"nova"/"light"/"default-range"/"edge"/thumb.x: native 192.2, official 191.59375
+"nova"/"light"/"default-range"/"wide"/range.x: native 116.5, official 115.59375
+"nova"/"light"/"default-range"/"wide"/range.width: native 192.5, official 194
+"nova"/"light"/"default-range"/"wide"/thumb.x: native 110.5, official 109.59375
+"nova"/"light"/"default-range"/"wide"/thumb.x: native 303, official 303.59375
+"nova"/"light"/"center-range"/"initial"/range.x: native 38, official 32
+"nova"/"light"/"center-range"/"initial"/range.width: native 308, official 320
+"nova"/"light"/"center-range"/"initial"/thumb.x: native 32, official 26
+"nova"/"light"/"center-range"/"initial"/thumb.x: native 340, official 346
+"nova"/"light"/"center-range"/"narrow"/range.x: native 36.5, official 32
+"nova"/"light"/"center-range"/"narrow"/range.width: native 231, official 240
+"nova"/"light"/"center-range"/"narrow"/thumb.x: native 30.5, official 26
+"nova"/"light"/"center-range"/"narrow"/thumb.x: native 261.5, official 266
+"nova"/"light"/"center-range"/"wide"/range.x: native 39.5, official 32
+"nova"/"light"/"center-range"/"wide"/range.width: native 385, official 400
+"nova"/"light"/"center-range"/"wide"/thumb.x: native 33.5, official 26
+"nova"/"light"/"center-range"/"wide"/thumb.x: native 418.5, official 426
+"nova"/"light"/"center-range"/"values"/range.x: native 135, official 132
+"nova"/"light"/"center-range"/"values"/range.width: native 194, official 200
+"nova"/"light"/"center-range"/"values"/thumb.x: native 129, official 126
+"nova"/"light"/"center-range"/"values"/thumb.x: native 323, official 326
+"nova"/"light"/"center-range"/"reorder"/range.x: native 135, official 132
+"nova"/"light"/"center-range"/"reorder"/range.width: native 194, official 200
+"nova"/"light"/"center-range"/"reorder"/thumb.x: native 129, official 126
+"nova"/"light"/"center-range"/"reorder"/thumb.x: native 323, official 326
+"nova"/"light"/"center-range"/"reveal"/range.x: native 114.4, official 112
+"nova"/"light"/"center-range"/"reveal"/range.width: native 155.2, official 160
+"nova"/"light"/"center-range"/"reveal"/thumb.x: native 108.4, official 106
+"nova"/"light"/"center-range"/"reveal"/thumb.x: native 263.6, official 266
+"nova"/"light"/"center-scalar"/"initial"/range.width: native 113.8, official 112
+"nova"/"light"/"center-scalar"/"initial"/thumb.x: native 139.8, official 138
+"nova"/"light"/"center-scalar"/"initial"/thumb.x: native 139.8, official 138
+"nova"/"light"/"center-scalar"/"reveal"/range.width: native 113.8, official 112
+"nova"/"light"/"center-scalar"/"reveal"/thumb.x: native 139.8, official 138
+"nova"/"light"/"center-scalar"/"reveal"/thumb.x: native 139.8, official 138
+"nova"/"light"/"center-scalar"/"minimum"/range.width: native 6, official 0
+"nova"/"light"/"center-scalar"/"minimum"/thumb.x: native 32, official 26
+"nova"/"light"/"center-scalar"/"minimum"/thumb.x: native 32, official 26
+"nova"/"light"/"center-scalar"/"maximum"/range.width: native 314, official 320
+"nova"/"light"/"center-scalar"/"maximum"/thumb.x: native 340, official 346
+"nova"/"light"/"center-scalar"/"maximum"/thumb.x: native 340, official 346
+"nova"/"light"/"center-scalar"/"clamped"/range.width: native 6, official 0
+"nova"/"light"/"center-scalar"/"clamped"/thumb.x: native 32, official 26
+"nova"/"light"/"center-scalar"/"clamped"/thumb.x: native 32, official 26
+"nova"/"light"/"center-empty"/"initial"/range.width: native 0, official 320
+"nova"/"light"/"center-empty"/"narrow"/range.width: native 0, official 240
+"nova"/"light"/"center-empty"/"add"/range.x: native 83.6, official 80
+"nova"/"light"/"center-empty"/"add"/range.width: native 114, official 120
+"nova"/"light"/"center-empty"/"add"/thumb.x: native 77.6, official 74
+"nova"/"light"/"center-empty"/"add"/thumb.x: native 191.6, official 194
+"nova"/"light"/"center-empty"/"zero": 0 visible thumbs vs 2
+"nova"/"light"/"center-empty"/"restore"/range.x: native 68.8, official 64
+"nova"/"light"/"center-empty"/"restore"/range.width: native 246.4, official 256
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test every_property_only_scene_matches_official_center_edge_and_client_edge_geometry ... FAILED
+
+failures:
+
+failures:
+    every_property_only_scene_matches_official_center_edge_and_client_edge_geometry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+error: test failed, to rerun pass `--test slider_alignment`

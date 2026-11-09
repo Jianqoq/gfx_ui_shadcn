@@ -10,6 +10,20 @@ pub enum SliderOrientation {
     Horizontal,
     Vertical,
 }
+/// Position of each thumb relative to the control's endpoints.
+/// The wrapper defaults to Edge; EdgeClientOnly shares its hydrated native behavior.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SliderThumbAlignment {
+    Center,
+    #[default]
+    Edge,
+    EdgeClientOnly,
+}
+impl SliderThumbAlignment {
+    pub(super) fn inset(self) -> bool {
+        self != Self::Center
+    }
+}
 #[derive(Clone)]
 enum Source {
     Uncontrolled(State<Option<SliderValue>>),
@@ -22,6 +36,7 @@ pub struct SliderState {
     pub scale: StateCell<SliderScale>,
     pub disabled: StateCell<bool>,
     pub orientation: StateCell<SliderOrientation>,
+    pub thumb_alignment: StateCell<SliderThumbAlignment>,
     pub collision: StateCell<SliderCollisionBehavior>,
     /// CSS-like placement direction; behavior inherits the independent DirectionProvider.
     pub css_direction: StateCell<Direction>,
@@ -38,6 +53,7 @@ impl Default for SliderState {
             scale: StateCell::new(SliderScale::default()),
             disabled: StateCell::default(),
             orientation: StateCell::default(),
+            thumb_alignment: StateCell::default(),
             collision: StateCell::default(),
             css_direction: StateCell::default(),
             locale: State::default(),
@@ -125,6 +141,7 @@ impl SliderState {
         watch!(&self.scale);
         watch!(&self.disabled);
         watch!(&self.orientation);
+        watch!(&self.thumb_alignment);
         watch!(&self.collision);
         watch!(&self.css_direction);
     }
@@ -159,6 +176,7 @@ pub struct SliderSnapshot {
     /// Effective native range disablement; fieldset inheritance does not disable the div Control.
     pub input_disabled: bool,
     pub orientation: SliderOrientation,
+    pub thumb_alignment: SliderThumbAlignment,
     pub css_direction: Direction,
     pub dragging: bool,
 }
@@ -209,6 +227,7 @@ impl SliderSnapshot {
             && self.disabled == other.disabled
             && self.input_disabled == other.input_disabled
             && self.orientation == other.orientation
+            && self.thumb_alignment == other.thumb_alignment
             && self.css_direction == other.css_direction
             && self.dragging == other.dragging
     }

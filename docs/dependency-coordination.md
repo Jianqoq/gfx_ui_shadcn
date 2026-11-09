@@ -781,3 +781,28 @@ The App owner reported main 838a38d85b018da4829d83a6e1dc35b4d984e1c5 with 665 UI
 e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer
 341566696f8be1f6d8e354cc4f073154df2b6bc6, Tileink 1fb6f760 and Motion ed9807a0
 remain unchanged. Continue HOLD; do not auto-adopt or merge this candidate.
+
+## Slider alignment candidate — HOLD
+
+This candidate starts from component 1fcf50f2425873a69ebebf3f80794b77f368d744 and keeps renderer
+da158a60d80695304e455798358696e4f5f317d0, Tileink 64a4aedbbe54dd7ea65be2029a49d9ad81fc55db and
+Motion ed9807a0. SliderState/Snapshot gain thumb_alignment with public SliderThumbAlignment
+Center / Edge / EdgeClientOnly. Default Edge is unchanged; native EdgeClientOnly shares settled
+client behavior with Edge because native windows do not hydrate server markup. Mode switches
+preserve node/form/value identity and use the source's observer/press-radius lifetimes.
+No renderer API, App source, manifest or dependency lock is changed.
+
+Final validation passes 1,425 Release tests / 139 suites (five original ignores), actual source-copy
+consumer compile/run, docs, fmt and strict workspace/all-target Clippy; 86 evidence-tool tests,
+eight reference tests and all 387 exports pass. Sixty-four actual windows repeat 516 official
+states; value/events/forms/focus/disabled comparisons have no mismatches. Twelve solid paint
+probes match. Four vertical indicator Y deltas of 0.0281219482421875px are independently proved
+from the official positive bottom/height CSS percentages and Chromium's 1/64px truncation.
+They stay explicitly recorded; no general tolerance relaxation or Taffy/component compensation
+is used. See slider-alignment.md and screenshots/slider-alignment/validation.json.
+
+The App owner reported main 5b35d97f4abd97d643700c1873fc1be6e09417ae, with 677 UI / 84 Host
+Release checks and its historical/native flows validated. It continues accepting component
+e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer 341566696f8be1f6d8e354cc4f073154df2b6bc6,
+Tileink 1fb6f760 and Motion ed9807a0. Preserve that accepted graph and HOLD; do not auto-adopt
+or merge this candidate. Formal full-port completion remains 5/64.

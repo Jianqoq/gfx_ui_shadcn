@@ -1,0 +1,152 @@
+{
+  "scope": "Public Slider Root thumbAlignment and native client behavior; full Slider and full port acceptance remain incomplete.",
+  "full_component_parity": false,
+  "full_port_verified_components": 5,
+  "pinned_components": 64,
+  "component_base_revision": "1fcf50f2425873a69ebebf3f80794b77f368d744",
+  "dependencies": {
+    "cosmic-text": {
+      "version": "0.19.0",
+      "source": "git+https://github.com/pop-os/cosmic-text.git?rev=5ea7aae78611652a6c88ba84d8ef3e3099fb32cf#5ea7aae78611652a6c88ba84d8ef3e3099fb32cf"
+    },
+    "gfx_motion": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb7270b73649fed67b7fce72f#ed9807a0d35ecf6eb7270b73649fed67b7fce72f"
+    },
+    "gfx_ui": {
+      "version": "0.1.0",
+      "source": "git+https://github.com/Jianqoq/renderer.git?rev=da158a60d80695304e455798358696e4f5f317d0#da158a60d80695304e455798358696e4f5f317d0"
+    },
+    "taffy": {
+      "version": "0.15.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    "tileink": {
+      "version": "0.1.2",
+      "source": "git+https://github.com/Jianqoq/tileink.git?rev=64a4aedbbe54dd7ea65be2029a49d9ad81fc55db#64a4aedbbe54dd7ea65be2029a49d9ad81fc55db"
+    }
+  },
+  "evidence_sha256": "409135082e29584f31f3c675803a98e3219375f0a292c86f66ea8973ec4357c0",
+  "native_executable_sha256": "7e86fa9682ce0bce3c4da8ccaf0e438cdc99b5efa9e4f06bd0cf9b40178d1394",
+  "official_and_native": {
+    "scenes": 64,
+    "states": 516,
+    "native_captures": 516,
+    "browser_captures": 516,
+    "property_only_semantic_states": 252,
+    "solid_pixel_probes": 12,
+    "numeric_event_form_focus_and_disabled_mismatches": 0,
+    "maximum_geometry_delta_px": 0.0281219482421875,
+    "ordinary_geometry_limit_px": 0.025,
+    "independently_proven_browser_fixed_point_differences": [
+      {
+        "scene": "nova-light-pointer-vertical",
+        "op": "edge-drag",
+        "proof": {
+          "kind": "separate_positive_bottom_and_height_truncation_to_1_64px",
+          "source_css_start": "74.7%",
+          "source_css_size": "13.299999999999997%",
+          "ideal_bottom_px": 179.28,
+          "ideal_height_px": 31.91999999999999,
+          "browser_bottom_px": 179.265625,
+          "browser_height_px": 31.90625,
+          "ideal_y_px": 76.80000000000001,
+          "browser_y_px": 76.828125,
+          "native_y_px": 76.80000305175781
+        }
+      },
+      {
+        "scene": "nova-light-pointer-vertical",
+        "op": "edge-release",
+        "proof": {
+          "kind": "separate_positive_bottom_and_height_truncation_to_1_64px",
+          "source_css_start": "74.7%",
+          "source_css_size": "13.299999999999997%",
+          "ideal_bottom_px": 179.28,
+          "ideal_height_px": 31.91999999999999,
+          "browser_bottom_px": 179.265625,
+          "browser_height_px": 31.90625,
+          "ideal_y_px": 76.80000000000001,
+          "browser_y_px": 76.828125,
+          "native_y_px": 76.80000305175781
+        }
+      },
+      {
+        "scene": "nova-dark-pointer-vertical",
+        "op": "edge-drag",
+        "proof": {
+          "kind": "separate_positive_bottom_and_height_truncation_to_1_64px",
+          "source_css_start": "74.7%",
+          "source_css_size": "13.299999999999997%",
+          "ideal_bottom_px": 179.28,
+          "ideal_height_px": 31.91999999999999,
+          "browser_bottom_px": 179.265625,
+          "browser_height_px": 31.90625,
+          "ideal_y_px": 76.80000000000001,
+          "browser_y_px": 76.828125,
+          "native_y_px": 76.80000305175781
+        }
+      },
+      {
+        "scene": "nova-dark-pointer-vertical",
+        "op": "edge-release",
+        "proof": {
+          "kind": "separate_positive_bottom_and_height_truncation_to_1_64px",
+          "source_css_start": "74.7%",
+          "source_css_size": "13.299999999999997%",
+          "ideal_bottom_px": 179.28,
+          "ideal_height_px": 31.91999999999999,
+          "browser_bottom_px": 179.265625,
+          "browser_height_px": 31.90625,
+          "ideal_y_px": 76.80000000000001,
+          "browser_y_px": 76.828125,
+          "native_y_px": 76.80000305175781
+        }
+      }
+    ]
+  },
+  "release": {
+    "passed": 1425,
+    "failed": 0,
+    "original_ignored": 5,
+    "suites": 139,
+    "source_install_consumer": "compiled and ran",
+    "docs_exit": 0,
+    "fmt_exit": 0,
+    "strict_workspace_all_targets_clippy_exit": 0
+  },
+  "tools": {
+    "python_tests": 86,
+    "reference_tests": 8,
+    "exports": 387
+  },
+  "manual_review": [
+    "native-slider-alignment-nova-light-center-range-initial.png",
+    "browser-slider-alignment-nova-light-center-range-initial.png",
+    "native-slider-alignment-vega-dark-center-vertical-initial.png",
+    "native-slider-alignment-vega-light-pointer-direct-drag-edge.png"
+  ],
+  "receipts": {
+    "docs/screenshots/slider-alignment/receipts/browser-capture.log": "3d3f21be07aa478d95b0b67f1b003bbd94f706eb574557c933c0092a148e144d",
+    "docs/screenshots/slider-alignment/receipts/checker-tests.log": "383e0baf215e9424889987d6e0826730370a7d89175bac3f9d7c2fa76c2b1879",
+    "docs/screenshots/slider-alignment/receipts/documentation.log": "d38e6ea6d69ddb377e4a4380b22926f3864806998a850d5e28c8459dfc09f014",
+    "docs/screenshots/slider-alignment/receipts/exports.log": "71264597900c508cc3373d14159b1aad1319b804a9df39e15e39b0ed63029dd6",
+    "docs/screenshots/slider-alignment/receipts/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/screenshots/slider-alignment/receipts/initial-fixed-point-bound.log": "2a40ec82f17f10d6339aded7a44a47fb9680ea12114f99c38bf632e607670593",
+    "docs/screenshots/slider-alignment/receipts/inventory.log": "53c73a93b6bfd0930ea90ea0923f94edc89e9fb4240a9088da1c2db83545a2f4",
+    "docs/screenshots/slider-alignment/receipts/missing-alignment.failed-first.log": "40a5f3b1ab8e34e0d74586ff040bd6df982d1005982d8bf462014b9850d63bd2",
+    "docs/screenshots/slider-alignment/receipts/native-build.log": "d6f14fa414f78cc9fa069b992a2381a482fd9b613d9c0482bf01a39931f158e1",
+    "docs/screenshots/slider-alignment/receipts/native-comparison.log": "a789b7ef22f131da9c0a5737defed6c0c5f329766a1ddfbcf374f933e7be89bb",
+    "docs/screenshots/slider-alignment/receipts/native-windows.log": "5c619b9d71131567981a142bd5d25c5affe52f8ea6ef8cb477b1b4b06ef5678f",
+    "docs/screenshots/slider-alignment/receipts/python-checkers.log": "59635df836e94e1247908bdb140e6703cf7f18816e01b0adfcced3f5e5eb4893",
+    "docs/screenshots/slider-alignment/receipts/reference-integrity.log": "f2bf11cf32c10d177bdd7e5c3af35b1eb206779ea04e6b6df30de3513d3575ef",
+    "docs/screenshots/slider-alignment/receipts/strict-clippy.log": "fce290fbe4ec19707cbe5d14eb7da1257465d9531eb478da201801d89dabe2ab",
+    "docs/screenshots/slider-alignment/receipts/workspace-release.log": "88495f1b63492fe3d01682d07deaa503b4916567b23d634922467bdcc0912ef5"
+  },
+  "limitations": [
+    "Native windows have no server hydration; EdgeClientOnly has the same settled client behavior as Edge.",
+    "Four vertical indicator Y differences remain recorded; no component or Taffy compensation was added.",
+    "Full Root ARIA/label/Field composition, Motion, broader raster and high-DPI acceptance remain open.",
+    "App keeps its owner-accepted dependencies; this candidate remains on HOLD."
+  ]
+}

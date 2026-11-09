@@ -247,6 +247,7 @@ impl Model {
             disabled: state.disabled.get_val(),
             input_disabled: state.disabled.get_val() || self.0.fieldset.is_disabled(),
             orientation: state.orientation.get_val(),
+            thumb_alignment: state.thumb_alignment.get_val(),
             css_direction: state.css_direction.get_val(),
             dragging: self.0.dragging.get(),
         };

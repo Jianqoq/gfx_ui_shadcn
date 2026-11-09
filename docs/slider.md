@@ -1,11 +1,12 @@
 # Slider: native parts, controller and source oracles
 
 The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Track/Indicator/Thumb
-with edge-aligned thumbs and the installed Nova/Vega recipes. The native module is `src/slider.rs`
+with edge-aligned thumbs by default and the installed Nova/Vega recipes. The public
+Root override is now available as SliderState.thumb_alignment; see [alignment](slider-alignment.md). The native module is `src/slider.rs`
 and the CLI can install its source and required dependencies. Installation is distinct from
 verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
 transactions, form projection and typed locale/format options have bounded evidence. Full Field interaction,
-custom aria-valuetext, raster/motion and high-DPI acceptance still need completion.
+public Root ARIA/label composition, raster/motion and high-DPI acceptance still need completion.
 
 ## Authoritative evidence
 
@@ -217,7 +218,7 @@ Its checker requires every phase, exact text/bits/forms/focus and retained input
 source geometry within the documented 0.025px Taffy boundary, and requires identical native
 PNG bytes through the first four formatting-only phases. The six cases with rejection phases
 are covered by the complete native semantic matrix, not claimed as window/raster evidence.
-This does not prove complete browser-raster, custom aria-valuetext, Field, motion or high-DPI
+This does not prove complete browser-raster, public Root ARIA/label, Field, motion or high-DPI
 parity. Slider and the full port remain in progress.
 
 The final [validation receipt](screenshots/slider-format/validation.json) binds 1,422 passing

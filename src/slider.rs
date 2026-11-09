@@ -11,7 +11,7 @@ pub use form::SliderFormSnapshot;
 mod state;
 pub use state::{
     SliderChange, SliderChangeHandler, SliderChangeReason, SliderCommitHandler, SliderEvents,
-    SliderOrientation, SliderSnapshot, SliderState,
+    SliderOrientation, SliderSnapshot, SliderState, SliderThumbAlignment,
 };
 mod model;
 mod value_text;

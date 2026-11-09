@@ -39,36 +39,51 @@ fn update_thumb(
     let Some(value) = s.values.get(index) else {
         return false;
     };
+    let inset = s.thumb_alignment.inset();
+    match part.inset.replace(Some(inset)) {
+        None if !inset => part.observe_resize.set(false),
+        Some(previous) if previous != inset => {
+            // Base's inset-dependent effect reattaches after a mode change, when refs exist.
+            // A first-born edge thumb retains its original, different observer lifetime.
+            part.observe_resize.set(inset);
+            part.measurement.set(None);
+        }
+        _ => {}
+    }
     let vertical = s.orientation == SliderOrientation::Vertical;
     let extent = part.size.get();
     let axis = f64::from(if vertical { size.1 } else { size.0 });
     let thumb_axis = f64::from(if vertical { extent.1 } else { extent.0 });
     let input = (*value - s.scale.min) * 100. / (s.scale.max - s.scale.min);
-    let mut measurement = part.measurement.get();
-    // Initial effects run before the control ref exists, but later-born thumbs register
-    // ResizeObserver against their own and the control's content boxes. Applying only the
-    // initial cache rule to every birth left later thumbs stale or hidden after resize.
-    let resize = part
-        .observe_resize
-        .then_some((control_content, part.content_size.get()));
-    if measurement.is_none_or(|old| {
-        !crate::slider::state::same_number(old.input, input) || old.resize != resize
-    }) {
-        let position = (thumb_axis * 0.5 + (axis - thumb_axis) * input / 100.) / axis * 100.;
-        let next = position.is_finite().then_some(position);
-        measurement = Some(Measurement {
-            input,
-            position: next,
-            resize,
-        });
-        part.measurement.set(measurement);
-        if index == 0 {
-            indicator.0 = next;
-        } else if index == s.values.len() - 1 {
-            indicator.1 = next;
+    let position = if inset {
+        let mut measurement = part.measurement.get();
+        let resize = part
+            .observe_resize
+            .get()
+            .then_some((control_content, part.content_size.get()));
+        if measurement.is_none_or(|old| {
+            !crate::slider::state::same_number(old.input, input) || old.resize != resize
+        }) {
+            let position = (thumb_axis * 0.5 + (axis - thumb_axis) * input / 100.) / axis * 100.;
+            let next = position.is_finite().then_some(position);
+            measurement = Some(Measurement {
+                input,
+                position: next,
+                resize,
+            });
+            part.measurement.set(measurement);
+            if index == 0 {
+                indicator.0 = next;
+            } else if index == s.values.len() - 1 {
+                indicator.1 = next;
+            }
         }
-    }
-    let position = measurement.and_then(|m| m.position);
+        measurement.and_then(|m| m.position)
+    } else {
+        // Center alignment is a live percentage; it never depends on a measured inset
+        // or ResizeObserver, including when a zero-width control still has visible thumbs.
+        input.is_finite().then_some(input)
+    };
     let distance = (axis * position.unwrap_or(0.) / 100.) as f32;
     let point = if vertical {
         (
@@ -76,7 +91,6 @@ fn update_thumb(
             size.1 - distance - extent.1 * 0.5,
         )
     } else {
-        // CSS inline-start and DirectionProvider's translate sign remain independent.
         let anchor = if s.css_direction == Direction::Rtl {
             size.0 - distance - extent.0
         } else {
@@ -138,12 +152,18 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
     let track_size = v.inner.track.get_base().get_size();
     let axis = f64::from(if vertical { track_size.1 } else { track_size.0 });
     let range = s.values.len() > 1;
-    let (first, last) = v.indicator_position;
+    let inset = s.thumb_alignment.inset();
+    let (first, last) = if inset {
+        v.indicator_position
+    } else {
+        let percent = |value: &f64| (value - s.scale.min) * 100. / (s.scale.max - s.scale.min);
+        (s.values.first().map(percent), s.values.last().map(percent))
+    };
     let start = if range { first.unwrap_or(0.) } else { 0. };
     let percent = if range {
         last.unwrap_or(0.) - first.unwrap_or(0.)
     } else {
-        first.unwrap_or(0.)
+        first.unwrap_or(if inset { 0. } else { f64::NAN })
     };
     // CSS rejects a negative percentage size. The source's horizontal relative block then
     // stretches to its track; its vertical absolute block, with no children, has zero height.
@@ -159,7 +179,7 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
     } else {
         (axis * start / 100.) as f32
     };
-    let visible = first.is_some() && (!range || last.is_some());
+    let visible = !inset || first.is_some() && (!range || last.is_some());
     changed |= v.indicator_visible.get_val() != visible
         || v.indicator_start.get_val() != start
         || v.indicator_length.get_val() != length;

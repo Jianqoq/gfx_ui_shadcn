@@ -47,7 +47,7 @@ pub(super) struct Pointer {
     redraw: Rc<Cell<bool>>,
     offset: Cell<f64>,
     last_position: Cell<Option<(f32, f32)>>,
-    active: Cell<usize>,
+    inset_radius: Cell<f64>,
     pub pending_focus: Cell<Option<ElementId>>,
 }
 impl Pointer {
@@ -64,7 +64,7 @@ impl Pointer {
             redraw,
             offset: Cell::new(0.),
             last_position: Cell::new(None),
-            active: Cell::new(0),
+            inset_radius: Cell::new(0.),
             pending_focus: Cell::new(None),
         })
     }
@@ -102,18 +102,12 @@ impl Pointer {
                     p.sync_hover(event);
                     if model.active_index().is_some() {
                         let before = model.active_index();
-                        if let Some(value) = p.value_for(
-                            &model.snapshot()?,
-                            event.position,
-                            p.active.get(),
-                            model.direction(),
-                        )? {
+                        if let Some(value) =
+                            p.value_for(&model.snapshot()?, event.position, model.direction())?
+                        {
                             model.move_to(value)?;
                         }
                         if before != model.active_index() {
-                            if let Some(i) = model.active_index() {
-                                p.active.set(i);
-                            }
                             p.pending_focus.set(p.focus_target(&model));
                         }
                     } else {
@@ -233,6 +227,19 @@ impl Pointer {
         let Some(ordinal) = ordinal else {
             return Ok(None);
         };
+        // The source captures this radius at startPressing only when inset. Center presses
+        // leave the previous reference intact; mode changes during capture do not reset it.
+        if s.thumb_alignment.inset()
+            && let Some(part) = self.parts.borrow().get(ordinal)
+        {
+            self.inset_radius.set(
+                f64::from(if vertical {
+                    part.size.get().1
+                } else {
+                    part.size.get().0
+                }) * 0.5,
+            );
+        }
         self.offset.set(if direct.is_some() {
             self.parts
                 .borrow()
@@ -242,15 +249,12 @@ impl Pointer {
             0.
         });
         let value = self
-            .value_for(&s, point, ordinal, model.direction())?
+            .value_for(&s, point, model.direction())?
             .unwrap_or(s.scale.min);
         if model.press(ordinal, direct.is_some(), value)? {
             self.last_position.set(Some(point));
             self.hover_capture
                 .set_if_changed(HoverCapture::Pressed(direct));
-            if let Some(i) = model.active_index() {
-                self.active.set(i);
-            }
             Ok(self.focus_target(model))
         } else {
             Ok(None)
@@ -260,21 +264,14 @@ impl Pointer {
         &self,
         s: &SliderSnapshot,
         point: (f32, f32),
-        ordinal: usize,
         direction: Direction,
     ) -> anyhow::Result<Option<f64>> {
         let g = self.geometry.get();
         let local = g.inverse * Point::new(point.0.into(), point.1.into());
         let vertical = s.orientation == SliderOrientation::Vertical;
-        let extent = self.parts.borrow().get(ordinal).map_or(0., |p| {
-            if vertical {
-                p.size.get().1
-            } else {
-                p.size.get().0
-            }
-        });
+        let radius = self.inset_radius.get();
         let length = f64::from(if vertical { g.size.1 } else { g.size.0 });
-        let travel = length - f64::from(g.start + g.end + extent);
+        let travel = length - f64::from(g.start + g.end) - radius * 2.;
         if travel <= 0. {
             return Ok(None);
         }
@@ -285,9 +282,7 @@ impl Pointer {
         } else {
             coordinate
         } - f64::from(if vertical { g.end } else { g.start });
-        Ok(Some(s.scale.pointer_value(
-            (distance - f64::from(extent) * 0.5) / travel,
-        )?))
+        Ok(Some(s.scale.pointer_value((distance - radius) / travel)?))
     }
 }
 

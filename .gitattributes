@@ -21,3 +21,6 @@ docs/screenshots/navigation-indicator/** -text whitespace=cr-at-eol,-blank-at-eo
 
 # Preserve the captured Slider acceptance logs byte for byte.
 docs/screenshots/slider-format/receipts/** -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve raw Slider alignment acceptance receipts.
+docs/screenshots/slider-alignment/receipts/** -text whitespace=cr-at-eol,-blank-at-eof

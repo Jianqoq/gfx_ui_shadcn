@@ -1,0 +1,1048 @@
+[
+  {
+    "name": "default-range",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 400
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-range",
+    "initial": {
+      "value": [
+        0,
+        100
+      ],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 400
+        }
+      },
+      {
+        "label": "values",
+        "patch": {
+          "value": [
+            25,
+            75
+          ]
+        }
+      },
+      {
+        "label": "reorder",
+        "patch": {
+          "value": [
+            75,
+            25
+          ]
+        }
+      },
+      {
+        "label": "zero",
+        "patch": {
+          "width": 0
+        }
+      },
+      {
+        "label": "reveal",
+        "patch": {
+          "width": 320
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-scalar",
+    "initial": {
+      "value": 35,
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "zero",
+        "patch": {
+          "width": 0
+        }
+      },
+      {
+        "label": "reveal",
+        "patch": {
+          "width": 320
+        }
+      },
+      {
+        "label": "minimum",
+        "patch": {
+          "value": 0
+        }
+      },
+      {
+        "label": "maximum",
+        "patch": {
+          "value": 100
+        }
+      },
+      {
+        "label": "clamped",
+        "patch": {
+          "value": -10
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-empty",
+    "initial": {
+      "value": [],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "add",
+        "patch": {
+          "value": [
+            20,
+            70
+          ]
+        }
+      },
+      {
+        "label": "zero",
+        "patch": {
+          "width": 0
+        }
+      },
+      {
+        "label": "remove",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "restore",
+        "patch": {
+          "value": [
+            10,
+            50,
+            90
+          ],
+          "width": 320
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-vertical",
+    "initial": {
+      "value": [
+        0,
+        100
+      ],
+      "width": 32,
+      "alignment": "center",
+      "orientation": "vertical",
+      "height": 240
+    },
+    "changes": [
+      {
+        "label": "short",
+        "patch": {
+          "height": 120
+        }
+      },
+      {
+        "label": "zero",
+        "patch": {
+          "height": 0
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 64
+        }
+      },
+      {
+        "label": "outside",
+        "patch": {
+          "value": [
+            -15,
+            125
+          ]
+        }
+      },
+      {
+        "label": "horizontal",
+        "patch": {
+          "orientation": "horizontal",
+          "width": 320
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-directions",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "center",
+      "css": "rtl",
+      "context": "rtl"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "context",
+        "patch": {
+          "context": "ltr"
+        }
+      },
+      {
+        "label": "css",
+        "patch": {
+          "css": "ltr"
+        }
+      },
+      {
+        "label": "opposite",
+        "patch": {
+          "context": "rtl"
+        }
+      },
+      {
+        "label": "values",
+        "patch": {
+          "value": [
+            10,
+            90
+          ]
+        }
+      },
+      {
+        "label": "vertical",
+        "patch": {
+          "orientation": "vertical",
+          "width": 32,
+          "height": 240
+        }
+      }
+    ]
+  },
+  {
+    "name": "edge-client-only",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "edge-client-only"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "values",
+        "patch": {
+          "value": [
+            15,
+            85
+          ]
+        }
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 400
+        }
+      },
+      {
+        "label": "client-edge",
+        "patch": {
+          "alignment": "edge-client-only"
+        }
+      },
+      {
+        "label": "narrow-again",
+        "patch": {
+          "width": 200
+        }
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      }
+    ]
+  },
+  {
+    "name": "edge-center-loop",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "edge"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 400
+        }
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "narrow-again",
+        "patch": {
+          "width": 200
+        }
+      },
+      {
+        "label": "center-zero",
+        "patch": {
+          "alignment": "center",
+          "width": 0
+        }
+      },
+      {
+        "label": "edge-zero",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "reveal",
+        "patch": {
+          "width": 320
+        }
+      }
+    ]
+  },
+  {
+    "name": "center-edge-loop",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "patch": {
+          "width": 240
+        }
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "wide",
+        "patch": {
+          "width": 400
+        }
+      },
+      {
+        "label": "remove",
+        "patch": {
+          "value": []
+        }
+      },
+      {
+        "label": "add",
+        "patch": {
+          "value": [
+            20,
+            70
+          ]
+        }
+      },
+      {
+        "label": "center-zero",
+        "patch": {
+          "alignment": "center",
+          "width": 0
+        }
+      },
+      {
+        "label": "client-zero",
+        "patch": {
+          "alignment": "edge-client-only"
+        }
+      },
+      {
+        "label": "reveal",
+        "patch": {
+          "width": 320
+        }
+      }
+    ]
+  },
+  {
+    "name": "pointer-center",
+    "initial": {
+      "value": [
+        10,
+        90
+      ],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "edge-press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "edge-drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "edge-release",
+        "action": "up"
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "center-again",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "center-drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "center-release",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "pointer-edge",
+    "initial": {
+      "value": [
+        10,
+        90
+      ],
+      "width": 320,
+      "alignment": "edge"
+    },
+    "changes": [
+      {
+        "label": "press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "center-held",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      },
+      {
+        "label": "press-again",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "drag-again",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release-again",
+        "action": "up"
+      },
+      {
+        "label": "client",
+        "patch": {
+          "alignment": "edge-client-only"
+        }
+      },
+      {
+        "label": "client-press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "client-drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "client-release",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "pointer-vertical",
+    "initial": {
+      "value": [
+        10,
+        90
+      ],
+      "width": 32,
+      "alignment": "center",
+      "orientation": "vertical",
+      "height": 240
+    },
+    "changes": [
+      {
+        "label": "press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.75
+          ]
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.25
+          ]
+        }
+      },
+      {
+        "label": "edge-held",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "midpoint",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      },
+      {
+        "label": "edge-press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.75
+          ]
+        }
+      },
+      {
+        "label": "edge-drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.25
+          ]
+        }
+      },
+      {
+        "label": "edge-release",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "pointer-direct",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "thumb-press",
+        "action": "down",
+        "at": {
+          "part": "thumb:0",
+          "fraction": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.4,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "edge-held",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "drag-edge",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.6,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      },
+      {
+        "label": "thumb-again",
+        "action": "down",
+        "at": {
+          "part": "thumb:1",
+          "fraction": [
+            0.5,
+            0.5
+          ],
+          "offset": [
+            -2,
+            0
+          ]
+        }
+      },
+      {
+        "label": "drag-again",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.9,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release-again",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "pointer-rtl",
+    "initial": {
+      "value": [
+        10,
+        90
+      ],
+      "width": 320,
+      "alignment": "edge-client-only",
+      "css": "rtl",
+      "context": "rtl"
+    },
+    "changes": [
+      {
+        "label": "press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center"
+        }
+      },
+      {
+        "label": "center-press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.75,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "center-drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "center-release",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "pointer-disabled",
+    "initial": {
+      "value": [
+        10,
+        90
+      ],
+      "width": 320,
+      "alignment": "center",
+      "disabled": true
+    },
+    "changes": [
+      {
+        "label": "disabled-press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "disabled-release",
+        "action": "up"
+      },
+      {
+        "label": "enabled",
+        "patch": {
+          "disabled": false
+        }
+      },
+      {
+        "label": "press",
+        "action": "down",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.25,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "drag",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.6,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "disabled-held",
+        "patch": {
+          "disabled": true
+        }
+      },
+      {
+        "label": "disabled-move",
+        "action": "move",
+        "at": {
+          "part": "control",
+          "fraction": [
+            0.8,
+            0.5
+          ]
+        }
+      },
+      {
+        "label": "release",
+        "action": "up"
+      }
+    ]
+  },
+  {
+    "name": "keyboard",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320,
+      "alignment": "center"
+    },
+    "changes": [
+      {
+        "label": "right",
+        "action": "key",
+        "key": "ArrowRight"
+      },
+      {
+        "label": "edge",
+        "patch": {
+          "alignment": "edge"
+        }
+      },
+      {
+        "label": "page",
+        "action": "key",
+        "key": "PageUp"
+      },
+      {
+        "label": "center",
+        "patch": {
+          "alignment": "center",
+          "width": 240
+        }
+      },
+      {
+        "label": "end",
+        "action": "key",
+        "key": "End"
+      },
+      {
+        "label": "home",
+        "action": "key",
+        "key": "Home"
+      }
+    ]
+  }
+]
