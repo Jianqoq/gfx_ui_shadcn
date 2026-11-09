@@ -57,3 +57,23 @@ boundary. Broader font/raster review and the full registry remain in progress.
 [Default browser, 24px](screenshots/browser-text-style-nova-light-resized.png) ·
 [Explicit optical-none, 24px](screenshots/browser-text-style-optical-none-nova-light-resized.png) ·
 [Actual native, 24px](screenshots/native-text-style-nova-light-resized.png)
+
+## Current-version revalidation — 2026-11-08
+
+The exact published component 7397bff4cfa348cfd3933f7404d6f754cc3926f4 and renderer
+ad2421602bdffedea2c48f9020eeb24ad60aebda reproduce the gap in four fresh native windows.
+All 48 retained phases, 288 part boxes and 96 text rows still match declarations and full-width
+geometry; the 28px title still paints 224px against the unchanged default browser's 210px.
+The separately labelled optical-none maximum remains 2px. This is an unresolved default-source
+fidelity requirement, not a test exemption that promotes Card, Empty or the registry.
+
+Official Cosmic Text main b07cb90a872cb9fec7fea1c72d734f81907fe3ad was checked directly.
+Its Font::new still accepts face ID and weight, and its font cache/get_font still key on face ID
+and weight. The checked API has no optical-size argument. Advancing to that commit alone cannot
+supply the missing coordinate. Neither the pinned dependency nor the official font asset changes.
+
+[The current source/executable-bound evidence](screenshots/text-style-current-native.json)
+preserves the new native captures separately from earlier checkpoint reports. The red acceptance
+command is the regular comparison followed by requiring default_auto_ink_bound_passes to be true;
+it currently fails with the native 224px / browser 210px title. The ordinary comparator retains
+both independent browser conditions rather than accepting optical-none as the default source.
