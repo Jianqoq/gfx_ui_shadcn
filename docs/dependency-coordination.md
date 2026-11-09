@@ -675,3 +675,29 @@ The latest App report is main c5433f37ad77b3ff43215b1d5206da021c76f6fb, 636 Rele
 Motion ed9807a0. App adoption remains HOLD; no App manifests or locks are changed by this candidate.
 The complete 64-component/387-runtime-export port, accepted integration and legacy retirement remain
 required and unproven.
+
+## Default native action focus candidate
+
+This candidate builds from b2b67c95e37aae35c9ef741e14cd3c8453e5c13b and pins renderer
+d5d5e34f987a277be3454ed89c5f38a661f615ba. Tileink remains 2ac9c89fe567dac12d4af5af441e117eb5fa7a1e
+and Motion remains ed9807a0d35ecf6eb7270b73649fed67b7fce72f. Taffy and Cosmic Text remain official.
+
+The SDK adds RectOutlineLayer and Rect::outlines/get_outlines/clear_outlines: independent
+front-to-back foreground strokes with signed centerline offsets and current/explicit/minimum
+radii. Ordinary rings and shadows remain separately owned. Same-owner pointer focus now retains
+keyboard modality without synthesizing another Focused event; explicit requests and real
+transfers preserve their separate contracts. Default DialogButton actions bind the source cue
+to live visible-focus/token state; caller property overrides remain authoritative.
+
+Final verification passes 1,379 component Release tests/129 suites (five original ignores),
+independent source install/consumer compile-run, docs, fmt and strict workspace all-target Release
+Clippy; 53 evidence and eight reference-integrity tests pass. Twenty actual native windows cover
+36 new focus states and the prior 112 cursor states. SDK verification separately passes 2,202
+Release tests/42 suites (three original ignores), docs, fmt and strict Clippy.
+[The bound evidence](screenshots/native-action-focus-native.json) records the complete frozen
+graph, executables, terminal receipts and captures.
+
+The source/default Windows 1x focus subset is proven; custom-border/arbitrary-DPR and full
+Tooltip/font/raster acceptance remain open. Formal status stays 5/64. Preserve the App's accepted
+graph and HOLD until its owner explicitly accepts a verified candidate; this change edits no App
+manifest or version lock.

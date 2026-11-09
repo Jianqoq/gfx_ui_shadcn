@@ -1,0 +1,96 @@
+{
+  "mode": "light",
+  "states": [
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": false,
+      "phase": "idle"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "keyboard"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "radius-0"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "radius-3"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "radius-20"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "same-owner-pointer"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "pointer"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": true,
+      "phase": "keyboard-again"
+    },
+    {
+      "box": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      },
+      "focused": false,
+      "phase": "blurred"
+    }
+  ],
+  "style": "vega"
+}

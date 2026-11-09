@@ -136,6 +136,32 @@ impl DialogAction for DialogButton {
             .unwrap()
             .bind_disabled(&bindings, state.disabled);
         control.install(self.as_mut(), ctx, &bindings, &disabled);
+        let interaction = self.control.state.clone();
+        let palette = theme.tokens.clone();
+        self.root.outlines(self.bindings.value(
+            [interaction.dependency(), palette.dependency()],
+            move || {
+                let state = interaction.get_val();
+                if state.focused && !state.disabled {
+                    // The source's native auto outline straddles the border box. Keep its
+                    // two strokes independent of authored shadows/rings and inherited corners.
+                    // Neutral dark tokens do not opt into a CSS dark color-scheme.
+                    vec![
+                        gfx_ui::props::RectOutlineLayer::new(
+                            2.,
+                            crate::theme::alpha(palette.get_val().ring, 0.5),
+                        )
+                        .minimum_radius(3.),
+                        gfx_ui::props::RectOutlineLayer::new(2., Color::WHITE)
+                            .offset(1.)
+                            .minimum_radius(3.),
+                    ]
+                } else {
+                    Vec::new()
+                }
+            },
+        ));
+
         self.on_activated(ctx, move |e| {
             if let Some(f) = &events.on_activate {
                 f(e)?;
@@ -266,3 +292,6 @@ impl DialogAction for crate::prose::TextLink {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests;

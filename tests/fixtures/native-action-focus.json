@@ -1,0 +1,710 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "states": [
+      {
+        "phase": "idle",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "keyboard",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-0",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-3",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "3px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-20",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "20px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "same-owner-pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "keyboard-again",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "blurred",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "states": [
+      {
+        "phase": "idle",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "keyboard",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-0",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-3",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "3px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-20",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "20px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "same-owner-pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "keyboard-again",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "blurred",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "states": [
+      {
+        "phase": "idle",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "keyboard",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-0",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-3",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "3px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "radius-20",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "20px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "same-owner-pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "keyboard-again",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      },
+      {
+        "phase": "blurred",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.708 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.145 0 0)"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "states": [
+      {
+        "phase": "idle",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "keyboard",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-0",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "0px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-3",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "3px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "radius-20",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "20px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "same-owner-pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "pointer",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "keyboard-again",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": true,
+        "focusVisible": true,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "1px",
+        "outlineStyle": "auto",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      },
+      {
+        "phase": "blurred",
+        "box": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "focused": false,
+        "focusVisible": false,
+        "outlineColor": "oklab(0.556 0 0 / 0.5)",
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineOffset": "0px",
+        "borderRadius": "8px",
+        "boxShadow": "none",
+        "colorScheme": "normal",
+        "foreground": "oklch(0.985 0 0)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,574 @@
+{
+  "scope": "4 actual native windows / 36 states; focus ownership, boxes, solid outline and corner paint; no whole-page glyph-raster equality claim",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "idle",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "f663a528d81ebfb304bf8fa81c2aebdbd8dab01eda6a405b33dc479f259cc3da",
+          "native_sha256": "1c1113ba7cd179c101ca96544bef4faea5851345044682ae3e66dce6727a45df"
+        },
+        {
+          "phase": "keyboard",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "c1543b624c826844b1c2d07dfad6dbfde47496d8ec36c0d7d7a5a106ec3f2e93",
+          "native_sha256": "2965c50563dec4655f8e405365004b0fccbf9f6b466d53a735e31e5b171ba343"
+        },
+        {
+          "phase": "radius-0",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404
+          ],
+          "browser_sha256": "a367a90c2c6045be7a07dcde96b8a25956962eaf00c67cbf2edb6540af80c15e",
+          "native_sha256": "5be626a43889c4104b468df2f23760e3ef9c8e46c33ec161228ba42db3f62c41"
+        },
+        {
+          "phase": "radius-3",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404
+          ],
+          "browser_sha256": "da9f3369be214ef20052c56772b03a16aa2e8b98dc50939f2a300b08a54b0258",
+          "native_sha256": "1c453cbf33b17570229b6448f807a7eed4b42581d3e542410fc2bce102029dd7"
+        },
+        {
+          "phase": "radius-20",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.07006920415224914,
+            0.07006920415224914,
+            0.07006920415224914,
+            0.07006920415224914
+          ],
+          "browser_sha256": "af205a38cd758be9472a0f14e8e1f72c6820caafd5d87445b0dba943d46ceb69",
+          "native_sha256": "ff9ed8f7f752ea99992a6ea339ee87b9b83b0e56ead0f35c191a896af440b252"
+        },
+        {
+          "phase": "same-owner-pointer",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "1db5e06d6281866fe2c4952bcb2789a24996b0047d970a386ef134847ff048ac",
+          "native_sha256": "bb9667db2a67b662c216bdc5825eca54d6e27f48e47e6ab9d77a1b9a2d30f9d6"
+        },
+        {
+          "phase": "pointer",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "f663a528d81ebfb304bf8fa81c2aebdbd8dab01eda6a405b33dc479f259cc3da",
+          "native_sha256": "1c1113ba7cd179c101ca96544bef4faea5851345044682ae3e66dce6727a45df"
+        },
+        {
+          "phase": "keyboard-again",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "1db5e06d6281866fe2c4952bcb2789a24996b0047d970a386ef134847ff048ac",
+          "native_sha256": "bb9667db2a67b662c216bdc5825eca54d6e27f48e47e6ab9d77a1b9a2d30f9d6"
+        },
+        {
+          "phase": "blurred",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "73588d3dee7c1ad199c6f0a7955196bb381b15201ca9a82d014d73bd73ea9396",
+          "native_sha256": "28defbed9de8d379cac08d83077178d7716f01e901c551c47477fa648e2167f6"
+        }
+      ],
+      "native_report_sha256": "6cc3ec9f649065213179a0cb5e1f2ac9fd9056d6e57fbf7ee5a94b7cd456fc36"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "idle",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "bca67a2958122d1f6c8f93329377cfa103c238dc2d2d2704961efef5894ba87d",
+          "native_sha256": "e7e8cc3a3bf57f5a1b9e50e24af8d4f3a8ceb21ce2ace24c9f4d8243648a2608"
+        },
+        {
+          "phase": "keyboard",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "28a10aee53c1f2c2e51a8f69770059307ea11682557049936728e33f4509340f",
+          "native_sha256": "a0296916748e6982715cf074f30e465df7dbd7f0d00527f58a8df7cec74cff68"
+        },
+        {
+          "phase": "radius-0",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "1107cf2767934d8032809ff66370848337624cce7c9e005c198a1a44753faba5",
+          "native_sha256": "4b3a6780d25ce4a2196e8c4abc93b548065385adeb88bd65ea5c4e135b727956"
+        },
+        {
+          "phase": "radius-3",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.007785467128027681,
+            0.007785467128027681,
+            0.007785467128027681,
+            0.007785467128027681
+          ],
+          "browser_sha256": "8157adca0b46d4ac7dca031286eee03347ed246cef6d4a8d94263e25753fc92e",
+          "native_sha256": "20dfae2913baa781b234a2ae7b61efec089d6dc84230749961cfb4bf2b2d1552"
+        },
+        {
+          "phase": "radius-20",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.023356401384083045,
+            0.023356401384083045,
+            0.023356401384083045,
+            0.023356401384083045
+          ],
+          "browser_sha256": "c8f5966ff927d91af3491550c5dc60b837b9c7e80615726175f01a30a6c00de3",
+          "native_sha256": "68a404488136099fa3daa5fbfc4c0dcbc6932f12860ee598683a324cd79958f2"
+        },
+        {
+          "phase": "same-owner-pointer",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "9401911739b4200e34432148184017bfa47e91230d6de82929627eed6ccc96fe",
+          "native_sha256": "25bc80adf5afc77912bca53298ca66af2b4047438f426df39c62b939fb1f8d05"
+        },
+        {
+          "phase": "pointer",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "bca67a2958122d1f6c8f93329377cfa103c238dc2d2d2704961efef5894ba87d",
+          "native_sha256": "e7e8cc3a3bf57f5a1b9e50e24af8d4f3a8ceb21ce2ace24c9f4d8243648a2608"
+        },
+        {
+          "phase": "keyboard-again",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "9401911739b4200e34432148184017bfa47e91230d6de82929627eed6ccc96fe",
+          "native_sha256": "25bc80adf5afc77912bca53298ca66af2b4047438f426df39c62b939fb1f8d05"
+        },
+        {
+          "phase": "blurred",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "0348a7489e770a216fdb2cae78f21e4081e09ae0b2021815381263e3c7ee742d",
+          "native_sha256": "d705447b31fb29220f6c69e6ec92be6e7f5fc441b329ec82aabf39fb9b0e051b"
+        }
+      ],
+      "native_report_sha256": "c758e71712ebc4ad6daa3ab66aeebb45b9e0c2d38b87bb576d0d4ad11b5cfc13"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "idle",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "f663a528d81ebfb304bf8fa81c2aebdbd8dab01eda6a405b33dc479f259cc3da",
+          "native_sha256": "1c1113ba7cd179c101ca96544bef4faea5851345044682ae3e66dce6727a45df"
+        },
+        {
+          "phase": "keyboard",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "c1543b624c826844b1c2d07dfad6dbfde47496d8ec36c0d7d7a5a106ec3f2e93",
+          "native_sha256": "2965c50563dec4655f8e405365004b0fccbf9f6b466d53a735e31e5b171ba343"
+        },
+        {
+          "phase": "radius-0",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404
+          ],
+          "browser_sha256": "a367a90c2c6045be7a07dcde96b8a25956962eaf00c67cbf2edb6540af80c15e",
+          "native_sha256": "5be626a43889c4104b468df2f23760e3ef9c8e46c33ec161228ba42db3f62c41"
+        },
+        {
+          "phase": "radius-3",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404,
+            0.10207612456747404
+          ],
+          "browser_sha256": "da9f3369be214ef20052c56772b03a16aa2e8b98dc50939f2a300b08a54b0258",
+          "native_sha256": "1c453cbf33b17570229b6448f807a7eed4b42581d3e542410fc2bce102029dd7"
+        },
+        {
+          "phase": "radius-20",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.07006920415224914,
+            0.07006920415224914,
+            0.07006920415224914,
+            0.07006920415224914
+          ],
+          "browser_sha256": "af205a38cd758be9472a0f14e8e1f72c6820caafd5d87445b0dba943d46ceb69",
+          "native_sha256": "ff9ed8f7f752ea99992a6ea339ee87b9b83b0e56ead0f35c191a896af440b252"
+        },
+        {
+          "phase": "same-owner-pointer",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "1db5e06d6281866fe2c4952bcb2789a24996b0047d970a386ef134847ff048ac",
+          "native_sha256": "bb9667db2a67b662c216bdc5825eca54d6e27f48e47e6ab9d77a1b9a2d30f9d6"
+        },
+        {
+          "phase": "pointer",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "f663a528d81ebfb304bf8fa81c2aebdbd8dab01eda6a405b33dc479f259cc3da",
+          "native_sha256": "1c1113ba7cd179c101ca96544bef4faea5851345044682ae3e66dce6727a45df"
+        },
+        {
+          "phase": "keyboard-again",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 1,
+          "corner_mean_channel_delta": [
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173,
+            0.0986159169550173
+          ],
+          "browser_sha256": "1db5e06d6281866fe2c4952bcb2789a24996b0047d970a386ef134847ff048ac",
+          "native_sha256": "bb9667db2a67b662c216bdc5825eca54d6e27f48e47e6ab9d77a1b9a2d30f9d6"
+        },
+        {
+          "phase": "blurred",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738,
+            0.0017301038062283738
+          ],
+          "browser_sha256": "73588d3dee7c1ad199c6f0a7955196bb381b15201ca9a82d014d73bd73ea9396",
+          "native_sha256": "28defbed9de8d379cac08d83077178d7716f01e901c551c47477fa648e2167f6"
+        }
+      ],
+      "native_report_sha256": "6fc5a8a98ef3104ed4c784a61baaa0ad521e1cf3d182deb13d89acc49d8c2c64"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "idle",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "bca67a2958122d1f6c8f93329377cfa103c238dc2d2d2704961efef5894ba87d",
+          "native_sha256": "e7e8cc3a3bf57f5a1b9e50e24af8d4f3a8ceb21ce2ace24c9f4d8243648a2608"
+        },
+        {
+          "phase": "keyboard",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "28a10aee53c1f2c2e51a8f69770059307ea11682557049936728e33f4509340f",
+          "native_sha256": "a0296916748e6982715cf074f30e465df7dbd7f0d00527f58a8df7cec74cff68"
+        },
+        {
+          "phase": "radius-0",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "1107cf2767934d8032809ff66370848337624cce7c9e005c198a1a44753faba5",
+          "native_sha256": "4b3a6780d25ce4a2196e8c4abc93b548065385adeb88bd65ea5c4e135b727956"
+        },
+        {
+          "phase": "radius-3",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.007785467128027681,
+            0.007785467128027681,
+            0.007785467128027681,
+            0.007785467128027681
+          ],
+          "browser_sha256": "8157adca0b46d4ac7dca031286eee03347ed246cef6d4a8d94263e25753fc92e",
+          "native_sha256": "20dfae2913baa781b234a2ae7b61efec089d6dc84230749961cfb4bf2b2d1552"
+        },
+        {
+          "phase": "radius-20",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.023356401384083045,
+            0.023356401384083045,
+            0.023356401384083045,
+            0.023356401384083045
+          ],
+          "browser_sha256": "c8f5966ff927d91af3491550c5dc60b837b9c7e80615726175f01a30a6c00de3",
+          "native_sha256": "68a404488136099fa3daa5fbfc4c0dcbc6932f12860ee598683a324cd79958f2"
+        },
+        {
+          "phase": "same-owner-pointer",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "9401911739b4200e34432148184017bfa47e91230d6de82929627eed6ccc96fe",
+          "native_sha256": "25bc80adf5afc77912bca53298ca66af2b4047438f426df39c62b939fb1f8d05"
+        },
+        {
+          "phase": "pointer",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "bca67a2958122d1f6c8f93329377cfa103c238dc2d2d2704961efef5894ba87d",
+          "native_sha256": "e7e8cc3a3bf57f5a1b9e50e24af8d4f3a8ceb21ce2ace24c9f4d8243648a2608"
+        },
+        {
+          "phase": "keyboard-again",
+          "focus_visible_source": true,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495,
+            0.006920415224913495
+          ],
+          "browser_sha256": "9401911739b4200e34432148184017bfa47e91230d6de82929627eed6ccc96fe",
+          "native_sha256": "25bc80adf5afc77912bca53298ca66af2b4047438f426df39c62b939fb1f8d05"
+        },
+        {
+          "phase": "blurred",
+          "focus_visible_source": false,
+          "box_max_delta": 0.0,
+          "solid_samples": 16,
+          "solid_max_channel_delta": 0,
+          "corner_mean_channel_delta": [
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475,
+            0.0034602076124567475
+          ],
+          "browser_sha256": "0348a7489e770a216fdb2cae78f21e4081e09ae0b2021815381263e3c7ee742d",
+          "native_sha256": "d705447b31fb29220f6c69e6ec92be6e7f5fc441b329ec82aabf39fb9b0e051b"
+        }
+      ],
+      "native_report_sha256": "64749c1633178b8fd6f960d5529a4c752a02ac38773df9f914b8f46a0c91dd70"
+    }
+  ],
+  "states": 36
+}

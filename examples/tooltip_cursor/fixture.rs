@@ -99,15 +99,12 @@ impl Scene {
             .width(px(220.))
             .height(px(70.))
             .automation_id("trigger");
-        self.trigger
-            .inner
-            .root
-            .border_radius(BorderRadius::all(8.))
-            .color(
-                theme
-                    .tokens
-                    .map_state(|t| gfx_ui::Brush::Solid(t.secondary)),
-            );
+        let radius = StateCell::new(BorderRadius::all(8.));
+        self.trigger.inner.root.border_radius(&radius).color(
+            theme
+                .tokens
+                .map_state(|t| gfx_ui::Brush::Solid(t.secondary)),
+        );
         self.outside.configure_action(
             ctx,
             &theme,
@@ -138,6 +135,10 @@ impl Scene {
                     }),
                     Key::Named(NamedKey::F7) => tracking.set(TooltipCursorAxis::None),
                     Key::Named(NamedKey::F8) => tracking.set(axis()),
+                    Key::Named(NamedKey::F9) => radius.set(BorderRadius::all(0.)),
+                    Key::Named(NamedKey::F10) => radius.set(BorderRadius::all(3.)),
+                    Key::Named(NamedKey::F11) => radius.set(BorderRadius::all(20.)),
+                    Key::Named(NamedKey::F12) => radius.set(BorderRadius::all(8.)),
                     _ => {}
                 }
             }

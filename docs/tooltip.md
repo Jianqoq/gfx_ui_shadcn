@@ -246,3 +246,19 @@ The post-Clippy executable hash is recorded in every native run receipt.
 executable, terminal checks and 49 source/native screenshot/JSON files. It preserves the separate
 touch/pen, clipping, complete handle/render, DPR, motion and UA-focus/raster gates. Five of 64
 official components remain formally verified; this is not complete Tooltip or full-port parity.
+
+### Default native action focus checkpoint
+
+Default DialogButton actions now paint the source's independent two-stroke auto outline without
+replacing authored shadows/rings. The renderer resolves inherited/minimum radii at paint time.
+Same-owner pointer clicks retain keyboard focus-visible; real pointer transfers still start
+pointer modality. Four actual windows match 36 official states, 36 button boxes and 576 solid
+outline samples. Maximum box delta is zero, solid-channel delta is 1/255 and maximum corner mean
+channel delta is 0.102077/255. This closes that default-action paint subset, not custom-border,
+arbitrary-DPR, touch/pen, full Tooltip or glyph-raster parity.
+
+The final graph passes 1,379 Release tests/129 suites (five existing ignores), independent source
+installation/consumer compile-run, documentation, formatting and strict workspace all-target
+Release Clippy. Sixteen existing native cursor windows still match 112 states/224 boxes within
+0.01171875px and assert retained popup identity. [Focus evidence](screenshots/native-action-focus-native.json)
+binds all 1,994 inputs, both post-Clippy executables, actual captures and validation logs.
