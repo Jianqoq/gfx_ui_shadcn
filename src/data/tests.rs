@@ -235,3 +235,21 @@ fn effective_value_reads_preserve_live_priority_empty_absence_and_window_identit
         assert_eq!(reading.value(ctx, node.id(), "message-id"), None);
     });
 }
+
+#[test]
+fn foreign_widget_cannot_install_local_structural_data_with_a_reused_id() {
+    with_build_context(|ctx| {
+        let local = Rect::build(ctx).unwrap();
+        with_build_context(|other| {
+            let foreign = Rect::build(other).unwrap();
+            assert_eq!(local.id(), foreign.id());
+            let result = Provider::new(ctx, foreign.as_ref());
+            assert!(
+                result.is_err(),
+                "a foreign widget acquired a local data provider"
+            );
+        });
+        let accepted = Provider::new(ctx, local.as_ref()).unwrap();
+        accepted.validate(ctx).unwrap();
+    });
+}

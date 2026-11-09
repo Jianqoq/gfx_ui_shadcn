@@ -527,3 +527,18 @@ The App's reported baseline is main 16b221fe269a3bbf7dff46ad2c023e4f4c6820ff wit
 e4d99ec9, renderer 34156669 and Tileink 1fb6f760. Its UI/host Release counts are 598/66 with
 38 native DX12 checks. This candidate does not update that graph; adoption remains HOLD until
 the App accepts and verifies an immutable matching pair.
+
+## Native context ownership follow-up — 2026-11-08
+
+The candidate after 7397bff pins renderer ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f.
+BuildContext::validate_widget_owner validates the actual widget's native window before node
+liveness/candidate checks. Shared typed contexts (Direction/Tooltip), structural data and
+controller lifetime registration use it before creating resources. Four failed-first regressions
+cover real ID reuse across distinct native build contexts. No extra layout or presentation node
+is introduced. This is a registration root-cause fix, with no font, Motion or Tileink change.
+
+The final Git graph passes 1,331 component/CLI Release tests, the compiled/running source-installed
+consumer, 53 tool tests and eight fresh native Direction/Card windows. The SDK passes 2,187
+Release tests plus four documentation tests. Detailed evidence and the still-open optical-size
+requirement are in [Native context ownership](context-ownership.md). App dependency adoption
+remains HOLD; no App manifest or lockfile is edited.

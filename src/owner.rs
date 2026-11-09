@@ -23,6 +23,7 @@ impl Owner {
         root: &impl Widget,
         name: &'static str,
     ) -> gfx_ui::errors::Result<Self> {
+        ctx.validate_widget_owner(root)?;
         let alive = Rc::new(Cell::new(true));
         let lease = Lease(alive.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -48,5 +49,29 @@ impl Owner {
             self.name
         );
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+
+    #[test]
+    fn foreign_widget_cannot_create_a_local_owner_lease_with_a_reused_id() {
+        with_build_context(|ctx| {
+            let local = Rect::build(ctx).unwrap();
+            with_build_context(|other| {
+                let foreign = Rect::build(other).unwrap();
+                assert_eq!(local.id(), foreign.id());
+                let result = Owner::new(ctx, foreign.as_ref(), "test context");
+                assert!(
+                    result.is_err(),
+                    "a foreign widget acquired a local lifetime lease"
+                );
+            });
+            let accepted = Owner::new(ctx, local.as_ref(), "test context").unwrap();
+            accepted.validate(ctx).unwrap();
+        });
     }
 }

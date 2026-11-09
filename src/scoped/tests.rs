@@ -105,3 +105,44 @@ fn alias_priority_and_retirement_are_scoped_to_the_real_owner_window() {
         assert!(reading.prepare(ctx).is_err());
     });
 }
+
+#[test]
+fn a_foreign_provider_owner_is_rejected_even_when_its_numeric_id_exists_locally() {
+    with_build_context(|ctx| {
+        let local = Rect::build(ctx).unwrap();
+        let provider = Provider::<u64>::new(ctx, local.as_ref()).unwrap();
+        provider.value().set(71);
+        let reading = Reading::<u64>::new(ctx, local.as_ref()).unwrap();
+        with_build_context(|other| {
+            let foreign = Rect::build(other).unwrap();
+            assert_eq!(local.id(), foreign.id(), "exercise actual native ID reuse");
+            let result = Provider::<u64>::new(ctx, foreign.as_ref());
+            assert!(
+                result.is_err(),
+                "a foreign widget was registered against the local node"
+            );
+        });
+        reading.prepare(ctx).unwrap();
+        assert_eq!(reading.value().get_val(), 71);
+    });
+}
+
+#[test]
+fn a_foreign_reading_owner_cannot_seed_a_local_context_registry() {
+    with_build_context(|ctx| {
+        let local = Rect::build(ctx).unwrap();
+        with_build_context(|other| {
+            let foreign = Rect::build(other).unwrap();
+            assert_eq!(local.id(), foreign.id(), "exercise actual native ID reuse");
+            let result = Reading::<bool>::new(ctx, foreign.as_ref());
+            assert!(
+                result.is_err(),
+                "a foreign widget seeded a local hook and redraw owner"
+            );
+        });
+        let provider = Provider::<bool>::new(ctx, local.as_ref()).unwrap();
+        provider.value().set(true);
+        let reading = Reading::<bool>::new(ctx, local.as_ref()).unwrap();
+        assert!(reading.value().get_val());
+    });
+}

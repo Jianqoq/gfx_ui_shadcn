@@ -24,16 +24,19 @@ struct Registry<V: Value> {
     redraw: Weak<Cell<bool>>,
 }
 impl<V: Value> Registry<V> {
-    fn get(ctx: &mut BuildContext, owner: &impl Widget) -> Weak<Self> {
+    fn get(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Weak<Self>> {
+        // Numeric node IDs are window-local. Reject a foreign widget before it can seed
+        // this window's registry, redraw source or teardown registrations.
+        ctx.validate_widget_owner(owner)?;
         let redraw = Rc::downgrade(&owner.get_base().get_redraw_signal());
-        ctx.window_shared(|| Self {
+        Ok(ctx.window_shared(|| Self {
             next: Cell::new(0),
             providers: RefCell::default(),
             readings: RefCell::default(),
             revision: Cell::new(0),
             prepared: Cell::new(None),
             redraw,
-        })
+        }))
     }
     fn lease(&self) -> u64 {
         let next = self
@@ -225,7 +228,7 @@ pub(crate) struct Provider<V: Value> {
 }
 impl<V: Value> Provider<V> {
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        let registry = Registry::<V>::get(ctx, owner);
+        let registry = Registry::<V>::get(ctx, owner)?;
         let shared = registry.upgrade().expect("window owns context registry");
         let lease = shared.lease();
         let entry = Rc::new(ProviderEntry {
@@ -295,7 +298,7 @@ impl<V: Value> Reading<V> {
         owner: &impl Widget,
         ancestors_only: bool,
     ) -> gfx_ui::errors::Result<Self> {
-        let registry = Registry::<V>::get(ctx, owner);
+        let registry = Registry::<V>::get(ctx, owner)?;
         let shared = registry.upgrade().expect("window owns context registry");
         let lease = shared.lease();
         let entry = Rc::new(ReadingEntry {

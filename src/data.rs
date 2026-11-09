@@ -190,7 +190,7 @@ impl Drop for Provider {
 }
 impl Provider {
     pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {
-        ctx.validate_owner(root.id())?;
+        ctx.validate_widget_owner(root)?;
         let reading = Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
         let index = reading.0.upgrade().expect("window owns data index");
         let token = index
