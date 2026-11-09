@@ -44,19 +44,15 @@ pub(super) struct Inner {
 }
 #[derive(Clone)]
 pub(super) struct Model(pub Rc<Inner>);
-struct Retirement(Model);
-impl Drop for Retirement {
-    fn drop(&mut self) {
-        self.0.retire();
-    }
-}
 
 /// Weak, window-local lifecycle access. `reveal` is the native search/before-match integration.
 #[derive(Clone)]
 pub struct AccordionContentContext(Weak<Inner>);
 impl Model {
     pub fn new(ctx: &mut BuildContext, root: &mut DynSlot) -> gfx_ui::errors::Result<Self> {
-        let prose = crate::prose::ProseScope::new(ctx, root.id(), 16.0)?;
+        // Source descendant selectors style arbitrary late-mounted content. Requiring callers
+        // to pass an explicit context silently lost paragraph/link recipes in typed bodies.
+        let prose = crate::prose::ProseScope::descendants(ctx, root, Some(16.0))?;
         let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             scope: ctx.tree.scope().clone(),
@@ -95,11 +91,8 @@ impl Model {
         model.init_timeline(ctx);
         // A callback body is not invoked when the whole native context is dropped. Own the
         // cleanup as a Drop lease too, or a retained widget keeps its application factory alive.
-        let retirement = Retirement(model.clone());
-        ctx.on_unmount(root.id(), move |_| {
-            drop(retirement);
-            Ok(())
-        })?;
+        let retired = model.clone();
+        crate::owner::on_native_retire(ctx, root, move || retired.retire())?;
         Ok(model)
     }
     pub fn context(&self) -> AccordionContentContext {

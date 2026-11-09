@@ -586,3 +586,28 @@ verified. App adoption remains HOLD; no App manifest or version lock is edited. 
 report was main 28a52e4ae2b3690b723594ada88e9261dbb1ec0a, still on component e4d99ec9,
 renderer 34156669, Tileink 1fb6f760 and Motion ed9807a0, with 39 native UI acceptance checks.
 That report is not acceptance of this candidate.
+
+## Rich Accordion and shared selection-policy candidate — 2026-11-08
+
+The candidate after ea95837 pins renderer 3b493d5998fbc3a2c0d4c9af351d656d92010845.
+That SDK adds read-only TextSelectionPolicyReading over the existing native selection registry;
+stable topology/policy revisions skip ancestry resolution and actual owner/window liveness is
+validated before cached reads. Its frozen Git revision passed 2,191 workspace Release tests/41
+suites and four documentation tests, formatting and strict all-target workspace Release Clippy.
+
+The component uses that interface for passive rich captions and automatic Panel descendant
+recipes. Shared native retirement releases retained Item callbacks on whole-window teardown.
+Official Taffy/Cosmic Text, Tileink 2ac9c89f and Motion ed9807a0 remain unchanged.
+
+The latest App report is main e20c1c0160a71c8600b8feb0065de5ab6cd7abac, 619 Release tests
+and 41 native acceptance checks, still on component e4d99ec9 / renderer 34156669 / Tileink
+1fb6f760 / Motion ed9807a0. That report is not candidate acceptance. App adoption remains HOLD;
+no App manifest or lockfile is edited. Five of the 64 official entries remain fully verified.
+
+The matching component graph passed 1,361 Release tests/129 suites, documentation, formatting
+and strict all-target workspace Release Clippy, plus the independently compiled/running
+source-installed consumer. Four native windows match 24 official states and 304 boxes
+(maximum 0.02148438px), 16 interaction outcomes and 32 isolated underline bands.
+The 1,970 frozen inputs, executable and 56 captures are bound in
+[rich-content evidence](screenshots/accordion-prose-native.json). All 53 Python and eight Node
+integrity tests pass. Complete polymorphic/font gates remain open; App adoption stays HOLD.

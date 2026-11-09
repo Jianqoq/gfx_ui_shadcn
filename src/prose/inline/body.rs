@@ -11,7 +11,7 @@ use crate::{
 use gfx_ui::{
     Color,
     build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
-    elements::{Rect, Text},
+    elements::{Rect, Text, TextSelectionPolicyReading},
     errors::{Result, TeardownErrors},
     hit_test::result::{BoxHitTestResult, HitTestEntry},
     interaction::spatial_index::ClipRegion,
@@ -33,6 +33,8 @@ pub(super) struct InlineBody {
     #[widget_trace]
     anchors: Vec<AnchorSurface>,
     bindings: Bindings,
+    selection_policy: TextSelectionPolicyReading,
+    text_interaction: bool,
     context: Option<ProseContext>,
     descendants: Descendants,
     recipe: StateCell<Option<LinkRecipe>>,
@@ -140,11 +142,14 @@ impl Widget for InlineBody {
             let bindings = Bindings::default();
             bindings.attach(ctx, root.id())?;
             let descendants = Descendants::new(ctx, root.as_ref());
+            let selection_policy = TextSelectionPolicyReading::new(ctx, text.as_ref())?;
             Ok(Box::new(Self {
                 root,
                 text,
                 anchors: Vec::new(),
                 bindings,
+                selection_policy,
+                text_interaction: true,
                 context: None,
                 descendants,
                 recipe: StateCell::new(None),
@@ -160,6 +165,16 @@ impl Widget for InlineBody {
         self.text.bind_interaction_transform(t);
     }
     fn before_compute_layout(&mut self, ctx: &mut BuildContext, v: bool) -> Result<bool> {
+        // A shared formatter is not an authored focus target inside a native button. Preserve
+        // its local selection commands, but let passive text hits reach the real parent control.
+        // Explicit Text declarations retain the caller's selectable surface.
+        let text_interaction = self.selection_policy.read(ctx)?.allows_text_surface();
+        if self.text_interaction != text_interaction {
+            self.text_interaction = text_interaction;
+            self.text
+                .interaction_handle()
+                .set_focus_target(text_interaction);
+        }
         let explicit = self.context.as_ref();
         let key = self.descendants.key(ctx, explicit);
         if self.prepared != Some(key) {
@@ -252,7 +267,7 @@ impl Widget for InlineBody {
                     break;
                 }
             }
-            if hit || self.text.hit_test(r, p, c)? {
+            if hit || (self.text_interaction && self.text.hit_test(r, p, c)?) {
                 r.add(HitTestEntry {
                     target: self.id(),
                     position: p,

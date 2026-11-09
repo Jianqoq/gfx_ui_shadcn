@@ -1,0 +1,907 @@
+{
+  "states": [
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 302.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 174.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 164.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-first",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 230.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-second",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 260.0,
+            "x": 24.0,
+            "y": 286.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 329.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 372.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 430.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 37.0,
+            "width": 408.26953125,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "id": "guide"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 84.62890625,
+            "x": 63.6484375,
+            "y": 231.0
+          },
+          "id": "orders"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 103.0107421875,
+            "x": 203.525390625,
+            "y": 231.0
+          },
+          "id": "placeholder"
+        }
+      ],
+      "phase": "initial"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 302.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 174.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 164.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-first",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 230.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-second",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 260.0,
+            "x": 24.0,
+            "y": 286.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 329.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 372.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 430.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 37.0,
+            "width": 408.26953125,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "id": "guide"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 84.62890625,
+            "x": 63.6484375,
+            "y": 231.0
+          },
+          "id": "orders"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 103.0107421875,
+            "x": 203.525390625,
+            "y": 231.0
+          },
+          "id": "placeholder"
+        }
+      ],
+      "phase": "hover"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 302.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 174.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 164.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-first",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 230.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-second",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 260.0,
+            "x": 24.0,
+            "y": 286.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 329.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 372.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 430.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 37.0,
+            "width": 408.26953125,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "id": "guide"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 84.62890625,
+            "x": 63.6484375,
+            "y": 231.0
+          },
+          "id": "orders"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 103.0107421875,
+            "x": 203.525390625,
+            "y": 231.0
+          },
+          "id": "placeholder"
+        }
+      ],
+      "phase": "focus"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 128.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 198.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 256.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "closed"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 302.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 174.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 164.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-first",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 230.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-second",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 260.0,
+            "x": 24.0,
+            "y": 286.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 329.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 372.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 430.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 37.0,
+            "width": 408.26953125,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "id": "guide"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 84.62890625,
+            "x": 63.6484375,
+            "y": 231.0
+          },
+          "id": "orders"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 103.0107421875,
+            "x": 203.525390625,
+            "y": 231.0
+          },
+          "id": "placeholder"
+        }
+      ],
+      "phase": "reopened"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 302.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 174.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 164.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-first",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 420.0,
+            "x": 24.0,
+            "y": 230.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "paragraph-second",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 260.0,
+            "x": 24.0,
+            "y": 286.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 329.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-other",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 372.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger-disabled",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 430.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 37.0,
+            "width": 408.26953125,
+            "x": 24.0,
+            "y": 155.0
+          },
+          "id": "guide"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 84.62890625,
+            "x": 63.6484375,
+            "y": 231.0
+          },
+          "id": "orders"
+        },
+        {
+          "box": {
+            "height": 17.0,
+            "width": 103.0107421875,
+            "x": 203.525390625,
+            "y": 231.0
+          },
+          "id": "placeholder"
+        }
+      ],
+      "phase": "retained"
+    }
+  ],
+  "steps": [
+    "Enter:guide",
+    "caption:close-and-focus",
+    "Space:reopen-fresh",
+    "retention:preserve-input"
+  ]
+}

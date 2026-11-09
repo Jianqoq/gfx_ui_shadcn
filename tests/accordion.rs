@@ -567,3 +567,42 @@ fn a_retained_root_retires_callbacks_and_sources_when_its_native_window_closes()
     assert_eq!(calls.get(), 0);
     assert!(state.value.get_ref().is_empty());
 }
+
+#[test]
+fn a_retained_item_releases_its_own_callback_when_the_native_window_closes() {
+    struct CallbackPayload(Rc<Cell<bool>>);
+    impl Drop for CallbackPayload {
+        fn drop(&mut self) {
+            self.0.set(true);
+        }
+    }
+    let released = Rc::new(Cell::new(false));
+    let payload = CallbackPayload(released.clone());
+    let item = with_build_context(|ctx| {
+        let mut root = Accordion::build(ctx).unwrap();
+        root.configure(ctx, &AccordionState::default(), AccordionEvents::default())
+            .unwrap();
+        let mut item: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        item.configure(
+            ctx,
+            &gfx_ui_shadcn::theme::Theme::default(),
+            &root.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::new(move |_, _| {
+                let _keep = &payload;
+                Ok(())
+            }),
+        )
+        .unwrap();
+        item
+    });
+    assert!(
+        released.get(),
+        "native window teardown retained the Item's application callback"
+    );
+    assert!(
+        item.context().value().is_err(),
+        "a retained Item remained live after its window closed"
+    );
+    assert!(item.context().request_open(true).is_err());
+}

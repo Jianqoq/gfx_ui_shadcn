@@ -1,3 +1,4 @@
+mod accordion;
 mod empty_description;
 use super::*;
 use crate::prose::ProseScope;

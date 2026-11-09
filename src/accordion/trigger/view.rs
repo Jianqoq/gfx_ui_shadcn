@@ -51,6 +51,12 @@ pub(super) struct TriggerView {
 impl TriggerView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
         self.direction_bindings.attach(ctx, self.header.id())?;
+        // This is a real source <button>, independently of its ARIA role. Custom native
+        // text must inherit passive button selection policy instead of stealing its focus.
+        ctx.provide_text_selection_host(
+            self.button.id(),
+            Some(gfx_ui::elements::TextSelectionHost::Button),
+        )?;
         let reading = use_layout_direction(ctx, self.button.as_ref())?;
         let source = reading.source();
         let flow = self

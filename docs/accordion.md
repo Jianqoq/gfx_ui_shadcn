@@ -22,8 +22,9 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   window-scoped prose contexts. See [native prose](prose.md).
 - Implemented: native text-link descendant defaults, readable accessible names, Enter-only
   navigation and placeholder state, with actual browser/native interaction and pixel evidence.
-- Pending: rich inline anchor-child composition and complete four-part/polymorphic
-  style/interaction acceptance before verification.
+- Implemented: automatic Panel descendant recipes and typed inline anchor-child composition,
+  including passive custom Trigger captions. The rich-content checkpoint below records its scope.
+- Pending: complete four-part/polymorphic style/interaction and font-fidelity acceptance.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -113,8 +114,8 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
-part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; rich inline anchor-child
-recipes remain unverified. No missing part is represented by a placeholder.
+part is present in the current semantic domain. Native Panel creation, label relationships and animation are implemented; typed rich inline
+recipes are covered by the rich-content checkpoint below. No missing part is a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
@@ -176,7 +177,8 @@ individual overrides, including the responsive Input's 16px narrow-window size.
 
 The native Paragraph recipe now resolves non-last spacing from actual native ancestry/siblings;
 the example no longer authors the margin. TextLink supplies underline/offset/hover and native hyperlink
-behavior for text anchors; richer anchor-child composition remains unverified. The manifest remains `in_progress` until that behavior is accepted.
+behavior for text anchors; typed rich anchor-child composition is covered by the later checkpoint.
+Complete four-part/polymorphic and font-fidelity acceptance remain open.
 
 ## Item order, render state and frame ownership
 
@@ -208,7 +210,8 @@ fix ownership/publication at their source rather than compensating in a particul
 `tests/accordion_state.rs` covers tree/dynamic order, stable values, rebinds, orientation/disability,
 actual frame delivery, rapid reversal, destructor reads and Root removal before/after layout.
 The Content tests verify that mounted flags survive the actual exit animation, then reset for both
-retained and default bodies. Rich inline anchor-child composition remains unverified; status stays in_progress.
+retained and default bodies. The later rich-content checkpoint covers typed inline children;
+status stays in_progress pending the remaining complete-part and font-fidelity gates.
 
 ## Inherited typography acceptance
 
@@ -223,7 +226,7 @@ retains the same browser fixture. Actual light/dark Nova/Vega scenes cover 920px
 widths. The renderer resolves defaults before shaping/layout, caches ancestor identity/topology,
 releases source subscriptions and owned producers on removal/rebinding, and treats color-only
 updates as paint changes. These are native text/style semantics, not a Taffy patch or per-example
-font compensation. Paragraph spacing is separately accepted through actual native/browser boxes; text-link recipes are accepted separately while rich composition remains unverified.
+font compensation. Paragraph spacing is separately accepted through actual native/browser boxes; text-link recipes are accepted separately, with typed rich composition covered by the later checkpoint.
 
 
 ## Native paragraph and window teardown acceptance
@@ -317,5 +320,50 @@ bidi limitation visible: in RTL the browser places the final period of the Latin
 at its visual left, while native keeps it at the right. TextAlignDirection controls logical
 alignment, not paragraph-base shaping. The geometry/keyboard comparator deliberately does not
 claim text-order equivalence, and no Unicode-control injection or dependency fork conceals it.
-Root dir and wrapper flow are now implemented; full rich-inline/polymorphic acceptance remains
-pending, and Accordion remains in_progress.
+Root dir and wrapper flow are implemented. The following checkpoint covers typed rich-inline
+composition; complete polymorphic acceptance remains pending, and Accordion remains in_progress.
+
+## Automatic rich content and caption input
+
+Panel constructs one automatic descendant prose scope. Typed body factories configure Paragraph,
+TextLink and InlineText with no explicit context; native ancestry determines the applicable
+paragraph margins, underline offset and hover foreground. Explicit contexts remain valid.
+Source hover/focus changes retain the same prepared inline anchor nodes. Default close destroys
+the local body and reopen mounts a fresh one; keepMounted preserves its editor and anchor IDs.
+
+The actual Trigger button declares the native Button selection host. InlineText reads that policy
+and suppresses its anonymous local text pointer/focus target under the passive button default.
+Explicit user-select:Text restores the authored surface, while anchor interactions remain separate.
+Previously a rich caption stole focus and prevented pointer activation of its button. The failed-first
+regression checks actual hit routing and semantic focus capability; the native scene clicks the
+original InlineText caption, rather than substituting a plain Text fixture.
+
+Owner, Root, Panel and Item share one validated FnOnce native-retirement action. The action runs
+on node removal and when the entire window drops its callback registry. Item retirement is
+idempotent. A retained Item callback release test first failed on whole-window teardown.
+These fix native ownership and source inheritance, without altering Taffy or adding new clocks.
+
+reference/capture-accordion-rich.mjs composes the installed pinned official component with a
+mixed-weight caption, wrapped anchors, placeholder, two paragraphs and an actual Input.
+examples/accordion_rich.rs exercises the corresponding native window. The comparison checks
+all six stages, four interaction outcomes per profile, source/node identity, paragraph geometry
+and isolated straight underline paint in Nova/Vega Light/Dark. It does not assert complete font
+raster, optical-size, bidi or arbitrary polymorphic equivalence. Accordion remains in_progress.
+
+### Verified rich-content checkpoint
+
+The frozen Git graph passes 1,361 Release tests across 129 suites (five existing ignores),
+including 735 library tests and the source-installed consumer's actual compile/run.
+Documentation, formatting and strict all-target workspace Release Clippy pass. The 53 Python
+evidence tests, eight reference-integrity tests and pinned 64-component/387-export audit pass.
+
+Four real OS windows match the pinned official Nova/Vega Light/Dark scenes through 24 states,
+304 part boxes (maximum 0.02148438px), 16 navigation/caption/retention outcomes and 32 straight
+underline bands with 5,172 isolated RGB samples. Hover/focus preserve anchor identity; default
+reopen replaces it and keepMounted retains it. The independent source scene asserts the same
+identity/retention behavior. This is measured source/native composition, not a synthetic paint mock.
+
+[Rich-content evidence](screenshots/accordion-prose-native.json) binds 1,970 frozen inputs,
+the final executable, actual run receipts and 56 capture/JSON files. The font optical-size,
+RTL paragraph-base shaping and complete polymorphic gates remain open. Five of the 64 entries
+remain fully verified; this checkpoint does not claim the full library is complete.

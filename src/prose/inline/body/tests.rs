@@ -330,3 +330,78 @@ fn item_title_root_font_size_keeps_the_sources_unitless_snug_leading() {
         );
     });
 }
+
+#[test]
+fn native_button_policy_keeps_local_caption_text_out_of_the_pointer_focus_path() {
+    use gfx_ui::{
+        elements::{TextSelectionHost, TextSelectionStyle, TextUserSelect},
+        hit_test::result::BoxHitTestResult,
+    };
+    with_build_context(|ctx| {
+        let parent = Rect::build(ctx).unwrap();
+        ctx.provide_text_selection_host(parent.id(), Some(TextSelectionHost::Button))
+            .unwrap();
+        let mut body = InlineBody::build(ctx).unwrap();
+        body.root.width(px(240.));
+        ctx.add_child(parent.id(), body.id()).unwrap();
+        body.configure(
+            ctx,
+            &Theme::default(),
+            None,
+            InlineContent::new([InlineNode::text("Passive custom caption")]).unwrap(),
+            TextLinkEvents::default(),
+            body.id(),
+        )
+        .unwrap();
+        let passive = settled_semantic_snapshot(body.as_mut(), ctx, (300., 100.)).unwrap();
+        let passive = passive
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Passive custom caption"))
+            .unwrap();
+        assert!(
+            !passive.focusable,
+            "passive caption text must not advertise an independent native focus target"
+        );
+        let label_id = passive.id;
+        let mut hits = BoxHitTestResult::new();
+        body.hit_test(&mut hits, (8., 8.), None).unwrap();
+        assert!(
+            !hits
+                .entries()
+                .iter()
+                .any(|hit| hit.target == body.text.id()),
+            "local caption selection stole the native button's pointer/focus target"
+        );
+        ctx.provide_text_selection_style(
+            body.text.id(),
+            TextSelectionStyle {
+                user_select: Some(TextUserSelect::Text),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let active = settled_semantic_snapshot(body.as_mut(), ctx, (300., 100.)).unwrap();
+        let active = active
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Passive custom caption"))
+            .unwrap();
+        assert_eq!(
+            active.id, label_id,
+            "policy changes must retain the glyph/semantic owner"
+        );
+        assert!(
+            active.focusable,
+            "an explicit Text policy must restore its authored local focus surface"
+        );
+        let mut hits = BoxHitTestResult::new();
+        body.hit_test(&mut hits, (8., 8.), None).unwrap();
+        assert!(
+            hits.entries()
+                .iter()
+                .any(|hit| hit.target == body.text.id()),
+            "an explicit Text selection declaration must retain its own input surface"
+        );
+    });
+}

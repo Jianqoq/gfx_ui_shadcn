@@ -5,13 +5,16 @@ Its root has the native Paragraph accessibility role, no default focus or activa
 full block width, transparent paint and zero preflight margin. Typed content keeps its own
 layout and interaction declarations. Only intrinsic DynChildren/DynSlot hosts use block flow.
 
-An Accordion Content context supplies its descendant recipe.
+Accordion Content automatically supplies its descendant recipe through actual native ancestry.
+Callers configure ordinary typed or dynamically mounted content without passing the Panel context:
 
-```rust
-let prose = panel.context().prose()?;
-paragraph.configure(ctx, Some(&prose))?;
+~~~rust
+paragraph.configure(ctx, None)?;
 paragraph.content.text("Native paragraph".to_owned());
-```
+~~~
+
+The optional explicit panel.context().prose() context remains available when a caller needs
+an existing scoped binding. It is not required to activate source descendant selectors.
 
 This applies the source `[&_p:not(:last-child)]:mb-4` rule: a paragraph receives 16px bottom
 margin only within that owner's actual native ancestry and when it has a following source element
@@ -347,3 +350,25 @@ structure/registry keys skip ancestry lookup; pointer paint changes and palette 
 same prepared links. The private factory is a source rule provider, not a separate text renderer.
 The four EmptyDescription regressions live beside the existing TextLink semantics and exercise
 actual native color resolution, direct/outer selection, caller priority and dynamic commitment.
+
+## Passive rich captions and shared selection policy
+
+InlineText formats its content once and preserves native anchor surfaces. Before layout it reads
+the SDK's cached TextSelectionPolicyReading for its actual Text owner. Native Button hosts suppress
+the anonymous caption's local text hit/focus target unless an authored user-select:Text explicitly
+restores it. ARIA role alone does not imply a native host. Hyperlinks retain their independent
+interaction, and ordinary inline content retains local selection. The same reader uses the SDK's
+existing inheritance algorithm, invalidated by native topology or selection-policy revisions.
+
+This fixes a real custom Accordion Trigger caption that took pointer focus and prevented the
+parent button from closing. It does not replace the rich caption with a plain label, remove
+selection commands, remount content or reshape on hover/focus. A failed-first local regression
+checks hit routing, public focus capability, explicit Text restoration and stable semantic identity.
+The rich Accordion scene also exercises the actual OS pointer/keyboard path.
+
+Panel now owns an automatic descendant ProseScope at construction. Both Paragraph spacing and
+nested text/inline links discover it without manual context plumbing, including late body factories.
+Two failed-first tests prove the missing inherited recipes. The shared native retirement action
+runs once on explicit node removal or whole-window context destruction; a retained AccordionItem
+cannot keep its application callback alive after that window closes. This is ownership and source
+selector behavior at the shared seam, not a layout compensation.

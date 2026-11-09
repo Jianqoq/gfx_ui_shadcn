@@ -33,12 +33,6 @@ pub(super) struct Model(Rc<Inner>);
 /// A stable, weak reference to this root's current configuration.
 #[derive(Clone)]
 pub struct AccordionContext(Weak<Inner>);
-struct Retirement(Model);
-impl Drop for Retirement {
-    fn drop(&mut self) {
-        self.0.retire();
-    }
-}
 impl Model {
     pub fn new(ctx: &mut BuildContext, root: &mut impl StyleExt) -> gfx_ui::errors::Result<Self> {
         let config = Config::default();
@@ -55,11 +49,8 @@ impl Model {
         }));
         // Whole-window teardown drops cleanup closures without invoking their body. The Drop
         // lease retires resources in both paths, even when application code retains this Root.
-        let retirement = Retirement(model.clone());
-        ctx.on_unmount(root.id(), move |_| {
-            drop(retirement);
-            Ok(())
-        })?;
+        let retired = model.clone();
+        crate::owner::on_native_retire(ctx, root, move || retired.retire())?;
         Ok(model)
     }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {

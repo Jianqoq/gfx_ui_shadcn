@@ -83,6 +83,8 @@ impl Drop for Retirement {
     }
 }
 impl ProseScope {
+    /// Explicit-only scopes exercise fallback semantics independently of the automatic registry.
+    #[cfg(test)]
     pub fn new(
         ctx: &mut BuildContext,
         owner: ElementId,

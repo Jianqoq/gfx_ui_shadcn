@@ -38,10 +38,7 @@ impl<W: Widget + StyleExt + 'static> AccordionItem<W> {
         let model = ItemModel::new(ctx, self.id());
         model.init_state_clock(ctx)?;
         let owner = model.clone();
-        ctx.on_unmount(self.id(), move |_| {
-            owner.retire();
-            Ok(())
-        })?;
+        crate::owner::on_native_retire(ctx, self.root.as_ref(), move || owner.retire())?;
         self.model = Some(model);
         self.root.display(Display::Block).color(Color::TRANSPARENT);
         // Only the intrinsic content hosts need ordinary block flow. A typed child owns its

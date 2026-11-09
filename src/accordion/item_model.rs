@@ -153,7 +153,9 @@ impl ItemModel {
         }
     }
     pub fn retire(&self) {
-        self.0.alive.set(false);
+        if !self.0.alive.replace(false) {
+            return;
+        }
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
