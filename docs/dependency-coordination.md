@@ -563,3 +563,26 @@ tests pass. Eight actual native windows cover original/fragment Direction in Nov
 
 App adoption remains HOLD; no App manifest or lockfile is edited. Five of the 64 entries remain
 fully verified. Pending consumer integration and optical-size fidelity are still open.
+
+## Accordion direction and native lifetime candidate — 2026-11-08
+
+This candidate follows 0881c55 and keeps the same renderer
+ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f, Tileink 2ac9c89f and Motion ed9807a0.
+AccordionState.dir adds a live optional resolved layout override without replacing Base context.
+Owned source wrappers and neutral body hosts inherit layout flow; custom Trigger children receive
+the source text recipe. A retained Root now retires callbacks on whole-window destruction and
+ignores repeated retirement. Reentrant direction publication cannot reinstall old sources.
+
+The frozen graph passes 1,355 Release tests/129 suites, the source-installed consumer's compile/run,
+documentation, formatting and strict all-target workspace Release Clippy. Four fresh native
+windows cover 28 states, 420 matching source/native boxes (max 0.018555px) and 252 keyboard checks.
+Fifty-three Python and eight Node integrity tests pass. No SDK, font engine, Taffy or Motion change
+is made. The old horizontal-focus pending note is corrected: pinned Base UI 1.6 has no Accordion
+roving navigation, including horizontal orientation.
+
+The optical-size and paragraph-base bidi gaps remain open and are recorded with the captures;
+see [Accordion](accordion.md#verified-direction-checkpoint). Five of 64 entries remain formally
+verified. App adoption remains HOLD; no App manifest or version lock is edited. The latest App
+report was main 28a52e4ae2b3690b723594ada88e9261dbb1ec0a, still on component e4d99ec9,
+renderer 34156669, Tileink 1fb6f760 and Motion ed9807a0, with 39 native UI acceptance checks.
+That report is not acceptance of this candidate.

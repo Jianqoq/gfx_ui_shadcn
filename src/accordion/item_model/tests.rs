@@ -43,7 +43,8 @@ fn callback_retirement_rejects_an_old_item_transaction() {
 #[test]
 fn root_replacement_inside_the_item_callback_retires_the_old_root_proposal() {
     with_build_context(|ctx| {
-        let root = super::super::model::Model::new(ctx);
+        let mut owner = Rect::build(ctx).unwrap();
+        let root = super::super::model::Model::new(ctx, owner.as_mut()).unwrap();
         let first = AccordionState::default();
         let replacement = AccordionState::default();
         let next = replacement.clone();

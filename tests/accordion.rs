@@ -531,3 +531,39 @@ fn actual_item_removal_retires_weak_context_and_application_callback_resources()
         assert!(context.request_open(true).is_err());
     });
 }
+
+#[test]
+fn a_retained_root_retires_callbacks_and_sources_when_its_native_window_closes() {
+    struct CallbackPayload(Rc<Cell<bool>>);
+    impl Drop for CallbackPayload {
+        fn drop(&mut self) {
+            self.0.set(true);
+        }
+    }
+    let released = Rc::new(Cell::new(false));
+    let payload = CallbackPayload(released.clone());
+    let calls = Rc::new(Cell::new(0));
+    let count = calls.clone();
+    let (root, state) = with_build_context(|ctx| {
+        let mut root = Accordion::build(ctx).unwrap();
+        let state = AccordionState::default();
+        root.configure(
+            ctx,
+            &state,
+            AccordionEvents::new(move |_, _| {
+                let _keep = &payload;
+                count.set(count.get() + 1);
+                Ok(())
+            }),
+        )
+        .unwrap();
+        (root, state)
+    });
+    assert!(
+        released.get(),
+        "native context teardown retained the Root's application callback"
+    );
+    assert!(root.context().request_open("late", true).is_err());
+    assert_eq!(calls.get(), 0);
+    assert!(state.value.get_ref().is_empty());
+}

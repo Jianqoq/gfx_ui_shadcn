@@ -374,7 +374,7 @@ component to verified parity.
 
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
-| accordion | in_progress | src/accordion.rs | 7 | 36 |
+| accordion | in_progress | src/accordion.rs | 8 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |

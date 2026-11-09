@@ -1,5 +1,10 @@
 use super::{AccordionContentProps, model::Model};
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    style::Style,
+    theme::Theme,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, DynSlot, Rect},
@@ -15,6 +20,10 @@ pub(super) struct ContentView {
     pub root: DynSlot,
     #[default(None)]
     pub model: Option<Model>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
 }
 impl ContentView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -22,11 +31,20 @@ impl ContentView {
             .clip_children(true)
             .display(Display::Block)
             .width(pct(100.0));
+        self.bindings.attach(ctx, self.root.id())?;
+        let reading = use_layout_direction(ctx, self.root.as_ref())?;
+        let source = reading.source();
+        self.root
+            .layout_direction(&self.bindings.cell([source.dependency()], move || {
+                source.get_val().unwrap_or_default()
+            }));
+        self.direction = Some(reading);
         let model = Model::new(ctx, &mut self.root)?;
         self.model = Some(model);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.model().prepare(ctx)?;
         Ok(())
     }
@@ -51,18 +69,26 @@ impl ContentView {
     }
 }
 
-#[component(hierarchy:root {content},initialize:initialize)]
+#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
 pub(super) struct ContentBody<C: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
     #[child]
     pub content: C,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<C: Widget + StyleExt + 'static> ContentBody<C> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        let reading = use_layout_direction(ctx, self.root.as_ref())?;
+        let source = reading.source();
+        let flow = self.bindings.cell([source.dependency()], move || {
+            source.get_val().unwrap_or_default()
+        });
+        self.root.layout_direction(&flow);
         self.root
             .display(Display::Block)
             .color(gfx_ui::Color::TRANSPARENT)
@@ -72,9 +98,15 @@ impl<C: Widget + StyleExt + 'static> ContentBody<C> {
         if std::any::TypeId::of::<C>() == std::any::TypeId::of::<DynChildren>()
             || std::any::TypeId::of::<C>() == std::any::TypeId::of::<DynSlot>()
         {
-            self.content.display(Display::Block);
+            // These neutral hosts represent the source's inline body. Install its
+            // inherited default before the caller factory; explicit caller styles win.
+            self.content.display(Display::Block).layout_direction(&flow);
         }
+        self.direction = Some(reading);
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(&mut self, theme: &Theme) {
         let style = theme.style.clone();

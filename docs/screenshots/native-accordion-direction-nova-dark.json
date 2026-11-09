@@ -1,0 +1,1381 @@
+[
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 544.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 464.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "rtl-auto",
+    "status": "rtl / auto / vertical"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 104.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "ltr-auto",
+    "status": "ltr / auto / vertical"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 104.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "ltr-explicit",
+    "status": "ltr / ltr / vertical"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 104.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "rtl-context-ltr-layout",
+    "status": "rtl / ltr / vertical"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 544.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 464.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "rtl-explicit",
+    "status": "rtl / rtl / vertical"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 544.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 464.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "horizontal",
+    "status": "rtl / rtl / horizontal"
+  },
+  {
+    "boxes": [
+      {
+        "box": {
+          "height": 32.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "controls",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 74.5068359375,
+          "x": 24.0,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "context",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 80.255859375,
+          "x": 106.5068359375,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "override",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 32.0,
+          "width": 96.3818359375,
+          "x": 194.7626953125,
+          "y": 64.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "orientation",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 218.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "accordion",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 112.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-first",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 90.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 154.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "panel-first",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "flow",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 544.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "alpha",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 24.0,
+          "width": 72.0,
+          "x": 464.0,
+          "y": 182.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "beta",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 214.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "context-probe",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 245.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-second",
+        "invokable": true
+      },
+      {
+        "box": {
+          "height": 42.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 288.0
+        },
+        "focusable": true,
+        "heading": null,
+        "id": "trigger-disabled",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 346.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "sibling",
+        "invokable": false
+      },
+      {
+        "box": {
+          "height": 20.0,
+          "width": 592.0,
+          "x": 24.0,
+          "y": 382.0
+        },
+        "focusable": false,
+        "heading": null,
+        "id": "status",
+        "invokable": false
+      }
+    ],
+    "keys": [
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Tab:second",
+      "Tab:disabled",
+      "Space:disabled-closed"
+    ],
+    "phase": "horizontal-auto",
+    "status": "rtl / auto / horizontal"
+  }
+]

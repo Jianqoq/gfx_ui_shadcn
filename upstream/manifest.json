@@ -24,7 +24,8 @@
         "tests/accordion_state.rs",
         "tests/theme_typography.rs",
         "src/prose/tests.rs",
-        "src/prose/link/tests.rs"
+        "src/prose/link/tests.rs",
+        "tests/accordion_direction.rs"
       ],
       "visual_captures": [
         "artifacts/browser-accordion-triggers-nova.png",

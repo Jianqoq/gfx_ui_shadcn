@@ -2,6 +2,7 @@ use super::{AccordionTriggerProps, control::TriggerControl};
 use crate::{
     accordion::AccordionItemContext,
     bindings::Bindings,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     motion,
     style::{ControlColors, Style},
     theme::{FONT_FAMILY, Theme, alpha},
@@ -17,13 +18,13 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow},
     semantics::SemanticRole,
-    text::{TextUnderline, TextWeight},
+    text::{TextAlign, TextAlignDirection, TextStyle, TextUnderline, TextWeight},
 };
 use std::num::NonZeroUsize;
 // Lucide ChevronDown / ChevronUp, pinned 0.474.0. ISC notice: assets/ISC-Lucide.txt.
 const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
 const UP: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>"#;
-#[component(hierarchy:header {button {surface {label content down up}}})]
+#[component(hierarchy:header {button {surface {label content down up}}},initialize:initialize,prepare:prepare)]
 pub(super) struct TriggerView {
     #[child]
     pub header: Rect,
@@ -42,8 +43,50 @@ pub(super) struct TriggerView {
     up: Svg,
     #[default(TriggerControl::default())]
     pub control: TriggerControl,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
+    #[default(Bindings::default())]
+    direction_bindings: Bindings,
 }
 impl TriggerView {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        self.direction_bindings.attach(ctx, self.header.id())?;
+        let reading = use_layout_direction(ctx, self.button.as_ref())?;
+        let source = reading.source();
+        let flow = self
+            .direction_bindings
+            .cell([source.dependency()], move || {
+                source.get_val().unwrap_or_default()
+            });
+        // Taffy's direction belongs to each layout node; a CSS ancestor declaration
+        // must reach the real source wrappers without changing their topology.
+        self.header.layout_direction(&flow);
+        self.button.layout_direction(&flow);
+        self.surface.layout_direction(&flow);
+        self.content.layout_direction(&flow);
+        let direction = flow.clone();
+        ctx.provide_default_text_style(
+            self.button.id(),
+            self.direction_bindings
+                .value([direction.dependency()], move || TextStyle {
+                    font_size: Some(14.0),
+                    line_height: Some(20.0.into()),
+                    weight: Some(TextWeight::MEDIUM),
+                    // text-left is physical in the source, including under dir=rtl.
+                    align: Some(TextAlign::Left),
+                    align_direction: Some(match direction.get_val() {
+                        crate::layout_direction::LayoutDirection::Ltr => TextAlignDirection::Ltr,
+                        crate::layout_direction::LayoutDirection::Rtl => TextAlignDirection::Rtl,
+                    }),
+                    ..Default::default()
+                }),
+        )?;
+        self.direction = Some(reading);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
+    }
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,

@@ -10,7 +10,7 @@ use gfx_ui::{
     hit_test::result::BoxHitTestResult,
     ids::ElementId,
     interaction::spatial_index::ClipRegion,
-    layout::{LayoutTreeScope, Style, StyleExt},
+    layout::{Style, StyleExt},
     lib::peniko::kurbo::Affine,
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
@@ -30,7 +30,6 @@ pub struct AccordionTrigger {
     #[widget_trace]
     view: Box<TriggerView>,
     bindings: Bindings,
-    scope: LayoutTreeScope,
     availability: crate::fieldset::Reading,
 }
 impl AccordionTrigger {
@@ -54,14 +53,9 @@ impl AccordionTrigger {
         context: &AccordionItemContext,
         props: AccordionTriggerProps<'_>,
     ) -> Result<()> {
-        // Element IDs are only unique within a window. Validate ownership before touching
-        // hooks or metadata; a foreign tree can contain numerically identical IDs.
-        if self.scope != *ctx.tree.scope() {
-            return Err(anyhow::anyhow!("AccordionTrigger belongs to another window").into());
-        }
-        if !ctx.tree.has_node(self.id()) {
-            return Err(anyhow::anyhow!("AccordionTrigger has retired").into());
-        }
+        // Validate the actual Header owner before touching hooks. A removed Header can
+        // leave its button alive, and numeric IDs can coincide in a different window.
+        ctx.validate_widget_owner(self.view.header.as_ref())?;
         self.view.configure(
             ctx,
             theme,
@@ -97,7 +91,6 @@ impl Widget for AccordionTrigger {
         Ok(Box::new(Self {
             view,
             bindings,
-            scope: ctx.tree.scope().clone(),
             availability,
         }))
     }

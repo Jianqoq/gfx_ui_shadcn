@@ -3,7 +3,11 @@ use super::{
     AccordionChangeEvent, AccordionChangeReason, AccordionEvents, AccordionState, state::next_value,
 };
 use crate::bindings::Bindings;
-use gfx_ui::{build::BuildContext, layout::LayoutTreeScope, var::StateCell};
+use gfx_ui::{
+    build::BuildContext,
+    layout::{LayoutTreeScope, StyleExt},
+    var::StateCell,
+};
 use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
@@ -22,23 +26,45 @@ struct Inner {
     bindings: Bindings,
     changed: StateCell<u64>,
     indices: super::index::Indices,
+    direction: super::root_direction::RootDirection,
 }
 #[derive(Clone)]
 pub(super) struct Model(Rc<Inner>);
 /// A stable, weak reference to this root's current configuration.
 #[derive(Clone)]
 pub struct AccordionContext(Weak<Inner>);
+struct Retirement(Model);
+impl Drop for Retirement {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
 impl Model {
-    pub fn new(ctx: &BuildContext) -> Self {
-        Self(Rc::new(Inner {
+    pub fn new(ctx: &mut BuildContext, root: &mut impl StyleExt) -> gfx_ui::errors::Result<Self> {
+        let config = Config::default();
+        let direction = super::root_direction::RootDirection::new(ctx, root, &config.state.dir)?;
+        let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             generation: Cell::new(0),
             scope: ctx.tree.scope().clone(),
-            config: RefCell::default(),
+            config: RefCell::new(config),
             bindings: Bindings::default(),
             changed: StateCell::default(),
             indices: super::index::Indices::default(),
-        }))
+            direction,
+        }));
+        // Whole-window teardown drops cleanup closures without invoking their body. The Drop
+        // lease retires resources in both paths, even when application code retains this Root.
+        let retirement = Retirement(model.clone());
+        ctx.on_unmount(root.id(), move |_| {
+            drop(retirement);
+            Ok(())
+        })?;
+        Ok(model)
+    }
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.context().validate(ctx)?;
+        self.0.direction.prepare(ctx)
     }
     pub fn context(&self) -> AccordionContext {
         AccordionContext(Rc::downgrade(&self.0))
@@ -56,6 +82,10 @@ impl Model {
         // Retain old callback resources until the new sources and all Item flags are coherent.
         // Their destructors may inspect or replace the context; release them after publication,
         // outside every model borrow, so no half-old snapshot or resurrected watcher is exposed.
+        if !self.0.alive.get() || self.0.generation.get() != generation {
+            return;
+        }
+        self.0.direction.bind(&state.dir);
         if !self.0.alive.get() || self.0.generation.get() != generation {
             return;
         }
@@ -89,11 +119,15 @@ impl Model {
         }
     }
     pub fn retire(&self) {
-        self.0.alive.set(false);
+        // Native unmount and context Drop may share cleanup layers; publish retirement once.
+        if !self.0.alive.replace(false) {
+            return;
+        }
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
         self.0.bindings.clear();
+        self.0.direction.retire();
         // An Item removed before its first prepare still has index -1. Retirement must notify
         // every subscriber directly, rather than relying on a changed index to clear its flags.
         self.0.changed.set(self.0.changed.get_val().wrapping_add(1));
@@ -226,6 +260,7 @@ impl AccordionContext {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gfx_ui::build::Widget;
     #[test]
     fn replaced_callback_resources_can_read_the_new_context_while_dropping() {
         struct ReadOnDrop(AccordionContext, Rc<Cell<bool>>);
@@ -237,7 +272,8 @@ mod tests {
             }
         }
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let read = Rc::new(Cell::new(false));
             let guard = ReadOnDrop(model.context(), read.clone());
             model.configure(
@@ -263,7 +299,8 @@ mod tests {
             }
         }
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let released = Rc::new(Cell::new(false));
             let guard = Released(released.clone());
             model.configure(
@@ -283,7 +320,8 @@ mod tests {
     #[test]
     fn disability_blocks_trigger_input_but_not_explicit_application_requests() {
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let state = AccordionState::default();
             state.disabled.set(true);
             model.configure(&state, AccordionEvents::default());
@@ -298,7 +336,8 @@ mod tests {
     #[test]
     fn a_copied_old_source_observer_cannot_publish_after_reconfiguration() {
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let a = AccordionState::default();
             let b = AccordionState::default();
             let owner = model.clone();
@@ -323,7 +362,8 @@ mod tests {
     #[test]
     fn retired_and_cross_window_contexts_are_rejected() {
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let context = model.context();
             context.validate(ctx).unwrap();
             gfx_ui::testing::with_build_context(|other| assert!(context.validate(other).is_err()));
@@ -334,7 +374,8 @@ mod tests {
     #[test]
     fn reentrant_configuration_replacement_rejects_an_older_proposal() {
         gfx_ui::testing::with_build_context(|ctx| {
-            let model = Model::new(ctx);
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
             let a = AccordionState::default();
             let b = AccordionState::default();
             let replacement = b.clone();
@@ -351,6 +392,58 @@ mod tests {
             assert!(b.value.get_ref().is_empty());
             model.context().request_open("current", true).unwrap();
             assert_eq!(&*b.value.get_ref(), &["current"]);
+        });
+    }
+
+    #[test]
+    fn direction_publication_can_replace_configuration_without_restoring_old_sources() {
+        use crate::layout_direction::{LayoutDirection, use_layout_direction};
+        gfx_ui::testing::with_build_context(|ctx| {
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
+            let reading = use_layout_direction(ctx, owner.as_ref()).unwrap();
+            let old = AccordionState::default();
+            old.dir.set(Some(LayoutDirection::Rtl));
+            let current = AccordionState::new(vec!["current".into()]);
+            let replacement = current.clone();
+            let armed = Rc::new(Cell::new(true));
+            let once = armed.clone();
+            let nested = model.clone();
+            let _watch = reading.source().watch(move |direction| {
+                if direction == Some(LayoutDirection::Rtl) && once.replace(false) {
+                    nested.configure(&replacement, AccordionEvents::default());
+                }
+            });
+            model.configure(&old, AccordionEvents::default());
+            assert!(
+                !armed.get(),
+                "the direction observer did not reenter configure"
+            );
+            assert_eq!(
+                &*model.context().state().unwrap().value.get_ref(),
+                &["current"]
+            );
+            assert_eq!(reading.source().get_val(), Some(LayoutDirection::Ltr));
+            old.dir.set(None);
+            old.dir.set(Some(LayoutDirection::Rtl));
+            assert_eq!(reading.source().get_val(), Some(LayoutDirection::Ltr));
+            current.dir.set(Some(LayoutDirection::Rtl));
+            assert_eq!(reading.source().get_val(), Some(LayoutDirection::Rtl));
+        });
+    }
+    #[test]
+    fn retirement_is_idempotent_across_native_cleanup_layers() {
+        gfx_ui::testing::with_build_context(|ctx| {
+            let mut owner = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let model = Model::new(ctx, owner.as_mut()).unwrap();
+            model.retire();
+            let retired = model.0.changed.get_val();
+            model.retire();
+            assert_eq!(
+                model.0.changed.get_val(),
+                retired,
+                "retired Root published another lifecycle change"
+            );
         });
     }
 }

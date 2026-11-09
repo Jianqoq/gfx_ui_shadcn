@@ -263,3 +263,59 @@ The default native Trigger now resolves FieldSet ancestry independently of its
 focusable authored ARIA disability. It keeps source opacity tied to aria-disabled
 and does not overwrite Root/Item flags. See [native pressable scopes](native-pressables-fieldset.md)
 for the root cause, failed-first regression and official/native interaction matrix.
+
+## Direction and native retirement
+
+The pinned Base Root authors dir from useDirection by default. AccordionState.dir is a live
+resolved HTML-direction override: None uses that context default; Some(Ltr/Rtl) replaces only
+the layout declaration. It never changes Base DirectionProvider context, orientation or keyboard
+navigation. Explicitly passing JavaScript undefined is not the same as omitting a DOM prop:
+the independent browser scene omits the override property when testing the default behavior.
+
+Root publishes the declaration without an extra layout node. Its own Taffy node, Trigger
+Header/button/opacity/content wrappers, Panel and its inner wrapper consume the declaration.
+Neutral DynChildren/DynSlot body hosts receive inherited flow before the application factory,
+so caller-authored direction retains priority. Arbitrary typed body controls retain their own
+layout ownership. Text uses logical start by default while preserving authored ancestor alignment;
+Trigger's source text-left remains physical, with 14px/20px Medium defaults for custom children
+as well as the built-in label. The Lucide icons retain physical margin-left:auto from the source.
+
+Prepare hooks follow context ancestry changes without remounting bodies or reconstructing
+wrappers. Direction binding belongs to the same generation-protected Root model as selection,
+so a reentrant direction observer cannot reinstall older configuration sources.
+
+Failed-first tests prove Root declaration, custom Trigger typography and Panel neutral-host
+flow. Edge tests cover live context/override separation, source replacement, reparenting,
+authored text alignment, explicit factory LTR/RTL priority and retained body identity.
+A retained Root also releases application callbacks when the entire native window closes:
+the former callback-body-only cleanup did not run on context destruction. A Drop lease now
+handles both native removal and whole-context teardown; retirement is idempotent. These are
+ownership/inheritance root-cause fixes, not layout-engine workarounds.
+
+reference/capture-accordion-direction.mjs runs the pinned installed official components through
+seven live states in Nova/Vega Light/Dark. It separately asserts all six navigation keys do
+not move Accordion focus, ordinary Tab includes the disabled trigger, and Space cannot activate
+that trigger. examples/accordion_direction.rs runs the matching real native window scene.
+The existing optical-size and upstream bidi text-fidelity gates stay open; this scoped
+direction/keyboard evidence does not claim full component or font-raster parity.
+
+### Verified direction checkpoint
+
+The frozen Git graph passes 1,355 Release tests across 129 suites (five original ignores),
+including 730 library tests, ten public direction cases and the independent source-installed
+consumer's actual compile/run. Documentation tests, formatting, strict all-target workspace
+Release Clippy, 53 Python evidence tests, eight reference-integrity tests and the complete
+64-component/387-export source check pass.
+
+Four fresh OS windows cover Nova/Vega Light/Dark, each with seven live states. All 420 layout
+boxes match within 0.018555px, and 252 keyboard checks agree with the installed official source.
+The evidence binds 1,962 frozen inputs, the actual native executable and all 64 capture/JSON files:
+[Accordion direction evidence](screenshots/accordion-direction-native.json).
+
+The text-raster/optical-size gate remains open. This scene also makes a separate paragraph-base
+bidi limitation visible: in RTL the browser places the final period of the Latin Panel sentence
+at its visual left, while native keeps it at the right. TextAlignDirection controls logical
+alignment, not paragraph-base shaping. The geometry/keyboard comparator deliberately does not
+claim text-order equivalence, and no Unicode-control injection or dependency fork conceals it.
+Root dir and wrapper flow are now implemented; full rich-inline/polymorphic acceptance remains
+pending, and Accordion remains in_progress.

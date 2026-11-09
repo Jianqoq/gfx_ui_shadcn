@@ -4,17 +4,14 @@ mod index;
 mod item;
 mod item_model;
 mod model;
+mod root_direction;
 mod state;
 mod trigger;
 pub use content::{
     AccordionContent, AccordionContentContext, AccordionContentProps, AccordionContentStatus,
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
-    elements::DynChildren,
-    layout::StyleExt,
-    macros::component,
-    prelude::*,
+    build::BuildContext, elements::DynChildren, layout::StyleExt, macros::component, prelude::*,
 };
 pub use item::{AccordionItem, AccordionItemProps};
 pub use item_model::{
@@ -29,7 +26,7 @@ pub use state::{
 };
 pub use trigger::{AccordionTrigger, AccordionTriggerProps};
 
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct Accordion {
     #[child]
     pub root: DynChildren,
@@ -38,17 +35,15 @@ pub struct Accordion {
 }
 impl Accordion {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let model = Model::new(ctx);
-        let owner = model.clone();
-        ctx.on_unmount(self.id(), move |_| {
-            owner.retire();
-            Ok(())
-        })?;
+        let model = Model::new(ctx, self.root.as_mut())?;
         self.model = Some(model);
         // The source Root is one plain flex node. An extra decorated host changes containing
         // blocks and direct-child semantics; use the retained dynamic root itself.
         self.root.width(pct(100.0)).flex_direction(flex_column());
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> AccordionContext {
         self.model
@@ -62,7 +57,9 @@ impl Accordion {
         state: &AccordionState,
         events: AccordionEvents,
     ) -> gfx_ui::errors::Result<()> {
+        ctx.validate_widget_owner(self.root.as_ref())?;
         self.context().validate(ctx)?;
+        self.model.as_ref().unwrap().prepare(ctx)?;
         self.model
             .as_ref()
             .expect("initialized Accordion")

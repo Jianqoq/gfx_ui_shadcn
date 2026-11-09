@@ -1,4 +1,5 @@
 //! Accordion values follow the pinned Root's array semantics without normalization.
+use crate::layout_direction::LayoutDirection;
 use gfx_ui::{
     ids::ElementId,
     interaction::component_event::ActivationSource,
@@ -18,6 +19,9 @@ pub struct AccordionState {
     pub value: State<Vec<String>>,
     pub disabled: StateCell<bool>,
     pub orientation: StateCell<AccordionOrientation>,
+    /// Resolved HTML dir override; None uses Base DirectionProvider. This does not change
+    /// the Base direction context or add arrow-key navigation.
+    pub dir: StateCell<Option<LayoutDirection>>,
     pub multiple: StateCell<bool>,
     pub keep_mounted: StateCell<bool>,
     pub hidden_until_found: StateCell<bool>,

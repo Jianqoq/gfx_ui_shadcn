@@ -88,7 +88,10 @@ python tools/compare_directions.py
 
 The entry remains `in_progress`. The multi-root fragment capability is now implemented;
 source-specific integration into other pending component families is still separate work.
-Accordion still needs its Root `dir`, horizontal focus and descendant layout integration.
+Accordion's Root dir and owned descendant layout integration are now implemented; see
+[Accordion direction](accordion.md#direction-and-native-retirement). The earlier horizontal-focus
+note was incorrect: pinned Base UI 1.6.0 deliberately has no Accordion roving/arrow navigation,
+even with horizontal orientation. Ordinary Tab order is the faithful behavior.
 This checkpoint does not verify those pending families, the full registry, or the App migration.
 
 
