@@ -1,0 +1,1536 @@
+{
+  "schema": 1,
+  "scope": "exact solid highlight pixel bands; not whole glyph-raster parity",
+  "cases": [
+    {
+      "case": "nova-light-normal",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-loose",
+      "browser": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-tight",
+      "browser": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-fractional",
+      "browser": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-partial",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-multiline",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-empty-line",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-light-mixed",
+      "browser": [
+        {
+          "y": 24,
+          "height": 31,
+          "spans": [
+            [
+              24,
+              137
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 28,
+          "spans": [
+            [
+              24,
+              138
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "nova-light-input",
+      "browser": [
+        {
+          "y": 34,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "nova-light-textarea",
+      "browser": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-normal",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-loose",
+      "browser": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-tight",
+      "browser": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-fractional",
+      "browser": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-partial",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-multiline",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-empty-line",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "nova-dark-mixed",
+      "browser": [
+        {
+          "y": 24,
+          "height": 31,
+          "spans": [
+            [
+              24,
+              137
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 28,
+          "spans": [
+            [
+              24,
+              138
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "nova-dark-input",
+      "browser": [
+        {
+          "y": 34,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "nova-dark-textarea",
+      "browser": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-normal",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-loose",
+      "browser": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-tight",
+      "browser": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-fractional",
+      "browser": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-partial",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-multiline",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-empty-line",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-light-mixed",
+      "browser": [
+        {
+          "y": 24,
+          "height": 31,
+          "spans": [
+            [
+              24,
+              137
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 28,
+          "spans": [
+            [
+              24,
+              138
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "vega-light-input",
+      "browser": [
+        {
+          "y": 34,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "vega-light-textarea",
+      "browser": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-normal",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-loose",
+      "browser": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 32,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-tight",
+      "browser": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 20,
+          "height": 17,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-fractional",
+      "browser": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 19,
+          "spans": [
+            [
+              24,
+              124
+            ]
+          ]
+        },
+        {
+          "y": 43,
+          "height": 20,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-partial",
+      "browser": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 20,
+          "spans": [
+            [
+              37,
+              42
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-multiline",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              120
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              116
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-empty-line",
+      "browser": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              79
+            ]
+          ]
+        },
+        {
+          "y": 48,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              28
+            ]
+          ]
+        },
+        {
+          "y": 72,
+          "height": 24,
+          "spans": [
+            [
+              24,
+              80
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    },
+    {
+      "case": "vega-dark-mixed",
+      "browser": [
+        {
+          "y": 24,
+          "height": 31,
+          "spans": [
+            [
+              24,
+              137
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 24,
+          "height": 28,
+          "spans": [
+            [
+              24,
+              138
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "vega-dark-input",
+      "browser": [
+        {
+          "y": 34,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 17,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": false
+    },
+    {
+      "case": "vega-dark-textarea",
+      "browser": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "equal": true
+    }
+  ],
+  "differences": [
+    "nova-light-mixed",
+    "nova-light-input",
+    "nova-dark-mixed",
+    "nova-dark-input",
+    "vega-light-mixed",
+    "vega-light-input",
+    "vega-dark-mixed",
+    "vega-dark-input"
+  ]
+}

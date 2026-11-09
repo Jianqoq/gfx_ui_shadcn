@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "sdk_git": "da158a60d80695304e455798358696e4f5f317d0",
+  "executable_sha256": "b9f7cae0a25fb208a2acb23fa976959b70757e428b3cbd0c61931b57edfda9bf",
+  "sources": {
+    "Cargo.toml": "4df4cca4fdefe9f7b611491722b14fd782644240ee2f712b017a0412d80c2624",
+    "Cargo.lock": "fc47304896a07870952af8b54dd36f083d36ce494774353b9870725bb717b6c1",
+    "examples/selection_paint.rs": "a2b9ca44d8b700fec0b4267b2ec7070abb72c090acbb90c90c0d7c30f5f24297",
+    "examples/selection_paint/scene.rs": "db80f2739ec2fd2cd97bed94458c6ff585987c0244e388492abbd8ea99450127",
+    "examples/selection_paint/capture.rs": "17296a8fe4cde4ba377e5cfec4b57df7551db6d16d2a24e4c26820b7abb0cb7e",
+    "tests/fixtures/selection-paint-cases.json": "f773f4a0dbc61f93f3b2c8bc84fe296bfd0e50eb9d86c2b05ef17452940101c1",
+    "tools/capture_selection_paint.py": "3ec7ab13431249ee09d4eaa0ee6bb1ea69829c5df4c84946b0bbbb3eb371fae8"
+  },
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "normal",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-normal.png": "f6f62cbf4d0e91746a78aa6d83b97e1d93f50aa213fed0b89336bdf4d5650038",
+        "native-nova-light-normal-none.png": "74fe36bf3815f2a8d7c3be677d9b65a4395f0d59e52d6ec2b18015d38b36b73d",
+        "native-nova-light-normal.json": "e818717d6710f549c5e51636635abde1ba7ebca9e9874515ff33555d1a1b4989"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "loose",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-loose.png": "aede650d3386318369074630049e2e57ffed5a71a3064da09af4a9d2a3fa1c01",
+        "native-nova-light-loose-none.png": "bc61c6c1f2a872f88b520a0153804c9f2a3f53d2716e2e0048fb81194771f19a",
+        "native-nova-light-loose.json": "07e33b53f24a9c0be6406e5f7bf49695fc201f1e5ca0f79f4b9467b769dc3d53"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "tight",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-tight.png": "77224cba4037bedd497b965279aa3b0323ccc5cf5a8388e0c18cdbcfe14020fc",
+        "native-nova-light-tight-none.png": "c0f477381ea6c3bc7010c252a359b18c7d0eebdada202dcc86880f62bcd68906",
+        "native-nova-light-tight.json": "f9e66b05089065f98354d397ec5ae10ea97f75ba3a05f333a49b0d3fe4468894"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "fractional",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-fractional.png": "723c115e1101332b25499573ddb9517b72e6c31f3e4882bb7bd16277d7b15659",
+        "native-nova-light-fractional-none.png": "54c5ad824b2a755107748d1c58e9009cb546c33fc867b038fad7895eb18e1376",
+        "native-nova-light-fractional.json": "432df904b1ae9782b501151e28d3aa37c6f2d274e944555df9be8e8444d77bfa"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "partial",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-partial.png": "738d5968600a6337eba364cf11a000034b3455f9b2156b2af2e88cdb0dd46a74",
+        "native-nova-light-partial-none.png": "55d613096080986b09cc84557b13ec9b50dad3d7d65c54898674aff88d6efee0",
+        "native-nova-light-partial.json": "2002daa42541da64e0734e449e34393d36db46a0caefebc197a4826a64a630c4"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "multiline",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-multiline.png": "03965629f173b6b788bdc1c1cd8cabe576bf4b18e4d72fb27b7eac8de6d38eaa",
+        "native-nova-light-multiline-none.png": "75e78ec6331d37e0241e34d4e5f595ff83ec70e017e43e2302ec830c35306b20",
+        "native-nova-light-multiline.json": "6e9df6b4c35f0f81acda487011d0221c10c7a8a6a69b3ba31603b37e345ceca7"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "empty-line",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-empty-line.png": "2a4c3472ab9aef99ada4bf0edc6b4af5ff680e5fd194f3a18f036f06e21328d3",
+        "native-nova-light-empty-line-none.png": "9e2d7980c2ef79c20ead93238e95603e8f757323674f26b6c626f8566285258a",
+        "native-nova-light-empty-line.json": "c8f5a7bc63960efa50da38977cff451204e9faecb0a167624b554e63e0c44342"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "mixed",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-mixed.png": "262a318664c1a7b5bfcef653cfe54a29bbd8fa5d6137591b4e6f3a8cd4bc9a4d",
+        "native-nova-light-mixed-none.png": "4288e830275e6fbf44579da739b1aa91d65d29024e259459c7d49929bf70d3b3",
+        "native-nova-light-mixed.json": "b8a753db07202b588e34fd50d2540debe8a3462d31069d7901877ed9fc356cda"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "input",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-input.png": "354a49c66a29c0772aeef672838caa2d241cff0217c811d3c8b468dbd0713450",
+        "native-nova-light-input-none.png": "7416ccb648e7470f937570ef8b1d39e3b3129661c0f279fb397b19862a18cc85",
+        "native-nova-light-input.json": "09f26214f9ea890eb508cd14bc1b634f482fe59615e8730bf6e9a5f7b022164d"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "textarea",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-light-textarea.png": "b82a0ffebee89b20b29cce154e632de1d1835a7e1f191f90fab72dc1c32bd510",
+        "native-nova-light-textarea-none.png": "6af992ed0f4aea8c15a1850370dc80dfcae6974937712e2273606c1647e03729",
+        "native-nova-light-textarea.json": "2af636258c9d468fbf581bd9b86b2f6bae6c27c6402263680799a961d27f8052"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "normal",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-normal.png": "fe3b85d435d1c7ed379c32bd8af2f88323c2ab42002063eeaebb961628aadcc2",
+        "native-nova-dark-normal-none.png": "06e1aba9b522b53e231122430ff8873b44f12522836f803ff9147539b13cf96b",
+        "native-nova-dark-normal.json": "58d071573f498a8e4d30ba1c098dee55a29542e2cd1dd9d6e80a6dd76fb5c4ce"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "loose",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-loose.png": "12644d898b1fbb073939be40ea608c75822dcd1c965e5f6570c6bf1c2558f52b",
+        "native-nova-dark-loose-none.png": "93bd3b6ae58408453b93869da70b26de42a27dc7d3c1f4a8f0e73ae47e06915b",
+        "native-nova-dark-loose.json": "f612ae5c9ff33ac5b90462179ae1dfdda24051275009a05ac799641bf29822b3"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "tight",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-tight.png": "83a35a9784770839fe4938448e840bd557d9582919121574b2d1e1dd0cb276ec",
+        "native-nova-dark-tight-none.png": "adfb63428ab37a28abbb32a856ca053294b41ffcd761b39f680182106249f3ad",
+        "native-nova-dark-tight.json": "079b60cacbb1dfd2efb04e24695c35f6cda1275bdb2c69a822b4415b6f9d3e0e"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "fractional",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-fractional.png": "0b66cc82ad7a8e3415146f50ce3de0bc3f9e24a06b1c5e449ab093f044f56b9a",
+        "native-nova-dark-fractional-none.png": "0178bdbbcb59c23d4eef88a372e140b5ca0d31b9e8764994dfb6926ddcc74793",
+        "native-nova-dark-fractional.json": "a60cef38f025932c2ffd7fd49d9447b2b0c1549939db5d48d7fc81abfbacade5"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "partial",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-partial.png": "81824370f5cb5ef0f6d81ff1073c2ab83808b1c98f7e9135667f2932cb38158b",
+        "native-nova-dark-partial-none.png": "6c658d8b1b6c073bf6f4f0237df152dc393cbfc2e2328561916fd6df7704733a",
+        "native-nova-dark-partial.json": "9e506b085accf4bf21b85b16e4a9ba5e5c0a536ce49c3957b4084c36a357ee2d"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "multiline",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-multiline.png": "232d117379db216ad8c4925b6a0ab574fc3ee6d12ec3b7658f20ddd3681a3599",
+        "native-nova-dark-multiline-none.png": "311c1a973edf75ac4f89f6701e1a044958849a245d6409a1f96f4445c73731c7",
+        "native-nova-dark-multiline.json": "4325392a71e4d57b81a979d775eb9053950bef7e3cb60bc81ac35769a139383c"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "empty-line",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-empty-line.png": "8a138b7b62dc6c651a0dcab6c0b56a845981a17b361ef50d9667d32843277f27",
+        "native-nova-dark-empty-line-none.png": "196937c1e7cf7384f0f5d64d8d0a2716d1358f7f8253519084b502ed6561f596",
+        "native-nova-dark-empty-line.json": "236f26d6b4d5a89890a110f327f5bd933a2d2c6973eae67270f0d4290920ec56"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "mixed",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-mixed.png": "34d0450d284f90886530fa5999e2ae76a383b49ab9b94bd94586f3cd4765b0b3",
+        "native-nova-dark-mixed-none.png": "471754b6476a7ddfcc3e7b264fd2ad170e469ed7947701e081f20304d0c24f0e",
+        "native-nova-dark-mixed.json": "34ae64ba6762fd03fcca72cfe99a26961277ff9dd1ab4d7fafd2fc6dcdd2f6b2"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "input",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-input.png": "9551689c267e1d85bc6ec80b5279487616c65b83f783f9ae008d454587f5859e",
+        "native-nova-dark-input-none.png": "c60365bfa2e5795d82e61e8aef2d454c3868f066d2fd6a1d8e4ad482f9da08f6",
+        "native-nova-dark-input.json": "57ed4cdd8c9d21ab96a83a7710b2ab8402bc5277da7f83537dd2cd25b1bad38c"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "textarea",
+      "exit_code": 0,
+      "captures": {
+        "native-nova-dark-textarea.png": "d38c7c007615293b0b3fd016852d4e048a6038ad62519765cd2a2ddbd5877f67",
+        "native-nova-dark-textarea-none.png": "be558f655a5123578d3c3faf4f33fc51dc2c9812579a42507aab9fcd5d245afd",
+        "native-nova-dark-textarea.json": "9af75a5d4df7d8b5259209ba6f1d0d246581de251a38359b64304888e6bff495"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "normal",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-normal.png": "f6f62cbf4d0e91746a78aa6d83b97e1d93f50aa213fed0b89336bdf4d5650038",
+        "native-vega-light-normal-none.png": "74fe36bf3815f2a8d7c3be677d9b65a4395f0d59e52d6ec2b18015d38b36b73d",
+        "native-vega-light-normal.json": "e592ba4ed3566929617a3352ec171960c73a9aba09875fcf415de0c6cd206a6c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "loose",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-loose.png": "aede650d3386318369074630049e2e57ffed5a71a3064da09af4a9d2a3fa1c01",
+        "native-vega-light-loose-none.png": "bc61c6c1f2a872f88b520a0153804c9f2a3f53d2716e2e0048fb81194771f19a",
+        "native-vega-light-loose.json": "c749b7bb3f8da465c3797b6ddfe00c2b344fa15528aa13890ca220208c7b9978"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "tight",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-tight.png": "77224cba4037bedd497b965279aa3b0323ccc5cf5a8388e0c18cdbcfe14020fc",
+        "native-vega-light-tight-none.png": "c0f477381ea6c3bc7010c252a359b18c7d0eebdada202dcc86880f62bcd68906",
+        "native-vega-light-tight.json": "42ed81231f68450b61e123dddac4f88d728309fe70aa79406840d9629be5960b"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "fractional",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-fractional.png": "723c115e1101332b25499573ddb9517b72e6c31f3e4882bb7bd16277d7b15659",
+        "native-vega-light-fractional-none.png": "54c5ad824b2a755107748d1c58e9009cb546c33fc867b038fad7895eb18e1376",
+        "native-vega-light-fractional.json": "8e67bc395e505a7c9b711c24d04a2610987c1b70d2f450f81a9e40d45b523aa2"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "partial",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-partial.png": "738d5968600a6337eba364cf11a000034b3455f9b2156b2af2e88cdb0dd46a74",
+        "native-vega-light-partial-none.png": "55d613096080986b09cc84557b13ec9b50dad3d7d65c54898674aff88d6efee0",
+        "native-vega-light-partial.json": "b0a711813693c27c4c46c646fa0efce7c52b406843d70fe7d087d918a2fdf85a"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "multiline",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-multiline.png": "03965629f173b6b788bdc1c1cd8cabe576bf4b18e4d72fb27b7eac8de6d38eaa",
+        "native-vega-light-multiline-none.png": "75e78ec6331d37e0241e34d4e5f595ff83ec70e017e43e2302ec830c35306b20",
+        "native-vega-light-multiline.json": "7355dc2153e83fbd876be734fe2b9caeea83ef068ec81c22dbda1df0855c731c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "empty-line",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-empty-line.png": "2a4c3472ab9aef99ada4bf0edc6b4af5ff680e5fd194f3a18f036f06e21328d3",
+        "native-vega-light-empty-line-none.png": "9e2d7980c2ef79c20ead93238e95603e8f757323674f26b6c626f8566285258a",
+        "native-vega-light-empty-line.json": "39e5bad34601d37dd0b520006f51b134a08988f8e13c2cdd321204aed70e128a"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "mixed",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-mixed.png": "262a318664c1a7b5bfcef653cfe54a29bbd8fa5d6137591b4e6f3a8cd4bc9a4d",
+        "native-vega-light-mixed-none.png": "4288e830275e6fbf44579da739b1aa91d65d29024e259459c7d49929bf70d3b3",
+        "native-vega-light-mixed.json": "833469b27932e4d84a78b416d49fd3d36adcd2f278d883d76dfc48c9c9f26e99"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "input",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-input.png": "23bd5238ad9b1ce6bb93cff16f9abc59b4c293eae3827425bf2b6b553abe67e7",
+        "native-vega-light-input-none.png": "9431476f85f93baa2918412b06204fdf7090895b692108bbf971eed025fd3512",
+        "native-vega-light-input.json": "8e6950c8e8fc508e3067772dd3bb4eb6ab4f4e324dc9ddd8cf2a80f5d3990ea4"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "case": "textarea",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-light-textarea.png": "0e9e83f97e6e35a7b445f5c9f2e0988571dbf1668df1ad22c7bf6bbf1f06714a",
+        "native-vega-light-textarea-none.png": "5ab48642f6efc1f4d255f09ccf979489c555696fa4422bee13ce0eff98e4b0f5",
+        "native-vega-light-textarea.json": "a659d1efc733dcc73c13623081b13067f648a1ce6568640e2dbff1bd20b35daf"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "normal",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-normal.png": "fe3b85d435d1c7ed379c32bd8af2f88323c2ab42002063eeaebb961628aadcc2",
+        "native-vega-dark-normal-none.png": "06e1aba9b522b53e231122430ff8873b44f12522836f803ff9147539b13cf96b",
+        "native-vega-dark-normal.json": "6559a5abfb85beafad55c14e646698403c34f95676a1025d0d8eb99e26753105"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "loose",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-loose.png": "12644d898b1fbb073939be40ea608c75822dcd1c965e5f6570c6bf1c2558f52b",
+        "native-vega-dark-loose-none.png": "93bd3b6ae58408453b93869da70b26de42a27dc7d3c1f4a8f0e73ae47e06915b",
+        "native-vega-dark-loose.json": "171ded89e079f5628bc9d5203655ccce1c47e29e1081de8174e0d542437c4da8"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "tight",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-tight.png": "83a35a9784770839fe4938448e840bd557d9582919121574b2d1e1dd0cb276ec",
+        "native-vega-dark-tight-none.png": "adfb63428ab37a28abbb32a856ca053294b41ffcd761b39f680182106249f3ad",
+        "native-vega-dark-tight.json": "4ef0ee37eb3eb695307bb65fd7416380ddade93d4f19bd04da49b5ef127180b8"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "fractional",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-fractional.png": "0b66cc82ad7a8e3415146f50ce3de0bc3f9e24a06b1c5e449ab093f044f56b9a",
+        "native-vega-dark-fractional-none.png": "0178bdbbcb59c23d4eef88a372e140b5ca0d31b9e8764994dfb6926ddcc74793",
+        "native-vega-dark-fractional.json": "5b3852b986bda869e3c4c99d665511f5934232f06dbeefc00f8cb04c178d09a8"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "partial",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-partial.png": "81824370f5cb5ef0f6d81ff1073c2ab83808b1c98f7e9135667f2932cb38158b",
+        "native-vega-dark-partial-none.png": "6c658d8b1b6c073bf6f4f0237df152dc393cbfc2e2328561916fd6df7704733a",
+        "native-vega-dark-partial.json": "ad266d94311aefb4b99330875949b7373d6b539f1780ccc3b861ec3bb83f0972"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "multiline",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-multiline.png": "232d117379db216ad8c4925b6a0ab574fc3ee6d12ec3b7658f20ddd3681a3599",
+        "native-vega-dark-multiline-none.png": "311c1a973edf75ac4f89f6701e1a044958849a245d6409a1f96f4445c73731c7",
+        "native-vega-dark-multiline.json": "d2021da1cb858a9d3c93c996fe5e2c2347584b920ec0ec5d5785763198afc71f"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "empty-line",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-empty-line.png": "8a138b7b62dc6c651a0dcab6c0b56a845981a17b361ef50d9667d32843277f27",
+        "native-vega-dark-empty-line-none.png": "196937c1e7cf7384f0f5d64d8d0a2716d1358f7f8253519084b502ed6561f596",
+        "native-vega-dark-empty-line.json": "425b0c3607ac37f5831cab6655a8d07d42c0460e04fdec8ba2b6d5f21518235c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "mixed",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-mixed.png": "34d0450d284f90886530fa5999e2ae76a383b49ab9b94bd94586f3cd4765b0b3",
+        "native-vega-dark-mixed-none.png": "471754b6476a7ddfcc3e7b264fd2ad170e469ed7947701e081f20304d0c24f0e",
+        "native-vega-dark-mixed.json": "c118345e46d44ba2095342718c6432b7969a7291bb00a006dd1876f7f43a4bb1"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "input",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-input.png": "337784a775025ebe67de33d4845ef58f0188b961aaa2c95dc7e0d3443c3699f9",
+        "native-vega-dark-input-none.png": "51bf2ee6d6ccd584547532386bcb295a9553b02cef7b2540a1226bfd04e5b0ae",
+        "native-vega-dark-input.json": "456f57f97003c80af8a3b4c2952e4d4d92bd09fc43bad5990e6d8acf80d36ad5"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "case": "textarea",
+      "exit_code": 0,
+      "captures": {
+        "native-vega-dark-textarea.png": "a0c75633d52c0cde0ec3e9d9bbea491c98300e83cb4ddc9bd6894f6debcb2602",
+        "native-vega-dark-textarea-none.png": "8b4f945bd6d74a954e59109fd22d4f53e02ce6323d25d33f8f7c12b6bd488e54",
+        "native-vega-dark-textarea.json": "89fd72c4e47148c7bdf05c8ac72516b37818e1e8e1678df173369d827688e9ab"
+      }
+    }
+  ]
+}

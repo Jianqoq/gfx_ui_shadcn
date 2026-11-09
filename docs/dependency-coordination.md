@@ -738,3 +738,22 @@ component e4d99ec9edfa8d8ab6725fc33726f83fef08f984, renderer
 341566696f8be1f6d8e354cc4f073154df2b6bc6, Tileink
 1fb6f7602bc99d5a19dfec421b19e56c532a059b and Motion ed9807a0 remain unchanged.
 Continue HOLD until the App owner explicitly accepts a verified revision pair.
+
+
+## Selection paint candidate — HOLD
+
+This checkpoint pins published renderer da158a60d80695304e455798358696e4f5f317d0
+and retains Tileink 64a4aedbbe54dd7ea65be2029a49d9ad81fc55db / Motion ed9807a0.
+TextSelectionBox is an additive paint-only API; Input chooses Font and Textarea
+keeps Line. Logical/copy/range geometry remains unchanged. A selected editor
+hides its insertion caret. The SDK caches visible-range paint metrics without
+reflow and fills overlapping translucent highlight boxes once.
+
+The immutable source/native matrix has 32/40 exact solid-background matches;
+all eight remaining mixed-size/internal-input-centering cases are retained.
+See selection-paint.md and its evidence bundle for exact validation scope.
+The actual Git/source-copy consumers pass all Release checks. The App's owner
+last reported main 3820de2ec6974d4c579c1876c789e85b43995ed6 while continuing HOLD
+on its accepted e4d99ec9 / 34156669 / 1fb6f760 pair. No App source, manifest or
+dependency lock was changed by this chat. Continue HOLD; do not auto-adopt or
+merge this candidate.

@@ -1,0 +1,1724 @@
+{
+  "schema": 1,
+  "browser": "156.0.8078.82",
+  "sources": {
+    "tests/fixtures/selection-paint-cases.json": "f773f4a0dbc61f93f3b2c8bc84fe296bfd0e50eb9d86c2b05ef17452940101c1",
+    "reference/selection-paint.html": "72823bf8f6a414adb3f4defb05a551f8303ddfee055d1e2ce75bb4da1986d57c",
+    "reference/selection-paint.tsx": "415b39dd2681fb36dfa15d9641a1ecb295aa65c0c1ad8f3c000c0c7de2f261ee",
+    "reference/capture-selection-paint.mjs": "6e158f07f6579c2800b5f7ede8b400cb8f39e812cf41a1d1e4ff0f385683447d",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/package.json": "dae48f0d5517fae5a0434a8deb8e0582e29e56175c120ae9b4a43e05b1d83d1c",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/base/card.tsx": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/textarea.tsx": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/generated/components/card.tsx": "96c6260825df0c26412a69badcdbecc30912694e2a2b8c0dc884258c7dd6db66",
+    "reference/generated/nova/card.tsx": "74206835ee9743834422d21ec804af236ab7c6c323d50bee423a00e14acad6b8",
+    "reference/generated/vega/card.tsx": "182c58b8323f927c4d32cb31d3a2bdca4db0e8e465f7bc2aaf04e1b67f3db85e",
+    "reference/generated/components/input.tsx": "24049f1149d862fde85a0c868e62469b2ca5d0e275acdd6f359b37ec7f2b785a",
+    "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
+    "reference/generated/vega/input.tsx": "0f27109a1b61a70e4c0296e31ddc426f5aaeffbe1d945b4981efa219e23a1bb8",
+    "reference/generated/components/textarea.tsx": "c4a0f6be8817077e76e12d13a3230c2ba58dbb704176ed060cb3494ef7ae95ed",
+    "reference/generated/nova/textarea.tsx": "24346d4aaa1af92b8137925fedd47f498fcca2b13c2f7f20828d8118148c3923",
+    "reference/generated/vega/textarea.tsx": "858ab48bc34fc1349ebeda0cf0672e1d9ecb15b974314c25260ef762d9b7ae2d"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "normal",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-normal.png"
+        },
+        {
+          "id": "loose",
+          "box": [
+            24,
+            24,
+            240,
+            32
+          ],
+          "rangeRects": [
+            [
+              24,
+              31,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 32px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "32px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-loose.png"
+        },
+        {
+          "id": "tight",
+          "box": [
+            24,
+            24,
+            240,
+            10
+          ],
+          "rangeRects": [
+            [
+              24,
+              20,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 10px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "10px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-tight.png"
+        },
+        {
+          "id": "fractional",
+          "box": [
+            24,
+            24,
+            119.625,
+            38.5
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              25,
+              3.9375,
+              17
+            ],
+            [
+              24,
+              44.25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office MMMM office",
+          "css": {
+            "font": "14px / 19.25px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "19.25px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-fractional.png"
+        },
+        {
+          "id": "partial",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              37.015625,
+              25,
+              5.203125,
+              17
+            ]
+          ],
+          "selected": "f",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-partial.png"
+        },
+        {
+          "id": "multiline",
+          "box": [
+            24,
+            24,
+            120,
+            48
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-multiline.png"
+        },
+        {
+          "id": "empty-line",
+          "box": [
+            24,
+            24,
+            120,
+            72
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              50.59375,
+              17
+            ],
+            [
+              74.59375,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              0,
+              17
+            ],
+            [
+              24,
+              75,
+              56.21875,
+              17
+            ]
+          ],
+          "selected": "MMMM\n\nWWWW",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-empty-line.png"
+        },
+        {
+          "id": "mixed",
+          "box": [
+            24,
+            24,
+            240,
+            31
+          ],
+          "rangeRects": [
+            [
+              24,
+              32,
+              38.234375,
+              17
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              98.953125,
+              32,
+              38.234375,
+              17
+            ]
+          ],
+          "selected": "small BIG small",
+          "css": {
+            "font": "14px / 28px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "28px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-light-mixed.png"
+        },
+        {
+          "id": "input",
+          "box": [
+            24,
+            24,
+            240,
+            36
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "4px",
+              "10px",
+              "4px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-nova-light-input.png"
+        },
+        {
+          "id": "textarea",
+          "box": [
+            24,
+            24,
+            240,
+            110
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "8px",
+              "10px",
+              "8px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-nova-light-textarea.png"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "normal",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-normal.png"
+        },
+        {
+          "id": "loose",
+          "box": [
+            24,
+            24,
+            240,
+            32
+          ],
+          "rangeRects": [
+            [
+              24,
+              31,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 32px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "32px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-loose.png"
+        },
+        {
+          "id": "tight",
+          "box": [
+            24,
+            24,
+            240,
+            10
+          ],
+          "rangeRects": [
+            [
+              24,
+              20,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 10px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "10px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-tight.png"
+        },
+        {
+          "id": "fractional",
+          "box": [
+            24,
+            24,
+            119.625,
+            38.5
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              25,
+              3.9375,
+              17
+            ],
+            [
+              24,
+              44.25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office MMMM office",
+          "css": {
+            "font": "14px / 19.25px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "19.25px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-fractional.png"
+        },
+        {
+          "id": "partial",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              37.015625,
+              25,
+              5.203125,
+              17
+            ]
+          ],
+          "selected": "f",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-partial.png"
+        },
+        {
+          "id": "multiline",
+          "box": [
+            24,
+            24,
+            120,
+            48
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-multiline.png"
+        },
+        {
+          "id": "empty-line",
+          "box": [
+            24,
+            24,
+            120,
+            72
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              50.59375,
+              17
+            ],
+            [
+              74.59375,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              0,
+              17
+            ],
+            [
+              24,
+              75,
+              56.21875,
+              17
+            ]
+          ],
+          "selected": "MMMM\n\nWWWW",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-empty-line.png"
+        },
+        {
+          "id": "mixed",
+          "box": [
+            24,
+            24,
+            240,
+            31
+          ],
+          "rangeRects": [
+            [
+              24,
+              32,
+              38.234375,
+              17
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              98.953125,
+              32,
+              38.234375,
+              17
+            ]
+          ],
+          "selected": "small BIG small",
+          "css": {
+            "font": "14px / 28px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "28px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-mixed.png"
+        },
+        {
+          "id": "input",
+          "box": [
+            24,
+            24,
+            240,
+            36
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "4px",
+              "10px",
+              "4px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-input.png"
+        },
+        {
+          "id": "textarea",
+          "box": [
+            24,
+            24,
+            240,
+            110
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "8px",
+              "10px",
+              "8px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-nova-dark-textarea.png"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "normal",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-normal.png"
+        },
+        {
+          "id": "loose",
+          "box": [
+            24,
+            24,
+            240,
+            32
+          ],
+          "rangeRects": [
+            [
+              24,
+              31,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 32px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "32px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-loose.png"
+        },
+        {
+          "id": "tight",
+          "box": [
+            24,
+            24,
+            240,
+            10
+          ],
+          "rangeRects": [
+            [
+              24,
+              20,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 10px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "10px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-tight.png"
+        },
+        {
+          "id": "fractional",
+          "box": [
+            24,
+            24,
+            119.625,
+            38.5
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              25,
+              3.9375,
+              17
+            ],
+            [
+              24,
+              44.25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office MMMM office",
+          "css": {
+            "font": "14px / 19.25px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "19.25px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-fractional.png"
+        },
+        {
+          "id": "partial",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              37.015625,
+              25,
+              5.203125,
+              17
+            ]
+          ],
+          "selected": "f",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-partial.png"
+        },
+        {
+          "id": "multiline",
+          "box": [
+            24,
+            24,
+            120,
+            48
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-multiline.png"
+        },
+        {
+          "id": "empty-line",
+          "box": [
+            24,
+            24,
+            120,
+            72
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              50.59375,
+              17
+            ],
+            [
+              74.59375,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              0,
+              17
+            ],
+            [
+              24,
+              75,
+              56.21875,
+              17
+            ]
+          ],
+          "selected": "MMMM\n\nWWWW",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-empty-line.png"
+        },
+        {
+          "id": "mixed",
+          "box": [
+            24,
+            24,
+            240,
+            31
+          ],
+          "rangeRects": [
+            [
+              24,
+              32,
+              38.234375,
+              17
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              98.953125,
+              32,
+              38.234375,
+              17
+            ]
+          ],
+          "selected": "small BIG small",
+          "css": {
+            "font": "14px / 28px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "28px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-light-mixed.png"
+        },
+        {
+          "id": "input",
+          "box": [
+            24,
+            24,
+            240,
+            36
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "4px",
+              "10px",
+              "4px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-vega-light-input.png"
+        },
+        {
+          "id": "textarea",
+          "box": [
+            24,
+            24,
+            240,
+            110
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "8px",
+              "10px",
+              "8px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-vega-light-textarea.png"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "normal",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-normal.png"
+        },
+        {
+          "id": "loose",
+          "box": [
+            24,
+            24,
+            240,
+            32
+          ],
+          "rangeRects": [
+            [
+              24,
+              31,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 32px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "32px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-loose.png"
+        },
+        {
+          "id": "tight",
+          "box": [
+            24,
+            24,
+            240,
+            10
+          ],
+          "rangeRects": [
+            [
+              24,
+              20,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 10px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "10px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-tight.png"
+        },
+        {
+          "id": "fractional",
+          "box": [
+            24,
+            24,
+            119.625,
+            38.5
+          ],
+          "rangeRects": [
+            [
+              24,
+              25,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              25,
+              3.9375,
+              17
+            ],
+            [
+              24,
+              44.25,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office MMMM office",
+          "css": {
+            "font": "14px / 19.25px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "19.25px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-fractional.png"
+        },
+        {
+          "id": "partial",
+          "box": [
+            24,
+            24,
+            240,
+            20
+          ],
+          "rangeRects": [
+            [
+              37.015625,
+              25,
+              5.203125,
+              17
+            ]
+          ],
+          "selected": "f",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-partial.png"
+        },
+        {
+          "id": "multiline",
+          "box": [
+            24,
+            24,
+            120,
+            48
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              92.296875,
+              17
+            ],
+            [
+              116.296875,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              92.296875,
+              17
+            ]
+          ],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-multiline.png"
+        },
+        {
+          "id": "empty-line",
+          "box": [
+            24,
+            24,
+            120,
+            72
+          ],
+          "rangeRects": [
+            [
+              24,
+              27,
+              50.59375,
+              17
+            ],
+            [
+              74.59375,
+              27,
+              0,
+              17
+            ],
+            [
+              24,
+              51,
+              0,
+              17
+            ],
+            [
+              24,
+              75,
+              56.21875,
+              17
+            ]
+          ],
+          "selected": "MMMM\n\nWWWW",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-empty-line.png"
+        },
+        {
+          "id": "mixed",
+          "box": [
+            24,
+            24,
+            240,
+            31
+          ],
+          "rangeRects": [
+            [
+              24,
+              32,
+              38.234375,
+              17
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              62.234375,
+              25,
+              36.71875,
+              26
+            ],
+            [
+              98.953125,
+              32,
+              38.234375,
+              17
+            ]
+          ],
+          "selected": "small BIG small",
+          "css": {
+            "font": "14px / 28px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "28px",
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "border": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-mixed.png"
+        },
+        {
+          "id": "input",
+          "box": [
+            24,
+            24,
+            240,
+            36
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office",
+          "css": {
+            "font": "14px / 20px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "padding": [
+              "4px",
+              "10px",
+              "4px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-input.png"
+        },
+        {
+          "id": "textarea",
+          "box": [
+            24,
+            24,
+            240,
+            110
+          ],
+          "rangeRects": [],
+          "selected": "MMMM office\nMMMM office",
+          "css": {
+            "font": "14px / 24px Inter, sans-serif",
+            "fontFamily": "Inter, sans-serif",
+            "fontSize": "14px",
+            "lineHeight": "24px",
+            "padding": [
+              "8px",
+              "10px",
+              "8px",
+              "10px"
+            ],
+            "border": [
+              "1px",
+              "1px",
+              "1px",
+              "1px"
+            ]
+          },
+          "screenshot": "browser-vega-dark-textarea.png"
+        }
+      ]
+    }
+  ]
+}

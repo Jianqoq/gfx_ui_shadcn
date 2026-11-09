@@ -11,7 +11,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, Text},
+    elements::{Rect, Svg, Text, TextSelectionBox},
     input::CursorIcon,
     layout::StyleExt,
     lib::peniko::kurbo::Affine,
@@ -367,6 +367,13 @@ impl TextControl {
         if let Some(projection) = &projection {
             self.text.family(projection.family).letter_spacing(-0.5);
         }
+        // Root cause: a single-line editor highlights font content, even with loose leading.
+        // Paragraphs and multiline controls retain full-line continuation paint.
+        self.text.selection_paint_box(if mode == Mode::SingleLine {
+            TextSelectionBox::Font
+        } else {
+            TextSelectionBox::Line
+        });
         self.text.wrap(if mode == Mode::SingleLine {
             TextWrap::None
         } else {
@@ -621,10 +628,24 @@ impl TextControl {
         let focus = model.focused.clone();
         let disabled = state.disabled.clone();
         let ro = state.read_only.clone();
+        let selected = model.selection_available.clone();
         self.caret
             .visible(&self.bindings.cell(
-                [focus.dependency(), disabled.dependency(), ro.dependency()],
-                move || !projected && focus.get_val() && !disabled.get_val() && !ro.get_val(),
+                [
+                    focus.dependency(),
+                    disabled.dependency(),
+                    ro.dependency(),
+                    selected.dependency(),
+                ],
+                // Root cause: focus alone left the insertion caret over the selected highlight.
+                // Reuse the editor's existing range subscription; no second observer or timer.
+                move || {
+                    !projected
+                        && focus.get_val()
+                        && !disabled.get_val()
+                        && !ro.get_val()
+                        && !selected.get_val()
+                },
             ))
             .position(absolute())
             .inset_left(px(0.0))
@@ -714,3 +735,6 @@ mod palette_tests {
         );
     }
 }
+
+#[cfg(test)]
+mod tests;

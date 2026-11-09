@@ -1,0 +1,115 @@
+[
+  {
+    "id": "normal",
+    "kind": "card",
+    "text": "MMMM office",
+    "size": 14,
+    "line": 20,
+    "width": 240,
+    "weight": 400,
+    "start": 0,
+    "end": 11
+  },
+  {
+    "id": "loose",
+    "kind": "card",
+    "text": "MMMM office",
+    "size": 14,
+    "line": 32,
+    "width": 240,
+    "weight": 400,
+    "start": 0,
+    "end": 11
+  },
+  {
+    "id": "tight",
+    "kind": "card",
+    "text": "MMMM office",
+    "size": 14,
+    "line": 10,
+    "width": 240,
+    "weight": 400,
+    "start": 0,
+    "end": 11
+  },
+  {
+    "id": "fractional",
+    "kind": "card",
+    "text": "MMMM office MMMM office",
+    "size": 14,
+    "line": 19.25,
+    "width": 119.625,
+    "weight": 400,
+    "start": 0,
+    "end": 23
+  },
+  {
+    "id": "partial",
+    "kind": "card",
+    "text": "office",
+    "size": 14,
+    "line": 20,
+    "width": 240,
+    "start": 2,
+    "end": 3,
+    "weight": 400
+  },
+  {
+    "id": "multiline",
+    "kind": "card",
+    "text": "MMMM office\nMMMM office",
+    "size": 14,
+    "line": 24,
+    "width": 120,
+    "weight": 400,
+    "start": 0,
+    "end": 23
+  },
+  {
+    "id": "empty-line",
+    "kind": "card",
+    "text": "MMMM\n\nWWWW",
+    "size": 14,
+    "line": 24,
+    "width": 120,
+    "weight": 400,
+    "start": 0,
+    "end": 10
+  },
+  {
+    "id": "mixed",
+    "kind": "card",
+    "text": "small BIG small",
+    "size": 14,
+    "line": 28,
+    "width": 240,
+    "rich": true,
+    "weight": 400,
+    "start": 0,
+    "end": 15
+  },
+  {
+    "id": "input",
+    "kind": "input",
+    "text": "MMMM office",
+    "size": 14,
+    "line": 20,
+    "width": 240,
+    "height": 36,
+    "weight": 400,
+    "start": 0,
+    "end": 11
+  },
+  {
+    "id": "textarea",
+    "kind": "textarea",
+    "text": "MMMM office\nMMMM office",
+    "size": 14,
+    "line": 24,
+    "width": 240,
+    "height": 110,
+    "weight": 400,
+    "start": 0,
+    "end": 23
+  }
+]

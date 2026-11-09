@@ -165,3 +165,11 @@ Native line-box selection extents can still differ from Chromium's font Range re
 Highlight decoration colors, platform/UA default selection paint and the broader document
 interaction gates above remain open. This checkpoint does not promote Badge, Card, Input,
 Questionnaire or the full port to verified parity.
+
+## Highlight background geometry
+
+The [selection paint checkpoint](selection-paint.md) separates measured highlight
+background pixels from DOM Range font rectangles. It adds font overflow, empty/
+continued lines, omitted wrapping blanks and shared pixel domains without changing
+copy or logical range geometry. Full parity remains open; the strict source/native
+matrix retains its unresolved mixed-font and internal single-line centering cases.
