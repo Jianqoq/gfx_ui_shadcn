@@ -611,3 +611,40 @@ source-installed consumer. Four native windows match 24 official states and 304 
 The 1,970 frozen inputs, executable and 56 captures are bound in
 [rich-content evidence](screenshots/accordion-prose-native.json). All 53 Python and eight Node
 integrity tests pass. Complete polymorphic/font gates remain open; App adoption stays HOLD.
+
+## Accordion source-inner customization candidate — 2026-11-09
+
+The candidate after f952b15 keeps renderer 2b151f2709f13e82cbd96423963fb8ba4f0fc9f9,
+Tileink 2ac9c89f and Motion ed9807a0, with official Taffy/Cosmic Text unchanged.
+AccordionContent::configure_with_inner passes the actual source inner Rect and typed child
+to the same lazy mount factory. Ordinary configure and outer StyleExt retain their semantics.
+There is no extra layout node, alternate animation track or per-frame factory work.
+
+The latest App report is main 51e90a36d4832ad83c732c8fed6d3329e50a3c03 with 627 Release
+tests and 41 native baseline scenes plus the Backtests follow-up. It acknowledges f952b15 /
+3b493d59 but preserves HOLD and e4d99ec9 / 34156669 / 1fb6f760 / ed9807a0. This candidate
+does not edit App manifests or locks. The full 64-component/387-export target remains active.
+
+The candidate also pins the shared keyboard-modality root fix. FocusOrigin::KeyboardInput is
+a non-exhaustive enum addition distinct from Tab traversal. Ordinary unmodified pressed keys
+reveal existing focus; modifiers/releases do not, and reentrant focus/availability callbacks
+cannot deliver the originating key to a different owner. SDK validation passed 2,195 Release
+tests/41 suites and four doc tests, formatting and strict all-target workspace Release Clippy.
+
+The newest App report is main 309d1354e53a5ba33a3bc13f1a15ccac59ff0f1d, 633 Release tests
+and 42 native UI scenarios, still preserving the accepted dependency graph and HOLD.
+
+The final candidate graph passes 1,368 Release tests/129 suites (five existing ignores), the
+independent source-installed consumer's compile/run, documentation, formatting and strict workspace
+all-target Release Clippy. Fifty-three Python evidence tests and eight Node integrity tests pass.
+Eight real native windows match 52 official states, 628 boxes (maximum 0.02343750px), 32 interaction
+outcomes, 120 inner-background samples and 32 isolated underline bands/5,172 RGB samples. Two more
+native windows verify focus-redirection and disabled-owner reentry safety.
+
+The actual source-positioned Trigger now maps to the existing Header peer paint/reverse-hit layer;
+this prevents a later ordinary Panel from masking its focus shadow. No layout engine patch,
+focus-only boost, extra wrapper or animation clock is introduced. The matching renderer is exactly
+2b151f2709f13e82cbd96423963fb8ba4f0fc9f9. All frozen inputs, binaries, captures and receipts are bound
+in [the final checkpoint](screenshots/accordion-inner-native.json). Complete polymorphic/font/bidi
+and full-registry gates remain open; five of 64 entries are formally verified. App adoption remains
+HOLD until a matching pair is explicitly accepted and validated in the App chat.

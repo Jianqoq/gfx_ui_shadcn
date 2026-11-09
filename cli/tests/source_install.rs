@@ -230,6 +230,31 @@ struct NativeTrace {
     #[child] title: widgets::trace::TraceTitle,
     #[child] panel: widgets::trace::TraceCollapsibleContent,
 }
+#[component(hierarchy:root {panel})]
+struct NativeAccordionParts {
+    #[child] root: Rect,
+    #[child] panel: widgets::accordion::AccordionContent,
+}
+fn verify_accordion_inner(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::accordion::*;
+    let mut root=Accordion::build(ctx).unwrap();
+    root.configure(ctx,&AccordionState::new(vec!["entry".into()]),Default::default()).unwrap();
+    let mut item=AccordionItem::<NativeAccordionParts>::build(ctx).unwrap();
+    item.configure(ctx,theme,&root.context(),AccordionItemProps {value:Some("entry"),..Default::default()},Default::default()).unwrap();
+    item.content.root.display(gfx_ui::lib::taffy::Display::Block).width(px(320.));
+    item.content.panel.configure_with_inner::<Rect,_>(ctx,theme,&item.context(),Default::default(),|inner,child,_| {
+        inner.pad_left(px(12.)).pad_top(px(6.)).pad_bottom(px(4.)).automation_id("installed-inner");
+        child.height(px(20.)).automation_id("installed-child");
+        Ok(())
+    }).unwrap();
+    let mut snapshot=None;
+    for _ in 0..4 {snapshot=Some(settled_semantic_snapshot(item.as_mut(),ctx,(320.,120.)).unwrap());}
+    let snapshot=snapshot.unwrap();
+    let inner=snapshot.unique_node_by_automation_id("installed-inner").unwrap().bounds;
+    let child=snapshot.unique_node_by_automation_id("installed-child").unwrap().bounds;
+    assert_eq!(inner.height,30.);
+    assert_eq!(child.x-inner.x,12.);
+}
 fn verify_trace(ctx: &mut BuildContext, theme: &Theme) {
     let mut trace = NativeTrace::build(ctx).unwrap();
     let state = widgets::collapsible::CollapsibleState::new(true);
@@ -459,6 +484,7 @@ fn main() {
         verify_document(ctx, &theme);
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
+        verify_accordion_inner(ctx, &theme);
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);

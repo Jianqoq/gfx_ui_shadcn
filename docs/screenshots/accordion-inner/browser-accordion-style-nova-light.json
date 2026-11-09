@@ -1,0 +1,1341 @@
+{
+  "states": [
+    {
+      "phase": "initial",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 112
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 112
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 42
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "10px",
+            "bottom": "10px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "panel",
+          "box": {
+            "x": 36,
+            "y": 154,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "body",
+          "box": {
+            "x": 48,
+            "y": 160,
+            "width": 376,
+            "height": 60
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "caption",
+          "box": {
+            "x": 48,
+            "y": 160,
+            "width": 376,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "editor",
+          "box": {
+            "x": 48,
+            "y": 188,
+            "width": 376,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "4px",
+            "bottom": "4px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 240,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "inner",
+          "box": {
+            "x": 36,
+            "y": 154,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "6px",
+            "bottom": "4px"
+          },
+          "background": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    {
+      "phase": "roomy",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 112
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 112
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 42
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "10px",
+            "bottom": "10px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "panel",
+          "box": {
+            "x": 36,
+            "y": 154,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "body",
+          "box": {
+            "x": 64,
+            "y": 160,
+            "width": 344,
+            "height": 60
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "caption",
+          "box": {
+            "x": 64,
+            "y": 160,
+            "width": 344,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "editor",
+          "box": {
+            "x": 64,
+            "y": 188,
+            "width": 344,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "4px",
+            "bottom": "4px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 240,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "inner",
+          "box": {
+            "x": 36,
+            "y": 154,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "28px",
+            "right": "28px",
+            "top": "6px",
+            "bottom": "4px"
+          },
+          "background": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    {
+      "phase": "alternate-style",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 54
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "16px",
+            "bottom": "16px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "panel",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "body",
+          "box": {
+            "x": 64,
+            "y": 172,
+            "width": 344,
+            "height": 60
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "caption",
+          "box": {
+            "x": 64,
+            "y": 172,
+            "width": 344,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "editor",
+          "box": {
+            "x": 64,
+            "y": 200,
+            "width": 344,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "4px",
+            "bottom": "4px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 252,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "inner",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "28px",
+            "right": "28px",
+            "top": "6px",
+            "bottom": "4px"
+          },
+          "background": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    {
+      "phase": "closed",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 54
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 54
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 54
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "16px",
+            "bottom": "16px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 182,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "phase": "reopened",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 54
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "16px",
+            "bottom": "16px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "panel",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "body",
+          "box": {
+            "x": 64,
+            "y": 172,
+            "width": 344,
+            "height": 60
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "caption",
+          "box": {
+            "x": 64,
+            "y": 172,
+            "width": 344,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "editor",
+          "box": {
+            "x": 64,
+            "y": 200,
+            "width": 344,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "4px",
+            "bottom": "4px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 252,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "inner",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "28px",
+            "right": "28px",
+            "top": "6px",
+            "bottom": "4px"
+          },
+          "background": "oklch(0.97 0 0)"
+        }
+      ]
+    },
+    {
+      "phase": "kept-closed",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 54
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 54
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 54
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "16px",
+            "bottom": "16px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 182,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "phase": "retained",
+      "boxes": [
+        {
+          "id": "controls",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 712,
+            "height": 32
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "padding",
+          "box": {
+            "x": 24,
+            "y": 64,
+            "width": 76.8125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "skin",
+          "box": {
+            "x": 108.8125,
+            "y": 64,
+            "width": 55.96875,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "keep",
+          "box": {
+            "x": 172.78125,
+            "y": 64,
+            "width": 93.828125,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "oklch(0.205 0 0)"
+        },
+        {
+          "id": "accordion",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "item",
+          "box": {
+            "x": 24,
+            "y": 112,
+            "width": 500,
+            "height": 124
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "trigger",
+          "box": {
+            "x": 36,
+            "y": 112,
+            "width": 476,
+            "height": 54
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "16px",
+            "bottom": "16px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "panel",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "body",
+          "box": {
+            "x": 48,
+            "y": 172,
+            "width": 376,
+            "height": 60
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "caption",
+          "box": {
+            "x": 48,
+            "y": 172,
+            "width": 376,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "editor",
+          "box": {
+            "x": 48,
+            "y": 200,
+            "width": 376,
+            "height": 32
+          },
+          "padding": {
+            "left": "10px",
+            "right": "10px",
+            "top": "4px",
+            "bottom": "4px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "status",
+          "box": {
+            "x": 24,
+            "y": 252,
+            "width": 712,
+            "height": 20
+          },
+          "padding": {
+            "left": "0px",
+            "right": "0px",
+            "top": "0px",
+            "bottom": "0px"
+          },
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "inner",
+          "box": {
+            "x": 36,
+            "y": 166,
+            "width": 400,
+            "height": 70
+          },
+          "padding": {
+            "left": "12px",
+            "right": "12px",
+            "top": "6px",
+            "bottom": "4px"
+          },
+          "background": "oklch(0.97 0 0)"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "padding:retain-owners",
+    "trigger-style:retain-owners",
+    "default:reopen-fresh",
+    "keep:retain-live-styles"
+  ]
+}

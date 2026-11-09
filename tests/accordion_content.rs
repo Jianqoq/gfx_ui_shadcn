@@ -792,3 +792,6 @@ fn closing_a_native_context_releases_a_retained_panels_application_factory() {
             .is_err()
     );
 }
+
+#[path = "accordion_content/inner.rs"]
+mod inner;

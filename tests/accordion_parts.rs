@@ -422,3 +422,90 @@ fn actual_trigger_removal_cannot_be_reconfigured_and_revive_retired_bindings() {
         );
     });
 }
+
+#[gfx_ui_shadcn::gfx_ui::macros::component(hierarchy:root {trigger ordinary})]
+struct PositionedTriggerStack {
+    #[child]
+    root: gfx_ui_shadcn::gfx_ui::elements::Rect,
+    #[child]
+    trigger: AccordionTrigger,
+    #[child]
+    ordinary: gfx_ui_shadcn::gfx_ui::elements::Rect,
+}
+
+#[test]
+fn positioned_trigger_paints_and_hits_above_a_later_overlapping_flow_sibling() {
+    use gfx_ui_shadcn::gfx_ui::{
+        input::MouseButton, layout::StyleExt, lib::taffy::Display, prelude::px,
+        testing::settled_semantic_snapshot,
+    };
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        root.configure(ctx, &AccordionState::default(), AccordionEvents::default())
+            .unwrap();
+        let mut item =
+            AccordionItem::<gfx_ui_shadcn::gfx_ui::elements::DynChildren>::build(ctx).unwrap();
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::default(),
+        )
+        .unwrap();
+        let mut stack = PositionedTriggerStack::build(ctx).unwrap();
+        stack
+            .root
+            .display(Display::Block)
+            .width(px(400.))
+            .height(px(120.));
+        stack
+            .trigger
+            .configure(
+                ctx,
+                &theme,
+                &item.context(),
+                AccordionTriggerProps {
+                    label: "Positioned trigger",
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        stack.trigger.header_mut().width(px(400.));
+        stack
+            .ordinary
+            .width(px(400.))
+            .height(px(42.))
+            .margin_top(px(-42.));
+        stack
+            .ordinary
+            .on_mouse_down(ctx, MouseButton::Left, |_| Ok(()));
+        settled_semantic_snapshot(stack.as_mut(), ctx, (400., 120.)).unwrap();
+        let mut hits = BoxHitTestResult::new();
+        assert!(stack.hit_test(&mut hits, (20., 20.), None).unwrap());
+        let press_owner = hits
+            .entries()
+            .iter()
+            .find(|hit| {
+                hit.target == stack.trigger.control_id() || hit.target == stack.ordinary.id()
+            })
+            .unwrap()
+            .target;
+        assert_eq!(
+            press_owner,
+            stack.trigger.control_id(),
+            "source relative Trigger was covered by a later ordinary flow sibling"
+        );
+        // Leaf text may precede its button in the physical hit path. Compare actual press
+        // owners, and verify an explicit caller static-order override restores ordinary flow.
+        stack.trigger.header_mut().paint_layer(0);
+        settled_semantic_snapshot(stack.as_mut(), ctx, (400., 120.)).unwrap();
+        let mut ordinary = BoxHitTestResult::new();
+        stack.hit_test(&mut ordinary, (20., 20.), None).unwrap();
+        assert_eq!(
+            ordinary.entries().first().unwrap().target,
+            stack.ordinary.id()
+        );
+    });
+}

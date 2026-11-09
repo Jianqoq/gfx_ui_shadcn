@@ -1,4 +1,4 @@
-use super::{AccordionContentProps, model::Model};
+use super::model::Model;
 use crate::{
     bindings::Bindings,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
@@ -50,22 +50,6 @@ impl ContentView {
     }
     pub fn model(&self) -> &Model {
         self.model.as_ref().expect("initialized Content")
-    }
-    pub fn configure<C, F>(
-        &mut self,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-        item: &super::super::AccordionItemContext,
-        props: AccordionContentProps<'_>,
-        factory: F,
-    ) -> gfx_ui::errors::Result<()>
-    where
-        C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
-        F: Fn(&mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
-    {
-        self.model()
-            .configure::<C, F>(ctx, theme, item, props, factory)?;
-        Ok(())
     }
 }
 

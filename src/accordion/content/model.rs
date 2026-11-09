@@ -9,7 +9,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
+    elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle, Rect},
     ids::ElementId,
     layout::{LayoutTreeScope, StyleExt},
     semantics::SemanticRole,
@@ -131,7 +131,7 @@ impl Model {
     ) -> anyhow::Result<()>
     where
         C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
-        F: Fn(&mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
+        F: Fn(&mut Rect, &mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
     {
         anyhow::ensure!(
             self.0.alive.get() && ctx.tree.has_node(self.0.owner),
@@ -193,7 +193,7 @@ impl Model {
                 }
                 body.configure(&current.0.theme);
                 current.0.lifecycle.candidate.set(Some(body.id()));
-                setup(&mut body.content, ctx)?;
+                setup(&mut body.root, &mut body.content, ctx)?;
                 Ok(())
             })?;
             let weak = model.context();

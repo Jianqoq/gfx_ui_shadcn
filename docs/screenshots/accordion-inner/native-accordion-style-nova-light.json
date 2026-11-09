@@ -1,0 +1,1017 @@
+{
+  "states": [
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 112.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 112.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "inner",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 160.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 160.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "caption",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 188.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 240.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "initial"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 112.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 112.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 42.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 154.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "inner",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 160.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 160.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "caption",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 188.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 240.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "roomy"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "inner",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "caption",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 200.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 252.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "alternate-style"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 182.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "closed"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "inner",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "caption",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 344.0,
+            "x": 64.0,
+            "y": 200.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 252.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "reopened"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 182.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "kept-closed"
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 32.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "controls",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 76.8037109375,
+            "x": 24.0,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "padding",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 55.9541015625,
+            "x": 108.8037109375,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "skin",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 93.818359375,
+            "x": 172.7578125,
+            "y": 64.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "keep",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "accordion",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 124.0,
+            "width": 500.0,
+            "x": 24.0,
+            "y": 112.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "item",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 54.0,
+            "width": 476.0,
+            "x": 36.0,
+            "y": 112.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "trigger",
+          "invokable": true
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "panel",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 70.0,
+            "width": 400.0,
+            "x": 36.0,
+            "y": 166.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "inner",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 60.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "body",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 172.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "caption",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 32.0,
+            "width": 376.0,
+            "x": 48.0,
+            "y": 200.0
+          },
+          "focusable": true,
+          "heading": null,
+          "id": "editor",
+          "invokable": false
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 712.0,
+            "x": 24.0,
+            "y": 252.0
+          },
+          "focusable": false,
+          "heading": null,
+          "id": "status",
+          "invokable": false
+        }
+      ],
+      "phase": "retained"
+    }
+  ],
+  "steps": [
+    "padding:retain-owners",
+    "trigger-style:retain-owners",
+    "default:reopen-fresh",
+    "keep:retain-live-styles"
+  ]
+}

@@ -6,6 +6,7 @@ use super::AccordionItemContext;
 use crate::theme::Theme;
 use gfx_ui::{
     build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
+    elements::Rect,
     errors::Result,
     hit_test::result::BoxHitTestResult,
     ids::ElementId,
@@ -59,8 +60,32 @@ impl AccordionContent {
         C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
         F: Fn(&mut Box<C>, &mut BuildContext) -> Result<()> + 'static,
     {
+        self.configure_with_inner(ctx, theme, item, props, move |_, body, ctx| {
+            factory(body, ctx)
+        })
+    }
+
+    /// Configure the source inner container and its typed child at each real mount.
+    ///
+    /// Source Content className styles belong to this Rect, independently of the outer Panel's
+    /// StyleExt declarations. Native StateCell property bindings stay live without remounting.
+    /// The source recipe is installed before this factory; explicit caller declarations win.
+    pub fn configure_with_inner<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        item: &AccordionItemContext,
+        props: AccordionContentProps<'_>,
+        factory: F,
+    ) -> Result<()>
+    where
+        C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
+        F: Fn(&mut Rect, &mut Box<C>, &mut BuildContext) -> Result<()> + 'static,
+    {
         self.view
-            .configure::<C, F>(ctx, theme, item, props, factory)
+            .model()
+            .configure::<C, F>(ctx, theme, item, props, factory)?;
+        Ok(())
     }
 }
 impl StyleExt for AccordionContent {

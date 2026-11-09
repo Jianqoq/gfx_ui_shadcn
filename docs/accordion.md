@@ -367,3 +367,81 @@ identity/retention behavior. This is measured source/native composition, not a s
 the final executable, actual run receipts and 56 capture/JSON files. The font optical-size,
 RTL paragraph-base shaping and complete polymorphic gates remain open. Five of the 64 entries
 remain fully verified; this checkpoint does not claim the full library is complete.
+
+## Independent Content inner styles
+
+The pinned source sends Content className to its inner div, while ordinary Panel props/style
+remain on the outer clipping region. Native configure_with_inner exposes that actual inner Rect
+and the typed child to one mount factory. AccordionContent StyleExt continues to address the
+outer Panel. The ordinary configure factory delegates to the same lifecycle without an inner
+customization, rather than keeping a second mount implementation.
+
+~~~rust
+panel.width(px(400.)); // Outer Panel size, independent of the inner recipe.
+panel.configure_with_inner::<Text, _>(
+    ctx, &theme, &item.context(), AccordionContentProps::default(),
+    move |inner, text, _| {
+        inner.pad_left(&padding).pad_top(px(6.)).pad_bottom(px(4.));
+        text.text("Custom content".to_owned());
+        Ok(())
+    },
+)?;
+~~~
+
+The source recipe is installed before the application factory. Explicit padding, paint and
+other native declarations win; StateCell properties update live and survive theme changes.
+Factories run once per real mount, not on hover, resize, theme or application-style changes.
+Default reopen creates a new inner/child owner. keepMounted preserves both and their local
+state; updates authored while closed apply when the retained body is shown again.
+
+This closes a missing native customization seam, not a layout-engine workaround. It adds no
+container or animation clock: measurement and the existing height track continue to use the
+same source inner owner. Foreign/retired configuration is rejected by the same transaction,
+and factory replacement/rollback keep their existing ownership rules. The redundant ContentView
+configuration delegate is removed. Six semantic/edge tests and the independent source-installed
+consumer exercise the public method, including actual inner geometry.
+
+### Source fixture style ownership
+
+The generated official Nova/Vega modules are selected once from the profile URL. Changing a
+parent style class alone does not change their authored utility classes. The live comparison
+therefore applies the official py-2.5/rounded-lg or py-4/rounded-md Trigger class override through
+the same mounted source Trigger. Its native counterpart changes the Accordion recipe while
+keeping Button/Input on their original profile. Their constructors are not replaced, and the
+same source inner/editor identity assertions remain active. This fixture tests dynamic native
+part styling, not React component-type replacement or global style-file hot swapping.
+
+### Positioned Trigger paint order
+
+The source Trigger explicitly authors position:relative, so its paint (including the focus
+shadow) is above later ordinary flow siblings. The native peer is the generated Header, which
+contains only that Trigger. It now declares the existing positioned paint layer on that peer,
+not merely on the nested button. This preserves the source draw and reverse-hit order without
+changing layout, semantics or keyboard order. It is unconditional source positioning, not a
+focus-only foreground boost or a new renderer algorithm.
+
+A failed-first overlap regression uses a later ordinary block with negative margin and real
+pointer targeting; the earlier implementation incorrectly hit that covering block first.
+The independent style scene also first failed where the authored Panel background covered
+the focus ring bottom. Its original pixel assertion remains unchanged.
+
+### Verified inner-style and input checkpoint
+
+The final published Git dependency graph passes 1,368 component/CLI Release tests in 129 suites
+(five original ignores), documentation, formatting and strict workspace all-target Release Clippy.
+The separately source-installed project compiles and runs the new public inner-container factory,
+including real geometry assertions. Six new inner-style semantic/edge tests and the positioned
+Trigger overlap regression cover the missing customization seam and actual draw/input ordering.
+
+Eight real native windows match 52 official Nova/Vega Light/Dark states, 628 part boxes (maximum
+0.02343750px), 32 interaction outcomes, 120 inner-background RGB samples and 32 isolated underline
+bands with 5,172 matching RGB samples. Two additional native windows verify that keyboard-modality
+callbacks which redirect focus or disable the old owner cannot deliver Space to a different owner.
+The shared root fix is renderer 2b151f2709f13e82cbd96423963fb8ba4f0fc9f9, independently validated
+with 2,195 Release tests and four documentation tests.
+
+[Inner-style evidence](screenshots/accordion-inner-native.json) binds all 1,978 frozen component
+inputs, both final executables, 120 capture/JSON files and actual terminal validation receipts.
+The 53 Python evidence tests and eight reference-integrity tests also pass. Complete polymorphic,
+font optical-size and paragraph-base bidi acceptance remains open. Five of the 64 entries remain
+formally verified; the full 64-component/387-export target and App HOLD are unchanged.
