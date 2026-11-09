@@ -1,0 +1,41 @@
+{
+  "scope": "Common native AccessKit declared-related-text projection; actual repaired Windows acceptance follows in the external shadcn candidate",
+  "base": "da158a60d80695304e455798358696e4f5f317d0",
+  "full_component_parity": false,
+  "root_causes": [
+    "AccessKit direct label precedence retains a weaker fallback alongside labelled_by",
+    "Windows description reads the description property, not described_by text automatically"
+  ],
+  "release": {
+    "command": "cargo test --release --locked -p gfx_ui --features dx12 --lib --bins --tests -- --test-threads=1",
+    "passed": 2240,
+    "failed": 0,
+    "original_ignored": 3,
+    "suites": 40,
+    "doc_exit": 0,
+    "fmt_exit": 0,
+    "strict_all_target_clippy_exit": 0,
+    "new_related_text_regressions": 9
+  },
+  "before_windows_component": "ecd910a8a7be64721204f04440d68b2ff84d7a03",
+  "sources": {
+    "Cargo.toml": "b2e2e614b90fc5fc2ac45b8de2f6c5697180b580f421dcd98f9413f57173d43e",
+    "Cargo.lock": "79cfe681594cae9681f3bad83bdfcfbb3c51c8b28fb391a5a198a09b8b765b94",
+    "src/accessibility/tree.rs": "40117c95ea0fcb3333404d73928e9c2deac9aec296d1d2f46dc36a4210c5bbeb",
+    "src/accessibility/tree/related_text.rs": "5faaf81a1e250632c2d7ef25af333845f6bcf6587a77d041bdfc140ac056a5a0",
+    "src/accessibility/tree/tests/names.rs": "c99efdeac9f6ab89796e6ca112026b8a3fb915eb064a249c0b56261b311079bf",
+    "docs/development/interaction-automation.md": "b37d5de42ca65dfc09debdd6813b6d7b0e0604e290837c457ed7fb1103af3a77"
+  },
+  "receipts": {
+    "docs/development/related-text-validation/release.log": "be8852982c7cbbacc88c1fdfb44ac23b799ba4f936bf8296444de41bbcc255e4",
+    "docs/development/related-text-validation/doc.log": "be88f9af0a7665b99f0bc8080c9964cebe4e53fca92c8c2aa19d400ef477ba0a",
+    "docs/development/related-text-validation/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/development/related-text-validation/clippy.log": "7c1f8cd521061e6f2a74d3c8b873e1c6cf6b0fbbefce31959990d79da04f9375",
+    "docs/development/related-text-validation/before-windows-uia.json": "769a3a5d442a7696353abcabb16f8ccd14b87887eaa5831329d96493e808e4b4"
+  },
+  "limitations": [
+    "This checkpoint does not claim actual repaired Windows UIA acceptance.",
+    "Native declared unique relationships are not every DOM accessible-name special case or repeated HTML IDREF speech.",
+    "No public component, layout, rendering, animation or dependency revision is changed by this common SDK correction."
+  ]
+}

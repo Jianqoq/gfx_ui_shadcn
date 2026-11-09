@@ -1,0 +1,14 @@
+...F....
+======================================================================
+FAIL: test_full_description_cannot_be_substituted_by_placeholder_help (test_compare_slider_platform.PlatformCheckerTests.test_full_description_cannot_be_substituted_by_placeholder_help)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\test_compare_slider_platform.py", line 82, in test_full_description_cannot_be_substituted_by_placeholder_help
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.250s
+
+FAILED (failures=1)

@@ -1,0 +1,4 @@
+    Checking gfx_ui v0.1.0 (https://github.com/Jianqoq/renderer.git?rev=f67126cb962a6b6c1bbf25d0dd7756c2034452ac#f67126cb)
+   Compiling cargo-gfx-ui-shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap\cli)
+    Checking gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 1m 14s

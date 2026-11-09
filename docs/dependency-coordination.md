@@ -823,3 +823,30 @@ name and missing help: two common SDK bridge defects are isolated separately.
 This is structural metadata evidence, not completed native platform acceptance.
 Continue HOLD: App accepted-pair and its separate zero-value Slider fix do not change.
 The complete registry remains five verified / 59 in progress. See slider-accessibility.md.
+
+
+## Native Slider platform candidate — HOLD
+
+This candidate starts from component ecd910a8a7be64721204f04440d68b2ff84d7a03 and
+pins renderer f67126cb962a6b6c1bbf25d0dd7756c2034452ac. Tileink64a4aedb and Motioned9807a0
+remain unchanged. The renderer corrects direct-label priority and derives Windows FullDescription
+from current declared targets without changing raw semantic metadata or layout.
+SDK verification passes 2,240 Release tests / 40 suites / three original ignores,
+docs, fmt and strict all-target Clippy, with nine focused related-text regressions.
+
+Component verification passes 1,429 Release tests / 140 suites / five original ignores,
+including actual source-install consumer compile/run, docs, fmt and strict workspace/all-target
+Clippy. One hundred and one Python and eight reference checks pass. Thirty-two real windows repeat all
+256 raw-metadata states within 0.012512px.
+Thirty-two independent Windows UIA windows compare 200 name/description properties:
+180 exactly match the official browser; 20 repeated-IDREF text properties
+remain explicit differences of the native ordered-unique relationship contract.
+This is bounded initial platform evidence, not full accessibility or component parity.
+See slider-platform.md and screenshots/slider-platform/validation.json.
+
+The App owner explicitly accepted component112aa8528375a538da2543ff38bab61a3e7fe605
+with renderer341566696f8be1f6d8e354cc4f073154df2b6bc6 / Tileink1fb6f760 / Motioned9807a0
+after actual zero-value Shares/USD/% switching and 690 UI Release checks / 47 opt-in ignores.
+Its main publication and final combined checks are still owner-reported separately.
+Preserve that accepted graph and HOLD on this separate ARIA/alignment/SDK candidate.
+Formal registry completion remains five verified / 59 in progress.

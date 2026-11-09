@@ -1,0 +1,48 @@
+UIA 1/32: nova-light-default
+UIA 2/32: nova-light-root-label
+UIA 3/32: nova-light-referenced-label
+UIA 4/32: nova-light-label-and-reference
+UIA 5/32: nova-light-ordered-labels
+UIA 6/32: nova-light-empty-relations
+UIA 7/32: nova-light-missing-relations
+UIA 8/32: nova-light-vertical-disabled
+UIA 9/32: nova-dark-default
+UIA 10/32: nova-dark-root-label
+UIA 11/32: nova-dark-referenced-label
+UIA 12/32: nova-dark-label-and-reference
+UIA 13/32: nova-dark-ordered-labels
+UIA 14/32: nova-dark-empty-relations
+UIA 15/32: nova-dark-missing-relations
+UIA 16/32: nova-dark-vertical-disabled
+UIA 17/32: vega-light-default
+UIA 18/32: vega-light-root-label
+UIA 19/32: vega-light-referenced-label
+UIA 20/32: vega-light-label-and-reference
+UIA 21/32: vega-light-ordered-labels
+UIA 22/32: vega-light-empty-relations
+UIA 23/32: vega-light-missing-relations
+UIA 24/32: vega-light-vertical-disabled
+UIA 25/32: vega-dark-default
+UIA 26/32: vega-dark-root-label
+UIA 27/32: vega-dark-referenced-label
+UIA 28/32: vega-dark-label-and-reference
+UIA 29/32: vega-dark-ordered-labels
+UIA 30/32: vega-dark-empty-relations
+UIA 31/32: vega-dark-missing-relations
+UIA 32/32: vega-dark-vertical-disabled
+Traceback (most recent call last):
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\compare_slider_platform.py", line 80, in <module>
+    main(args.folder, args.exe, args.output)
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\compare_slider_platform.py", line 64, in main
+    reports.append(compare_initial(scene, load(path), executable_hash, cases[scene["name"]]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\compare_slider_platform.py", line 48, in compare_initial
+    assert actual[field] == wanted, (key, index, field, actual[field], wanted)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('nova', 'light', 'referenced-label'), 0, 'help', '', 'Choose allocation.')
+Traceback (most recent call last):
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\run_slider_platform.py", line 36, in <module>
+    subprocess.run([sys.executable, str(ROOT / "tools/compare_slider_platform.py"), str(args.output),
+  File "C:\Users\JianJian Li\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['G:\\Code\\northstar-trading-app\\target\\shadcn-verify-python\\Scripts\\python.exe', 'G:\\Code\\gfx-ui-shadcn-progress-overlap\\tools\\compare_slider_platform.py', 'G:\\Code\\gfx-ui-shadcn-progress-overlap\\artifacts\\slider-platform-uia', '--exe', 'G:\\Code\\northstar-trading-app\\target\\shadcn-format-build\\release\\examples\\slider_accessibility.exe', '--output', 'G:\\Code\\gfx-ui-shadcn-progress-overlap\\artifacts\\slider-platform-uia\\comparison.json']' returned non-zero exit status 1.

@@ -1,0 +1,73 @@
+{
+  "scope": "Public Windows UIA COM name, FullDescription and HelpText from only the newly spawned native example; actual speech is not measured",
+  "style": "vega",
+  "mode": "dark",
+  "case": "empty-relations",
+  "native_executable_sha256": "73aa80fb4712f21ee6f86f178dc70a0644e1af9adbdca024f716eda44dcfdad4",
+  "full_component_parity": false,
+  "nodes": [
+    {
+      "id": "scene",
+      "role": "ControlType.Group",
+      "name": "",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "label-a",
+      "role": "ControlType.Group",
+      "name": "Trade risk",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "label-b",
+      "role": "ControlType.Group",
+      "name": "Allocation",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "desc-a",
+      "role": "ControlType.Group",
+      "name": "Choose allocation.",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "desc-b",
+      "role": "ControlType.Group",
+      "name": "Percent of account.",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "slider",
+      "role": "ControlType.Group",
+      "name": "Only group",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "",
+      "role": "ControlType.Slider",
+      "name": "",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "",
+      "role": "ControlType.Slider",
+      "name": "",
+      "help": "",
+      "full_description": ""
+    },
+    {
+      "id": "status",
+      "role": "ControlType.Group",
+      "name": "",
+      "help": "",
+      "full_description": ""
+    }
+  ]
+}

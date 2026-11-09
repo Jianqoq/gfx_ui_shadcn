@@ -8,6 +8,7 @@ param(
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
+Add-Type -Path (Join-Path $PSScriptRoot 'windows_uia_properties.cs')
 $taskExecutable=(Resolve-Path -LiteralPath $Executable).Path
 $taskHash=(Get-FileHash -LiteralPath $taskExecutable -Algorithm SHA256).Hash.ToLowerInvariant()
 $env:SHADCN_STYLE=$Style
@@ -34,16 +35,16 @@ try {
     $taskResults=@()
     for($taskTry=0;$taskTry -lt 20;$taskTry++) {
         Start-Sleep -Milliseconds 100
-        $taskNodes=$taskElement.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
+        $taskNodes=[ShadcnPlatformUia.Reader]::Read($taskProcess.MainWindowHandle,$taskProcess.Id)
         $taskResults=@(foreach($taskNode in $taskNodes) {
-            $taskCurrent=$taskNode.Current
-            [pscustomobject]@{id=$taskCurrent.AutomationId;role=$taskCurrent.ControlType.ProgrammaticName;name=$taskCurrent.Name;help=$taskCurrent.HelpText}
+            $taskType=[System.Windows.Automation.ControlType]::LookupById([int]$taskNode['control_type'])
+            [pscustomobject]@{id=$taskNode['id'];role=$taskType.ProgrammaticName;name=$taskNode['name'];help=$taskNode['help'];full_description=$taskNode['full_description']}
         })
         if(@($taskResults|Where-Object role -eq 'ControlType.Slider').Count -gt 0){break}
     }
     if((Get-FileHash -LiteralPath $taskExecutable -Algorithm SHA256).Hash.ToLowerInvariant() -ne $taskHash){throw 'Executable changed during UIA observation'}
     $taskResult=[pscustomobject]@{
-        scope='Windows UIA from only the newly spawned native example; actual speech is not measured'
+        scope='Public Windows UIA COM name, FullDescription and HelpText from only the newly spawned native example; actual speech is not measured'
         style=$Style;mode=$Mode;case=$TargetCase;native_executable_sha256=$taskHash
         full_component_parity=$false
         nodes=$taskResults

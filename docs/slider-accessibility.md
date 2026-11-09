@@ -82,13 +82,19 @@ silently changed by this Root metadata checkpoint.
 
 ## Actual Windows UIA follow-up
 
-An own-process Windows UIA probe confirmed the remaining platform gate is not yet
-passing: label-and-reference reports Root name Group fallback rather than the
-browser name Allocation, with empty HelpText rather than Percent of account.
+An own-process Windows UIA probe confirmed a remaining name failure:
+label-and-reference reports Root name Group fallback rather than Allocation.
 The two numeric inputs correctly report Allocation. The public renderer bridge
 publishes a direct label alongside labelled_by, and AccessKit gives the direct
-label precedence; described_by alone also does not populate Windows description.
-These common bridge defects are isolated in a separate SDK regression branch.
+label precedence. A separate native-node regression found that described_by
+did not materialize the description property.
+
+Property-mapping correction: this older managed probe recorded empty HelpText.
+The pinned adapter maps HelpText to placeholder, and description to FullDescription.
+Its empty HelpText observation alone therefore was not proof of missing description;
+the corresponding old validation classification was inaccurate. The immutable raw
+receipt remains useful for the actual name failure. The platform follow-up queries
+FullDescription through public UIA COM and verifies that separate property.
 This checkpoint claims structural metadata agreement only and remains HOLD.
 
 
@@ -98,5 +104,11 @@ The component branch passes 1,429 Release tests / 140 suites / five original
 ignores, documentation, fmt and strict workspace/all-target Clippy. The final
 executable repeats 32 real windows / 256 states within 0.012512px. The immutable
 bundle binds 729 producer inputs, 512 PNGs and 17 receipts. The bound Windows UIA
-receipt explicitly preserves two known platform failures; structural metadata
-agreement does not close that native accessibility gate. App integration stays HOLD.
+receipt preserves the actual name failure and empty placeholder-help observation.
+Its older description-failure classification used the wrong property, as corrected
+above. Structural metadata agreement does not close native accessibility acceptance.
+App integration stays HOLD.
+
+
+The common native property defects are corrected in the separately pinned
+[platform follow-up](slider-platform.md); this earlier immutable bundle remains the failing baseline.

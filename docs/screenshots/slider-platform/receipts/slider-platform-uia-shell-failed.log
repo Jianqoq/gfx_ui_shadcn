@@ -1,0 +1,12 @@
+G:\Code\gfx-ui-shadcn-progress-overlap\tools\capture_slider_uia.ps1 : The term 'Get-FileHash' is not recognized as the 
+name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was 
+included, verify that the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [capture_slider_uia.ps1], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,capture_slider_uia.ps1
+ 
+Traceback (most recent call last):
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\run_slider_platform.py", line 20, in <module>
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-File",
+  File "C:\Users\JianJian Li\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['powershell', '-NoProfile', '-NonInteractive', '-File', 'G:\\Code\\gfx-ui-shadcn-progress-overlap\\tools\\capture_slider_uia.ps1', '-Executable', 'G:\\Code\\northstar-trading-app\\target\\shadcn-format-build\\release\\examples\\slider_accessibility.exe', '-TargetCase', 'default', '-Style', 'nova', '-Mode', 'light', '-Output', 'G:\\Code\\gfx-ui-shadcn-progress-overlap\\artifacts\\slider-platform-uia\\nova-light-default.json']' returned non-zero exit status 1.

@@ -920,3 +920,10 @@ The fresh [native form report](screenshots/slider-native-fieldset-forms.json) re
 all 34 ordinary form scenes / 374 states with zero differences in its recorded
 scope. The 48-scene / 432-state new fieldset projection is a native semantic test;
 it does not replace the still-required physical Field/label/track window sequence.
+
+
+## Public Root native platform follow-up
+
+[Platform names and descriptions](slider-platform.md) binds the common SDK correction,
+actual Windows UIA observations and the separate raw-metadata window matrix. It retains
+repeated HTML IDREF differences and does not close the complete Slider parity gate.

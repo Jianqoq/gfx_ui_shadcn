@@ -1,0 +1,2279 @@
+   Compiling gfx_ui v0.1.0 (https://github.com/Jianqoq/renderer.git?rev=f67126cb962a6b6c1bbf25d0dd7756c2034452ac#f67126cb)
+   Compiling macros v0.1.0 (https://github.com/Jianqoq/renderer.git?rev=f67126cb962a6b6c1bbf25d0dd7756c2034452ac#f67126cb)
+   Compiling cargo-gfx-ui-shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap\cli)
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 8m 28s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\cargo_gfx_ui_shadcn-2667beeadecb1df4.exe)
+
+running 22 tests
+test install::tests::actual_sources_are_installed_idempotently_without_a_component_crate_dependency ... ok
+test install::tests::adding_preserves_user_module_declarations_and_comments ... ok
+test install::tests::edited_source_and_unknown_components_fail_without_overwriting_anything ... ok
+test install::tests::importing_a_renderer_type_does_not_replace_the_renderer_reexport ... ok
+test project::tests::auto_backend_keeps_an_inherited_workspace_backend ... ok
+test project::tests::cargo_metadata_paths_are_compared_in_the_same_canonical_form ... ok
+test project::tests::cdylib_packages_have_a_valid_source_installation_entry ... ok
+test project::tests::configuration_names_cannot_escape_or_inject_rust ... ok
+test registry::tests::binary_component_assets_are_bundled_independently_of_their_extension ... ok
+test registry::tests::bundle_has_no_unregistered_top_level_native_modules ... ok
+test registry::tests::card_installation_includes_text_children_and_layout_direction ... ok
+test registry::tests::real_button_card_dialog_closure_contains_helpers_and_never_test_fixture_files ... ok
+test registry::tests::text_form_installation_keeps_shared_support_without_copying_the_other_wrapper ... ok
+test registry::tests::unsupported_and_unknown_components_fail_before_any_project_mutation ... ok
+test transaction::tests::a_concurrent_edit_is_rejected_before_any_write ... ok
+test transaction::tests::an_io_failure_restores_existing_bytes_and_removes_created_files ... ok
+test transform::tests::asset_relocation_follows_the_emitted_file_depth ... ok
+test transform::tests::binary_assets_inside_thread_local_macro_bodies_are_relocated_and_installed ... ok
+test transform::tests::grouped_crate_imports_and_macro_paths_resolve_real_root_dependencies ... ok
+test transform::tests::nested_macro_assets_preserve_literal_strings_and_reject_registry_escapes ... ok
+test transform::tests::relocation_handles_use_groups_macros_and_visibility_without_touching_strings ... ok
+test transform::tests::test_only_modules_are_not_installed_and_nested_production_modules_stay ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.73s
+
+     Running unittests src\main.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\cargo_gfx_ui_shadcn-c975170f9f06423b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\source_install.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\source_install-68d2d067b660d279.exe)
+
+running 1 test
+test cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles_and_runs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 179.25s
+
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-908185776505a4e8.exe)
+
+running 761 tests
+test accordion::content::lifecycle::tests::a_committed_but_skipped_reservation_cannot_become_an_open_uninitialized_body ... ok
+test accordion::item_model::parts::tests::obsolete_part_cleanup_cannot_remove_a_replacement_with_the_same_id ... ok
+test accordion::item_model::parts::tests::retiring_a_trigger_during_its_item_callback_rejects_the_older_input_transaction ... ok
+test accordion::item_model::tests::callback_retirement_rejects_an_old_item_transaction ... ok
+test accordion::item_model::tests::disabled_input_is_blocked_before_callbacks_and_rechecked_after_item_and_root_callbacks ... ok
+test accordion::item_model::tests::item_contexts_validate_window_and_do_not_keep_retired_owners_alive ... ok
+test accordion::item_model::tests::replacing_an_item_callback_drops_it_outside_borrows_and_preserves_new_configuration ... ok
+test accordion::item_model::tests::root_replacement_inside_the_item_callback_retires_the_old_root_proposal ... ok
+test accordion::model::tests::a_copied_old_source_observer_cannot_publish_after_reconfiguration ... ok
+test accordion::model::tests::direction_publication_can_replace_configuration_without_restoring_old_sources ... ok
+test accordion::model::tests::disability_blocks_trigger_input_but_not_explicit_application_requests ... ok
+test accordion::model::tests::reentrant_configuration_replacement_rejects_an_older_proposal ... ok
+test accordion::model::tests::replaced_callback_resources_can_read_the_new_context_while_dropping ... ok
+test accordion::model::tests::retired_and_cross_window_contexts_are_rejected ... ok
+test accordion::model::tests::retirement_is_idempotent_across_native_cleanup_layers ... ok
+test accordion::model::tests::retirement_releases_application_callbacks_even_when_the_widget_model_is_retained ... ok
+test accordion::trigger::tests::focus_palette_uses_the_source_transition_and_instant_policy_cancels_it ... ok
+test anchored::tests::context_cursor_uses_an_unlimited_shift_and_flips_alignment_at_the_window_edge ... ok
+test anchored::tests::invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_corner ... ok
+test anchored::tests::native_positioning_matches_the_pinned_floating_ui_pipeline_including_edges_rtl_and_degenerate_anchors ... ok
+test anchored::tests::source_anchor_dimensions_round_physical_edges_at_each_monitor_scale ... ok
+test anchored::tests::visible_arrow_geometry_matches_the_independent_floating_ui_oracle ... ok
+test anchored_view::inputs::tests::rejected_root_reconfiguration_preserves_the_previous_live_geometry_sources ... ok
+test anchored_view::inputs::tests::replacing_optional_inputs_retires_old_sources_and_restores_native_defaults ... ok
+test anchored_view::tests::device_position_keeps_css_negative_ties_and_current_monitor_units ... ok
+test animation_cycle::tests::caret_restart_resets_the_phase_without_allocating_a_second_timeline ... ok
+test animation_cycle::tests::decorative_cycle_reuses_one_timeline_and_stops_when_policy_or_scope_ends ... ok
+test aspect_ratio::tests::aspect_ratio_publishes_its_source_slot_on_the_caller_root ... ok
+test attachment::tests::a_higher_actions_layer_receives_hits_without_changing_static_part_order ... ok
+test attachment::tests::author_data_overrides_change_named_group_rules_without_replacing_the_root_recipe ... ok
+test attachment::tests::changing_size_orientation_and_state_keeps_native_part_identity_and_metadata ... ok
+test attachment::tests::group_scrolls_real_retained_children_clamps_resizes_and_rejects_invalid_input ... ok
+test attachment::tests::idle_data_override_and_rebinding_do_not_leave_a_stale_dashed_outline ... ok
+test attachment::tests::idle_outline_tracks_live_state_without_changing_layout_or_part_identity ... ok
+test attachment::tests::root_reconfiguration_retires_old_size_sources_without_remounting_media ... ok
+test attachment::tests::trigger_reconfiguration_retires_old_disabled_inputs_and_keeps_native_activation ... ok
+test avatar::children::tests::a_pending_badge_survives_an_unrelated_earlier_structural_commit ... ok
+test bindings::tests::a_callback_copied_before_replacement_cannot_publish_from_the_retired_source ... ok
+test bindings::tests::initial_watch_delivery_cannot_register_an_old_observer_after_scope_replacement ... ok
+test bindings::tests::native_node_removal_cleans_once_and_supports_reentrant_retirement ... ok
+test bindings::tests::retained_binding_scopes_retire_when_the_native_window_context_closes ... ok
+test bubble::context::tests::variants_are_direct_child_rules_while_group_alignment_matches_all_bubble_ancestors ... ok
+test bubble::skin::tests::content_recipes_match_independent_official_browser_colors_and_geometry ... ok
+test bubble::tests::caller_attribute_overrides_and_reconfiguration_keep_their_own_lifetimes ... ok
+test bubble::tests::every_bubble_part_publishes_live_source_attributes_without_extra_nodes ... ok
+test button::shadow::tests::sampled_geometry_and_color_match_real_browser_transition_frames ... ok
+test button::shadow::tests::shadow_presence_matches_the_official_computed_variant_matrix ... ok
+test button::shadow::tests::transparent_shadow_does_not_expand_a_disabled_surface_opacity_group ... ok
+test calendar::tests::civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary ... ok
+test calendar::tests::civil_time_zone_today_is_independent_of_instant_and_daylight_saving ... ok
+test calendar::tests::closed_form_matchers_agree_with_individual_days_on_ranges ... ok
+test calendar::tests::controlled_sources_require_the_caller_to_publish_and_do_not_rebuild_day_nodes ... ok
+test calendar::tests::explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates ... ok
+test calendar::tests::initial_viewport_and_resize_change_month_flow_without_exposing_empty_weeks ... ok
+test calendar::tests::invalid_configuration_keeps_the_existing_calendar_and_context ... ok
+test calendar::tests::multiple_selection_resets_at_max_and_refuses_to_remove_at_min ... ok
+test calendar::tests::range_min_max_and_excluded_days_restart_the_range_on_the_trigger ... ok
+test card::container::tests::published_named_container_widths_stop_at_physical_portals_but_inner_containers_win ... ok
+test card::direction_tests::authored_layout_direction_mirrors_card_tracks_and_footer_without_remounting ... ok
+test card::direction_tests::card_content_keeps_caller_typography_inside_an_rtl_card ... ok
+test card::direction_tests::card_direction_scope_follows_reparenting_and_retires_replaced_sources ... ok
+test card::selector_frames::committed_footer_slot_updates_card_padding_in_its_first_frame ... ok
+test card::selector_frames::committed_leading_image_and_card_use_the_same_first_frame ... ok
+test card::selector_frames::late_card_attributes_settle_already_prepared_grid_padding_and_title ... ok
+test card::selector_tests::absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does ... ok
+test card::selector_tests::custom_slots_drive_parent_selectors_even_when_the_nodes_are_hidden ... ok
+test card::selector_tests::effective_size_controls_card_spacing_and_named_ancestor_title_style ... ok
+test card::selector_tests::source_text_and_assembly_hosts_do_not_interrupt_card_image_edges ... ok
+test card::spacing_tests::live_spacing_drives_edge_to_edge_content_and_footer_without_remounting ... ok
+test card::spacing_tests::live_spacing_restores_size_defaults_and_follows_the_nearest_card ... ok
+test card::tests::an_empty_card_has_no_invented_parts_and_invalid_spacing_is_atomic ... ok
+test card::tests::caller_padding_and_descendant_font_overrides_survive_structural_changes ... ok
+test card::tests::foreign_and_retired_part_configuration_is_rejected_before_rebinding ... ok
+test card::tests::hidden_and_nested_footers_change_nova_padding_and_removal_restores_it ... ok
+test card::tests::live_size_requests_a_frame_and_replaced_sources_cannot_publish ... ok
+test card::tests::rejected_footer_candidates_do_not_change_card_selectors_or_leak_layout_nodes ... ok
+test card::tests::structural_scope_follows_real_reparenting_and_keeps_any_small_ancestor ... ok
+test carousel::tests::automatic_groups_clip_the_final_partial_group ... ok
+test carousel::tests::default_measured_snap_positions_and_bounds ... ok
+test carousel::tests::insufficient_loop_falls_back_to_contained_snaps ... ok
+test carousel::tests::mouse_flick_expires_and_edge_resistance_uses_magnitude ... ok
+test carousel::tests::nested_slide_commit_preserves_start_index_and_reports_one_init ... ok
+test carousel::tests::reinit_and_destroy_retire_plugin_and_subscription_lifetimes ... ok
+test chart::content::payload::tests::hidden_entries_do_not_change_label_nesting_or_formatter_indexes ... ok
+test chart::content::payload::tests::legend_uses_configured_label_only_and_keeps_swatch_when_icon_is_hidden ... ok
+test chart::content::payload::tests::payload_lookup_prefers_direct_fields_and_falls_back_to_requested_key ... ok
+test chart::content::payload::tests::tooltip_number_keeps_zero_sign_and_groups_rounded_digits ... ok
+test chart::layout::cartesian::tests::a_missing_sample_splits_the_curve ... ok
+test chart::layout::cartesian::tests::grouping_keeps_stack_members_together_and_negative_baselines_separate ... ok
+test chart::layout::polar::tests::radial_hover_uses_the_full_band_and_keeps_the_pointer_angle ... ok
+test chart::layout::polar::tests::zero_values_do_not_consume_a_padding_gap_or_create_a_hit_target ... ok
+test chart::layout::tests::sector_hit_testing_wraps_angles_and_rejects_the_donut_hole ... ok
+test chart::layout::tests::tooltip_flips_at_each_edge_and_clamps_when_larger_than_plot ... ok
+test chart::style::tests::theme_switches_custom_series_color_and_invalid_asset_keeps_configuration ... ok
+test checkable::model::tests::a_checked_change_callback_disabling_the_root_does_not_cancel_its_accepted_value ... ok
+test checkable::model::tests::a_reset_keeps_root_and_tracker_while_successful_entries_use_both_actual_inputs ... ok
+test checkable::model::tests::early_public_observers_read_current_native_state_without_erasing_reset_only_state ... ok
+test checkable::model::tests::native_hidden_inputs_match_pinned_root_tracking_reset_controlled_and_callback_sequences ... ok
+test checkable::model::tests::official_checkable_input_matrix_has_complete_and_hash_verified_sources ... ok
+test checkable::model::tests::reconfiguration_and_retirement_during_callback_supersede_the_old_transaction ... ok
+test checkable::model::tests::unavailable_roots_never_toggle_and_cancel_or_error_restores_native_checkedness ... ok
+test checkbox::field_label_tests::a_focused_containing_label_owns_the_ring_and_control_border_priority ... ok
+test code_block::tests::numbered_text_retains_interior_blank_lines_and_strips_one_terminal_newline ... ok
+test code_block::tests::replacing_the_document_can_release_two_mutually_dependent_gutters ... ok
+test code_block::tests::wrapping_and_start_line_updates_keep_the_same_selectable_document ... ok
+test color_picker::area::pointer::tests::pointer_uses_the_actual_inverse_transform_preserves_grab_offset_and_clamps_both_axes ... ok
+test color_picker::area::tests::real_area_layout_exposes_two_axes_and_settles_after_preview_and_collapse ... ok
+test color_picker::color::tests::every_rgb_byte_tuple_roundtrips_without_losing_transparent_rgb_or_alpha ... ok
+test color_picker::color::tests::hex_keeps_all_four_bytes_and_never_invents_missing_alpha_or_other_formats ... ok
+test color_picker::color::tests::hsv_primary_edges_and_midpoints_use_encoded_srgb_channels ... ok
+test color_picker::color::tests::hsv_rejects_nonfinite_and_out_of_range_authored_values ... ok
+test color_picker::tests::a_newer_draft_or_explicit_cancel_inside_apply_retires_the_old_proposal ... ok
+test color_picker::tests::accepted_apply_can_close_or_disable_the_session_and_host_can_publish_the_same_proposal ... ok
+test color_picker::tests::apply_uses_the_accepted_payload_and_host_publications_always_win ... ok
+test color_picker::tests::canceled_and_failed_apply_keep_the_draft_without_persisting ... ok
+test color_picker::tests::disability_requests_a_frame_without_resetting_or_persisting_the_draft ... ok
+test color_picker::tests::foreign_configuration_is_rejected_before_retiring_the_existing_source ... ok
+test color_picker::tests::observation_includes_invalid_latent_drafts_and_drop_cancels_pending_dispatch ... ok
+test color_picker::tests::preview_never_persists_and_cancel_close_and_reopen_use_the_latest_committed_color ... ok
+test color_picker::tests::reentrant_preview_source_changes_win_and_retirement_restores_without_retaining_a_live_context ... ok
+test color_picker::tests::rejected_dynamic_candidates_cannot_replace_another_editors_committed_source ... ok
+test color_picker::tests::replacement_callback_resources_see_the_new_ready_draft_and_their_newer_edit_survives ... ok
+test color_picker::tests::same_rgba_resets_clear_invalid_hex_and_latent_gray_hue_and_wake_the_view ... ok
+test color_picker::tests::unconfigured_context_actions_report_missing_configuration ... ok
+test color_picker::view::tests::close_same_value_reset_and_source_replacement_keep_parts_and_authored_dimensions ... ok
+test color_picker::view::tests::composed_native_editor_exposes_exactly_four_ranges_and_one_hex_input_and_quiesces ... ok
+test color_picker::view::tests::source_reset_synchronizes_all_native_control_sources_before_the_next_frame ... ok
+test combobox::anchor::tests::rejected_candidate_attachment_does_not_steal_or_disconnect_a_live_virtual_ref ... ok
+test combobox::anchor::tests::rejected_foreign_binding_preserves_the_original_virtual_source ... ok
+test combobox::anchor::tests::virtual_bounds_are_reactive_and_invalid_input_is_an_error ... ok
+test combobox::chips::tests::an_unrelated_new_focus_cancels_the_deferred_delete_intent ... ok
+test combobox::chips::tests::callback_retirement_cannot_schedule_focus_from_an_obsolete_chip_transaction ... ok
+test combobox::chips::tests::chips_and_bare_input_match_source_flow_with_actual_retained_rows_and_narrow_wrapping ... ok
+test combobox::chips::tests::chips_availability_and_outside_inputs_do_not_acquire_multiselect_keyboard_behavior ... ok
+test combobox::chips::tests::data_slot_padding_follows_actual_mounted_descendants_instead_of_selected_value_count ... ok
+test combobox::chips::tests::deletion_waits_for_real_collection_commit_and_restores_the_previous_rendered_chip ... ok
+test combobox::chips::tests::first_character_handoff_uses_native_undo_and_rejects_retired_or_unavailable_editors ... ok
+test combobox::chips::tests::value_rejects_a_foreign_root_before_running_or_mounting_any_candidate ... ok
+test combobox::chips_input::tests::bare_editor_keeps_source_dimensions_semantics_and_live_query_without_touching_selection ... ok
+test combobox::chips_input::tests::bare_input_publishes_and_retires_its_default_anchor_and_focus_reference ... ok
+test combobox::chips_input::tests::foreign_reconfiguration_does_not_retire_original_editor_bindings ... ok
+test combobox::chips_input::tests::removing_the_root_retires_the_still_retained_bare_editor ... ok
+test combobox::form::tests::form_entries_use_wire_values_not_query_and_preserve_multiple_empty_values ... ok
+test combobox::form::tests::reentrant_wire_projection_restarts_without_holding_selection_borrows ... ok
+test combobox::model::query::tests::ecmascript_whitespace_includes_bom_and_excludes_nel_and_zero_width_space ... ok
+test combobox::model::tests::a_newer_edit_or_session_change_cancels_pending_option_confirmation ... ok
+test combobox::model::tests::automatic_highlight_is_not_reapplied_over_each_keyboard_navigation_or_unrelated_update ... ok
+test combobox::model::tests::callback_publication_and_retirement_win_over_an_older_choice ... ok
+test combobox::model::tests::canceled_and_controlled_value_proposals_do_not_mutate_the_source_or_close_after_veto ... ok
+test combobox::model::tests::chip_delete_cannot_overwrite_selection_published_from_the_highlight_callback ... ok
+test combobox::model::tests::chip_remove_cannot_overwrite_selection_published_from_the_comparison_callback ... ok
+test combobox::model::tests::chip_remove_preserves_a_different_highlight_and_clears_only_the_removed_option ... ok
+test combobox::model::tests::custom_filter_receives_the_effective_source_query ... ok
+test combobox::model::tests::external_selection_publication_updates_single_query_without_opening_the_popup ... ok
+test combobox::model::tests::filter_query_trims_ecmascript_whitespace_without_changing_editor_state ... ok
+test combobox::model::tests::highlighted_callback_indexes_the_filtered_collection ... ok
+test combobox::model::tests::keyboard_chip_deletion_clears_highlight_and_respects_read_only_and_cancelled_selection ... ok
+test combobox::model::tests::navigation_and_enter_wait_for_real_rows_in_the_latest_filtered_collection ... ok
+test combobox::model::tests::selected_highlight_waits_for_items_when_the_list_mounts_before_its_children ... ok
+test combobox::model::tests::single_and_multiple_selection_query_close_and_clear_follow_the_browser_oracle ... ok
+test combobox::model::tests::source_render_disabled_override_accepts_editor_queries_and_clear_without_opening ... ok
+test combobox::model::tests::typed_selected_label_search_ends_the_bypass_in_both_input_placements ... ok
+test combobox::model::tests::virtual_highlight_and_invalid_paint_changes_do_not_rerun_the_items_filter ... ok
+test combobox::model::tests::virtual_navigation_includes_disabled_items_and_the_input_but_cannot_choose_disabled ... ok
+test combobox::tests::an_explicit_anchor_uses_anchor_width_without_the_default_input_addition ... ok
+test combobox::tests::foreign_item_configuration_rejects_matching_numeric_element_ids ... ok
+test combobox::tests::fragment_collection_rejects_a_foreign_host_even_when_numeric_root_ids_match ... ok
+test combobox::tests::function_value_projects_only_selection_and_retains_reordered_native_nodes ... ok
+test combobox::tests::native_combobox_open_input_popup_and_scroll_layout_reach_quiescence ... ok
+test combobox::tests::native_editor_history_is_owned_by_the_editor_when_combobox_observes_query_changes ... ok
+test combobox::tests::native_virtual_highlight_exposes_the_controlled_popup_and_omits_filtered_out_rows ... ok
+test combobox::tests::rejected_foreign_collection_item_does_not_call_application_label_code ... ok
+test combobox::tests::rejected_foreign_input_rebinding_keeps_existing_disabled_bindings ... ok
+test combobox::tests::removing_an_editor_clears_the_roots_focus_and_positioning_references ... ok
+test combobox::tests::retained_native_items_choose_the_updated_payload_after_a_keyed_catalog_update ... ok
+test combobox::tests::source_render_disabled_override_keeps_the_styled_editor_enabled_under_a_disabled_root ... ok
+test combobox::trigger::tests::opening_resets_the_closed_trigger_typeahead_session ... ok
+test combobox::trigger::tests::trigger_reconfiguration_keeps_caller_owned_body_handlers_alive ... ok
+test command::score::tests::upstream_scores_fuzzy_words_case_transposition_and_unicode ... ok
+test command::tests::an_unnamed_row_does_not_publish_an_empty_automatic_value ... ok
+test command::tests::arrow_up_without_a_matching_highlight_wraps_to_the_last_item ... ok
+test command::tests::custom_filter_settles_reentrant_search_and_forced_rows_do_not_count_as_results ... ok
+test command::tests::external_value_can_replace_a_controlled_highlight_and_removal_retires_parts ... ok
+test command::tests::first_highlight_waits_for_preceding_group_factories ... ok
+test command::tests::search_ranks_retained_items_and_skips_disabled_without_executing_highlight ... ok
+test data::source::tests::nested_portals_stop_css_but_presence_still_follows_logical_ownership ... ok
+test data::source::tests::portal_rejects_foreign_or_aliased_surfaces_before_changing_source_projection ... ok
+test data::source::tests::source_ancestors_edges_and_retirement_follow_the_physical_portal ... ok
+test data::tests::alias_priority_absence_empty_values_and_live_sources_follow_retained_ownership ... ok
+test data::tests::copied_notifications_from_a_replaced_source_cannot_overwrite_the_new_attributes ... ok
+test data::tests::dropping_a_provider_releases_attributes_while_its_native_node_is_still_alive ... ok
+test data::tests::effective_value_reads_preserve_live_priority_empty_absence_and_window_identity ... ok
+test data::tests::foreign_and_rejected_candidate_configuration_cannot_replace_committed_attributes ... ok
+test data::tests::foreign_widget_cannot_install_local_structural_data_with_a_reused_id ... ok
+test data::tests::render_presence_follows_current_ancestry_and_cannot_be_overridden_by_alias_attributes ... ok
+test data::tests::source_parent_skips_only_assembly_hosts_and_restores_authored_empty_elements_and_retirement ... ok
+test dialog::action::tests::default_native_button_focus_paints_independent_layers_and_tracks_live_theme ... ok
+test dialog::action::tests::reconfiguration_retires_old_palette_and_disabled_focus_cues ... ok
+test dialog::content::shadows::tests::dialog_keeps_one_live_foreground_ring_and_preserves_custom_token_alpha ... ok
+test dialog::content::shadows::tests::sheet_keeps_both_independent_gaussian_layers_and_css_order_in_every_mode_and_edge ... ok
+test dialog::content::tests::application_dialog_mounts_at_its_requested_width_with_full_bleed_body ... ok
+test dialog::content::tests::application_layout_overrides_do_not_change_command_popup_recipes ... ok
+test dialog::content::tests::application_popup_keeps_gutters_and_clamps_padding_on_live_viewport_changes ... ok
+test dialog::content::tests::invalid_application_layout_is_rejected_before_replacing_the_dialog_state ... ok
+test dialog::content::tests::movable_popup_paints_at_the_clamped_position_without_moving_the_centered_layout ... ok
+test dialog::dismiss::tests::a_reconfigured_root_cannot_receive_the_previous_outside_press_phase ... ok
+test dialog::dismiss::tests::tooltip_outside_mouse_phases_preserve_controlled_and_canceled_proposals ... ok
+test dialog::hover::controller::tests::a_failed_timer_arm_does_not_leave_a_phantom_hover_reservation ... ok
+test dialog::hover::controller::tests::a_passive_reference_close_deadline_remains_observable_when_opening_was_controlled_or_canceled ... ok
+test dialog::hover::controller::tests::an_early_hover_click_sticks_and_a_patient_click_closes ... ok
+test dialog::hover::controller::tests::disabling_or_hiding_a_live_trigger_cancels_its_pending_open_without_reopening ... ok
+test dialog::hover::controller::tests::modal_hover_is_passive_until_a_press_takes_over_the_same_popup ... ok
+test dialog::hover::controller::tests::removing_a_hover_trigger_cancels_its_deadline_and_pointer_observation_immediately ... ok
+test dialog::lifecycle::drawer_tests::reversing_drawer_uses_the_current_popup_and_backdrop_samples ... ok
+test dialog::lifecycle::tests::an_open_cycle_clears_a_canceled_or_previous_unmount_deferral ... ok
+test dialog::lifecycle::tests::configuration_updates_do_not_repeat_the_initial_focus_resolver ... ok
+test dialog::lifecycle::tests::document_lock_follows_logical_open_and_mode_not_the_physical_popup ... ok
+test dialog::model::tests::alert_policy_forces_modal_and_no_pointer_dismissal_without_mutating_application_state ... ok
+test dialog::model::tests::an_unpayloaded_trigger_clears_the_previous_trigger_payload ... ok
+test dialog::model::tests::focus_resolvers_can_replace_configuration_without_a_live_props_borrow ... ok
+test dialog::model::tests::popover_focus_trapping_follows_live_close_parts_in_its_actual_popup_subtree ... ok
+test dialog::model::tests::retired_contexts_cannot_reopen_and_callback_reconfiguration_owns_the_result ... ok
+test dialog::movement::tests::a_drag_paints_live_and_commits_the_final_position_once ... ok
+test dialog::movement::tests::resize_and_cancel_preserve_the_preferred_position_and_restore_it_when_room_returns ... ok
+test dialog::movement::tests::the_factory_registers_the_native_capture_and_logical_close_cancels_the_drag ... ok
+test dialog::passive::tests::a_hover_open_accepts_both_reference_press_notifications_before_its_queued_mount ... ok
+test dialog::passive::tests::tooltip_opening_is_always_passive_and_disabled_visibility_is_independent_of_raw_state ... ok
+test dialog::presentation::tests::sheet_popup_and_overlay_keep_their_distinct_official_timing_and_exit_waits_for_the_popup ... ok
+test dialog::state::tests::callback_state_replacement_and_deferred_unmount_have_separate_ownership ... ok
+test dialog::state::tests::explicit_round_trips_and_same_value_reentrant_closes_supersede_an_older_open ... ok
+test dialog::state::tests::proposals_preserve_cancel_errors_retirement_and_controlled_ownership ... ok
+test drawer::snap::tests::a_configured_list_without_applicable_stops_uses_the_distance_threshold ... ok
+test drawer::snap::tests::caps_in_viewport_units_and_deduplicates_last_occurrence ... ok
+test drawer::snap::tests::distinguishes_distance_projection_sequential_advance_and_dismissal ... ok
+test dropdown_menu::model::tests::navigation_has_explicit_empty_single_and_non_looping_edges ... ok
+test dropdown_menu::surface::tests::submenu_height_tracks_the_selected_fallback_axis ... ok
+test dropdown_menu::surface::tests::tall_content_uses_the_usable_side_and_focus_reveal_clamps_to_the_scrollport ... ok
+test field::error::tests::content_precedence_and_empty_optional_messages_match_the_upstream_memo ... ok
+test field::error::tests::list_markers_use_the_browser_outside_marker_gutter ... ok
+test field::label::tests::reconfiguring_a_wrapped_label_preserves_custom_control_handlers ... ok
+test field::label::tests::wrapped_label_decoration_does_not_occlude_its_native_control ... ok
+test focus_outline::tests::empty_invalid_fractional_and_large_coordinates_are_handled_without_integer_truncation ... ok
+test focus_outline::tests::half_pixel_fitting_keeps_extent_and_direction_across_integer_translations ... ok
+test focus_outline::tests::holes_keep_opposite_winding_and_point_contacts_remain_separate_contours ... ok
+test focus_outline::tests::outline_geometry_is_cached_across_integer_motion_and_theme_changes ... ok
+test focus_outline::tests::overlap_duplicates_and_input_order_do_not_add_internal_edges_or_cancel_coverage ... ok
+test focus_outline::tests::wrapped_fragments_keep_gaps_and_merge_only_their_actual_expanded_regions ... ok
+test hover_corridor::tests::matches_all_pinned_safe_polygon_paths_and_cursor_speed_decisions ... ok
+test input_group::group::tests::combobox_ancestor_preserves_higher_specificity_control_and_invalid_rules ... ok
+test input_group::group::tests::command_border_keeps_its_own_translucent_layer ... ok
+test input_group::tests::group_button_keeps_the_sources_button_slot_and_only_adds_size ... ok
+test input_group_context::tests::authored_group_disabled_is_distinct_from_a_disabled_child_and_immediate_children_drive_layout ... ok
+test input_group_context::tests::button_focus_contributes_focus_within_but_does_not_acquire_the_grouped_input_ring ... ok
+test input_group_context::tests::combobox_popup_direct_child_rules_respect_authored_wrappers_and_slot_overrides ... ok
+test input_group_context::tests::descendant_state_and_exact_control_slot_update_all_containing_groups ... ok
+test input_group_context::tests::named_group_data_selectors_match_any_ancestor_not_only_the_nearest_group ... ok
+test input_otp::tests::a_paste_formatter_that_replaces_the_controlled_value_cannot_write_an_older_edit ... ok
+test input_otp::tests::accepted_identical_transformed_paste_notifies_without_repeating_completion ... ok
+test input_otp::tests::default_paste_limits_inserted_text_while_transformed_paste_can_truncate_the_suffix ... ok
+test input_otp::tests::native_otp_accepts_arbitrary_text_by_default_and_keeps_whole_unicode_scalars ... ok
+test input_otp::tests::one_editor_keeps_the_otp_selection_on_fill_arrows_deletion_and_value_updates ... ok
+test input_otp::tests::visual_parts_leave_one_editable_form_control_and_use_the_live_group_edges ... ok
+test interaction::tests::pointer_and_space_hold_press_until_release_and_cancel_independently ... ok
+test interaction::tests::replacing_keyboard_policy_retires_only_an_ineligible_space_press ... ok
+test interaction::tests::temporarily_disabling_preserves_keyboard_focus_until_real_blur ... ok
+test kbd::tests::arbitrary_text_inherits_the_recipe_and_explicit_authored_metrics_win ... ok
+test kbd::tests::groups_inherit_layout_direction_and_preserve_authored_font_overrides ... ok
+test kbd::tests::nested_svg_defaults_and_authored_sizes_share_the_real_root_without_losing_content ... ok
+test kbd::tests::pointer_inert_hints_preserve_keyboard_semantics_and_allow_explicit_auto_children ... ok
+test kbd::tests::replacing_the_theme_retires_old_paint_sources_and_preserves_the_authored_root ... ok
+test kbd::tests::source_slots_are_published_on_the_actual_roots_and_caller_overrides_win ... ok
+test kbd::tests::tooltip_context_follows_live_ancestor_attributes_without_a_separate_prop ... ok
+test label::link::tests::a_foreign_window_link_is_rejected_before_changing_a_live_control ... ok
+test label::link::tests::a_retired_link_cannot_replace_a_working_controls_association ... ok
+test label::link::tests::removing_an_explicit_target_disconnects_a_plain_label ... ok
+test label::link::tests::render_null_membership_is_distinct_from_hidden_layout_and_live_presence_recovers ... ok
+test marker::tests::marker_bindings_reconfigure_retire_and_reject_foreign_owners_without_mutating_callers ... ok
+test marker::tests::marker_content_group_selectors_match_outer_groups_and_native_data_overrides ... ok
+test marker::tests::marker_icon_hides_custom_semantic_content_and_rejects_invalid_svg_atomically ... ok
+test marker::tests::marker_variants_use_real_generated_flex_lines_and_preserve_part_identity ... ok
+test marker::tests::retained_marker_content_link_context_survives_reconfiguration_until_owner_retirement ... ok
+test message::tests::a_real_bubble_ghost_variant_drives_message_group_selectors ... ok
+test message::tests::all_six_parts_are_independent_empty_containers_and_never_invent_content ... ok
+test message::tests::an_end_message_aligns_only_immediate_data_slot_children_and_restores_latest_authored_alignment ... ok
+test message::tests::any_ghost_descendant_removes_only_header_and_footer_horizontal_padding ... ok
+test message::tests::footer_presence_moves_the_whole_avatar_without_reserving_extra_layout_height ... ok
+test message::tests::live_align_and_author_data_selectors_reverse_the_row_without_remounting_parts ... ok
+test message::tests::nested_start_messages_do_not_reset_an_outer_end_or_ghost_named_group ... ok
+test message::tests::reconfiguration_retires_the_old_alignment_source ... ok
+test message_scroller::button::tests::a_retired_provider_releases_a_button_bound_to_a_separate_owner ... ok
+test message_scroller::button::tests::active_native_button_is_centered_and_the_exiting_button_is_immediately_inert ... ok
+test message_scroller::button::tests::private_frames_keep_source_parent_and_button_metadata_through_real_layout ... ok
+test message_scroller::button::tests::subscriptions_report_native_changes_and_retire_with_their_lease_or_consumer ... ok
+test message_scroller::controller::browser_tests::native_controller_replays_the_actual_browser_scenario_in_all_four_windows ... ok
+test message_scroller::controller::tests::all_three_opening_positions_and_short_last_anchor_follow_source ... ok
+test message_scroller::controller::tests::changing_opening_reapplies_once_without_hiding_an_already_visible_viewport ... ok
+test message_scroller::controller::tests::defaults_are_manual_end_and_empty_opening_remains_deferred ... ok
+test message_scroller::controller::tests::disabling_prepend_preservation_allows_normal_append_anchor_reconciliation ... ok
+test message_scroller::controller::tests::explicit_jump_is_not_rearmed_at_the_end_and_any_user_intent_releases_it ... ok
+test message_scroller::controller::tests::explicit_queued_jump_precedes_opening_and_stale_unregistration ... ok
+test message_scroller::controller::tests::growth_does_not_release_follow_but_unprogrammed_upward_scroll_does ... ok
+test message_scroller::controller::tests::half_pixel_rounding_drift_does_not_masquerade_as_user_scroll_away ... ok
+test message_scroller::controller::tests::invalid_updates_and_targets_leave_existing_state_untouched ... ok
+test message_scroller::controller::tests::native_scroll_sync_must_not_keep_the_pre_spacer_scroll_extent ... ok
+test message_scroller::controller::tests::nested_registered_target_is_resolved_without_counting_it_as_a_direct_row ... ok
+test message_scroller::controller::tests::only_a_positive_to_zero_tail_transition_hands_an_anchor_back_to_follow ... ok
+test message_scroller::controller::tests::passive_attribute_observation_does_not_rearm_follow_or_fire_a_resize_command ... ok
+test message_scroller::controller::tests::prepend_preserves_the_full_viewport_anchor_and_native_anchoring_is_a_no_op ... ok
+test message_scroller::controller::tests::same_count_anchor_changes_use_element_identity_and_do_not_repeat_handled_turns ... ok
+test message_scroller::controller::tests::single_anchor_holds_a_turn_and_multiple_new_anchors_keep_live_follow ... ok
+test message_scroller::controller::tests::user_intent_releases_follow_and_appending_away_does_not_pull_the_reader ... ok
+test message_scroller::geometry::tests::alignments_use_the_source_signed_edge_margin_and_live_spacer_insets ... ok
+test message_scroller::geometry::tests::anchors_track_element_identity_including_anonymous_rows_and_duplicate_ids ... ok
+test message_scroller::geometry::tests::content_edges_exclude_tail_space_and_do_not_assume_last_child_is_lowest ... ok
+test message_scroller::geometry::tests::invalid_physical_bounds_are_rejected_without_disallowing_signed_positions ... ok
+test message_scroller::geometry::tests::measured_browser_oracle_agrees_for_all_seventy_two_states ... ok
+test message_scroller::geometry::tests::nearest_is_a_no_op_for_an_already_visible_row_even_with_a_margin ... ok
+test message_scroller::geometry::tests::thresholds_are_strict_and_scroll_targets_preserve_fractional_positions ... ok
+test message_scroller::geometry::tests::visibility_uses_the_reading_line_but_prepend_uses_the_whole_viewport ... ok
+test message_scroller::native_tests::a_failed_content_candidate_does_not_replace_the_committed_content_reference ... ok
+test message_scroller::native_tests::a_failed_dynamic_candidate_does_not_erase_an_already_committed_message_registration ... ok
+test message_scroller::native_tests::a_later_failed_content_batch_keeps_an_earlier_adopted_content_reference ... ok
+test message_scroller::native_tests::a_nested_newer_publication_keeps_its_visibility_snapshot_and_last_unsubscribe_clears_it ... ok
+test message_scroller::native_tests::adopted_dynamic_content_and_items_commit_their_refs_on_eligible_native_frames ... ok
+test message_scroller::native_tests::generated_tail_stays_after_caller_rows_and_the_native_content_is_a_log ... ok
+test message_scroller::native_tests::provider_and_part_handles_reject_foreign_windows_and_actual_owner_retirement ... ok
+test message_scroller::native_tests::provider_publication_allows_a_subscriber_to_reconfigure_without_a_refcell_panic ... ok
+test message_scroller::native_tests::reapplying_or_unmounting_an_old_content_part_keeps_the_newer_content_reference ... ok
+test message_scroller::native_tests::root_pending_attribute_tracks_the_same_initial_scroll_state_as_the_viewport ... ok
+test message_scroller::native_tests::unchanged_item_configuration_does_not_steal_a_duplicate_id_from_a_later_registration ... ok
+test message_scroller::viewport::fade::tests::fade_uses_the_browser_scroll_linked_curve_and_both_size_limits ... ok
+test message_scroller::viewport::fade::tests::short_overflow_starts_inside_the_fixed_reveal_range ... ok
+test message_scroller::viewport::tests::commands_use_actual_native_message_geometry_and_repeated_scene_updates_are_stable ... ok
+test message_scroller::viewport::tests::horizontal_gutter_and_thumb_can_exist_without_vertical_overflow ... ok
+test message_scroller::viewport::tests::horizontal_overflow_reserves_a_bottom_gutter_without_resetting_vertical_position ... ok
+test message_scroller::viewport::tests::initial_end_position_uses_real_native_overflow_in_the_first_settled_frame ... ok
+test message_scroller::viewport::tests::late_visibility_observers_and_reading_line_changes_wait_for_a_native_frame ... ok
+test message_scroller::viewport::tests::native_command_resolution_measures_nested_targets_without_remeasuring_direct_rows ... ok
+test message_scroller::viewport::tests::native_stream_growth_and_new_anchor_wait_for_actual_tail_layout_before_clamping ... ok
+test message_scroller::viewport::tests::prepending_native_rows_preserves_the_reading_position_and_append_does_not_follow_by_default ... ok
+test message_scroller::viewport::tests::reapplying_the_same_provider_accepts_a_new_live_theme_without_discarding_scroll_history ... ok
+test message_scroller::viewport::tests::rtl_preserves_signed_scroll_on_resize_and_moves_both_rails_with_the_client_clip ... ok
+test message_scroller::viewport::tests::scrollbar_is_inside_the_reserved_trailing_gutter_after_native_scene_projection ... ok
+test message_scroller::viewport::tests::smooth_commands_obey_instant_policy_and_a_policy_change_finishes_an_inflight_motion ... ok
+test message_scroller::viewport::tests::switching_providers_hides_stale_content_until_the_new_opening_is_presented ... ok
+test message_scroller::viewport::tests::visibility_includes_zero_area_contact_but_not_a_one_pixel_gap ... ok
+test message_scroller::viewport::tests::visibility_tracks_the_client_inline_edges_and_horizontal_only_input_in_both_directions ... ok
+test message_scroller::viewport::tests::zero_position_opening_and_resize_project_new_rail_metrics_without_a_scroll_event ... ok
+test motion::tests::color_interpolation_is_premultiplied_oklab_and_preserves_endpoints ... ok
+test motion::tests::colors_match_the_actual_pinned_breadcrumb_browser_transition_curves ... ok
+test motion::tests::native_motion_uses_authored_css_retargets_displayed_paint_and_reuses_its_owner_slot ... ok
+test motion::tests::native_owner_removal_cancels_running_motion_and_detaches_reactive_retargets ... ok
+test motion::tests::reactive_instant_mode_and_retirement_cancel_pending_motion ... ok
+test motion::tests::retargeting_starts_from_current_paint_and_shortens_a_reversal ... ok
+test motion::tests::timing_curve_matches_css_and_is_monotonic ... ok
+test native_select::model::availability_tests::accessibility_commit_rechecks_live_availability_before_collection_layout ... ok
+test native_select::model::availability_tests::live_arrow_navigation_matches_browser_after_disabled_hidden_and_group_changes ... ok
+test native_select::model::availability_tests::live_multiple_range_selection_matches_browser_before_and_after_layout ... ok
+test native_select::model::availability_tests::native_typeahead_matches_hidden_options_but_skips_disabled_options_and_groups ... ok
+test native_select::model::availability_tests::pointer_commit_rejects_options_disabled_or_hidden_after_the_last_layout ... ok
+test native_select::model::navigation::tests::an_expired_owner_search_allows_space_to_open_the_popup_again ... ok
+test native_select::model::notifications::tests::listbox_history_is_armed_by_user_selection_not_by_focus_and_cleared_on_blur ... ok
+test native_select::model::notifications::tests::restoring_last_notified_selection_after_a_dom_setter_does_not_dispatch_again ... ok
+test native_select::model::popup_tests::popup_notification_failure_closes_before_handlers_and_restores_controlled_selection ... ok
+test native_select::model::popup_tests::popup_preview_and_commit_follow_actual_official_browser_transactions ... ok
+test native_select::model::popup_tests::retiring_an_option_retires_its_paint_but_popup_payload_keeps_the_native_list_index ... ok
+test native_select::model::tests::html_notifications_cannot_leave_controlled_or_uncontrolled_state_half_published_after_error ... ok
+test native_select::model::tests::native_keyboard_navigation_uses_selectedness_for_single_and_cursor_for_multiple ... ok
+test native_select::model::tests::option_reconfiguration_preserves_identity_but_retires_old_inputs_and_activations ... ok
+test native_select::model::tests::retired_option_cannot_commit_from_an_input_callback_copied_before_removal ... ok
+test native_select::model::tests::root_and_options_reject_cross_window_contexts ... ok
+test native_select::root::layout_tests::zero_height_measurement_keeps_intrinsic_width_live_when_an_option_label_changes ... ok
+test native_select::root::popup_tests::popup_rows_use_browser_target_sizes_without_remounting_listbox_options ... ok
+test native_select::root::scroll_tests::actual_listbox_rows_follow_browser_keyboard_and_property_reveal ... ok
+test native_select::root::scroll_tests::closing_or_disabling_a_list_rejects_scroll_before_another_layout ... ok
+test native_select::root::scroll_tests::retention::scrolling_preserves_prepared_glyphs_and_rejects_invalid_or_retired_updates ... ok
+test native_select::root::uia_tests::accessibility_selection_updates_popup_focus_but_keeps_an_existing_keyboard_preview ... ok
+test native_select::root::uia_tests::frozen_controlled_accessibility_choice_keeps_the_restored_popup_focus ... ok
+test native_select::root::uia_tests::multiple_owner_exposes_its_keyboard_cursor_without_an_extra_focus_target ... ok
+test native_select::root::uia_tests::native_select_expansion_is_actionable_only_for_enabled_single_select ... ok
+test native_select::root::uia_tests::popup_active_descendant_belongs_to_the_actual_input_owner ... ok
+test native_select::selection::tests::duplicate_values_keep_option_identity_and_required_empty_is_a_structural_placeholder ... ok
+test native_select::selection::tests::html_text_collapses_only_its_five_space_characters ... ok
+test native_select::selection::tests::native_html_api_and_form_entries_match_the_actual_browser_sequences ... ok
+test navigation_menu::indicator::tests::indicator_corner_declarations_and_live_geometry_match_the_official_browser ... ok
+test navigation_menu::indicator::tests::indicator_default_clip_is_live_and_remains_owned_by_the_caller ... ok
+test navigation_menu::indicator::tests::indicator_keeps_the_official_two_layer_shadow_stack ... ok
+test navigation_menu::indicator::tests::indicator_relative_offset_tracks_height_edits_without_rebuilding_children ... ok
+test navigation_menu::indicator::tests::indicator_theme_rebinding_keeps_live_corners_without_recreating_the_arrow ... ok
+test number_format::format::notation_tests::a_currency_name_prefix_does_not_move_the_numeric_sign_in_front_of_the_name ... ok
+test number_format::format::notation_tests::notation_options_match_the_independent_decimal_and_cldr_matrix ... ok
+test number_format::format::notation_tests::notation_oracles_and_official_patterns_keep_their_provenance ... ok
+test number_format::format::tests::currency_options_match_independent_decimal_and_cldr_data ... ok
+test number_format::format::tests::currency_oracles_and_official_data_keep_their_frozen_provenance ... ok
+test number_format::format::tests::explicit_number_options_match_independent_standard_and_official_cldr_values ... ok
+test number_format::format::tests::explicit_number_options_oracle_keeps_the_official_helper_and_capture_pinned ... ok
+test number_format::format::unit_tests::unit_options_match_the_independent_cldr_and_decimal_matrix ... ok
+test number_format::format::unit_tests::unit_oracles_and_plural_data_keep_their_frozen_provenance ... ok
+test number_format::locale::tests::all_preferences_are_validated_before_any_prefix_is_selected ... ok
+test number_format::locale::tests::an_available_variant_is_selected_before_truncating_any_subtags ... ok
+test number_format::locale::tests::default_content_and_scriptless_aliases_remain_available_before_prefix_truncation ... ok
+test number_format::locale::tests::locale_matching_and_decimal_values_match_the_independent_full_catalog_matrix ... ok
+test number_format::locale::tests::locale_matching_oracles_and_the_target_policy_keep_their_frozen_provenance ... ok
+test number_format::locale::tests::locale_negotiation_precedes_numeric_data_loading_and_numbering_system_resolution ... ok
+test number_format::locale::tests::matched_prefix_preserves_unicode_options_without_mutating_authored_requests ... ok
+test number_format::locale::tests::undefined_language_and_an_empty_list_defer_to_the_runtime_default ... ok
+test number_format::locale::tests::unsupported_script_resolves_to_the_available_prefix_before_the_next_preference ... ok
+test number_format::notation::tests::compact_symbol_patterns_and_fallback_keep_their_respective_accounting_rules ... ok
+test number_format::notation::tests::compact_uses_authored_locale_multipliers_and_explicit_positive_word_forms ... ok
+test number_format::notation::tests::exponent_digits_and_symbols_follow_the_accepted_numbering_system ... ok
+test number_format::notation::tests::omitted_compact_grouping_and_explicit_auto_are_distinct ... ok
+test number_format::notation::tests::scientific_and_engineering_use_exact_carries_and_floor_negative_exponents ... ok
+test number_format::percent::tests::default_percent_keeps_affix_signs_grouping_and_nonfinite_values ... ok
+test number_format::percent::tests::default_percent_matches_every_independent_official_cldr_expectation ... ok
+test number_format::percent::tests::default_percent_matches_the_unmodified_official_helper ... ok
+test number_format::percent::tests::percent_oracles_and_generated_policies_keep_their_pinned_inputs ... ok
+test number_format::plurals::tests::long_visible_zeros_and_low_fraction_moduli_are_not_clipped ... ok
+test number_format::plurals::tests::tiny_nonzero_fractions_keep_their_visible_plural_operands ... ok
+test number_format::tests::decimal_defaults_preserve_local_digits_grouping_rounding_and_signed_zero ... ok
+test number_format::tests::default_decimal_matches_the_unmodified_official_helper_locale_matrix ... ok
+test number_format::tests::default_decimal_uses_actual_intl_nonfinite_text ... ok
+test number_format::tests::javascript_exponent_spellings_preserve_large_and_subnormal_finite_inputs ... ok
+test number_format::tests::locale_lists_validate_every_tag_and_try_the_next_supported_language ... ok
+test number_format::tests::native_locale_defaults_match_independent_official_cldr_49_patterns ... ok
+test number_format::tests::well_formed_unregistered_long_language_subtags_fall_back_after_validation ... ok
+test number_format::unit::tests::all_resolved_locales_have_every_sanctioned_unit_and_width ... ok
+test number_format::unit::tests::sanctioned_simple_units_and_exactly_one_sanctioned_pair_are_validated ... ok
+test number_format::unit::tests::special_values_and_negative_zero_keep_numeric_policy_without_fake_plural_operands ... ok
+test number_format::unit::tests::unit_percent_does_not_apply_percent_scaling_and_never_converts_units ... ok
+test number_format::unit::tests::visible_rounded_digits_choose_plural_and_omitted_numeric_slots_omit_sign ... ok
+test owner::tests::foreign_widget_cannot_create_a_local_owner_lease_with_a_reused_id ... ok
+test owner::tests::native_retirement_rejects_reused_foreign_ids_before_registering_an_action ... ok
+test owner::tests::native_retirement_runs_once_on_removal_and_on_whole_window_destruction ... ok
+test part_index::tests::attribute_changes_invalidate_only_families_that_read_attributes ... ok
+test part_index::tests::dropping_a_part_releases_owned_resources_even_while_its_primitive_is_alive ... ok
+test part_index::tests::event_time_queries_preserve_depth_first_order_and_see_reparenting_before_prepare ... ok
+test part_index::tests::membership_is_window_local_and_retired_parts_stop_publishing_even_when_retained ... ok
+test part_index::tests::render_null_ancestors_invalidate_membership_even_without_attribute_selectors ... ok
+test part_index::tests::retiring_an_old_registration_cannot_erase_the_new_alias_of_the_same_element ... ok
+test part_index::tests::stable_frames_and_geometry_changes_reuse_facts_and_only_structure_or_changed_scope_invalidates ... ok
+test popup_parts::tests::hidden_media_counts_through_wrappers_and_reparenting_removal_resets_all_dependent_facts ... ok
+test popup_parts::tests::nested_popup_is_a_physical_selector_boundary_for_groups_and_media ... ok
+test popup_parts::tests::ungrouped_parts_follow_their_own_viewport_without_inventing_a_content_size ... ok
+test progress::part::tests::every_native_part_publishes_source_slots_and_only_status_changes_republish_attributes ... ok
+test prose::inline::body::scroll_tests::a_larger_explicit_viewport_clears_old_scroll_without_reshaping ... ok
+test prose::inline::body::scroll_tests::focus_reveal_tracks_native_origin_and_does_not_let_a_stale_blur_clear_the_new_owner ... ok
+test prose::inline::body::scroll_tests::focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs ... ok
+test prose::inline::body::scroll_tests::programmatic_focus_without_a_keyboard_affordance_reveals_the_same_prepared_source ... ok
+test prose::inline::body::scroll_tests::reveal_follows_the_viewport_axis_through_rotated_content_and_settles_without_drift ... ok
+test prose::inline::body::tests::item_description_inherits_its_source_leading_at_a_larger_inline_font ... ok
+test prose::inline::body::tests::item_description_uses_its_direct_link_recipe_and_preserves_nested_anchor_structure ... ok
+test prose::inline::body::tests::item_title_root_font_size_keeps_the_sources_unitless_snug_leading ... ok
+test prose::inline::body::tests::marker_content_links_have_direct_ancestry_without_item_hover_color_or_offset ... ok
+test prose::inline::body::tests::native_button_policy_keeps_local_caption_text_out_of_the_pointer_focus_path ... ok
+test prose::inline::body::tests::paint_state_and_presentation_motion_reuse_glyphs_and_project_native_link_bounds_once ... ok
+test prose::inline::body::tests::placeholder_text_keeps_the_selection_cursor_without_becoming_a_tab_stop ... ok
+test prose::inline::body::tests::wrapped_links_own_native_semantics_but_do_not_capture_the_gaps_between_fragments ... ok
+test prose::inline::content::tests::collapse_crosses_styles_and_anchor_edges_without_losing_unicode_or_source_identity ... ok
+test prose::inline::content::tests::hard_breaks_drop_adjacent_collapsible_spaces_but_keep_empty_lines_and_terminal_struts ... ok
+test prose::inline::content::tests::nested_groups_keep_anchor_depth_but_nested_anchors_and_duplicate_ids_are_rejected ... ok
+test prose::inline::tests::dropping_an_item_description_retires_its_context_even_while_the_native_node_remains ... ok
+test prose::inline::tests::empty_paragraphs_have_no_strut_but_a_break_keeps_one_native_line ... ok
+test prose::inline::tests::public_inline_configuration_commits_one_paragraph_and_preserves_it_on_validation_failure ... ok
+test prose::link::tests::a_failed_configuration_preserves_the_current_route_and_callback_resources ... ok
+test prose::link::tests::a_text_link_inherits_metrics_and_resolves_only_real_prose_ancestry ... ok
+test prose::link::tests::accordion::panel_descendants_automatically_apply_non_last_paragraph_spacing ... ok
+test prose::link::tests::accordion::panel_descendants_automatically_style_nested_links_without_an_explicit_context ... ok
+test prose::link::tests::alert_title_styles_a_nested_text_link_without_an_explicit_prose_context ... ok
+test prose::link::tests::destinations_and_placeholders_reconfigure_the_same_native_node_without_stale_capabilities ... ok
+test prose::link::tests::empty_description::a_direct_scope_that_does_not_match_keeps_applicable_outer_descendant_rules ... ok
+test prose::link::tests::empty_description::description_reconfiguration_keeps_its_scope_and_leaving_the_owner_releases_decoration ... ok
+test prose::link::tests::empty_description::dynamically_inserted_links_discover_the_description_rule_after_commit ... ok
+test prose::link::tests::empty_description::empty_description_styles_direct_links_without_manual_context_and_keeps_nested_links_plain ... ok
+test prose::link::tests::links_and_placeholders_publish_their_visible_text_as_native_accessible_content ... ok
+test prose::link::tests::replacing_prose_context_clears_styles_and_removed_links_reject_reconfiguration ... ok
+test prose::link::tests::retained_widgets_do_not_keep_application_navigation_callbacks_after_window_close ... ok
+test prose::tests::foreign_windows_and_retired_sources_are_rejected_before_reconfiguration ... ok
+test prose::tests::late_dynamic_siblings_change_spacing_without_replacing_the_paragraph ... ok
+test prose::tests::paragraph_styles_apply_only_inside_the_given_ancestor_and_inline_margin_wins ... ok
+test prose::tests::replacing_an_automatic_rule_without_reparenting_releases_only_its_own_scope ... ok
+test prose::tests::retained_source_objects_do_not_keep_a_closed_window_context_alive ... ok
+test prose::tests::source_nonlast_spacing_follows_real_siblings_including_hidden_and_ordinary_nodes ... ok
+test prose::text_node::tests::collapsed_literal_whitespace_retires_the_anonymous_flex_item ... ok
+test questionnaire::model::tests::actual_order_drives_runtime_shortcuts_and_removal_repairs_progress ... ok
+test questionnaire::model::tests::controlled_step_proposals_and_choices_keep_owner_authority ... ok
+test questionnaire::model::tests::next_validates_and_explicit_skip_drops_only_the_selected_entries ... ok
+test questionnaire::model::tests::single_answer_draft_survives_deselection_and_constraints_focus_only_selected_input ... ok
+test radio_group::item::tests::circle_dot_and_pseudo_target_use_the_border_box_without_a_one_pixel_bias ... ok
+test radio_group::model::tests::retired_groups_release_domain_values_and_change_callbacks_even_when_context_is_retained ... ok
+test radio_group::state::tests::typed_proposals_preserve_cancel_errors_reentrant_publications_and_controlled_values ... ok
+test resizable::tests::a_hidden_group_defers_absolute_defaults_until_measurement ... ok
+test resizable::tests::collapse_threshold_and_keyboard_jump_are_independent_of_pointer_history ... ok
+test resizable::tests::collapsed_middle_panel_gives_overlapping_hit_targets_to_the_trailing_separator ... ok
+test resizable::tests::constrained_resize_propagates_outward_in_both_directions_and_keeps_total ... ok
+test resizable::tests::imperative_layout_validation_and_reentrant_callback_never_commit_the_older_layout ... ok
+test resizable::tests::imperative_panel_resize_and_collapse_restore_remain_native_and_preserve_contents ... ok
+test resizable::tests::implicit_edges_respect_static_content_and_hit_expansion_is_separate_from_layout ... ok
+test resizable::tests::native_panel_body_retains_block_flow_under_the_outer_flex_weight ... ok
+test resizable::tests::native_resize_publishes_constrained_range_and_keeps_splitter_identity_on_axis_change ... ok
+test resizable::tests::relative_lengths_resolve_on_their_own_axes_and_validate_extreme_inputs ... ok
+test resizable::tests::removing_dynamic_panel_retires_the_ref_even_when_the_group_is_retained ... ok
+test retained_collection::tests::dropping_while_a_candidate_is_queued_cleans_its_rows_and_keeps_the_host_suffix ... ok
+test retained_collection::tests::equality_can_publish_a_newer_source_without_borrows_or_stale_rows ... ok
+test retained_collection::tests::native_rows_reorder_without_remounting_and_foreign_suffix_stays_last ... ok
+test retained_collection::tests::newer_publication_during_commit_cannot_be_overwritten_by_remaining_old_row_updates ... ok
+test retained_collection::tests::rejected_candidates_keep_the_previous_rows_and_values_and_do_not_retry_forever ... ok
+test retained_collection::tests::repeated_values_preserve_each_occurrence_and_emptying_removes_all_owned_rows ... ok
+test scoped::tests::a_foreign_provider_owner_is_rejected_even_when_its_numeric_id_exists_locally ... ok
+test scoped::tests::a_foreign_reading_owner_cannot_seed_a_local_context_registry ... ok
+test scoped::tests::adding_and_removing_forest_roots_reuses_cleanup_and_releases_memberships ... ok
+test scoped::tests::alias_priority_and_retirement_are_scoped_to_the_real_owner_window ... ok
+test scoped::tests::ancestor_queries_skip_their_own_container_and_follow_reparenting ... ok
+test scoped::tests::physical_scopes_invalidate_on_portal_lease_changes_without_rebuilding_the_tree ... ok
+test scoped::tests::recreated_context_handles_reuse_the_native_owner_cleanup_registration ... ok
+test scoped::tests::removing_only_a_context_consumer_leaves_other_ancestry_resolution_for_preparation ... ok
+test scoped::tests::typed_contexts_share_topology_without_sharing_values_or_rebuilding_descendants ... ok
+test scroll_area::activity::tests::axes_expire_independently_and_repeated_motion_restarts_only_that_axis ... ok
+test scroll_area::activity::tests::programmatic_motion_stays_silent_until_a_viewport_interaction ... ok
+test scroll_area::activity::tests::synchronous_activity_observers_can_cancel_without_reserving_a_stale_frame ... ok
+test scroll_area::activity::tests::viewport_input_remains_user_driven_until_one_hundred_ms_without_scroll_events ... ok
+test scroll_area::bar::tests::a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target ... ok
+test scroll_area::bar::tests::a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar ... ok
+test scroll_area::bar::tests::pointer_mapping_uses_the_measured_thumb_when_a_caller_overrides_its_length ... ok
+test scroll_area::bar::tests::rail_wheels_use_only_their_own_axis_and_report_activity_without_viewport_input ... ok
+test scroll_area::bar::tests::the_first_captured_move_scrolls_and_enters_scrolling_state ... ok
+test scroll_area::bar::tests::thin_scrollbar_endpoint_moves_one_step_without_starting_a_thumb_drag ... ok
+test scroll_area::bar::tests::thin_scrollbar_in_a_rtl_ancestor_uses_the_preformatted_viewports_direction ... ok
+test scroll_area::geometry::tests::authored_padding_and_margins_participate_in_size_and_pointer_mapping ... ok
+test scroll_area::geometry::tests::horizontal_corner_uses_the_smaller_of_rail_span_and_padded_viewport ... ok
+test scroll_area::geometry::tests::kept_mounted_track_without_overflow_has_the_source_minimum_thumb ... ok
+test scroll_area::geometry::tests::rtl_changes_raw_click_direction_and_the_viewport_owns_final_clamping ... ok
+test scroll_area::geometry::tests::source_thumb_ratio_padding_and_minimum_are_not_integer_quantized ... ok
+test scroll_area::geometry::tests::source_track_click_uses_both_padding_edges_and_the_dom_offset_height ... ok
+test scroll_area::model::tests::metrics_clamp_both_axes_atomically ... ok
+test scroll_area::model::tests::overflow_distances_keep_both_boundaries_and_empty_regions_have_no_range ... ok
+test scroll_area::model::tests::source_negative_overflow_threshold_is_clamped_to_zero ... ok
+test scroll_area::rails::tests::axis_switch_overflow_and_retirement_do_not_leave_stale_corner_dimensions ... ok
+test scroll_area::rails::tests::last_attached_axis_ref_controls_corner_and_detach_has_no_invented_fallback ... ok
+test scroll_area::tests::a_stable_attribute_frame_does_not_republish_the_same_facts ... ok
+test scroll_area::tests::an_unmounted_bar_hides_all_alias_attributes_but_keep_mounted_preserves_them ... ok
+test scroll_area::tests::caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_overflow_flags ... ok
+test scroll_area::tests::native_attributes_match_the_pinned_official_browser_before_and_during_user_motion ... ok
+test scroll_area::tests::official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundaries ... ok
+test select::arrows::tests::scrolling_respects_a_custom_arrows_resolved_height ... ok
+test select::content::layout::rows::tests::row_offsets_and_height_do_not_inherit_popup_zoom_or_scrolling ... ok
+test select::content::paint::tests::both_animation_phases_match_actual_official_easing_opacity_and_transformed_boxes ... ok
+test select::content::tests::a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit ... ok
+test select::content::tests::a_truly_empty_popup_finishes_layout_and_does_not_reinitialize_on_refill ... ok
+test select::content::tests::dynamic::a_membership_count_change_releases_height_without_realigning_selected_text ... ok
+test select::content::tests::dynamic::redistributing_heights_with_the_same_total_updates_rows_and_keyboard_reveal ... ok
+test select::content::tests::dynamic::reordering_without_changing_total_height_refreshes_stable_row_identity_and_offsets ... ok
+test select::gesture::tests::actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy ... ok
+test select::gesture::tests::regular_item_click_is_immediate_once_and_cancellation_never_commits ... ok
+test select::gesture::tests::signed_item_only_movement_latches_until_close_and_never_unlocks_selected_items ... ok
+test select::gesture::tests::the_guard_expires_at_400ms_and_canceled_or_foreign_releases_do_not_activate ... ok
+test select::gesture::tests::the_two_pixel_boundary_is_inclusive_on_all_edges ... ok
+test select::model::tests::a_vetoed_or_controlled_single_value_still_proposes_close_but_multiple_stays_open ... ok
+test select::model::tests::an_empty_custom_display_label_is_not_an_empty_submitted_single_value ... ok
+test select::model::tests::an_externally_retained_trigger_view_is_disabled_when_its_root_window_retires ... ok
+test select::model::tests::an_open_collection_resolves_initial_highlight_when_lazy_items_arrive ... ok
+test select::model::tests::arrows_include_disabled_items_typeahead_skips_them_and_closed_multiple_does_nothing ... ok
+test select::model::tests::changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointer_transaction ... ok
+test select::model::tests::closed_home_end_are_inert_and_arrow_up_enters_the_last_item_without_a_selection ... ok
+test select::model::tests::explicit_label_formatters_override_item_labels_and_empty_serialized_single_values_use_placeholder ... ok
+test select::model::tests::explicit_open_publications_and_canceled_replacements_own_the_outcome ... ok
+test select::model::tests::focus::changing_the_selected_items_registered_index_retargets_open_focus_and_reveal ... ok
+test select::model::tests::focus::focus_closed_retained_content_withdraws_alignment_before_the_next_trigger_press ... ok
+test select::model::tests::focus::focus_only_the_open_highlighted_item_joins_the_tab_order_including_disabled_navigation ... ok
+test select::model::tests::focus::focus_opening_starts_a_new_search_before_space_or_the_next_character ... ok
+test select::model::tests::focus::focus_origin_drives_reverse_portal_exit_without_changing_scripted_or_modality_only_focus ... ok
+test select::model::tests::focus::focus_retirement_during_a_reverse_exit_suppresses_followup_callbacks_and_mount_requests ... ok
+test select::model::tests::focus::focus_reverse_exit_preserves_controlled_open_and_independent_cancellation ... ok
+test select::model::tests::focus::keyboard_navigation_reveals_even_when_the_dom_focus_owner_would_not_change ... ok
+test select::model::tests::focus::registered_index_survives_configuration_and_closed_value_changes ... ok
+test select::model::tests::focus::reveal_requests_are_one_shot_and_retire_with_focus_close_and_configuration ... ok
+test select::model::tests::focus::unrelated_reorders_and_closed_index_changes_do_not_steal_focus ... ok
+test select::model::tests::geometry::a_rejected_trigger_cannot_steal_committed_trigger_or_pointer_ownership ... ok
+test select::model::tests::geometry::a_rejected_value_cannot_clear_the_committed_values_measured_geometry ... ok
+test select::model::tests::real_option_row_heights_match_the_frozen_official_style_matrix ... ok
+test select::model::tests::reconcile::a_missing_controlled_selection_keeps_its_registered_numeric_slot_for_opening ... ok
+test select::model::tests::reconcile::an_equal_size_replacement_does_not_propose_value_maintenance ... ok
+test select::model::tests::reconcile::callback_reconfiguration_keeps_the_original_fallback_and_explicit_publications_win ... ok
+test select::model::tests::reconcile::controlled_and_canceled_reconciliation_propose_once_per_size_change_without_forcing_values ... ok
+test select::model::tests::reconcile::custom_comparison_falls_back_to_the_owned_initial_value_not_the_registered_object ... ok
+test select::model::tests::reconcile::disabled_and_readonly_roots_still_reconcile_removed_values ... ok
+test select::model::tests::reconcile::forced_open_disabled_and_readonly_items_never_commit_or_close ... ok
+test select::model::tests::reconcile::multiple_reconciliation_filters_missing_values_and_clears_the_last_values ... ok
+test select::model::tests::reconcile::reconfiguring_a_retained_item_value_republishes_its_selected_registration ... ok
+test select::model::tests::reconcile::removing_current_single_value_proposes_the_roots_initial_value_then_null ... ok
+test select::model::tests::reconcile::replacing_comparison_or_selection_mode_reruns_the_item_registration_effects ... ok
+test select::model::tests::reconcile::retirement_in_value_maintenance_does_not_commit_or_republish_parts ... ok
+test select::model::tests::reconcile::the_active_numeric_slot_survives_an_empty_collection_without_requesting_new_focus ... ok
+test select::model::tests::reconcile::unavailable_trigger_input_cannot_close_a_forced_open_root_but_dismissal_still_can ... ok
+test select::model::tests::stable_preparation_reuses_collection_readings_instead_of_reshaping_values_every_frame ... ok
+test select::model::tests::window_and_member_leases_release_values_and_never_remove_a_replacement_registration ... ok
+test select::model::typing::tests::double_letter_labels_and_disabled_labels_preserve_the_source_rapid_cycle_policy ... ok
+test select::model::typing::tests::empty_labels_do_not_block_rapid_character_cycling ... ok
+test select::model::typing::tests::modifier_shortcuts_never_typeahead_and_space_continues_only_an_active_session ... ok
+test select::model::typing::tests::typeahead_character_length_matches_the_source_utf16_key_contract ... ok
+test select::position::tests::absent_text_rtl_oversize_and_invalid_inputs_have_explicit_geometry ... ok
+test select::position::tests::scroll_growth_preserves_its_anchored_edge_and_stops_at_the_cap ... ok
+test select::position::tests::selected_alignment_and_collision_fallback_match_actual_pinned_browser_geometry ... ok
+test select::scroll::tests::arrow_targets_match_all_captured_official_up_and_down_steps ... ok
+test select::scroll::tests::arrow_visibility_uses_one_pixel_edge_tolerance_without_rounding_the_offset ... ok
+test select::scroll::tests::arrows_advance_one_real_row_including_nonuniform_heights_and_clamp_at_edges ... ok
+test select::scroll::tests::fractional_scroll_consumption_and_retired_context_are_not_rounded_or_retained ... ok
+test select::scroll::tests::natural_height_popup_scrolls_without_list_arrows_or_positioner_growth ... ok
+test select::scroll::tests::nearest_reveal_preserves_visible_and_oversized_spanning_rows ... ok
+test select::scroll::tests::normal_popup_overflow_does_not_expose_the_unscrollable_list_arrows ... ok
+test select::scroll::tests::reveal_uses_stable_item_identity_and_unscrolled_rows_across_successive_scrolls ... ok
+test select::skin::tests::radius_caps_follow_actual_official_computed_styles ... ok
+test select::state::tests::controlled_cancel_error_disable_and_retirement_do_not_default_commit ... ok
+test select::state::tests::custom_display_labels_do_not_replace_default_submitted_values ... ok
+test select::state::tests::explicit_reentrant_publications_including_equal_values_supersede_the_proposal ... ok
+test select::state::tests::objects_have_independent_display_submission_and_native_typed_equality ... ok
+test select::state::tests::typed_single_and_multiple_values_preserve_order_and_custom_equality ... ok
+test select::trigger::tests::a_hidden_trigger_withdraws_its_last_world_geometry ... ok
+test select::trigger::tests::custom_color_style_tracks_extra_state_theme_and_visual_states_without_relayout ... ok
+test select::trigger::tests::customized_trigger_parts_keep_the_chevron_centered_and_anchor_intact ... ok
+test separator::tests::authored_render_root_preserves_content_and_authored_semantics_without_a_wrapper ... ok
+test separator::tests::default_source_metadata_is_on_the_actual_native_root ... ok
+test separator::tests::dropping_a_separator_does_not_invalidate_another_native_root ... ok
+test separator::tests::live_marker_override_removal_and_restoration_settle_in_the_same_frame ... ok
+test separator::tests::source_replacement_and_retirement_preserve_authored_style_and_accessible_orientation ... ok
+test sidebar::tests::an_inline_sidebar_respects_a_definite_host_height_with_tall_scroll_content ... ok
+test sidebar::tests::fixed_sidebar_and_rail_only_claim_their_real_pointer_targets ... ok
+test sidebar::tests::inline_branch_does_not_disclose_or_remount_and_width_validation_is_atomic ... ok
+test sidebar::tests::provider_separates_controlled_desktop_proposals_from_mobile_updates ... ok
+test sidebar::tests::responsive_branch_mounts_once_and_restores_its_own_open_state ... ok
+test sidebar::tests::use_sidebar_resolves_nearest_logical_provider_and_rejects_an_unscoped_widget ... ok
+test skeleton::tests::loading_slot_markers_belong_to_the_actual_roots_and_allow_authored_overrides ... ok
+test skeleton::tests::pulse_has_the_css_extrema_and_each_half_has_its_own_timing_function ... ok
+test slider::form::range::tests::range_submission_matches_2052_independent_browser_projections ... ok
+test slider::math::tests::all_official_collision_modes_preserve_current_and_press_baseline_semantics ... ok
+test slider::math::tests::clamp_preserves_javascript_nan_propagation_and_infinite_intermediates ... ok
+test slider::math::tests::keyboard_direction_distance_and_off_grid_values_have_native_error_boundaries ... ok
+test slider::math::tests::keyboard_increment_precision_uses_the_rounded_current_value ... ok
+test slider::math::tests::keyboard_intermediate_overflow_still_clamps_to_the_finite_domain ... ok
+test slider::math::tests::official_decimal_and_step_rounding_match_exact_ieee_results ... ok
+test slider::math::tests::official_input_projection_and_distance_veto_are_distinct_from_pointer_collisions ... ok
+test slider::math::tests::oracle_json_numbers_keep_the_authored_f64_bit_pattern ... ok
+test slider::math::tests::source_hashes_are_checked_for_the_numeric_oracle ... ok
+test slider::math::tests::source_keyboard_increment_helper_matches_before_native_input_projection ... ok
+test slider::model::tests::absent_default_uses_first_configured_min_and_scalar_keeps_two_physical_thumbs ... ok
+test slider::model::tests::canceled_swap_does_not_leak_index_or_replace_the_last_accepted_proposal ... ok
+test slider::model::tests::controlled_rejection_still_commits_the_last_accepted_pointer_proposal ... ok
+test slider::model::tests::direct_controlled_publications_refresh_snapshot_number_identity ... ok
+test slider::model::tests::disabling_in_change_cancels_capture_but_does_not_veto_the_accepted_value ... ok
+test slider::model::tests::explicit_interaction_cancel_retires_capture_without_committing_or_replacing_value ... ok
+test slider::model::tests::foreign_window_and_retained_context_cannot_reconfigure_a_retired_owner ... ok
+test slider::model::tests::host_publications_retain_signed_zero_without_emitting_numeric_change_callbacks ... ok
+test slider::model::tests::keyboard_cancel_errors_and_canceled_capture_never_commit ... ok
+test slider::model::tests::native_controller_matches_all_frozen_browser_keyboard_phases_and_callback_order ... ok
+test slider::model::tests::one_element_array_pointer_proposal_is_scalar_but_default_template_stays_one_thumb ... ok
+test slider::model::tests::overlapping_maxima_rewind_only_a_direct_thumb_press_not_a_track_tie ... ok
+test slider::model::tests::raw_arrays_stay_unclamped_empty_arrays_have_no_parts_and_invalid_updates_are_errors ... ok
+test slider::model::tests::rejected_candidates_cannot_replace_a_committed_slider_configuration ... ok
+test slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path ... ok
+test slider::native::pointer::buttons::tests::deferred_outside_blur_requests_a_real_frame_without_a_screenshot_or_value_change ... ok
+test slider::native::pointer::tests::reconfiguration_reuses_the_owner_scoped_pointer_observer ... ok
+test slider::native::tests::controlled_shape_edits_retain_surviving_thumb_identity_and_idle_frames_do_not_rebuild ... ok
+test slider::native::tests::field::root_preserves_the_official_group_role_for_all_field_scenarios ... ok
+test slider::native::tests::identity::live_value_identity_matches_84_source_states_after_resize_and_signed_zero_publications ... ok
+test slider::native::tests::lifecycle::dynamically_added_thumb_lifetimes_match_176_official_resize_states ... ok
+test slider::native::tests::native_initial_parts_match_all_100_official_scene_boxes_without_clamping_array_values ... ok
+test slider::native::tests::paint::expanded_targets_follow_live_style_and_inherited_clipping ... ok
+test slider::native::tests::paint::focus_layers_change_hit_order_without_reordering_semantics_layout_or_identity ... ok
+test slider::native::tests::paint::nova_expanded_thumb_target_keeps_original_pointer_coordinates_and_semantic_box ... ok
+test slider::native::tests::projection::retained_projection_matches_140_source_states_across_resize_shape_orientation_and_zero_sizes ... ok
+test slider::native::tests::projection::source_oracles_keep_their_official_sources_and_inputs_hash_verified ... ok
+test slider::native::tests::reconfiguration_updates_existing_thumb_skin_without_replacing_its_identity ... ok
+test slider::native::tests::value_publications_preserve_custom_track_geometry ... ok
+test slider::native::thumb::skin::tests::css_shadow_alpha_retains_the_authored_float_precision ... ok
+test slider::native::thumb::tests::physical_press_keeps_only_novas_ring_when_hover_ends_without_inventing_focus_paint ... ok
+test slider::native::thumb::tests::vega_applies_both_official_shadow_sm_layers_and_live_nova_removes_them ... ok
+test slider::value_text::tests::empty_and_absent_formats_are_distinct_and_scalar_thumbs_share_index_zero ... ok
+test slider::value_text::tests::options_validate_only_for_rendered_numeric_inputs ... ok
+test slider::value_text::tests::rejected_options_do_not_publish_partial_text_or_discard_the_valid_formatter ... ok
+test slider::value_text::tests::signed_zero_and_retained_extra_thumbs_follow_the_official_value_index_rule ... ok
+test sonner::model::tests::a_public_state_watcher_can_publish_during_manager_reconfiguration ... ok
+test sonner::model::tests::a_stale_promise_never_replaces_a_new_notice_with_the_same_id ... ok
+test sonner::model::tests::collapsed_and_expanded_positions_keep_hidden_rows_for_promotion ... ok
+test sonner::model::tests::named_stacks_retain_identity_on_update_and_reject_stale_close ... ok
+test sonner::model::tests::pause_resumes_remaining_time_and_callbacks_fire_once_per_notice ... ok
+test sonner::row::gesture::tests::locks_the_first_axis_and_dampens_opposite_direction ... ok
+test sonner::row::tests::percent_custom_root_fills_the_notice_without_a_fixed_pixel_width ... ok
+test sonner::row::tests::scaled_custom_descendants_keep_the_row_width_and_center ... ok
+test source_whitespace::tests::collapses_literal_runs_while_preserving_nonbreaking_and_control_characters ... ok
+test style::tests::button_expanded_invalid_and_destructive_focus_follow_the_official_css ... ok
+test table::layout::tests::every_row_contributes_and_extra_space_keeps_intrinsic_proportions ... ok
+test table::layout::tests::span_constraints_and_zero_intrinsics_are_finite_and_preserve_minima ... ok
+test table::scroll::tests::overflow_clamps_consumption_and_restores_zero_when_content_fits ... ok
+test tabs::list::tests::rebinding_a_list_to_a_new_root_retires_only_the_old_root_context ... ok
+test tabs::list::tests::replacing_list_inputs_keeps_existing_descendant_contexts_live_and_retires_old_sources ... ok
+test tabs::model::tests::an_explicit_initial_selection_is_available_before_paint_bindings_are_created ... ok
+test tabs::model::tests::an_implicit_typed_root_with_no_enabled_members_still_notifies_its_initial_null ... ok
+test tabs::model::tests::native_roving_tab_stops_match_the_browser_when_leaving_returning_or_removing_focus ... ok
+test tabs::model::tests::retiring_the_root_during_an_initial_callback_cancels_the_old_prepare ... ok
+test tabs::model::tests::typed_native_transactions_match_all_144_actual_browser_readings ... ok
+test tabs::trigger::skin::shadow::tests::source_small_shadow_keeps_both_layers_without_expanding_an_absent_shadow ... ok
+test text_field::availability_tests::selection_and_history_availability_follow_real_sources_and_reentrant_undo ... ok
+test text_field::password_tests::editing_and_undo_groups_match_official_plain_and_password_input_sequences ... ok
+test text_field::password_tests::external_reset_clears_preedit_and_history_even_when_the_committed_value_is_already_empty ... ok
+test text_field::password_tests::hidden_copy_and_cut_never_export_or_delete_and_live_masking_keeps_undo ... ok
+test text_field::tests::cancelled_and_failed_changes_restore_the_value_and_selection ... ok
+test text_field::tests::cancelled_undo_preserves_both_history_and_the_current_selection ... ok
+test text_field::tests::composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_borrows ... ok
+test text_field::tests::composition_is_preview_only_until_one_undoable_commit ... ok
+test text_field::tests::empty_preedit_cancels_preview_and_restores_the_original_selection ... ok
+test text_field::tests::native_editing_matches_the_verified_browser_unicode_and_line_insertion_cases ... ok
+test text_field::tests::readonly_disabled_and_retired_surfaces_cannot_mutate ... ok
+test text_field::tests::reentrant_callback_and_source_observer_publications_keep_the_newer_value ... ok
+test text_field::tests::selection_replacement_and_multiline_data_roundtrip_through_history ... ok
+test text_field::tests::submit_callback_can_replace_its_controlled_value_without_borrowing_the_source ... ok
+test text_field::value_tests::accessible_replacement_uses_the_same_value_and_selection_rules ... ok
+test text_field::value_tests::initial_and_external_value_selection_match_official_input_and_textarea ... ok
+test text_field::view::palette_tests::sidebar_background_yields_to_dark_and_disabled_input_recipes ... ok
+test text_field::view::tests::an_insertion_caret_is_visible_only_for_a_collapsed_editable_selection ... ok
+test text_filter::tests::malformed_locale_is_an_error_and_empty_query_still_matches_empty_text ... ok
+test text_filter::tests::native_search_matches_every_recorded_browser_locale_and_fixed_utf16_window ... ok
+test theme::tests::color_mixing_preserves_endpoints_hue_and_alpha ... ok
+test theme::typography::tests::explicit_window_theme_is_live_and_independent_of_local_surface_themes ... ok
+test theme::typography::tests::mono_stack_uses_source_order_not_database_enumeration ... ok
+test theme::typography::tests::unavailable_named_mono_faces_keep_the_real_generic_fallback ... ok
+test toast::store::tests::limit_keeps_retained_rows_and_replacement_does_not_fire_the_old_remove ... ok
+test toast::store::tests::pause_uses_remaining_lifetime_and_update_restarts_only_when_specified ... ok
+test toast::store::tests::promise_loading_is_persistent_and_cannot_overwrite_a_reused_id ... ok
+test toast::store::tests::subscribers_get_the_same_reentrant_order_and_detach_with_the_native_owner ... ok
+test toggle::state::tests::accepted_callback_disability_does_not_retroactively_cancel_the_click ... ok
+test toggle::state::tests::accepts_or_cancels_before_committing_and_keeps_errors_uncommitted ... ok
+test toggle::state::tests::callback_source_publications_supersede_an_inflight_proposal ... ok
+test toggle::state::tests::retiring_inside_callback_cancels_the_pending_proposal ... ok
+test toggle_group::member::geometry_tests::official_joined_edges_and_corners_follow_axis_and_committed_first_last_members ... ok
+test toggle_group::model::tests::accepted_group_callbacks_keep_the_proposal_when_they_disable_item_or_root ... ok
+test toggle_group::model::tests::cancellation_and_callback_errors_preserve_shared_selection_in_both_phases ... ok
+test toggle_group::model::tests::item_callback_precedes_group_and_explicit_controlled_values_supersede_the_proposal ... ok
+test toggle_group::model::tests::native_navigation_preserves_pinned_axis_rtl_loop_and_disabled_skipping ... ok
+test toggle_group::model::tests::retired_group_releases_change_handler_captures_even_if_the_group_is_retained ... ok
+test toggle_group::model::tests::retiring_or_replacing_an_owner_cancels_inflight_group_commits ... ok
+test toggle_group::model::tests::single_and_multiple_selection_preserve_source_order_and_deselect ... ok
+test tooltip::content::tests::arrow_projection_follows_source_positioner_coordinates_when_popup_has_borders ... ok
+test tooltip::cursor::tests::actual_source_cursor_captures_match_the_shared_positioning_pipeline ... ok
+test tooltip::cursor::tests::disabling_tracking_while_open_locks_the_reference_until_it_unmounts ... ok
+test tooltip::cursor::tests::focus_opened_reference_does_not_start_tracking_when_pointer_coordinates_exist ... ok
+test tooltip::cursor::tests::missing_cursor_keeps_the_whole_dom_reference_including_its_size ... ok
+test tooltip::cursor::tests::reactive_cursor_and_axis_updates_keep_one_projection_and_real_anchor_unchanged ... ok
+test tooltip::cursor::tests::rejected_content_reconfiguration_preserves_the_working_cursor_projection ... ok
+test tooltip::cursor::tests::replacing_inputs_and_retiring_native_owner_stop_old_cursor_sources_and_observer ... ok
+test tooltip::provider::group::tests::a_closed_member_keeps_the_source_grace_delay_and_a_new_owner_cancels_its_reset ... ok
+test tooltip::provider::group::tests::a_retained_retired_member_keeps_grace_identity_without_retaining_a_peer_close_callback ... ok
+test tooltip::provider::group::tests::changing_only_provider_delays_keeps_the_existing_grace_deadline ... ok
+test tooltip::provider::group::tests::closed_trigger_ownership_changes_do_not_restart_the_provider_grace_phase ... ok
+test tooltip::provider::group::tests::first_open_preserves_animation_and_peer_takeover_is_instant_without_resetting_the_winner ... ok
+test tooltip::provider::group::tests::peer_close_callbacks_may_reenter_without_overwriting_the_newer_group_owner ... ok
+test tooltip::provider::group::tests::provider_keeps_authored_layout_and_rejected_rebinding_keeps_the_previous_live_settings ... ok
+test tooltip::provider::group::tests::provider_removal_retires_group_readings_timers_and_callbacks_even_when_widgets_are_retained ... ok
+test trace::tests::trace_action_is_the_actual_dialog_trigger ... ok
+test trace::tests::trace_chevron_follows_dynamically_committed_trigger_content ... ok
+test trace::tests::trace_gradient_uses_the_source_alpha_spread_and_dark_highlight ... ok
+test trace::tests::trace_search_reveal_restores_auto_height_and_retained_body ... ok
+test trace::tests::trace_status_follows_live_source_and_only_direct_titles_shimmer ... ok
+
+test result: ok. 761 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.63s
+
+     Running tests\accordion.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\accordion-cb9176bf7593389e.exe)
+
+running 15 tests
+test a_retained_item_releases_its_own_callback_when_the_native_window_closes ... ok
+test a_retained_root_retires_callbacks_and_sources_when_its_native_window_closes ... ok
+test actual_item_removal_retires_weak_context_and_application_callback_resources ... ok
+test callback_errors_and_explicit_publications_cannot_commit_an_older_proposal ... ok
+test caller_content_is_a_direct_child_of_the_public_accordion_root ... ok
+test controlled_changes_notify_without_publishing_and_cancellation_preserves_state ... ok
+test explicit_item_values_are_not_indexes_and_duplicate_values_share_open_state ... ok
+test failed_or_root_canceled_item_requests_never_publish_and_replacement_retires_sources ... ok
+test item_border_follows_actual_sibling_order_including_non_items ... ok
+test item_callback_precedes_root_and_shares_cancellation_and_explicit_publications ... ok
+test item_owns_a_stable_generated_value_and_reads_live_root_configuration ... ok
+test multiple_selection_appends_and_closes_all_matching_values_in_source_order ... ok
+test native_root_keeps_arbitrary_content_and_separates_accordion_instances ... ok
+test replacing_configuration_keeps_context_identity_and_retires_previous_sources ... ok
+test single_selection_matches_first_value_rule_without_normalizing_application_values ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\accordion_content.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\accordion_content-b089378b84f54cd5.exe)
+
+running 22 tests
+test a_foreign_window_configuration_is_rejected_before_replacing_live_content_bindings ... ok
+test a_search_reveal_can_be_canceled_and_does_not_toggle_an_already_open_item ... ok
+test an_initially_open_panel_skips_motion_but_its_first_close_still_animates ... ok
+test closed_default_does_not_construct_and_hidden_until_found_retains_then_reveals ... ok
+test closing_a_native_context_releases_a_retained_panels_application_factory ... ok
+test closing_before_a_queued_mount_skips_application_setup ... ok
+test controlled_search_reveal_waits_for_publication_and_skips_only_that_open_animation ... ok
+test initially_open_content_is_labelled_and_each_default_reopen_builds_fresh_state ... ok
+test inner::custom_inner_uses_the_existing_wrapper_instead_of_adding_a_layout_node ... ok
+test inner::inner_container_padding_and_outer_panel_size_are_independent ... ok
+test inner::inner_factory_is_lazy_and_default_reopen_recreates_both_native_owners ... ok
+test inner::live_inner_property_bindings_and_theme_changes_retain_the_same_body ... ok
+test inner::rejected_foreign_inner_configuration_preserves_the_working_factory ... ok
+test inner::retained_closed_body_keeps_its_inner_owner_and_live_application_bindings ... ok
+test item_state_hides_only_after_the_actual_panel_exit_for_retained_and_default_bodies ... ok
+test keep_mounted_preserves_closed_body_identity_and_overrides_follow_live_root_state ... ok
+test native_keyframes_use_the_full_curve_on_reversal_and_never_reconstruct_during_motion ... ok
+test own_retention_overrides_root_but_searchable_content_cannot_be_unmounted ... ok
+test plain_native_content_inherits_panel_typography_without_overriding_explicit_controls_or_remounting ... ok
+test rejected_body_rolls_back_and_removed_content_cannot_reveal_or_construct_again ... ok
+test replacing_a_queued_factory_cannot_construct_the_old_application_body ... ok
+test resized_wrapped_content_updates_the_natural_height_without_restarting_motion ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+     Running tests\accordion_direction.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\accordion_direction-614df5266dc35fa9.exe)
+
+running 10 tests
+test a_panel_factorys_explicit_ltr_declaration_wins_over_inherited_rtl ... ok
+test a_panel_factorys_explicit_rtl_declaration_survives_context_changes ... ok
+test custom_trigger_content_inherits_its_own_text_recipe_and_physical_left_alignment ... ok
+test default_context_direction_resets_an_opposite_ancestor_css_declaration ... ok
+test live_root_override_changes_layout_but_never_replaces_base_direction_context ... ok
+test neutral_panel_body_hosts_follow_inline_direction_without_remounting_the_body ... ok
+test root_declares_live_context_direction_without_changing_siblings_or_native_topology ... ok
+test root_direction_preserves_authored_parent_alignment_and_supplies_a_logical_default ... ok
+test root_preparation_follows_a_new_context_parent_without_reconstructing_its_children ... ok
+test root_reconfiguration_releases_the_previous_override_without_replacing_the_root ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\accordion_parts.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\accordion_parts-b535bcd3eecaac28.exe)
+
+running 7 tests
+test actual_trigger_removal_cannot_be_reconfigured_and_revive_retired_bindings ... ok
+test item_does_not_override_a_typed_childs_authored_layout_mode ... ok
+test positioned_trigger_paints_and_hits_above_a_later_overlapping_flow_sibling ... ok
+test style_and_item_root_changes_retarget_existing_trigger_without_remounting ... ok
+test trigger_rejects_a_foreign_window_before_replacing_its_working_configuration ... ok
+test trigger_replacement_retires_old_disabled_and_item_sources ... ok
+test trigger_uses_a_level_three_heading_and_a_focusable_aria_disabled_button ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\accordion_state.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\accordion_state-159c8bc3a85b837d.exe)
+
+running 10 tests
+test a_retired_logical_root_cannot_leave_stale_flags_in_an_external_item_source ... ok
+test dynamic_reorder_and_removal_preserve_identity_and_publish_new_indices ... ok
+test item_indices_follow_native_order_include_disabled_and_ignore_plain_siblings ... ok
+test item_view_state_tracks_root_orientation_selection_and_own_disability ... ok
+test native_item_frame_status_settles_independently_of_a_missing_panel ... ok
+test rapid_direction_changes_replace_the_next_frame_status_request ... ok
+test reconfiguring_a_value_keeps_its_index_lease_and_rebinding_changes_only_its_group ... ok
+test removed_roots_and_retained_item_widgets_release_index_and_style_sources ... ok
+test replaced_callback_destructors_read_the_complete_new_item_configuration ... ok
+test root_callback_destructors_read_coherent_item_flags_and_root_values ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\alert.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\alert-0f5a091bf5bfc311.exe)
+
+running 16 tests
+test a_foreign_alert_context_cannot_replace_live_parts_even_with_the_same_numeric_owner ... ok
+test alert_grid_and_icon_style_follow_the_actual_authored_svg_child ... ok
+test alert_nested_svg_preserves_its_own_layout_without_activating_the_grid ... ok
+test alert_parts_use_the_official_grid_and_action_geometry_without_implicit_focus ... ok
+test alert_prose_inherits_metrics_and_direct_tint_after_attachment ... ok
+test authored_action_slot_reserves_padding_and_tracks_live_attributes ... ok
+test dynamic_action_removal_restores_padding_even_when_the_alert_owner_is_retained ... ok
+test hidden_mounted_actions_keep_the_source_structural_padding_rule ... ok
+test invalid_icon_replacements_leave_the_old_live_model_intact ... ok
+test live_text_replacement_empty_text_and_custom_children_preserve_the_composed_parts ... ok
+test live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sources ... ok
+test long_alert_text_wraps_inside_its_real_grid_column ... ok
+test queued_authored_action_mount_and_removal_share_the_same_settled_frame_as_padding ... ok
+test rejected_action_construction_retires_membership_before_returning_the_frame_error ... ok
+test rtl_alert_mirrors_grid_columns_and_keeps_the_action_at_the_physical_right ... ok
+test variant_observers_see_one_coherent_title_and_description_palette ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests\alert_dialog.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\alert_dialog-e4deb7250b8e76ad.exe)
+
+running 5 tests
+test an_alert_header_without_media_keeps_the_title_in_its_first_column ... ok
+test controlled_and_canceled_alert_proposals_do_not_mount_and_cancel_defaults_to_outline ... ok
+test sizes_roles_styles_and_live_media_structure_match_the_pinned_alert_dialog_without_generated_close ... ok
+test small_footer_equal_tracks_do_not_grow_to_a_long_actions_min_content_width ... ok
+test standalone_content_uses_320px_at_the_narrow_breakpoint_and_keeps_its_context_sources_replaceable ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\attachment.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\attachment-d529e118df0fdbb8.exe)
+
+running 2 tests
+test attachment_browser_reference_keeps_hash_verified_source_and_all_theme_cases ... ok
+test native_attachment_geometry_matches_actual_source_at_all_sizes_and_live_file_states ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\avatar.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\avatar-9b75a0849d0aa93c.exe)
+
+running 11 tests
+test a_retained_avatar_provider_retires_when_its_whole_window_drops ... ok
+test failed_foreign_provider_configuration_keeps_existing_image_source ... ok
+test fallback_delay_changes_preserve_the_passed_latch_and_live_content ... ok
+test group_count_observes_hidden_small_descendants_and_live_size_replacement ... ok
+test image_and_fallback_retain_source_lifetimes_instead_of_hiding_old_content ... ok
+test live_alt_and_automation_props_update_without_remounting_a_loaded_image ... ok
+test loading_callback_observes_previous_provider_status_and_rebinding_does_not_replay_unchanged_status ... ok
+test removing_one_image_resets_the_provider_even_if_another_image_remains_loaded ... ok
+test retained_image_and_fallback_release_application_callbacks_when_the_window_drops ... ok
+test standard_svg_geometry_survives_global_window_pixel_alignment ... ok
+test unrepresentable_fallback_delay_is_rejected_before_replacing_existing_configuration ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\badge.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\badge-b1717b581487cc19.exe)
+
+running 6 tests
+test badge_render_geometry_and_semantics_match_the_installed_reference ... ok
+test badge_render_reconfiguration_retires_inputs_without_replacing_its_host ... ok
+test badge_variant_recipes_match_browser_hover_invalid_and_focus_colors ... ok
+test direct_authored_svg_uses_badge_geometry_and_hit_policy ... ok
+test label_badge_fits_its_content_in_a_stretching_column ... ok
+test retained_badge_matches_literal_text_and_icon_placement_in_the_browser ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests\badge_selection_model.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\badge_selection_model-d183abad7b61184c.exe)
+
+running 1 test
+test badge_text_range_model_matches_the_pinned_browser_across_all_profiles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\breadcrumb.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\breadcrumb-11174b5b1955b65a.exe)
+
+running 5 tests
+test a_retained_page_cannot_be_reconfigured_in_another_window_or_after_removal ... ok
+test all_seven_parts_keep_real_landmark_list_link_current_page_and_hidden_decoration_semantics ... ok
+test an_inherited_parent_color_can_change_without_reconfiguring_links_or_decorations ... ok
+test changing_the_page_label_keeps_its_native_name_and_visible_content_on_one_live_source ... ok
+test theme_and_style_reconfiguration_preserve_caller_nodes_and_current_page_state ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\bubble.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\bubble-e820e9361fbc42df.exe)
+
+running 4 tests
+test all_native_bubble_parts_match_the_actual_official_browser_boxes ... ok
+test foreign_windows_and_retired_parts_cannot_replace_live_bubble_configuration ... ok
+test live_variants_preserve_content_and_reconfiguration_retires_the_old_source ... ok
+test reaction_positions_follow_actual_size_and_live_side_without_rebuilding_content ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\button_group.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\button_group-e2224e8bb23f3d30.exe)
+
+running 9 tests
+test actual_unmount_retires_group_sources_even_when_application_handles_survive ... ok
+test committed_members_join_the_actual_button_geometry_and_reorder_without_rebuilding ... ok
+test failed_replacements_are_atomic_and_observers_may_enqueue_next_commit_without_borrowing_widgets ... ok
+test failed_text_icon_replacement_keeps_the_original_content_and_native_nodes ... ok
+test hidden_slotted_children_still_participate_in_css_structural_joining ... ok
+test non_slot_content_does_not_join_and_nested_groups_supply_the_source_gap ... ok
+test orientation_theme_and_small_button_radii_are_live_without_changing_child_identity ... ok
+test separator_matches_official_state_variants_and_explicit_native_override ... ok
+test text_input_and_button_share_the_official_fixed_width_without_a_second_content_copy ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests\button_style.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\button_style-c9de1984ccfba505.exe)
+
+running 3 tests
+test a_live_theme_error_preserves_valid_geometry_and_recovers ... ok
+test custom_geometry_applies_to_icon_edges_and_tracks_theme_without_rebuilding_the_button ... ok
+test invalid_custom_geometry_does_not_replace_an_existing_button_configuration ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\button_style_geometry.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\button_style_geometry-95f2626ddf45ea98.exe)
+
+running 2 tests
+test application_geometry_refreshes_without_reconfiguration_or_paint_state_work ... ok
+test invalid_live_application_geometry_keeps_the_last_layout_and_recovers ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\card_clipping.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_clipping-097d27dd6688d27c.exe)
+
+running 1 test
+test card_rounding_clips_external_static_content_without_a_second_boundary ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\card_inherited_alignment.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_inherited_alignment-8b509d448378c452.exe)
+
+running 5 tests
+test card_parts_preserve_parent_text_alignment_independently_of_direction ... ok
+test live_parent_alignment_and_default_restore_keep_the_same_card_and_text ... ok
+test nearest_container_and_explicit_text_overrides_win_after_source_replacement ... ok
+test nested_direction_reverses_logical_defaults_but_keeps_authored_physical_alignment ... ok
+test unscoped_card_start_uses_its_default_ltr_inline_edge_for_any_script ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests\card_intrinsic.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_intrinsic-858c1dccb6ff2adf.exe)
+
+running 1 test
+test card_header_contributes_only_its_empty_grid_inline_size ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\card_portal_composition.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_portal_composition-9e9a65d0e9af4fe6.exe)
+
+running 1 test
+test card_portals_use_physical_source_ancestry_for_slots_spacing_and_small_titles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\card_portal_css_scope.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_portal_css_scope-03825f8059ff966a.exe)
+
+running 1 test
+test portal_preserves_react_direction_context_without_inheriting_owners_css_direction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\card_static_composition.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\card_static_composition-f2c67b5a5db5324f.exe)
+
+running 1 test
+test all_card_parts_in_a_static_external_hierarchy_match_the_official_source ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\cards.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\cards-a813af09bc1b9cf2.exe)
+
+running 1 test
+test independent_card_compositions_match_official_installed_layouts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests\checkable.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\checkable-ee5fdf805d032e74.exe)
+
+running 4 tests
+test checkable_readonly_metadata_is_live_and_independent_from_disability_and_value ... ok
+test checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live ... ok
+test rebinding_checkable_retires_old_disabled_and_validation_sources ... ok
+test switch_has_real_role_and_both_official_sizes_without_remounting ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\checkable_form.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\checkable_form-04824e89feebbf63.exe)
+
+running 4 tests
+test actual_form_reader_follows_reconfiguration_and_native_reset_without_changing_root_checked ... ok
+test first_legend_and_body_hidden_inputs_have_independent_native_fieldset_participation ... ok
+test foreign_reconfiguration_preserves_live_form_and_retired_contexts_stay_retired ... ok
+test real_wrappers_publish_live_root_semantics_and_native_form_entries ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\checkable_label_names.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\checkable_label_names-00e35341a5dddf19.exe)
+
+running 3 tests
+test checkbox_and_switch_accept_default_props_without_an_invented_explicit_name_requirement ... ok
+test external_labels_name_both_checkable_controls_without_an_explicit_name ... ok
+test removing_checkable_names_clears_retired_declarations_and_keeps_label_relations ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\checkable_unconfigured.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\checkable_unconfigured-d425440d58e0be5e.exe)
+
+running 1 test
+test unconfigured_checkables_are_rejected_without_changing_existing_form_data ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\collapsible.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\collapsible-98849ee7c472c3d8.exe)
+
+running 12 tests
+test body_type_replacement_remounts_only_content_and_preserves_the_panel_identity ... ok
+test closing_from_the_content_factory_never_publishes_a_visible_closed_body ... ok
+test default_closed_content_is_not_constructed_and_close_releases_its_state ... ok
+test foreign_reconfiguration_is_atomic_and_window_teardown_releases_factories ... ok
+test hidden_until_found_keeps_own_padding_but_skips_children_and_can_reveal_disabled_roots ... ok
+test keep_mounted_retains_local_state_and_live_retention_can_release_it ... ok
+test native_collapsible_composition_matches_the_official_browser_without_geometry_offsets ... ok
+test open_proposals_preserve_cancel_errors_controlled_and_explicit_publications ... ok
+test reentrant_requests_and_retired_sources_cannot_overwrite_the_current_root ... ok
+test rejected_body_factory_is_not_retried_every_frame_and_reconfiguration_recovers ... ok
+test retained_visibility_does_not_overwrite_a_callers_hidden_body ... ok
+test trigger_disabled_override_and_expanded_relationships_follow_the_primitive ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests\combobox_trigger.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\combobox_trigger-3d8cf84724f6882b.exe)
+
+running 1 test
+test popup_input_and_options_follow_the_official_direct_child_recipe_in_both_styles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\composed_trigger_style.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\composed_trigger_style-87a820c00dc863a1.exe)
+
+running 4 tests
+test a_foreign_context_is_rejected_before_evaluating_render_action_props ... ok
+test dialog_style_receives_managed_expanded_disabled_and_live_sources_on_the_same_button ... ok
+test popover_style_keeps_the_live_anchor_and_reconfiguration_retires_old_sources ... ok
+test rejected_style_configuration_preserves_the_previous_action_and_style ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\context_menu.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\context_menu-c63eef2b58308ddf.exe)
+
+running 4 tests
+test a_retired_root_leaves_the_independent_trigger_inert ... ok
+test default_open_without_a_trigger_uses_the_virtual_origin ... ok
+test disabled_and_canceled_regions_do_not_open_and_the_context_rejects_foreign_windows ... ok
+test the_virtual_reference_is_root_owned_and_controlled_open_keeps_the_latest_point ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\currency_format.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\currency_format-d462936f93948ef3.exe)
+
+running 8 tests
+test a_currency_separator_override_keeps_the_selected_numbering_system_and_unset_group ... ok
+test an_explicit_numbering_system_uses_its_own_decimal_group_sizes ... ok
+test an_identity_currency_symbol_does_not_fall_through_to_a_parent_symbol ... ok
+test an_unused_currency_is_lazy_and_can_recover_after_an_active_validation_error ... ok
+test currency_default_formats_the_raw_value_with_its_currency_fraction_rules ... ok
+test currency_specific_separators_are_preserved ... ok
+test currency_symbol_and_name_use_their_respective_grouping_patterns ... ok
+test explicit_precision_is_not_rounded_again_to_currency_defaults ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\dialog_parts.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\dialog_parts-66339e7465eb394b.exe)
+
+running 9 tests
+test content_uses_the_window_breakpoint_and_keeps_default_close_and_stable_layout_during_fade ... ok
+test custom_radius_uses_the_pinned_globals_multiplier_for_popup_and_nova_footer ... ok
+test footer_content_presence_follows_a_committed_add_or_clear_in_the_same_layout_pass ... ok
+test footer_justifies_at_the_end_only_at_the_official_sm_breakpoint ... ok
+test footer_matches_source_negative_margins_and_style_chrome_without_replacing_parts ... ok
+test overlay_uses_native_gaussian_backdrop_and_is_not_an_accessible_control ... ok
+test replacing_a_content_viewport_retires_the_previous_source_and_removes_default_close ... ok
+test title_and_description_keep_source_line_boxes_through_theme_changes ... ok
+test unstyled_native_buttons_center_their_caption_like_the_source_button_default ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\dialog_root.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\dialog_root-1083f6983ab38fec.exe)
+
+running 6 tests
+test a_close_before_the_queued_mount_never_initializes_or_presents_a_stale_body ... ok
+test detached_triggers_require_the_same_window_even_when_element_ids_overlap ... ok
+test each_committed_open_constructs_fresh_content_and_closed_owners_do_not_keep_it ... ok
+test failed_factories_roll_back_the_candidate_and_retired_contexts_cannot_enqueue ... ok
+test forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true ... ok
+test static_header_composition_and_show_close_replacement_preserve_the_popup ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\direction.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\direction-95e719bb1a5e2d22.exe)
+
+running 8 tests
+test a_context_publication_cannot_resubscribe_another_hook_retired_by_an_observer ... ok
+test default_nested_reset_portal_inheritance_and_sibling_isolation_follow_logical_ancestry ... ok
+test programmatic_direction_changes_schedule_native_preparation_without_an_input_event ... ok
+test provider_aliases_add_no_node_and_the_inner_alias_wins_even_at_the_same_physical_root ... ok
+test provider_direction_controls_behavior_without_mirroring_css_layout_or_remounting_the_group ... ok
+test reading_drop_node_removal_and_window_teardown_retire_subscriptions_and_reject_other_windows ... ok
+test removing_a_provider_subtree_does_not_publish_a_transient_default_to_retiring_consumers ... ok
+test reparenting_rebinds_to_the_nearest_provider_and_releases_old_sources ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests\direction_roots.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\direction_roots-1f6a8910132c549e.exe)
+
+running 8 tests
+test foreign_ambiguous_and_overlapping_roots_are_rejected_without_rebinding ... ok
+test nested_forest_defaults_reset_same_root_context_and_aliases_remain_inside ... ok
+test nested_scopes_keep_independent_native_owners_and_do_not_retain_the_parent_source ... ok
+test owner_removal_retires_surviving_members_even_when_the_scope_is_retained ... ok
+test parallel_roots_share_updates_without_a_layout_node_or_outside_context ... ok
+test removing_or_retiring_one_root_keeps_the_other_members_and_releases_old_inputs ... ok
+test reparenting_cannot_silently_turn_disjoint_scope_roots_into_overlapping_scopes ... ok
+test retained_scope_and_readings_release_their_sources_when_the_native_window_closes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\document_label_policy.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\document_label_policy-7f98c80db64bc78c.exe)
+
+running 3 tests
+test default_label_and_field_label_text_do_not_join_the_document ... ok
+test explicit_host_and_child_text_overrides_survive_label_reconfiguration ... ok
+test native_label_declarations_match_all_source_programmatic_ranges ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+     Running tests\document_selection.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\document_selection-2598866baf03b122.exe)
+
+running 4 tests
+test actual_components_share_prepared_document_ranges_without_joining_the_editor ... ok
+test decorative_button_paint_does_not_replace_text_as_the_pointer_target ... ok
+test input_placeholder_is_pseudo_content_and_never_joins_a_document_range ... ok
+test rejected_link_reconfiguration_preserves_the_existing_document_text_and_destination ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\drawer.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\drawer-314b8569dafdde7d.exe)
+
+running 3 tests
+test invalid_inset_preserves_the_configured_native_drawer ... ok
+test physical_popup_survives_direction_breakpoint_and_theme_changes ... ok
+test snap_updates_own_source_and_preserve_veto_control_and_reentrant_publication ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\drawer_portal.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\drawer_portal-61914e249e30b82a.exe)
+
+running 1 test
+test viewport_portal_cancels_an_ancestor_affine_without_replacing_its_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\dropdown_menu.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\dropdown_menu-30a098b2ff4106e9.exe)
+
+running 2 tests
+test canceled_open_never_constructs_and_foreign_triggers_cannot_attach ... ok
+test committed_groups_publish_named_roles_and_reactive_selection_without_recreating_rows ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\editor_selection_paint.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\editor_selection_paint-38a59890c6c7c074.exe)
+
+running 1 test
+test native_editors_choose_paint_extent_without_changing_copy_or_line_geometry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\empty.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\empty-9250dd8850f33691.exe)
+
+running 6 tests
+test empty_parts_never_invent_media_headings_or_children ... ok
+test foreign_or_retired_reconfiguration_does_not_replace_live_bindings ... ok
+test independent_empty_parts_match_official_layout_with_matched_optical_sizing ... ok
+test media_variant_updates_release_fixed_sizing_and_keep_caller_content ... ok
+test title_typography_tracks_style_without_overwriting_explicit_child_metrics ... ok
+test whole_window_teardown_retires_media_defaults_even_when_the_widget_is_retained ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\empty_balance.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\empty_balance-fbc54b54b7878d6b.exe)
+
+running 2 tests
+test empty_inherits_balanced_soft_wraps_without_changing_the_source_or_host_width ... ok
+test standalone_content_keeps_its_balanced_recipe_when_theme_is_applied_afterward ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\empty_border.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\empty_border-bf3e31048d1b6bd2.exe)
+
+running 2 tests
+test caller_widths_and_style_overrides_remain_live_without_changing_geometry ... ok
+test empty_has_the_source_dash_recipe_without_inventing_border_widths ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\empty_intrinsic.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\empty_intrinsic-ab3588e5789675f6.exe)
+
+running 1 test
+test default_media_uses_document_intrinsics_and_restores_them_after_icon_variant ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\empty_svg.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\empty_svg-3152da7e9c5d4ebf.exe)
+
+running 4 tests
+test media_defaults_reach_nested_svg_and_track_style_and_variant ... ok
+test media_svg_defaults_keep_authored_axes_shrink_and_hit_overrides_live ... ok
+test newly_inserted_svg_receives_defaults_and_reconfiguration_retires_old_sources ... ok
+test rejected_dynamic_candidate_cannot_retire_a_live_media_configuration ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\field.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\field-673a5117e27aa6f8.exe)
+
+running 6 tests
+test custom_content_and_theme_changes_keep_caller_nodes_and_existing_error_items ... ok
+test error_feedback_deduplicates_in_order_and_changes_shape_without_replacing_its_alert ... ok
+test explicit_children_override_errors_and_rebinding_retires_old_sources ... ok
+test input_error_relationships_follow_feedback_visibility_without_overwriting_validation ... ok
+test missing_and_empty_messages_keep_the_official_list_distinction ... ok
+test source_flex_one_field_content_replaces_all_previous_shorthand_bindings ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\field_label.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\field_label-6a2ca5ba51c14623.exe)
+
+running 3 tests
+test field_label_metadata_preserves_native_control_focus_and_disability ... ok
+test field_label_reconfiguration_preserves_root_availability_and_retires_metadata ... ok
+test official_field_label_coverage_and_source_hashes_are_complete ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests\field_layout.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\field_layout-bd12b01c1a5dcc0e.exe)
+
+running 8 tests
+test absolute_field_separator_keeps_the_official_one_pixel_rule ... ok
+test field_context_combines_its_own_and_fieldset_disability_and_retires_previous_sources ... ok
+test field_parts_compose_directly_in_an_external_native_hierarchy_with_browser_geometry ... ok
+test field_title_uses_the_installed_font_size_line_height_after_class_merge ... ok
+test fieldset_native_disability_spares_the_first_legend ... ok
+test group_and_content_spacing_follow_styles_and_reconfiguration_without_remounting ... ok
+test invalid_label_replacement_does_not_retire_the_existing_name_and_configuration ... ok
+test responsive_fields_use_the_container_breakpoint_and_preserve_node_identity ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\field_metadata.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\field_metadata-e91e380fc6e02789.exe)
+
+running 3 tests
+test field_metadata_does_not_disable_independent_or_nested_controls ... ok
+test field_metadata_oracle_is_complete_and_uses_unchanged_official_sources ... ok
+test reconfiguring_field_metadata_preserves_explicit_root_availability ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\fieldset_native.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\fieldset_native-8cfd4b71d7fb766d.exe)
+
+running 3 tests
+test fieldset_changes_reach_form_entries_and_validation_before_another_frame ... ok
+test native_control_fixture_has_all_source_states_and_hash_verified_sources ... ok
+test native_controls_match_official_own_inherited_and_first_legend_disablements ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests\fieldset_select.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\fieldset_select-174c8d7217e8f5dd.exe)
+
+running 3 tests
+test inherited_select_disability_updates_form_state_before_a_frame_without_changing_selectedness ... ok
+test native_select_fieldset_source_fixture_is_complete_and_hash_verified ... ok
+test native_select_matches_official_nested_fieldsets_form_constraints_setters_and_reset ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests\forms.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\forms-bb7cf52825eb614e.exe)
+
+running 13 tests
+test a_rejected_candidate_cannot_reassign_a_committed_controls_form ... ok
+test foreign_window_controls_cannot_be_bound_even_when_numeric_ids_collide ... ok
+test input_reconfiguration_updates_the_existing_binding_and_unnamed_required_still_validates ... ok
+test lifecycle::empty_forms_and_failed_foreign_reads_have_no_side_effects ... ok
+test lifecycle::rejected_candidates_cannot_replace_committed_form_handlers ... ok
+test lifecycle::rejected_new_fields_release_readers_and_do_not_change_the_committed_form ... ok
+test lifecycle::replacing_ownership_and_retiring_forms_release_old_readers_and_handlers ... ok
+test named_and_repeated_entries_follow_native_tree_order_and_bindings_have_one_owner ... ok
+test radio::a_serializer_cannot_return_an_entry_after_disabling_its_group ... ok
+test radio::readonly_radios_are_barred_from_validation_and_disabled_checked_items_are_not_submitted ... ok
+test text::foreign_reconfiguration_cannot_replace_a_form_controls_retained_editor ... ok
+test text::text_adapters_preserve_distinct_single_and_multiline_values_and_required_rules ... ok
+test text::unconfigured_inputs_are_rejected_without_stealing_the_old_binding ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests\foundation.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\foundation-a001b0777c636940.exe)
+
+running 10 tests
+test all_button_variants_and_sizes_render_without_replacing_their_identity ... ok
+test button_invalid_and_expanded_state_stay_live_and_can_be_cleared ... ok
+test buttons_have_real_named_semantics_and_reactive_disabled_state ... ok
+test icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models ... ok
+test inline_icons_use_the_official_leading_and_trailing_padding ... ok
+test invalid_icon_configuration_preserves_existing_text_and_model_bindings ... ok
+test official_neutral_tokens_match_the_pinned_source ... ok
+test small_controls_cap_custom_theme_radius_like_the_official_css ... ok
+test style_switching_changes_native_layout_and_dark_mode_preserves_the_control ... ok
+test vertical_separator_stretches_without_changing_centered_siblings ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests\hover_card.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\hover_card-4807c9300df0d3d2.exe)
+
+running 8 tests
+test a_placeholder_anchor_does_not_become_keyboard_focusable_when_wrappers_observe_focus ... ok
+test a_retained_open_card_updates_root_geometry_without_recreating_the_authored_body ... ok
+test context_state_reads_do_not_republish_surface_policy ... ok
+test default_controlled_open_retains_application_ownership_and_payload_sources ... ok
+test foreign_retired_and_invalid_trigger_configurations_leave_the_previous_registration_intact ... ok
+test native_hover_card_is_a_generic_focus_target_and_its_trigger_retains_link_semantics ... ok
+test only_a_real_open_cycle_mounts_and_remounts_the_lazy_content_factory ... ok
+test source_defaults_keep_hover_entry_focus_and_close_delays_and_the_distinct_alignment_offset ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\icon_assets.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\icon_assets-98e9289a5ef7e6c9.exe)
+
+running 1 test
+test native_command_asset_matches_the_locked_official_geometry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\input_group.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\input_group-1d851c751a476521.exe)
+
+running 3 tests
+test addon_alignment_changes_real_placement_and_padding_without_reordering_logical_children ... ok
+test grouped_controls_share_native_input_semantics_and_reactive_values_without_extra_roots ... ok
+test reconfiguring_an_addon_preserves_its_callers_runtime_button_handlers ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\input_group_button.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\input_group_button-0f782d1079bb90c3.exe)
+
+running 4 tests
+test a_foreign_window_cannot_reconfigure_the_group_parts ... ok
+test all_group_button_sizes_match_official_source_intrinsic_dimensions ... ok
+test group_text_retains_authored_children_and_inherits_weight_while_setting_its_own_size ... ok
+test reconfiguration_retires_old_size_and_failed_assets_preserve_the_current_button ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\input_group_sizing.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\input_group_sizing-2a3c8fb2fce97744.exe)
+
+running 3 tests
+test single_line_column_control_uses_font_normal_intrinsics_and_keeps_inline_height ... ok
+test unresolved_percent_basis_uses_content_instead_of_a_larger_preferred_height ... ignored, Known Taffy 0.15 difference from the paired browser model; see docs/input-group.md
+test wide_vega_column_uses_content_over_preferred_height ... ignored, Taffy 0.15 preserves preferred height for unresolved percentage basis; see docs/input-group.md
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\input_label_names.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\input_label_names-8527926b47b31aaa.exe)
+
+running 3 tests
+test an_input_can_use_an_associated_label_without_an_explicit_name ... ok
+test bare_input_and_textarea_accept_default_props_without_fabricating_a_name ... ok
+test removing_an_authored_name_clears_stale_metadata_on_both_editor_types ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\inputs.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\inputs-9c861c9058dfbb5b.exe)
+
+running 8 tests
+test both_source_styles_use_the_medium_breakpoint_instead_of_a_fixed_vega_font ... ok
+test empty_textarea_uses_top_padding_instead_of_centering_its_first_line ... ok
+test external_source_changes_are_visible_and_retired_sources_do_not_replace_new_values ... ok
+test foreign_input_replacement_preserves_the_previous_control_and_source ... ok
+test input_publishes_named_live_value_invalid_and_dynamic_readonly_availability ... ok
+test inputs_built_before_the_first_viewport_use_its_real_breakpoint_before_layout ... ok
+test late_inputs_seed_the_actual_window_breakpoint_with_fractional_boundary_coverage ... ok
+test textarea_resize_hit_surface_stays_at_its_visible_bottom_right_corner ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests\item_description.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\item_description-c2925c029903eece.exe)
+
+running 2 tests
+test description_preserves_the_source_paragraph_role ... ok
+test description_projects_a_real_second_line_ellipsis_and_keeps_original_copy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\item_layout.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\item_layout-fbcec3475cb6d049.exe)
+
+running 1 test
+test native_item_parts_match_the_installed_source_layouts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.06s
+
+     Running tests\item_rich_description.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\item_rich_description-309526bc916cad4a.exe)
+
+running 2 tests
+test global_clamp_edges_match_the_actual_source_boxes_and_keep_complete_copy ... ok
+test mixed_description_follows_actual_line_heights_instead_of_a_fixed_pixel_cap ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests\items.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\items-236068d12dc203b1.exe)
+
+running 9 tests
+test media::image_outside_the_image_variant_keeps_its_natural_dimensions ... ok
+test media::image_variant_changes_reuse_the_ready_image_and_restore_natural_size ... ok
+test media::invalid_icon_configuration_preserves_its_live_scoped_size_and_explicit_sizes_win ... ok
+test media::media_variant_classes_are_independent_of_overridden_data_attributes ... ok
+test ownership::rejected_item_configuration_keeps_committed_sources_and_rejects_retired_owners ... ok
+test structure::a_small_button_prop_is_not_a_data_size_attribute ... ok
+test structure::explicit_data_size_on_a_non_item_descendant_participates_in_the_group_selector ... ok
+test structure::switching_separator_orientation_restores_parent_cross_axis_alignment ... ok
+test structure::title_fit_content_matches_the_browser_available_cross_size ... ignored, Official Taffy 0.15 fit-content cross-size differs from CSS; see docs/item.md
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\kbd_ui_font.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\kbd_ui_font-25f11be79a8d1f17.exe)
+
+running 1 test
+test raw_group_text_uses_the_source_ui_mono_stack_and_nested_kbd_keeps_inter ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\label_association_order.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\label_association_order-f033ffa7f7462bfd.exe)
+
+running 7 tests
+test a_retained_control_moved_out_of_the_label_no_longer_owns_its_association ... ok
+test connecting_before_label_configuration_does_not_lose_committed_candidates ... ok
+test disabled_first_control_remains_the_associated_control ... ok
+test field_label_uses_the_same_current_authored_order_after_retained_reordering ... ok
+test inserting_before_existing_controls_uses_the_new_authored_first_child ... ok
+test removing_the_current_implicit_target_selects_the_next_committed_control ... ok
+test retained_dynamic_reordering_changes_the_implicit_target_without_remounting ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\label_multiple.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\label_multiple-c9eb0a624a05c1cc.exe)
+
+running 9 tests
+test a_live_but_detached_label_does_not_join_another_trees_control ... ok
+test connecting_a_label_again_does_not_duplicate_or_erase_other_labels ... ok
+test connecting_and_reconnecting_a_label_observes_focus_without_granting_focusability ... ok
+test field_label_and_plain_label_share_one_control_without_replacing_each_other ... ok
+test label_relationship_indexes_are_isolated_between_windows_with_reused_node_ids ... ok
+test rebinding_one_label_keeps_the_other_label_on_the_original_control ... ok
+test removing_one_label_preserves_the_other_live_relation ... ok
+test reordering_retained_labels_reorders_the_relation_without_replacing_the_input ... ok
+test separate_labels_for_one_control_are_combined_in_authored_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\label_pointer.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\label_pointer-3a3cce7f6330fb9e.exe)
+
+running 2 tests
+test label_pointer_only_groups_preserve_native_keyboard_and_portal_availability ... ok
+test label_pointer_oracle_has_all_themes_operations_and_unchanged_official_sources ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\label_typography.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\label_typography-369d19becc2f3029.exe)
+
+running 6 tests
+test authored_host_metrics_update_both_scalar_and_custom_children ... ok
+test custom_field_label_children_keep_the_source_eight_pixel_gap ... ok
+test host_recipe_applies_to_scalar_and_arbitrary_native_text_descendants ... ok
+test late_dynamic_plain_text_receives_the_same_host_line_height ... ok
+test outer_font_family_and_explicit_child_metrics_are_preserved ... ok
+test retired_label_reconfiguration_rejects_before_changing_its_live_metrics ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\labels.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\labels-c4b450634aa99cd6.exe)
+
+running 7 tests
+test disabled_label_groups_suppress_pointer_hits_but_preserve_keyboard_children ... ok
+test label_cursor_tracks_peer_disability_without_bubbling_mouse_move_over_children ... ok
+test label_pointer_binding_preserves_authored_availability_and_discards_old_groups ... ok
+test labels_have_official_line_height_live_relationships_and_stable_theme_identity ... ok
+test reassigning_and_removing_an_explicit_target_updates_both_controls_without_remounting ... ok
+test rejected_candidate_association_cannot_change_a_committed_controls_accessible_label ... ok
+test replacement_and_failed_self_association_preserve_label_ownership_and_sources ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\layout_parts.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\layout_parts-53e35d9a5f79b64e.exe)
+
+running 9 tests
+test aspect_ratio_keeps_arbitrary_dynamic_children_without_clipping_or_remounting ... ok
+test aspect_ratio_preserves_explicit_zero_minimum_and_border_box_geometry ... ok
+test aspect_ratio_preserves_responsive_geometry ... ok
+test degenerate_ratio_uses_auto_sizing_and_preserves_the_mounted_child ... ok
+test keyboard_hint_group_preserves_each_child_and_icon_errors_are_atomic ... ok
+test keyboard_hints_fit_content_without_overriding_the_parents_vertical_alignment ... ok
+test keyboard_hints_have_static_text_and_correct_sizes_across_themes ... ok
+test ratio_can_derive_width_from_height_without_a_forced_full_width ... ok
+test ratio_retains_a_caller_owned_styled_root_and_composed_content ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\loading.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\loading-93265f9987657883.exe)
+
+running 7 tests
+test invalid_spinner_sizes_leave_the_existing_status_and_animation_intact ... ok
+test loading_placeholders_are_decorative_and_reconfiguration_keeps_one_timeline ... ok
+test reconfiguring_skeleton_preserves_authored_animation_and_reuses_its_pulse ... ok
+test skeleton_layout_applies_directly_to_its_authored_children ... ok
+test skeleton_preserves_arbitrary_children_across_theme_and_motion_reconfiguration ... ok
+test spinner_can_shrink_like_the_source_svg_in_a_flex_row ... ok
+test spinner_has_a_named_noninteractive_status_and_retains_its_size_while_rotating ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\marker.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\marker-0e74c690ad32ba81.exe)
+
+running 2 tests
+test all_marker_parts_keep_native_geometry_identity_and_caller_host_metrics_across_live_variants ... ok
+test marker_reference_keeps_all_styles_variants_edge_compositions_and_hash_verified_inputs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\menubar.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\menubar-8baf127a158eadb7.exe)
+
+running 2 tests
+test bar_publishes_semantics_and_live_group_availability ... ok
+test canceled_or_uncommitted_open_leaves_the_previous_menu_active ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\message.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\message-41e289db32930793.exe)
+
+running 3 tests
+test native_message_parts_match_the_official_composed_browser_states ... ok
+test nested_fit_content_extremes_match_browser_available_width ... ignored, Official Taffy nested fit-content remeasures wrapped lines; see docs/message.md
+test official_taffy_and_cosmic_nested_fit_content_obey_css_available_width ... ignored, Official Taffy/Cosmic nested fit-content differs from browser; see docs/message.md
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\native_select.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\native_select-d945baf8be5b4af5.exe)
+
+running 3 tests
+test actual_form_checks_will_validate_separately_from_disabled_required_validity ... ok
+test actual_native_parts_match_every_initial_browser_value_identity_and_form_projection ... ok
+test retired_native_root_rejects_a_retained_context ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests\native_select_accessibility.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\native_select_accessibility-c2babe01a6e22b03.exe)
+
+running 1 test
+test real_selects_preserve_browser_logical_ownership_across_collapse_mode_and_removal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+
+     Running tests\native_select_dynamic.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\native_select_dynamic-a13369ea97b83ea4.exe)
+
+running 5 tests
+test actual_option_reconfiguration_matches_browser_selectedness_and_default_attribute_mutations ... ok
+test equal_live_selected_writes_before_first_layout_keep_default_attributes_live ... ok
+test initial_selected_properties_follow_unconnected_html_option_construction ... ok
+test native_fallback_to_the_same_option_does_not_dirty_its_selected_property ... ok
+test unchanged_default_attribute_does_not_change_a_clean_controlled_selection ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\native_select_metrics.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\native_select_metrics-d69c6fd7916f339b.exe)
+
+running 2 tests
+test invalid_native_option_font_sizes_fail_preparation_and_recover_without_panicking ... ok
+test native_option_and_group_rows_match_browser_across_fonts_sizes_and_weights ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+     Running tests\navigation_menu.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\navigation_menu-3b1fc88e873ab7aa.exe)
+
+running 2 tests
+test navigation_menu_uses_one_popup_and_an_atomic_controlled_value ... ok
+test navigation_menu_veto_reentry_and_owner_retirement ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\pagination.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\pagination-56f768c9c605fd2c.exe)
+
+running 6 tests
+test all_sizes_follow_the_shared_button_recipe_and_ellipsis_is_decorative ... ok
+test content_direction_changes_order_without_replacing_items_or_retaining_old_sources ... ok
+test directional_parts_keep_official_asymmetric_padding_and_compact_labels ... ok
+test invalid_replacement_preserves_the_current_link_and_its_sources ... ok
+test links_publish_live_current_page_without_selection_or_identity_changes ... ok
+test structural_parts_keep_external_children_and_their_semantic_domains ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\password.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\password-00ce7a6b22fbe4ca.exe)
+
+running 1 test
+test password_masks_automation_but_submits_the_real_value_and_retains_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\popover.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\popover-cab4c8318ede4acc.exe)
+
+running 7 tests
+test a_rejected_position_configuration_preserves_existing_native_bindings ... ok
+test an_unpositioned_or_fully_hidden_anchor_removes_input_and_semantics_without_losing_measurement ... ok
+test anchored_content_rejects_foreign_and_retired_owners_before_rebinding_paint ... ok
+test default_state_is_nonmodal_and_controlled_values_remain_application_owned ... ok
+test native_hover_defaults_and_rejected_configuration_preserve_the_previous_trigger ... ok
+test retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_authored_body ... ok
+test standalone_native_content_tracks_live_anchor_and_keeps_all_parts_and_child_identity ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\popup_lifetimes.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\popup_lifetimes-ee5d10034585ef8b.exe)
+
+running 2 tests
+test retained_popup_roots_cannot_keep_destroyed_window_contexts_alive ... ok
+test window_destruction_releases_an_unopened_popup_factory_even_with_a_retained_root ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\popup_pixel_policy.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\popup_pixel_policy-a1ec31d5129b3fba.exe)
+
+running 6 tests
+test closed_select_preserves_fitting_permission_and_live_caller_policy_when_reconfigured ... ok
+test dialog_keeps_fitting_and_the_callers_live_policy_across_progress_and_reconfiguration ... ok
+test hover_card_keeps_its_presentation_policy_during_animation ... ok
+test navigation_menu_preserves_fitting_permission_and_live_caller_policy_when_reconfigured ... ok
+test popover_keeps_its_presentation_policy_during_animation ... ok
+test tooltip_keeps_its_presentation_policy_during_animation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\portal_css_boundaries.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\portal_css_boundaries-be1201e3e0cdcaa3.exe)
+
+running 8 tests
+test combobox ... ok
+test dialog ... ok
+test dropdown_menu ... ok
+test hover_card ... ok
+test navigation_menu ... ok
+test popover ... ok
+test select ... ok
+test tooltip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\portal_fieldset.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\portal_fieldset-23eb074cfd65805f.exe)
+
+running 6 tests
+test a_default_dialog_portal_does_not_cover_space_outside_its_actual_content ... ok
+test actual_popup_scopes_match_pinned_native_fieldset_and_logical_direction ... ok
+test explicitly_hidden_or_disabled_portal_carriers_do_not_expose_content_hits ... ok
+test nested_portals_precede_ordinary_content_without_losing_carrier_ancestry ... ok
+test portal_oracle_sources_and_scope_action_coverage_are_complete ... ok
+test viewport_rebinding_preserves_native_portal_scope_and_authored_input_sources ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests\portal_font_family.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\portal_font_family-2349342c1862b35f.exe)
+
+running 1 test
+test inherited_family_replacement_matches_fresh_shaping ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\portal_text_inheritance.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\portal_text_inheritance-1fcfc282a122e38f.exe)
+
+running 3 tests
+test css_hidden_logical_owner_does_not_hide_a_physically_separate_portal ... ok
+test portal_footer_does_not_inherit_its_logical_cards_font_size ... ok
+test public_dialog_portal_escapes_owner_coordinates_and_tracks_its_viewport ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\pressable_fieldset.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\pressable_fieldset-a78713f6de8179bc.exe)
+
+running 2 tests
+test pressable_source_fixture_is_complete_and_hash_verified ... ok
+test source_matrix_preserves_authored_aria_disabled_focus_and_native_fieldset_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\progress.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress-dc79afc1e370df54.exe)
+
+running 1 test
+test progress_rebinding_retires_old_values_and_style_updates_track_size_in_place ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\progress_context.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_context-ca053bee973a177c.exe)
+
+running 5 tests
+test custom_value_content_uses_the_source_indeterminate_argument_without_replacing_its_owner ... ok
+test labels_register_in_child_mount_order_and_retire_the_source_effect ... ok
+test rejected_foreign_controller_configuration_does_not_retire_the_accepted_bindings ... ok
+test removing_a_retained_root_cancels_inputs_and_theme_observers ... ok
+test whole_window_teardown_cancels_sources_even_when_the_rust_widget_survives ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\progress_domain.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_domain-0a094dc6df54659e.exe)
+
+running 6 tests
+test authored_progress_domains_match_official_readings_without_native_range_validation ... ok
+test domain_only_updates_preserve_signed_zero_and_notify_existing_context_consumers ... ok
+test empty_native_formatting_uses_the_pinned_default_aria_fallback ... ok
+test explicit_empty_aria_text_and_custom_aria_formatter_keep_precedence ... ok
+test progress_domain_oracle_inputs_are_the_frozen_official_sources ... ok
+test raw_domain_reconfiguration_updates_live_parts_and_clears_unrepresentable_native_ranges ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\progress_format.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_format-7580b2b4c69db350.exe)
+
+running 6 tests
+test an_explicit_empty_format_uses_decimal_without_scaling_the_raw_reading ... ok
+test aria_override_keeps_format_validation_and_receives_the_formatted_raw_value ... ok
+test explicit_format_reconfiguration_retires_sources_and_keeps_part_owners ... ok
+test native_custom_formatter_owns_its_policy_without_preparing_unused_options ... ok
+test null_defers_invalid_options_and_valid_reconfiguration_recovers_the_owner ... ok
+test rejected_format_keeps_the_accepted_name_domain_and_source_subscription ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\progress_invalid_width.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_invalid_width-0e7767e8f6826380.exe)
+
+running 2 tests
+test invalid_domain_percentage_preserves_the_declaration_without_rewriting_raw_inputs ... ok
+test invalid_percent_update_retains_the_accepted_width_until_null_removes_the_declaration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\progress_locale.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_locale-2e747e9dc1fd64d6.exe)
+
+running 5 tests
+test changing_locale_reformats_current_and_later_readings_without_replacing_parts ... ok
+test null_defers_locale_errors_and_a_later_null_schedules_recovery ... ok
+test ordered_locale_preferences_validate_the_whole_used_list ... ok
+test progress_default_format_keeps_source_grouping_and_raw_numeric_values ... ok
+test rejected_used_locale_preserves_accepted_names_values_and_source_bindings ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\progress_matching.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_matching-c675c1801aa0f728.exe)
+
+running 1 test
+test matching_policy_and_preferences_reconfigure_without_replacing_native_parts_or_readings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\progress_notation.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_notation-347dacc0d80216d4.exe)
+
+running 2 tests
+test changing_notation_keeps_raw_values_and_all_part_owners ... ok
+test rejected_compact_precision_keeps_the_accepted_domain_and_source ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\progress_overlap.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_overlap-35795d4f0a5285d1.exe)
+
+running 3 tests
+test caller_elevated_label_retains_pointer_priority_without_reordering_source_children ... ok
+test overlap_oracle_preserves_the_pinned_sources_and_complete_pointer_matrix ... ok
+test source_appended_track_and_indicator_win_equal_layer_hits_through_native_root_aliases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\progress_parts.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_parts-7c23b161f400457a.exe)
+
+running 7 tests
+test controller_rebinding_preserves_authored_default_part_layout ... ok
+test determinate_height_inherits_the_actual_parent_declaration_and_authored_width_survives_updates ... ok
+test independent_native_parts_read_the_nearest_root_and_keep_their_owners_on_updates ... ok
+test native_parts_outside_a_root_report_the_missing_context ... ok
+test progress_value_updates_from_positive_to_negative_zero ... ok
+test reentrant_formatting_cannot_restore_an_older_value_and_aria_text_can_be_authored ... ok
+test root_only_appends_the_source_track_and_authored_tracks_never_invent_indicators ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\progress_source.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_source-4b51ed1f7c269be6.exe)
+
+running 5 tests
+test actual_progress_semantics_keep_source_values_and_readable_text_through_transitions ... ok
+test native_indicator_narrows_the_ratio_after_dividing_and_never_publishes_infinite_dimensions ... ok
+test official_progress_reading_inputs_and_behavior_sources_remain_hash_pinned ... ok
+test official_progress_readings_preserve_raw_values_and_separate_fill_percentage ... ok
+test source_allows_an_unnamed_progress_root_without_inventing_label_text ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\progress_style.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_style-4016d69303cf50cf.exe)
+
+running 2 tests
+test all_progress_surfaces_keep_zero_default_width_and_consumer_borders_on_rebind ... ok
+test progress_style_oracle_is_bound_to_the_frozen_official_sources ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\progress_transition.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_transition-2939502a4f1c3f6d.exe)
+
+running 5 tests
+test a_consumer_can_disable_the_source_transition_and_progress_rebind_does_not_restore_it ... ok
+test live_theme_instant_policy_reaches_the_retained_indicator ... ok
+test progress_consumer_width_rebinding_also_transitions_without_losing_the_authored_source ... ok
+test progress_transition_oracle_keeps_the_frozen_official_sources ... ok
+test progress_value_updates_hold_the_displayed_fill_until_the_native_animation_frame ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\progress_unit.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_unit-248b435174336600.exe)
+
+running 2 tests
+test null_defers_invalid_unit_and_reconfiguration_recovers_the_same_owner ... ok
+test raw_values_and_owners_survive_unit_and_source_reconfiguration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\progress_value_reentry.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\progress_value_reentry-c9742312a479d4be.exe)
+
+running 3 tests
+test a_dynamic_value_renderer_never_observes_a_fake_indeterminate_parent_before_mount ... ok
+test a_reentrant_value_formatter_observes_and_presents_the_latest_controlled_reading ... ok
+test retained_value_renderers_release_caller_captures_on_window_teardown ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\questionnaire_selection.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\questionnaire_selection-617ccc1abca5dc9c.exe)
+
+running 1 test
+test questionnaire_selection_colors_follow_the_current_theme_without_styling_generic_inputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\radio_fieldset.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\radio_fieldset-8a32465a43ed42ec.exe)
+
+running 7 tests
+test a_disabled_fieldset_excludes_radio_inputs_without_changing_the_authored_group ... ok
+test nameless_and_empty_name_radios_do_not_create_a_native_required_group ... ok
+test native_radio_inputs_match_all_official_fieldset_scope_states_and_form_constraints ... ok
+test official_radio_fieldset_fixture_is_complete_and_hash_verified ... ok
+test radio_inputs_in_one_group_obey_each_items_first_legend_and_outer_fieldset ... ok
+test retained_radio_input_contexts_read_current_sources_and_retire_with_the_item ... ok
+test standalone_radio_foreign_reconfiguration_is_rejected_before_replacing_input_state ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
+     Running tests\radio_group.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\radio_group-8ff3611e2b5e4706.exe)
+
+running 7 tests
+test absent_values_and_empty_field_names_are_not_successful_native_form_controls ... ok
+test group_context_rejects_other_windows_before_mutating_an_existing_item ... ok
+test replacing_group_sources_retires_old_selection_and_flags_without_remounting_items ... ok
+test semantic_disabled_spans_retain_focus_capability_while_native_buttons_do_not ... ok
+test standalone_empty_string_matches_the_actual_source_without_a_fake_group ... ok
+test submission_excludes_disabled_or_removed_options_and_remains_typed_under_reordering ... ok
+test typed_group_publishes_one_selection_and_named_native_submission ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\root_text_overrides.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\root_text_overrides-7223a3aa8b0bc9e4.exe)
+
+running 6 tests
+test authored_label_size_and_live_child_size_keep_leading_none_relative ... ok
+test authored_title_size_keeps_the_sources_unitless_leading ... ok
+test reconfiguration_and_live_recipe_size_preserve_the_original_author_source ... ok
+test root_family_override_and_clear_preserve_label_typography ... ok
+test root_family_override_preserves_card_title_recipe_size_line_height_and_weight ... ok
+test theme_defaults_and_palette_rebinding_preserve_same_owner_author_fields ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests\scroll_area.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\scroll_area-4ef5d0d5838a5292.exe)
+
+running 8 tests
+test configuration_replacement_retires_old_direction_and_bar_sources ... ok
+test live_resizing_keeps_position_until_the_new_range_requires_clamping ... ok
+test overflow_flags_follow_both_boundaries_threshold_changes_and_source_replacement ... ok
+test retired_controllers_and_cross_window_configuration_cannot_mutate_a_live_area ... ok
+test scrolling_retains_content_and_clips_hit_testing_to_the_viewport ... ok
+test source_vertical_full_height_overlays_content_even_with_a_corner ... ok
+test stable_scene_preserves_rail_and_thumb_geometry_without_paint_invalidation ... ok
+test viewport_without_overflow_accepts_explicit_focus_but_stays_out_of_tab_order ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\scroll_area_composition.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\scroll_area_composition-21345d35550cfee9.exe)
+
+running 4 tests
+test an_added_exported_bar_contributes_its_actual_thickness_to_the_shared_corner ... ok
+test an_orientation_source_changes_the_registered_axis_without_a_stale_corner ... ok
+test dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_refs ... ok
+test rebinding_a_part_releases_only_its_previous_area_and_retirement_is_window_owned ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\scroll_area_direction.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\scroll_area_direction-b4edeaccf3a62846.exe)
+
+running 4 tests
+test a_live_provider_changes_viewport_behavior_without_moving_css_content_or_remounting_it ... ok
+test changing_css_direction_clamps_the_existing_raw_coordinate_without_resetting_vertical_scroll ... ok
+test css_rtl_does_not_substitute_for_the_default_ltr_direction_context ... ok
+test reparenting_rebinds_the_viewport_and_configuration_replacement_keeps_its_new_provider ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\scroll_area_style.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\scroll_area_style-20a162b3022544f4.exe)
+
+running 3 tests
+test authored_thumb_margins_affect_the_ratio_and_scroll_position ... ok
+test caller_width_and_padding_define_actual_rail_and_thumb_geometry_reactively ... ok
+test custom_track_thickness_drives_the_other_axis_and_corner ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\select.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\select-bd69213ad29e006e.exe)
+
+running 16 tests
+test actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix ... ok
+test closed_trigger_and_value_boxes_match_the_pinned_browser_in_both_styles ... ok
+test form::a_value_publication_during_serialization_cannot_return_superseded_entries ... ok
+test form::single_multiple_required_disabled_readonly_empty_and_object_entries_match_the_official_form ... ok
+test form::the_shared_scalar_text_input_sanitizes_line_breaks_but_multiple_hidden_entries_preserve_them ... ok
+test form::unnamed_entries_do_not_suppress_required_validation_and_nonconverging_serializers_report_errors ... ok
+test groups_label_their_actual_native_group_and_separator_preserves_the_source_spacing ... ok
+test native_trigger_semantics_distinguish_disabled_readonly_and_the_current_value ... ok
+test retained_popup_matches_real_browser_alignment_and_becomes_inert_after_close ... ok
+test semantics::a_rejected_content_replacement_preserves_the_committed_list_relation ... ok
+test semantics::a_successful_replacement_publishes_the_new_list_and_old_retirement_cannot_clear_it ... ok
+test semantics::a_visible_group_label_has_real_accessible_text_for_its_group_relation ... ok
+test semantics::an_empty_serialized_single_value_exposes_an_empty_semantic_value_when_placeholder_is_painted ... ok
+test semantics::an_open_trigger_controls_its_real_list_and_close_withdraws_the_relation ... ok
+test semantics::field_context_updates_real_trigger_availability_and_validation_without_replacing_the_value ... ok
+test semantics::switching_selection_mode_updates_the_mounted_lists_multi_selection_semantics ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests\select_fieldset.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\select_fieldset-6e0c717a8336ccc2.exe)
+
+running 6 tests
+test a_checkbox_in_select_portal_does_not_inherit_the_select_owners_fieldset ... ok
+test a_trigger_can_be_native_disabled_while_its_root_input_remains_successful ... ok
+test native_select_matches_independent_root_trigger_and_portal_fieldset_scopes ... ok
+test official_select_fieldset_fixture_is_complete_and_hash_verified ... ok
+test select_hidden_input_inherits_disabled_fieldset_without_overwriting_root_state ... ok
+test serialization_cannot_return_an_entry_after_disabling_its_native_input_scope ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s
+
+     Running tests\sheet.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\sheet-3deed2940a1f174e.exe)
+
+running 6 tests
+test a_foreign_title_configuration_is_rejected_before_mutating_the_existing_native_title ... ok
+test controlled_and_canceled_sheet_proposals_do_not_construct_unowned_content ... ok
+test every_edge_uses_the_source_breakpoint_border_and_content_height_without_centered_dialog_chrome ... ok
+test live_side_preserves_the_current_body_but_close_and_reopen_constructs_fresh_state ... ok
+test replacing_side_sources_retires_old_observers_and_replaces_only_the_next_mount_factory ... ok
+test sheet_motion_is_paint_only_and_close_visibility_and_viewport_sources_can_be_replaced ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\slider_accessibility.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_accessibility-7075ca97ef545201.exe)
+
+running 4 tests
+test accessible_name_names_the_group_without_labelling_each_nested_range ... ok
+test public_root_metadata_matches_every_official_phase_without_value_events_or_remounts ... ok
+test reconfiguration_retires_old_relations_and_failed_configuration_is_atomic ... ok
+test root_accessibility_source_is_complete_and_hashes_are_unchanged ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+
+     Running tests\slider_alignment.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_alignment-71b1bf31590cce42.exe)
+
+running 3 tests
+test alignment_reconfiguration_retires_old_sources_and_keeps_valid_replacements_atomic ... ok
+test alignment_updates_preserve_numeric_state_input_identity_and_authored_track_sizes ... ok
+test every_property_only_scene_matches_official_center_edge_and_client_edge_geometry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests\slider_fieldset.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_fieldset-8692511ca770bc7b.exe)
+
+running 7 tests
+test descendant_notifications_cannot_restore_an_obsolete_parent_value ... ok
+test first_legend_skips_its_own_fieldset_but_not_a_disabled_outer_fieldset ... ok
+test inherited_disabling_is_live_preserves_values_and_retires_replaced_sources ... ok
+test nested_range_inputs_match_official_fieldset_availability_without_disabling_the_root ... ok
+test published_disability_observers_see_current_input_participation ... ok
+test rebinding_from_a_descendant_notification_retires_the_running_parent_publication ... ok
+test reversing_disability_from_its_public_observer_keeps_inputs_and_scope_coherent ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests\slider_form.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_form-9b011ae1759e45c8.exe)
+
+running 4 tests
+test actual_native_forms_match_all_34_official_initial_scenes_without_changing_raw_values ... ok
+test browser_serialization_constraints_are_reported_and_disabled_inputs_do_not_validate ... ok
+test live_bindings_follow_names_owners_constraints_and_reconfiguration ... ok
+test unconfigured_foreign_and_retired_controls_cannot_be_bound_or_read ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests\slider_format.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_format-eea47f7056d11c97.exe)
+
+running 5 tests
+test all_official_format_scenes_match_native_values_forms_and_live_publications ... ok
+test initial_explicit_formats_apply_to_range_scalar_and_multiple_thumb_values ... ok
+test reconfiguration_validates_options_before_replacing_sources_and_subscriptions ... ok
+test rejected_live_readings_do_not_commit_options_on_a_failed_frame ... ok
+test retained_uncontrolled_thumbs_share_index_zero_after_values_shrink_to_one ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.59s
+
+     Running tests\slider_value_text.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_value_text-6d85b0b39df25ebf.exe)
+
+running 4 tests
+test actual_range_thumbs_publish_official_readable_values_beside_raw_numbers ... ok
+test language_changes_keep_thumb_identity_actions_bounds_raw_values_and_form_entries ... ok
+test leaving_a_range_clears_readable_text_and_live_signed_zeros_keep_their_own_descriptions ... ok
+test reconfiguration_releases_old_locale_sources_and_rejects_invalid_replacement_atomically ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\slider_zero.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_zero-5cfac4e568fb2cee.exe)
+
+running 2 tests
+test array_values_keep_both_zero_signs_instead_of_using_scalar_clamping ... ok
+test scalar_clamping_preserves_ecmascript_zero_signs_in_actual_numeric_thumbs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\sonner_modal_reference.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\sonner_modal_reference-c5775d289d9448c5.exe)
+
+running 1 test
+test official_modal_notification_reference_keeps_source_hashes_and_modal_ownership ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\table.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\table-c4eb58ef647422d5.exe)
+
+running 7 tests
+test an_empty_table_has_native_document_semantics_without_invented_rows_or_grid_actions ... ok
+test columns_share_all_rows_and_resize_without_remounting_cells ... ok
+test hiding_a_wide_row_releases_its_column_constraint_without_remounting_survivors ... ok
+test invalid_window_reconfiguration_is_rejected_before_retiring_the_table ... ok
+test multiple_bottom_captions_reserve_independent_space_and_keep_authored_order ... ok
+test replacing_selected_sources_retires_the_old_color_binding_without_adding_actions ... ok
+test source_colspan_clamps_zero_to_one_and_does_not_create_a_giant_range ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\tabs.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\tabs-f582bd06615a4f41.exe)
+
+running 11 tests
+test a_panel_factory_that_switches_tabs_cannot_expose_its_obsolete_candidate ... ok
+test explicit_disabled_defaults_and_controlled_missing_values_keep_their_ownership ... ok
+test keep_mounted_preserves_the_same_native_body_across_selection ... ok
+test list_padding_reserves_both_edges_in_every_style_variant_and_orientation ... ok
+test panel_text_inherits_its_callers_color_instead_of_resetting_it_at_the_tabs_root ... ok
+test parts_reject_another_window_before_mutating_existing_owners ... ok
+test pending_panel_setup_does_not_retain_application_captures_after_root_exit ... ok
+test removed_owners_release_captured_factories_even_when_the_widget_box_is_retained ... ok
+test removed_roots_retire_their_weak_contexts ... ok
+test tabs_publish_native_roles_selected_disabled_and_bidirectional_panel_relations ... ok
+test uncontrolled_fallback_commits_before_automatic_notifications_and_ignores_cancel ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests\text_inline_fonts.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\text_inline_fonts-f0b8ab9a9f1cc612.exe)
+
+running 1 test
+test native_inline_font_boxes_match_browser_metrics_across_sizes_weights_and_nested_fonts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests\theme_typography.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\theme_typography-6b19e60fe611f601.exe)
+
+running 1 test
+test theme_foreground_scope_preserves_outer_metrics_authored_controls_and_late_text ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\toggle.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\toggle-4865db000fc931f9.exe)
+
+running 5 tests
+test live_pressed_disabled_invalid_and_source_replacement_preserve_toggle_identity ... ok
+test malformed_icon_replacement_keeps_the_old_live_state_and_handlers ... ok
+test official_sizes_icons_and_outline_borders_determine_native_intrinsic_width ... ok
+test public_recipe_keeps_pressed_hover_and_invalid_focus_states_distinct ... ok
+test real_inter_label_and_marker_geometry_match_the_official_installed_recipe ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\toggle_group.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\toggle_group-fb1f5a898929621c.exe)
+
+running 7 tests
+test first_available_tab_stop_is_independent_of_selection_and_disabled_state_is_live ... ok
+test group_value_controls_real_pressed_buttons_and_overrides_child_size_without_rebuilding ... ok
+test invalid_spacing_replacement_is_atomic ... ok
+test joined_outline_uses_one_shared_edge_in_both_styles ... ok
+test official_vertical_style_stretches_members_to_the_longest_content ... ok
+test rejected_candidate_and_committed_reorder_preserve_selection_and_surviving_nodes ... ok
+test replacing_group_sources_retires_old_values_and_availability_and_keeps_member_identity ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\tooltip.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\tooltip-445873d202993571.exe)
+
+running 13 tests
+test a_closed_default_trigger_is_preserved_until_its_first_open ... ok
+test a_controlled_open_transition_resolves_the_single_registered_native_trigger ... ok
+test an_open_tooltip_closes_when_its_active_trigger_moves_to_another_root ... ok
+test cursor_both_excludes_actual_portal_hits_and_live_axis_changes_retain_content ... ok
+test disabled_tooltips_do_not_disable_the_native_trigger_or_mutate_controlled_open ... ok
+test foreign_and_retired_roots_cannot_replace_a_working_trigger_and_invalid_delays_are_rejected ... ok
+test implicit_trigger_selection_forwards_its_payload_on_a_later_controlled_open ... ok
+test missing_reference_closure_preserves_vetoed_ownership_and_controlled_open_values ... ok
+test nonhoverable_tooltip_portals_keep_their_text_and_focus_semantics_without_intercepting_pointers ... ok
+test provider_alias_groups_actual_native_roots_and_new_owners_close_peers_without_focus_stealing ... ok
+test replacing_a_trigger_registration_within_one_input_does_not_close_the_same_open_tooltip ... ok
+test retained_tooltip_roots_rebind_position_and_optional_viewport_without_recreating_the_body ... ok
+test untriggered_factories_are_lazy_and_live_anchor_updates_keep_the_authored_body ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests\tooltip_content.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\tooltip_content-aafe15a765c466d5.exe)
+
+running 4 tests
+test default_dynamic_body_preserves_the_source_gap_between_separately_authored_children ... ok
+test live_dom_flow_and_logical_context_are_independent_and_keep_the_native_body ... ok
+test native_tooltip_content_matches_all_official_physical_and_logical_side_boxes ... ok
+test tooltip_defaults_flips_live_and_rejected_reconfiguration_keeps_its_original_owner_sources ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests\typography.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\typography-fc35322d6f0814c1.exe)
+
+running 2 tests
+test bundled_inter_medium_uses_the_official_browser_glyph_advance ... ok
+test native_line_baselines_match_the_installed_browser_across_sizes_and_weights ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\upstream.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\upstream-3c608b16eac33be9.exe)
+
+running 3 tests
+test documented_inventory_matches_current_module_status_and_evidence_counts ... ok
+test entire_official_registry_is_pinned_and_hash_verified ... ok
+test registry_semantic_evidence_resolves_to_real_native_sources ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+

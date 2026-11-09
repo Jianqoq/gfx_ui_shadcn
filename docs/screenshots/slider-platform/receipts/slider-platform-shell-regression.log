@@ -1,0 +1,22 @@
+F......
+======================================================================
+FAIL: test_capture_shell_can_load_the_hash_cmdlet_in_the_actual_desktop_environment (test_compare_slider_platform.PlatformCheckerTests.test_capture_shell_can_load_the_hash_cmdlet_in_the_actual_desktop_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "G:\Code\gfx-ui-shadcn-progress-overlap\tools\test_compare_slider_platform.py", line 74, in test_capture_shell_can_load_the_hash_cmdlet_in_the_actual_desktop_environment
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Get-Command : The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ Get-Command Get-FileHash -ErrorAction Stop | Out-Null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.211s
+
+FAILED (failures=1)

@@ -25,3 +25,5 @@ docs/screenshots/slider-format/receipts/** -text whitespace=cr-at-eol,-blank-at-
 # Preserve raw Slider alignment acceptance receipts.
 docs/screenshots/slider-alignment/receipts/** -text whitespace=cr-at-eol,-blank-at-eof
 docs/screenshots/slider-accessibility/receipts/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/screenshots/slider-platform/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/screenshots/slider-platform/receipts/*.log -text -whitespace
