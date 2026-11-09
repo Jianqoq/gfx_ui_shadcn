@@ -2061,7 +2061,7 @@
     }
   },
   "file_hashes": {
-    "before/binary.json": "0d5c752a319dd3dd9d5ac6dceb4710d1442623907b2757aa24d08a12ed92f92a",
+    "before/binary.json": "4bc06b6c80d0f4bcd9389abfd2c346bf97a19febf4a730233ab51cc883ca22e3",
     "before/comparison.json": "dccce549462fa1b977e412d694d062eedd146794b00c9a8f1f6eecff69fecbd6",
     "before/native-selection-ink-nova-dark-background.png": "9c807fda2d67aa978929348d6d3b3c30772a8b18b295dd47f0992e568084bc0d",
     "before/native-selection-ink-nova-dark-colored.png": "3928aa8c62d146734c032268e776956a3e6b65d855fba2b46956faa26739ecfc",
@@ -2116,7 +2116,7 @@
     "browser-selection-ink-vega-light-plain.png": "102c636feb3cb785eac97e1ad55fb3c2004c469f559478c8b7de81b8f5006366",
     "browser-selection-ink-vega-light-transparent.png": "9e6791dc857c0a4c7357eec62aa8083ecccb57256a4d49670017be84903b0e3b",
     "browser-selection-ink.json": "0d8180279f3347a906599419c42795b55f69951680407978b060fc5503360664",
-    "dependencies.json": "415b283609ab03e08627631b549e3dd1331f85a4704f241c1b9d889f83008bc7",
+    "dependencies.json": "563dae482e16f1e23bcfdb296ff04ee20254f7e4e8c7b1941db406c8ee48d167",
     "inputs.zip": "235f602e146bf322e67979bd8a3d38e552ecbcb3ee9665a7c7ec316f31334671",
     "native-selection-ink-nova-dark-background.png": "9c807fda2d67aa978929348d6d3b3c30772a8b18b295dd47f0992e568084bc0d",
     "native-selection-ink-nova-dark-colored.png": "195bae3d5e961b082e623abcf243ad3ca604287f5c37fc7e121da77b7fc3439a",
@@ -2146,7 +2146,7 @@
     "native-selection-ink-vega-light-plain.png": "b7713dc45a4bcd8a7f023f09e4fb1907923dc2b02d40758bfc77f1b48234b99f",
     "native-selection-ink-vega-light-transparent.png": "6610c92328579b30cb747ab374ad3053ad32baa5df9948448d0d6a3b72f95eae",
     "native-selection-ink-vega-light.json": "ec4c7d384e7d0cefd6634d0f6540c60d0fc4de0447d68c03b476628344eeceb8",
-    "range-extents.json": "3922fe6f404977bb2c151f078eb76d4954057ad1d77c46fe22f1d5114d07a226",
+    "range-extents.json": "d314a0e3c97cc7d3466d220a6d2fa0ccea064d23c7a944aedbdbaf2e04d447f6",
     "raw-journals.zip": "ede89526e3973500cba000318897402104e4eb234d0af0e9dfdec3682c3cda13",
     "selection-ink-comparison.json": "e4ef5d47aa302f62d6f3316bcf38f151777c232b07bce565c9435024d944e7df"
   }
