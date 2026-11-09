@@ -68,6 +68,16 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
             1400,
             include_str!("../../../../tests/fixtures/slider-window-browser.json"),
         ),
+        (
+            20,
+            140,
+            include_str!("../../../../tests/fixtures/slider-recovery-projection-browser.json"),
+        ),
+        (
+            24,
+            176,
+            include_str!("../../../../tests/fixtures/slider-recovery-lifecycle-browser.json"),
+        ),
     ] {
         let oracle: Value = serde_json::from_str(text).unwrap();
         let reports = oracle["reports"].as_array().unwrap();
@@ -90,13 +100,16 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
     }
 }
 #[test]
-fn retained_projection_matches_140_source_states_across_resize_shape_orientation_and_zero_sizes() {
+fn retained_projection_matches_140_measured_states_across_resize_shape_orientation_and_zero_sizes()
+{
     let cases: Vec<Value> = serde_json::from_str(include_str!(
         "../../../../tests/fixtures/slider-projection-cases.json"
     ))
     .unwrap();
+    // Keep the literal defect fixture above. This independent source measurement records
+    // reference-only invalidation/restoration and preserves finite caches and physical IDs.
     let oracle: Value = serde_json::from_str(include_str!(
-        "../../../../tests/fixtures/slider-projection-browser.json"
+        "../../../../tests/fixtures/slider-recovery-projection-browser.json"
     ))
     .unwrap();
     let mut differences = Vec::new();

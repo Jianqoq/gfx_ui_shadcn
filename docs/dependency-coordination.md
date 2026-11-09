@@ -850,3 +850,32 @@ after actual zero-value Shares/USD/% switching and 690 UI Release checks / 47 op
 Its main publication and final combined checks are still owner-reported separately.
 Preserve that accepted graph and HOLD on this separate ARIA/alignment/SDK candidate.
 Formal registry completion remains five verified / 59 in progress.
+
+
+## Integrated Slider initial-hidden recovery — HOLD
+
+This candidate reconciles the accepted isolated 112aa852 correction with component da5ed768
+and its renderer f67126cb / Tileink64a4aedb / Motioned9807a0 graph. Only cached invalid
+edge measurements retry after positive extents; existing finite caches, Center behavior,
+mode/observer lifetimes, values, callbacks and retained input identities stay intact.
+The full candidate fails the zero-value hidden-to-visible test before the correction.
+
+The final workspace passes 1,433 Release tests / 141 suites / five original ignores,
+actual source-install consumer compile/run, docs, fmt and strict workspace/all-target
+Clippy. Targeted checks pass 47 Slider internal tests plus all seven visibility/alignment
+integration tests, including 24 Edge/EdgeClientOnly hidden or zero-width semantic scenes.
+107 Python and eight reference checks pass. Actual windows repeat 12 visibility scenes /
+60 states, 64 alignment scenes / 516 states and 32 metadata scenes / 256 states.
+Another 32 real Windows UIA scenes compare 200 name/FullDescription properties:
+180 match exactly; twenty repeated-IDREF string differences stay explicit. Four existing
+Chromium fixed-point alignment differences are classified without a general tolerance change.
+All 1,544 adjacent freshly captured PNGs exactly match their existing archived bytes;
+72 new visibility/reference PNGs complete the new evidence bundle.
+See slider-visibility-integration.md and screenshots/slider-visibility/validation.json.
+
+App owner reports main 676cc3a73d0e970eaefa8cd3df9911341ad06a25 with accepted component112aa852 /
+renderer34156669 / Tileink1fb6f760 / Motioned9807a0. UI 698 pass/48 opt-in ignores, Host98/3,
+Core+Engine125/0, Engine client12/1 and workspace/packaging23/1 pass; seven targeted DX12
+scenarios and real historical/strategy Engine flows passed. These are owner-reported results,
+not this component candidate's integration acceptance. Preserve the accepted App graph and HOLD.
+The complete registry stays five verified / 59 in progress.

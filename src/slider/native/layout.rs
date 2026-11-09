@@ -62,7 +62,16 @@ fn update_thumb(
             .get()
             .then_some((control_content, part.content_size.get()));
         if measurement.is_none_or(|old| {
-            !crate::slider::state::same_number(old.input, input) || old.resize != resize
+            !crate::slider::state::same_number(old.input, input)
+                || old.resize != resize
+                // First-born edge thumbs can cache no position while hidden without an
+                // observer. Recover only that invalid measurement once extents exist;
+                // a previously finite cache keeps its original source semantics.
+                || old.position.is_none()
+                    && axis.is_finite()
+                    && axis > 0.
+                    && thumb_axis.is_finite()
+                    && thumb_axis > 0.
         }) {
             let position = (thumb_axis * 0.5 + (axis - thumb_axis) * input / 100.) / axis * 100.;
             let next = position.is_finite().then_some(position);

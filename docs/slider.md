@@ -927,3 +927,11 @@ it does not replace the still-required physical Field/label/track window sequenc
 [Platform names and descriptions](slider-platform.md) binds the common SDK correction,
 actual Windows UIA observations and the separate raw-metadata window matrix. It retains
 repeated HTML IDREF differences and does not close the complete Slider parity gate.
+
+
+## Initial-hidden recovery in the full candidate
+
+[Integrated visibility recovery](slider-visibility-integration.md) reconciles the
+App-accepted invalid-cache correction with the newer alignment and Root metadata
+APIs. Original source defect captures and separate measured references remain
+independent; finite caches and controlled values retain their original contracts.

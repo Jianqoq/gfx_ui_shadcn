@@ -1,0 +1,61 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 3m 46s
+     Running unittests src\lib.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\gfx_ui_shadcn-e88e39a601fedeab.exe)
+
+running 47 tests
+test slider::form::range::tests::range_submission_matches_2052_independent_browser_projections ... ok
+test slider::math::tests::all_official_collision_modes_preserve_current_and_press_baseline_semantics ... ok
+test slider::math::tests::clamp_preserves_javascript_nan_propagation_and_infinite_intermediates ... ok
+test slider::math::tests::keyboard_direction_distance_and_off_grid_values_have_native_error_boundaries ... ok
+test slider::math::tests::keyboard_increment_precision_uses_the_rounded_current_value ... ok
+test slider::math::tests::keyboard_intermediate_overflow_still_clamps_to_the_finite_domain ... ok
+test slider::math::tests::official_decimal_and_step_rounding_match_exact_ieee_results ... ok
+test slider::math::tests::official_input_projection_and_distance_veto_are_distinct_from_pointer_collisions ... ok
+test slider::math::tests::oracle_json_numbers_keep_the_authored_f64_bit_pattern ... ok
+test slider::math::tests::source_hashes_are_checked_for_the_numeric_oracle ... ok
+test slider::math::tests::source_keyboard_increment_helper_matches_before_native_input_projection ... ok
+test slider::model::tests::absent_default_uses_first_configured_min_and_scalar_keeps_two_physical_thumbs ... ok
+test slider::model::tests::canceled_swap_does_not_leak_index_or_replace_the_last_accepted_proposal ... ok
+test slider::model::tests::controlled_rejection_still_commits_the_last_accepted_pointer_proposal ... ok
+test slider::model::tests::direct_controlled_publications_refresh_snapshot_number_identity ... ok
+test slider::model::tests::disabling_in_change_cancels_capture_but_does_not_veto_the_accepted_value ... ok
+test slider::model::tests::explicit_interaction_cancel_retires_capture_without_committing_or_replacing_value ... ok
+test slider::model::tests::foreign_window_and_retained_context_cannot_reconfigure_a_retired_owner ... ok
+test slider::model::tests::host_publications_retain_signed_zero_without_emitting_numeric_change_callbacks ... ok
+test slider::model::tests::keyboard_cancel_errors_and_canceled_capture_never_commit ... ok
+test slider::model::tests::native_controller_matches_all_frozen_browser_keyboard_phases_and_callback_order ... ok
+test slider::model::tests::one_element_array_pointer_proposal_is_scalar_but_default_template_stays_one_thumb ... ok
+test slider::model::tests::overlapping_maxima_rewind_only_a_direct_thumb_press_not_a_track_tie ... ok
+test slider::model::tests::raw_arrays_stay_unclamped_empty_arrays_have_no_parts_and_invalid_updates_are_errors ... ok
+test slider::model::tests::rejected_candidates_cannot_replace_a_committed_slider_configuration ... ok
+test slider::model::tests::retained_single_value_thumbs_share_the_official_logical_index_in_every_path ... ok
+test slider::native::pointer::buttons::tests::deferred_outside_blur_requests_a_real_frame_without_a_screenshot_or_value_change ... ok
+test slider::native::pointer::tests::reconfiguration_reuses_the_owner_scoped_pointer_observer ... ok
+test slider::native::tests::controlled_shape_edits_retain_surviving_thumb_identity_and_idle_frames_do_not_rebuild ... ok
+test slider::native::tests::field::root_preserves_the_official_group_role_for_all_field_scenarios ... ok
+test slider::native::tests::identity::live_value_identity_matches_84_source_states_after_resize_and_signed_zero_publications ... ok
+test slider::native::tests::lifecycle::dynamically_added_thumb_lifetimes_match_176_measured_reference_states ... ok
+test slider::native::tests::native_initial_parts_match_all_100_official_scene_boxes_without_clamping_array_values ... ok
+test slider::native::tests::paint::expanded_targets_follow_live_style_and_inherited_clipping ... ok
+test slider::native::tests::paint::focus_layers_change_hit_order_without_reordering_semantics_layout_or_identity ... ok
+test slider::native::tests::paint::nova_expanded_thumb_target_keeps_original_pointer_coordinates_and_semantic_box ... ok
+test slider::native::tests::projection::retained_projection_matches_140_measured_states_across_resize_shape_orientation_and_zero_sizes ... ok
+test slider::native::tests::projection::source_oracles_keep_their_official_sources_and_inputs_hash_verified ... ok
+test slider::native::tests::reconfiguration_updates_existing_thumb_skin_without_replacing_its_identity ... ok
+test slider::native::tests::value_publications_preserve_custom_track_geometry ... ok
+test slider::native::thumb::skin::tests::css_shadow_alpha_retains_the_authored_float_precision ... ok
+test slider::native::thumb::tests::physical_press_keeps_only_novas_ring_when_hover_ends_without_inventing_focus_paint ... ok
+test slider::native::thumb::tests::vega_applies_both_official_shadow_sm_layers_and_live_nova_removes_them ... ok
+test slider::value_text::tests::empty_and_absent_formats_are_distinct_and_scalar_thumbs_share_index_zero ... ok
+test slider::value_text::tests::options_validate_only_for_rendered_numeric_inputs ... ok
+test slider::value_text::tests::rejected_options_do_not_publish_partial_text_or_discard_the_valid_formatter ... ok
+test slider::value_text::tests::signed_zero_and_retained_extra_thumbs_follow_the_official_value_index_rule ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 714 filtered out; finished in 5.13s
+
+     Running tests\slider_visibility.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_visibility-f351d66f5db3ff03.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+

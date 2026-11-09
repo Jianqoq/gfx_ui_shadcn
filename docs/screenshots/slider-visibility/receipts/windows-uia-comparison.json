@@ -1,0 +1,1683 @@
+{
+  "scope": "Actual initial Windows UIA name and FullDescription for every official Root metadata scene; speech and dynamic UIA phases are not measured",
+  "full_component_parity": false,
+  "full_platform_name_parity": false,
+  "native_executable_sha256": "443c0c23b33a4246d5562f83fea8b39507692f49006b47dba2e74518ec56a421",
+  "reference_sha256": "1d2ddac524956c139c24a9d593277da9d9bd1f782f0eae4f9eadb965adacb3d6",
+  "native_windows": 32,
+  "known_property_differences": 20,
+  "reports": [
+    {
+      "scene": "nova-light-default",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-root-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Portfolio risk",
+          "official_browser": "Portfolio risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-referenced-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-label-and-reference",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-ordered-labels",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account. Choose allocation.",
+          "official_browser": "Percent of account. Choose allocation. Percent of account.",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Percent of account. Choose allocation. Percent of account.",
+            "native_contract": "Percent of account. Choose allocation."
+          }
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 3,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 3,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-empty-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Only group",
+          "official_browser": "Only group",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-missing-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-vertical-disabled",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-default",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-root-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Portfolio risk",
+          "official_browser": "Portfolio risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-referenced-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-label-and-reference",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ordered-labels",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account. Choose allocation.",
+          "official_browser": "Percent of account. Choose allocation. Percent of account.",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Percent of account. Choose allocation. Percent of account.",
+            "native_contract": "Percent of account. Choose allocation."
+          }
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 3,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 3,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-empty-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Only group",
+          "official_browser": "Only group",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-missing-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-vertical-disabled",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-default",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-root-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Portfolio risk",
+          "official_browser": "Portfolio risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-referenced-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-label-and-reference",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ordered-labels",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account. Choose allocation.",
+          "official_browser": "Percent of account. Choose allocation. Percent of account.",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Percent of account. Choose allocation. Percent of account.",
+            "native_contract": "Percent of account. Choose allocation."
+          }
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 3,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 3,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-empty-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Only group",
+          "official_browser": "Only group",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-missing-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-vertical-disabled",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-default",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-root-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Portfolio risk",
+          "official_browser": "Portfolio risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-referenced-label",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-label-and-reference",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation",
+          "official_browser": "Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ordered-labels",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account. Choose allocation.",
+          "official_browser": "Percent of account. Choose allocation. Percent of account.",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Percent of account. Choose allocation. Percent of account.",
+            "native_contract": "Percent of account. Choose allocation."
+          }
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 3,
+          "property": "name",
+          "actual": "Allocation Trade risk",
+          "official_browser": "Allocation Trade risk Allocation",
+          "known_difference": {
+            "kind": "ordered-unique-native-IDREFs",
+            "browser": "Allocation Trade risk Allocation",
+            "native_contract": "Allocation Trade risk"
+          }
+        },
+        {
+          "node": 3,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-empty-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Only group",
+          "official_browser": "Only group",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-missing-relations",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Percent of account.",
+          "official_browser": "Percent of account.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk",
+          "official_browser": "Trade risk",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-vertical-disabled",
+      "empty_placeholder_help_verified": true,
+      "observations": [
+        {
+          "node": 0,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 0,
+          "property": "full_description",
+          "actual": "Choose allocation.",
+          "official_browser": "Choose allocation.",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 1,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "name",
+          "actual": "Trade risk Allocation",
+          "official_browser": "Trade risk Allocation",
+          "known_difference": null
+        },
+        {
+          "node": 2,
+          "property": "full_description",
+          "actual": "",
+          "official_browser": "",
+          "known_difference": null
+        }
+      ]
+    }
+  ]
+}

@@ -3870,7 +3870,8 @@
         "src/number_format/format/tests.rs",
         "tests/slider_format.rs",
         "tests/slider_alignment.rs",
-        "tests/slider_accessibility.rs"
+        "tests/slider_accessibility.rs",
+        "tests/slider_visibility.rs"
       ],
       "visual_captures": [
         "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",

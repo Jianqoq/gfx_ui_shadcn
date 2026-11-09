@@ -1,0 +1,27 @@
+   Compiling gfx_ui_shadcn v0.1.0 (G:\Code\gfx-ui-shadcn-progress-overlap)
+    Finished `release` profile [optimized] target(s) in 3.55s
+     Running tests\slider_visibility.rs (G:\Code\northstar-trading-app\target\shadcn-format-build\release\deps\slider_visibility-f351d66f5db3ff03.exe)
+
+running 4 tests
+test corrected_geometry_references_keep_original_oracles_and_finite_cache_lifetimes ... ok
+test successful_first_measurement_keeps_its_original_resize_cache_semantics ... ok
+test upstream_visibility_defect_is_preserved_as_independent_source_evidence ... ok
+test zero_scalar_survives_initial_hidden_or_zero_width_then_visible_without_remount_or_value_change ... FAILED
+
+failures:
+
+---- zero_scalar_survives_initial_hidden_or_zero_width_then_visible_without_remount_or_value_change stdout ----
+
+thread 'zero_scalar_survives_initial_hidden_or_zero_width_then_visible_without_remount_or_value_change' (39212) panicked at tests\slider_visibility.rs:110:21:
+assertion `left == right` failed: Nova/Light/root-hidden: invalid initial geometry stayed cached
+  left: 0
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    zero_scalar_survives_initial_hidden_or_zero_width_then_visible_without_remount_or_value_change
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `--test slider_visibility`

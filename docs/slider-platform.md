@@ -6,8 +6,9 @@ f67126cb962a6b6c1bbf25d0dd7756c2034452ac. Tileink remains
 64a4aedbbe54dd7ea65be2029a49d9ad81fc55db and Motion remains
 ed9807a0d35ecf6eb7270b73649fed67b7fce72f. Taffy and Cosmic Text remain official.
 The App's separately accepted zero-value visibility pair is not changed.
-That isolated initial-hidden visibility correction still needs reconciliation into
-this fuller candidate before App adoption; this branch remains HOLD.
+At this checkpoint the isolated initial-hidden visibility correction was still
+separate. The [integration follow-up](slider-visibility-integration.md) reconciles it
+with this fuller implementation. App adoption still requires owner acceptance.
 
 ## Root cause and boundary
 
