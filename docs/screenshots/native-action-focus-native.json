@@ -1,6 +1,6 @@
 {
   "checkpoint": "Default native action auto outline and same-owner pointer focus",
-  "recorded_utc": "2026-11-09T07:07:37.243493+00:00",
+  "recorded_utc": "2026-11-09T07:21:19.140420+00:00",
   "component_release": {
     "passed": 1379,
     "ignored": 5,
@@ -24,10 +24,12 @@
   "strict_workspace_all_target_release_clippy": true,
   "format_check": true,
   "source_installed_consumer_compiles_and_runs": true,
-  "evidence_tool_tests": 53,
+  "evidence_tool_tests": 54,
   "reference_integrity_tests": 8,
   "validation_steps": [
     {
+      "exit_code": 0,
+      "finished_utc": "2026-11-09T07:18:40.6250425Z",
       "arguments": [
         "test",
         "--locked",
@@ -38,12 +40,12 @@
         "--lib",
         "--tests"
       ],
-      "finished_utc": "2026-11-09T07:03:47.3852744Z",
-      "name": "tests",
-      "started_utc": "2026-11-09T06:53:31.3334806Z",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:13:58.1651252Z",
+      "name": "tests"
     },
     {
+      "exit_code": 0,
+      "finished_utc": "2026-11-09T07:18:48.7160341Z",
       "arguments": [
         "test",
         "--locked",
@@ -53,24 +55,24 @@
         "dx12",
         "--doc"
       ],
-      "finished_utc": "2026-11-09T07:03:52.6982808Z",
-      "name": "doc",
-      "started_utc": "2026-11-09T07:03:47.3989188Z",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:18:40.6378517Z",
+      "name": "doc"
     },
     {
+      "exit_code": 0,
+      "finished_utc": "2026-11-09T07:18:51.1831484Z",
       "arguments": [
         "fmt",
         "--all",
         "--",
         "--check"
       ],
-      "finished_utc": "2026-11-09T07:03:55.1343766Z",
-      "name": "fmt",
-      "started_utc": "2026-11-09T07:03:52.6991935Z",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:18:48.7168884Z",
+      "name": "fmt"
     },
     {
+      "exit_code": 0,
+      "finished_utc": "2026-11-09T07:18:54.6337539Z",
       "arguments": [
         "clippy",
         "--locked",
@@ -83,12 +85,12 @@
         "-D",
         "warnings"
       ],
-      "finished_utc": "2026-11-09T07:05:00.4570080Z",
-      "name": "clippy",
-      "started_utc": "2026-11-09T07:03:55.1351053Z",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:18:51.1839507Z",
+      "name": "clippy"
     },
     {
+      "exit_code": 0,
+      "finished_utc": "2026-11-09T07:18:55.1569523Z",
       "arguments": [
         "build",
         "--locked",
@@ -100,10 +102,8 @@
         "--example",
         "tooltip_cursor"
       ],
-      "finished_utc": "2026-11-09T07:05:14.3180505Z",
-      "name": "native-build",
-      "started_utc": "2026-11-09T07:05:00.4577762Z",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:18:54.6344944Z",
+      "name": "native-build"
     }
   ],
   "dependencies": {
@@ -132,148 +132,148 @@
   },
   "cursor_native_receipts": [
     {
-      "finished_utc": "2026-11-09T07:06:24.1340501Z",
-      "started_utc": "2026-11-09T07:06:23.0292106Z",
+      "finished_utc": "2026-11-09T07:20:22.3687558Z",
       "style": "nova",
       "axis": "none",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:21.4527436Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:24.5780603Z",
-      "started_utc": "2026-11-09T07:06:24.1497351Z",
+      "finished_utc": "2026-11-09T07:20:22.8695682Z",
       "style": "nova",
       "axis": "x",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:22.3897912Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:24.9323703Z",
-      "started_utc": "2026-11-09T07:06:24.5799665Z",
+      "finished_utc": "2026-11-09T07:20:23.2913264Z",
       "style": "nova",
       "axis": "y",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:22.8714271Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:25.2833090Z",
-      "started_utc": "2026-11-09T07:06:24.9334426Z",
+      "finished_utc": "2026-11-09T07:20:23.8258034Z",
       "style": "nova",
       "axis": "both",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:23.2923788Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:26.1161253Z",
-      "started_utc": "2026-11-09T07:06:25.2843183Z",
+      "finished_utc": "2026-11-09T07:20:24.8566945Z",
       "style": "nova",
       "axis": "none",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:23.8271057Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:26.4612802Z",
-      "started_utc": "2026-11-09T07:06:26.1171297Z",
+      "finished_utc": "2026-11-09T07:20:25.3312268Z",
       "style": "nova",
       "axis": "x",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:24.8577781Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:26.8245442Z",
-      "started_utc": "2026-11-09T07:06:26.4622436Z",
+      "finished_utc": "2026-11-09T07:20:26.0026617Z",
       "style": "nova",
       "axis": "y",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:25.3326384Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:27.1811318Z",
-      "started_utc": "2026-11-09T07:06:26.8255824Z",
+      "finished_utc": "2026-11-09T07:20:26.5862695Z",
       "style": "nova",
       "axis": "both",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:26.0040366Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:28.0186504Z",
-      "started_utc": "2026-11-09T07:06:27.1823233Z",
+      "finished_utc": "2026-11-09T07:20:27.6126433Z",
       "style": "vega",
       "axis": "none",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:26.5875817Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:28.3636860Z",
-      "started_utc": "2026-11-09T07:06:28.0195103Z",
+      "finished_utc": "2026-11-09T07:20:28.1055435Z",
       "style": "vega",
       "axis": "x",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:27.6139319Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:28.7168498Z",
-      "started_utc": "2026-11-09T07:06:28.3645369Z",
+      "finished_utc": "2026-11-09T07:20:28.9593818Z",
       "style": "vega",
       "axis": "y",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:28.1071943Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:29.0692954Z",
-      "started_utc": "2026-11-09T07:06:28.7178281Z",
+      "finished_utc": "2026-11-09T07:20:29.4141079Z",
       "style": "vega",
       "axis": "both",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "light",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:28.9603414Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:29.8969468Z",
-      "started_utc": "2026-11-09T07:06:29.0700915Z",
+      "finished_utc": "2026-11-09T07:20:30.3092070Z",
       "style": "vega",
       "axis": "none",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:29.4153006Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:30.2435971Z",
-      "started_utc": "2026-11-09T07:06:29.8980916Z",
+      "finished_utc": "2026-11-09T07:20:30.7202867Z",
       "style": "vega",
       "axis": "x",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:30.3107435Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:30.5917373Z",
-      "started_utc": "2026-11-09T07:06:30.2445513Z",
+      "finished_utc": "2026-11-09T07:20:31.1444591Z",
       "style": "vega",
       "axis": "y",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:30.7214949Z"
     },
     {
-      "finished_utc": "2026-11-09T07:06:30.9551686Z",
-      "started_utc": "2026-11-09T07:06:30.5924705Z",
+      "finished_utc": "2026-11-09T07:20:31.5658701Z",
       "style": "vega",
       "axis": "both",
       "executable_sha256": "c535749b146f1c7c09e7c0f7278c0ea8dcf35a4d5b69c84d9b4c779d7136e63a",
+      "exit_code": 0,
       "mode": "dark",
-      "exit_code": 0
+      "started_utc": "2026-11-09T07:20:31.1454210Z"
     }
   ],
   "native_action_receipt": {
@@ -282,6 +282,7 @@
   },
   "official_reference": "Pinned shadcn 24a16429815cc4d691f38b49d0f4ffc11a9daef4 / Base UI 1.6.0; actual official browser captures",
   "paint_scope": "Default native button focus, token themes and 0/3/8/20px radii; solid and corner paint. No whole-page glyph-raster equality, border-width-dependent placement or arbitrary-DPR claim.",
+  "json_evidence_encoding": "UTF-8 without BOM, structural LF; exact committed capture bytes verified.",
   "component_inputs_sha256": {
     "Cargo.lock": "4cb1bf5ff378ad72f8b86726e3cede398ec008ddbf73c4d686d9f9b31a9092e3",
     "Cargo.toml": "af00f10da9a5e3ff85c803142a8f8c66f7c4b0e33560347bb7f6c4fb874b974a",
@@ -1985,7 +1986,7 @@
     "tools/capture_label_pointer.py": "7f25d4ace5b6f4bac61da03ef60e71433c99ee79af9fde049f6750c21948c55e",
     "tools/capture_marker.py": "1d9ec2e597f6a37af50154eec4cda56d7e17eca7a77afa2dde8763442ceff235",
     "tools/capture_message.py": "90afbefd84d8eb5d1cd6961f527e45e2adc155a31c9685d5c220fb9d5dcc3e3a",
-    "tools/capture_native_action_focus.py": "b6665789336c5eddf9a7b057a7efd8458b5a9ce2d6c4bcff8beabd1ef7c14468",
+    "tools/capture_native_action_focus.py": "ae3efb61d83558306d77d6b88db1c93d9226502baba195d2780338783e299787",
     "tools/capture_portal_fieldset.py": "11d9493d2fb7309da88eacee23adef1c4165e01f5dc9ce8f8efa67f0873fa2f6",
     "tools/capture_pressable_fieldset.py": "0dfe0f6abc119b33ad94c1641c02b629b4b6fe239a2b3720b575e8d9cb4ac517",
     "tools/capture_radio_fieldset.py": "9012aaa9fb7b76efe2cc54d60d64922c83bf223123b7f1a6c206d1eca60db339",
@@ -2066,7 +2067,7 @@
     "tools/compare_menubar.py": "57c6c25908c795db9165a55da549350c3e69e13d4b0bef468e4cd58c74910b52",
     "tools/compare_message_scroller_viewports.py": "115b859444bd3d52e5c5254e00f923cbbf0e48247c0e9ebfe7b1f4394ce8098b",
     "tools/compare_messages.py": "dfaf77f9915b79037d5a2cc6a2f902d671ea3439760060931265220b40408901",
-    "tools/compare_native_action_focus.py": "8036c8cb4511e528db093f4610fba9c427336c74e9e936026b1fff86a855970d",
+    "tools/compare_native_action_focus.py": "0df91370ae17aeb38926f91d9a63ed0ea8e502851b4fa556349ade6c430ec3de",
     "tools/compare_navigation_menu.py": "c679e938578caab58dd9f8049f38d1a8112e83a92bb366868f354126921656c3",
     "tools/compare_password.py": "61f899d56fe52022b9e5a97b71e8aaf1b86f183da51d81ac29247b4a8ea56bba",
     "tools/compare_popover_hover.py": "42804ad1c342b2f98ad088265b476bc4702e0e86f77b30279be2f3b2c3a50293",
@@ -2111,6 +2112,7 @@
     "tools/compare_tooltip_content.py": "02c7fe8bd9a04a1d8a3e755edb64c4bac558944d22e6bc444f1b61701ffbfa52",
     "tools/compare_tooltips.py": "0d08485f05f021462b20874cb22c84e4faf12f4e7330c6872d82d1b098494346",
     "tools/compare_trace.py": "43544ae3f48bed8146d6600d63a16b6db8e9d7109b55e344469358d022b58f1c",
+    "tools/evidence_json.py": "cf958a646995bb2c6b45e4553c09f92ae587f79945d7349695d0263f981cb6fd",
     "tools/generate_cldr_currency.py": "c6b8c27659357789e476ddb54884b07fd58504f9effacc748088e32dbb191c27",
     "tools/generate_cldr_matching.py": "435f41b5dadc696df2fd23323660925555853dd0f7338cd8f73aed89eb935a6d",
     "tools/generate_cldr_notation.py": "cbd590533dd79dcef9835f24cc4e8bcf13162aac409dd6c83fba6ea86fa868d6",
@@ -2138,6 +2140,7 @@
     "tools/test_compare_slider_value_text.py": "d0b07e30e1ba7ba8de231a4399a436aea504e685414b8ef85a64120cdad63665",
     "tools/test_compare_sliders.py": "1a12df6098c88e9994efdd2728b89d64aa97178a3222a4e0061c3ba1161128da",
     "tools/test_currency_oracle.py": "3d45770f8cc9a0c9db4af27b680652256f76ae1f07d6f831bc1ec0c6ab4fd2c0",
+    "tools/test_evidence_json.py": "8dc0163c6a812147525f9800362e52a1dcc67775bb9249a59417af1d24c27c9e",
     "tools/test_inventory.py": "4b7e11a5d3218d305f15c971527f2153a624f4e807e60448c3e44e4b8fb4dd44",
     "tools/test_matching_oracle.py": "17564a4acbef74c735e8dd866d34f2cf034ff6dd0661ec86d7cdb025cb2d612e",
     "tools/test_message_text_pixels.py": "8e21bac8bb2ab8da472ab6c6dbf0e8a030ca7d16e37851bf0a277ec29facfccb",
@@ -2351,8 +2354,8 @@
     "docs/screenshots/native-action-focus/native-action-focus-vega-light-radius-20.png": "ff9ed8f7f752ea99992a6ea339ee87b9b83b0e56ead0f35c191a896af440b252",
     "docs/screenshots/native-action-focus/native-action-focus-vega-light-radius-3.png": "1c453cbf33b17570229b6448f807a7eed4b42581d3e542410fc2bce102029dd7",
     "docs/screenshots/native-action-focus/native-action-focus-vega-light-same-owner-pointer.png": "bb9667db2a67b662c216bdc5825eca54d6e27f48e47e6ab9d77a1b9a2d30f9d6",
-    "docs/screenshots/native-action-focus/native-action-focus-binary.json": "0672a6abb858b605505483253989570b97c58ea8dbfaaf893e819d6f9305e5b5",
-    "docs/screenshots/native-action-focus/native-action-focus-comparison.json": "f74ab083b5f0cc08aadc7339e8d44f11d2158b5f4176fd2eb139a589616cadd9",
+    "docs/screenshots/native-action-focus/native-action-focus-binary.json": "b387e6e7527570ada123efc9476f7277add65296652ec32aac832d0fedc8faee",
+    "docs/screenshots/native-action-focus/native-action-focus-comparison.json": "80001fc9b415884fca7b2466d1ff64cf0f8778991f3a38fdc9037b88fd018150",
     "docs/screenshots/native-action-focus/native-action-focus-nova-dark.json": "c758e71712ebc4ad6daa3ab66aeebb45b9e0c2d38b87bb576d0d4ad11b5cfc13",
     "docs/screenshots/native-action-focus/native-action-focus-nova-light.json": "6cc3ec9f649065213179a0cb5e1f2ac9fd9056d6e57fbf7ee5a94b7cd456fc36",
     "docs/screenshots/native-action-focus/native-action-focus-vega-dark.json": "64749c1633178b8fd6f960d5529a4c752a02ac38773df9f914b8f46a0c91dd70",
@@ -2409,15 +2412,17 @@
     "native-action-focus-cursor-vega-light-y.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "native-action-focus-final-audit.log": "4f7001e2658b3b69b6ab15569acabc368f4a1d98374b10459174ed11b412f288",
     "native-action-focus-final-captures.log": "b3e28ef6386104bb29d59a208fec6f707f646d559bdb27fb0a5f0902356da6d4",
-    "native-action-focus-final-clippy.log": "abc382fd19bf6b3de9c1df58ff35649ec6aa10904802a24b191c532d310579dc",
-    "native-action-focus-final-doc.log": "9e3b16e63d4122cf25de9ee192b208e0874510e3904c83fe2919098150bc4013",
+    "native-action-focus-final-clippy.log": "bc15bff1aea1b2700d0a59ba469ceb377b3c23e7360de4824eaffa23c1fe2480",
+    "native-action-focus-final-doc.log": "83bbb7ed6c942b64340c251e856a08ed1b30c70792a0ef2c9882ab89c0cc9bb6",
     "native-action-focus-final-exports.log": "acd48e9ae8ed0dcfb7273c1674eb21cf91a63f6602a589dd9683fe63a0f856ed",
     "native-action-focus-final-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "native-action-focus-final-metadata.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "native-action-focus-final-native-build.log": "9495f776321385e2c948e7cc0329db05a55a42a054c426a2ef05b4dbd3d417cc",
+    "native-action-focus-final-native-build.log": "5aa8a82cf411b5b40a0d324acebb8f6d994157265c2b5fdf07c1112267c0fd83",
     "native-action-focus-final-node.log": "02762ec674ab2af4deb05b0b8bf5c4c4a7e388e178a4eec3b0be12877c93b358",
-    "native-action-focus-final-python.log": "3e2327ac9c8b35ce77eb8173baccde5e8032c86ede86af8220eda2b3324b4085",
-    "native-action-focus-final-tests.log": "4b31c10e99e2be4945a8c28f4c61349d708f9fe3c5faa5dc1c10a72efa851a47",
+    "native-action-focus-final-python.log": "e4fdb92ed0d5c2b4681c2b8686b1bcb98ad9c14d47564c9c643cab1d79a38765",
+    "native-action-focus-final-tests.log": "42acb7171a1e2ef7ae88f4353b00d6520895e96a986365e0f2161d0af5026969",
+    "native-action-focus-json-green.log": "961791e786972d421d9350e99fcc1645eff73fa9aea5bc1583302ff993330060",
+    "native-action-focus-json-red.log": "7ac669831a7b35559c86bd07476067d4fc354b8dba8a0343d6212843debe2f84",
     "native-action-focus-red.log": "52b6c2b30dab835139a0b1d8f47a60239a739e682b4593528d51b7f12f26c27a",
     "rect-outlines-sdk-clippy.log": "815bcde83069514a7751a983d4d6edeba52a16c23847b99d3bdc62e798b490e8",
     "rect-outlines-sdk-doc.log": "a660b226a8dfc7b5f4ebc1e61e51de075692dd13474a95498cdda337b2612bbf",

@@ -44,3 +44,10 @@ The original failed-first evidence includes a screenshot probe showing the missi
 the DialogButton paint regression, and the SDK's same-owner pointer modality regression.
 Semantic tests also cover live palette changes, disabled state, preserved shadows/rings and
 source retirement. Formal component status changes only after each component's full acceptance.
+
+Capture JSON is byte-addressed evidence. The shared evidence_json writer emits UTF-8 without
+a BOM and structural LF bytes on every host, while preserving embedded source CRLF inside JSON
+strings. Default Windows text output used CRLF; Git's LF policy then changed two capture files'
+bytes and invalidated their recorded hashes. A failed-first Windows regression locks the writer
+contract, and publication also checks each recorded capture hash against the actual Git blob.
+This fixes serialization at its source; hashes are not relaxed or excluded.

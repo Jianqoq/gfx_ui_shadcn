@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from png_pixels import read_png
+from evidence_json import write_json
 
 ROOT=Path(__file__).resolve().parents[1]
 ARTIFACTS=ROOT/"artifacts"
@@ -57,5 +58,5 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,default=ARTIFACTS/"native-action-focus-comparison.json")
     args=parser.parse_args()
     result=compare()
-    args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+    write_json(args.output,result)
     print(json.dumps({"states":result["states"],"solid_samples":result["states"]*16}))

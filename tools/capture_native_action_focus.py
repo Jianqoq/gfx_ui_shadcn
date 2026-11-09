@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from evidence_json import write_json
 ROOT=Path(__file__).resolve().parents[1]
 ARTIFACTS=ROOT/"artifacts"
 def digest(path):
@@ -32,4 +33,4 @@ if __name__=="__main__":
     assert digest(oracle)==oracle_hash
     subprocess.run([sys.executable,str(ROOT/"tools/compare_native_action_focus.py")],cwd=ROOT,check=True)
     receipt={"native_binary_sha256":before,"official_oracle_sha256":oracle_hash}
-    (ARTIFACTS/"native-action-focus-binary.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+    write_json(ARTIFACTS/"native-action-focus-binary.json",receipt)

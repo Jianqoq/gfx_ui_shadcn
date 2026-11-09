@@ -106,9 +106,9 @@ Four Nova/Vega light/dark windows compare nine real-input/radius states each, wi
 box delta, 576 solid paint samples within 1/255, and corner means within 0.102077/255. The sixteen
 cursor-tracking regression windows retain all 112 states/224 boxes. Full checks pass 1,379 Release
 tests/129 suites (five original ignores), independent installed-source consumer compile/run,
-documentation, formatting, strict Clippy, 53 evidence tests and eight reference-integrity tests.
+documentation, formatting, strict Clippy, 54 evidence tests and eight reference-integrity tests.
 
-[The checkpoint](screenshots/native-action-focus-native.json) preserves 1,994 frozen inputs,
+[The checkpoint](screenshots/native-action-focus-native.json) preserves 1,996 frozen inputs,
 two executable hashes, 110 actual capture/report files and terminal validation receipts.
 Renderer d5d5e34f987a277be3454ed89c5f38a661f615ba independently passes 2,202 Release tests/42 suites
 (three original ignores), documentation, formatting and strict all-target workspace Clippy.

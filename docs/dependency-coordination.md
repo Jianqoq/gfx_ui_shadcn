@@ -691,7 +691,7 @@ to live visible-focus/token state; caller property overrides remain authoritativ
 
 Final verification passes 1,379 component Release tests/129 suites (five original ignores),
 independent source install/consumer compile-run, docs, fmt and strict workspace all-target Release
-Clippy; 53 evidence and eight reference-integrity tests pass. Twenty actual native windows cover
+Clippy; 54 evidence and eight reference-integrity tests pass. Twenty actual native windows cover
 36 new focus states and the prior 112 cursor states. SDK verification separately passes 2,202
 Release tests/42 suites (three original ignores), docs, fmt and strict Clippy.
 [The bound evidence](screenshots/native-action-focus-native.json) records the complete frozen

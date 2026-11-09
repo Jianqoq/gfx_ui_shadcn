@@ -261,4 +261,4 @@ The final graph passes 1,379 Release tests/129 suites (five existing ignores), i
 installation/consumer compile-run, documentation, formatting and strict workspace all-target
 Release Clippy. Sixteen existing native cursor windows still match 112 states/224 boxes within
 0.01171875px and assert retained popup identity. [Focus evidence](screenshots/native-action-focus-native.json)
-binds all 1,994 inputs, both post-Clippy executables, actual captures and validation logs.
+binds all 1,996 inputs, both post-Clippy executables, actual captures and validation logs.
