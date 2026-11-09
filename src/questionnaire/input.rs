@@ -10,6 +10,7 @@ use crate::{
     theme::Theme,
 };
 use gfx_ui::{
+    Brush,
     build::{BuildContext, Widget},
     layout::StyleExt,
     lib::taffy::LengthPercentageAuto,
@@ -147,6 +148,15 @@ impl QuestionnaireInput {
                 ..Default::default()
             },
         )?;
+        // The pinned Input part authors selection:bg-primary and
+        // selection:text-primary-foreground; generic Input keeps its own defaults.
+        let selection = self.root.root.text.selection_handle();
+        self.bindings.watch(&theme.tokens, move |tokens| {
+            selection.color_state().set(Brush::Solid(tokens.primary));
+            selection
+                .foreground_state()
+                .set(Some(Brush::Solid(tokens.primary_foreground)));
+        });
         let narrow = model.narrow.clone();
         let height = self.bindings.cell([narrow.dependency()], move || {
             LengthPercentageAuto::length(if narrow.get_val() { 44.0 } else { 0.0 })
