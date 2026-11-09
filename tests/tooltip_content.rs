@@ -153,7 +153,7 @@ fn live_dom_flow_and_logical_context_are_independent_and_keep_the_native_body() 
         let flow = StateCell::new(Direction::Ltr);
         host.root.configure(ctx, Some(&logical)).unwrap();
         let theme = Theme::default();
-        theme.provide_text_style(ctx, host.root.id()).unwrap();
+        theme.provide_window_text_style(ctx).unwrap();
         let anchor = StateCell::new(Some(AnchorRect {
             x: 80.0,
             y: 80.0,

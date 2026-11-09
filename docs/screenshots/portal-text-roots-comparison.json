@@ -1,0 +1,107 @@
+{
+  "renderer_revision": "fda7a5442f2fbfb08e791babd208826bca011a2b",
+  "native_binary_sha256": "cc0e7ae587217ab98c8cdab8b2880a66f28ab3b2425819bcc2f9852dace5fac4",
+  "browser_oracle_sha256": "d7a9dd4821b07b666730078ce77074719692e7d40e6f32749690d9ef9b6baa69",
+  "scope": [
+    "floating-footer",
+    "floating-text"
+  ],
+  "profiles": [
+    {
+      "profile": "nova-light",
+      "states": 6,
+      "max_box_delta": 2.1005859375,
+      "geometry_differences": [
+        {
+          "phase": "body",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        },
+        {
+          "phase": "hidden",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        }
+      ]
+    },
+    {
+      "profile": "nova-dark",
+      "states": 6,
+      "max_box_delta": 2.1005859375,
+      "geometry_differences": [
+        {
+          "phase": "body",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        },
+        {
+          "phase": "hidden",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        }
+      ]
+    },
+    {
+      "profile": "vega-light",
+      "states": 6,
+      "max_box_delta": 2.1005859375,
+      "geometry_differences": [
+        {
+          "phase": "body",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        },
+        {
+          "phase": "hidden",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        }
+      ]
+    },
+    {
+      "profile": "vega-dark",
+      "states": 6,
+      "max_box_delta": 2.1005859375,
+      "geometry_differences": [
+        {
+          "phase": "body",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        },
+        {
+          "phase": "hidden",
+          "part": "floating-text",
+          "field": "width",
+          "browser": 123.328125,
+          "native": 125.4287109375,
+          "delta": 2.1005859375
+        }
+      ]
+    }
+  ],
+  "native_states": 24,
+  "text_cascade_matches": true,
+  "geometry_matches": false,
+  "hidden_logical_owner": "verified in every profile and included in the strict comparison"
+}

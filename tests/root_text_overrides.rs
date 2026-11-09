@@ -65,7 +65,7 @@ fn configure(scene: &mut Scene, ctx: &mut BuildContext, theme: &Theme) {
     scene.plain.text("Application body".to_owned());
 }
 fn weight(text: &Text) -> u16 {
-    text.get_buffer().lines[0].attrs_list().defaults().weight.0
+    text.get_font_weight().0
 }
 fn family(text: &Text) -> FamilyOwned {
     FamilyOwned::new(text.get_buffer().lines[0].attrs_list().defaults().family)

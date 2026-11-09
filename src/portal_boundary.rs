@@ -14,6 +14,8 @@ impl Boundary {
         // Source selectors/CSS stop here; React contexts deliberately remain logical.
         let source = data::source::Portal::new(ctx, owner, surface)?;
         let native_disabled = scoped::Provider::new(ctx, surface)?;
+        ctx.set_text_style_inheritance(surface, gfx_ui::text::TextStyleInheritance::Window)?;
+        ctx.set_window_layout_root(surface, true)?;
         Ok(Self {
             _source: source,
             native_disabled,

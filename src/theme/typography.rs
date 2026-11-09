@@ -34,6 +34,18 @@ pub(crate) fn ui_monospace_family(
 #[path = "typography_tests.rs"]
 mod tests;
 impl Theme {
+    /// Install the explicit document/window theme foundation used by ordinary content and
+    /// actual document-body Portals. Call during window setup, outside dynamic child factories.
+    /// App-authored body metrics belong to BuildContext::provide_window_text_style.
+    /// Nested surface themes should continue using provide_text_style(ctx, local_owner).
+    pub fn provide_window_text_style(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        ctx.provide_window_base_text_style(self.tokens.map_state(|tokens| TextStyle {
+            family: Some(FONT_FAMILY),
+            color: Some(Brush::Solid(tokens.foreground)),
+            ..Default::default()
+        }))?;
+        Ok(())
+    }
     /// Provide theme font family and foreground to arbitrary native descendants. Preserve outer
     /// size/line-height/weight declarations and explicit child overrides. Call at an application or
     /// light/dark surface root, just as the browser reference imports its global body styles.

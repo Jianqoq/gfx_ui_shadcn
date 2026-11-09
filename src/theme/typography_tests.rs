@@ -37,3 +37,57 @@ fn unavailable_named_mono_faces_keep_the_real_generic_fallback() {
         assert_eq!(ui_monospace_family(&fonts), Family::Monospace);
     }
 }
+
+#[test]
+fn explicit_window_theme_is_live_and_independent_of_local_surface_themes() {
+    use gfx_ui::{
+        Brush, build::Widget, elements::Rect, testing::with_build_context, text::TextStyleScope,
+    };
+    with_build_context(|ctx| {
+        let body = Theme::default();
+        let local = Theme::new(super::super::Mode::Dark, crate::style::Style::Nova);
+        let owner = Rect::build(ctx).unwrap();
+        let popup = Rect::build(ctx).unwrap();
+        ctx.tree.add_child(owner.id(), popup.id()).unwrap();
+        body.provide_window_text_style(ctx).unwrap();
+        local.provide_text_style(ctx, owner.id()).unwrap();
+        ctx.set_text_style_inheritance(popup.as_ref(), gfx_ui::text::TextStyleInheritance::Window)
+            .unwrap();
+        let root = ctx
+            .text_style_reader(popup.id(), TextStyleScope::Ancestors)
+            .unwrap();
+        let surface = ctx
+            .text_style_reader(owner.id(), TextStyleScope::SelfAndAncestors)
+            .unwrap();
+        assert_eq!(
+            root.source().get_ref().family,
+            Some(super::super::FONT_FAMILY)
+        );
+        assert_eq!(
+            root.source().get_ref().color,
+            Some(Brush::Solid(body.tokens.get_val().foreground))
+        );
+        assert_eq!(
+            surface.source().get_ref().color,
+            Some(Brush::Solid(local.tokens.get_val().foreground))
+        );
+        local.set_mode(super::super::Mode::Light);
+        root.prepare(ctx).unwrap();
+        surface.prepare(ctx).unwrap();
+        assert_eq!(
+            root.source().get_ref().color,
+            Some(Brush::Solid(body.tokens.get_val().foreground))
+        );
+        body.set_mode(super::super::Mode::Dark);
+        root.prepare(ctx).unwrap();
+        surface.prepare(ctx).unwrap();
+        assert_eq!(
+            root.source().get_ref().color,
+            Some(Brush::Solid(body.tokens.get_val().foreground))
+        );
+        assert_eq!(
+            surface.source().get_ref().color,
+            Some(Brush::Solid(local.tokens.get_val().foreground))
+        );
+    });
+}

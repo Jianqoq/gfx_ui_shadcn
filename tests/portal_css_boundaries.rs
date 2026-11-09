@@ -21,15 +21,57 @@ use gfx_ui_shadcn::{
     tooltip::TooltipContent,
 };
 fn verify(ctx: &mut BuildContext, portal: ElementId, content: &impl Widget) {
+    let roots: Vec<_> = ctx
+        .tree
+        .node(content.id())
+        .unwrap()
+        .ancestors()
+        .take_while(|node| node.id() != portal)
+        .filter(|node| ctx.tree.is_window_layout_root(node.id()))
+        .map(|node| node.id())
+        .collect();
+    assert_eq!(
+        roots.len(),
+        1,
+        "a public Portal lacks its real physical surface root"
+    );
+    assert!(
+        ctx.tree.parent(roots[0]).unwrap().is_some(),
+        "physical layout must preserve logical native ownership"
+    );
     let mut outside = LayoutDirectionProvider::<FieldSet>::build(ctx).unwrap();
     outside.configure(ctx, LayoutDirection::Rtl).unwrap();
     let theme = Theme::default();
+    ctx.provide_window_text_style(gfx_ui_shadcn::gfx_ui::text::TextStyle {
+        font_size: Some(14.),
+        ..Default::default()
+    })
+    .unwrap();
+    ctx.provide_text_style(
+        outside.id(),
+        gfx_ui_shadcn::gfx_ui::text::TextStyle {
+            font_size: Some(24.),
+            ..Default::default()
+        },
+    )
+    .unwrap();
     outside
         .root
         .configure(&theme, Some(&StateCell::new(true)), GroupKind::Default);
     ctx.tree
         .set_children(outside.root.content.id(), &[portal])
         .unwrap();
+    let physical_text = ctx
+        .text_style_reader(
+            content.id(),
+            gfx_ui_shadcn::gfx_ui::text::TextStyleScope::Ancestors,
+        )
+        .unwrap();
+    assert_eq!(
+        physical_text.source().get_ref().font_size,
+        Some(14.),
+        "a real source Portal inherited its logical owner's font"
+    );
     let css = use_layout_direction(ctx, content).unwrap();
     css.prepare(ctx).unwrap();
     let mut input = Input::build(ctx).unwrap();

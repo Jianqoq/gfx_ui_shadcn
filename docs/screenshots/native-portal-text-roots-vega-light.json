@@ -1,0 +1,241 @@
+{
+  "capture_completed": true,
+  "mode": "light",
+  "states": [
+    {
+      "metrics": {
+        "align": "Some(Left)",
+        "color": "Some(Solid(Color { r: 10, g: 10, b: 10, a: 255 }))",
+        "family": "Name(\"Inter\")",
+        "font_size": 14.0,
+        "line_height": 20.0,
+        "phase": 0,
+        "resolved_weight": 400,
+        "weight": 400
+      },
+      "phase": "default",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 20.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 20.0,
+            "width": 96.25,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 68.0,
+            "width": 320.0,
+            "x": 24.0,
+            "y": 24.0
+          }
+        }
+      }
+    },
+    {
+      "metrics": {
+        "align": "Some(Left)",
+        "color": "Some(Solid(Color { r: 10, g: 10, b: 10, a: 255 }))",
+        "family": "Name(\"Inter\")",
+        "font_size": 14.0,
+        "line_height": 20.0,
+        "phase": 1,
+        "resolved_weight": 400,
+        "weight": 400
+      },
+      "phase": "logical",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 20.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 20.0,
+            "width": 96.25,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 82.28571319580078,
+            "width": 320.0,
+            "x": 24.0,
+            "y": 24.0
+          }
+        }
+      }
+    },
+    {
+      "metrics": {
+        "align": "Some(Center)",
+        "color": "Some(Solid(Color { r: 100, g: 40, b: 150, a: 255 }))",
+        "family": "Name(\"Inter\")",
+        "font_size": 18.0,
+        "line_height": 26.0,
+        "phase": 2,
+        "resolved_weight": 500,
+        "weight": 500
+      },
+      "phase": "body",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 26.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 26.0,
+            "width": 125.4287109375,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 82.28571319580078,
+            "width": 320.0,
+            "x": 24.0,
+            "y": 24.0
+          }
+        }
+      }
+    },
+    {
+      "metrics": {
+        "align": "Some(Left)",
+        "color": "Some(Solid(Color { r: 20, g: 130, b: 70, a: 255 }))",
+        "family": "Name(\"Consolas\")",
+        "font_size": 22.0,
+        "line_height": 26.0,
+        "phase": 3,
+        "resolved_weight": 700,
+        "weight": 600
+      },
+      "phase": "local",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 26.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 26.0,
+            "width": 181.435546875,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 82.28571319580078,
+            "width": 320.0,
+            "x": 24.0,
+            "y": 24.0
+          }
+        }
+      }
+    },
+    {
+      "metrics": {
+        "align": "Some(Center)",
+        "color": "Some(Solid(Color { r: 100, g: 40, b: 150, a: 255 }))",
+        "family": "Name(\"Inter\")",
+        "font_size": 18.0,
+        "line_height": 26.0,
+        "phase": 4,
+        "resolved_weight": 500,
+        "weight": 500
+      },
+      "phase": "hidden",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 26.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 26.0,
+            "width": 125.4287109375,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 0.0,
+            "width": 0.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      }
+    },
+    {
+      "metrics": {
+        "align": "Some(Left)",
+        "color": "Some(Solid(Color { r: 10, g: 10, b: 10, a: 255 }))",
+        "family": "Name(\"Inter\")",
+        "font_size": 14.0,
+        "line_height": 20.0,
+        "phase": 0,
+        "resolved_weight": 400,
+        "weight": 400
+      },
+      "phase": "reset",
+      "rows": {
+        "floating-footer": {
+          "box": {
+            "height": 20.0,
+            "width": 360.0,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "floating-text": {
+          "box": {
+            "height": 20.0,
+            "width": 96.25,
+            "x": 450.0,
+            "y": 72.0
+          }
+        },
+        "logical-owner": {
+          "box": {
+            "height": 68.0,
+            "width": 320.0,
+            "x": 24.0,
+            "y": 24.0
+          }
+        }
+      }
+    }
+  ],
+  "style": "vega"
+}

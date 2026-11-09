@@ -89,7 +89,12 @@ pub struct Host {
 
 impl Host {
     pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
-        theme.provide_text_style(ctx, self.id())?;
+        theme.provide_window_text_style(ctx)?;
+        ctx.provide_window_text_style(gfx_ui::text::TextStyle {
+            font_size: Some(14.),
+            line_height: Some(20.0.into()),
+            ..Default::default()
+        })?;
         self.root
             .color(theme.tokens.get_val().background)
             .width(px(900.))

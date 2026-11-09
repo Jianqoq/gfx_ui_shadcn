@@ -64,16 +64,14 @@ impl Scene {
                 .tokens
                 .map_state(|t| gfx_ui::Brush::Solid(t.background)),
         );
-        ctx.provide_text_style(
-            self.root.id(),
-            theme.tokens.map_state(|t| TextStyle {
-                family: Some(FONT_FAMILY),
-                font_size: Some(14.0),
-                line_height: Some(20.0.into()),
-                color: Some(gfx_ui::Brush::Solid(t.foreground)),
-                ..Default::default()
-            }),
-        )?;
+        // This declaration represents the physical document body, including its Portals.
+        ctx.provide_window_text_style(theme.tokens.map_state(|t| TextStyle {
+            family: Some(FONT_FAMILY),
+            font_size: Some(14.0),
+            line_height: Some(20.0.into()),
+            color: Some(gfx_ui::Brush::Solid(t.foreground)),
+            ..Default::default()
+        }))?;
         for (i, (side, name)) in SIDES.into_iter().enumerate() {
             for (j, (align, align_name)) in [
                 (Align::Start, "start"),
