@@ -1,14 +1,15 @@
 """Compare actual native and pinned browser direction-context acceptance windows."""
-import json
+import json, sys
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 artifacts = root / 'artifacts'
+fixture = 'directions-fragment' if '--fragment' in sys.argv else 'directions'
 maximum = 0.0
 boxes = 0
 for style in ('nova', 'vega'):
     for mode in ('light', 'dark'):
-        native = json.loads((artifacts/f'native-directions-{style}-{mode}.json').read_text(encoding='utf-8'))
-        browser = json.loads((artifacts/f'browser-directions-{style}-{mode}.json').read_text(encoding='utf-8'))
+        native = json.loads((artifacts/f'native-{fixture}-{style}-{mode}.json').read_text(encoding='utf-8'))
+        browser = json.loads((artifacts/f'browser-{fixture}-{style}-{mode}.json').read_text(encoding='utf-8'))
         assert native['steps'] == browser['steps'], (style, mode, 'keyboard transitions')
         for phase in ('initial', 'final'):
             actual = {node['id']: node['box'] for node in native[phase]}

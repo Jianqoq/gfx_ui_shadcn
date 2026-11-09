@@ -13,7 +13,7 @@ layout/paint/hit/semantic root or change its style. Configure it with an optiona
 `use_direction(ctx, owner)` returns an owned `DirectionReading`. Native component authors retain
 that handle, call `prepare(ctx)` before layout, and bind its `source()` to their behavior.
 
-The registry is window/tree-local and weak. It resolves the nearest logical ancestor, including
+The registry is window/tree-local and its memberships are weak. It resolves the nearest logical ancestor, including
 the root itself, independently of portal painting layers. Multiple provider aliases can share
 one physical root: the inner provider is built first and remains the nearest scope. Multiple
 readings on one owner have independent leases. Reparenting changes their nearest provider;
@@ -86,10 +86,10 @@ cargo run --release --features dx12 --example directions
 python tools/compare_directions.py
 ```
 
-The entry remains `in_progress`: its current native interface aliases one caller-supplied
-composition root; it is not a general multi-root React fragment interface. The existing Accordion
-still needs its source-specific Root `dir`, horizontal focus and descendant layout integration. Other pending component families must consume the same context seam as their
-native implementations are added. This checkpoint does not verify those pending families, the full registry, or the App migration.
+The entry remains `in_progress`. The multi-root fragment capability is now implemented;
+source-specific integration into other pending component families is still separate work.
+Accordion still needs its Root `dir`, horizontal focus and descendant layout integration.
+This checkpoint does not verify those pending families, the full registry, or the App migration.
 
 
 Direction's logical-context implementation now lives in the internal typed scoped module, also
@@ -97,3 +97,91 @@ used by native TooltipProvider. Each value type has a separate window registry, 
 direction scopes cannot shadow one another. Existing direction readings retain the same alias,
 logical-ancestry, revision-caching and retirement behavior; source updates do not rebuild content.
 Shared regressions exercise type isolation, independent windows, replacement and owner teardown.
+
+
+
+## Multiple roots without a layout container
+
+DirectionScope is the native assembly equivalent of a Provider around a React fragment.
+It shares one source across several explicitly selected composition roots. It adds no native
+layout, paint, hit or semantic node and never changes the caller's child order or style.
+
+    let scope = DirectionScope::new(ctx, lifetime_owner)?;
+    scope.configure(ctx, Some(&direction))?;
+    scope.add_root(ctx, first)?;
+    scope.add_root(ctx, second)?;
+    // Retain scope with the widget; prepare before layout.
+    scope.prepare(ctx)?;
+
+Roots in one scope must be disjoint. Repeatedly adding the same root is idempotent.
+Reparenting that makes roots overlap fails preparation before rebinding consumers.
+A root's logical descendants, including portals, inherit that scope. The lifetime owner
+does not supply context unless it is separately selected; it need not be an ancestor.
+
+Use scope.nested(ctx, owner) to declare explicit nesting for shared physical roots.
+The nested scope defaults to LTR independently. Unrelated scopes cannot claim the same root.
+An ordinary DirectionProvider on a selected root is inside the fragment and remains nearer.
+Nested scopes own their own lifetime/source and retain only parent ordering metadata;
+removing a parent owner cannot keep its input alive or retire an independently owned child scope.
+
+Removing a root immediately prepares the nearest remaining context. Dropping the Rust scope
+invalidates its memberships and restores surrounding contexts on the next preparation.
+Removing its native owner retires the input and all root memberships immediately, even if
+application code retains the scope. Native window teardown also retires retained handles.
+
+The shared registry now installs one cleanup lease per native owner/value type and indexes
+only current provider/reading/scope memberships. Previously each temporary handle installed
+another native callback: a failed-first 200-cycle test grew registry weak references from
+3 to 603. This is a lifecycle root-cause fix, not a capped cache or deferred garbage collector.
+The handle and forest churn tests assert stable strong/weak ownership plus released memberships.
+
+Stable preparation compares the tree/revision key. Root validation runs only after structural
+or membership changes. A direction publication flows through one owned source subscription
+and the retained consumer bindings; it does not walk the tree or request layout.
+
+The eight public tests in tests/direction_roots.rs cover parallel roots, default resets,
+same-root nesting, aliases, live source replacement, removal, cross-window rejection, retained
+window teardown, independent nested owners and invalid reparenting. Shared tests cover repeated
+provider/reading creation and repeated forest membership changes without cleanup accumulation.
+
+The existing real-window scene also supports SHADCN_DIRECTION_FRAGMENT=1. Its pinned browser
+counterpart uses an actual Provider fragment inside the caller's section; the native scene
+selects the five child roots without including that section. Both use the same independent
+keyboard assertions, nested defaults, sibling/portal probes and layout comparator.
+Run node reference/capture-directions.mjs --fragment and tools/compare_directions.py --fragment.
+
+
+
+A further failed-first regression covers reading-only owner retirement. Removing one consumer
+used to resolve the entire registry immediately, repeating unrelated ancestry work for every
+removed row. Cleanup now reports whether a provider/scope was actually retired. Consumer-only
+retirement invalidates the next preparation but cannot change any surviving reading's provider;
+provider/scope retirement still restores affected context immediately. Empty owner cleanup
+schedules no context work. This fixes teardown scheduling at its shared source rather than
+introducing a timer or delaying provider removal.
+
+The measured CLDR generator scripts are now byte-pinned in Git just like their other oracle
+inputs. The existing source-integrity test failed against the old attributes and passes with
+the corrected attributes. No reference values or assertions were regenerated or weakened.
+
+
+
+## Verified multi-root checkpoint
+
+The final immutable Git dependency graph passes 1,342 Release tests across 128 suites,
+including the independent source-installed consumer; five original ignores are unchanged.
+All 728 library tests pass, including the three cleanup regressions. Eight public forest tests
+and the eight existing Direction tests pass. Documentation tests (zero cases), formatting,
+strict all-target workspace Release Clippy, 53 evidence-tool tests and eight reference-integrity
+tests pass. The pinned official surface remains 64 components and 387 runtime exports.
+
+Eight fresh OS windows cover the original single-root and new fragment scenes in all four
+Nova/Vega and Light/Dark profiles. Each scene retains 120 matching source/native boxes within
+0.002930px and all 16 keyboard/selection outcomes. The report binds 1,954 frozen verification
+inputs, the actual executable, captures and validation log hashes:
+[Direction roots evidence](screenshots/direction-roots-native.json).
+
+No SDK/dependency change or App version-lock update is required by this feature. The candidate
+continues pinning renderer ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f; adoption remains HOLD.
+The existing optical-size/text-fidelity gate stays open. The full inventory remains at five
+fully verified entries; Direction stays in_progress while pending consumer integration remains.

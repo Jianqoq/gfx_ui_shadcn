@@ -396,7 +396,7 @@ component to verified parity.
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
-| direction | in_progress | src/direction.rs | 2 | 24 |
+| direction | in_progress | src/direction.rs | 4 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
@@ -991,8 +991,8 @@ consume it without conflating behavior direction with visual layout direction. F
 four native windows cover Nova/Vega and Light/Dark, two direction states, 120 matching boxes
 (maximum delta 0.00292969px) and 16 matching keyboard transitions. Eight focused regressions include
 a failed-first reentrant-retirement case and the independent CSS-layout contract.
-[Direction](direction.md) records the single-root interface and remaining composition gates.
-The manifest now has 29 native entries in progress and 35 pending, with zero fully verified.
+[Direction](direction.md) records the native interfaces and remaining integration gates.
+At that initial checkpoint there were 29 native entries in progress and 35 pending, with zero fully verified.
 The full 64-component/387-export target, App migration and legacy retirement remain open.
 
 
@@ -1326,3 +1326,20 @@ numeric/data differences remain recorded and open. Four actual native/browser pr
 sparse code records falling through to parent symbols, and field-wise separator overrides
 preserve numbering systems. Unit/notation, locale matcher and full paint/AT/raster gates
 remain open. The registry remains 64 components / five verified; App adoption stays on HOLD.
+
+## Multi-root Direction checkpoint
+
+DirectionScope supports disjoint roots without adding a container or changing native child order.
+Explicit nested scopes share physical roots and preserve default resets. Repeated context/forest
+changes release memberships without accumulating owner callbacks. Consumer-only teardown defers
+unrelated ancestry resolution until preparation. Three shared cleanup regressions and eight forest
+tests pass with the existing Direction cases.
+
+The final source-installed Git graph passes 1,342 Release tests in 128 suites, five original ignores,
+documentation/formatting/strict all-target Clippy, 53 Python evidence tests and eight Node integrity
+tests. Original/fragment native and pinned browser scenes cover eight native windows, 240 boxes
+within 0.002930px and 32 keyboard/selection outcomes.
+[Direction](direction.md) records the interface, source/executable hashes and captures.
+
+Pending consumer integration, optical-size/text fidelity and App adoption remain open.
+The full goal remains all 64 pinned components and 387 exports; five entries are fully verified.

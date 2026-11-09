@@ -4,7 +4,12 @@ use gfx_ui_shadcn::gfx_ui::{
 };
 use std::time::Duration;
 
-pub fn acceptance(style: &'static str, mode: &'static str) -> AutomationScenario {
+pub fn acceptance(style: &'static str, mode: &'static str, fragment: bool) -> AutomationScenario {
+    let fixture = if fragment {
+        "directions-fragment"
+    } else {
+        "directions"
+    };
     AutomationScenario::new("native-direction").step(
         "context, portal, nested defaults and live keyboard navigation",
         move |ui| async move {
@@ -24,9 +29,9 @@ pub fn acceptance(style: &'static str, mode: &'static str) -> AutomationScenario
             let b = ui.find_by_id("toggle-b").await?.snapshot().await?;
             assert!(a.bounds.x < b.bounds.x);
             let initial = ui.semantics_snapshot().await?;
-            ui.screenshot_full().await?.save(format!(
-                "artifacts/native-directions-{style}-{mode}-rtl.png"
-            ))?;
+            ui.screenshot_full()
+                .await?
+                .save(format!("artifacts/native-{fixture}-{style}-{mode}-rtl.png"))?;
 
             ui.find_by_id("toggle-b").await?.focus().await?;
             ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
@@ -56,9 +61,9 @@ pub fn acceptance(style: &'static str, mode: &'static str) -> AutomationScenario
             ui.find_by_id("toggle").await?.click().await?;
             ui.move_mouse((630.0, 610.0)).await?;
             ui.wait_until_idle(Duration::from_secs(2)).await?;
-            ui.screenshot_full().await?.save(format!(
-                "artifacts/native-directions-{style}-{mode}-ltr.png"
-            ))?;
+            ui.screenshot_full()
+                .await?
+                .save(format!("artifacts/native-{fixture}-{style}-{mode}-ltr.png"))?;
             let end = ui.semantics_snapshot().await?;
             let evidence = serde_json::json!({
                 "initial": super::capture::metrics(&initial),
@@ -71,7 +76,7 @@ pub fn acceptance(style: &'static str, mode: &'static str) -> AutomationScenario
                 ]
             });
             std::fs::write(
-                format!("artifacts/native-directions-{style}-{mode}.json"),
+                format!("artifacts/native-{fixture}-{style}-{mode}.json"),
                 serde_json::to_string_pretty(&evidence)?,
             )?;
             Ok(())

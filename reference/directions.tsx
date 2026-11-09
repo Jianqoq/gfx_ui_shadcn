@@ -8,7 +8,13 @@ function Probe({id,label}) {
  const direction=useDirection();
  return <div data-testid={id} style={{display:"flex",gap:12,height:20}}><span>{label}</span><span>{direction}</span></div>;
 }
+function Scope({direction,fragment,children}) {
+ const section=content=><section data-testid="scope" style={{display:"flex",flexDirection:"column",gap:12}}>{content}</section>;
+ return fragment?section(<DirectionProvider direction={direction}>{children}</DirectionProvider>):
+  <DirectionProvider direction={direction}>{section(children)}</DirectionProvider>;
+}
 export function Directions({style,theme}) {
+ const fragment=new URLSearchParams(location.search).get("fragment")==="1";
  const [direction,setDirection]=React.useState<"ltr"|"rtl">("rtl");
  const [radio,setRadio]=React.useState("b");
  const mode=new URLSearchParams(location.search).get("mode")==="dark"?"dark":"light";
@@ -16,8 +22,7 @@ export function Directions({style,theme}) {
   <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Direction context</h2>
   <Button data-testid="toggle" style={{alignSelf:"flex-start"}} onClick={()=>setDirection(d=>d==="rtl"?"ltr":"rtl")}>Toggle direction</Button>
   <Probe id="outside" label="Outside provider"/>
-  <DirectionProvider direction={direction}>
-   <section data-testid="scope" style={{display:"flex",flexDirection:"column",gap:12}}>
+  <Scope direction={direction} fragment={fragment}>
     <Probe id="inherited" label="Inherited"/>
     <DirectionProvider><Probe id="nested" label="Nested default"/></DirectionProvider>
     <ToggleGroup data-testid="toggles" aria-label="Context toggles" variant="outline" spacing={0} defaultValue={["b"]}>
@@ -27,8 +32,7 @@ export function Directions({style,theme}) {
      {["a","b","c"].map(v=><label key={v} style={{display:"flex",alignItems:"center",gap:8,height:20}}><RadioGroupItem data-testid={`radio-${v}`} value={v} aria-label={`Radio ${v.toUpperCase()}`}/><span>{v.toUpperCase()}</span></label>)}
     </RadioGroup>
     {createPortal(<div style={{...theme(mode),position:"absolute",left:24,top:552,width:592,color:"var(--foreground)"}}><Probe id="portal" label="Portal"/></div>,document.body)}
-   </section>
-  </DirectionProvider>
+  </Scope>
   <DirectionProvider direction="rtl"><Probe id="sibling" label="Sibling provider"/></DirectionProvider>
   <p style={{color:"var(--muted-foreground)"}}>Context affects interaction; layout stays LTR.</p>
  </main>;

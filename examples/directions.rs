@@ -37,7 +37,14 @@ fn main() -> anyhow::Result<()> {
         } else {
             "light"
         };
-        window = window.spawn_automation_test(1, scenario::acceptance(style, mode));
+        window = window.spawn_automation_test(
+            1,
+            scenario::acceptance(
+                style,
+                mode,
+                std::env::var_os("SHADCN_DIRECTION_FRAGMENT").is_some(),
+            ),
+        );
     }
     AppRunner::new(Demo { window }).run(())
 }

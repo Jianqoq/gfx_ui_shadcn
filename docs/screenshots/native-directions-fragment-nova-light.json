@@ -1,0 +1,372 @@
+{
+  "final": [
+    {
+      "box": {
+        "height": 32.0,
+        "width": 130.1376953125,
+        "x": 24.0,
+        "y": 64.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 112.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "outside",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 184.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 148.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "scope",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 148.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "inherited",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 180.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "nested",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 96.0,
+        "x": 24.0,
+        "y": 212.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "toggles",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 24.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-a",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 56.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-b",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 88.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-c",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 76.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 256.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "radios",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 258.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-a",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 286.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-b",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 314.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-c",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 552.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "portal",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 348.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "sibling",
+      "invokable": false
+    }
+  ],
+  "initial": [
+    {
+      "box": {
+        "height": 32.0,
+        "width": 130.1376953125,
+        "x": 24.0,
+        "y": 64.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 112.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "outside",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 184.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 148.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "scope",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 148.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "inherited",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 180.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "nested",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 96.0,
+        "x": 24.0,
+        "y": 212.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "toggles",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 24.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-a",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 56.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-b",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 32.0,
+        "width": 32.0,
+        "x": 88.0,
+        "y": 212.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "toggle-c",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 76.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 256.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "radios",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 258.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-a",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 286.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-b",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 16.0,
+        "width": 16.0,
+        "x": 24.0,
+        "y": 314.0
+      },
+      "focusable": true,
+      "heading": null,
+      "id": "radio-c",
+      "invokable": true
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 552.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "portal",
+      "invokable": false
+    },
+    {
+      "box": {
+        "height": 20.0,
+        "width": 592.0,
+        "x": 24.0,
+        "y": 348.0
+      },
+      "focusable": false,
+      "heading": null,
+      "id": "sibling",
+      "invokable": false
+    }
+  ],
+  "steps": [
+    "rtl:toggle-b->toggle-a",
+    "rtl:radio-b->radio-a",
+    "ltr:toggle-b->toggle-c",
+    "ltr:radio-b->radio-c"
+  ]
+}

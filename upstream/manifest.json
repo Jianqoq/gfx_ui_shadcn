@@ -1481,7 +1481,9 @@
       "native_module": "src/direction.rs",
       "semantic_tests": [
         "tests/direction.rs",
-        "src/toggle_group/model/tests.rs"
+        "src/toggle_group/model/tests.rs",
+        "tests/direction_roots.rs",
+        "src/scoped/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-directions-nova-light-rtl.png",
@@ -1507,7 +1509,31 @@
         "docs/screenshots/native-directions-vega-light.json",
         "docs/screenshots/native-directions-vega-dark-rtl.png",
         "docs/screenshots/native-directions-vega-dark-ltr.png",
-        "docs/screenshots/native-directions-vega-dark.json"
+        "docs/screenshots/native-directions-vega-dark.json",
+        "docs/screenshots/browser-directions-fragment-nova-light-rtl.png",
+        "docs/screenshots/browser-directions-fragment-nova-light-ltr.png",
+        "docs/screenshots/browser-directions-fragment-nova-light.json",
+        "docs/screenshots/browser-directions-fragment-nova-dark-rtl.png",
+        "docs/screenshots/browser-directions-fragment-nova-dark-ltr.png",
+        "docs/screenshots/browser-directions-fragment-nova-dark.json",
+        "docs/screenshots/browser-directions-fragment-vega-light-rtl.png",
+        "docs/screenshots/browser-directions-fragment-vega-light-ltr.png",
+        "docs/screenshots/browser-directions-fragment-vega-light.json",
+        "docs/screenshots/browser-directions-fragment-vega-dark-rtl.png",
+        "docs/screenshots/browser-directions-fragment-vega-dark-ltr.png",
+        "docs/screenshots/browser-directions-fragment-vega-dark.json",
+        "docs/screenshots/native-directions-fragment-nova-light-rtl.png",
+        "docs/screenshots/native-directions-fragment-nova-light-ltr.png",
+        "docs/screenshots/native-directions-fragment-nova-light.json",
+        "docs/screenshots/native-directions-fragment-nova-dark-rtl.png",
+        "docs/screenshots/native-directions-fragment-nova-dark-ltr.png",
+        "docs/screenshots/native-directions-fragment-nova-dark.json",
+        "docs/screenshots/native-directions-fragment-vega-light-rtl.png",
+        "docs/screenshots/native-directions-fragment-vega-light-ltr.png",
+        "docs/screenshots/native-directions-fragment-vega-light.json",
+        "docs/screenshots/native-directions-fragment-vega-dark-rtl.png",
+        "docs/screenshots/native-directions-fragment-vega-dark-ltr.png",
+        "docs/screenshots/native-directions-fragment-vega-dark.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

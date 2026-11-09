@@ -6,3 +6,12 @@ reference/** -text whitespace=cr-at-eol
 tests/fixtures/** -text whitespace=cr-at-eol
 *.png -text
 upstream/manifest.json text eol=lf
+# Hashed CLDR oracle generators are also capture inputs; preserve their measured bytes.
+tools/cldr_oracle.py -text whitespace=cr-at-eol
+tools/cldr_plurals.py -text whitespace=cr-at-eol
+tools/generate_cldr_currency.py -text whitespace=cr-at-eol
+tools/generate_cldr_matching.py -text whitespace=cr-at-eol
+tools/generate_cldr_notation.py -text whitespace=cr-at-eol
+tools/generate_cldr_number_options.py -text whitespace=cr-at-eol
+tools/generate_cldr_units.py -text whitespace=cr-at-eol
+tools/generate_number_symbols.py -text whitespace=cr-at-eol

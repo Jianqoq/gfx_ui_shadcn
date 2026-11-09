@@ -146,3 +146,104 @@ fn a_foreign_reading_owner_cannot_seed_a_local_context_registry() {
         assert!(reading.value().get_val());
     });
 }
+
+#[test]
+fn recreated_context_handles_reuse_the_native_owner_cleanup_registration() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let registry = Registry::<u32>::get(ctx, tree.left.as_ref())
+            .unwrap()
+            .upgrade()
+            .unwrap();
+        let provider = Provider::<u32>::new(ctx, tree.left.as_ref()).unwrap();
+        let reading = Reading::<u32>::new(ctx, tree.left.as_ref()).unwrap();
+        drop((provider, reading));
+        let baseline = (Rc::strong_count(&registry), Rc::weak_count(&registry));
+        for value in 1..=200 {
+            let provider = Provider::<u32>::new(ctx, tree.left.as_ref()).unwrap();
+            provider.value().set(value);
+            let reading = Reading::<u32>::new(ctx, tree.left.as_ref()).unwrap();
+            assert_eq!(reading.value().get_val(), value);
+            drop((provider, reading));
+        }
+        assert_eq!(
+            (Rc::strong_count(&registry), Rc::weak_count(&registry)),
+            baseline,
+            "recreating handles on one live owner must not accumulate native cleanup leases"
+        );
+    });
+}
+
+#[test]
+fn adding_and_removing_forest_roots_reuses_cleanup_and_releases_memberships() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let reading = Reading::<u32>::new(ctx, tree.child.as_ref()).unwrap();
+        let registry = Registry::<u32>::get(ctx, tree.root.as_ref())
+            .unwrap()
+            .upgrade()
+            .unwrap();
+        let scope = ProviderRoots::<u32>::new(ctx, tree.root.as_ref()).unwrap();
+        scope.add_root(ctx, tree.left.as_ref()).unwrap();
+        scope.remove_root(ctx, tree.left.as_ref()).unwrap();
+        drop(scope);
+        reading.prepare(ctx).unwrap();
+        let baseline = (Rc::strong_count(&registry), Rc::weak_count(&registry));
+        for value in 1..=200 {
+            let scope = ProviderRoots::<u32>::new(ctx, tree.root.as_ref()).unwrap();
+            scope.configure(ctx, Some(&StateCell::new(value))).unwrap();
+            scope.add_root(ctx, tree.left.as_ref()).unwrap();
+            assert_eq!(reading.value().get_val(), value);
+            scope.remove_root(ctx, tree.left.as_ref()).unwrap();
+            assert_eq!(reading.value().get_val(), 0);
+            scope.add_root(ctx, tree.left.as_ref()).unwrap();
+            drop(scope);
+            reading.prepare(ctx).unwrap();
+            assert_eq!(reading.value().get_val(), 0);
+        }
+        assert_eq!(
+            (Rc::strong_count(&registry), Rc::weak_count(&registry)),
+            baseline
+        );
+        assert!(registry.providers.borrow().is_empty());
+        assert!(registry.groups.borrow().is_empty());
+        assert!(
+            registry
+                .owners
+                .borrow()
+                .values()
+                .all(|o| o.providers.is_empty() && o.groups.is_empty())
+        );
+    });
+}
+
+#[test]
+fn removing_only_a_context_consumer_leaves_other_ancestry_resolution_for_preparation() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let provider = Provider::<u32>::new(ctx, tree.root.as_ref()).unwrap();
+        provider.value().set(17);
+        let removed = Reading::<u32>::new(ctx, tree.child.as_ref()).unwrap();
+        let survivor = Reading::<u32>::new(ctx, tree.right.as_ref()).unwrap();
+        let registry = Registry::<u32>::get(ctx, tree.root.as_ref())
+            .unwrap()
+            .upgrade()
+            .unwrap();
+        survivor.prepare(ctx).unwrap();
+        let prepared = registry.prepared.get();
+        ctx.remove(tree.child.id()).unwrap();
+        // A consumer's retirement cannot change any surviving consumer's nearest provider.
+        // Native tree removal already invalidates the next pass. Resolving the entire registry
+        // here repeats the same work for every row in a batch of retiring consumers.
+        assert_eq!(
+            registry.prepared.get(),
+            prepared,
+            "consumer cleanup eagerly walked unrelated ancestry"
+        );
+        assert!(removed.prepare(ctx).is_err());
+        assert_eq!(survivor.value().get_val(), 17);
+        survivor.prepare(ctx).unwrap();
+        provider.value().set(23);
+        assert_eq!(survivor.value().get_val(), 23);
+    });
+}

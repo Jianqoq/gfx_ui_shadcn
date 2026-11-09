@@ -1,7 +1,7 @@
 //! Real native direction providers, nested reset, portal context and keyboard consumers.
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
-    direction::{Direction, DirectionProvider, DirectionReading, use_direction},
+    direction::{Direction, DirectionProvider, DirectionReading, DirectionScope, use_direction},
     gfx_ui::{
         self,
         build::{BuildContext, Widget, WidgetInit},
@@ -250,7 +250,7 @@ impl Scope {
         Ok(())
     }
 }
-#[component(hierarchy:root {heading toggle outside scope sibling note},initialize:initialize)]
+#[component(hierarchy:root {heading toggle outside scope sibling note},initialize:initialize,prepare:prepare)]
 pub struct Scene {
     #[child]
     root: Rect,
@@ -266,8 +266,16 @@ pub struct Scene {
     sibling: DirectionProvider<Probe>,
     #[child]
     note: Text,
+    #[default(None)]
+    fragment: Option<DirectionScope>,
 }
 impl Scene {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if let Some(scope) = &self.fragment {
+            scope.prepare(ctx)?;
+        }
+        Ok(())
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let mode = if std::env::var("SHADCN_MODE").as_deref() == Ok("dark") {
             Mode::Dark
@@ -317,7 +325,18 @@ impl Scene {
             .automation_id("toggle");
         self.outside
             .configure(&theme, "outside", "Outside provider");
-        self.scope.configure(ctx, Some(&direction))?;
+        if std::env::var_os("SHADCN_DIRECTION_FRAGMENT").is_some() {
+            let scope = DirectionScope::new(ctx, self.root.as_ref())?;
+            scope.configure(ctx, Some(&direction))?;
+            scope.add_root(ctx, self.scope.root.inherited.as_ref())?;
+            scope.add_root(ctx, self.scope.root.nested.as_ref())?;
+            scope.add_root(ctx, self.scope.root.toggles.as_ref())?;
+            scope.add_root(ctx, self.scope.root.radios.as_ref())?;
+            scope.add_root(ctx, self.scope.root.portal.as_ref())?;
+            self.fragment = Some(scope);
+        } else {
+            self.scope.configure(ctx, Some(&direction))?;
+        }
         self.scope.root.configure(ctx, &theme)?;
         self.sibling
             .configure(ctx, Some(&StateCell::new(Direction::Rtl)))?;

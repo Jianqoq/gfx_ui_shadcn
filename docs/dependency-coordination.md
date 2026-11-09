@@ -542,3 +542,24 @@ consumer, 53 tool tests and eight fresh native Direction/Card windows. The SDK p
 Release tests plus four documentation tests. Detailed evidence and the still-open optical-size
 requirement are in [Native context ownership](context-ownership.md). App dependency adoption
 remains HOLD; no App manifest or lockfile is edited.
+
+## Multi-root Direction and cleanup follow-up — 2026-11-08
+
+The candidate after bcb0e66 keeps renderer ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f,
+Tileink 2ac9c89f and Motion ed9807a0. Official Taffy/Cosmic Text remain unchanged.
+DirectionScope supplies shared nonvisual context to disjoint roots and explicit same-root nested
+scopes. The existing single-root DirectionProvider and use_direction interface remain valid.
+Repeated handle/root changes reuse one owner/value cleanup registration. Consumer-only native
+retirement defers unrelated ancestry work; provider/scope retirement restores context immediately.
+Failed-first regressions cover both cleanup defects. Measured CLDR generator inputs are
+byte-pinned in Git; the unchanged integrity assertion passes.
+
+The final graph passes 1,342 component/CLI Release tests in 128 suites, five original ignores,
+documentation, formatting and strict all-target workspace Release Clippy. The source-installed
+independent project compiles and runs. Fifty-three Python evidence tests and eight Node integrity
+tests pass. Eight actual native windows cover original/fragment Direction in Nova/Vega Light/Dark:
+240 matching boxes (max 0.002930px) and 32 keyboard/selection outcomes.
+[Direction](direction.md) retains the input/executable hashes and reproduction details.
+
+App adoption remains HOLD; no App manifest or lockfile is edited. Five of the 64 entries remain
+fully verified. Pending consumer integration and optical-size fidelity are still open.

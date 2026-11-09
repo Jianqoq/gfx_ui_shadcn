@@ -1,5 +1,6 @@
 //! Base UI's non-visual direction context. It never sets document/text layout direction.
 mod context;
+mod scope;
 use crate::bindings::Bindings;
 use context::Provider;
 use gfx_ui::{
@@ -9,6 +10,7 @@ use gfx_ui::{
     macros::component,
     var::StateCell,
 };
+pub use scope::DirectionScope;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Direction {
