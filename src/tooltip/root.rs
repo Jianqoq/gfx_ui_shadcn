@@ -1,7 +1,7 @@
 //! Retained native root and popup factory; state, handles and group participation have separate owners.
 use super::{
-    TooltipContent, TooltipContext, TooltipEvents, TooltipProps, TooltipState,
-    participation::Participation,
+    TooltipContent, TooltipContext, TooltipCursorAxis, TooltipEvents, TooltipProps, TooltipState,
+    cursor::CursorTracking, participation::Participation,
 };
 use crate::{
     anchored_view::AnchoredInputs,
@@ -23,6 +23,8 @@ pub struct Tooltip<P: Clone + 'static = ()> {
     #[default(None)]
     inputs: Option<AnchoredInputs>,
     #[default(None)]
+    cursor: Option<CursorTracking>,
+    #[default(None)]
     participation: Option<Rc<Participation<P>>>,
     #[default(Bindings::default())]
     bindings: Bindings,
@@ -33,6 +35,7 @@ impl<P: Clone + 'static> Tooltip<P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         self.inputs = Some(AnchoredInputs::new(ctx, self.root.as_ref())?);
+        self.cursor = Some(CursorTracking::new(ctx, self.id(), self.root.context())?);
         self.participation = Some(Participation::new(
             ctx,
             self.root.as_ref(),
@@ -41,6 +44,7 @@ impl<P: Clone + 'static> Tooltip<P> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.cursor.as_ref().unwrap().prepare(&self.root.context());
         self.participation.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> TooltipContext<P> {
@@ -77,12 +81,34 @@ impl<P: Clone + 'static> Tooltip<P> {
             props.layout_direction,
         )?;
         self.bindings.clear();
+        let cursor = self.cursor.as_ref().unwrap();
+        cursor.bind(&self.bindings, &self.root.context(), props, &state.disabled);
         let hoverable = StateCell::new(!props.disable_hoverable_popup);
         if let Some(source) = props.disable_hoverable_popup_source {
             let output = hoverable.clone();
             self.bindings
                 .watch(source, move |disabled| output.set_if_changed(!disabled));
         }
+        let axis = cursor.axis();
+        let authored_hoverable = hoverable;
+        let hoverable = self
+            .bindings
+            .cell(
+                [authored_hoverable.dependency(), axis.dependency()],
+                move || authored_hoverable.get_val() && axis.get_val() != TooltipCursorAxis::Both,
+            )
+            .as_state()
+            .clone();
+        let provider_instant = self.participation.as_ref().unwrap().member.instant.clone();
+        let axis = cursor.axis();
+        let instant = self
+            .bindings
+            .cell(
+                [provider_instant.dependency(), axis.dependency()],
+                move || provider_instant.get_val() || axis.get_val() != TooltipCursorAxis::None,
+            )
+            .as_state()
+            .clone();
         let open = state.open.clone();
         let disabled = state.disabled.clone();
         let interactive = hoverable.clone();
@@ -114,10 +140,11 @@ impl<P: Clone + 'static> Tooltip<P> {
                 behavior: PopupKind::Tooltip,
                 passive: Some(PassiveSources {
                     disabled: state.disabled.clone(),
-                    instant: participation.member.instant.clone(),
+                    instant,
                     hoverable,
                 }),
                 host: super::content::ContentConfiguration {
+                    cursor: cursor.clone(),
                     pointer_events: self.pointer_events.clone(),
                     position: inputs.position.clone(),
                     viewport: inputs.viewport.clone(),
@@ -128,6 +155,7 @@ impl<P: Clone + 'static> Tooltip<P> {
             move |content, ctx, _| factory(content, ctx, &context),
         )?;
         participation.bind(ctx, state);
+        cursor.prepare(&self.root.context());
         Ok(())
     }
 }

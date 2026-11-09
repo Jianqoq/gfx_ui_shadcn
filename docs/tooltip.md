@@ -151,7 +151,7 @@ after all actual native captures exist. Reference fixtures always come from pinn
 
 ## Remaining completion gates
 
-Native trackCursorAxis, nested-hover/touch policy, richer render/attribute and handle compositions,
+Cursor tracking touch/pen policy, nested hover, richer render/attribute and handle compositions,
 clipping ancestors beyond the viewport, unavailable anchors, complete motion/reduced-motion/DPR
 coverage and broad raster comparisons still need implementation or verification. All four parts
 being present does not prove those contracts. The full 64-component/387-export port, App migration
@@ -187,3 +187,62 @@ notifications without suppressing the control's own focus cue. An unaccepted ope
 source close delay for its later reference-leave proposal; an expired close can notify while raw
 open remains false. The existing Tooltip window and semantic scenarios regress these shared
 changes. HoverCard-specific entry/focus delay remains independent of Tooltip's provider rest.
+
+## Cursor-reference positioning
+
+The native Root accepts TooltipCursorAxis::None/X/Y/Both and an optional live
+track_cursor_axis_source, matching pinned Base UI 1.6.0 trackCursorAxis. Tracking projects the
+same source positioning reference used by the shared anchored geometry: X keeps the actual
+trigger's Y/height, Y keeps its X/width, and Both uses a zero-size client point. The real
+registered trigger geometry is never overwritten, so hover eligibility and corridor geometry
+continue to describe the actual control.
+
+Cursor movement updates retained positioning cells and paint transforms; it does not invoke a
+body factory, add a layout wrapper, load data or shape text again. The existing owner-scoped
+PointerObserver supplies native mouse coordinates. The default None observer is disabled.
+The pointer observer and source subscriptions retire with their real native owners.
+
+Keyboard-opened popups keep their actual trigger reference when the pointer later enters.
+Entering an interactive popup suspends tracking until the pointer returns to a trigger.
+Disabling tracking while open locks the DOM reference until that physical popup unmounts, as
+the official useClientPoint initialRef does; re-enabling alone must not jump it to the cursor.
+Both disables the actual portal pointer hit path but does not remove its source generic focus
+target. The source Positioner implements this with pointer-events:none, not an inert attribute.
+Tracking uses the source instant transition policy through the existing shared motion inputs.
+
+Independent reference/tooltip-cursor.tsx and capture-tooltip-cursor.mjs exercise the installed
+official components, not a copied geometry formula. examples/tooltip_cursor.rs exercises real
+native window pointer/keyboard input against those recorded states. Complete touch/pen, clipping,
+motion/DPR and broad source/native composition acceptance still remain separate full-fidelity gates.
+
+The rejected-configuration regression first failed when an invalid public Content configuration
+retired an existing cursor projection before validation. Owner/position validation now precedes
+retirement; invalid or foreign configuration leaves the previous working reference subscribed.
+This fixes replacement ordering at the actual ownership seam, rather than retrying on later input.
+
+Default action captions now center in an authored fixed width, matching the default HTML button
+rather than relying on a fixture-local justify override. A failed-first public layout regression
+also proves that an explicit later caller alignment still wins. The browser cursor fixture
+asserts the actual default text-align. Browser Portal theme variables/classes live on body as
+well as the authored main, so the reference popup receives its real Nova/Vega light/dark recipe.
+These captures verify cursor geometry and input retention, not complete default UA focus-outline
+raster parity; that generic action paint gate remains open.
+
+### Verified cursor checkpoint
+
+The frozen matching Git graph passes 1,377 Release tests/129 suites (five existing ignores),
+documentation, formatting and strict workspace all-target Release Clippy. The independent
+source-installed consumer compiles and runs. Seven cursor semantic/edge tests, the public real
+portal-hit/body-retention test and the failed-first default action alignment regression pass.
+All 53 Python evidence tests and eight Node source-integrity tests pass.
+
+Sixteen actual native windows match the pinned official Nova/Vega light/dark capture through
+112 states and 224 trigger/popup boxes, with maximum difference 0.01171875px. Each window also
+asserts retained popup identity across the live geometry/axis changes. Pointer movement,
+layout change, tracking disable/restore and keyboard-opened hover are real native inputs.
+The post-Clippy executable hash is recorded in every native run receipt.
+
+[Cursor evidence](screenshots/tooltip-cursor-native.json) binds 1,987 frozen inputs, the actual
+executable, terminal checks and 49 source/native screenshot/JSON files. It preserves the separate
+touch/pen, clipping, complete handle/render, DPR, motion and UA-focus/raster gates. Five of 64
+official components remain formally verified; this is not complete Tooltip or full-port parity.

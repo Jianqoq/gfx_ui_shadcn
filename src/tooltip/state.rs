@@ -54,8 +54,19 @@ impl<P: Clone + 'static> TooltipState<P> {
         )
     }
 }
+/// Which viewport pointer coordinates replace the trigger's positioning reference.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TooltipCursorAxis {
+    #[default]
+    None,
+    X,
+    Y,
+    Both,
+}
 #[derive(Clone, Copy)]
 pub struct TooltipProps<'a> {
+    pub track_cursor_axis: TooltipCursorAxis,
+    pub track_cursor_axis_source: Option<&'a StateCell<TooltipCursorAxis>>,
     pub position: super::Position,
     pub position_source: Option<&'a StateCell<super::Position>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
@@ -66,6 +77,8 @@ pub struct TooltipProps<'a> {
 impl Default for TooltipProps<'_> {
     fn default() -> Self {
         Self {
+            track_cursor_axis: TooltipCursorAxis::None,
+            track_cursor_axis_source: None,
             position: super::Position {
                 side: super::Side::Top,
                 ..Default::default()

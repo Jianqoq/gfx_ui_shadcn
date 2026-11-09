@@ -1,0 +1,112 @@
+{
+  "axis": "none",
+  "mode": "light",
+  "states": [
+    {
+      "phase": "entered",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 170.0,
+        "y": 148.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      }
+    },
+    {
+      "phase": "moved",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 170.0,
+        "y": 148.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 140.0,
+        "y": 180.0
+      }
+    },
+    {
+      "phase": "layout-shift",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 210.0,
+        "y": 178.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 180.0,
+        "y": 210.0
+      }
+    },
+    {
+      "phase": "tracking-off",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 210.0,
+        "y": 178.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 180.0,
+        "y": 210.0
+      }
+    },
+    {
+      "phase": "tracking-restored",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 210.0,
+        "y": 178.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 180.0,
+        "y": 210.0
+      }
+    },
+    {
+      "phase": "keyboard",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 210.0,
+        "y": 178.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 180.0,
+        "y": 210.0
+      }
+    },
+    {
+      "phase": "keyboard-hover",
+      "popup": {
+        "height": 28.0,
+        "width": 159.83203125,
+        "x": 210.0,
+        "y": 178.0
+      },
+      "trigger": {
+        "height": 70.0,
+        "width": 220.0,
+        "x": 180.0,
+        "y": 210.0
+      }
+    }
+  ],
+  "style": "nova"
+}

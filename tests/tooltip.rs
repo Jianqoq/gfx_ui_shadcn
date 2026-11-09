@@ -650,3 +650,79 @@ fn missing_reference_closure_preserves_vetoed_ownership_and_controlled_open_valu
         });
     }
 }
+
+#[test]
+fn cursor_both_excludes_actual_portal_hits_and_live_axis_changes_retain_content() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = TooltipState::new(true);
+        let axis = StateCell::new(TooltipCursorAxis::None);
+        let mounts = Rc::new(Cell::new(0));
+        let seen = mounts.clone();
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        configure(scene.as_mut(), ctx, &state, TooltipEvents::default()).unwrap();
+        scene
+            .tip
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                TooltipProps {
+                    track_cursor_axis_source: Some(&axis),
+                    ..Default::default()
+                },
+                TooltipEvents::default(),
+                move |content, _, _| {
+                    seen.set(seen.get() + 1);
+                    content.inner.popup.automation_id("popup");
+                    content
+                        .body_mut()
+                        .text("Retained".to_owned())
+                        .automation_id("retained");
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let snapshot = frames::idle(scene.as_mut(), ctx, (640., 480.)).unwrap();
+        let popup = snapshot.unique_node_by_automation_id("popup").unwrap();
+        let id = popup.id;
+        let child = snapshot
+            .unique_node_by_automation_id("retained")
+            .unwrap()
+            .id;
+        let b = popup.bounds;
+        let point = (b.x + b.width / 2., b.y + b.height / 2.);
+        let mut hits = gfx_ui::hit_test::result::BoxHitTestResult::default();
+        assert!(scene.hit_test_portals(&mut hits, point).unwrap());
+        axis.set(TooltipCursorAxis::Both);
+        let snapshot = frames::idle(scene.as_mut(), ctx, (640., 480.)).unwrap();
+        assert_eq!(
+            snapshot.unique_node_by_automation_id("popup").unwrap().id,
+            id
+        );
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("retained")
+                .unwrap()
+                .id,
+            child
+        );
+        assert!(
+            snapshot
+                .unique_node_by_automation_id("popup")
+                .unwrap()
+                .focusable
+        );
+        let mut hits = gfx_ui::hit_test::result::BoxHitTestResult::default();
+        assert!(
+            !scene.hit_test_portals(&mut hits, point).unwrap(),
+            "tracking both axes must exclude the actual portal hit path"
+        );
+        axis.set(TooltipCursorAxis::X);
+        let mut hits = gfx_ui::hit_test::result::BoxHitTestResult::default();
+        assert!(scene.hit_test_portals(&mut hits, point).unwrap());
+        assert_eq!(mounts.get(), 1);
+    });
+}

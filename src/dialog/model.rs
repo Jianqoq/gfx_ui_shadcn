@@ -155,6 +155,21 @@ impl<P: Clone + 'static> DialogContext<P> {
         self.model()?.0.lifecycle.instant_source.replace(source);
         Ok(())
     }
+    pub(crate) fn pointer_within_trigger(
+        &self,
+        pointer: gfx_ui::interaction::WindowPointer<'_>,
+    ) -> bool {
+        self.model().is_ok_and(|model| {
+            model.0.triggers.borrow().iter().any(|(id, entry)| {
+                !entry.disabled.get_val()
+                    && entry
+                        .geometry
+                        .as_ref()
+                        .is_some_and(|geometry| geometry.get_val().is_some())
+                    && pointer.is_within(*id)
+            })
+        })
+    }
     pub(crate) fn change_reason(&self) -> DialogChangeReason {
         self.model().map_or(DialogChangeReason::None, |model| {
             model.0.lifecycle.reason.get()

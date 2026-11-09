@@ -105,6 +105,9 @@ impl DialogAction for DialogButton {
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .align_items(align_center())
+            // Base's default HTML button centers its caption, including an authored fixed width.
+            // Preserve that default in the native action; later explicit caller alignment still wins.
+            .justify_content(justify_center())
             .semantic_role(SemanticRole::Button)
             .accessible_name(props.accessible_name.unwrap_or(props.label).to_owned());
         if let Some(expanded) = state.expanded {

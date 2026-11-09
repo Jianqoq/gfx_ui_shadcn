@@ -341,3 +341,56 @@ fn footer_content_presence_follows_a_committed_add_or_clear_in_the_same_layout_p
         assert_eq!(y, 152.0);
     });
 }
+
+#[test]
+fn unstyled_native_buttons_center_their_caption_like_the_source_button_default() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut button = DialogButton::build(ctx).unwrap();
+        button
+            .configure_action(
+                ctx,
+                &Theme::default(),
+                DialogButtonProps {
+                    label: "Cursor target",
+                    ..Default::default()
+                },
+                DialogActionState {
+                    disabled: &gfx_ui_shadcn::gfx_ui::var::StateCell::new(false),
+                    expanded: None,
+                    has_popup: false,
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        button
+            .width(px(220.))
+            .height(px(70.))
+            .automation_id("button");
+        button.label.automation_id("caption");
+        let snapshot = semantic_snapshot(button.as_mut(), ctx, (220., 70.)).unwrap();
+        let outer = snapshot
+            .unique_node_by_automation_id("button")
+            .unwrap()
+            .bounds;
+        let caption = snapshot
+            .unique_node_by_automation_id("caption")
+            .unwrap()
+            .bounds;
+        assert!(
+            (caption.x + caption.width / 2. - outer.x - outer.width / 2.).abs() < 0.001,
+            "the native default button left-aligned its caption inside an authored width"
+        );
+        assert!((caption.y + caption.height / 2. - outer.y - outer.height / 2.).abs() < 0.001);
+        button.justify_content(justify_flex_start());
+        let snapshot = semantic_snapshot(button.as_mut(), ctx, (220., 70.)).unwrap();
+        let caption = snapshot
+            .unique_node_by_automation_id("caption")
+            .unwrap()
+            .bounds;
+        assert_eq!(
+            caption.x, outer.x,
+            "authored alignment must override the button default"
+        );
+    });
+}

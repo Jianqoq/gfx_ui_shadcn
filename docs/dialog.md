@@ -197,3 +197,13 @@ for failed-first hit regressions, native input ownership and current acceptance 
 through the same trigger transaction. Managed expanded/disabled state, payload,
 activation cancellation and native focus stay on the original root. See
 [Button styles in popup triggers](button-style.md#button-styles-in-popup-triggers).
+
+## Default native button caption alignment — 2026-11-09
+
+The unstyled DialogButton translates the default HTML button's centered caption, including when
+an application authors a fixed width. Its former flex-start placement silently exposed a different
+default in Tooltip and other native action aliases. The shared action now declares justify-center;
+a later explicit caller alignment remains authoritative. A failed-first public layout regression
+checks horizontal/vertical centering and the caller override. This fixes the default action recipe,
+not Tooltip's anchoring math, and adds no wrapper or layout-engine adjustment. Complete browser
+UA focus-outline raster equivalence remains a separate open generic-action acceptance gate.

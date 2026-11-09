@@ -70,6 +70,7 @@ pub struct TooltipContent<W: Widget + StyleExt + 'static = DynChildren> {
     fieldset: crate::fieldset::Portal,
     arrow_origin: StateCell<(f32, f32)>,
     pointer_events: StateCell<bool>,
+    cursor_bindings: crate::bindings::Bindings,
 }
 fn build<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
@@ -102,12 +103,15 @@ fn build<W: Widget + StyleExt + 'static>(
         .height(px(10.0))
         .border_radius(BorderRadius::all(2.0))
         .exclude_from_semantics();
+    let cursor_bindings = crate::bindings::Bindings::default();
+    cursor_bindings.attach(ctx, inner.root.id())?;
     Ok(Box::new(TooltipContent {
         inner,
         layout,
         fieldset,
         arrow_origin: StateCell::new((0.0, 0.0)),
         pointer_events: StateCell::new(true),
+        cursor_bindings,
     }))
 }
 fn before<W: Widget + StyleExt + 'static>(
@@ -177,6 +181,14 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
         theme: &Theme,
         props: TooltipContentProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
+        // Validate before retiring the hosted reference: rejected public configuration must
+        // leave its working cursor projection subscribed. This fixes replacement ordering.
+        self.layout.prepare(ctx)?;
+        props
+            .position_source
+            .map_or(props.position, StateCell::get_val)
+            .validate()?;
+        self.cursor_bindings.clear();
         self.configure_viewport(ctx, theme, props, None)
     }
     fn configure_viewport(
@@ -299,6 +311,7 @@ mod tests;
 
 #[derive(Clone)]
 pub(crate) struct ContentConfiguration {
+    pub(super) cursor: super::cursor::CursorTracking,
     pub pointer_events: StateCell<bool>,
     pub position: StateCell<Position>,
     pub viewport: StateCell<Option<(f32, f32)>>,
@@ -316,11 +329,14 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
         sources: crate::dialog::SurfaceSources<'_>,
         config: &Self::Config,
     ) -> gfx_ui::errors::Result<()> {
+        config.cursor.prepare(context);
+        self.cursor_bindings.clear();
+        let anchor = config.cursor.project(&self.cursor_bindings, sources.anchor);
         self.configure_viewport(
             ctx,
             theme,
             TooltipContentProps {
-                anchor: sources.anchor,
+                anchor: &anchor,
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
                 progress: Some(sources.progress),

@@ -648,3 +648,30 @@ focus-only boost, extra wrapper or animation clock is introduced. The matching r
 in [the final checkpoint](screenshots/accordion-inner-native.json). Complete polymorphic/font/bidi
 and full-registry gates remain open; five of 64 entries are formally verified. App adoption remains
 HOLD until a matching pair is explicitly accepted and validated in the App chat.
+
+## Tooltip cursor-reference candidate — 2026-11-09
+
+This checkpoint follows component 1f4297e5b813e42b706c8270d5f26f7447120a47 and keeps the matching
+renderer 2b151f2709f13e82cbd96423963fb8ba4f0fc9f9, Tileink 2ac9c89f and Motion ed9807a0.
+Official Taffy/Cosmic Text remain unchanged. No new dependency, clock or layout wrapper is added.
+
+TooltipProps accepts TooltipCursorAxis::None/X/Y/Both and a live track_cursor_axis_source.
+Retained client-point projection leaves the real trigger geometry available to shared hover logic.
+Keyboard-opened tooltips keep their DOM reference; disabling tracking while open keeps the source
+reference lock until physical unmount. Both excludes actual portal pointer hits. Default unstyled
+DialogButton captions now center in fixed widths; explicit caller alignment remains authoritative.
+Failed public Content reconfiguration no longer cancels its still-working cursor projection.
+
+The final graph passes 1,377 Release tests/129 suites (five original ignores), the independent
+source-installed consumer compile/run, documentation, formatting and strict workspace all-target
+Release Clippy. Fifty-three Python evidence tests and eight Node integrity tests pass. Sixteen real
+native windows match 112 official states/224 boxes within 0.01171875px, with actual retained-owner
+checks. [The checkpoint](screenshots/tooltip-cursor-native.json) binds all inputs, final executable,
+receipts and 49 capture files. Cursor geometry/input fidelity does not prove complete touch,
+clipping, handle/render, DPR/motion or generic UA-focus/text raster parity. Formal status stays 5/64.
+
+The latest App report is main c5433f37ad77b3ff43215b1d5206da021c76f6fb, 636 Release checks and
+42 native UI scenarios, still on accepted component e4d99ec9 / renderer 34156669 / Tileink 1fb6f760 /
+Motion ed9807a0. App adoption remains HOLD; no App manifests or locks are changed by this candidate.
+The complete 64-component/387-runtime-export port, accepted integration and legacy retirement remain
+required and unproven.

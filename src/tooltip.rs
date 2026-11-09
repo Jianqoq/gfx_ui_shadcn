@@ -7,9 +7,10 @@ mod provider;
 pub use provider::{TooltipProvider, TooltipProviderProps};
 
 mod state;
-pub use state::{TooltipProps, TooltipState};
+pub use state::{TooltipCursorAxis, TooltipProps, TooltipState};
 mod context;
 pub use context::TooltipContext;
+mod cursor;
 mod participation;
 mod root;
 pub use crate::dialog::{

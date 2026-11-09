@@ -1,0 +1,2354 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "axis": "none",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "axis": "x",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "axis": "y",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "axis": "both",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "axis": "none",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "axis": "x",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "axis": "y",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "axis": "both",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "axis": "none",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "axis": "x",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "axis": "y",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "axis": "both",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "axis": "none",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "axis": "x",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 148,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "axis": "y",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 170,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": "trigger"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "axis": "both",
+    "states": [
+      {
+        "phase": "entered",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 100,
+          "y": 173,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "moved",
+        "trigger": {
+          "x": 140,
+          "y": 180,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "layout-shift",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 188,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "tracking-off",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": false,
+        "focused": null
+      },
+      {
+        "phase": "tracking-restored",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": null
+      },
+      {
+        "phase": "keyboard",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      },
+      {
+        "phase": "keyboard-hover",
+        "trigger": {
+          "x": 180,
+          "y": 210,
+          "width": 220,
+          "height": 70
+        },
+        "popup": {
+          "x": 210,
+          "y": 178,
+          "width": 159.84375,
+          "height": 28
+        },
+        "triggerTextAlign": "center",
+        "side": "top",
+        "align": "center",
+        "pointerBlocked": true,
+        "focused": "trigger"
+      }
+    ]
+  }
+]
