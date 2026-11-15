@@ -59,7 +59,7 @@ pub(super) fn hex([r, g, b, a]: [u8; 4]) -> String {
 }
 pub(super) fn parse_hex(value: &str) -> Option<[u8; 4]> {
     let digits = value.trim().strip_prefix('#')?.as_bytes();
-    if digits.len() != 8 {
+    if !matches!(digits.len(), 6 | 8) {
         return None;
     }
     let nibble = |digit| match digit {
@@ -68,7 +68,7 @@ pub(super) fn parse_hex(value: &str) -> Option<[u8; 4]> {
         b'A'..=b'F' => Some(digit - b'A' + 10),
         _ => None,
     };
-    let mut rgba = [0; 4];
+    let mut rgba = [0, 0, 0, 255];
     for (channel, pair) in rgba.iter_mut().zip(digits.as_chunks::<2>().0) {
         *channel = (nibble(pair[0])? << 4) | nibble(pair[1])?;
     }
@@ -133,14 +133,18 @@ mod tests {
         }
     }
     #[test]
-    fn hex_keeps_all_four_bytes_and_never_invents_missing_alpha_or_other_formats() {
+    fn hex_defaults_omitted_alpha_and_preserves_explicit_bytes() {
+        assert_eq!(parse_hex("  #2a2e39\n"), Some([42, 46, 57, 255]));
         assert_eq!(parse_hex("  #0123aB00\n"), Some([1, 35, 171, 0]));
         assert_eq!(hex([1, 35, 171, 0]), "#0123AB00");
         for invalid in [
             "",
             "#FFF",
-            "#123456",
+            "#12345",
+            "#1234567",
+            "2A2E39",
             "00112233",
+            "#2A2E3G",
             "#0000000G",
             "#é000000",
             "rgba(1,2,3,1)",

@@ -113,6 +113,28 @@ fn preview_never_persists_and_cancel_close_and_reopen_use_the_latest_committed_c
     });
 }
 #[test]
+fn six_digit_hex_replaces_existing_alpha_and_eight_digit_hex_remains_editable() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let model = Model::new(ctx, root.as_ref()).unwrap();
+        let state = ColorPickerState::new(c(42, 46, 57, 128));
+        model.configure(ctx, &state, Default::default()).unwrap();
+        let context = model.context();
+
+        for (input, alpha) in [("#2A2E39", 255), ("#2A2E3980", 128)] {
+            assert!(context.set_hex(input).unwrap());
+            let draft = context.snapshot().unwrap();
+            assert_eq!(draft.hex, input);
+            assert!(draft.valid && draft.dirty);
+            assert_eq!(draft.preview, c(42, 46, 57, alpha));
+            assert_ne!(draft.preview, state.value.get_val());
+            assert!(context.commit().unwrap());
+            assert_eq!(state.value.get_val(), draft.preview);
+        }
+    });
+}
+
+#[test]
 fn same_rgba_resets_clear_invalid_hex_and_latent_gray_hue_and_wake_the_view() {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();

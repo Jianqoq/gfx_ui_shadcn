@@ -8,7 +8,8 @@ browser runtime, custom animation clock, recent-color storage, or built-in Popup
 
 `ColorPickerState::new(Color { r, g, b, a })` owns four exact u8 channels. `value` is the committed
 color. Preview, alpha-zero hidden RGB, incomplete HEX, and achromatic hue are separate drafts.
-Use `#RRGGBBAA` (uppercase canonical output; lowercase input is accepted), including alpha always.
+HEX input accepts `#RRGGBB` with opaque alpha (`FF`) or `#RRGGBBAA` with explicit alpha.
+Both accept lowercase digits. Canonical output includes uppercase alpha as `#RRGGBBAA`.
 No normalized-float alpha roundtrip is used for storage.
 
 A host popup shares its existing `PopoverState::open` as `ColorPickerState.active`; inline editors
@@ -70,6 +71,10 @@ composition. Regression coverage includes all 16,777,216 RGB tuples and all 256 
 HEX parsing, latent HSV resets, incomplete HEX, canceled/error/reentrant Apply, owner teardown,
 observer cancellation, transformed pointer geometry, custom marker dimensions, collapsed extents,
 native range counts, retained child identity and authored dimensions.
+
+The original HEX parser required four byte pairs, so standard six-digit RGB was marked invalid.
+It now defaults the missing alpha byte to `FF` at parse time. The preview and Apply use that
+same parsed value, while eight-digit input still preserves the exact alpha byte.
 
 Slider exposes cancel_interaction to retire capture and suppress release commit without changing
 its accepted value. Reconfiguring the entire Slider to cancel a gesture would overwrite unrelated
