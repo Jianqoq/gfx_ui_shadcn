@@ -199,7 +199,7 @@ impl ColorPicker {
             &self.hex_state,
             InputProps {
                 accessible_name: "RGBA HEX",
-                placeholder: "#RRGGBBAA",
+                placeholder: "#RRGGBB or #RRGGBBAA",
             },
             InputEvents::new(move |change| {
                 let accepted = current.set_hex(change.value)?;
