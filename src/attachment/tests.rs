@@ -257,14 +257,145 @@ fn a_higher_actions_layer_receives_hits_without_changing_static_part_order() {
 #[component(hierarchy:root {group})]
 struct GroupScene {
     #[child]
-    root: Rect,
+    root: crate::layout_direction::LayoutDirectionProvider<Rect>,
     #[child]
     group: AttachmentGroup,
 }
 #[test]
-fn group_scrolls_real_retained_children_clamps_resizes_and_rejects_invalid_input() {
+fn group_snaps_to_retained_attachments_across_layout_changes() {
+    use gfx_ui::lib::taffy::Dimension;
+
     with_build_context(|c| {
         let mut s = GroupScene::build(c).unwrap();
+        s.root
+            .width(px(540.))
+            .height(px(160.))
+            .align_items(align_start());
+        s.group.configure(c).unwrap();
+        s.group.width(px(220.));
+        let first_width = StateCell::new(Dimension::length(200.));
+        for i in 0..3 {
+            let first_width = first_width.clone();
+            s.group
+                .inner
+                .content
+                .handle()
+                .push_with::<Attachment, _>(move |a, c| {
+                    a.configure(c, &Theme::default(), AttachmentProps::default())?;
+                    if i == 0 {
+                        a.width(&first_width);
+                    } else {
+                        a.width(px(200.));
+                    }
+                    a.height(px(40.));
+                    Ok(())
+                })
+                .unwrap();
+        }
+        crate::test_frames::idle(s.as_mut(), c, (540., 160.)).unwrap();
+        assert_eq!(s.group.max_scroll_offset(), 404.);
+        let ids = c.tree.children(s.group.inner.content.id()).unwrap();
+        for (requested, expected) in [
+            (34., 0.),
+            (105., 208.),
+            (150., 208.),
+            (300., 208.),
+            (309., 404.),
+        ] {
+            s.group.scroll_to(requested).unwrap();
+            assert_eq!(s.group.scroll_offset(), expected);
+        }
+        s.group.scroll_to(150.).unwrap();
+        first_width.set(Dimension::length(170.));
+        crate::test_frames::idle(s.as_mut(), c, (540., 160.)).unwrap();
+        assert_eq!(s.group.scroll_offset(), 178.);
+
+        s.group.width(px(490.));
+        crate::test_frames::idle(s.as_mut(), c, (540., 160.)).unwrap();
+        assert_eq!(s.group.scroll_offset(), 104.);
+        s.group.width(px(220.));
+        crate::test_frames::idle(s.as_mut(), c, (540., 160.)).unwrap();
+        assert_eq!(s.group.scroll_offset(), 178.);
+        assert_eq!(c.tree.children(s.group.inner.content.id()).unwrap(), ids);
+        assert!(s.group.scroll_to(f32::NAN).is_err());
+        assert!(s.group.scroll_to(f32::INFINITY).is_err());
+        assert_eq!(s.group.scroll_offset(), 178.);
+        s.group.scroll_to(f32::MAX).unwrap();
+        assert_eq!(s.group.scroll_offset(), 374.);
+        s.group.scroll_to(-1.).unwrap();
+        assert_eq!(s.group.scroll_offset(), 0.);
+    });
+}
+
+#[test]
+fn group_snaps_to_effective_visible_slots_and_allows_panning_an_oversized_item() {
+    use crate::data::DataAttributes;
+    use gfx_ui::lib::taffy::Display;
+
+    with_build_context(|c| {
+        let mut s = GroupScene::build(c).unwrap();
+        s.root
+            .width(px(400.))
+            .height(px(160.))
+            .align_items(align_start());
+        s.group.configure(c).unwrap();
+        s.group.width(px(220.));
+        let first_slot = State::new(Attributes::default().with("slot", "other"));
+        for (index, width) in [70., 200., 200., 360., 150.].into_iter().enumerate() {
+            let first_slot = first_slot.clone();
+            s.group
+                .inner
+                .content
+                .handle()
+                .push_with::<DataAttributes<Rect>, _>(move |item, c| {
+                    item.configure(
+                        c,
+                        &if index == 0 {
+                            first_slot
+                        } else {
+                            State::new(Attributes::default().with("slot", "attachment"))
+                        },
+                    )?;
+                    item.root.width(px(width)).height(px(40.)).flex_shrink(0.);
+                    if index == 2 {
+                        item.root.display(Display::None);
+                    }
+                    Ok(())
+                })
+                .unwrap();
+        }
+        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
+        for (requested, expected) in [
+            (0., 78.),
+            (150., 78.),
+            (275., 290.),
+            (377., 377.),
+            (462., 438.),
+            (999., 596.),
+        ] {
+            s.group.scroll_to(requested).unwrap();
+            assert_eq!(s.group.scroll_offset(), expected, "requested {requested}");
+        }
+        s.group.scroll_to(0.).unwrap();
+        first_slot.set(Attributes::default().with("slot", "attachment"));
+        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
+        assert_eq!(
+            s.group.scroll_offset(),
+            78.,
+            "preserve the retained snap area"
+        );
+        s.group.scroll_to(0.).unwrap();
+        assert_eq!(s.group.scroll_offset(), 0.);
+    });
+}
+#[test]
+fn group_uses_the_inline_start_in_rtl_layout() {
+    use crate::layout_direction::LayoutDirection;
+
+    with_build_context(|c| {
+        let mut s = GroupScene::build(c).unwrap();
+        let direction = StateCell::new(LayoutDirection::Rtl);
+        s.root.configure(c, &direction).unwrap();
         s.root
             .width(px(400.))
             .height(px(160.))
@@ -285,33 +416,14 @@ fn group_scrolls_real_retained_children_clamps_resizes_and_rejects_invalid_input
         }
         crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
         assert_eq!(s.group.max_scroll_offset(), 404.);
-        let ids: Vec<_> = c
-            .tree
-            .node(s.group.inner.content.id())
-            .unwrap()
-            .child_ids()
-            .collect();
+        let ids = c.tree.children(s.group.inner.content.id()).unwrap();
+        assert_eq!(c.tree.layout(ids[1]).unwrap().location.x, -192.);
         s.group.scroll_to(150.).unwrap();
+        assert_eq!(s.group.scroll_offset(), 208.);
+        direction.set(LayoutDirection::Ltr);
         crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
-        assert_eq!(s.group.scroll_offset(), 150.);
-        assert_eq!(
-            ids,
-            c.tree
-                .node(s.group.inner.content.id())
-                .unwrap()
-                .child_ids()
-                .collect::<Vec<_>>()
-        );
-        assert!(s.group.scroll_to(f32::NAN).is_err());
-        assert!(s.group.scroll_to(f32::INFINITY).is_err());
-        assert_eq!(s.group.scroll_offset(), 150.);
-        s.group.scroll_to(f32::MAX).unwrap();
-        assert_eq!(s.group.scroll_offset(), 404.);
-        s.group.width(px(400.));
-        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
-        assert_eq!(s.group.scroll_offset(), 224.);
-        s.group.scroll_to(-1.).unwrap();
-        assert_eq!(s.group.scroll_offset(), 0.);
+        assert_eq!(c.tree.layout(ids[1]).unwrap().location.x, 212.);
+        assert_eq!(s.group.scroll_offset(), 208.);
     });
 }
 #[test]

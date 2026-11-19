@@ -26,9 +26,16 @@ upload, persistence and navigation logic. No browser runtime or legacy component
   shared renderer seam; no component-specific line drawing or size compensation is used.
 - Focus-within uses a 1px outside ring. Root descendant pointer ancestry drives the source's
   conditional muted hover background. Neither changes layout.
-- Group moves retained content through a native view transform. Horizontal wheel/semantic
-  scrolling and explicit offsets are bounded by actual committed overflow; resizing clamps
-  the position without remounting items. Non-finite explicit offsets are rejected atomically.
+- Group uses the installed recipes' mandatory horizontal snapping and 4px inline scroll
+  padding. Only visible direct source children with the effective attachment slot supply
+  snap positions. Oversized targets allow panning over the portion covering the snapport.
+  Layout changes preserve the selected child across resize, including while its position
+  is bounded by the viewport edge. Non-finite explicit offsets are rejected atomically.
+- The view transform applies positive logical offsets from inline start in LTR and RTL.
+  Snap geometry comes from committed layout and indexed source membership. The previous
+  clamp-only behavior discarded the selected item's identity and let wheel bursts settle
+  between items. A single owner-scoped deferred callback settles native wheel bursts.
+  Semantic and explicit requests settle immediately.
 
 ## Evidence
 
@@ -48,16 +55,27 @@ clicks and keyboard activation, geometry, source hashes and screenshots. The com
 `tools/compare_attachment.py`. Source captures request reduced motion and wait for the final
 hover transition before screenshots. The native/source reports never claim full parity.
 
+Run `node reference/check-attachment-snap.mjs` to compare the installed Nova/Vega groups.
+The regression covers the retained snap target, oversized intervals, effective slot
+overrides and physical RTL layout. Actual-window acceptance also runs the group through
+the same wheel input and compares each settled offset.
+
+The Nova/Vega light/dark native matrix matched all 36 settled wheel offsets. The same
+run matched 32 existing states, 2,816 layout boxes with zero measured geometry
+deviation, and 40 idle outline samples. The workspace passed 1,437 Release tests,
+including the installed-source consumer. Five existing tests are ignored.
+
 ## Remaining acceptance gates
 
-Attachment stays `in_progress`. Uploading/processing title shimmer, group scroll snapping
-and fading mask still need native implementation and acceptance.
+Attachment stays `in_progress`. Uploading/processing title shimmer and the group fading mask
+still need native implementation and acceptance.
 Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
 the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
-RTL/keyboard scrolling, color-transition timing, non-reduced motion, assistive technology and physical DPI also remain
-explicit gates. Passing the baseline layout/activation matrix does not satisfy them.
+Native keyboard scrolling, wheel animation timing, color transitions, non-reduced motion,
+assistive technology and physical DPI remain open. The source rule for applying flex-none
+to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.
 
 ### Validated layout, interaction and idle-border checkpoint
 

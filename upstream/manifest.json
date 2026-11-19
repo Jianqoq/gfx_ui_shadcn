@@ -238,7 +238,8 @@
       "native_module": "src/attachment.rs",
       "semantic_tests": [
         "src/attachment/tests.rs",
-        "tests/attachment.rs"
+        "tests/attachment.rs",
+        "reference/check-attachment-snap.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/attachment-native-nova-light.png",

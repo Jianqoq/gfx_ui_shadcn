@@ -378,7 +378,7 @@ component to verified parity.
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
-| attachment | in_progress | src/attachment.rs | 2 | 12 |
+| attachment | in_progress | src/attachment.rs | 3 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
