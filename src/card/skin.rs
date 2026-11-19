@@ -45,7 +45,11 @@ pub(super) fn install(
         Kind::Card => {
             let space = spacing(part);
             root.clip_children(true);
-            root.display(flex())
+            // CSS overflow-hidden also changes the automatic minimum of flex and grid
+            // items. The rounded paint and hit-test clip alone leaves that minimum intact.
+            root.overflow_x(taffy::Overflow::Hidden)
+                .overflow_y(taffy::Overflow::Hidden)
+                .display(flex())
                 .flex_direction(flex_column())
                 .gap(&space);
             let f = facts.clone();

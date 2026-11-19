@@ -652,6 +652,7 @@
         "caller_padding_and_descendant_font_overrides_survive_structural_changes",
         "independent_card_compositions_match_official_installed_layouts",
         "card_rounding_clips_external_static_content_without_a_second_boundary",
+        "card_overflow_hidden_allows_a_flex_or_grid_item_to_shrink_on_both_axes",
         "all_card_parts_in_a_static_external_hierarchy_match_the_official_source",
         "custom_slots_drive_parent_selectors_even_when_the_nodes_are_hidden",
         "effective_size_controls_card_spacing_and_named_ancestor_title_style",

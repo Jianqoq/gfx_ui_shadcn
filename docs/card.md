@@ -62,6 +62,27 @@ drives real frames until topology and redraw demand are quiet; one-frame layout 
 is not a claim that all later child transactions have committed. Actual-window acceptance waits
 for native idle before capturing. This is test scheduling, not a component delay or fixed retry hack.
 
+## Overflow in constrained layouts
+
+Card applies the source's overflow-hidden to both layout axes. Its rounded surface
+also clips painting and hit testing. A paint clip alone left the automatic
+minimum size at the content size, so a 200px child forced Card beyond a 96px
+Flex parent. With the official Taffy overflow rule, the Card fits the parent and
+the child retains its authored dimensions. Callers can override the layout
+overflow independently through StyleExt.
+
+The regression covers Nova and Vega in a horizontal flex row, a vertical flex
+column and a grid. In all six cases the installed official Card measures 96×80px
+around a 200×144px child. An explicit overflow-visible override restores the
+automatic content minimum. Reproduce the browser measurement with
+node reference/check-card-overflow.mjs and the native geometry with
+cargo test --release --features dx12 --test card_clipping.
+
+The broader actual-window matrix also passed with this layout rule enabled. Across
+20 Nova/Vega scenes, 800 Card boxes, 16 inline anchors, 144 live spacing boxes,
+12 query boxes and 86 structural paint samples match the installed browser
+reference. Maximum measured geometry deviation is 0.028137px.
+
 ## Live spacing and edge-to-edge content
 
 `CardProps::spacing` is a fixed override in logical pixels. Bind `spacing_source` to a

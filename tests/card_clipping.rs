@@ -65,3 +65,76 @@ fn card_rounding_clips_external_static_content_without_a_second_boundary() {
         }
     }
 }
+
+#[component(hierarchy:parent {card {content}})]
+struct ConstrainedCard {
+    #[child]
+    parent: Rect,
+    #[child]
+    card: Card,
+    #[child]
+    content: Rect,
+}
+
+#[test]
+fn card_overflow_hidden_allows_a_flex_or_grid_item_to_shrink_on_both_axes() {
+    use gfx_ui::lib::taffy::{Display, FlexDirection, Overflow};
+
+    for style in [Style::Nova, Style::Vega] {
+        for (display, direction) in [
+            (Display::Flex, FlexDirection::Row),
+            (Display::Flex, FlexDirection::Column),
+            (Display::Grid, FlexDirection::Row),
+        ] {
+            with_build_context(|ctx| {
+                let mut scene = ConstrainedCard::build(ctx).unwrap();
+                scene
+                    .parent
+                    .width(px(96.))
+                    .height(px(80.))
+                    .display(display)
+                    .flex_direction(direction);
+                scene
+                    .card
+                    .configure(ctx, &Theme::new(Mode::Light, style), CardProps::default())
+                    .unwrap();
+                scene
+                    .content
+                    .width(px(200.))
+                    .height(px(144.))
+                    .flex_shrink(0.);
+                let card = scene.card.id();
+                let content = scene.content.id();
+                settled_semantic_snapshot(&mut *scene, ctx, (320., 240.)).unwrap();
+
+                assert_eq!(
+                    ctx.tree.node(card).unwrap().size(),
+                    (96., 80.),
+                    "{style:?} {display:?} {direction:?}: the overflowing child expanded the Card",
+                );
+                assert_eq!(ctx.tree.node(content).unwrap().size(), (200., 144.));
+
+                // A caller's explicit overflow-visible declaration restores the automatic
+                // content minimum without changing the authored child or the Card's identity.
+                scene
+                    .card
+                    .overflow_x(Overflow::Visible)
+                    .overflow_y(Overflow::Visible);
+                settled_semantic_snapshot(&mut *scene, ctx, (320., 240.)).unwrap();
+                let (width, height) = ctx.tree.node(card).unwrap().size();
+                match (display, direction) {
+                    (Display::Flex, FlexDirection::Row) => assert_eq!((width, height), (200., 80.)),
+                    (Display::Flex, FlexDirection::Column) => assert_eq!(
+                        (width, height),
+                        (96., 144. + 2. * style.card_spacing(false)),
+                    ),
+                    (Display::Grid, _) => assert_eq!(
+                        (width, height),
+                        (200., 144. + 2. * style.card_spacing(false)),
+                    ),
+                    _ => unreachable!(),
+                }
+            });
+        }
+    }
+}
