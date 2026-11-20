@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 21 | 55 |
+| button-group | in_progress | src/button_group.rs | 29 | 59 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -521,9 +521,31 @@ including keyboard activation, stable identity and inherited SVG ink. The indepe
 optical-none width control matches strictly. Paired screenshots preserve default
 Chromium optical sizing.
 
-ButtonGroup stays in_progress. Remaining slotted component adapters, Select trigger
-and trailing hidden-input composition, and broader raster fidelity still require
-implementation or verification.
+A direct SelectTrigger joins the same committed slots as buttons and inputs. It uses Select's
+existing owner, native keyboard target, popup anchor and form value projection. The installed
+Base UI emits an aria-hidden input after the trigger. The input takes no space and has no
+data-slot. The style's select[aria-hidden=true] guard matches select elements only.
+
+The trigger's default width is fit-content even when a vertical group's wider sibling sets the
+group width. Caller width overrides still win. Joining removes only the leading border on the
+group axis, and the focus ring follows the resolved trigger corners. In Nova, the small trigger's
+data-size rule outranks the ordinary trailing corner reset. The leading sibling selector and
+the last-slot important rule still take precedence. Vega uses the standard group join.
+
+The pinned browser oracle covers 40 groups in eight Nova/Vega, light/dark and horizontal/vertical
+profiles, including named form fields, fixed/automatic widths and keyboard selection. Eight
+native windows match the browser boxes for all 80 controls to within 0.04px and exercise
+authored Tab order, selection and focus return. The offscreen regression covers changing
+orientation and reordering existing trigger nodes while preserving the form value.
+
+[Browser Nova horizontal](screenshots/browser-button-group-select-nova-light-horizontal.png)
+and [native Nova horizontal](screenshots/native-button-group-select-nova-light-horizontal.png)
+show the smaller middle trigger. [Browser Vega vertical](screenshots/browser-button-group-select-vega-dark-vertical.png)
+and [native Vega vertical](screenshots/native-button-group-select-vega-dark-vertical.png)
+show the fit-sized trigger next to a wider group member.
+
+ButtonGroup stays in_progress. Additional slotted component adapters and broader raster
+fidelity still require implementation or verification.
 
 ![Native Nova ButtonGroup](screenshots/native-groups.png)
 

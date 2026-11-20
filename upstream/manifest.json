@@ -642,9 +642,21 @@
         "reference/button-group-text.html",
         "reference/button-group-text.tsx",
         "reference/check-button-group-text.mjs",
-        "src/bindings.rs"
+        "src/bindings.rs",
+        "tests/button_group_select.rs",
+        "src/select/skin.rs",
+        "examples/button_group_select.rs",
+        "examples/support/button_group_select_fixture.rs",
+        "reference/button-group-select.html",
+        "reference/button-group-select.tsx",
+        "reference/check-button-group-select.mjs",
+        "tests/fixtures/button-group-select-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-select-nova-light-horizontal.png",
+        "docs/screenshots/native-button-group-select-nova-light-horizontal.png",
+        "docs/screenshots/browser-button-group-select-vega-dark-vertical.png",
+        "docs/screenshots/native-button-group-select-vega-dark-vertical.png",
         "docs/screenshots/browser-button-group-focus-nova-dark-horizontal.png",
         "docs/screenshots/browser-button-group-focus-nova-dark-vertical.png",
         "docs/screenshots/browser-button-group-focus-nova-light-horizontal.png",

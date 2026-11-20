@@ -93,6 +93,9 @@ impl ButtonGroupItem {
     pub fn geometry(&self) -> ButtonGroupGeometry {
         self.0.geometry.get_val()
     }
+    pub(crate) fn geometry_source(&self) -> &StateCell<ButtonGroupGeometry> {
+        &self.0.geometry
+    }
     pub fn watch_geometry(&self, apply: impl Fn(ButtonGroupGeometry) + 'static) -> WatchHandle {
         self.0.geometry.watch(apply)
     }

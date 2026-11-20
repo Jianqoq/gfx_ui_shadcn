@@ -1,0 +1,2667 @@
+{
+  "sources": {
+    "upstream/base/button-group.tsx": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f",
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "horizontal",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                71.515625,
+                0,
+                52.328125,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                52.140625,
+                0,
+                70.515625,
+                28
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                122.65625,
+                0,
+                52.328125,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                52.140625,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                28
+              ],
+              "radii": [
+                8,
+                10,
+                10,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                128,
+                0,
+                70.515625,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "vertical",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                28
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                60,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                0,
+                32,
+                128,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                28
+              ],
+              "radii": [
+                8,
+                8,
+                10,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                71.515625,
+                0,
+                52.328125,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                52.140625,
+                0,
+                70.515625,
+                28
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                122.65625,
+                0,
+                52.328125,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                52.140625,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                28
+              ],
+              "radii": [
+                8,
+                10,
+                10,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                0,
+                0,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                128,
+                0,
+                70.515625,
+                32
+              ],
+              "radii": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "vertical",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                28
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                60,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                0,
+                32,
+                128,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                28
+              ],
+              "radii": [
+                8,
+                8,
+                10,
+                10
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                32
+              ],
+              "radii": [
+                10,
+                10,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                0,
+                32,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "horizontal",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                71.515625,
+                0,
+                52.328125,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                52.140625,
+                0,
+                70.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                122.65625,
+                0,
+                52.328125,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                52.140625,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                128,
+                0,
+                70.515625,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "vertical",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                68,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                0,
+                36,
+                128,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                71.515625,
+                0,
+                52.328125,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                52.140625,
+                0,
+                70.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                122.65625,
+                0,
+                52.328125,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                52.140625,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                52.140625,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                128,
+                0,
+                70.515625,
+                36
+              ],
+              "radii": [
+                0,
+                8,
+                8,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "vertical",
+      "groups": [
+        {
+          "name": "first",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "choice",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "middle",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "button",
+              null
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "middle",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                32
+              ],
+              "radii": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "Next",
+              "bounds": [
+                0,
+                68,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "last",
+          "topology": [
+            [
+              "button",
+              "button",
+              null
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "Prev",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "last",
+              "bounds": [
+                0,
+                36,
+                128,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "single",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "single",
+              "bounds": [
+                0,
+                0,
+                71.515625,
+                32
+              ],
+              "radii": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "pair",
+          "topology": [
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ],
+            [
+              "button",
+              "select-trigger",
+              null
+            ],
+            [
+              "input",
+              null,
+              "true"
+            ]
+          ],
+          "members": [
+            {
+              "name": "pair-first",
+              "bounds": [
+                0,
+                0,
+                128,
+                36
+              ],
+              "radii": [
+                8,
+                8,
+                0,
+                0
+              ],
+              "borders": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "pair-last",
+              "bounds": [
+                0,
+                36,
+                71.515625,
+                36
+              ],
+              "radii": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "borders": [
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 use super::{SelectContext, SelectTriggerStyle};
 use crate::{
     bindings::Bindings,
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     data::{Provider, SourceElement},
     interaction::Control,
     owner::Owner,
@@ -72,6 +73,7 @@ pub struct SelectTrigger<
     bindings: Bindings,
     control: Control,
     context: Option<SelectContext<T>>,
+    group: Option<ButtonGroupItem>,
     published: bool,
     geometry: StateCell<Option<crate::anchored::AnchorRect>>,
     visible: bool,
@@ -97,6 +99,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             bindings,
             control: Control::default(),
             context: None,
+            group: None,
             published: false,
             geometry: StateCell::new(None),
             visible: true,
@@ -362,8 +365,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 interaction: self.control.state.clone(),
                 size: props.size,
                 style,
+                group: self.group.as_ref(),
             },
         )?;
+        if let Some(group) = &self.group {
+            group.watch_focus(&self.bindings, &self.control.state, |state| state.focused);
+        }
         // Select has a combobox role even when its source element is a button.
         // Structural selectors must use the authored element independently of that role.
         self.data.set_source_element(Some(if props.native_button {
@@ -373,6 +380,22 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }));
         self.context = Some(context.clone());
         Ok(())
+    }
+}
+impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
+    ButtonGroupMember for SelectTrigger<T, W>
+{
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        // The source trigger has w-fit. Install the default before caller setup so an
+        // authored width can win, and keep the trigger fit-sized on a vertical group's cross axis.
+        self.inner
+            .root
+            .width(gfx_ui::lib::taffy::Dimension::fit_content());
+        self.group = Some(item);
+    }
+
+    fn manages_group_focus() -> bool {
+        true
     }
 }
 crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>]SelectTrigger<T,W> => Surface<W>,build:Self::construct,before:Self::prepare_trigger,hit:Self::hit,after:Self::measured);

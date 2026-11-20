@@ -1,5 +1,6 @@
 use crate::{
     bindings::Bindings,
+    button_group::{ButtonGroupGeometry, ButtonGroupItem, Orientation, ring_radius},
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
@@ -92,11 +93,12 @@ pub(super) fn item(
     Ok(())
 }
 
-pub(super) struct TriggerPaint {
+pub(super) struct TriggerPaint<'a> {
     pub view: super::model::View,
     pub interaction: StateCell<crate::style::Interaction>,
     pub size: super::SelectSize,
     pub style: Option<std::rc::Rc<dyn super::SelectTriggerStyle>>,
+    pub group: Option<&'a ButtonGroupItem>,
 }
 pub(super) fn trigger<
     W: gfx_ui::build::Widget + gfx_ui::layout::StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
@@ -105,7 +107,7 @@ pub(super) fn trigger<
     s: &mut super::trigger::Surface<W>,
     b: &Bindings,
     theme: &Theme,
-    inputs: TriggerPaint,
+    inputs: TriggerPaint<'_>,
 ) -> gfx_ui::errors::Result<()> {
     use gfx_ui::{layout::StyleExt, prelude::*, props::BorderWidths, text::TextStyle};
     let TriggerPaint {
@@ -113,6 +115,7 @@ pub(super) fn trigger<
         interaction,
         size,
         style: custom,
+        group,
     } = inputs;
     let style = theme.style.clone();
     s.root.height(&b.cell([style.dependency()], move || {
@@ -137,13 +140,25 @@ pub(super) fn trigger<
         .pad_top(px(8.))
         .pad_bottom(px(8.))
         .pad_left(px(10.))
-        .pad_right(px(8.))
-        .border_widths(BorderWidths::all(1.));
+        .pad_right(px(8.));
+    if let Some(group) = group {
+        s.surface.border_widths(&group.border_widths(b, 1.));
+    } else {
+        s.surface.border_widths(BorderWidths::all(1.));
+    }
     s.content.flex_grow(1.).min_width(px(0.));
     let t = theme.tokens.clone();
     let style = theme.style.clone();
-    let radius = b.cell([t.dependency(), style.dependency()], move || {
-        BorderRadius::all(trigger_radius(t.get_val().radius, style.get_val(), size))
+    let group = group.map(|item| item.geometry_source().clone());
+    let mut dependencies = vec![t.dependency(), style.dependency()];
+    dependencies.extend(group.iter().map(|geometry| geometry.dependency()));
+    let radius = b.cell(dependencies, move || {
+        let style = style.get_val();
+        let base = trigger_radius(t.get_val().radius, style, size);
+        let Some(group) = group.as_ref().map(StateCell::get_val) else {
+            return BorderRadius::all(base);
+        };
+        grouped_trigger_radius(group, base, style, size)
     });
     s.surface.border_radius(&radius);
     s.root.border_radius(&radius);
@@ -220,12 +235,8 @@ pub(super) fn trigger<
         .inset_bottom(px(-3.))
         .color(Color::TRANSPARENT)
         .border_widths(BorderWidths::all(3.));
-    let t = theme.tokens.clone();
-    let style = theme.style.clone();
     s.ring
-        .border_radius(&b.cell([t.dependency(), style.dependency()], move || {
-            BorderRadius::all(trigger_radius(t.get_val().radius, style.get_val(), size) + 3.)
-        }));
+        .border_radius(&b.cell([radius.dependency()], move || ring_radius(radius.get_val())));
     let c = colors.clone();
     s.ring
         .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().ring)));
@@ -246,6 +257,34 @@ pub(super) fn trigger<
     Ok(())
 }
 
+fn grouped_trigger_radius(
+    group: ButtonGroupGeometry,
+    base: f32,
+    style: crate::style::Style,
+    size: super::SelectSize,
+) -> BorderRadius {
+    let mut radius = group.corners(base, false);
+    // Nova's data-size=sm rounding outranks the group's trailing reset. The
+    // leading sibling selector and the final member's important rule still win.
+    if group.joined
+        && !group.last
+        && style == crate::style::Style::Nova
+        && size == super::SelectSize::Sm
+    {
+        match group.orientation {
+            Orientation::Horizontal => {
+                radius.top_right = base;
+                radius.bottom_right = base;
+            }
+            Orientation::Vertical => {
+                radius.bottom_left = base;
+                radius.bottom_right = base;
+            }
+        }
+    }
+    radius
+}
+
 fn trigger_radius(radius: f32, style: crate::style::Style, size: super::SelectSize) -> f32 {
     match (style, size) {
         (crate::style::Style::Nova, super::SelectSize::Default) => radius.max(0.0),
@@ -256,6 +295,66 @@ fn trigger_radius(radius: f32, style: crate::style::Style, size: super::SelectSi
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn joined_select_corners_and_borders_follow_the_installed_browser() {
+        use crate::{button_group::button_group_variants, style::Style, theme::Tokens};
+        let source: serde_json::Value = serde_json::from_str(include_str!(
+            "../../tests/fixtures/button-group-select-browser.json"
+        ))
+        .unwrap();
+        let tokens = Tokens::default();
+        for profile in source["profiles"].as_array().unwrap() {
+            let style = if profile["style"] == "nova" {
+                Style::Nova
+            } else {
+                Style::Vega
+            };
+            let orientation = if profile["orientation"] == "horizontal" {
+                Orientation::Horizontal
+            } else {
+                Orientation::Vertical
+            };
+            let recipe = button_group_variants(orientation, style, tokens);
+            for group in profile["groups"].as_array().unwrap() {
+                let members = group["members"].as_array().unwrap();
+                for (index, member) in members.iter().enumerate() {
+                    let name = member["name"].as_str().unwrap();
+                    if matches!(name, "Next" | "Prev") {
+                        continue;
+                    }
+                    let size = if matches!(name, "middle" | "single") {
+                        super::super::SelectSize::Sm
+                    } else {
+                        super::super::SelectSize::Default
+                    };
+                    let geometry = recipe.member_geometry(Some((index, members.len())));
+                    let radius = grouped_trigger_radius(
+                        geometry,
+                        trigger_radius(tokens.radius, style, size),
+                        style,
+                        size,
+                    );
+                    let widths = geometry.borders(1.0);
+                    assert_eq!(
+                        [
+                            radius.top_left,
+                            radius.top_right,
+                            radius.bottom_right,
+                            radius.bottom_left
+                        ],
+                        serde_json::from_value::<[f32; 4]>(member["radii"].clone()).unwrap(),
+                        "{profile}"
+                    );
+                    assert_eq!(
+                        [widths.top, widths.right, widths.bottom, widths.left],
+                        serde_json::from_value::<[f32; 4]>(member["borders"].clone()).unwrap(),
+                        "{profile}"
+                    );
+                }
+            }
+        }
+    }
+
     #[test]
     fn radius_caps_follow_actual_official_computed_styles() {
         let rows: serde_json::Value = serde_json::from_str(include_str!(
