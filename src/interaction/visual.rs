@@ -1,0 +1,56 @@
+//! Visual state of a retained authored widget.
+use gfx_ui::{
+    build::{BuildContext, HandlerScope, Widget},
+    var::StateCell,
+};
+
+#[derive(Default)]
+pub(crate) struct VisualObservers {
+    pub hovered: StateCell<bool>,
+    pub focused: StateCell<bool>,
+    enter: HandlerScope,
+    leave: HandlerScope,
+    focus: HandlerScope,
+    blur: HandlerScope,
+}
+
+impl VisualObservers {
+    pub fn prepare(
+        &mut self,
+        ctx: &mut BuildContext,
+        root: &mut impl Widget,
+    ) -> gfx_ui::errors::Result<()> {
+        let id = root.id();
+        if !self.enter.is_alive() {
+            let hover = self.hovered.clone();
+            root.on_hovered(ctx, move |_| {
+                hover.set_if_changed(true);
+                Ok(())
+            });
+            self.enter = ctx.hovered_scope(id);
+        }
+        if !self.leave.is_alive() {
+            let hover = self.hovered.clone();
+            root.on_hovered_out(ctx, move |_| {
+                hover.set_if_changed(false);
+                Ok(())
+            });
+            self.leave = ctx.hovered_out_scope(id);
+        }
+        if !self.focus.is_alive() {
+            let focused = self.focused.clone();
+            self.focus = ctx.observe_focused(id, move |event| {
+                focused.set_if_changed(event.event.focus_visible);
+                Ok(())
+            })?;
+        }
+        if !self.blur.is_alive() {
+            let focused = self.focused.clone();
+            self.blur = ctx.observe_blurred(id, move |_| {
+                focused.set_if_changed(false);
+                Ok(())
+            })?;
+        }
+        Ok(())
+    }
+}

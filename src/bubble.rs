@@ -1,9 +1,11 @@
 //! Independently authored native parts of the pinned Base Bubble component.
+mod content;
 mod context;
+pub use content::{BubbleContent, BubbleContentRender, BubbleContentSurface};
 mod reactions;
 pub use reactions::BubbleReactions;
 mod skin;
-use crate::{data, theme::Theme};
+use crate::data;
 use context::{Kind, Part, Scope};
 use gfx_ui::{
     build::BuildContext,
@@ -84,7 +86,6 @@ macro_rules! part {
 }
 part!(BubbleGroup, Group);
 part!(Bubble, Bubble);
-part!(BubbleContent, Content);
 
 impl BubbleGroup {
     pub fn configure(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -139,22 +140,6 @@ impl Bubble {
         });
         skin::bubble(&mut self.root, part, variant);
         Ok(())
-    }
-}
-impl BubbleContent {
-    pub fn configure(
-        &mut self,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-    ) -> gfx_ui::errors::Result<()> {
-        let part = self.part.as_ref().unwrap();
-        part.validate(ctx)?;
-        part.bindings.clear();
-        self.data.as_ref().unwrap().bind(
-            ctx,
-            &State::new(data::Attributes::default().with("slot", "bubble-content")),
-        )?;
-        skin::content(ctx, &mut self.root, part, theme)
     }
 }
 

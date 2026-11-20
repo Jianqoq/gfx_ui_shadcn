@@ -1,6 +1,14 @@
 //! The pinned Nova and Vega Bubble rules are identical; palette stays reactive.
-use super::{BubbleAlign, BubbleSide, BubbleVariant, context::Part};
-use crate::theme::{Mode, Theme, Tokens, alpha, from_oklab, oklab};
+use super::{
+    BubbleAlign, BubbleContentSurface, BubbleSide, BubbleVariant, content::is_action, context::Part,
+};
+use crate::{
+    data::SourceElement,
+    interaction::VisualObservers,
+    motion,
+    style::ControlColors,
+    theme::{Mode, Theme, Tokens, alpha, from_oklab, mix_oklch, oklab},
+};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -10,9 +18,10 @@ use gfx_ui::{
         peniko::kurbo::Affine,
         taffy::{self, LengthPercentageAuto},
     },
+    motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    text::TextStyle,
+    text::{TextAlign, TextColorReading, TextStyle},
     var::StateCell,
 };
 pub(super) fn group(root: &mut DynChildren) {
@@ -52,17 +61,7 @@ fn content_recipe(t: &Tokens, variant: Option<BubbleVariant>) -> ContentRecipe {
         Some(BubbleVariant::Default) => t.primary,
         Some(BubbleVariant::Secondary) => t.secondary,
         Some(BubbleVariant::Muted) => t.muted,
-        Some(BubbleVariant::Tinted) => {
-            let [_, a, b] = oklab(t.primary);
-            from_oklab(
-                [
-                    if t.mode == Mode::Dark { 0.3 } else { 0.93 },
-                    a * 0.4,
-                    b * 0.4,
-                ],
-                1.0,
-            )
-        }
+        Some(BubbleVariant::Tinted) => tinted(t, 0.93, 0.30, 0.4),
         Some(BubbleVariant::Outline) => t.background,
         Some(BubbleVariant::Destructive) => {
             alpha(t.destructive, if t.mode == Mode::Dark { 0.2 } else { 0.1 })
@@ -92,11 +91,63 @@ fn content_recipe(t: &Tokens, variant: Option<BubbleVariant>) -> ContentRecipe {
     }
 }
 
+fn tinted(tokens: &Tokens, light: f64, dark: f64, chroma: f64) -> Color {
+    let [_, a, b] = oklab(tokens.primary);
+    let l = if tokens.mode == Mode::Dark {
+        dark
+    } else {
+        light
+    };
+    from_oklab([l, a * chroma, b * chroma], 1.0)
+}
+
+fn action_colors(
+    tokens: &Tokens,
+    variant: Option<BubbleVariant>,
+    inherited: Color,
+    hovered: bool,
+    focused: bool,
+) -> ControlColors {
+    let recipe = content_recipe(tokens, variant);
+    let dark = tokens.mode == Mode::Dark;
+    let background = if hovered {
+        match variant {
+            Some(BubbleVariant::Default) => alpha(tokens.primary, 0.8),
+            Some(BubbleVariant::Secondary) => mix_oklch(tokens.secondary, tokens.foreground, 0.05),
+            Some(BubbleVariant::Muted) => mix_oklch(tokens.muted, tokens.foreground, 0.05),
+            Some(BubbleVariant::Tinted) => tinted(tokens, 0.88, 0.35, 0.5),
+            Some(BubbleVariant::Outline) if dark => alpha(tokens.input, 0.3),
+            Some(BubbleVariant::Outline) => tokens.muted,
+            Some(BubbleVariant::Ghost) if dark => alpha(tokens.muted, 0.5),
+            Some(BubbleVariant::Ghost) => tokens.muted,
+            Some(BubbleVariant::Destructive) => {
+                alpha(tokens.destructive, if dark { 0.3 } else { 0.2 })
+            }
+            None => recipe.background,
+        }
+    } else {
+        recipe.background
+    };
+    let exposes_foreground =
+        hovered && matches!(variant, Some(BubbleVariant::Outline | BubbleVariant::Ghost));
+    ControlColors {
+        background,
+        foreground: if exposes_foreground {
+            tokens.foreground
+        } else {
+            recipe.foreground.unwrap_or(inherited)
+        },
+        border: if focused { tokens.ring } else { recipe.border },
+        ring: Color::TRANSPARENT,
+    }
+}
+
 pub(super) fn content(
     ctx: &mut BuildContext,
-    root: &mut DynChildren,
+    root: &mut impl BubbleContentSurface,
     part: &Part,
     theme: &Theme,
+    render: Option<(&VisualObservers, &TextColorReading)>,
 ) -> gfx_ui::errors::Result<()> {
     let scope = &part.bindings;
     let facts = part.facts();
@@ -104,8 +155,7 @@ pub(super) fn content(
     root.display(taffy::Display::Block)
         .width(taffy::Dimension::fit_content())
         .max_width(pct(100.0))
-        .min_width(px(0.0))
-        .clip_children(true);
+        .min_width(px(0.0));
     root.align_self(&scope.cell([f.dependency()], move || {
         if f.get_val().end {
             Some(align_end())
@@ -114,9 +164,11 @@ pub(super) fn content(
         }
     }));
     let tokens = theme.tokens.clone();
-    let recipe = scope.cell([tokens.dependency(), facts.dependency()], move || {
-        content_recipe(&tokens.get_val(), facts.get_val().variant)
-    });
+    let recipe_facts = facts.clone();
+    let recipe = scope.cell(
+        [tokens.dependency(), recipe_facts.dependency()],
+        move || content_recipe(&tokens.get_val(), recipe_facts.get_val().variant),
+    );
     let r = recipe.clone();
     let py = scope.cell([r.dependency()], move || {
         taffy::LengthPercentage::length(r.get_val().padding_y)
@@ -127,28 +179,122 @@ pub(super) fn content(
     });
     root.pad_2sides(&py, &px);
     let r = recipe.clone();
-    root.surface_mut()
+    root.bubble_surface_mut()
+        .clip_children(true)
         .border_widths(BorderWidths::all(1.0))
         .border_radius(&scope.cell([r.dependency()], move || {
             BorderRadius::all(r.get_val().radius)
         }));
-    let r = recipe.clone();
-    root.surface_mut()
-        .color(scope.value([r.dependency()], move || {
-            Brush::Solid(r.get_val().background)
+
+    let owner = root.id();
+    if let Some((observers, reader)) = render {
+        let inherited = reader.source();
+        let tokens = theme.tokens.clone();
+        let hover = observers.hovered.clone();
+        let focus = observers.focused.clone();
+        let target_facts = facts.clone();
+        let policy = theme.motion.clone();
+        let target = scope.cell(
+            [
+                tokens.dependency(),
+                hover.dependency(),
+                focus.dependency(),
+                inherited.dependency(),
+                target_facts.dependency(),
+                policy.dependency(),
+            ],
+            move || {
+                let tokens = tokens.get_val();
+                let facts = target_facts.get_val();
+                let interactive = is_action(facts.content_element);
+                let inherited = match inherited.get_ref().as_ref() {
+                    Some(Brush::Solid(color)) => *color,
+                    _ => tokens.foreground,
+                };
+                (
+                    action_colors(
+                        &tokens,
+                        facts.variant,
+                        inherited,
+                        interactive && hover.get_val(),
+                        interactive && focus.get_val(),
+                    ),
+                    if interactive {
+                        policy.get_val()
+                    } else {
+                        MotionPolicy::Instant
+                    },
+                    motion::STANDARD,
+                )
+            },
+        );
+        let paint = motion::bind_target(ctx, owner, scope, target.as_state());
+        let p = paint.clone();
+        let surface = root.bubble_surface_mut();
+        surface.color(scope.value([p.dependency()], move || {
+            Brush::Solid(p.get_val().background)
         }));
-    let r = recipe.clone();
-    root.surface_mut()
-        .border_color(scope.value([r.dependency()], move || Brush::Solid(r.get_val().border)));
-    ctx.provide_default_text_style(
-        root.id(),
-        scope.value([recipe.dependency()], move || TextStyle {
-            font_size: Some(14.0),
-            line_height: Some(22.75.into()),
-            color: recipe.get_val().foreground.map(Brush::Solid),
-            ..Default::default()
-        }),
-    )?;
+        let p = paint.clone();
+        surface
+            .border_color(scope.value([p.dependency()], move || Brush::Solid(p.get_val().border)));
+
+        let ring_facts = facts.clone();
+        let focus = observers.focused.clone();
+        let width = scope.cell([ring_facts.dependency(), focus.dependency()], move || {
+            if is_action(ring_facts.get_val().content_element) && focus.get_val() {
+                3.0
+            } else {
+                0.0
+            }
+        });
+        let tokens = theme.tokens.clone();
+        surface.ring(
+            &width,
+            scope.value([tokens.dependency()], move || {
+                Brush::Solid(alpha(tokens.get_val().ring, 0.5))
+            }),
+        );
+
+        if let Some(caption) = root.bubble_caption_mut() {
+            let p = paint.clone();
+            caption.font_size(14.0).line_height(22.75).color(
+                scope.value([p.dependency()], move || {
+                    Brush::Solid(p.get_val().foreground)
+                }),
+            );
+        }
+        ctx.provide_default_text_style(
+            owner,
+            scope.value([paint.dependency(), facts.dependency()], move || {
+                TextStyle {
+                    font_size: Some(14.0),
+                    line_height: Some(22.75.into()),
+                    align: (facts.get_val().content_element == Some(SourceElement::Button))
+                        .then_some(TextAlign::Left),
+                    color: Some(Brush::Solid(paint.get_val().foreground)),
+                    ..Default::default()
+                }
+            }),
+        )?;
+    } else {
+        let r = recipe.clone();
+        root.bubble_surface_mut()
+            .color(scope.value([r.dependency()], move || {
+                Brush::Solid(r.get_val().background)
+            }));
+        let r = recipe.clone();
+        root.bubble_surface_mut()
+            .border_color(scope.value([r.dependency()], move || Brush::Solid(r.get_val().border)));
+        ctx.provide_default_text_style(
+            owner,
+            scope.value([recipe.dependency()], move || TextStyle {
+                font_size: Some(14.0),
+                line_height: Some(22.75.into()),
+                color: recipe.get_val().foreground.map(Brush::Solid),
+                ..Default::default()
+            }),
+        )?;
+    }
     Ok(())
 }
 pub(super) fn reactions(
@@ -259,6 +405,93 @@ pub(super) fn reactions(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn action_recipes_match_pinned_chrome_in_every_variant_and_state() {
+        use sha2::{Digest, Sha256};
+
+        let fixture: serde_json::Value = serde_json::from_str(include_str!(
+            "../../tests/fixtures/bubble-content-action-browser.json"
+        ))
+        .unwrap();
+        let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        for (path, expected) in fixture["sources"].as_object().unwrap() {
+            let digest = Sha256::digest(std::fs::read(package.join(path)).unwrap());
+            assert_eq!(format!("{digest:x}"), expected.as_str().unwrap(), "{path}");
+        }
+
+        let mut checked = 0;
+        for profile in fixture["profiles"].as_array().unwrap() {
+            let mode = if profile["mode"] == "dark" {
+                Mode::Dark
+            } else {
+                Mode::Light
+            };
+            let tokens = Tokens::neutral(mode);
+            let transition = &profile["transition"];
+            assert_eq!(transition[1], "0.15s");
+            assert_eq!(transition[2], "cubic-bezier(0.4, 0, 0.2, 1)");
+            assert!(!transition[0].as_str().unwrap().contains("box-shadow"));
+
+            let compare = |data: &serde_json::Value, variant, state, hovered, focused| {
+                let actual =
+                    action_colors(&tokens, Some(variant), tokens.foreground, hovered, focused);
+                let expected = data[state].as_array().unwrap();
+                for (color, rgba) in [actual.background, actual.foreground, actual.border]
+                    .into_iter()
+                    .zip(expected)
+                {
+                    let channels = rgba.as_array().unwrap();
+                    let alpha = channels[3].as_f64().unwrap();
+                    assert!(
+                        (f64::from(color.a) - alpha).abs() <= 1.,
+                        "{mode:?} {variant:?} {state}"
+                    );
+                    // Chrome's canvas rounds the stored premultiplied color before readback.
+                    for (channel, expected) in [color.r, color.g, color.b].into_iter().zip(channels)
+                    {
+                        let error = (f64::from(channel) * f64::from(color.a)
+                            - expected.as_f64().unwrap() * alpha)
+                            .abs()
+                            / 255.0;
+                        assert!(
+                            error <= 1.,
+                            "{mode:?} {variant:?} {state}: {color:?} vs {rgba}"
+                        );
+                    }
+                }
+            };
+
+            for variant in profile["variants"].as_array().unwrap() {
+                let v = match variant["variant"].as_str().unwrap() {
+                    "default" => BubbleVariant::Default,
+                    "secondary" => BubbleVariant::Secondary,
+                    "muted" => BubbleVariant::Muted,
+                    "tinted" => BubbleVariant::Tinted,
+                    "outline" => BubbleVariant::Outline,
+                    "ghost" => BubbleVariant::Ghost,
+                    "destructive" => BubbleVariant::Destructive,
+                    other => panic!("unexpected Bubble variant {other}"),
+                };
+                compare(variant, v, "idle", false, false);
+                compare(variant, v, "hover", true, false);
+                compare(variant, v, "focus", false, true);
+                assert!(
+                    variant["focusShadow"]
+                        .as_str()
+                        .unwrap()
+                        .contains("/ 0.5) 0px 0px 0px 3px")
+                );
+                checked += 3;
+            }
+            for element in profile["exceptions"].as_array().unwrap() {
+                compare(element, BubbleVariant::Default, "idle", false, false);
+                compare(element, BubbleVariant::Default, "hover", true, false);
+                checked += 2;
+            }
+        }
+        assert_eq!(checked, 100);
+    }
+
     #[test]
     fn content_recipes_match_independent_official_browser_colors_and_geometry() {
         let scenes: Vec<serde_json::Value> =

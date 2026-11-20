@@ -68,10 +68,14 @@ impl TextLink {
             ),
         )?;
         let state = self.control.state.clone();
-        self.ring
-            .visible(&self.bindings.cell([state.dependency()], move || {
-                actionable && state.get_val().focused
-            }));
+        let external = self.external_outline.clone();
+        self.ring.visible(
+            &self
+                .bindings
+                .cell([state.dependency(), external.dependency()], move || {
+                    actionable && state.get_val().focused && !external.get_val()
+                }),
+        );
         let tokens = theme.tokens.clone();
         self.ring
             .border_color(self.bindings.value([tokens.dependency()], move || {

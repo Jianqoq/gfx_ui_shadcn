@@ -1,5 +1,6 @@
 use super::*;
 use crate::data::{Attributes, Provider, Reading};
+use crate::theme::Theme;
 use gfx_ui::{
     build::Widget,
     macros::component,

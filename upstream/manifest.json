@@ -473,7 +473,9 @@
         "tests/bubble_stacking.rs",
         "src/bubble/tests.rs",
         "src/bubble/context.rs",
-        "src/bubble/skin.rs"
+        "src/bubble/skin.rs",
+        "src/bubble/content.rs",
+        "examples/bubble_content_actions.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",
@@ -483,7 +485,15 @@
         "docs/screenshots/native-bubbles-vega-light.png",
         "docs/screenshots/browser-bubbles-vega-light.png",
         "docs/screenshots/native-bubbles-vega-dark.png",
-        "docs/screenshots/browser-bubbles-vega-dark.png"
+        "docs/screenshots/browser-bubbles-vega-dark.png",
+        "docs/screenshots/native-bubble-action-nova-light-disabled-button-hover.png",
+        "docs/screenshots/browser-bubble-action-nova-light-disabled-button-hover.png",
+        "docs/screenshots/native-bubble-action-nova-dark-disabled-button-hover.png",
+        "docs/screenshots/browser-bubble-action-nova-dark-disabled-button-hover.png",
+        "docs/screenshots/native-bubble-action-vega-light-disabled-button-hover.png",
+        "docs/screenshots/browser-bubble-action-vega-light-disabled-button-hover.png",
+        "docs/screenshots/native-bubble-action-vega-dark-disabled-button-hover.png",
+        "docs/screenshots/browser-bubble-action-vega-dark-disabled-button-hover.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -19,6 +19,8 @@ pub enum SourceElement {
     /// A different source tag. Replaces a wrapped root's button declaration.
     Other,
     Button,
+    /// An anchor, including an anchor placeholder without a destination.
+    Link,
 }
 
 /// A source styling group keeps its identity when a caller changes data-slot.
@@ -60,7 +62,7 @@ impl Provider {
         Ok(provider)
     }
 
-    pub(super) fn set_source_element(&self, element: Option<SourceElement>) {
+    pub(crate) fn set_source_element(&self, element: Option<SourceElement>) {
         if self.0.source_element.replace(element) != element
             && let Some(index) = self.0.index.upgrade()
         {
@@ -89,7 +91,26 @@ impl Provider {
         Ok(provider)
     }
 }
+fn effective_element(
+    owners: &std::collections::BTreeMap<u64, std::rc::Weak<super::Entry>>,
+) -> Option<SourceElement> {
+    owners
+        .values()
+        .rev()
+        .filter_map(std::rc::Weak::upgrade)
+        .filter(|entry| entry.alive.get())
+        .find_map(|entry| entry.source_element.get())
+}
+
 impl Reading {
+    pub(crate) fn element(&self, ctx: &BuildContext, id: ElementId) -> Option<SourceElement> {
+        let index = self.0.upgrade()?;
+        if !index.mounted(ctx, id) {
+            return None;
+        }
+        index.entries.borrow().get(&id).and_then(effective_element)
+    }
+
     /// Enumerate mounted source tags from their actual providers. Native structural aliases
     /// use the same effective outer-first declaration order as data attributes.
     pub(crate) fn elements(&self, ctx: &BuildContext, element: SourceElement) -> Vec<ElementId> {
@@ -105,13 +126,7 @@ impl Reading {
             .borrow()
             .iter()
             .filter_map(|(&id, owners)| {
-                let tag = owners
-                    .values()
-                    .rev()
-                    .filter_map(std::rc::Weak::upgrade)
-                    .filter(|entry| entry.alive.get())
-                    .find_map(|entry| entry.source_element.get());
-                (tag == Some(element) && index.mounted(ctx, id)).then_some(id)
+                (effective_element(owners) == Some(element) && index.mounted(ctx, id)).then_some(id)
             })
             .collect()
     }

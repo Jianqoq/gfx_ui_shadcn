@@ -1,4 +1,7 @@
 //! Native pointer, keyboard and focus policy shared by interactive parts.
+mod visual;
+pub(crate) use visual::VisualObservers;
+
 use crate::{bindings::Bindings, style::Interaction};
 use gfx_ui::{
     build::{BuildContext, Widget},

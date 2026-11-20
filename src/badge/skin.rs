@@ -3,6 +3,7 @@ use super::{BadgeRenderProps, BadgeSurface, BadgeVariant, BadgeVisualState, badg
 use crate::{
     bindings::Bindings,
     data,
+    interaction::VisualObservers,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     motion,
     part_index::{Entries, Family},
@@ -10,7 +11,7 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, HandlerScope, Widget},
+    build::{BuildContext, Widget},
     elements::SvgDescendantStyle,
     ids::ElementId,
     interaction::PointerEvents,
@@ -78,57 +79,6 @@ struct Inputs {
     anchor: bool,
 }
 
-#[derive(Default)]
-struct Observers {
-    hovered: StateCell<bool>,
-    focused: StateCell<bool>,
-    enter: HandlerScope,
-    leave: HandlerScope,
-    focus: HandlerScope,
-    blur: HandlerScope,
-}
-
-impl Observers {
-    fn prepare(
-        &mut self,
-        ctx: &mut BuildContext,
-        root: &mut impl Widget,
-    ) -> gfx_ui::errors::Result<()> {
-        let id = root.id();
-        if !self.enter.is_alive() {
-            let hover = self.hovered.clone();
-            root.on_hovered(ctx, move |_| {
-                hover.set_if_changed(true);
-                Ok(())
-            });
-            self.enter = ctx.hovered_scope(id);
-        }
-        if !self.leave.is_alive() {
-            let hover = self.hovered.clone();
-            root.on_hovered_out(ctx, move |_| {
-                hover.set_if_changed(false);
-                Ok(())
-            });
-            self.leave = ctx.hovered_out_scope(id);
-        }
-        if !self.focus.is_alive() {
-            let focused = self.focused.clone();
-            self.focus = ctx.observe_focused(id, move |event| {
-                focused.set_if_changed(event.event.focus_visible);
-                Ok(())
-            })?;
-        }
-        if !self.blur.is_alive() {
-            let focused = self.focused.clone();
-            self.blur = ctx.observe_blurred(id, move |_| {
-                focused.set_if_changed(false);
-                Ok(())
-            })?;
-        }
-        Ok(())
-    }
-}
-
 pub(super) struct Skin {
     part: crate::part_index::Part<Badges>,
     _attributes: data::Provider,
@@ -137,7 +87,7 @@ pub(super) struct Skin {
     policy: StateCell<MotionPolicy>,
     direction: LayoutDirectionReading,
     inherited: TextColorReading,
-    observers: Observers,
+    observers: VisualObservers,
     underline: StateCell<Option<TextUnderline>>,
 }
 
@@ -168,7 +118,7 @@ impl Skin {
         let policy = StateCell::new(MotionPolicy::Instant);
         let direction = use_layout_direction(ctx, root)?;
         let inherited = ctx.text_color_reader(owner, TextColorScope::Ancestors)?;
-        let mut observers = Observers::default();
+        let mut observers = VisualObservers::default();
         observers.prepare(ctx, root)?;
 
         let config = inputs.clone();

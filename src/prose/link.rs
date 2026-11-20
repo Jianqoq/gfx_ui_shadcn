@@ -56,6 +56,8 @@ pub struct TextLink {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(StateCell::new(false))]
+    external_outline: StateCell<bool>,
     #[default(None)]
     window: Option<LayoutTreeScope>,
     #[default(None)]
@@ -68,6 +70,10 @@ pub struct TextLink {
     prepared: Option<(u64, u64, bool)>,
 }
 impl TextLink {
+    pub(crate) fn use_external_outline(&self, external: bool) {
+        self.external_outline.set_if_changed(external);
+    }
+
     pub(crate) fn interaction_state(&self) -> StateCell<crate::style::Interaction> {
         self.control.state.clone()
     }

@@ -73,10 +73,16 @@ pub struct DialogButton {
     control: Control,
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
+    #[default(StateCell::new(false))]
+    external_outline: StateCell<bool>,
     #[default(None)]
     _source_element: Option<crate::data::Provider>,
 }
 impl DialogButton {
+    pub(crate) fn use_external_outline(&self, external: bool) {
+        self.external_outline.set_if_changed(external);
+    }
+
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
@@ -141,11 +147,16 @@ impl DialogAction for DialogButton {
         control.install(self.as_mut(), ctx, &bindings, &disabled);
         let interaction = self.control.state.clone();
         let palette = theme.tokens.clone();
+        let external = self.external_outline.clone();
         self.root.outlines(self.bindings.value(
-            [interaction.dependency(), palette.dependency()],
+            [
+                interaction.dependency(),
+                palette.dependency(),
+                external.dependency(),
+            ],
             move || {
                 let state = interaction.get_val();
-                if state.focused && !state.disabled {
+                if state.focused && !state.disabled && !external.get_val() {
                     // The source's native auto outline straddles the border box. Keep its
                     // two strokes independent of authored shadows/rings and inherited corners.
                     // Neutral dark tokens do not opt into a CSS dark color-scheme.

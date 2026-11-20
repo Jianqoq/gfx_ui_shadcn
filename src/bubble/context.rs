@@ -21,6 +21,7 @@ pub(super) struct Scope {
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Facts {
     pub variant: Option<BubbleVariant>,
+    pub content_element: Option<SourceElement>,
     pub end: bool,
     pub button_descendant: bool,
 }
@@ -48,8 +49,9 @@ impl PartFamily for Family {
                     });
             }
             if entry.kind == Kind::Content {
-                let node = ctx.tree.node(id)?;
-                if let Some(parent) = node.parent().and_then(|p| live.get(&p.id()))
+                f.content_element = data.element(ctx, id);
+                if data.matches(ctx, id, "slot", "bubble-content")
+                    && let Some(parent) = data.source_parent(ctx, id)?.and_then(|p| live.get(&p))
                     && parent.kind == Kind::Bubble
                 {
                     f.variant = parent.scope.get().map(|s| s.variant);

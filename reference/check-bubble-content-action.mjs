@@ -8,6 +8,8 @@ import { createServer } from "vite"
 import "./generate.mjs"
 
 const root = import.meta.dirname
+const artifacts = path.resolve(root, "../artifacts")
+const capture = process.argv.includes("--capture")
 const server = await createServer({
   root,
   configFile: path.join(root, "vite.config.mjs"),
@@ -30,7 +32,9 @@ async function styleOf(locator) {
       context.fillRect(0, 0, 1, 1)
       return Array.from(context.getImageData(0, 0, 1, 1).data)
     }
+    const { x, y, width, height } = element.getBoundingClientRect()
     return {
+      box: { x, y, width, height },
       tag: element.localName,
       slot: element.dataset.slot,
       focused: element.matches(":focus-visible"),
@@ -55,6 +59,7 @@ try {
     headless: true,
   })
   const page = await browser.newPage({ viewport: { width: 840, height: 700 } })
+  await fs.mkdir(artifacts, { recursive: true })
   const profiles = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
@@ -62,6 +67,12 @@ try {
       await page.goto("http://127.0.0.1:4289/bubble-content-action.html?" + search)
       await page.mouse.move(834, 690)
       const parts = []
+      const screenshot = state => capture
+        ? page.screenshot({ path: path.join(artifacts, "browser-bubble-action-" + style + "-" + mode + "-" + state + ".png") })
+        : undefined
+      await page.locator("[data-testid=placeholder-link]").waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await screenshot("idle")
       for (const variant of variants) {
         for (const [part, tag] of [["passive", "div"], ["button", "button"], ["link", "a"]]) {
           const id = variant + "-" + part
@@ -71,6 +82,7 @@ try {
           assert.equal(idle.slot, "bubble-content", id)
           await item.hover()
           const hover = await styleOf(item)
+          await screenshot(id + "-hover")
           await page.mouse.move(834, 690)
           await styleOf(item)
           if (part === "passive") {
@@ -91,6 +103,7 @@ try {
         assert.notDeepEqual(focus.border, part.idle.border, part.id)
         assert.notEqual(focus.shadow, "none", part.id)
         part.focus = focus
+        await screenshot(part.id + "-focus")
         if (part.id.startsWith("default-")) {
           await page.keyboard.press("Enter")
           assert.equal(await locator.getAttribute("data-activations"), "1")
@@ -106,6 +119,7 @@ try {
         const idle = await styleOf(item)
         await item.hover()
         const hover = await styleOf(item)
+          await screenshot(id + "-hover")
         assert.notDeepEqual(hover.background, idle.background, id)
         exceptions.push({ id, idle, hover })
       }
@@ -134,7 +148,9 @@ try {
         assert.deepEqual(paint(button.idle), paint(link.idle), variant)
         assert.deepEqual(paint(button.hover), paint(link.hover), variant)
         assert.deepEqual(paint(button.focus), paint(link.focus), variant)
-        return {
+        const { x, y, width, height } = element.getBoundingClientRect()
+    return {
+      box: { x, y, width, height },
           variant,
           idle: paint(button.idle),
           hover: paint(button.hover),

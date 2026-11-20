@@ -85,6 +85,22 @@ on the wrong side of an end-aligned Message. The layout regression changes both 
 checks the settled relative x coordinate and confirms that the Bubble keeps its native ID.
 The pinned Chrome fixture exercises the same offsets in Nova and Vega, in both color modes.
 
+## Native action composition
+
+Use BubbleContentRender<DialogButton> or BubbleContentRender<TextLink> for interactive
+content. Configure the native root first, then call configure_render(ctx, theme,
+SourceElement::Button) or configure_render(ctx, theme, SourceElement::Link). Custom
+widgets can implement BubbleContentSurface when their paintable Rect shares their
+native ID. BubbleContent::configure applies the passive recipe.
+
+The adapter styles the actual native root. An extra nested surface would change the
+direct-child selector, split the focus and layout bounds, and let a second focus outline
+appear. The native control retains activation, link destinations, disabled state and the
+accessible name. The adapter observes hover and keyboard focus separately from input
+capabilities, so disabled buttons and href-less anchors still get the source hover color.
+Glyphs and surrounding content inherit the color from the action's actual source ancestry.
+Variant colors animate through gfx_ui::motion. The external 3 px focus ring is an
+independent paint layer, keeping the action bounds stable.
 ## Browser action contract
 
 The pinned BubbleContent render produces one actual div, button or anchor. Button and link use the
@@ -97,6 +113,21 @@ The reference script captures seven variants in all four Nova/Vega palettes. Its
 fixture records idle, hover and focused paint, plus the two non-tabbable cases in each palette.
 Use node reference/check-bubble-content-action.mjs --write-fixture to reproduce it.
 
+The DX12 acceptance runs all 23 hover targets and 14 Tab targets across Nova and Vega in
+both color modes. It tests Enter/Space on the real controls and clicks each inactive
+target to confirm the activation counter stays unchanged. The 296 RGB samples differ
+from Chromium by at most one channel unit. All measured widths and heights are within
+0.015 px. The initial comparison isolated four disabled-hover failures to the renderer's
+native availability gate. Opting visual hover into the regular hit pass fixes that gate
+while disabled activation, raw mouse movement and focus remain unavailable.
+
+Run node reference/check-bubble-content-action.mjs --capture, then run the Release
+example bubble_content_actions with SHADCN_CAPTURE=1 for both styles and color modes.
+Use python tools/compare_bubble_content_actions.py with Pillow to compare the captures.
+
+![Native disabled Bubble action on hover](screenshots/native-bubble-action-nova-light-disabled-button-hover.png)
+
+![Official browser disabled Bubble action on hover](screenshots/browser-bubble-action-nova-light-disabled-button-hover.png)
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
@@ -125,8 +156,7 @@ This checkpoint passed all 347 release checks, formatting and strict all-target 
 
 ## Remaining completion gates
 
-The entry remains in_progress. Button/link render adapters and their focus/hover styles,
-source tag coverage for remaining button-rendering parts, full arbitrary
+The entry remains in_progress. Source tag coverage for remaining button-rendering parts, full arbitrary
 attribute/render precedence, long-word wrapping and additional DPR/RTL cases remain required.
 These are remaining fidelity work, not exemptions from the full port. App migration and legacy
 retirement are still separate required completion gates.
