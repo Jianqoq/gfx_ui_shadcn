@@ -85,6 +85,18 @@ on the wrong side of an end-aligned Message. The layout regression changes both 
 checks the settled relative x coordinate and confirms that the Bubble keeps its native ID.
 The pinned Chrome fixture exercises the same offsets in Nova and Vega, in both color modes.
 
+## Browser action contract
+
+The pinned BubbleContent render produces one actual div, button or anchor. Button and link use the
+same variant paint recipes. The source applies hover colors for disabled buttons and anchors
+without href, while sequential focus skips both. Enter activates a button or navigable link.
+Space activates only the button. Visible keyboard focus paints a 3 px ring and uses the ring
+token for the border. Color transitions use 150 ms and cubic-bezier(0.4, 0, 0.2, 1).
+
+The reference script captures seven variants in all four Nova/Vega palettes. Its source-hashed
+fixture records idle, hover and focused paint, plus the two non-tabbable cases in each palette.
+Use node reference/check-bubble-content-action.mjs --write-fixture to reproduce it.
+
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
