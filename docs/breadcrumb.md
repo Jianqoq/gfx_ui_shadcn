@@ -163,6 +163,38 @@ cover the same profiles. The fixture comparisons found 64 differing pixels in li
 mode and 112 in dark mode, with the sampled differences concentrated on the chevron
 stroke and rounded-corner antialiasing.
 
+## Long labels and width changes
+
+The source list inherits CSS overflow-wrap: break-word. The native list uses
+TextWrap::BreakWord so its minimum content width includes the longest unbroken
+word. Finite widths can still break an overlong word at grapheme boundaries.
+The former WordOrGlyph choice introduced emergency break opportunities during
+intrinsic measurement as well. In the failing regression the identifier reported
+a minimum width of 10.23 px and wrapped into 32 lines. The pinned browser kept
+the entire 241.53 px identifier on one line. The correction lives at the list's
+inherited text recipe and applies to both ordinary links and current-page text.
+
+With that rule in place, a second regression exposed the distinction between
+the element's intrinsic minimum and its assigned inline width. The native
+link and page each implement their inline text with a child layout box. That
+child's automatic flex minimum could hold the text wider than the already
+constrained link or page. The built-in labels now take their actual containing
+width. An authored render root or custom page child still owns its layout.
+
+`node reference/check-breadcrumb-wrap.mjs --capture` records 144 cases across
+Nova and Vega, light and dark. The browser reference and native regression
+exercise three widths, the return to an earlier width, and the min-content
+and max-content sizes. They also preserve combining marks as part of the same
+grapheme. The test continues to use the retained widget instances during resize.
+
+The matching native layout passes all 144 cases in Release. The
+`breadcrumb_wrap` example uses the native GPU to capture the same six labels
+in an independent render tree for each of 100%, 125%, 150% and 200% device
+scale. Nova/Vega and light/dark produce sixteen paired captures at matching
+physical sizes. The comparison covered 224 text-line ink bounds; the maximum
+difference on any edge was one logical pixel. No system display setting
+changes during the capture. The full images are listed in the manifest.
+
 ## Remaining completion gates
 
 This entry is in_progress. Independent text recipes on an authored render root, wrapped text and

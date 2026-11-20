@@ -130,7 +130,8 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
                     TextStyle {
                         font_size: Some(14.0),
                         line_height: Some(20.0.into()),
-                        wrap: Some(TextWrap::WordOrGlyph),
+                        // CSS overflow-wrap: break-word keeps whole-word min-content sizing.
+                        wrap: Some(TextWrap::BreakWord),
                         align_direction: flow.get_val().map(|direction| match direction {
                             LayoutDirection::Ltr => TextAlignDirection::Ltr,
                             LayoutDirection::Rtl => TextAlignDirection::Rtl,
@@ -253,7 +254,8 @@ impl BreadcrumbPage<Text> {
         } else {
             self.configure_custom(ctx, theme, &label)?;
         }
-        self.content.text(&label);
+        // Give the native text the current-page element's assigned inline width.
+        self.content.min_width(px(0.0)).text(&label);
         Ok(())
     }
 }

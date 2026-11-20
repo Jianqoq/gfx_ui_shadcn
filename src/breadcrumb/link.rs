@@ -50,6 +50,8 @@ impl BreadcrumbLink<TextLink> {
         events: BreadcrumbLinkEvents,
     ) -> gfx_ui::errors::Result<()> {
         self.root.configure(ctx, theme, None, props, events)?;
+        // The native Text child represents the anchor's inline text, which uses its assigned width.
+        self.root.label.min_width(gfx_ui::prelude::px(0.0));
         self.hover = None;
         self.bindings.clear();
         self.bind_attributes(ctx, Default::default())?;
