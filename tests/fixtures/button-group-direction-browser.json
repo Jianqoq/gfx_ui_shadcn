@@ -1,0 +1,3498 @@
+{
+  "sources": {
+    "upstream/base/button-group.tsx": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "horizontal",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    121.0625,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    49.171875,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "vertical",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    121.0625,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    49.171875,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    0,
+                    0,
+                    10
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    10,
+                    10,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "vertical",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    10,
+                    10,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    32,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    64,
+                    72.890625,
+                    32
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "horizontal",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    121.0625,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    49.171875,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "vertical",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    121.0625,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    49.171875,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    51.5,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    0,
+                    0,
+                    8
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    51.5,
+                    0,
+                    71.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    123.390625,
+                    0,
+                    49.171875,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    8,
+                    8,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "vertical",
+      "states": [
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "rtl",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "direction": "ltr",
+          "groups": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "direction": "ltr",
+              "members": [
+                {
+                  "name": "First",
+                  "bounds": [
+                    0,
+                    0,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    8,
+                    8,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    1,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Second",
+                  "bounds": [
+                    0,
+                    36,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "name": "Last",
+                  "bounds": [
+                    0,
+                    72,
+                    72.890625,
+                    36
+                  ],
+                  "radii": [
+                    0,
+                    0,
+                    8,
+                    8
+                  ],
+                  "borders": [
+                    0,
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

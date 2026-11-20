@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 7 | 23 |
+| button-group | in_progress | src/button_group.rs | 14 | 39 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -491,6 +491,13 @@ an authored focusable action. `node reference/check-button-group-focus.mjs --cap
 Eight Nova/Vega light/dark horizontal/vertical native windows match all 72 browser transfers,
 including the authored button, an unavailable control and focus before and after the group.
 The original Nova/Vega painter-order scenarios also pass, including focused-ring visibility.
+
+Visual layout now follows the nearest authored direction. Changing the direction reverses
+horizontal placement while keeping authored input traversal and the source's physical joined
+edges. Nested LTR resets visual flow independently. Vertical member order remains unchanged.
+The failing-first differential compares 144 member states, including restored and nested LTR,
+for both palettes, themes and orientations. Eight native windows check 48 live boxes and Tab
+transfers against Chromium; paired captures preserve the measured appearance.
 
 ButtonGroup stays in_progress: arbitrary custom render/font/color inheritance, remaining slotted component adapters and later Select
 trigger/trailing hidden-input composition still require implementation or verification, alongside

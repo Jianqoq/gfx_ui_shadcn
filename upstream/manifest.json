@@ -628,6 +628,13 @@
         "reference/button-group-focus.tsx",
         "reference/check-button-group-focus.mjs",
         "tests/fixtures/button-group-focus-browser.json",
+        "tests/button_group_direction.rs",
+        "examples/button_group_direction.rs",
+        "examples/support/button_group_direction_fixture.rs",
+        "tests/fixtures/button-group-direction-browser.json",
+        "reference/button-group-direction.html",
+        "reference/button-group-direction.tsx",
+        "reference/check-button-group-direction.mjs",
         "src/bindings.rs"
       ],
       "visual_captures": [
@@ -653,7 +660,23 @@
         "docs/screenshots/native-groups-reordered.png",
         "docs/screenshots/browser-groups.png",
         "docs/screenshots/browser-groups-focus.png",
-        "docs/screenshots/browser-groups-vega.png"
+        "docs/screenshots/browser-groups-vega.png",
+        "docs/screenshots/browser-button-group-direction-nova-dark-horizontal.png",
+        "docs/screenshots/browser-button-group-direction-nova-dark-vertical.png",
+        "docs/screenshots/browser-button-group-direction-nova-light-horizontal.png",
+        "docs/screenshots/browser-button-group-direction-nova-light-vertical.png",
+        "docs/screenshots/browser-button-group-direction-vega-dark-horizontal.png",
+        "docs/screenshots/browser-button-group-direction-vega-dark-vertical.png",
+        "docs/screenshots/browser-button-group-direction-vega-light-horizontal.png",
+        "docs/screenshots/browser-button-group-direction-vega-light-vertical.png",
+        "docs/screenshots/native-button-group-direction-nova-dark-horizontal.png",
+        "docs/screenshots/native-button-group-direction-nova-dark-vertical.png",
+        "docs/screenshots/native-button-group-direction-nova-light-horizontal.png",
+        "docs/screenshots/native-button-group-direction-nova-light-vertical.png",
+        "docs/screenshots/native-button-group-direction-vega-dark-horizontal.png",
+        "docs/screenshots/native-button-group-direction-vega-dark-vertical.png",
+        "docs/screenshots/native-button-group-direction-vega-light-horizontal.png",
+        "docs/screenshots/native-button-group-direction-vega-light-vertical.png"
       ],
       "status": "in_progress",
       "recipe_exports": [

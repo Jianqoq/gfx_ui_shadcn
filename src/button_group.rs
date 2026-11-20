@@ -3,7 +3,12 @@ mod children;
 mod member;
 mod parts;
 pub use crate::separator::Orientation;
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    style::Style,
+    theme::Theme,
+};
 pub use children::ButtonGroupHandle;
 use children::Model;
 use gfx_ui::{
@@ -29,7 +34,7 @@ pub struct ButtonGroupState {
 pub struct ButtonGroupProps<'a> {
     pub accessible_name: Option<&'a str>,
 }
-#[component(hierarchy:root {content},initialize:initialize)]
+#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
 pub struct ButtonGroup {
     #[child]
     pub root: Rect,
@@ -43,11 +48,14 @@ pub struct ButtonGroup {
     lifetime: Bindings,
     #[default(None)]
     group: Option<ButtonGroupItem>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl ButtonGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         self.lifetime.attach(ctx, self.id())?;
+        self.direction = Some(use_layout_direction(ctx, self.content.as_ref())?);
         self.content.foreground_child(self.model.foreground());
         let order = self.content.child_order_snapshot();
         let model = self.model.clone();
@@ -59,6 +67,9 @@ impl ButtonGroup {
             Ok(())
         })?;
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     /// Queue typed native children; configure them in their setup closure. The parent installs
     /// membership first and commits joining before layout. Mutations never remount survivors.
@@ -92,6 +103,12 @@ impl ButtonGroup {
                     Orientation::Horizontal => flex_row(),
                     Orientation::Vertical => flex_column(),
                 }
+            }));
+        // CSS direction controls the flex row. Joining uses physical edges in source order.
+        let flow = self.direction.as_ref().unwrap().source();
+        self.content
+            .layout_direction(&self.bindings.cell([flow.dependency()], move || {
+                flow.get_val().unwrap_or_default()
             }));
         let gap = self.model.gap();
         self.content
