@@ -16,7 +16,7 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     layout::StyleExt,
     macros::component,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::ops::{Deref, DerefMut};
 #[derive(Clone)]
@@ -62,6 +62,7 @@ impl<P: Clone + 'static> PopoverState<P> {
 pub struct PopoverProps<'a> {
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<super::PositionOffsets>>,
     pub initial_focus: PopoverFocus,
     pub final_focus: PopoverFocus,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
@@ -105,6 +106,7 @@ impl<P: Clone + 'static> Popover<P> {
             ctx,
             props.position,
             props.position_source,
+            props.offsets,
             props.viewport,
             props.layout_direction,
         )?;
@@ -123,6 +125,7 @@ impl<P: Clone + 'static> Popover<P> {
                 passive: None,
                 host: super::content::ContentConfiguration {
                     position: inputs.position.clone(),
+                    offsets: inputs.offsets.as_state().clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
                 },

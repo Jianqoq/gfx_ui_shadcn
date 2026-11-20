@@ -196,6 +196,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 anchor: &anchor,
                 position: props.position,
                 position_source: None,
+                offsets: None,
                 progress: None,
                 viewport: props.viewport.as_ref(),
                 layout_direction: None,

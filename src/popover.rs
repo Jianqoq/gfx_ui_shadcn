@@ -3,7 +3,9 @@ mod content;
 mod parts;
 mod root;
 mod trigger;
-pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
+pub use crate::anchored::{
+    Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
+};
 pub use crate::dialog::DialogContext as PopoverContext;
 pub use crate::dialog::PopoverHoverOptions;
 pub use content::{PopoverContent, PopoverContentProps};

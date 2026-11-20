@@ -3,7 +3,10 @@ mod placement;
 #[cfg(test)]
 mod tests;
 use crate::direction::Direction;
-pub(crate) use placement::{Collision, resolve_arrow, resolve_dropdown};
+#[cfg(test)]
+pub(crate) use placement::resolve_arrow;
+pub(crate) use placement::{Collision, ResolveInput, resolve_dropdown};
+use std::rc::Rc;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct AnchorRect {
     pub x: f64,
@@ -40,6 +43,18 @@ impl Side {
             _ => self,
         }
     }
+    fn logical_placement(self, physical: Self, direction: Direction) -> Self {
+        if matches!(self, Self::InlineStart | Self::InlineEnd) && !physical.vertical() {
+            if physical == Self::InlineStart.physical(direction) {
+                Self::InlineStart
+            } else {
+                Self::InlineEnd
+            }
+        } else {
+            physical
+        }
+    }
+
     pub(crate) fn vertical(self) -> bool {
         matches!(self, Self::Top | Self::Bottom)
     }
@@ -96,6 +111,69 @@ impl Position {
         Ok(())
     }
 }
+/// Measured size in logical pixels, as supplied to an offset callback.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct OffsetSize {
+    pub width: f64,
+    pub height: f64,
+}
+
+impl From<(f64, f64)> for OffsetSize {
+    fn from((width, height): (f64, f64)) -> Self {
+        Self { width, height }
+    }
+}
+
+/// The placement under consideration. Collision handling can try multiple sides and alignments.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct OffsetContext {
+    pub side: Side,
+    pub align: Align,
+    pub anchor: OffsetSize,
+    pub positioner: OffsetSize,
+}
+
+/// Overrides either numeric offset in `Position` with a calculation based on measured geometry.
+/// Callbacks must return finite values and may be evaluated for rejected placements.
+#[derive(Clone, Default)]
+pub struct PositionOffsets {
+    side: Option<Rc<dyn Fn(OffsetContext) -> f64>>,
+    align: Option<Rc<dyn Fn(OffsetContext) -> f64>>,
+}
+
+impl PositionOffsets {
+    pub fn with_side(mut self, offset: impl Fn(OffsetContext) -> f64 + 'static) -> Self {
+        self.side = Some(Rc::new(offset));
+        self
+    }
+
+    pub fn with_align(mut self, offset: impl Fn(OffsetContext) -> f64 + 'static) -> Self {
+        self.align = Some(Rc::new(offset));
+        self
+    }
+
+    pub(crate) fn is_empty(&self) -> bool {
+        self.side.is_none() && self.align.is_none()
+    }
+
+    fn resolve(
+        &self,
+        mut position: Position,
+        context: OffsetContext,
+    ) -> Result<Position, GeometryError> {
+        if let Some(offset) = &self.side {
+            position.side_offset = offset(context);
+        }
+        if let Some(offset) = &self.align {
+            position.align_offset = offset(context);
+        }
+        if !position.side_offset.is_finite() || !position.align_offset.is_finite() {
+            return Err(GeometryError::InvalidInput);
+        }
+        Ok(position)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Placement {
     pub x: f64,
@@ -107,15 +185,7 @@ pub struct Placement {
 }
 impl Placement {
     pub(crate) fn rendered_side(self, requested: Side, direction: Direction) -> Side {
-        if matches!(requested, Side::InlineStart | Side::InlineEnd) && !self.side.vertical() {
-            if self.side == Side::InlineStart.physical(direction) {
-                Side::InlineStart
-            } else {
-                Side::InlineEnd
-            }
-        } else {
-            self.side
-        }
+        requested.logical_placement(self.side, direction)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

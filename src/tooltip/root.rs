@@ -77,6 +77,7 @@ impl<P: Clone + 'static> Tooltip<P> {
             ctx,
             props.position,
             props.position_source,
+            props.offsets,
             props.viewport,
             props.layout_direction,
         )?;
@@ -147,6 +148,7 @@ impl<P: Clone + 'static> Tooltip<P> {
                     cursor: cursor.clone(),
                     pointer_events: self.pointer_events.clone(),
                     position: inputs.position.clone(),
+                    offsets: inputs.offsets.as_state().clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
                 },

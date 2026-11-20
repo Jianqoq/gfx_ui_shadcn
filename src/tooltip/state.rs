@@ -69,6 +69,7 @@ pub struct TooltipProps<'a> {
     pub track_cursor_axis_source: Option<&'a StateCell<TooltipCursorAxis>>,
     pub position: super::Position,
     pub position_source: Option<&'a StateCell<super::Position>>,
+    pub offsets: Option<&'a State<super::PositionOffsets>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
     pub disable_hoverable_popup: bool,
@@ -84,6 +85,7 @@ impl Default for TooltipProps<'_> {
                 ..Default::default()
             },
             position_source: None,
+            offsets: None,
             viewport: None,
             layout_direction: None,
             disable_hoverable_popup: false,

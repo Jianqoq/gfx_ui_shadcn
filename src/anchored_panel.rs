@@ -62,7 +62,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
     text::TextStyle,
-    var::StateCell,
+    var::{State, StateCell},
 };
 #[doc(hidden)]
 #[component(hierarchy:root {popup {body}})]
@@ -265,6 +265,7 @@ impl<R: PanelRecipe> AnchoredPanel<DynChildren, R> {
 #[derive(Clone)]
 pub(crate) struct ContentConfiguration {
     pub position: StateCell<Position>,
+    pub offsets: State<crate::anchored::PositionOffsets>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<crate::direction::Direction>,
 }
@@ -290,6 +291,7 @@ impl<
                 anchor: sources.anchor,
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
+                offsets: Some(&config.offsets),
                 progress: Some(sources.progress),
                 viewport: None,
                 layout_direction: Some(&config.layout_direction),

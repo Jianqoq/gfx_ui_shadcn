@@ -378,6 +378,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
                 anchor: sources.anchor,
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
+                offsets: None,
                 progress: Some(sources.progress),
                 viewport: None,
                 layout_direction: Some(&config.layout_direction),

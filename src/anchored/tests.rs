@@ -274,3 +274,156 @@ fn context_cursor_uses_an_unlimited_shift_and_flips_alignment_at_the_window_edge
         assert!(!placement.anchor_hidden);
     }
 }
+
+#[test]
+fn computed_offsets_follow_the_official_positioner_through_flips_and_resize() {
+    use std::cell::RefCell;
+    let profiles: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/anchored-offsets-browser.json"
+    ))
+    .unwrap();
+    for profile in profiles {
+        let requested = Position {
+            side: side(profile["side"].as_str().unwrap()),
+            align: align(profile["align"].as_str().unwrap()),
+            ..Position::default()
+        };
+        let direction = if profile["dir"] == "rtl" {
+            Direction::Rtl
+        } else {
+            Direction::Ltr
+        };
+        let arrow_size = if profile["kind"] == "tooltip" {
+            (10.0, 10.0)
+        } else {
+            (0.0, 0.0)
+        };
+        for phase in profile["phases"].as_array().unwrap() {
+            let value = |field: &str, i| phase[field][i].as_f64().unwrap();
+            let anchor = AnchorRect {
+                x: value("anchor", 0_usize),
+                y: value("anchor", 1_usize),
+                width: value("anchor", 2_usize),
+                height: value("anchor", 3_usize),
+            };
+            let size = (value("position", 2_usize), value("position", 3_usize));
+            let seen = Rc::new(RefCell::new(Vec::new()));
+            let record = seen.clone();
+            let offsets = PositionOffsets::default()
+                .with_side(move |context| {
+                    record.borrow_mut().push(context);
+                    let (base, anchor) = match context.side {
+                        Side::Top => (2.0, context.anchor.height),
+                        Side::Bottom => (8.0, context.anchor.height),
+                        Side::Left => (-3.0, context.anchor.width),
+                        Side::Right => (11.0, context.anchor.width),
+                        Side::InlineStart => (4.0, context.anchor.width),
+                        Side::InlineEnd => (10.0, context.anchor.width),
+                    };
+                    base + anchor / 4.0
+                })
+                .with_align(|context| {
+                    let extent = if context.side.vertical() {
+                        context.positioner.width
+                    } else {
+                        context.positioner.height
+                    };
+                    extent / 8.0
+                        + if context.align == Align::End {
+                            -3.0
+                        } else {
+                            2.0
+                        }
+                });
+            let result = ResolveInput {
+                anchor,
+                size,
+                viewport: (328.0, 234.0),
+                position: requested,
+                direction,
+                flow: direction,
+                arrow: ArrowGeometry {
+                    size: arrow_size,
+                    client: size,
+                },
+                collision: Collision::Popup,
+                offsets: Some(&offsets),
+            }
+            .resolve()
+            .unwrap()
+            .placement;
+            let description = (
+                &profile["kind"],
+                &profile["dir"],
+                requested,
+                &phase["phase"],
+            );
+            let expected_side = side(phase["side"].as_str().unwrap());
+            let expected_align = align(phase["align"].as_str().unwrap());
+            assert_eq!(
+                result.rendered_side(requested.side, direction),
+                expected_side,
+                "{description:?}"
+            );
+            assert_eq!(result.align, expected_align, "{description:?}");
+            assert_eq!(
+                ((result.x + 0.5).floor(), (result.y + 0.5).floor()),
+                (value("position", 0_usize), value("position", 1_usize)),
+                "{description:?}"
+            );
+            let seen = seen.borrow();
+            assert_eq!(
+                (seen[0].side, seen[0].align),
+                (requested.side, requested.align)
+            );
+            assert!(
+                seen.contains(&OffsetContext {
+                    side: expected_side,
+                    align: expected_align,
+                    anchor: (anchor.width, anchor.height).into(),
+                    positioner: size.into(),
+                }),
+                "{description:?}: {seen:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn optional_offsets_override_only_their_axis_and_reject_nonfinite_values() {
+    let anchor = AnchorRect {
+        x: 120.0,
+        y: 80.0,
+        width: 24.0,
+        height: 16.0,
+    };
+    let position = Position {
+        side_offset: 8.0,
+        align_offset: 6.0,
+        ..Position::default()
+    };
+    let solve = |offsets| {
+        ResolveInput {
+            anchor,
+            size: (80.0, 42.0),
+            viewport: (328.0, 234.0),
+            position,
+            direction: Direction::Ltr,
+            flow: Direction::Ltr,
+            arrow: ArrowGeometry {
+                size: (0.0, 0.0),
+                client: (80.0, 42.0),
+            },
+            collision: Collision::Popup,
+            offsets,
+        }
+        .resolve()
+    };
+    let regular = solve(None).unwrap().placement;
+    let side = PositionOffsets::default().with_side(|ctx| -ctx.anchor.height / 2.0);
+    let shifted = solve(Some(&side)).unwrap().placement;
+    assert_eq!((shifted.x, shifted.y), (regular.x, regular.y - 16.0));
+    assert_eq!(shifted.origin.1, 8.0);
+    let invalid = PositionOffsets::default().with_align(|_| f64::NAN);
+    assert_eq!(solve(Some(&invalid)), Err(GeometryError::InvalidInput));
+}

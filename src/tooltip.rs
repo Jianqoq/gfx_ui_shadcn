@@ -1,6 +1,8 @@
 //! Native Tooltip parts translated from the immutable Base UI source.
 mod content;
-pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
+pub use crate::anchored::{
+    Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
+};
 pub use content::{TooltipContent, TooltipContentProps};
 
 mod provider;

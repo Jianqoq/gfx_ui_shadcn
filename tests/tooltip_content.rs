@@ -278,3 +278,78 @@ fn default_dynamic_body_preserves_the_source_gap_between_separately_authored_chi
         }
     });
 }
+
+#[test]
+fn live_tooltip_offsets_use_measured_boxes_and_recover_on_the_same_native_body() {
+    use gfx_ui_shadcn::gfx_ui::{layout::StyleExt, prelude::px, var::State};
+    use std::{cell::Cell, rc::Rc};
+
+    with_build_context(|ctx| {
+        let mut content = TooltipContent::<Text>::build(ctx).unwrap();
+        let anchor = StateCell::new(None);
+        let measured = Rc::new(Cell::new(None));
+        let seen = measured.clone();
+        let offsets = State::new(PositionOffsets::default().with_side(move |geometry| {
+            seen.set(Some(geometry));
+            geometry.anchor.height / 2.0 + geometry.positioner.width / 8.0
+        }));
+        content
+            .configure(
+                ctx,
+                &Theme::default(),
+                TooltipContentProps {
+                    offsets: Some(&offsets),
+                    ..TooltipContentProps::new(&anchor)
+                },
+            )
+            .unwrap();
+        let body_id = content.body_mut().id();
+        let popup_id = content.popup_id();
+        content.inner.popup.width(px(128.0)).height(px(42.0));
+        anchor.set(Some(AnchorRect {
+            x: 145.0,
+            y: 102.0,
+            width: 50.0,
+            height: 30.0,
+        }));
+        assert_eq!(
+            measured.get(),
+            None,
+            "a pending popup has no measured dimensions"
+        );
+        frames::idle(content.as_mut(), ctx, (328.0, 234.0)).unwrap();
+        let geometry = measured.get().unwrap();
+        assert_eq!(
+            geometry.positioner,
+            OffsetSize {
+                width: 128.0,
+                height: 42.0
+            }
+        );
+        assert_eq!(
+            geometry.anchor,
+            OffsetSize {
+                width: 50.0,
+                height: 30.0
+            }
+        );
+        let first = content.placement().get_val().unwrap();
+        assert_eq!((first.side, first.y), (Side::Top, 29.0));
+        offsets.set(PositionOffsets::default().with_side(|_| f64::NAN));
+        assert_eq!(content.placement().get_val(), Some(first));
+        let error = frames::idle(content.as_mut(), ctx, (328.0, 234.0))
+            .err()
+            .expect("invalid callback offsets reach the native frame error reporter");
+        assert!(error.to_string().contains("invalid anchored geometry"));
+        content.inner.popup.width(px(152.0));
+        offsets
+            .set(PositionOffsets::default().with_side(|geometry| geometry.positioner.width / 4.0));
+        frames::idle(content.as_mut(), ctx, (328.0, 234.0)).unwrap();
+        assert_eq!(content.placement().get_val().unwrap().y, 22.0);
+        offsets.set(PositionOffsets::default());
+        frames::idle(content.as_mut(), ctx, (328.0, 234.0)).unwrap();
+        assert_eq!(content.placement().get_val().unwrap().y, 56.0);
+        assert_eq!(content.body_mut().id(), body_id);
+        assert_eq!(content.popup_id(), popup_id);
+    });
+}

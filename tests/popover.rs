@@ -346,6 +346,7 @@ fn retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let mut scene = RetainedScene::build(ctx).unwrap();
         let state = PopoverState::new(true);
+        let offsets = gfx_ui_shadcn::gfx_ui::var::State::new(PositionOffsets::default());
         let theme = Theme::default();
         theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         scene.root.width(px(900.0)).height(px(700.0));
@@ -402,6 +403,7 @@ fn retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_
                 &theme,
                 &state,
                 PopoverProps {
+                    offsets: Some(&offsets),
                     position: Position {
                         side: Side::Right,
                         ..Default::default()
@@ -420,6 +422,29 @@ fn retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_
         assert_ne!((moved.bounds.x, moved.bounds.y), (bounds.x, bounds.y));
         assert_eq!(
             after
+                .unique_node_by_automation_id("retained-body")
+                .unwrap()
+                .id,
+            body
+        );
+
+        offsets.set(PositionOffsets::default().with_side(|_| 16.0));
+        let updated = frames::idle(scene.as_mut(), ctx, (900.0, 700.0)).unwrap();
+        let updated_popup = updated
+            .unique_node_by_automation_id("retained-popup")
+            .unwrap();
+        assert_eq!(updated_popup.id, id);
+        // Dry frames can still paint the opening scale around the resolved origin.
+        let scale = moved.bounds.width
+            / ctx
+                .tree
+                .layout(scene.popup.context().popup_id().unwrap())
+                .unwrap()
+                .size
+                .width;
+        assert!((updated_popup.bounds.x - moved.bounds.x - 12.0 * scale).abs() < 0.02);
+        assert_eq!(
+            updated
                 .unique_node_by_automation_id("retained-body")
                 .unwrap()
                 .id,

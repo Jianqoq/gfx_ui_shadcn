@@ -130,6 +130,7 @@ fn a_retained_open_card_updates_root_geometry_without_recreating_the_authored_bo
         let before = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
         let body = before.unique_node_by_automation_id("body").unwrap().id;
         let popup = before.unique_node_by_automation_id("popup").unwrap().bounds;
+        let offsets = gfx_ui_shadcn::gfx_ui::var::State::new(PositionOffsets::default());
         let theme = Theme::default();
         theme.motion.set(MotionPolicy::Instant);
         scene
@@ -139,6 +140,7 @@ fn a_retained_open_card_updates_root_geometry_without_recreating_the_authored_bo
                 &theme,
                 &state,
                 HoverCardProps {
+                    offsets: Some(&offsets),
                     position: Position {
                         side: Side::Right,
                         ..Default::default()
@@ -153,6 +155,23 @@ fn a_retained_open_card_updates_root_geometry_without_recreating_the_authored_bo
         let moved = after.unique_node_by_automation_id("popup").unwrap().bounds;
         assert_ne!((popup.x, popup.y), (moved.x, moved.y));
         assert_eq!(after.unique_node_by_automation_id("body").unwrap().id, body);
+        assert_eq!(calls.get(), 1);
+
+        offsets.set(PositionOffsets::default().with_side(|_| 16.0));
+        let updated = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let updated_popup = updated.unique_node_by_automation_id("popup").unwrap();
+        let scale = moved.width
+            / ctx
+                .tree
+                .layout(scene.card.context().popup_id().unwrap())
+                .unwrap()
+                .size
+                .width;
+        assert!((updated_popup.bounds.x - moved.x - 12.0 * scale).abs() < 0.02);
+        assert_eq!(
+            updated.unique_node_by_automation_id("body").unwrap().id,
+            body
+        );
         assert_eq!(calls.get(), 1);
     });
 }

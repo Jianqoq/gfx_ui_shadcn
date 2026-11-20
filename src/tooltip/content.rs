@@ -20,13 +20,14 @@ use gfx_ui::{
     props::BorderRadius,
     scene::scene_ctx::SceneCtx,
     text::TextStyle,
-    var::StateCell,
+    var::{State, StateCell},
 };
 #[derive(Clone, Copy)]
 pub struct TooltipContentProps<'a> {
     pub anchor: &'a StateCell<Option<AnchorRect>>,
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<super::PositionOffsets>>,
     pub progress: Option<&'a StateCell<f32>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
@@ -40,6 +41,7 @@ impl<'a> TooltipContentProps<'a> {
                 ..Default::default()
             },
             position_source: None,
+            offsets: None,
             progress: None,
             viewport: None,
             layout_direction: None,
@@ -211,6 +213,7 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
                 anchor: props.anchor,
                 position: props.position,
                 position_source: Some(&position),
+                offsets: props.offsets,
                 progress: props.progress,
                 viewport: props.viewport,
                 layout_direction: props.layout_direction,
@@ -279,7 +282,7 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
                 let Some(p) = accepted.get_val() else {
                     return Affine::IDENTITY;
                 };
-                let (w, h) = size.get_val();
+                let (w, h) = size.get_val().unwrap_or_default();
                 let cross = offset.get_val().unwrap_or(0.0);
                 // Preserve the official logical-side selectors, including their physical arrow edge in RTL.
                 let (x, y) = match p.rendered_side(position.get_val().side, direction.get_val()) {
@@ -315,6 +318,7 @@ pub(crate) struct ContentConfiguration {
     pub(super) cursor: super::cursor::CursorTracking,
     pub pointer_events: StateCell<bool>,
     pub position: StateCell<Position>,
+    pub offsets: State<super::PositionOffsets>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<crate::direction::Direction>,
 }
@@ -340,6 +344,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
                 anchor: &anchor,
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
+                offsets: Some(&config.offsets),
                 progress: Some(sources.progress),
                 viewport: None,
                 layout_direction: Some(&config.layout_direction),

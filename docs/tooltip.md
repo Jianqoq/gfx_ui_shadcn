@@ -262,3 +262,9 @@ installation/consumer compile-run, documentation, formatting and strict workspac
 Release Clippy. Sixteen existing native cursor windows still match 112 states/224 boxes within
 0.01171875px and assert retained popup identity. [Focus evidence](screenshots/native-action-focus-native.json)
 binds all 1,996 inputs, both post-Clippy executables, actual captures and validation logs.
+
+## Calculated position offsets
+
+The shared native positioner accepts separate measured side and alignment callbacks through
+`TooltipProps::offsets` and `TooltipContentProps::offsets`. See the
+[calculated placement contract and usage](popover.md#calculated-position-offsets).

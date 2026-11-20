@@ -3,7 +3,10 @@ mod inputs;
 pub(crate) use inputs::AnchoredInputs;
 
 use crate::{
-    anchored::{self, AnchorRect, ArrowGeometry, Collision, Placement, Position, Side},
+    anchored::{
+        AnchorRect, ArrowGeometry, Collision, Placement, Position, PositionOffsets, ResolveInput,
+        Side,
+    },
     bindings::Bindings,
     direction::{DirectionReading, use_direction},
     owner::Owner,
@@ -13,13 +16,14 @@ use gfx_ui::{
     elements::Rect,
     lib::peniko::kurbo::Affine,
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{State, StateCell},
 };
 #[derive(Clone, Copy)]
 pub struct AnchoredContentProps<'a> {
     pub anchor: &'a StateCell<Option<AnchorRect>>,
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<PositionOffsets>>,
     pub progress: Option<&'a StateCell<f32>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     /// Equivalent to the positioner's inherited CSS direction; independent of DirectionProvider.
@@ -31,6 +35,7 @@ impl<'a> AnchoredContentProps<'a> {
             anchor,
             position: Position::default(),
             position_source: None,
+            offsets: None,
             progress: None,
             viewport: None,
             layout_direction: None,
@@ -43,7 +48,7 @@ pub(crate) struct AnchoredLayout {
     pub bindings: Bindings,
     owner: Owner,
     direction: DirectionReading,
-    size: StateCell<(f32, f32)>,
+    size: StateCell<Option<(f32, f32)>>,
     origin: StateCell<(f32, f32)>,
     viewport: StateCell<(f32, f32)>,
     pub accepted: StateCell<Option<Placement>>,
@@ -69,7 +74,7 @@ impl AnchoredLayout {
             bindings,
             owner,
             direction,
-            size: StateCell::new((0.0, 0.0)),
+            size: StateCell::new(None),
             origin: StateCell::new((0.0, 0.0)),
             viewport,
             accepted: StateCell::new(None),
@@ -82,7 +87,7 @@ impl AnchoredLayout {
     pub fn set_collision(&mut self, collision: Collision) {
         self.collision = collision;
     }
-    pub fn size(&self) -> StateCell<(f32, f32)> {
+    pub fn size(&self) -> StateCell<Option<(f32, f32)>> {
         self.size.clone()
     }
     pub fn direction(&self) -> StateCell<crate::direction::Direction> {
@@ -103,7 +108,7 @@ impl AnchoredLayout {
     pub fn measure(&self, ctx: &SceneCtx, popup: &Rect) -> gfx_ui::errors::Result<bool> {
         let old = self.matrix.get_val();
         self.scale.set_if_changed(ctx.scale_factor());
-        self.size.set_if_changed(popup.get_base().get_size());
+        self.size.set_if_changed(Some(popup.get_base().get_size()));
         let parent = popup.get_base().get_parent_pos();
         let local = ctx.tree.layout(popup.id())?.location;
         self.origin
@@ -171,6 +176,8 @@ impl AnchoredLayout {
             .cloned()
             .unwrap_or_else(|| StateCell::new(crate::direction::Direction::Ltr));
         let collision = self.collision;
+        let offsets = props.offsets.cloned();
+        let offset_dependency = offsets.as_ref().map(State::dependency);
         let reading = b.cell(
             [
                 a.dependency(),
@@ -179,45 +186,57 @@ impl AnchoredLayout {
                 p.dependency(),
                 d.dependency(),
                 flow.dependency(),
-            ],
+            ]
+            .into_iter()
+            .chain(offset_dependency),
             move || {
-                a.get_val()
-                    .map(|a| {
-                        let (width, height) = s.get_val();
-                        let (viewport_width, viewport_height) = v.get_val();
-                        let size = (width.into(), height.into());
-                        let viewport = (viewport_width.into(), viewport_height.into());
-                        let (position, direction, flow) =
-                            (p.get_val(), d.get_val(), flow.get_val());
-                        if collision != Collision::Popup {
-                            return collision.resolve_without_arrow(
-                                a, size, viewport, position, direction, flow,
-                            );
-                        }
-                        anchored::resolve_arrow(
-                            a,
-                            size,
-                            viewport,
-                            position,
-                            direction,
-                            flow,
-                            ArrowGeometry {
-                                size: arrow_size,
-                                client: (f64::from(width).round(), f64::from(height).round()),
-                            },
-                        )
-                    })
-                    .transpose()
+                let Some(anchor) = a.get_val() else {
+                    return Ok(None);
+                };
+                let (viewport_width, viewport_height) = v.get_val();
+                // Release the state borrow before invoking application callbacks.
+                let offsets = offsets.as_ref().and_then(|source| {
+                    let value = source.get_ref();
+                    (!value.is_empty()).then(|| value.clone())
+                });
+                // Numeric positioning is already observable before layout. Callbacks need
+                // measured dimensions; a legitimate measured zero is still delivered.
+                let (width, height) = match s.get_val() {
+                    Some(size) => size,
+                    None if offsets.is_some() => return Ok(None),
+                    None => (0.0, 0.0),
+                };
+                ResolveInput {
+                    anchor,
+                    size: (width.into(), height.into()),
+                    viewport: (viewport_width.into(), viewport_height.into()),
+                    position: p.get_val(),
+                    direction: d.get_val(),
+                    flow: flow.get_val(),
+                    arrow: ArrowGeometry {
+                        size: arrow_size,
+                        client: (f64::from(width).round(), f64::from(height).round()),
+                    },
+                    collision,
+                    offsets: offsets.as_ref(),
+                }
+                .resolve()
+                .map(Some)
             },
         );
         let accepted = self.accepted.clone();
         let arrow = self.arrow.clone();
         let reporter = ctx.error_reporter();
         b.watch(reading.as_state(), move |value| match value {
-            Ok(value) => gfx_ui::var::batch(|| {
-                arrow.set_if_changed(value.map(|v| v.offset));
-                accepted.set_if_changed(value.map(|v| v.placement));
-            }),
+            Ok(value) => {
+                // The renderer remembers reactive failures until the reporting owner clears them.
+                // A valid placement or an unavailable anchor retires only this surface's error.
+                reporter.clear();
+                gfx_ui::var::batch(|| {
+                    arrow.set_if_changed(value.map(|v| v.offset));
+                    accepted.set_if_changed(value.map(|v| v.placement));
+                });
+            }
             Err(error) => reporter.report(anyhow::Error::from(error)),
         });
         // Match CSS visibility without removing measurement: gate the internal positioner, so

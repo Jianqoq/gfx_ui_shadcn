@@ -5,6 +5,12 @@ struct Candidate {
     side: Side,
     align: Align,
 }
+struct Evaluated {
+    candidate: Candidate,
+    position: Position,
+    overflow: [f64; 3],
+}
+
 fn clamp(min: f64, value: f64, max: f64) -> f64 {
     min.max(value.min(max))
 }
@@ -165,16 +171,19 @@ pub(crate) enum Collision {
     Dropdown,
     ContextMenu,
 }
-struct ResolveInput {
-    anchor: AnchorRect,
-    size: (f64, f64),
-    viewport: (f64, f64),
-    position: Position,
-    direction: Direction,
-    flow: Direction,
-    arrow: ArrowGeometry,
-    collision: Collision,
+pub(crate) struct ResolveInput<'a> {
+    pub anchor: AnchorRect,
+    pub size: (f64, f64),
+    pub viewport: (f64, f64),
+    pub position: Position,
+    pub direction: Direction,
+    pub flow: Direction,
+    pub arrow: ArrowGeometry,
+    pub collision: Collision,
+    pub offsets: Option<&'a PositionOffsets>,
 }
+
+#[cfg(test)]
 pub(crate) fn resolve_arrow(
     a: AnchorRect,
     s: (f64, f64),
@@ -184,7 +193,7 @@ pub(crate) fn resolve_arrow(
     flow: Direction,
     geometry: ArrowGeometry,
 ) -> Result<ArrowPlacement, GeometryError> {
-    resolve(ResolveInput {
+    ResolveInput {
         anchor: a,
         size: s,
         viewport: v,
@@ -193,8 +202,11 @@ pub(crate) fn resolve_arrow(
         flow,
         arrow: geometry,
         collision: Collision::Popup,
-    })
+        offsets: None,
+    }
+    .resolve()
 }
+
 pub(crate) fn resolve_dropdown(
     a: AnchorRect,
     s: (f64, f64),
@@ -215,7 +227,7 @@ impl Collision {
         direction: Direction,
         flow: Direction,
     ) -> Result<ArrowPlacement, GeometryError> {
-        resolve(ResolveInput {
+        ResolveInput {
             anchor: a,
             size: s,
             viewport: v,
@@ -227,10 +239,18 @@ impl Collision {
                 client: (s.0.round(), s.1.round()),
             },
             collision: self,
-        })
+            offsets: None,
+        }
+        .resolve()
     }
 }
-fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
+impl ResolveInput<'_> {
+    pub fn resolve(self) -> Result<ArrowPlacement, GeometryError> {
+        resolve(self)
+    }
+}
+
+fn resolve(input: ResolveInput<'_>) -> Result<ArrowPlacement, GeometryError> {
     let ResolveInput {
         anchor: a,
         size: s,
@@ -240,6 +260,7 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         flow,
         arrow: geometry,
         collision,
+        offsets,
     } = input;
     let inputs = [
         a.x,
@@ -350,23 +371,40 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         Side::Right => pad[3] += 1.0,
         _ => {}
     }
-    let fit = |candidate, (x, y)| {
+    let fit = |candidate, offsets, (x, y)| {
         if context_menu {
             (
                 clamp(pad[3], x, v.0 - pad[1] - s.0),
                 clamp(pad[0], y, v.1 - pad[2] - s.1),
             )
         } else {
-            shift(a, s, v, candidate, p, pad, (x, y))
+            shift(a, s, v, candidate, offsets, pad, (x, y))
         }
     };
     let flip_pad = pad.map(|n| n + 1.0);
     let before = p.align == Align::Center;
     let mut tested = Vec::with_capacity(8);
-    let mut selected = initial;
+    let mut winner = 0;
     for (index, &candidate) in candidates.iter().enumerate() {
-        let raw = coordinates(a, s, candidate, p, rtl);
-        let point = if before { fit(candidate, raw) } else { raw };
+        let position = if let Some(offsets) = offsets {
+            offsets.resolve(
+                p,
+                OffsetContext {
+                    side: p.side.logical_placement(candidate.side, direction),
+                    align: candidate.align,
+                    anchor: (a.width, a.height).into(),
+                    positioner: s.into(),
+                },
+            )?
+        } else {
+            p
+        };
+        let raw = coordinates(a, s, candidate, position, rtl);
+        let point = if before {
+            fit(candidate, position, raw)
+        } else {
+            raw
+        };
         let mut over = overflow(a, s, v, candidate, rtl, flip_pad, point);
         if context_menu {
             // Base disables main-axis flip for a cursor anchor. Alignment can still flip.
@@ -375,41 +413,56 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         if !point.0.is_finite() || !point.1.is_finite() || over.iter().any(|n| !n.is_finite()) {
             return Err(GeometryError::Overflow);
         }
-        tested.push((candidate, over));
+        tested.push(Evaluated {
+            candidate,
+            position,
+            overflow: over,
+        });
         if over.iter().all(|n| *n <= 0.0) {
-            selected = candidate;
+            winner = index;
             break;
         }
         let next = candidates.get(index + 1);
         let can_advance = next.is_some_and(|next| {
             next.side.vertical() == initial.side.vertical()
-                || tested
-                    .iter()
-                    .all(|(c, o)| c.side.vertical() != initial.side.vertical() || o[0] > 0.0)
+                || tested.iter().all(|test| {
+                    test.candidate.side.vertical() != initial.side.vertical()
+                        || test.overflow[0] > 0.0
+                })
         });
         if can_advance {
             continue;
         }
         let fitting = tested
             .iter()
-            .filter(|(_, o)| o[0] <= 0.0)
-            .min_by(|(_, a), (_, b)| a[1].total_cmp(&b[1]));
-        selected = if let Some((candidate, _)) = fitting {
-            *candidate
+            .enumerate()
+            .filter(|(_, test)| test.overflow[0] <= 0.0)
+            .min_by(|(_, a), (_, b)| a.overflow[1].total_cmp(&b.overflow[1]));
+        winner = if let Some((index, _)) = fitting {
+            index
         } else {
             tested
                 .iter()
-                .filter(|(c, _)| c.side.vertical() == initial.side.vertical() || c.side.vertical())
+                .enumerate()
+                .filter(|(_, test)| {
+                    let vertical = test.candidate.side.vertical();
+                    vertical == initial.side.vertical() || vertical
+                })
                 .min_by(|(_, a), (_, b)| {
                     let sum = |o: &[f64; 3]| o.iter().filter(|n| **n > 0.0).sum::<f64>();
-                    sum(a).total_cmp(&sum(b))
+                    sum(&a.overflow).total_cmp(&sum(&b.overflow))
                 })
-                .map_or(initial, |(c, _)| *c)
+                .map_or(0, |(index, _)| index)
         };
         break;
     }
+    let Evaluated {
+        candidate: selected,
+        position: p,
+        ..
+    } = tested[winner];
     let raw = coordinates(a, s, selected, p, rtl);
-    let (mut x, mut y) = fit(selected, raw);
+    let (mut x, mut y) = fit(selected, p, raw);
     // Client boxes can be integer CSS pixels while the measured floating rect stays fractional.
     let vertical = selected.side.vertical();
     let actual_length = if vertical { s.0 } else { s.1 };
@@ -452,7 +505,7 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         } else {
             y += delta;
         }
-        (x, y) = fit(selected, (x, y));
+        (x, y) = fit(selected, p, (x, y));
         arrow = clamp(min_padding, center_at(x, y), max);
     }
     let arrow_center = arrow + arrow_length / 2.0;

@@ -235,6 +235,7 @@ fn rejected_content_reconfiguration_preserves_the_working_cursor_projection() {
                     cursor: tracking.clone(),
                     pointer_events: StateCell::new(true),
                     position: StateCell::new(Position::default()),
+                    offsets: gfx_ui::var::State::new(Default::default()),
                     viewport: StateCell::new(None),
                     layout_direction: StateCell::new(crate::direction::Direction::Ltr),
                 },

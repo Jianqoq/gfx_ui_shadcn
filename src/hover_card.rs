@@ -1,6 +1,8 @@
 //! Pinned native Base PreviewCard parts; source behavior and fidelity are tracked explicitly.
 mod content;
-pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
+pub use crate::anchored::{
+    Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
+};
 pub use content::{HoverCardContent, HoverCardContentProps};
 
 mod root;

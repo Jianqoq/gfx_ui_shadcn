@@ -1,12 +1,18 @@
 //! Stable root-owned geometry sources survive replacement of the future popup factory.
-use crate::{anchored::Position, bindings::Bindings, direction::Direction, owner::Owner};
+use crate::{
+    anchored::{Position, PositionOffsets},
+    bindings::Bindings,
+    direction::Direction,
+    owner::Owner,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
-    var::StateCell,
+    var::{Derived, State, StateCell},
 };
 
 pub(crate) struct AnchoredInputs {
     pub position: StateCell<Position>,
+    pub offsets: Derived<PositionOffsets>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<Direction>,
     bindings: Bindings,
@@ -18,6 +24,7 @@ impl AnchoredInputs {
         bindings.attach(ctx, root.id())?;
         Ok(Self {
             position: StateCell::new(Position::default()),
+            offsets: Derived::new(PositionOffsets::default()),
             viewport: StateCell::new(None),
             layout_direction: StateCell::new(Direction::Ltr),
             bindings,
@@ -29,16 +36,17 @@ impl AnchoredInputs {
         ctx: &BuildContext,
         position: Position,
         source: Option<&StateCell<Position>>,
+        offsets: Option<&State<PositionOffsets>>,
         viewport: Option<&StateCell<(f32, f32)>>,
         layout_direction: Option<&StateCell<Direction>>,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
         let position = source.cloned().unwrap_or_else(|| StateCell::new(position));
         position.get_val().validate()?;
-        self.bindings.clear();
         // Publish the new inputs together. Existing native content keeps these cells and its
         // authored body; replacing only a factory would affect the next mount, not this one.
         gfx_ui::var::batch(|| {
+            self.bindings.clear();
             let output = self.position.clone();
             let reporter = ctx.error_reporter();
             self.bindings
@@ -46,6 +54,17 @@ impl AnchoredInputs {
                     Ok(()) => output.set_if_changed(value),
                     Err(error) => reporter.report(error),
                 });
+            if let Some(offsets) = offsets {
+                let output = self.offsets.clone();
+                self.bindings.on_retire(move || {
+                    output.clear_bindings();
+                    let has_callbacks = !output.get().is_empty();
+                    if has_callbacks {
+                        output.set(PositionOffsets::default());
+                    }
+                });
+                self.offsets.bind_state(offsets, Clone::clone);
+            }
             if let Some(viewport) = viewport {
                 let output = self.viewport.clone();
                 self.bindings
@@ -86,6 +105,7 @@ mod tests {
                     ctx,
                     Position::default(),
                     Some(&old),
+                    None,
                     Some(&viewport),
                     Some(&direction),
                 )
@@ -94,7 +114,7 @@ mod tests {
             assert_eq!(inputs.viewport.get_val(), Some((300.0, 200.0)));
             assert_eq!(inputs.layout_direction.get_val(), Direction::Rtl);
             inputs
-                .configure(ctx, Position::default(), None, None, None)
+                .configure(ctx, Position::default(), None, None, None, None)
                 .unwrap();
             old.set(Position {
                 side: Side::Left,
@@ -115,7 +135,7 @@ mod tests {
             let inputs = AnchoredInputs::new(ctx, root.as_ref()).unwrap();
             let position = StateCell::new(Position::default());
             inputs
-                .configure(ctx, Position::default(), Some(&position), None, None)
+                .configure(ctx, Position::default(), Some(&position), None, None, None)
                 .unwrap();
             assert!(
                 inputs
@@ -127,14 +147,15 @@ mod tests {
                         },
                         None,
                         None,
-                        None
+                        None,
+                        None,
                     )
                     .is_err()
             );
             with_build_context(|foreign| {
                 assert!(
                     inputs
-                        .configure(foreign, Position::default(), None, None, None)
+                        .configure(foreign, Position::default(), None, None, None, None)
                         .is_err()
                 );
             });
@@ -149,7 +170,7 @@ mod tests {
             assert_eq!(inputs.position.get_val(), next);
             assert!(
                 inputs
-                    .configure(ctx, Position::default(), None, None, None)
+                    .configure(ctx, Position::default(), None, None, None, None)
                     .is_err()
             );
         });

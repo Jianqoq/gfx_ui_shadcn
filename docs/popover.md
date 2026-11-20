@@ -120,8 +120,7 @@ release tests, formatting, strict all-target release Clippy and the 28 real DX12
 
 ## Remaining completion gates
 
-The entry remains in_progress. Clipping-ancestor hide beyond the viewport; offset callbacks;
-late/unavailable anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
+The entry remains in_progress. Clipping-ancestor hide beyond the viewport and late/unavailable anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
 interaction and complete motion/reduced-motion/DPR coverage are not yet proven. These are
 remaining requirements, not compatibility exceptions or an accepted narrower success criterion.
 The whole 64-component registry and actual App migration/legacy retirement remain unfinished.
@@ -164,3 +163,40 @@ configure keeps the original recipe. See
 ButtonGroup membership passes through PopoverTrigger to the same render action that owns
 the anchor. The trigger's native node declares a dialog popup and exposes the current
 expanded state. See [ButtonGroup integration](parity.md#native-buttongroup-and-connected-parts).
+
+## Calculated position offsets
+
+Popover, Hover Card and Tooltip accept a `State<PositionOffsets>` through the optional
+`offsets` field on their root and standalone content props. Each callback overrides its
+own numeric offset in `Position`.
+
+```rust
+use gfx_ui_shadcn::{gfx_ui::var::State, popover::{PopoverProps, PositionOffsets}};
+
+let offsets = State::new(
+    PositionOffsets::default()
+        .with_side(|placement| placement.anchor.height / 2.0)
+        .with_align(|placement| placement.positioner.width / 8.0),
+);
+let props = PopoverProps {
+    offsets: Some(&offsets),
+    ..Default::default()
+};
+```
+
+The callbacks receive the measured anchor and positioner in logical pixels, including the
+side and alignment currently being considered by collision handling. Logical inline sides
+follow the direction context. The chosen candidate supplies the offsets for final placement
+and the motion origin. This addresses the previous numeric-only surface API, which could
+not express the pinned positioner's placement-dependent offsets.
+
+Publish another `PositionOffsets` to change placement in an open popup. An empty value
+restores the `Position` offsets. Live changes preserve the mounted body and recalculate
+after measurement or anchor changes. Callback results must be finite. An invalid result
+reports a geometry error and retains the last accepted placement until valid input arrives.
+Use callbacks as pure geometry functions because collision handling may try multiple
+candidates for one visible placement.
+
+`reference/check-anchored-offsets.mjs` checks the fixture against the pinned official
+Tooltip and Popover wrappers. The fixture covers 36 placements across both directions,
+including viewport flips, different alignments and resized reference/popup boxes.

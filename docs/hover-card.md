@@ -113,3 +113,9 @@ palettes plus controlled/veto/modal and nine hover flows), and Dialog/Sheet/Aler
 all four palettes. Together with the nine HoverCard runs, this is 47 actual windows. The independent
 Tooltip, Popover and Popover-hover comparison tools all still match their immutable browser
 fixtures. This evidence covers those tested paths, not the remaining fidelity gates above.
+
+## Calculated position offsets
+
+`HoverCardProps::offsets` and `HoverCardContentProps::offsets` use the shared
+[calculated placement contract](popover.md#calculated-position-offsets). A live offset
+change repositions the retained PreviewCard body.

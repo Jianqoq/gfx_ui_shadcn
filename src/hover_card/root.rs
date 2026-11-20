@@ -87,6 +87,7 @@ impl<P: Clone + 'static> HoverCardContext<P> {
 pub struct HoverCardProps<'a> {
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<super::PositionOffsets>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
 }
@@ -98,6 +99,7 @@ impl Default for HoverCardProps<'_> {
                 ..Default::default()
             },
             position_source: None,
+            offsets: None,
             viewport: None,
             layout_direction: None,
         }
@@ -143,6 +145,7 @@ impl<P: Clone + 'static> HoverCard<P> {
             ctx,
             props.position,
             props.position_source,
+            props.offsets,
             props.viewport,
             props.layout_direction,
         )?;
@@ -162,6 +165,7 @@ impl<P: Clone + 'static> HoverCard<P> {
                 passive: None,
                 host: crate::anchored_panel::ContentConfiguration {
                     position: inputs.position.clone(),
+                    offsets: inputs.offsets.as_state().clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
                 },
