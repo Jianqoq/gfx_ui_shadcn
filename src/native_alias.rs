@@ -1,6 +1,6 @@
 //! Root aliases with no extra layout node; explicit preparation, hit and scoped paint policies.
 macro_rules! native_alias {
-    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)? $(, portal_render:$portal_render:path)?) => {
+    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, scene:$scene:path)? $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)? $(, portal_render:$portal_render:path)?) => {
         impl $($generics)* gfx_ui::build::Widget for $name {
             const HAS_PORTALS: bool = <$target as gfx_ui::build::Widget>::HAS_PORTALS;
             fn root(&self) -> &impl gfx_ui::build::Widget {
@@ -29,8 +29,11 @@ macro_rules! native_alias {
                 &mut self,
                 ctx: &mut gfx_ui::scene::scene_ctx::SceneCtx,
             ) -> gfx_ui::errors::Result<gfx_ui::build::SceneInfo> {
-                let info = self.inner.after_compute_layout(ctx)?;
-                $(let info=if $after(self,ctx)? {self.inner.after_compute_layout(ctx)?}else{info};)?
+                let layout_scene = |value: &mut Self, context: &mut gfx_ui::scene::scene_ctx::SceneCtx<'_>| {
+                    $crate::native_alias::alias_scene!(value, context $(, $scene)?)
+                };
+                let info = layout_scene(self, ctx)?;
+                $(let info=if $after(self,ctx)? {layout_scene(self, ctx)?}else{info};)?
                 $($projected(self,ctx)?;)?
                 Ok(info)
             }
@@ -96,6 +99,16 @@ macro_rules! native_alias {
     };
 }
 pub(crate) use native_alias;
+
+macro_rules! alias_scene {
+    ($value:expr,$ctx:expr) => {
+        $value.inner.after_compute_layout($ctx)
+    };
+    ($value:expr,$ctx:expr,$handler:path) => {
+        $handler($value, $ctx)
+    };
+}
+pub(crate) use alias_scene;
 
 // Portal hit policy is distinct from ordinary local hits. Pointer-inert floating surfaces must
 // gate both entry paths while keeping their paint and accessibility tree intact.

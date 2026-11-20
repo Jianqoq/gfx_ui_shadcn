@@ -159,7 +159,6 @@ image decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. Decoded ready images have their own paint checkpoint below.
 Authored outline geometry, wheel animation timing, other color/motion transitions,
 assistive technology and physical DPI remain open.
-Focus reveal of descendants with authored visual transforms also requires verification.
 The baseline layout and activation matrix covers the default parts.
 
 ### Validated layout, interaction and idle-border checkpoint
@@ -340,3 +339,24 @@ size or override changes. No additional layout listener or media scan is needed.
 The native regression changes the Title and Description font sizes in all three size recipes.
 The [browser reference](../reference/check-attachment-line-height.mjs) also changes the font
 on the root and checks inheritance through Content.
+
+### Focus and snap geometry under transforms
+
+A Group captures the presented rectangles of its physical subtree during the existing
+scene traversal. Focus reveal and snap areas project those rectangles into the content
+element's local coordinates. This accounts for authored scale and translation and cancels
+the scroll frame's current displacement. Scrollable overflow includes transformed extents
+and respects child clipping. Independent window layout surfaces have their own presentation
+domain. This fixes focus reveal that previously treated a visually displaced control as
+if it were still inside its untransformed layout slot. Display-none children are excluded
+from snap targets and overflow walks because their zero-size layout placeholders do not
+represent a presented box.
+
+The [Chrome Tab comparison](../reference/check-attachment-group-transformed-focus.mjs)
+covers both inline directions with plain, translated and scaled controls, transformed snap
+areas, and transformed scroll overflow. The two Release regressions independently check the
+captured geometry, the resulting native snap offset and the extended 524 px scroll range.
+
+The [native window scenario](../examples/attachment/group_focus_capture.rs) presses Tab in
+both inline directions and compares the measured scroll offsets and target bounds for all
+five cases against Chrome.

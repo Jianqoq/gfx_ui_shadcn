@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/attachment_fixture.rs"]
 mod fixture;
+#[path = "attachment/group_focus_capture.rs"]
+mod group_focus_capture;
 #[path = "attachment/image_capture.rs"]
 mod image_capture;
 #[path = "attachment/spinner_capture.rs"]
@@ -45,6 +47,7 @@ impl WidgetInit for fixture::Case {
         // running timeline separately, so idle waits here remain meaningful.
         if std::env::var_os("SHADCN_CAPTURE").is_some()
             || fixture::captures_image_lifecycle()
+            || group_focus_capture::direction().is_some()
             || fixture::svg_composition().is_some()
             || fixture::spinner_composition().is_some()
         {
@@ -70,7 +73,15 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if fixture::captures_image_lifecycle() {
+    if let Some(direction) = group_focus_capture::direction() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-attachment-transformed-focus")
+                .step("Reveal the presented descendant on Tab", move |ui| {
+                    group_focus_capture::run(ui, direction)
+                }),
+        );
+    } else if fixture::captures_image_lifecycle() {
         window = window.spawn_automation_test(
             1,
             AutomationScenario::new("native-attachment-image").step(

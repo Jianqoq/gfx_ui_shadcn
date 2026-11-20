@@ -426,6 +426,9 @@ impl Case {
         self.root
             .automation_id("attachment-case")
             .semantic_value(&self.readout);
+        if let Some(direction) = super::group_focus_capture::direction() {
+            return super::group_focus_capture::configure(&self.root, t, direction);
+        }
         for row in ["horizontal", "vertical", "extras"] {
             let (t, f) = (t.clone(), self.fixture.clone());
             self.root

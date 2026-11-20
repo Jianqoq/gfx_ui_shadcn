@@ -1,6 +1,7 @@
 //! Retained horizontal scrolling: native content stays mounted while its view transform moves.
 mod fade;
 mod outline;
+mod presentation;
 mod snap;
 
 use super::context::{Kind, Part};
@@ -16,23 +17,24 @@ use crate::{
 use fade::GroupFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, FrameCallbackTrigger, Recording, RenderCtx, Widget},
+    build::{BuildContext, FrameCallbackTrigger, Recording, RenderCtx, SceneInfo, Widget},
     elements::{DynChildren, Empty},
     ids::ElementId,
     interaction::component_event::HorizontalScrollDirection,
-    layout::{LayoutTree, StyleExt},
+    layout::StyleExt,
     lib::{
         peniko::kurbo::{Affine, Rect},
         taffy::Display,
     },
     macros::{WidgetTrace, component},
     prelude::*,
-    scene::scene_ctx::SceneCtx,
+    scene::scene_ctx::{PresentationFrame, SceneCtx},
     var::State,
 };
 use outline::GroupOutline;
+use presentation::{InlineSpace, overflow_end};
 use snap::{Area, Geometry, Scroll};
-use std::{rc::Rc, time::Duration};
+use std::{cell::RefCell, rc::Rc, time::Duration};
 
 const WHEEL_PIXELS: f32 = 40.;
 // The SDK reports wheel deltas, without a native gesture-end event. One owner-scoped
@@ -68,6 +70,8 @@ pub struct AttachmentGroup {
     selected_children: Vec<ElementId>,
     selector_revision: Option<(u64, u64, u64)>,
     measured: Geometry,
+    presentation: Rc<RefCell<PresentationFrame>>,
+    overflow_stack: Vec<ElementId>,
 }
 
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>> {
@@ -166,27 +170,34 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
         let viewport = inner.id();
         let frame = inner.frame.id();
         let content = inner.content.id();
+        let presentation = Rc::new(RefCell::new(PresentationFrame::default()));
+        let focus_presentation = presentation.clone();
         let model = scroll.clone();
         let end = wheel_end.clone();
         // Focus transfers can complete in a frame without layout. Use the actual target
         // event and the committed scrollport, rather than waiting for another measurement.
         ctx.observe_descendant_focus(viewport, move |e| {
             let target = e.event.id;
-            let span = focus_span(e.build_context()?.tree, target, content);
-            let Some((x, width)) = span else {
+            if !e.is_layout_descendant(target, content) {
+                return Ok(());
+            }
+            let Some(bounds) = focus_presentation
+                .borrow()
+                .border_bounds_in(target, content)
+            else {
                 return Ok(());
             };
             let viewport_layout = e.taffy_layout(viewport)?;
-            let left = viewport_layout.border.left;
-            let right = viewport_layout.size.width - viewport_layout.border.right;
-            let origin = e.taffy_layout(frame)?.location.x + e.taffy_layout(content)?.location.x;
-            let physical = origin + x;
-            let start = if model.is_rtl() {
-                right - physical - width
-            } else {
-                physical - left
+            let inline = InlineSpace {
+                left: viewport_layout.border.left,
+                right: viewport_layout.size.width - viewport_layout.border.right,
+                origin: e.taffy_layout(frame)?.location.x + e.taffy_layout(content)?.location.x,
+                rtl: model.is_rtl(),
             };
-            if model.reveal_focus(start, start + width, right - left) {
+            if inline
+                .span(bounds)
+                .is_some_and(|(start, end)| model.reveal_focus(start, end, inline.width()))
+            {
                 end.cancel();
                 e.request_redraw();
             }
@@ -208,6 +219,8 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             selected_children: Vec::new(),
             selector_revision: None,
             measured: Geometry::default(),
+            presentation,
+            overflow_stack: Vec::new(),
         }))
     })
 }
@@ -286,26 +299,40 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
     } else {
         (origin + content.border.left - left, viewport.padding.right)
     };
-    let maximum = content_start + content.scrollable_overflow_rect.right + end_padding - scrollport;
+    let inline = InlineSpace {
+        origin,
+        left,
+        right,
+        rtl,
+    };
+    let content_id = v.inner.content.id();
+    let presented = v.presentation.borrow();
+    let visual_end = overflow_end(
+        &presented,
+        ctx.tree,
+        content_id,
+        &inline,
+        &mut v.overflow_stack,
+    )?;
+    let layout_end = content_start + content.scrollable_overflow_rect.right;
     v.measured.direction = direction;
-    v.measured.maximum = maximum.max(0.);
+    v.measured.maximum = (layout_end.max(visual_end) + end_padding - scrollport).max(0.);
     v.measured.areas.clear();
     for &id in &v.selected_children {
-        let item = ctx.tree.node(id)?;
-        if !item.is_visible() {
+        // A display-none slot has a zero layout placeholder but no CSS snap area.
+        if !ctx.tree.node(id)?.is_visible() {
             continue;
         }
-        let layout = item.layout();
-        let physical = origin + layout.location.x;
-        let start = if rtl {
-            right - physical - layout.size.width
-        } else {
-            physical - left
-        };
-        v.measured
-            .areas
-            .push(Area::new(id, start, layout.size.width, scrollport));
+        if let Some((start, end)) = presented
+            .border_bounds_in(id, content_id)
+            .and_then(|bounds| inline.span(bounds))
+        {
+            v.measured
+                .areas
+                .push(Area::new(id, start, end - start, scrollport));
+        }
     }
+    drop(presented);
     let old = v.scroll.offset.get_val();
     v.fade
         .update_range(v.scroll.maximum(), old, v.measured.maximum);
@@ -320,22 +347,10 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
     Ok(old != v.scroll.offset.get_val())
 }
 
-// Read committed content-space bounds. An independently projected surface is outside
-// the owner's scrolling viewport even when its native event ancestry remains attached.
-fn focus_span(tree: &LayoutTree, target: ElementId, content: ElementId) -> Option<(f32, f32)> {
-    let target = tree.node(target).ok()?;
-    let width = target.layout().size.width;
-    let mut x = 0.;
-    for ancestor in target.ancestors() {
-        if ancestor.id() == content {
-            return Some((x, width));
-        }
-        if !ancestor.is_visible() || tree.is_window_layout_root(ancestor.id()) {
-            break;
-        }
-        x += ancestor.layout().location.x;
-    }
-    None
+fn scene(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<SceneInfo> {
+    ctx.capture_presentation(v.inner.id(), &mut v.presentation.borrow_mut(), |child| {
+        v.inner.after_compute_layout(child)
+    })
 }
 
 fn hit(
@@ -373,7 +388,7 @@ fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
     })
 }
 
-native_alias!([] AttachmentGroup=>GroupSurface,build:build,before:before,hit:hit,after:after,render:render);
+native_alias!([] AttachmentGroup=>GroupSurface,build:build,before:before,hit:hit,scene:scene,after:after,render:render);
 
 impl AttachmentGroup {
     pub fn configure(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
