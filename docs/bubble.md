@@ -105,19 +105,14 @@ accumulating native parent positions. This fixes duplicated wrapper margins in
 paint, hit testing and accessibility.
 
 The browser fixture records 60 combinations across Nova, Vega, light and dark.
-The normal native Release regression compares 36 group and custom wrapper cases,
-including pointer targeting, explicit positioning and reconfiguration. The other
-24 cases describe nested BubbleContent. The explicit native clip covers all
-descendants even when their containing block is outside that clip. The ignored
-positioned_reactions_escape_a_static_content_clip_like_the_source test preserves
-the exact geometry and pointer expectations for this renderer gap. BubbleContent
-retains its existing default position until both painting and hit testing can
-follow the source's clip ancestry.
+Release tests compare 36 group and custom wrapper cases plus 24 cases inside
+BubbleContent. They cover pointer targeting, explicit positioning, and
+reconfiguration. BubbleContent uses the source default static position
+and its containing-block-aware clip.
 
 Reproduce the browser fixture with node reference/check-bubble-positioning.mjs
 --capture. Run cargo test --release --locked --features dx12 --test
-bubble_positioning for the normal native checks and include -- --ignored for the
-nested content clip comparison.
+bubble_positioning for the native geometry and pointer checks.
 
 ## Reaction stacking
 
@@ -256,6 +251,33 @@ then run python tools/compare_bubbles.py (Pillow is only a verifier dependency).
 ![Official browser Bubble parts](screenshots/browser-bubbles-nova-light.png)
 
 This checkpoint passed all 347 release checks, formatting and strict all-target release Clippy.
+
+## Positioned descendants and content overflow
+
+The pinned BubbleContent sets overflow:hidden. Its rounded padding edge clips ordinary
+overflow. An absolute descendant can extend through a clipping ancestor between it and
+its containing block. It and its subtree still respect the containing block's own clip
+and eligible clips farther out. The source uses the same rule for pixels and pointer
+targeting. See [CSS 2.2 overflow](https://www.w3.org/TR/CSS22/visufx.html#overflow)
+and [rounded overflow clips](https://www.w3.org/TR/css-overflow-3/#corner-clipping).
+
+Run node reference/check-bubble-overflow-clips.mjs --capture for the six native
+comparison cases in each of the Nova/Vega light/dark browser profiles. The source-hashed
+oracle includes the relative position, the owning block, the painted RGBA and the
+pointer target. Run cargo run --release --locked --features dx12 --example bubble_overflow_clips
+with SHADCN_STYLE and SHADCN_MODE to compare the equivalent real native window. The pointer
+probe reads the actual mouse-down dispatch counter.
+
+With renderer 22f73896 the positioned coordinates match across all six cases. The
+three cases in which content should escape an intermediate static clip lose both
+the positioned paint and its pointer target in the native window. The other three
+positioned cases and the ordinary flow hit samples follow the browser clip decisions.
+The renderer now resolves the rounded padding-box boundary along the containing-block
+ancestry and shares it between paint and input. The native acceptance compares 72 paint
+and click samples across the four profiles. BubbleContent uses Taffy's Clip mode for
+scrollable layout bounds. Taffy's Hidden mode established a scroll container and reported
+a single line of block height for min-content cases with wrapped text. The renderer
+supplies paint and input clipping without changing the intrinsic text measurement.
 
 ## Remaining completion gates
 

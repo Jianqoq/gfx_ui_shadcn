@@ -480,7 +480,9 @@
         "src/bubble/tests/selectors.rs",
         "tests/bubble_inline_direction.rs",
         "tests/bubble_control_source_tags.rs",
-        "tests/bubble_positioning.rs"
+        "tests/bubble_positioning.rs",
+        "examples/bubble_overflow_clips.rs",
+        "reference/check-bubble-overflow-clips.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",

@@ -267,7 +267,7 @@ fn hit_close(
     }
     let button = this.inner.root.as_ref();
     let base = button.get_base();
-    if !button.can_target_pointer(out)
+    if !button.can_target_pointer_at(out, point)
         || clip.is_some_and(|clip| !clip.region.contains_point(point.0, point.1))
     {
         return Ok(false);

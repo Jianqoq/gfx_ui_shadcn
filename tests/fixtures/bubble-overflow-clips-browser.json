@@ -1,0 +1,315 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "cases": [
+    {
+      "id": "static-inner",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 120,
+          "y": 36,
+          "hit": true,
+          "pixel": [
+            217,
+            55,
+            125,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        115,
+        31,
+        18,
+        12
+      ],
+      "block": "shell"
+    },
+    {
+      "id": "positioned-content",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 136,
+          "y": 49,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        131,
+        44,
+        18,
+        12
+      ],
+      "block": "inner"
+    },
+    {
+      "id": "positioned-middle",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 136,
+          "y": 57,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        131,
+        52,
+        18,
+        12
+      ],
+      "block": "middle"
+    },
+    {
+      "id": "clipped-containing-block",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 189,
+          "y": 36,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        184,
+        31,
+        18,
+        12
+      ],
+      "block": "shell"
+    },
+    {
+      "id": "nested-static-clips",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 120,
+          "y": 36,
+          "hit": true,
+          "pixel": [
+            217,
+            55,
+            125,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        115,
+        31,
+        18,
+        12
+      ],
+      "block": "shell"
+    },
+    {
+      "id": "positioned-subtree",
+      "probes": [
+        {
+          "name": "positioned",
+          "x": 120,
+          "y": 36,
+          "hit": true,
+          "pixel": [
+            217,
+            55,
+            125,
+            255
+          ]
+        },
+        {
+          "name": "normal-inside",
+          "x": 36,
+          "y": 23,
+          "hit": true,
+          "pixel": [
+            36,
+            149,
+            98,
+            255
+          ]
+        },
+        {
+          "name": "normal-outside",
+          "x": 111,
+          "y": 23,
+          "hit": false,
+          "pixel": [
+            232,
+            235,
+            239,
+            255
+          ]
+        }
+      ],
+      "position": [
+        115,
+        31,
+        18,
+        12
+      ],
+      "block": "shell"
+    }
+  ]
+}

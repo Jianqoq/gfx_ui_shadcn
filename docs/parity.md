@@ -382,7 +382,7 @@ component to verified parity.
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
-| bubble | in_progress | src/bubble.rs | 12 | 16 |
+| bubble | in_progress | src/bubble.rs | 14 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
@@ -1039,7 +1039,7 @@ oracle covers live logical alignment, physical reaction insets and nested direct
 Nova and Vega with both color modes. Select triggers and Combobox chip removal compose with
 Bubble reactions through source tag and presence declarations, with 40 browser cases.
 Nested reactions now honor static group and positioned custom wrappers. The 60-case browser
-fixture also records the native clipping gap for absolute descendants of BubbleContent.
+fixture also compares absolute descendants of BubbleContent with the source clipping rules.
 
 
 ## Native Tooltip content and shared anchored placement

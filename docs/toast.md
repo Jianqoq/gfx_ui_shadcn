@@ -38,7 +38,9 @@ use the title, description, action and close parts against the row's handle.
   and Escape closes the focused row. Escape checks the live focus ancestry so a key pressed
   immediately after a focus change cannot act on a previously focused notification.
 - The focus ring is paint-only so it cannot intercept clicks on the card. The close button's
-  larger hit area resolves to the original button ID. Native acceptance covers clicks in the
+  larger hit area resolves to the original button ID. It shares the surface's
+  positioning-dependent clip check so the extension cannot target clipped pixels.
+  Native acceptance covers clicks in the
   expanded target and swipe attempts starting on the button. Mark custom interactive
   descendants with `ToastHandle::ignore_swipe` to exclude them from swipe starts.
 - A loading spinner only runs Motion while its loading content is visible. The stack state

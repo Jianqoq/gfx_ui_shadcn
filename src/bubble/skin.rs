@@ -167,7 +167,12 @@ pub(super) fn content(
     let scope = &part.indexed.bindings;
     let facts = part.facts();
     let f = facts.clone();
-    root.display(taffy::Display::Block)
+    // The native surface owns paint/input clipping. Preserve text's intrinsic block height
+    // while excluding overflow from the surrounding layout's scrollable bounds.
+    root.position(taffy::Position::Static)
+        .display(taffy::Display::Block)
+        .overflow_x(taffy::Overflow::Clip)
+        .overflow_y(taffy::Overflow::Clip)
         .width(taffy::Dimension::fit_content())
         .max_width(pct(100.0))
         .min_width(px(0.0));
@@ -195,7 +200,7 @@ pub(super) fn content(
     root.pad_2sides(&py, &px);
     let r = recipe.clone();
     root.bubble_surface_mut()
-        .clip_children(true)
+        .clip_positioned_overflow(true)
         .border_widths(BorderWidths::all(1.0))
         .border_radius(&scope.cell([r.dependency()], move || {
             BorderRadius::all(r.get_val().radius)

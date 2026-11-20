@@ -36,8 +36,6 @@ impl Wrapper for BubbleGroup {
 impl Wrapper for BubbleContent {
     fn configure_wrapper(&mut self, ctx: &mut BuildContext, theme: &Theme) {
         self.configure(ctx, theme).unwrap();
-        // Exercise the source's containing block independently of the hard native clip.
-        self.position(Position::Static);
     }
 }
 
@@ -220,7 +218,6 @@ fn nested_reactions_use_the_nearest_source_positioned_box() {
 }
 
 #[test]
-#[ignore = "gfx_ui applies the native hard clip to absolute descendants of static content"]
 fn positioned_reactions_escape_a_static_content_clip_like_the_source() {
     check_profiles(|theme, states, differences| {
         for id in ["content-top", "content-bottom"] {
