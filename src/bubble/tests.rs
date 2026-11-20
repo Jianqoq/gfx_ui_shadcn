@@ -219,3 +219,113 @@ fn message_group_aligns_real_bubble_across_wrapper_and_live_source_overrides() {
         assert_eq!(ctx.tree.layout(bubble_id).unwrap().location.x, 120.);
     });
 }
+
+#[component(hierarchy: bubble {reactions {impostor wrapper {surface {button}}}})]
+struct ReactionButtons {
+    #[child]
+    bubble: Bubble,
+    #[child]
+    reactions: BubbleReactions,
+    #[child]
+    impostor: crate::data::DataAttributes,
+    #[child]
+    wrapper: DynChildren,
+    #[child]
+    surface: DynChildren,
+    #[child]
+    button: crate::data::DataAttributes<crate::button::Button>,
+}
+
+#[test]
+fn reaction_padding_follows_physical_button_descendants() {
+    use crate::{
+        button::{ButtonEvents, ButtonProps},
+        data::{Presence, source::Portal},
+    };
+    use gfx_ui::{layout::StyleExt, lib::taffy::Display, prelude::*, semantics::SemanticRole};
+
+    with_build_context(|ctx| {
+        let mut scene = ReactionButtons::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.bubble.configure(ctx, BubbleProps::default()).unwrap();
+        scene
+            .reactions
+            .configure(ctx, &theme, BubbleReactionsProps::default())
+            .unwrap();
+        scene
+            .impostor
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "button")),
+            )
+            .unwrap();
+        scene
+            .impostor
+            .width(px(20.))
+            .height(px(12.))
+            .semantic_role(SemanticRole::Button);
+
+        let disabled = StateCell::new(false);
+        scene
+            .button
+            .root
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Like",
+                    disabled: Some(&disabled),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        scene
+            .button
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "reaction")),
+            )
+            .unwrap();
+        let present = StateCell::new(false);
+        let _presence = Presence::new(ctx, scene.button.as_ref(), &present).unwrap();
+        let check = |scene: &mut ReactionButtons, ctx: &mut BuildContext, expected: (f32, f32)| {
+            settled_semantic_snapshot(scene, ctx, (320., 180.)).unwrap();
+            let inset = ctx.tree.layout(scene.reactions.id()).unwrap().padding;
+            assert_eq!((inset.left, inset.top), expected);
+            assert_eq!((inset.right, inset.bottom), expected);
+        };
+
+        check(scene.as_mut(), ctx, (6., 2.));
+        present.set(true);
+        check(scene.as_mut(), ctx, (0., 0.));
+        scene
+            .button
+            .set_source_element(ctx, Some(crate::data::SourceElement::Other))
+            .unwrap();
+        check(scene.as_mut(), ctx, (6., 2.));
+        scene.button.set_source_element(ctx, None).unwrap();
+        check(scene.as_mut(), ctx, (0., 0.));
+        disabled.set(true);
+        check(scene.as_mut(), ctx, (0., 0.));
+
+        // CSS element matching is independent of display and interaction availability.
+        scene.button.display(Display::None);
+        check(scene.as_mut(), ctx, (0., 0.));
+        scene.button.display(Display::Flex);
+
+        let portal = Portal::new(ctx, scene.wrapper.as_ref(), scene.surface.as_ref()).unwrap();
+        check(scene.as_mut(), ctx, (6., 2.));
+        drop(portal);
+        check(scene.as_mut(), ctx, (0., 0.));
+        present.set(false);
+        check(scene.as_mut(), ctx, (6., 2.));
+        scene
+            .impostor
+            .set_source_element(ctx, Some(crate::data::SourceElement::Button))
+            .unwrap();
+        check(scene.as_mut(), ctx, (0., 0.));
+        scene.impostor.set_source_element(ctx, None).unwrap();
+        check(scene.as_mut(), ctx, (6., 2.));
+    });
+}

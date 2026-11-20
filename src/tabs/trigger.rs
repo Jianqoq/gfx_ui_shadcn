@@ -64,6 +64,7 @@ pub struct TabsTrigger<
     node: Option<Node<T>>,
     disabled: StateCell<bool>,
     owner: Owner,
+    _source_element: crate::data::Provider,
 }
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
     TabsTrigger<T, W>
@@ -74,6 +75,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .ring
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let owner = Owner::new(ctx, inner.root.as_ref(), "Tabs Trigger")?;
+        let source_element = crate::data::Provider::button(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
@@ -83,6 +85,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             node: None,
             disabled: StateCell::new(false),
             owner,
+            _source_element: source_element,
         }))
     }
     fn before_scope(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {

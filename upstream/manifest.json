@@ -470,6 +470,8 @@
       "native_module": "src/bubble.rs",
       "semantic_tests": [
         "tests/bubble.rs",
+        "tests/bubble_stacking.rs",
+        "src/bubble/tests.rs",
         "src/bubble/context.rs",
         "src/bubble/skin.rs"
       ],

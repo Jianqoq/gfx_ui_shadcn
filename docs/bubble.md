@@ -51,6 +51,27 @@ at the default level. An authored peer at level 11 wins the same point. Changing
 preserves the source child order. The native and Chrome regressions cover both top and bottom
 positions, then restore the default level to exercise the invalidation path.
 
+## Reaction padding
+
+The source removes reaction padding when a mounted button is anywhere in its physical
+descendants. Passive reactions use 6 px inline and 2 px vertically. A disabled button or a
+button with display none still counts. Passive padding returns when a button is removed from the
+source tree or moves into a separate Portal. Native aliases publish tags independently of
+data-slot and accessibility role. Custom native roots can use DataAttributes::set_source_element with SourceElement::Button.
+The effective tag follows the same alias precedence as source attributes.
+
+The old recipe always applied passive padding. The new layout depends on retained source
+topology and element declarations. Style preparation computes the button descendants once per
+source or topology revision, before native layout. The layout regression and pinned browser
+fixture exercise removal, nested buttons, disabled and hidden buttons, and different physical
+parents. Button, Toggle, DialogButton, standalone ComboboxTrigger, TabsTrigger, AccordionTrigger,
+CollapsibleTrigger and AttachmentTrigger publish native button identity.
+
+With SHADCN_CAPTURE_BUBBLE_REACTION_PADDING=1, the DX12 Bubble example measures two
+wrappers of 36 × 24 px. The passive reaction occupies 48 × 28 px. The interactive reaction
+occupies 36 × 24 px and exposes its real focusable, invokable button. All four Nova/Vega
+palettes pass. The Chrome reference checks seven topology and presence cases per palette.
+
 ## Message alignment
 
 The root Bubble follows an end-aligned Message ancestor across caller wrappers. The selector
@@ -93,7 +114,7 @@ This checkpoint passed all 347 release checks, formatting and strict all-target 
 ## Remaining completion gates
 
 The entry remains in_progress. Button/link render adapters and their focus/hover styles,
-Reactions' descendant-button padding selector, full arbitrary
+source tag coverage for remaining button-rendering parts, full arbitrary
 attribute/render precedence, long-word wrapping and additional DPR/RTL cases remain required.
 These are remaining fidelity work, not exemptions from the full port. App migration and legacy
 retirement are still separate required completion gates.

@@ -29,7 +29,8 @@ pub struct BubbleReactions {
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<BubbleReactions>> {
     let inner = BubbleReactionsSurface::build(ctx)?;
-    let part = Part::new(ctx, inner.as_ref(), Kind::Reactions)?;
+    let mut part = Part::new(ctx, inner.as_ref(), Kind::Reactions)?;
+    part.verify_layout_inputs(ctx)?;
     let data = data::Provider::new(ctx, inner.as_ref())?;
     Ok(Box::new(BubbleReactions {
         inner,
@@ -101,7 +102,7 @@ impl BubbleReactions {
         skin::reactions(
             ctx,
             &mut self.inner.root,
-            &self.part.bindings,
+            &self.part,
             theme,
             side,
             align,

@@ -64,7 +64,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let inner = Surface::build(ctx)?;
         let owner = Owner::new(ctx, inner.as_ref(), "Combobox Trigger")?;
         let fieldset = crate::fieldset::Reading::new(ctx, inner.as_ref())?;
-        let data = Provider::new(ctx, inner.as_ref())?;
+        let data = Provider::button(ctx, inner.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {

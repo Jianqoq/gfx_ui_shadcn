@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/bubble_fixture.rs"]
 mod fixture;
+#[path = "bubbles/reaction_padding.rs"]
+mod reaction_padding;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -25,19 +27,21 @@ struct Scene {
 }
 impl Scene {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.root.configure(
-            ctx,
-            if env("SHADCN_STYLE", "nova") == "vega" {
-                Style::Vega
-            } else {
-                Style::Nova
-            },
-            if env("SHADCN_MODE", "light") == "dark" {
-                Mode::Dark
-            } else {
-                Mode::Light
-            },
-        )
+        let style = if env("SHADCN_STYLE", "nova") == "vega" {
+            Style::Vega
+        } else {
+            Style::Nova
+        };
+        let mode = if env("SHADCN_MODE", "light") == "dark" {
+            Mode::Dark
+        } else {
+            Mode::Light
+        };
+        if reaction_padding::requested() {
+            reaction_padding::configure(&mut self.root, ctx, style, mode)
+        } else {
+            self.root.configure(ctx, style, mode)
+        }
     }
 }
 impl WidgetInit for Scene {
@@ -57,7 +61,14 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if reaction_padding::requested() {
+        let path = format!(
+            "artifacts/native-bubble-reaction-padding-{}-{}.png",
+            env("SHADCN_STYLE", "nova"),
+            env("SHADCN_MODE", "light")
+        );
+        window = window.spawn_automation_test(1, reaction_padding::scenario(path));
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         let prefix = format!(
             "artifacts/native-bubbles-{}-{}",

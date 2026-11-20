@@ -1,7 +1,7 @@
 //! CSS direct-child variants and group alignment follow actual native ancestry.
 use super::{BubbleAlign, BubbleVariant};
 use crate::{
-    data::{self, source::NamedGroup},
+    data::{self, SourceElement, source::NamedGroup},
     part_index::{Entries, Family as PartFamily},
 };
 use gfx_ui::{build::BuildContext, ids::ElementId};
@@ -22,6 +22,7 @@ pub(super) struct Scope {
 pub(super) struct Facts {
     pub variant: Option<BubbleVariant>,
     pub end: bool,
+    pub button_descendant: bool,
 }
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
@@ -60,6 +61,18 @@ impl PartFamily for Family {
                 });
             }
             facts.insert(id, f);
+        }
+        if live.values().any(|entry| entry.kind == Kind::Reactions) {
+            for button in data.elements(ctx, SourceElement::Button) {
+                for ancestor in data.source_ancestors(ctx, button)?.skip(1) {
+                    if live
+                        .get(&ancestor)
+                        .is_some_and(|entry| entry.kind == Kind::Reactions)
+                    {
+                        facts.get_mut(&ancestor).unwrap().button_descendant = true;
+                    }
+                }
+            }
         }
         Ok(facts)
     }

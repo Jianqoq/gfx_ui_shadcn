@@ -13,6 +13,14 @@ pub(super) enum Boundary {
     Root,
 }
 
+/// Source element identity used by tag selectors independently of data attributes and ARIA roles.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum SourceElement {
+    /// A different source tag. Replaces a wrapped root's button declaration.
+    Other,
+    Button,
+}
+
 /// A source styling group keeps its identity when a caller changes data-slot.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum NamedGroup {
@@ -46,6 +54,20 @@ impl Portal {
     }
 }
 impl Provider {
+    pub(crate) fn button(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {
+        let provider = Self::new(ctx, root)?;
+        provider.set_source_element(Some(SourceElement::Button));
+        Ok(provider)
+    }
+
+    pub(super) fn set_source_element(&self, element: Option<SourceElement>) {
+        if self.0.source_element.replace(element) != element
+            && let Some(index) = self.0.index.upgrade()
+        {
+            index.changed();
+        }
+    }
+
     pub(crate) fn set_named_group(&self, group: NamedGroup) {
         if self.0.named_group.replace(Some(group)) != Some(group)
             && let Some(index) = self.0.index.upgrade()
@@ -68,6 +90,32 @@ impl Provider {
     }
 }
 impl Reading {
+    /// Enumerate mounted source tags from their actual providers. Native structural aliases
+    /// use the same effective outer-first declaration order as data attributes.
+    pub(crate) fn elements(&self, ctx: &BuildContext, element: SourceElement) -> Vec<ElementId> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Vec::new();
+        };
+        index
+            .entries
+            .borrow()
+            .iter()
+            .filter_map(|(&id, owners)| {
+                let tag = owners
+                    .values()
+                    .rev()
+                    .filter_map(std::rc::Weak::upgrade)
+                    .filter(|entry| entry.alive.get())
+                    .find_map(|entry| entry.source_element.get());
+                (tag == Some(element) && index.mounted(ctx, id)).then_some(id)
+            })
+            .collect()
+    }
+
     pub(crate) fn has_named_group(
         &self,
         ctx: &BuildContext,

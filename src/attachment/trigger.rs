@@ -33,7 +33,7 @@ impl AttachmentTrigger {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Trigger)?);
-        self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+        self.data = Some(data::Provider::button(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

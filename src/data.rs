@@ -11,6 +11,7 @@ use gfx_ui::{
     var::State,
 };
 pub(crate) use presence::Presence;
+pub use source::SourceElement;
 use std::{
     cell::{Cell, RefCell},
     collections::{BTreeMap, HashMap},
@@ -128,6 +129,7 @@ struct Entry {
     children_host: Cell<bool>,
     boundary: Cell<source::Boundary>,
     named_group: Cell<Option<source::NamedGroup>>,
+    source_element: Cell<Option<SourceElement>>,
     source: RefCell<Option<State<Attributes>>>,
     index: Weak<Index>,
     bindings: Bindings,
@@ -226,6 +228,7 @@ impl Provider {
             children_host: Cell::new(false),
             boundary: Cell::new(source::Boundary::None),
             named_group: Cell::new(None),
+            source_element: Cell::new(None),
             source: RefCell::default(),
             index: reading.0,
             bindings: Bindings::default(),
@@ -448,6 +451,19 @@ impl<W: Widget + StyleExt> DataAttributes<W> {
         self.provider = Some(Provider::new(ctx, self.root.as_ref())?);
         Ok(())
     }
+    /// Describe the source element a custom native part represents for structural CSS selectors.
+    /// Passing None removes this wrapper's declaration and preserves any underlying declaration.
+    pub fn set_source_element(
+        &self,
+        ctx: &BuildContext,
+        element: Option<SourceElement>,
+    ) -> anyhow::Result<()> {
+        let provider = self.provider.as_ref().unwrap();
+        provider.validate(ctx)?;
+        provider.set_source_element(element);
+        Ok(())
+    }
+
     pub fn configure(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
         self.provider.as_ref().unwrap().bind(ctx, source)
     }

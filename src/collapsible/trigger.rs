@@ -31,10 +31,13 @@ struct TriggerView {
     focus: StateCell<bool>,
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
+    #[default(None)]
+    _source_element: Option<crate::data::Provider>,
 }
 impl TriggerView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
+        self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.scope = Some(ctx.tree.scope().clone());
         self.bindings.attach(ctx, self.id())?;
         self.root

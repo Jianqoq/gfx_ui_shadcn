@@ -1,9 +1,6 @@
 //! The pinned Nova and Vega Bubble rules are identical; palette stays reactive.
 use super::{BubbleAlign, BubbleSide, BubbleVariant, context::Part};
-use crate::{
-    bindings::Bindings,
-    theme::{Mode, Theme, Tokens, alpha, from_oklab, oklab},
-};
+use crate::theme::{Mode, Theme, Tokens, alpha, from_oklab, oklab};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -157,12 +154,13 @@ pub(super) fn content(
 pub(super) fn reactions(
     ctx: &mut BuildContext,
     root: &mut DynChildren,
-    scope: &Bindings,
+    part: &Part,
     theme: &Theme,
     side: StateCell<BubbleSide>,
     align: StateCell<BubbleAlign>,
     height: StateCell<f32>,
 ) -> gfx_ui::errors::Result<()> {
+    let scope = &part.bindings;
     // Match the source z-10 stacking level for both paint and hit testing.
     root.paint_layer(10)
         .position(absolute())
@@ -171,8 +169,24 @@ pub(super) fn reactions(
         .align_items(align_center())
         .justify_content(justify_center())
         .flex_shrink(0.0)
-        .gap(px(4.0))
-        .pad_2sides(px(2.0), px(6.0));
+        .gap(px(4.0));
+    let facts = part.facts();
+    let vertical = facts.clone();
+    let vertical = scope.cell([vertical.dependency()], move || {
+        taffy::LengthPercentage::length(if vertical.get_val().button_descendant {
+            0.
+        } else {
+            2.
+        })
+    });
+    let horizontal = scope.cell([facts.dependency()], move || {
+        taffy::LengthPercentage::length(if facts.get_val().button_descendant {
+            0.
+        } else {
+            6.
+        })
+    });
+    root.pad_2sides(&vertical, &horizontal);
     let a = align.clone();
     root.inset_left(&scope.cell([a.dependency()], move || {
         if a.get_val() == BubbleAlign::Start {

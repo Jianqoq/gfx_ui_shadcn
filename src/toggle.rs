@@ -58,10 +58,13 @@ pub struct Toggle {
     foreground: StateCell<Color>,
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
+    #[default(None)]
+    _source_element: Option<crate::data::Provider>,
 }
 impl Toggle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
+        self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

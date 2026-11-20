@@ -103,7 +103,7 @@ impl Button {
             Some(gfx_ui::elements::TextSelectionHost::Button),
         )?;
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
-        self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
+        self.data = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.input_group = Some(crate::input_group_context::Part::new(
             ctx,
             self.root.as_ref(),

@@ -47,10 +47,13 @@ pub(super) struct TriggerView {
     direction: Option<LayoutDirectionReading>,
     #[default(Bindings::default())]
     direction_bindings: Bindings,
+    #[default(None)]
+    _source_element: Option<crate::data::Provider>,
 }
 impl TriggerView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
         self.direction_bindings.attach(ctx, self.header.id())?;
+        self._source_element = Some(crate::data::Provider::button(ctx, self.button.as_ref())?);
         // The source Trigger is position:relative and paints above ordinary flow siblings.
         // Its generated Header is the native peer boundary and contains only that Trigger;
         // ordering only the inner button cannot escape the Header's earlier paint group.
