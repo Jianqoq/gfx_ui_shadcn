@@ -9,6 +9,7 @@ use std::collections::HashMap;
 pub(super) enum Kind {
     Root,
     Media,
+    Image,
     Content,
     Title,
     Description,
@@ -29,6 +30,7 @@ pub(super) struct Facts {
     pub idle: bool,
     pub opaque: bool,
     pub shimmer: bool,
+    pub cover_image: bool,
     pub control: bool,
 }
 impl Default for Facts {
@@ -45,17 +47,24 @@ impl Default for Facts {
             idle: false,
             opaque: false,
             shimmer: false,
+            cover_image: false,
             control: false,
         }
     }
 }
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Scope {
+    Size(super::AttachmentSize),
+    Media(super::AttachmentMediaVariant),
+}
+
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
 impl PartFamily for Family {
     const NAME: &'static str = "Attachment";
     const ATTRIBUTE_SELECTORS: bool = true;
     type Kind = Kind;
-    type Scope = super::AttachmentSize;
+    type Scope = Scope;
     type Facts = Facts;
     fn compute(
         ctx: &BuildContext,
@@ -72,7 +81,9 @@ impl PartFamily for Family {
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
                 let a = ancestor.id();
                 if live.get(&a).is_some_and(|p| p.kind == Kind::Root) {
-                    if !font_set && let Some(size) = live.get(&a).and_then(|p| p.scope.get()) {
+                    if !font_set
+                        && let Some(Scope::Size(size)) = live.get(&a).and_then(|p| p.scope.get())
+                    {
                         f.font_size = if size == super::AttachmentSize::Default {
                             14.
                         } else {
@@ -91,6 +102,15 @@ impl PartFamily for Family {
                         && (data.matches(ctx, a, "state", "uploading")
                             || data.matches(ctx, a, "state", "processing"));
                 }
+            }
+            if e.kind == Kind::Image {
+                f.cover_image = data.source_parent(ctx, id)?.is_some_and(|id| {
+                    live.get(&id).is_some_and(|parent| {
+                        parent.kind == Kind::Media
+                            && parent.scope.get()
+                                == Some(Scope::Media(super::AttachmentMediaVariant::Image))
+                    })
+                });
             }
             if e.kind == Kind::Root {
                 f.error = data.matches(ctx, id, "state", "error");

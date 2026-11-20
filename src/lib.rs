@@ -40,6 +40,7 @@ mod focus_outline;
 pub mod form;
 pub mod hover_card;
 mod hover_corridor;
+mod image_cover;
 pub mod input;
 pub mod input_group;
 mod input_group_context;

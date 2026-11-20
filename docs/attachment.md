@@ -155,9 +155,8 @@ and the separate 1,792-pixel fade comparison.
 
 Attachment stays `in_progress`.
 Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
-ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
-composition gates. These are required before full component verification. The blue media in
-the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
+image decode/error semantics and caller-supplied SVG sizing remain further
+composition gates. These are required before full component verification. Decoded ready images have their own paint checkpoint below.
 Authored outline geometry, wheel animation timing, other color/motion transitions,
 assistive technology and physical DPI remain open.
 Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
@@ -211,3 +210,25 @@ Its DX12 tests cover 100%, 125% and 200% backing scale, both immediate and retai
 rich spans, visible SVG and sibling isolation, and color recovery. The renderer passed
 2,246 Release tests and four documentation tests, formatting and strict all-target
 Release Clippy. Three existing suite ignores and one documentation ignore remain recorded.
+
+### Decoded image children
+
+AttachmentImage models the direct img child in the installed AttachmentMedia image recipe.
+The media owns clipping and state opacity. The image owns its square layout box and samples a
+centered cover of the decoded source. Crop geometry shares the native helper used by Item and
+Avatar. Variant changes update the same mounted image and honor actual recipe classes rather
+than an independently authored data attribute. A nested image keeps natural sizing. Empty alt
+excludes an otherwise-painted image from accessibility, and a rejected decoded source retains
+the previous ready view.
+
+The [source check](../reference/check-attachment-image-cover.mjs) validates 72 crop pixels
+across real landscape and portrait images in Nova/Vega light/dark. A pending replacement
+keeps the last painted image even when its DOM natural dimensions are zero. A first
+pending image paints only its media background, and a failed image keeps the reserved
+square and its accessible alt. Empty alt removes the accessibility entry.
+
+The [native window test](../examples/attachment/capture.rs) validated both ready orientations
+in all four theme combinations. Each retained 32 states and 2,816 baseline layout boxes
+with zero geometry discrepancy. Nine interior samples per window verify the center
+stripe and reject stretched red image edges. The ready-image library passed 773 Release
+tests. Native timed loading and error fallback acceptance remain open.

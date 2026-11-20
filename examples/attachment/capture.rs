@@ -92,6 +92,33 @@ fn outline_pixels(image: &Screenshot, bounds: [f32; 4]) -> [[u8; 3]; 8] {
     })
 }
 
+async fn verify_ready_image_cover(ui: &UiAutomation) -> anyhow::Result<()> {
+    let view = ui.semantics_snapshot().await?;
+    let media = view
+        .unique_node_by_automation_id("image-media")
+        .ok_or_else(|| anyhow::anyhow!("Missing image media"))?;
+    let b = media.bounds;
+    let image = ui
+        .screenshot_logical((
+            b.x.round() as u32,
+            b.y.round() as u32,
+            b.width.round() as u32,
+            b.height.round() as u32,
+        ))
+        .await?;
+    for x in [1, 2, 3].map(|x| image.width() * x / 4) {
+        for y in [1, 2, 3].map(|y| image.height() * y / 4) {
+            let offset = (y * image.width() + x) as usize * 4;
+            let pixel = &image.rgba8()[offset..offset + 4];
+            anyhow::ensure!(
+                pixel == [37, 99, 235, 255],
+                "Decoded image crop at {x},{y}: {pixel:?}"
+            );
+        }
+    }
+    Ok(())
+}
+
 async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>> {
     // Return from the last wheel position with real input. The last ordinary control in
     // the fixture is immediately before the overflowing group's fallback in Tab order.
@@ -261,6 +288,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     for name in ["done", "idle", "uploading", "processing", "error"] {
         ui.invoke_command(format!("attachment.{name}")).await?;
         phases.push(json!({"name":name,"snapshot":read(&ui).await?}));
+        if name == "done" {
+            verify_ready_image_cover(&ui).await?;
+        }
         if name == "idle" {
             ui.move_mouse((890., 890.)).await?;
             ui.wait_until_idle(Duration::from_secs(3)).await?;

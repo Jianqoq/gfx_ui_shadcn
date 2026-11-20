@@ -8,7 +8,7 @@ use gfx_ui::{
     elements::{DynSlot, Rect},
     ids::ElementId,
     layout::StyleExt,
-    lib::{peniko::kurbo::Affine, taffy::Position},
+    lib::taffy::Position,
     macros::{WidgetTrace, component},
     prelude::*,
     props::BorderRadius,
@@ -224,16 +224,9 @@ impl ImageSurface {
             move || {
                 let (w, h) = frame.get_val();
                 let (iw, ih) = d.get_val();
-                cover((iw, ih), (w, h))
+                crate::image_cover::centered_cover((iw, ih), (w, h))
             },
         ));
         Ok(())
     }
-}
-pub(super) fn cover((iw, ih): (u32, u32), (w, h): (f32, f32)) -> Affine {
-    let scale = (w as f64 / iw as f64).max(h as f64 / ih as f64);
-    Affine::translate((
-        (w as f64 - iw as f64 * scale) * 0.5,
-        (h as f64 - ih as f64 * scale) * 0.5,
-    )) * Affine::scale(scale)
 }

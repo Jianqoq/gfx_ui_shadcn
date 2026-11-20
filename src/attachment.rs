@@ -3,12 +3,13 @@
 mod action;
 mod context;
 mod group;
+mod image;
 mod skin;
 mod title;
 mod trigger;
 use crate::{data, theme::Theme};
 pub use action::{AttachmentAction, AttachmentActionProps};
-use context::{Kind, Part};
+use context::{Kind, Part, Scope};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Svg},
@@ -17,6 +18,7 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 pub use group::AttachmentGroup;
+pub use image::AttachmentImage;
 pub use title::AttachmentTitle;
 pub use trigger::{AttachmentTrigger, AttachmentTriggerProps};
 
@@ -207,7 +209,11 @@ impl Attachment {
         part.bindings.watch(&orientation, move |_| {
             publish();
         });
-        part.bind_scope_source(&size);
+        let root_size = size.clone();
+        let scope = part.bindings.cell([size.dependency()], move || {
+            Scope::Size(root_size.get_val())
+        });
+        part.bind_scope_source(scope.as_state());
         skin::root(
             ctx,
             &mut self.root,
@@ -282,6 +288,11 @@ impl AttachmentMedia {
             .variant_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.variant));
+        let media_variant = variant.clone();
+        let scope = part.bindings.cell([variant.dependency()], move || {
+            Scope::Media(media_variant.get_val())
+        });
+        part.bind_scope_source(scope.as_state());
         let attrs = State::new(data::Attributes::default());
         self.data.as_ref().unwrap().bind(ctx, &attrs)?;
         part.bindings.watch(&variant, move |v| {

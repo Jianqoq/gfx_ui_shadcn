@@ -152,7 +152,7 @@ impl ItemImage {
         self.picture
             .translate(&b.cell([frame.dependency(), facts.dependency()], move || {
                 if facts.get_val().image_sized {
-                    cover((iw, ih), frame.get_val())
+                    crate::image_cover::centered_cover((iw, ih), frame.get_val())
                 } else {
                     let (w, h) = frame.get_val();
                     Affine::scale_non_uniform(w as f64 / iw as f64, h as f64 / ih as f64)
@@ -168,11 +168,4 @@ impl ItemImage {
         });
         Ok(())
     }
-}
-fn cover((iw, ih): (u32, u32), (w, h): (f32, f32)) -> Affine {
-    let scale = (w as f64 / iw as f64).max(h as f64 / ih as f64);
-    Affine::translate((
-        (w as f64 - iw as f64 * scale) * 0.5,
-        (h as f64 - ih as f64 * scale) * 0.5,
-    )) * Affine::scale(scale)
 }

@@ -5,13 +5,12 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::{BuildContext, Widget},
-        elements::{DynChildren, GeometryHandle, Rect, Text},
+        elements::{DynChildren, GeometryHandle, Text},
         input::{ElementState, Key, NamedKey},
         layout::StyleExt,
         lib::taffy::{Dimension, LengthPercentageAuto},
         macros::component,
         prelude::*,
-        semantics::SemanticRole,
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
@@ -152,13 +151,27 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                         if spec.image {
                             m.root
                                 .handle()
-                                .push_with::<Rect, _>(|r, _| {
-                                    r.width(pct(100.))
-                                        .aspect_ratio(Some(1.))
-                                        .color(gfx_ui::Color::rgba(37, 99, 235, 1.))
-                                        .semantic_role(SemanticRole::Image)
-                                        .accessible_name("Blue attachment");
-                                    Ok(())
+                                .push_with::<AttachmentImage, _>(|image, ctx| {
+                                    let portrait =
+                                        std::env::var_os("SHADCN_IMAGE_PORTRAIT").is_some();
+                                    let (width, height) =
+                                        if portrait { (40, 120) } else { (120, 40) };
+                                    let rgba = (0..height)
+                                        .flat_map(|y| {
+                                            (0..width).flat_map(move |x| {
+                                                let position = if portrait { y } else { x };
+                                                if (40..80).contains(&position) {
+                                                    [37, 99, 235, 255]
+                                                } else {
+                                                    [224, 32, 37, 255]
+                                                }
+                                            })
+                                        })
+                                        .collect();
+                                    let source = gfx_ui::utils::brush::ImageBrush::from_rgba8(
+                                        width, height, rgba,
+                                    )?;
+                                    image.configure(ctx, &source, Some("Blue attachment"))
                                 })
                                 .map_err(anyhow::Error::from)?;
                         }
