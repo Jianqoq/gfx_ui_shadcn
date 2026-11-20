@@ -3,6 +3,7 @@ use super::{DialogChangeReason, DialogContext};
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps},
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     checkable::ChangeDecision,
     dialog_action::{DialogAction, DialogActionState},
     interaction::Control,
@@ -77,6 +78,8 @@ pub struct DialogButton {
     external_outline: StateCell<bool>,
     #[default(None)]
     _source_element: Option<crate::data::Provider>,
+    #[default(None)]
+    group: Option<ButtonGroupItem>,
 }
 impl DialogButton {
     pub(crate) fn use_external_outline(&self, external: bool) {
@@ -92,6 +95,16 @@ impl DialogButton {
         self.availability.as_ref().unwrap().prepare(ctx)
     }
 }
+impl ButtonGroupMember for DialogButton {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.group = Some(item);
+    }
+
+    fn manages_group_focus() -> bool {
+        true
+    }
+}
+
 impl DialogAction for DialogButton {
     type Props<'a> = DialogButtonProps<'a>;
     fn disabled(props: &DialogButtonProps<'_>) -> StateCell<bool> {
@@ -145,6 +158,16 @@ impl DialogAction for DialogButton {
             .unwrap()
             .bind_disabled(&bindings, state.disabled);
         control.install(self.as_mut(), ctx, &bindings, &disabled);
+        if let Some(group) = &self.group {
+            // The default source button has no shadcn border. Joining still gives its
+            // trailing slot the group's radius and projects its own visible focus.
+            let base = self
+                .bindings
+                .cell([], || gfx_ui::props::BorderRadius::all(0.0));
+            self.root
+                .border_radius(&group.radius(&self.bindings, &base, false));
+            group.watch_focus(&self.bindings, &self.control.state, |state| state.focused);
+        }
         let interaction = self.control.state.clone();
         let palette = theme.tokens.clone();
         let external = self.external_outline.clone();

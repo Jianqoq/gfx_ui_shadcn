@@ -3,12 +3,14 @@ use super::{DialogAction, DialogActionEvents, DialogActionState, DialogButton, D
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps, ButtonStyle},
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     checkable::ChangeDecision,
     theme::Theme,
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
     macros::component,
+    semantics::SemanticPopup,
     var::StateCell,
 };
 
@@ -93,9 +95,23 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
                 Ok(())
             }),
         )?;
+        // Base Dialog and Popover triggers declare their popup on the caller-owned root.
+        self.semantic_has_popup(SemanticPopup::Dialog);
         self.bindings.clear();
         model.register_trigger(ctx, id, payload, disabled, &self.bindings, expanded);
         Ok(())
+    }
+}
+
+impl<W: DialogAction + ButtonGroupMember, P: Clone + 'static> ButtonGroupMember
+    for DialogTrigger<W, P>
+{
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.root.set_button_group_item(item);
+    }
+
+    fn manages_group_focus() -> bool {
+        W::manages_group_focus()
     }
 }
 

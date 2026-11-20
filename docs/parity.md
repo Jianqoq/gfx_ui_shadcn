@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 36 | 63 |
+| button-group | in_progress | src/button_group.rs | 43 | 67 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -398,7 +398,7 @@ component to verified parity.
 | dialog | in_progress | src/dialog.rs | 11 | 21 |
 | direction | in_progress | src/direction.rs | 4 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
-| dropdown-menu | in_progress | src/dropdown_menu.rs | 6 | 8 |
+| dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
 | field | in_progress | src/field.rs | 13 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
@@ -415,7 +415,7 @@ component to verified parity.
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 7 | 16 |
 | pagination | in_progress | src/pagination.rs | 2 | 8 |
-| popover | in_progress | src/popover.rs | 9 | 8 |
+| popover | in_progress | src/popover.rs | 12 | 10 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
@@ -547,6 +547,32 @@ show the fit-sized trigger next to a wider group member.
 InputGroup joins through its own surface. Its retained editor keeps the original Tab and
 addon focus targets. See [InputGroup composition](input-group.md#buttongroup-composition-and-sequential-keyboard-focus)
 for the automatic-width and focus evidence.
+
+PopoverTrigger and DropdownMenuTrigger use their caller-authored action as the direct
+ButtonGroup member. The popup aliases pass the committed slot to that action and preserve
+its paint order, activation, accessible name and native element identity. The unstyled
+DialogButton keeps its zero-width border and applies the group's end corner and focus
+order through its existing surface.
+
+The previous has-popup flag controlled the pressed transform, while the action exposed
+only its expanded state. DialogTrigger now declares a dialog on that same
+root. DropdownMenuTrigger declares a menu on the root after configuring its shared action.
+
+The pinned browser fixture covers 32 groups in eight Nova/Vega, light/dark and
+horizontal/vertical profiles. It checks the actual button tags, trigger slots, popup
+semantics, seam geometry, disabled Tab skipping, focus return and menu selection.
+Anchor measurements settle the official entry animation first. Browser placement rounds
+to device pixels while the group retains fractional layout widths. Eight native window
+runs compare nine control boxes and two open anchors per profile. They also move an open
+popover's trigger to the start, verify the same panel follows it, restore the order, and
+check Escape or item activation returns focus. The headless harness captures the pre-mount
+presentation, so its reorder regression compares movement at a fixed animation phase.
+
+[Browser Nova focus](screenshots/browser-button-group-popup-nova-light-horizontal-focus.png)
+and [native Nova focus](screenshots/native-button-group-popup-nova-light-horizontal-focus.png)
+show paint order at the two joined seams. [Browser Vega menu](screenshots/browser-button-group-popup-vega-dark-vertical-open.png)
+and [native Vega menu](screenshots/native-button-group-popup-vega-dark-vertical-open.png)
+show the opened menu and the selected item.
 
 ButtonGroup stays in_progress. Additional slotted component adapters, intrinsic editor
 width and broader raster fidelity still require implementation or verification.

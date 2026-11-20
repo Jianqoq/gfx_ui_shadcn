@@ -1,5 +1,6 @@
 use super::{DropdownMenuContext, DropdownMenuTriggerEvents, model::EntryFocus};
 use crate::{
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     dialog::{DialogAction, DialogButton},
     popover::{PopoverTrigger, PopoverTriggerProps},
     theme::Theme,
@@ -17,6 +18,16 @@ pub struct DropdownMenuTrigger<W: DialogAction = DialogButton> {
     #[child]
     pub root: PopoverTrigger<W>,
 }
+impl<W: DialogAction + ButtonGroupMember> ButtonGroupMember for DropdownMenuTrigger<W> {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.root.set_button_group_item(item);
+    }
+
+    fn manages_group_focus() -> bool {
+        W::manages_group_focus()
+    }
+}
+
 impl<W: DialogAction> DropdownMenuTrigger<W> {
     pub fn configure(
         self: &mut Box<Self>,

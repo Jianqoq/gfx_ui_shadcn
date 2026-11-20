@@ -622,6 +622,13 @@
       ],
       "native_module": "src/button_group.rs",
       "semantic_tests": [
+        "tests/button_group_popup.rs",
+        "examples/button_group_popup.rs",
+        "examples/support/button_group_popup_fixture.rs",
+        "reference/button-group-popup.html",
+        "reference/button-group-popup.tsx",
+        "reference/check-button-group-popup.mjs",
+        "tests/fixtures/button-group-popup-browser.json",
         "tests/button_group.rs",
         "examples/button_group_focus.rs",
         "reference/button-group-focus.html",
@@ -660,6 +667,10 @@
         "tests/fixtures/button-group-input-group-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-popup-nova-light-horizontal-focus.png",
+        "docs/screenshots/native-button-group-popup-nova-light-horizontal-focus.png",
+        "docs/screenshots/browser-button-group-popup-vega-dark-vertical-open.png",
+        "docs/screenshots/native-button-group-popup-vega-dark-vertical-open.png",
         "docs/screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png",
         "docs/screenshots/native-button-group-input-group-nova-light-horizontal-focus.png",
         "docs/screenshots/browser-button-group-input-group-vega-dark-vertical.png",
@@ -1826,6 +1837,9 @@
       ],
       "native_module": "src/dropdown_menu.rs",
       "semantic_tests": [
+        "tests/button_group_popup.rs",
+        "examples/button_group_popup.rs",
+        "tests/fixtures/button-group-popup-browser.json",
         "tests/dropdown_menu.rs",
         "src/dropdown_menu/model.rs",
         "examples/dropdown_menu/capture.rs",
@@ -1834,6 +1848,8 @@
         "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-popup-vega-dark-vertical-open.png",
+        "docs/screenshots/native-button-group-popup-vega-dark-vertical-open.png",
         "docs/screenshots/browser-dropdown-menu-nova-light-submenu-key.png",
         "docs/screenshots/native-dropdown-menu-nova-light-submenu-key.png",
         "docs/screenshots/browser-dropdown-menu-nova-dark-submenu-key.png",
@@ -2904,6 +2920,9 @@
       ],
       "native_module": "src/popover.rs",
       "semantic_tests": [
+        "tests/button_group_popup.rs",
+        "examples/button_group_popup.rs",
+        "tests/fixtures/button-group-popup-browser.json",
         "tests/popover.rs",
         "src/anchored/tests.rs",
         "src/dialog/model.rs",
@@ -2915,6 +2934,8 @@
         "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-popup-nova-light-horizontal-focus.png",
+        "docs/screenshots/native-button-group-popup-nova-light-horizontal-focus.png",
         "docs/screenshots/native-popovers-nova-light.png",
         "docs/screenshots/browser-popovers-nova-light.png",
         "docs/screenshots/native-popovers-nova-dark.png",

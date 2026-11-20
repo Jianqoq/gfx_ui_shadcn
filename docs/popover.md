@@ -160,3 +160,7 @@ HoverCard recipe has different defaults rather than overwriting Popover's config
 while retaining the trigger's anchor observation and hover registration. Default
 configure keeps the original recipe. See
 [Button styles in popup triggers](button-style.md#button-styles-in-popup-triggers).
+
+ButtonGroup membership passes through PopoverTrigger to the same render action that owns
+the anchor. The trigger's native node declares a dialog popup and exposes the current
+expanded state. See [ButtonGroup integration](parity.md#native-buttongroup-and-connected-parts).

@@ -3,6 +3,7 @@ use super::{AnchorRect, PopoverContext, PopoverHoverOptions};
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonProps, ButtonStyle},
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     dialog::{DialogAction, DialogActionEvents, DialogButton, DialogTrigger},
     native_alias::native_alias,
     theme::Theme,
@@ -79,6 +80,18 @@ fn hit<W: DialogAction, P: Clone + 'static>(
     value.inner.hit_test(out, point, clip)
 }
 native_alias!([<W:DialogAction,P:Clone+'static>] PopoverTrigger<W,P> => DialogTrigger<W,P>,build:build,before:before,hit:hit,after:after);
+impl<W: DialogAction + ButtonGroupMember, P: Clone + 'static> ButtonGroupMember
+    for PopoverTrigger<W, P>
+{
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.inner.set_button_group_item(item);
+    }
+
+    fn manages_group_focus() -> bool {
+        W::manages_group_focus()
+    }
+}
+
 /// Render-action props, payload and source-compatible hover policy belong to one configuration.
 pub struct PopoverTriggerProps<'a, A, P = ()> {
     pub action: A,
