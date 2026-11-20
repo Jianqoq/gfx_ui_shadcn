@@ -25,3 +25,11 @@ dx12 --example pagination`, repeat with `SHADCN_STYLE=vega`, then run `node
 reference/capture-pagination.mjs` and `node reference/compare-pagination.mjs`. `reference/capture.mjs`
 also includes Pagination in its complete browser run. Native windows and browser fixtures use the
 same bundled Inter asset. No React/browser runtime is shipped by the crate.
+
+## Source element identity
+
+PaginationLink, PaginationPrevious and PaginationNext keep the source anchor tag.
+The actual native root still uses Button's visual recipe and publishes pagination-link
+with the caller's live data-active declaration. Reaction rows apply their anchor
+padding case. The Chromium composition test verifies numbered and directional links
+across four palettes.

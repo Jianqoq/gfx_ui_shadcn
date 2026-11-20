@@ -4,7 +4,7 @@ use super::{
     AnchorRect, NavigationMenuContentContext, NavigationMenuContext, NavigationMenuItemContext,
     model::MemberKind,
 };
-use crate::{bindings::Bindings, native_alias::native_alias, theme::Theme};
+use crate::{bindings::Bindings, data, native_alias::native_alias, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Svg, SvgDocument, Text},
@@ -16,7 +16,7 @@ use gfx_ui::{
     prelude::*,
     scene::{event_ctx::EventCtx, scene_ctx::SceneCtx},
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
 pub use skin::{NavigationMenuTriggerStyle, navigation_menu_trigger_style};
 use std::rc::Rc;
@@ -51,10 +51,18 @@ pub struct TriggerView<W: Widget + StyleExt + 'static> {
     #[child]
     #[view_transform]
     icon: Svg,
+    #[default(None)]
+    source_element: Option<data::Provider>,
 }
 
 impl<W: Widget + StyleExt + 'static> TriggerView<W> {
-    fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let source = data::Provider::button(ctx, self.root.as_ref())?;
+        source.bind(
+            ctx,
+            &State::new(data::Attributes::default().with("slot", "navigation-menu-trigger")),
+        )?;
+        self.source_element = Some(source);
         self.root
             .flex_direction(flex_row())
             .align_items(align_center())
@@ -312,11 +320,19 @@ pub struct NavigationMenuLink<W: Widget + StyleExt + 'static = Text> {
     content: bool,
     #[default(false)]
     trigger_style: bool,
+    #[default(None)]
+    source_element: Option<data::Provider>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        let source = data::Provider::link(ctx, self.root.as_ref())?;
+        source.bind(
+            ctx,
+            &State::new(data::Attributes::default().with("slot", "navigation-menu-link")),
+        )?;
+        self.source_element = Some(source);
         self.root.cursor_icon(CursorIcon::Pointer);
         self.root
             .semantic_role(SemanticRole::Link)

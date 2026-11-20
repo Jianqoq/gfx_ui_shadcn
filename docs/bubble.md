@@ -95,6 +95,14 @@ the trigger, chip and removal owner across the five live phases.
 Reproduce with node reference/check-bubble-control-source-tags.mjs --capture and
 cargo test --release --locked --features dx12 --test bubble_control_source_tags.
 
+The navigation trigger contributes a button even when disabled or CSS-hidden. Pagination's
+numbered, previous and next links retain their anchor identity even though they use Button's
+native paint. This fixes 172 tag or padding differences in the failed-first native test.
+A caller-rendered span suppresses the trigger's button declaration without remounting.
+Run node reference/check-bubble-navigation-source-tags.mjs and the Release library test
+navigation_source_tags_match_browser_reaction_padding. The source records 100 comparisons
+across the four palettes, five control parts and five live phases.
+
 ## Nested reaction positioning
 
 The source places BubbleReactions relative to its nearest positioned box.

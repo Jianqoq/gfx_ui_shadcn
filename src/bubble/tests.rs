@@ -1,3 +1,4 @@
+mod navigation_source_tags;
 mod selectors;
 
 use super::*;

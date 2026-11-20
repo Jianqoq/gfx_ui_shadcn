@@ -110,10 +110,15 @@ pub struct PaginationLink {
     pub root: Button,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    source_element: Option<crate::data::Provider>,
 }
 impl PaginationLink {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        // The source styles an anchor using Button. Publish the anchor on that same root.
+        self.source_element = Some(crate::data::Provider::link(ctx, self.root.as_ref())?);
+        Ok(())
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -155,6 +160,20 @@ impl PaginationLink {
                 ButtonVariant::Ghost
             })
         });
+        let declared_active = props.is_active.is_some();
+        let source = active.clone();
+        let attributes = self.bindings.value([source.dependency()], move || {
+            let attributes = crate::data::Attributes::default().with("slot", "pagination-link");
+            if declared_active {
+                attributes.with("active", if source.get_val() { "true" } else { "false" })
+            } else {
+                attributes
+            }
+        });
+        self.source_element
+            .as_ref()
+            .unwrap()
+            .bind(ctx, attributes.as_state())?;
         self.root.root.semantic_current_page(&active);
         Ok(())
     }

@@ -62,6 +62,12 @@ impl Provider {
         Ok(provider)
     }
 
+    pub(crate) fn link(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {
+        let provider = Self::new(ctx, root)?;
+        provider.set_source_element(Some(SourceElement::Link));
+        Ok(provider)
+    }
+
     pub(crate) fn set_source_element(&self, element: Option<SourceElement>) {
         if self.0.source_element.replace(element) != element
             && let Some(index) = self.0.index.upgrade()

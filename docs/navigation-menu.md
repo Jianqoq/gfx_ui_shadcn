@@ -91,3 +91,12 @@ Full browser and native journals are stored losslessly in `raw-journals.zip` to 
 interaction records out of the source diff. Extract it relative to the evidence
 directory to restore the original capture paths. Every member retains its original
 SHA-256; screenshots and summary JSON stay directly readable.
+
+## Source elements
+
+NavigationMenuTrigger publishes its source button and NavigationMenuLink publishes its
+source anchor on the existing native owner. Their data-slot values stay visible to
+ancestor selectors through reconfiguration. A caller can describe a different render tag
+by wrapping the native trigger in DataAttributes. Disabled and CSS-hidden buttons retain
+their tag in the source tree. The Chromium and native BubbleReactions composition test
+covers those states and restores the original tag without replacing the trigger.

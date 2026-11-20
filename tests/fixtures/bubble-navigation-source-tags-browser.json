@@ -1,0 +1,380 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/base/navigation-menu.tsx": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
+    "upstream/base/pagination.tsx": "71bc2c0a87e62898ddb261af9b9f66959dbd806dd231704c4b54c7452fc725c7",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "states": [
+    {
+      "phase": "initial",
+      "parts": [
+        {
+          "id": "trigger",
+          "tag": "button",
+          "slot": "navigation-menu-trigger",
+          "active": null,
+          "button": true,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "nav-link",
+          "tag": "a",
+          "slot": "navigation-menu-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "page",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": "false",
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "previous",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "next",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "disabled",
+      "parts": [
+        {
+          "id": "trigger",
+          "tag": "button",
+          "slot": "navigation-menu-trigger",
+          "active": null,
+          "button": true,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "nav-link",
+          "tag": "a",
+          "slot": "navigation-menu-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "page",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": "true",
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "previous",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "next",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "css-hidden",
+      "parts": [
+        {
+          "id": "trigger",
+          "tag": "button",
+          "slot": "navigation-menu-trigger",
+          "active": null,
+          "button": true,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "nav-link",
+          "tag": "a",
+          "slot": "navigation-menu-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "page",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": "false",
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "previous",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "next",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "custom",
+      "parts": [
+        {
+          "id": "trigger",
+          "tag": "span",
+          "slot": "navigation-menu-trigger",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "nav-link",
+          "tag": "a",
+          "slot": "navigation-menu-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "page",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": "false",
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "previous",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "next",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "restored",
+      "parts": [
+        {
+          "id": "trigger",
+          "tag": "button",
+          "slot": "navigation-menu-trigger",
+          "active": null,
+          "button": true,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "nav-link",
+          "tag": "a",
+          "slot": "navigation-menu-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "page",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": "false",
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "previous",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "next",
+          "tag": "a",
+          "slot": "pagination-link",
+          "active": null,
+          "button": false,
+          "padding": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

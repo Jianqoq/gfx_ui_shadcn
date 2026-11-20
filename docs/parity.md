@@ -382,7 +382,7 @@ component to verified parity.
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
-| bubble | in_progress | src/bubble.rs | 14 | 16 |
+| bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
@@ -413,8 +413,8 @@ component to verified parity.
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
-| navigation-menu | in_progress | src/navigation_menu.rs | 6 | 16 |
-| pagination | in_progress | src/pagination.rs | 1 | 8 |
+| navigation-menu | in_progress | src/navigation_menu.rs | 7 | 16 |
+| pagination | in_progress | src/pagination.rs | 2 | 8 |
 | popover | in_progress | src/popover.rs | 9 | 8 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
