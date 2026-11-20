@@ -255,3 +255,20 @@ retirement, and the source installer verifies the copied component's update path
 The native marker currently uses its own outline. The browser flows wrapped text back
 under its marker, while native text stays beside it. The marker glyph and wrapped fallback
 layout remain open fidelity gates.
+
+### Caller-supplied SVG children
+
+The Media recipe installs the renderer's scoped SVG defaults. Plain SVGs, including
+those wrapped in another native widget, receive 16 px in horizontal layouts, 24 px in
+vertical layouts, and 14 px for extra-small in either orientation. Explicit dimensions
+stay authored and can shrink normally with the media box. Media currentColor and
+pointer transparency reach the same descendants. Changing the live Attachment size or
+orientation invalidates the scoped defaults with the existing renderer registry; stable
+frames reuse the resolved ancestry. The convenience glyph uses the same scope as
+caller-owned glyphs, which fixes the original glyph-only styling at its source.
+
+The [browser comparison](../reference/check-attachment-media-svg.mjs) checks 72 source
+cases across size, orientation, Nova/Vega light/dark, and plain, nested and explicitly
+sized SVGs. The native regression checks the same sizes, hit policy, restored defaults
+on subsequent size changes, and unrelated SVGs outside the Media. The important size
+rule for a direct vertical Spinner still needs differential verification.

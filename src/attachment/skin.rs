@@ -6,7 +6,7 @@ use crate::theme::{Theme, alpha};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Svg},
+    elements::DynChildren,
     layout::StyleExt,
     lib::taffy::{Dimension, Display, FlexWrap, LengthPercentage, LengthPercentageAuto, Position},
     prelude::*,
@@ -280,7 +280,6 @@ pub(super) fn plain(
 pub(super) fn media(
     ctx: &mut BuildContext,
     root: &mut DynChildren,
-    glyph: &mut Svg,
     part: &Part,
     theme: &Theme,
     variant: StateCell<AttachmentMediaVariant>,
@@ -345,27 +344,5 @@ pub(super) fn media(
                 1.
             }
         }));
-    let f = facts.clone();
-    glyph.width(&b.cell([f.dependency()], move || {
-        Dimension::length(if f.get_val().xs {
-            14.
-        } else if f.get_val().vertical {
-            24.
-        } else {
-            16.
-        })
-    }));
-    let f = facts;
-    glyph.height(&b.cell([f.dependency()], move || {
-        Dimension::length(if f.get_val().xs {
-            14.
-        } else if f.get_val().vertical {
-            24.
-        } else {
-            16.
-        })
-    }));
-    glyph.set_pointer_events(gfx_ui::interaction::PointerEvents::None);
-    glyph.semantics_handle().set_excluded(true);
     Ok(())
 }

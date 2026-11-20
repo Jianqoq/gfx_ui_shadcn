@@ -12,7 +12,8 @@ pub use action::{AttachmentAction, AttachmentActionProps};
 use context::{Kind, Part, Scope};
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynChildren, Svg},
+    elements::{DynChildren, Svg, SvgDescendantDefaults, SvgDescendantStyle},
+    interaction::PointerEvents,
     layout::StyleExt,
     macros::component,
     var::{State, StateCell},
@@ -266,10 +267,38 @@ impl AttachmentMedia {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Media)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
         self.glyph.visible(false);
+        self.glyph.semantics_handle().set_excluded(true);
+        ctx.provide_svg_descendant_style(
+            self.root.id(),
+            SvgDescendantStyle {
+                inherit_current_color: true,
+                ..Default::default()
+            },
+        )?;
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().prepare(ctx)
+        let part = self.part.as_ref().unwrap();
+        part.prepare(ctx)?;
+        let facts = part.facts().get_val();
+        let size = if facts.xs {
+            14.
+        } else if facts.vertical {
+            24.
+        } else {
+            16.
+        };
+        // Publish defaults on the media so caller-owned SVGs receive the same rules as the glyph.
+        // The renderer reuses stable rules and preserves explicit child dimensions.
+        ctx.provide_svg_descendant_defaults(
+            self.root.id(),
+            SvgDescendantDefaults {
+                size: Some([size; 2]),
+                pointer_events: Some(PointerEvents::None),
+                ..Default::default()
+            },
+        )?;
+        Ok(())
     }
     pub fn configure(
         &mut self,
@@ -313,8 +342,7 @@ impl AttachmentMedia {
         if let Some(d) = document {
             self.glyph.document(d);
         }
-        self.glyph.inherit_current_color(ctx)?;
-        skin::media(ctx, &mut self.root, &mut self.glyph, part, theme, variant)
+        skin::media(ctx, &mut self.root, part, theme, variant)
     }
 }
 
