@@ -124,7 +124,13 @@
           10,
           255
         ],
-        "replaced": 3
+        "replaced": 3,
+        "restoredIdle": [
+          23,
+          120,
+          53,
+          255
+        ]
       }
     },
     {
@@ -246,7 +252,13 @@
           250,
           255
         ],
-        "replaced": 3
+        "replaced": 3,
+        "restoredIdle": [
+          23,
+          120,
+          53,
+          255
+        ]
       }
     },
     {
@@ -368,7 +380,13 @@
           10,
           255
         ],
-        "replaced": 3
+        "replaced": 3,
+        "restoredIdle": [
+          23,
+          120,
+          53,
+          255
+        ]
       }
     },
     {
@@ -490,7 +508,13 @@
           250,
           255
         ],
-        "replaced": 3
+        "replaced": 3,
+        "restoredIdle": [
+          23,
+          120,
+          53,
+          255
+        ]
       }
     }
   ]

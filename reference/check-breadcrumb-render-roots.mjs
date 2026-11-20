@@ -148,7 +148,12 @@ try {
     const replaced = Number(await page.locator("main").getAttribute("data-replacement-actions"))
     assert.equal(replaced, 3)
     assert.equal(await page.locator("main").getAttribute("data-activations"), activations.join(","))
-    const lifecycle = { stationary, idle: idleDisabled, entered, restored, replaced }
+    await page.mouse.move(226, 102)
+    await waitButtonColor([23, 120, 53, 255])
+    const restoredIdle = (await read())[1].color
+    assert.equal(await button.evaluate(node => getComputedStyle(node).fontSize), "18px")
+    if (capture) await page.screenshot({ path: prefix + "-rebound.png" })
+    const lifecycle = { stationary, idle: idleDisabled, entered, restored, replaced, restoredIdle }
     profiles.push({ style, mode, idle, hover, tones, activations, lifecycle })
     console.log(style, mode, "root metadata, animated hover, precedence and input", JSON.stringify(tones))
   }
