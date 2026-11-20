@@ -617,4 +617,5 @@ fn title_shimmer_runs_one_timeline_only_for_active_attachments_and_motion() {
     });
 }
 
+mod media_spinner;
 mod media_svg;

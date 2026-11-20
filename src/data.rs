@@ -302,16 +302,31 @@ impl Reading {
         ctx: &BuildContext,
         parent: ElementId,
     ) -> gfx_ui::errors::Result<Option<(ElementId, ElementId)>> {
+        let mut edges = None;
+        self.visit_source_children(ctx, parent, |id| {
+            let first = edges.map_or(id, |(first, _)| first);
+            edges = Some((first, id));
+        })?;
+        Ok(edges)
+    }
+
+    /// Visit the source's immediate element children in authored order, including
+    /// children carried by native-only assembly nodes. Never cross a Portal.
+    pub(crate) fn visit_source_children(
+        &self,
+        ctx: &BuildContext,
+        parent: ElementId,
+        mut visit: impl FnMut(ElementId),
+    ) -> gfx_ui::errors::Result<()> {
         let Some(index) = self
             .0
             .upgrade()
             .filter(|index| index.scope == *ctx.tree.scope())
         else {
-            return Ok(None);
+            return Ok(());
         };
         let mut pending = ctx.tree.children(parent)?;
         pending.reverse();
-        let mut edges = None;
         while let Some(id) = pending.pop() {
             if !index.mounted(ctx, id) || index.boundary(id) != source::Boundary::None {
                 continue;
@@ -321,12 +336,12 @@ impl Reading {
                 pending.extend(ctx.tree.node(id)?.child_ids());
                 pending[offset..].reverse();
             } else {
-                let first = edges.map_or(id, |(first, _)| first);
-                edges = Some((first, id));
+                visit(id);
             }
         }
-        Ok(edges)
+        Ok(())
     }
+
     pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
         self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))
     }

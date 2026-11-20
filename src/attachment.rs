@@ -4,6 +4,7 @@ mod action;
 mod context;
 mod group;
 mod image;
+mod media_spinner;
 mod skin;
 mod title;
 mod trigger;
@@ -20,6 +21,7 @@ use gfx_ui::{
 };
 pub use group::AttachmentGroup;
 pub use image::{AttachmentImage, AttachmentImageSource};
+use media_spinner::MediaSpinnerSizing;
 pub use title::AttachmentTitle;
 pub use trigger::{AttachmentTrigger, AttachmentTriggerProps};
 
@@ -261,11 +263,14 @@ pub struct AttachmentMedia {
     part: Option<Part>,
     #[default(None)]
     data: Option<data::Provider>,
+    #[default(None)]
+    spinner_sizing: Option<MediaSpinnerSizing>,
 }
 impl AttachmentMedia {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Media)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+        self.spinner_sizing = Some(MediaSpinnerSizing::new(ctx, self.root.as_ref()));
         self.glyph.visible(false);
         self.glyph.semantics_handle().set_excluded(true);
         ctx.provide_svg_descendant_style(
@@ -281,6 +286,10 @@ impl AttachmentMedia {
         let part = self.part.as_ref().unwrap();
         part.prepare(ctx)?;
         let facts = part.facts().get_val();
+        self.spinner_sizing
+            .as_mut()
+            .unwrap()
+            .prepare(ctx, self.root.id(), facts.vertical)?;
         let size = if facts.xs {
             14.
         } else if facts.vertical {
