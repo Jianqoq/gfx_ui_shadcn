@@ -11,7 +11,7 @@ use gfx_ui::{
     lib::taffy::{Dimension, Display, FlexWrap, LengthPercentage, LengthPercentageAuto, Position},
     prelude::*,
     props::{BorderRadius, BorderStyle, BorderWidths},
-    text::{TextEllipsize, TextStyle, TextWeight, TextWrap},
+    text::{TextEllipsize, TextLineHeight, TextStyle, TextWeight, TextWrap},
     var::StateCell,
 };
 pub(super) fn root(
@@ -149,7 +149,11 @@ pub(super) fn root(
             let small = z.get_val() != AttachmentSize::Default;
             TextStyle {
                 font_size: Some(if small { 12. } else { 14. }),
-                line_height: Some((if small { 16. } else { 20. }).into()),
+                line_height: Some(TextLineHeight::Multiple(if small {
+                    16. / 12.
+                } else {
+                    20. / 14.
+                })),
                 color: Some(Brush::Solid(t.get_val().card_foreground)),
                 ..Default::default()
             }
@@ -198,13 +202,12 @@ pub(super) fn plain(
                 LengthPercentage::length(if f.get_val().vertical { 4. } else { 0. })
             });
             root.pad_left(&horizontal).pad_right(&horizontal);
-            let f = facts;
             ctx.provide_default_text_style(
                 root.id(),
-                b.value([f.dependency()], move || TextStyle {
-                    line_height: Some((f.get_val().font_size * 1.25).into()),
+                TextStyle {
+                    line_height: Some(TextLineHeight::Multiple(1.25)),
                     ..Default::default()
-                }),
+                },
             )?;
         }
         Kind::Title | Kind::Description => {
@@ -220,7 +223,8 @@ pub(super) fn plain(
                 b.value([t.dependency(), f.dependency()], move || TextStyle {
                     weight: (kind == Kind::Title).then_some(TextWeight::MEDIUM),
                     font_size: (kind == Kind::Description).then_some(12.),
-                    line_height: (kind == Kind::Description).then_some(16.0.into()),
+                    line_height: (kind == Kind::Description)
+                        .then_some(TextLineHeight::Multiple(16. / 12.)),
                     wrap: Some(TextWrap::None),
                     ellipsize: Some(TextEllipsize::End(std::num::NonZeroUsize::new(1).unwrap())),
                     color: if kind == Kind::Description {

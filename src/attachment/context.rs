@@ -18,9 +18,8 @@ pub(super) enum Kind {
     Trigger,
     Group,
 }
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Facts {
-    pub font_size: f32,
     pub content: bool,
     pub media: bool,
     pub small: bool,
@@ -33,28 +32,8 @@ pub(super) struct Facts {
     pub cover_image: bool,
     pub control: bool,
 }
-impl Default for Facts {
-    fn default() -> Self {
-        Self {
-            // Source leading-tight is relative to a valid inherited font even before the first index pass.
-            font_size: 14.,
-            content: false,
-            media: false,
-            small: false,
-            xs: false,
-            vertical: false,
-            error: false,
-            idle: false,
-            opaque: false,
-            shimmer: false,
-            cover_image: false,
-            control: false,
-        }
-    }
-}
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum Scope {
-    Size(super::AttachmentSize),
     Media(super::AttachmentMediaVariant),
 }
 
@@ -73,24 +52,10 @@ impl PartFamily for Family {
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut result = HashMap::with_capacity(live.len());
         for (&id, e) in live {
-            let mut f = Facts {
-                font_size: 14.,
-                ..Default::default()
-            };
-            let mut font_set = false;
+            let mut f = Facts::default();
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
                 let a = ancestor.id();
                 if live.get(&a).is_some_and(|p| p.kind == Kind::Root) {
-                    if !font_set
-                        && let Some(Scope::Size(size)) = live.get(&a).and_then(|p| p.scope.get())
-                    {
-                        f.font_size = if size == super::AttachmentSize::Default {
-                            14.
-                        } else {
-                            12.
-                        };
-                        font_set = true;
-                    }
                     // Named CSS groups match every ancestor; a nested default does not reset them.
                     f.small |= data.matches(ctx, a, "size", "sm");
                     f.xs |= data.matches(ctx, a, "size", "xs");

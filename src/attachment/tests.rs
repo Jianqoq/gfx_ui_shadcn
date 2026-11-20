@@ -713,3 +713,47 @@ fn group_projects_flex_none_on_live_direct_slots_and_restores_the_authored_value
         assert_eq!(c.tree.children(s.group.inner.content.id()).unwrap(), ids);
     });
 }
+
+#[test]
+fn attachment_title_and_description_recompute_unitless_lines_for_authored_font_sizes() {
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        let size = StateCell::new(AttachmentSize::Default);
+        setup(
+            &mut s,
+            c,
+            AttachmentProps {
+                size_source: Some(&size),
+                ..Default::default()
+            },
+        );
+        let ids = (s.name.id(), s.details.id());
+        let read = |text: &Text| {
+            text.with_prepared_layout(|layout| layout.runs().next().unwrap().line_height)
+                .unwrap()
+        };
+        crate::test_frames::idle(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!([read(&s.name), read(&s.details)], [17.5, 16.]);
+
+        let font = StateCell::new(20.);
+        let hint_font = StateCell::new(15.);
+        s.name.font_size(&font);
+        s.details.font_size(&hint_font);
+        for (style, title_font, description_font) in [
+            (AttachmentSize::Default, 20., 15.),
+            (AttachmentSize::Sm, 24., 21.),
+            (AttachmentSize::Xs, 16., 18.),
+        ] {
+            size.set(style);
+            font.set(title_font);
+            hint_font.set(description_font);
+            crate::test_frames::idle(s.as_mut(), c, (400., 350.)).unwrap();
+            assert!(
+                (read(&s.name) - title_font * 1.25).abs() < 0.0001,
+                "title line height should follow the authored font on {style:?}"
+            );
+            assert!((read(&s.details) - description_font * (16. / 12.)).abs() < 0.0001);
+            assert_eq!((s.name.id(), s.details.id()), ids);
+        }
+    });
+}

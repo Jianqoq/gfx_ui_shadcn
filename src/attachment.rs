@@ -212,11 +212,6 @@ impl Attachment {
         part.bindings.watch(&orientation, move |_| {
             publish();
         });
-        let root_size = size.clone();
-        let scope = part.bindings.cell([size.dependency()], move || {
-            Scope::Size(root_size.get_val())
-        });
-        part.bind_scope_source(scope.as_state());
         skin::root(
             ctx,
             &mut self.root,

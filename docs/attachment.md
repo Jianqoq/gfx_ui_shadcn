@@ -328,3 +328,15 @@ rule. A slot change restores the latest authored flex values on the same child.
 The renderer reuses its owner-scoped layout declarations and reconciles them when a
 target moves or retires. Unchanged source data does not reapply the projection.
 [Browser reference](../reference/check-attachment-group-flex.mjs)
+
+### Inherited line heights
+
+Content publishes the source's unitless leading-tight ratio of 1.25. The root's
+text-sm/text-xs style and Description likewise keep their unitless ratios. Native
+Text resolves these against the final authored font size. This fixes the fixed
+pixel line height at the styling source and preserves the mounted label when the
+size or override changes. No additional layout listener or media scan is needed.
+
+The native regression changes the Title and Description font sizes in all three size recipes.
+The [browser reference](../reference/check-attachment-line-height.mjs) also changes the font
+on the root and checks inheritance through Content.
