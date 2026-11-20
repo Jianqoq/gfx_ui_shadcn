@@ -14,7 +14,7 @@ use gfx_ui::{
     elements::{Rect, Svg, Text, TextSelectionBox},
     input::CursorIcon,
     layout::StyleExt,
-    lib::peniko::kurbo::Affine,
+    lib::{peniko::kurbo::Affine, taffy},
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
@@ -358,6 +358,34 @@ impl TextControl {
             .width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column());
+        if mode == Mode::SingleLine && !unstyled && !command_input {
+            // The first track gives the scrolling editor its intrinsic contribution. The
+            // content spans both tracks so actual space can shrink or expand independently.
+            let size = font.clone();
+            self.viewport
+                .display(grid())
+                .contain_inline_size(true)
+                .grid_template_columns(self.bindings.value([size.dependency()], move || {
+                    let intrinsic = super::intrinsic::inline_size(size.get_val());
+                    vec![
+                        taffy::GridTemplateComponent::Single(taffy::TrackSizingFunction {
+                            min: taffy::MinTrackSizingFunction::length(0.0),
+                            max: taffy::MaxTrackSizingFunction::length(intrinsic),
+                        }),
+                        taffy::style_helpers::fr(1.0),
+                    ]
+                }));
+            self.content.grid_column(taffy::Line {
+                start: taffy::style_helpers::line(1),
+                end: taffy::style_helpers::line(-1),
+            });
+        } else {
+            self.viewport
+                .display(taffy::Display::Flex)
+                .contain_inline_size(false)
+                .grid_template_columns(vec![]);
+            self.content.grid_column(taffy::Line::default());
+        }
         self.text
             .text(mode.source(&state.value.get_ref()))
             .obscured(&state.obscured)

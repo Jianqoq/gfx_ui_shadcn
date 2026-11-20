@@ -289,11 +289,10 @@ change. The existing editor owns focus and the addon forwards pointer focus to t
 The editor's focus-visible state supplies the InputGroup ring. The direct-slot foreground
 rule only raises a member when that member itself receives visible keyboard focus.
 
-The joined-control browser fixture covers 40 groups across the eight Nova/Vega, light/dark
-and horizontal/vertical profiles. It includes the subgroup in leading, middle, trailing and
-single positions, along with fixed and automatic parent widths. Border checks use the
-actual native layout elements. The fixed-width release cases compare the outer group member
-and its original editor and addon.
+The browser fixture compares five group positions across Nova and Vega, both color modes,
+both orientations, and viewport widths of 320px, 520px and 920px. The release comparison
+reads the actual slot border, editor bounds and addon bounds. The native example resizes the
+same window across the text breakpoint and back, then edits the value in place.
 
 Chromium selects the existing single-line value on both forward and reverse Tab. The earlier
 native focus handler discarded the immutable focus origin,
@@ -303,20 +302,34 @@ caret, multiline controls keep their existing selection, and OTP retains its own
 policy. The real-window test covers both Tab directions, replacing the selected value, and
 adding text after pointer focus through an addon.
 
-The remaining automatic-width gap is the single-line editor's intrinsic inline measure.
-The browser's unbounded editor measures 240px at the 520px viewport, even when its value
-changes. Explicit size values of 1, 10, 20 and 30 yield 69px, 150px, 240px and 330px,
-respectively. Native automatic sizing currently measures the retained editor subtree,
-including its text width. Resolving the gap requires an intrinsic width derived from the
-default text control measure, as specified by the
-[HTML input rendering rules](https://html.spec.whatwg.org/multipage/rendering.html#the-input-element-as-a-text-entry-widget).
-The browser oracle retains both automatic-width cases for that work.
+## Single-line natural width
 
-Eight real-window runs validate 56 outer boxes at definite parent widths within 0.07px.
-Forward and reverse Tab select the single-line value, typing replaces it, and pointer
-focus through the addon preserves the caret. The Nova captures show native and browser
-selection colors each using their own palette. The two unbounded rows show the remaining
-intrinsic-width gap.
+The original native automatic-width editor sized itself from the retained text subtree.
+For the same value, its width was 54.58px where the browser measured 240px. A text entry
+widget has a default size of 20 columns, so the editor now contributes its own intrinsic
+content width. The font's lowercase x advance and full horizontal extent reproduce the
+measurement used by Chrome on Windows for the bundled Inter face. Both metrics are read once
+from OpenType and converted at the responsive font size.
+
+The existing editor viewport uses an inline-size-contained grid. Its first track supplies
+the preferred content width and its second track fills free space. The editable content spans
+the complete viewport. The outer layout continues to supply padding, borders and the used
+width. Projections and multiline controls follow their original measure policy.
+
+An unbounded editor with an inline-end addon measures 240px at a 520px viewport and 215px
+at 920px. Adding text beyond the visible width preserves the preferred width and uses the
+editor's horizontal scrolling. The [HTML rendering rules](https://html.spec.whatwg.org/multipage/rendering.html#the-input-element-as-a-text-entry-widget)
+specify the widget's independent intrinsic width.
+
+### Known upstream fit-content case
+
+At a 320px window width, a horizontal automatic-width ButtonGroup with two buttons and a
+single input group has 280px of space. Chrome shrinks the group to fit. Taffy 0.15.1 uses
+the maximum-content width in this configuration. An equivalent three-child flex row with
+an empty grid supplying the preferred contribution gives 280px in the browser and 382px
+in raw Taffy. The source oracle keeps this case and the focused raw-Taffy regression keeps
+the strict 280px assertion. The normal native comparison excludes this one configuration
+pending an upstream fix.
 
 - [Browser Nova keyboard focus](screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png)
   and [native Nova keyboard focus](screenshots/native-button-group-input-group-nova-light-horizontal-focus.png).

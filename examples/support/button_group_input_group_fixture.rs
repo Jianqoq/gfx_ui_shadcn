@@ -1,6 +1,8 @@
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonVariant},
-    button_group::{ButtonGroup, ButtonGroupHandle, ButtonGroupProps, ButtonGroupState},
+    button_group::{
+        ButtonGroup, ButtonGroupHandle, ButtonGroupProps, ButtonGroupState, Orientation,
+    },
     gfx_ui::{
         build::Widget,
         elements::{DynChildId, Rect, Text},
@@ -15,6 +17,15 @@ use gfx_ui_shadcn::{
     },
     theme::Theme,
 };
+
+/// Taffy 0.15.1 overflows the available width for this fit-content flex row.
+pub fn has_narrow_fit_content_difference(
+    viewport: f32,
+    orientation: Orientation,
+    row: &str,
+) -> bool {
+    viewport == 320. && orientation == Orientation::Horizontal && row == "intrinsic"
+}
 
 #[component(hierarchy:root {first middle last single intrinsic})]
 pub struct Scene {

@@ -1078,6 +1078,7 @@ dependencies = [
  "ryu-js",
  "serde_json",
  "sha2 0.10.9",
+ "skrifa 0.44.0",
  "sys-locale",
  "unicode-properties",
  "unicode-segmentation",

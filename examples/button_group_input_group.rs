@@ -72,28 +72,22 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
         .find(|p| p["style"] == style && p["mode"] == mode && p["orientation"] == orientation)
         .ok_or_else(|| anyhow::anyhow!("Missing source profile {variant}"))?;
     ui.wait_for_id("middle-input").visible().await?;
-    for group in &profile["groups"].as_array().unwrap()[..3] {
-        let name = group["name"].as_str().unwrap();
-        let origin = ui.find_by_id(name).await?.snapshot().await?.bounds;
-        for member in group["members"].as_array().unwrap() {
-            let id = format!("{name}-{}", member["name"].as_str().unwrap());
-            let bounds = ui.find_by_id(&id).await?.snapshot().await?.bounds;
-            let actual = [
-                bounds.x - origin.x,
-                bounds.y - origin.y,
-                bounds.width,
-                bounds.height,
-            ];
-            let expected: [f32; 4] = serde_json::from_value(member["bounds"].clone())?;
-            anyhow::ensure!(
-                actual
-                    .into_iter()
-                    .zip(expected)
-                    .all(|(a, b)| (a - b).abs() <= 0.07),
-                "{variant} {id}: {actual:?}, expected {expected:?}"
-            );
-        }
+    compare(ui, &variant, orientation.as_str(), 520., &profile["groups"]).await?;
+    for viewport in profile["responsive"].as_array().unwrap() {
+        let width = viewport["width"].as_u64().unwrap() as u32;
+        ui.resize_logical(width, 640).await?;
+        compare(
+            ui,
+            &variant,
+            orientation.as_str(),
+            width as f32,
+            &viewport["groups"],
+        )
+        .await?;
     }
+    ui.resize_logical(520, 640).await?;
+    compare(ui, &variant, orientation.as_str(), 520., &profile["groups"]).await?;
+
     std::fs::create_dir_all("artifacts")?;
     ui.screenshot_full().await?.save(format!(
         "artifacts/native-button-group-input-group-{variant}.png"
@@ -126,9 +120,65 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("middle-input").focused(true).await?;
     ui.type_text(" USD").await?;
     ui.wait_for_id("middle-input").value("Wire USD").await?;
-    println!("{variant}: seven joined boxes, native editing, Tab order and addon focus match");
+    let single = ui.find_by_id("single-input").await?;
+    let initial = single.snapshot().await?.bounds;
+    single.click().await?;
+    ui.press_key(Key::Named(NamedKey::End)).await?;
+    let suffix = " held in this account, with a long value that would otherwise expand the input";
+    ui.type_text(suffix).await?;
+    ui.wait_for_id("single-input")
+        .value(format!("Cash{suffix}"))
+        .await?;
+    let edited = single.snapshot().await?.bounds;
+    anyhow::ensure!(
+        initial == edited,
+        "{variant}: editing resized the intrinsic input"
+    );
+    println!(
+        "{variant}: fixed and natural widths, native editing, Tab order and addon focus match"
+    );
     Ok(())
 }
+async fn compare(
+    ui: &UiAutomation,
+    variant: &str,
+    orientation: &str,
+    viewport: f32,
+    groups: &Value,
+) -> anyhow::Result<()> {
+    let orientation = if orientation == "vertical" {
+        Orientation::Vertical
+    } else {
+        Orientation::Horizontal
+    };
+    for group in groups.as_array().unwrap() {
+        let name = group["name"].as_str().unwrap();
+        if fixture::has_narrow_fit_content_difference(viewport, orientation, name) {
+            continue;
+        }
+        let origin = ui.find_by_id(name).await?.snapshot().await?.bounds;
+        for member in group["members"].as_array().unwrap() {
+            let id = format!("{name}-{}", member["name"].as_str().unwrap());
+            let bounds = ui.find_by_id(&id).await?.snapshot().await?.bounds;
+            let actual = [
+                bounds.x - origin.x,
+                bounds.y - origin.y,
+                bounds.width,
+                bounds.height,
+            ];
+            let expected: [f32; 4] = serde_json::from_value(member["bounds"].clone())?;
+            anyhow::ensure!(
+                actual
+                    .into_iter()
+                    .zip(expected)
+                    .all(|(a, b)| (a - b).abs() <= 0.07),
+                "{variant} {viewport}px {id}: {actual:?}, expected {expected:?}"
+            );
+        }
+    }
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Native ButtonGroup InputGroup composition".into(),

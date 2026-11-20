@@ -108,6 +108,7 @@ impl Mode {
 
 mod form;
 mod history;
+mod intrinsic;
 mod model;
 pub(crate) use model::{EditPolicy, Editor, Insertion};
 mod events;
