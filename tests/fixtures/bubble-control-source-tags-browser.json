@@ -1,0 +1,144 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "themes": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "states": [
+    {
+      "phase": "initial",
+      "select": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chip": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "disabled",
+      "select": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chip": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "css-hidden",
+      "select": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chip": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "custom",
+      "select": {
+        "tag": "span",
+        "matches": false,
+        "padding": [
+          6,
+          2,
+          6,
+          2
+        ]
+      },
+      "chip": {
+        "tag": null,
+        "matches": false,
+        "padding": [
+          6,
+          2,
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "phase": "restored",
+      "select": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chip": {
+        "tag": "button",
+        "matches": true,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

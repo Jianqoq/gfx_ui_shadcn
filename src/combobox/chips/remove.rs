@@ -2,6 +2,7 @@
 use super::context::{ComboboxChipsContext, Entry};
 use crate::{
     bindings::Bindings,
+    data::{Attributes, Presence, Provider},
     interaction::Control,
     style::{Size, Variant, button_colors},
     theme::Theme,
@@ -35,12 +36,17 @@ pub struct RemoveButton {
     #[default(None)]
     inherited: Option<crate::fieldset::Reading>,
     #[default(None)]
-    data: Option<crate::data::Provider>,
+    data: Option<Provider>,
+    #[default(None)]
+    _presence: Option<Presence>,
+    #[default(StateCell::new(false))]
+    present: StateCell<bool>,
 }
 impl RemoveButton {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.inherited = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
-        self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
+        self.data = Some(Provider::button(ctx, self.root.as_ref())?);
+        self._presence = Some(Presence::new(ctx, self.root.as_ref(), &self.present)?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -55,6 +61,7 @@ impl RemoveButton {
         theme: &Theme,
         context: &ComboboxChipsContext<T>,
         entry: &Rc<Entry>,
+        present: bool,
     ) -> gfx_ui::errors::Result<()> {
         self.inherited.as_ref().unwrap().validate(ctx)?;
         let model = context.root()?.model()?;
@@ -64,7 +71,7 @@ impl RemoveButton {
         self.bindings.clear();
         self.data.as_ref().unwrap().bind(
             ctx,
-            &State::new(crate::data::Attributes::default().with("slot", "combobox-chip-remove")),
+            &State::new(Attributes::default().with("slot", "combobox-chip-remove")),
         )?;
         let disabled = self.disabled();
         self.control
@@ -206,6 +213,15 @@ impl RemoveButton {
         // A real disabled fieldset disables a native button. Root disabled/read-only only
         // publishes ARIA disability (Base's focusableWhenDisabled), preserving its CSS opacity.
         self.root.interaction_handle().set_focus_target(true);
+        // showRemove=false removes the source element. Retain its native owner but
+        // suppress its source identity so CSS-like visibility stays independent.
+        self.present.set_if_changed(present);
+        self.display(if present {
+            flex()
+        } else {
+            gfx_ui::lib::taffy::Display::None
+        });
+        self.root.semantics_handle().set_excluded(!present);
         Ok(())
     }
 }

@@ -200,7 +200,11 @@ These 168 states and 512 boxes are scoped evidence, not full multiple-chip or mo
 `ComboboxChips` aliases its real wrapping native container. `ComboboxChip<T, W>` accepts
 ordinary native content; the default Text content has `configure_collection_item` for
 retained `ComboboxValue::render` fragments. Chips expose their removal button for authored
-attributes. An Input must be an unrelated dynamic suffix when sharing the fragment's host:
+attributes. Its source button is conditionally present when showRemove is true, including
+when an ancestor is hidden by CSS. Changing showRemove reuses the native owner and updates
+structural selectors through the shared presence index. See the
+[Bubble reaction composition](bubble.md#real-buttons-in-the-reaction-row) regression.
+An Input must be an unrelated dynamic suffix when sharing the fragment's host:
 static authored children precede the dynamic range, while Value owns the leading dynamic rows.
 No extra Value/Collection/Chips wrapper is introduced to force fixture geometry.
 

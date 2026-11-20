@@ -78,6 +78,23 @@ documented below. Mixed-script shaping and additional display scales remain sepa
 To reproduce, run node reference/check-bubble-inline-direction.mjs --capture and
 cargo test --release --locked --features dx12 --test bubble_inline_direction.
 
+## Real buttons in the reaction row
+
+Reactions use the source element to match :has(button), independently of accessibility
+role, disabled state and CSS visibility. Select's ordinary trigger remains a button
+with a combobox role. A span trigger contributes no button. The Combobox chip removal
+control contributes a button only while showRemove includes it in the source tree.
+Earlier native controls omitted these declarations, leaving both kinds of reaction row
+at 6 px horizontal and 2 px vertical padding. The shared element and presence providers
+make the existing source selector apply to both controls while keeping their owners.
+
+The pinned browser report covers ten Select and Combobox combinations in each of the
+four Nova/Vega color profiles. The native test compares all four insets and retains
+the trigger, chip and removal owner across the five live phases.
+
+Reproduce with node reference/check-bubble-control-source-tags.mjs --capture and
+cargo test --release --locked --features dx12 --test bubble_control_source_tags.
+
 ## Reaction stacking
 
 The source places reactions at stacking level 10. The native reaction root uses that level for

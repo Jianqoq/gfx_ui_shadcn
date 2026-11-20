@@ -1,6 +1,12 @@
 //! Open on primary press; owner-delivered release can select a dragged-to popup item.
 use super::{SelectContext, SelectTriggerStyle};
-use crate::{bindings::Bindings, interaction::Control, owner::Owner, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data::{Provider, SourceElement},
+    interaction::Control,
+    owner::Owner,
+    theme::Theme,
+};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Rect, Svg},
@@ -62,6 +68,7 @@ pub struct SelectTrigger<
     inner: Box<Surface<W>>,
     owner: Owner,
     fieldset: crate::fieldset::Reading,
+    data: Provider,
     bindings: Bindings,
     control: Control,
     context: Option<SelectContext<T>>,
@@ -79,12 +86,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Trigger")?;
         let fieldset = crate::fieldset::Reading::new(ctx, inner.root.as_ref())?;
+        let data = Provider::button(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             owner,
             fieldset,
+            data,
             bindings,
             control: Control::default(),
             context: None,
@@ -355,6 +364,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 style,
             },
         )?;
+        // Select has a combobox role even when its source element is a button.
+        // Structural selectors must use the authored element independently of that role.
+        self.data.set_source_element(Some(if props.native_button {
+            SourceElement::Button
+        } else {
+            SourceElement::Other
+        }));
         self.context = Some(context.clone());
         Ok(())
     }

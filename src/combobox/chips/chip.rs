@@ -161,16 +161,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxChi
                     ..Default::default()
                 }),
         )?;
-        self.remove.configure(ctx, theme, context, &entry)?;
-        self.remove.display(if props.show_remove {
-            flex()
-        } else {
-            gfx_ui::lib::taffy::Display::None
-        });
         self.remove
-            .root
-            .semantics_handle()
-            .set_excluded(!props.show_remove);
+            .configure(ctx, theme, context, &entry, props.show_remove)?;
         let disabled = self.remove.disabled();
         self.root
             .opacity(&self.bindings.cell([disabled.dependency()], move || {

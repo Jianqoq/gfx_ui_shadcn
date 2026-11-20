@@ -451,6 +451,13 @@ Clippy, plus 160 complete real native interaction sequences and four focused ras
 The HTML entry-list and constraint rules are specified in the
 [HTML Standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list).
 
+## Source element in compound layouts
+
+The default SelectTrigger publishes a button for source selectors while retaining its
+combobox accessibility role. The custom nonnative trigger publishes a different
+element. Disabled and CSS-hidden triggers retain their actual source type. See the
+[Bubble reaction composition](bubble.md#real-buttons-in-the-reaction-row) regression.
+
 ## Remaining required gates
 
 - Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during

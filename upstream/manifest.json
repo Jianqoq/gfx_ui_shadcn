@@ -478,7 +478,8 @@
         "examples/bubble_content_actions.rs",
         "tests/bubble_wrapping.rs",
         "src/bubble/tests/selectors.rs",
-        "tests/bubble_inline_direction.rs"
+        "tests/bubble_inline_direction.rs",
+        "tests/bubble_control_source_tags.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",
@@ -1219,7 +1220,8 @@
         "src/combobox/model/query.rs",
         "src/data/tests.rs",
         "src/input_group_context/tests.rs",
-        "tests/portal_css_boundaries.rs"
+        "tests/portal_css_boundaries.rs",
+        "tests/bubble_control_source_tags.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-combobox-nova-light-selected.png",
@@ -3447,7 +3449,8 @@
         "tests/select/semantics.rs",
         "src/select/form.rs",
         "tests/select/form.rs",
-        "tests/portal_css_boundaries.rs"
+        "tests/portal_css_boundaries.rs",
+        "tests/bubble_control_source_tags.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",

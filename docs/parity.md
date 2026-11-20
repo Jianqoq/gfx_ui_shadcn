@@ -382,7 +382,7 @@ component to verified parity.
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
-| bubble | in_progress | src/bubble.rs | 10 | 16 |
+| bubble | in_progress | src/bubble.rs | 11 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
@@ -392,7 +392,7 @@ component to verified parity.
 | checkbox | in_progress | src/checkbox.rs | 7 | 33 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
-| combobox | in_progress | src/combobox.rs | 18 | 72 |
+| combobox | in_progress | src/combobox.rs | 19 | 72 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 11 | 21 |
@@ -421,7 +421,7 @@ component to verified parity.
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
-| select | in_progress | src/select.rs | 23 | 188 |
+| select | in_progress | src/select.rs | 24 | 188 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
@@ -1036,7 +1036,8 @@ Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](
 
 Native Bubble parts and independent source evidence: [Bubble](bubble.md). The inline-direction
 oracle covers live logical alignment, physical reaction insets and nested direction scopes in
-Nova and Vega with both color modes.
+Nova and Vega with both color modes. Select triggers and Combobox chip removal compose with
+Bubble reactions through source tag and presence declarations, with 40 browser cases.
 
 
 ## Native Tooltip content and shared anchored placement
