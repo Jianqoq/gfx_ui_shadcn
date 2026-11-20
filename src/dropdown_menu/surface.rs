@@ -160,7 +160,7 @@ pub struct DropdownMenuContent<C: Widget + StyleExt + 'static = DynChildren> {
     boundary: crate::portal_boundary::Boundary,
     scroll: Rc<Scroll>,
     max_height: StateCell<LengthPercentageAuto>,
-    available_height: StateCell<Option<f32>>,
+    available_space: StateCell<Option<(f32, f32)>>,
     fit: Option<Fit>,
     last_focused: Option<ElementId>,
     config: Option<SurfaceConfig>,
@@ -175,7 +175,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
         let mut layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
-        let available_height = layout.track_available_height();
+        let available_space = layout.track_available_space();
         let scroll = Rc::new(Scroll::default());
         let max_height = StateCell::new(LengthPercentageAuto::auto());
         inner
@@ -236,7 +236,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             boundary,
             scroll,
             max_height,
-            available_height,
+            available_space,
             fit: None,
             last_focused: None,
             config: None,
@@ -277,7 +277,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             // author callbacks. A second solve from natural height would supply a size
             // the positioner never published once the scrollport had been capped.
             self.fit = None;
-            if let Some(available) = self.available_height.get_val() {
+            if let Some((_, available)) = self.available_space.get_val() {
                 let cap = LengthPercentageAuto::length(available);
                 if self.max_height.get_val() != cap {
                     self.layout.continue_after_sizing();

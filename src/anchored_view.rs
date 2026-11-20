@@ -44,9 +44,14 @@ impl<'a> AnchoredContentProps<'a> {
     }
 }
 
-struct MenuSizing {
-    available_height: StateCell<Option<f32>>,
+struct PopupSizing {
+    available: StateCell<Option<(f32, f32)>>,
     resume: Cell<bool>,
+}
+
+struct LazySide {
+    open: StateCell<bool>,
+    next: Cell<Option<Side>>,
 }
 
 #[derive(PartialEq)]
@@ -56,7 +61,8 @@ struct SizingInputs {
     position: Position,
     direction: Direction,
     flow: Direction,
-    offset_revision: u64,
+    offset_revision: Option<u64>,
+    preferred_side: Option<Side>,
 }
 
 pub(crate) struct AnchoredLayout {
@@ -71,7 +77,8 @@ pub(crate) struct AnchoredLayout {
     matrix: StateCell<Affine>,
     scale: StateCell<f32>,
     pub arrow: StateCell<Option<f64>>,
-    sizing: Option<Rc<MenuSizing>>,
+    sizing: Option<Rc<PopupSizing>>,
+    lazy_side: Option<Rc<LazySide>>,
     pub bounds: StateCell<Option<AnchorRect>>,
 }
 impl AnchoredLayout {
@@ -99,22 +106,44 @@ impl AnchoredLayout {
             scale: StateCell::new(ctx.scale_factor()),
             arrow: StateCell::new(None),
             sizing: None,
+            lazy_side: None,
             bounds: StateCell::new(None),
         })
     }
     pub fn set_collision(&mut self, collision: Collision) {
         self.collision = collision;
     }
-    pub fn track_available_height(&mut self) -> StateCell<Option<f32>> {
+    pub fn track_available_space(&mut self) -> StateCell<Option<(f32, f32)>> {
         self.sizing
             .get_or_insert_with(|| {
-                Rc::new(MenuSizing {
-                    available_height: StateCell::new(None),
+                Rc::new(PopupSizing {
+                    available: StateCell::new(None),
                     resume: Cell::new(false),
                 })
             })
-            .available_height
+            .available
             .clone()
+    }
+
+    pub fn enable_lazy_flip(&mut self, open: &StateCell<bool>) {
+        let next = self
+            .lazy_side
+            .as_ref()
+            .filter(|old| open.get_val() && Rc::ptr_eq(&old.open.get(), &open.get()))
+            .and_then(|old| old.next.get());
+        self.lazy_side = Some(Rc::new(LazySide {
+            open: open.clone(),
+            next: Cell::new(next),
+        }));
+    }
+
+    pub fn remember_side_after_layout(&self) {
+        if let Some(lazy) = &self.lazy_side
+            && lazy.open.get_val()
+            && let Some(placement) = self.accepted.get_val()
+        {
+            lazy.next.set(Some(placement.side));
+        }
     }
 
     pub fn continue_after_sizing(&self) {
@@ -222,6 +251,8 @@ impl AnchoredLayout {
         let offsets = props.offsets.cloned();
         let offset_dependency = offsets.as_ref().map(State::dependency);
         let sizing = self.sizing.clone();
+        let lazy_side = self.lazy_side.clone();
+        let open_dependency = lazy_side.as_ref().map(|lazy| lazy.open.dependency());
         let trace = Cell::new(None::<(SizingInputs, FlipTrace)>);
         let reading = b.cell(
             [
@@ -233,9 +264,14 @@ impl AnchoredLayout {
                 flow.dependency(),
             ]
             .into_iter()
-            .chain(offset_dependency),
+            .chain(offset_dependency)
+            .chain(open_dependency),
             move || {
-                let Some(anchor) = a.get_val() else {
+                let open = lazy_side.as_ref().is_none_or(|lazy| lazy.open.get_val());
+                if !open && let Some(lazy) = &lazy_side {
+                    lazy.next.set(None);
+                }
+                let Some(anchor) = a.get_val().filter(|_| open) else {
                     trace.set(None);
                     if let Some(sizing) = &sizing {
                         sizing.resume.set(false);
@@ -268,15 +304,17 @@ impl AnchoredLayout {
                     },
                     collision,
                     offsets: callbacks.as_ref().map(|(_, value)| value),
+                    preferred_side: lazy_side.as_ref().and_then(|lazy| lazy.next.get()),
                 };
-                if let (Some(sizing), Some((revision, _))) = (&sizing, callbacks.as_ref()) {
+                if let Some(sizing) = &sizing {
                     let key = SizingInputs {
                         anchor,
                         viewport: input.viewport,
                         position: input.position,
                         direction: input.direction,
                         flow: input.flow,
-                        offset_revision: *revision,
+                        offset_revision: callbacks.as_ref().map(|(revision, _)| *revision),
+                        preferred_side: input.preferred_side,
                     };
                     let resume = sizing.resume.replace(false);
                     let mut flip = trace
@@ -288,10 +326,6 @@ impl AnchoredLayout {
                         trace.set(Some((key, flip)));
                     }
                     return result.map(Some);
-                }
-                trace.set(None);
-                if let Some(sizing) = &sizing {
-                    sizing.resume.set(false);
                 }
                 input.resolve().map(Some)
             },
@@ -308,9 +342,9 @@ impl AnchoredLayout {
                 gfx_ui::var::batch(|| {
                     arrow.set_if_changed(value.map(|v| v.offset));
                     if let Some(sizing) = &sizing {
-                        sizing
-                            .available_height
-                            .set_if_changed(value.map(|v| v.available_height as f32));
+                        sizing.available.set_if_changed(
+                            value.map(|v| (v.available_width as f32, v.available_height as f32)),
+                        );
                     }
                     accepted.set_if_changed(value.map(|v| v.placement));
                 });

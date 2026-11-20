@@ -18,7 +18,10 @@ mod input;
 pub use chips_input::ComboboxChipsInput;
 mod item;
 mod root;
-pub use content::{Align, AnchorRect, ComboboxContent, ComboboxContentProps, Position, Side};
+pub use content::{
+    Align, AnchorRect, ComboboxContent, ComboboxContentProps, OffsetContext, OffsetSize, Placement,
+    Position, PositionOffsets, Side,
+};
 pub use input::{ComboboxInput, ComboboxInputProps};
 pub use item::{ComboboxItem, ComboboxItemProps};
 pub use root::Combobox;

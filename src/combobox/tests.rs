@@ -614,3 +614,181 @@ fn source_render_disabled_override_keeps_the_styled_editor_enabled_under_a_disab
         );
     });
 }
+
+#[test]
+fn positioned_combobox_tracks_the_browser_caps_and_retains_the_side_until_closed() {
+    use crate::style::Style;
+    use gfx_ui::var::State;
+    use std::{cell::RefCell, rc::Rc};
+
+    let profiles: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/combobox-space-browser.json"
+    ))
+    .unwrap();
+    for profile in profiles {
+        with_build_context(|ctx| {
+            let style = if profile["style"] == "vega" {
+                Style::Vega
+            } else {
+                Style::Nova
+            };
+            let kind = profile["kind"].as_str().unwrap();
+            let horizontal = kind == "horizontal";
+            let phases = profile["phases"].as_array().unwrap();
+            let theme = crate::theme::Theme::default();
+            theme.style.set(style);
+            ctx.font_system
+                .db_mut()
+                .load_font_data(crate::theme::FONT_INTER.to_vec());
+            theme.provide_window_text_style(ctx).unwrap();
+            let mut host = Host::build(ctx).unwrap();
+            host.root.width(px(340.0)).height(px(240.0));
+            let state = ComboboxState::new(None::<String>);
+            let items = State::new(
+                std::iter::once("Blueberry".to_owned())
+                    .chain((1..=18).map(|index| format!("Fruit {index}")))
+                    .collect(),
+            );
+            host.owner
+                .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+                .unwrap();
+            let context = host.owner.context();
+            host.input
+                .configure(ctx, &theme, &context, Default::default())
+                .unwrap();
+            let group = &phases[0]["group"];
+            host.input
+                .position(absolute())
+                .inset_left(px(group[0].as_f64().unwrap() as f32))
+                .inset_top(px(group[1].as_f64().unwrap() as f32))
+                .width(px(group[2].as_f64().unwrap() as f32));
+            let source = &phases[0]["anchor"];
+            let geometry = |index| source[index].as_f64().unwrap();
+            let anchor = horizontal.then(|| {
+                ComboboxAnchor::from_rect(&StateCell::new(Some(AnchorRect {
+                    x: geometry(0_usize),
+                    y: geometry(1_usize),
+                    width: geometry(2_usize),
+                    height: geometry(3_usize),
+                })))
+            });
+            let offsets = (kind == "callback").then(|| {
+                State::new(
+                    PositionOffsets::default()
+                        .with_side(|geometry| {
+                            let base = if geometry.side == Side::Top { 8.0 } else { 4.0 };
+                            base + geometry.positioner.height / 16.0
+                        })
+                        .with_align(|geometry| geometry.anchor.width / 16.0),
+                )
+            });
+            let observed = Rc::new(RefCell::new(None));
+            let factory_output = observed.clone();
+            let popup_theme = theme.clone();
+            host.owner
+                .set_content::<CollectionBody, _>(
+                    ctx,
+                    &theme,
+                    ComboboxContentProps {
+                        position: Position {
+                            side: if horizontal {
+                                Side::Right
+                            } else {
+                                Side::Bottom
+                            },
+                            ..ComboboxContentProps::default().position
+                        },
+                        offsets,
+                        anchor,
+                        ..Default::default()
+                    },
+                    move |content, ctx, model| {
+                        if horizontal {
+                            content.popup_mut().width(px(220.0));
+                        }
+                        content.popup_mut().automation_id("space-popup");
+                        let popup = (content.popup_id(), content.placement());
+                        let body = content.body_mut();
+                        body.list.configure(ctx, &popup_theme, model)?;
+                        factory_output.replace(Some((popup.0, popup.1, body.list.id())));
+                        let (theme, model) = (popup_theme.clone(), model.clone());
+                        body.collection = Some(ComboboxCollection::mount::<ComboboxItem>(
+                            ctx,
+                            body.list.body_mut(),
+                            &model.clone(),
+                            move |row, ctx, item| {
+                                let id = format!("space-{}", item.value.get_ref());
+                                row.configure_collection_item(ctx, &theme, &model, item, None)?;
+                                row.automation_id(id);
+                                Ok(())
+                            },
+                        )?);
+                        Ok(())
+                    },
+                )
+                .unwrap();
+            crate::test_frames::idle(host.as_mut(), ctx, (340.0, 240.0)).unwrap();
+            context.open().unwrap();
+            let mut stable_ids = None;
+            for (index, expected) in phases.iter().enumerate() {
+                if index == 1 {
+                    state.input_value.set("Blueberry".into());
+                }
+                if index == 2 {
+                    context.close().unwrap();
+                    let closed =
+                        crate::test_frames::idle(host.as_mut(), ctx, (340.0, 240.0)).unwrap();
+                    assert!(closed.unique_node_by_automation_id("space-popup").is_none());
+                    state.input_value.set("Blueberry".into());
+                    context.open().unwrap();
+                }
+                let label = (style, kind, expected["phase"].as_str().unwrap());
+                let snapshot = crate::test_frames::idle(host.as_mut(), ctx, (340.0, 240.0))
+                    .unwrap_or_else(|error| panic!("{label:?}: {error}"));
+                let popup = snapshot
+                    .unique_node_by_automation_id("space-popup")
+                    .unwrap();
+                let blueberry = snapshot
+                    .unique_node_by_automation_id("space-Blueberry")
+                    .unwrap();
+                assert_eq!(
+                    *stable_ids.get_or_insert((popup.id, blueberry.id)),
+                    (popup.id, blueberry.id)
+                );
+                let output = observed.borrow();
+                let (popup_id, placement, list_id) = output.as_ref().unwrap();
+                let p = placement.get_val().unwrap();
+                let (width, height) = {
+                    let size = ctx.tree.layout(*popup_id).unwrap().size;
+                    (f64::from(size.width), f64::from(size.height))
+                };
+                let list_height = f64::from(ctx.tree.layout(*list_id).unwrap().size.height);
+                let wanted_side = match expected["side"].as_str().unwrap() {
+                    "top" => Side::Top,
+                    "bottom" => Side::Bottom,
+                    "left" => Side::Left,
+                    side => panic!("unexpected {side}"),
+                };
+                assert_eq!(
+                    p.side, wanted_side,
+                    "{label:?} {p:?}; popup {width}x{height}, list {list_height}"
+                );
+                for (i, actual) in [(p.x + 0.5).floor(), (p.y + 0.5).floor(), width, height]
+                    .into_iter()
+                    .enumerate()
+                {
+                    let reference = expected["popup"][i].as_f64().unwrap();
+                    assert!(
+                        (actual - reference).abs() < 0.05,
+                        "{label:?} popup {i}: {actual} != {reference}"
+                    );
+                }
+                let reference_height = expected["list"][3].as_f64().unwrap();
+                assert!(
+                    (list_height - reference_height).abs() < 0.05,
+                    "{label:?} list: {list_height} != {reference_height}"
+                );
+            }
+        });
+    }
+}

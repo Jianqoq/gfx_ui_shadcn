@@ -212,5 +212,6 @@ pub(crate) struct ArrowGeometry {
 pub(crate) struct ArrowPlacement {
     pub placement: Placement,
     pub offset: f64,
+    pub available_width: f64,
     pub available_height: f64,
 }

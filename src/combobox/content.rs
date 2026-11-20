@@ -1,11 +1,16 @@
 //! One retained portal surface: query edits change native rows, never recreate the popup owner.
 mod lifecycle;
 use super::{ComboboxAnchor, ComboboxContext};
-pub use crate::anchored::{Align, AnchorRect, Position, Side};
+pub use crate::anchored::{
+    Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
+};
 use crate::{
+    anchored::Collision,
     anchored_view::{AnchoredContentProps, AnchoredLayout},
     bindings::Bindings,
     data::{Attributes, Provider},
+    direction::Direction,
+    scoped,
     style::Style,
     theme::{Theme, alpha},
 };
@@ -14,17 +19,20 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Rect},
     layout::StyleExt,
+    lib::taffy::{Dimension, LengthPercentageAuto},
     macros::{WidgetTrace, component},
     prelude::*,
     props::{BorderRadius, RectShadow, RectShadowLayer},
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use lifecycle::Lifecycle;
 #[derive(Clone)]
 pub struct ComboboxContentProps {
     pub position: Position,
+    pub offsets: Option<State<PositionOffsets>>,
+    pub layout_direction: Option<StateCell<Direction>>,
     pub anchor: Option<ComboboxAnchor>,
     pub viewport: Option<StateCell<(f32, f32)>>,
 }
@@ -37,11 +45,20 @@ impl Default for ComboboxContentProps {
                 side_offset: 6.,
                 align_offset: 0.,
             },
+            offsets: None,
+            layout_direction: None,
             anchor: None,
             viewport: None,
         }
     }
 }
+/// A finite available height inherited by the List from the source Positioner.
+#[derive(Clone, Copy, Default, PartialEq)]
+pub(super) struct ListSpace(pub Option<f32>);
+
+// Placement outputs are bounded by the finite native viewport. The provider never publishes NaN.
+impl Eq for ListSpace {}
+
 #[component(hierarchy:root {popup {body}})]
 pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
@@ -62,6 +79,9 @@ pub struct ComboboxContent<
     #[widget_trace]
     pub(super) inner: Box<Surface<W>>,
     layout: AnchoredLayout,
+    available: StateCell<Option<(f32, f32)>>,
+    applied_space: StateCell<Option<(f32, f32)>>,
+    list_space: scoped::Provider<ListSpace>,
     boundary: crate::portal_boundary::Boundary,
     bindings: Bindings,
     data: Provider,
@@ -78,7 +98,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let mut inner = Surface::<W>::build(ctx)?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
-        let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+        let mut layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+        layout.set_collision(Collision::Dropdown);
+        let available = layout.track_available_space();
+        let list_space = scoped::Provider::new(ctx, inner.popup.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let data = Provider::new(ctx, inner.popup.as_ref())?;
@@ -102,6 +125,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         Ok(Box::new(Self {
             inner,
             layout,
+            available,
+            applied_space: StateCell::new(None),
+            list_space,
             boundary,
             bindings,
             data,
@@ -127,6 +153,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             let m = c.model()?;
             m.prepare(ctx)?;
             m.0.popup.set(Some(self.inner.popup.id()));
+            if !m.0.view.open.get_val() {
+                self.applied_space.set_if_changed(None);
+            }
             self.lifecycle.sync(ctx, self.inner.popup.id(), &m)?;
         }
         self.inner.before_compute_layout(ctx, visible)
@@ -137,9 +166,25 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         } else {
             false
         };
-        let changed = self.layout.measure(ctx, self.inner.popup.as_ref())? || reference_changed;
+        let mut changed = self.layout.measure(ctx, self.inner.popup.as_ref())? || reference_changed;
         if let Some(c) = &self.context {
-            c.model()?.flush_focus(ctx)?;
+            let model = c.model()?;
+            let applied = self.applied_space.get_val();
+            // The popup and its collection can commit in separate mutation waves. Apply
+            // the initial cap only after the authored rows can contribute intrinsic size.
+            let awaiting_children =
+                applied.is_none() && ctx.build_context().has_pending_widget_mutations();
+            if model.0.view.open.get_val() && !awaiting_children {
+                let available = self.available.get_val();
+                if applied != available {
+                    self.layout.continue_after_sizing();
+                    self.applied_space.set(available);
+                    changed = true;
+                } else if available.is_some() && !changed {
+                    self.layout.remember_side_after_layout();
+                }
+            }
+            model.flush_focus(ctx)?;
         }
         Ok(changed)
     }
@@ -164,6 +209,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     pub fn popup_id(&self) -> gfx_ui::ids::ElementId {
         self.inner.popup.id()
     }
+    pub fn placement(&self) -> StateCell<Option<Placement>> {
+        self.layout.accepted.clone()
+    }
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
@@ -171,6 +219,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         context: &ComboboxContext<T>,
         props: ComboboxContentProps,
     ) -> gfx_ui::errors::Result<()> {
+        props.position.validate()?;
         self.layout.prepare(ctx)?;
         let m = context.model()?;
         m.validate(ctx)?;
@@ -187,6 +236,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .as_ref()
             .map_or_else(|| m.0.anchor.clone(), ComboboxAnchor::source);
         self.reference = props.anchor;
+        let open = m.0.view.open.clone();
+        self.layout.enable_lazy_flip(&open);
         let b = &self.bindings;
         self.layout.configure(
             ctx,
@@ -196,19 +247,39 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 anchor: &anchor,
                 position: props.position,
                 position_source: None,
-                offsets: None,
+                offsets: props.offsets.as_ref(),
                 progress: None,
                 viewport: props.viewport.as_ref(),
-                layout_direction: None,
+                layout_direction: props.layout_direction.as_ref(),
             },
             (0., 0.),
             None,
         )?;
         let t = theme.tokens.clone();
+        let space = self.applied_space.clone();
+        let width = space.clone();
+        let height = space.clone();
         self.inner
             .popup
             .color(b.value([t.dependency()], move || Brush::Solid(t.get_val().popover)))
-            .max_height(px(288.));
+            .max_width(&b.cell([width.dependency()], move || {
+                width
+                    .get_val()
+                    .map_or_else(LengthPercentageAuto::auto, |(w, _)| {
+                        LengthPercentageAuto::length(w)
+                    })
+            }))
+            .max_height(&b.cell([height.dependency()], move || {
+                height
+                    .get_val()
+                    .map_or_else(LengthPercentageAuto::auto, |(_, h)| {
+                        LengthPercentageAuto::length(h)
+                    })
+            }));
+        let list_space = self.list_space.value();
+        b.watch(&space, move |space| {
+            list_space.set_if_changed(ListSpace(space.map(|(_, height)| height)));
+        });
         let semantics = self.inner.popup.semantics_handle();
         b.watch(&m.0.input_inside_popup, move |inside| {
             semantics.set_role(if inside {
@@ -219,12 +290,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         });
         let a = anchor.clone();
         let scale = self.scale.clone();
+        let anchor_width = b.cell([a.dependency(), scale.dependency()], move || {
+            a.get_val()
+                .map_or(144., |a| a.device_size(scale.get_val()).0 as f32)
+        });
+        let min_source = anchor_width.as_state().clone();
         self.inner
             .popup
-            .width(&b.cell([a.dependency(), scale.dependency()], move || {
-                gfx_ui::lib::taffy::Dimension::length(a.get_val().map_or(144., |a| {
-                    a.device_size(scale.get_val()).0 as f32 + if chips { 0. } else { 28. }
-                }))
+            .width(&b.cell([anchor_width.dependency()], move || {
+                Dimension::length(anchor_width.get_val())
+            }))
+            .min_width(&b.cell([min_source.dependency()], move || {
+                LengthPercentageAuto::length(min_source.get_val() + if chips { 0. } else { 28. })
             }));
         let t = theme.tokens.clone();
         let s = theme.style.clone();
@@ -254,7 +331,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     Color::rgba(0, 0, 0, 0.1),
                 ),
             ]);
-        let open = m.0.view.open.clone();
         let ready = anchor.clone();
         // Source useAnchorPositioning keeps unpositioned content transparent.
         self.inner

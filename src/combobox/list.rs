@@ -1,7 +1,8 @@
 //! The source hides its scrollbars but preserves wheel, keyboard and accessibility scrolling.
-use super::ComboboxContext;
+use super::{ComboboxContext, content::ListSpace};
 use crate::{
     bindings::Bindings,
+    scoped::Reading,
     scroll_area::{ScrollArea, ScrollAreaProps},
     theme::Theme,
 };
@@ -9,10 +10,10 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
     layout::StyleExt,
+    lib::taffy::{Dimension, LengthPercentageAuto},
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    var::StateCell,
 };
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct ComboboxList<
@@ -26,9 +27,9 @@ pub struct ComboboxList<
     #[default(None)]
     owner: Option<crate::owner::Owner>,
     #[default(None)]
+    space: Option<Reading<ListSpace>>,
+    #[default(None)]
     context: Option<ComboboxContext<T>>,
-    #[default(StateCell::new(0.))]
-    height: StateCell<f32>,
 }
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxList<T, W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -37,9 +38,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
             self.root.as_ref(),
             "Combobox List",
         )?);
+        self.space = Some(Reading::new_source_ancestor(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.space.as_ref().unwrap().prepare(ctx)?;
         if let Some(c) = &self.context {
             let m = c.model()?;
             m.validate(ctx)?;
@@ -111,24 +114,22 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
             .pad(&self.bindings.cell([empty.dependency()], move || {
                 gfx_ui::lib::taffy::LengthPercentage::length(if empty.get_val() { 0. } else { 4. })
             }));
-        let h = self.height.clone();
-        let id = self.root.inner.content.id();
-        ctx.remove_events(id)?;
-        self.root.inner.content.on_layout_update(ctx, move |e| {
-            h.set_if_changed(e.size(id)?.1.min(252.));
-            Ok(())
-        });
-        let h = self.height.clone();
+        let space = self.space.as_ref().unwrap().value();
+        // The actual scrollport participates in intrinsic layout. A previous-frame height
+        // would let the positioner cap an empty or stale box before measuring this list.
+        self.root.width(pct(100.));
         self.root
-            .height(&self.bindings.cell([h.dependency()], move || {
-                if h.get_val() > 0. {
-                    gfx_ui::lib::taffy::Dimension::length(h.get_val())
-                } else {
-                    gfx_ui::lib::taffy::Dimension::auto()
-                }
-            }))
-            .width(pct(100.))
-            .max_height(px(252.));
+            .inner
+            .viewport
+            .height(Dimension::auto())
+            .max_height(&self.bindings.cell([space.dependency()], move || {
+                space
+                    .get_val()
+                    .0
+                    .map_or_else(LengthPercentageAuto::auto, |h| {
+                        LengthPercentageAuto::length((h - 36.0).clamp(0.0, 252.0))
+                    })
+            }));
         self.context = Some(context.clone());
         Ok(())
     }

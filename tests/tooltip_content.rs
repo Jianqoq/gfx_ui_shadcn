@@ -338,8 +338,7 @@ fn live_tooltip_offsets_use_measured_boxes_and_recover_on_the_same_native_body()
         offsets.set(PositionOffsets::default().with_side(|_| f64::NAN));
         assert_eq!(content.placement().get_val(), Some(first));
         let error = frames::idle(content.as_mut(), ctx, (328.0, 234.0))
-            .err()
-            .expect("invalid callback offsets reach the native frame error reporter");
+            .expect_err("invalid callback offsets reach the native frame error reporter");
         assert!(error.to_string().contains("invalid anchored geometry"));
         content.inner.popup.width(px(152.0));
         offsets

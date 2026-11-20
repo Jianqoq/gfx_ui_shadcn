@@ -348,6 +348,7 @@ fn computed_offsets_follow_the_official_positioner_through_flips_and_resize() {
                 },
                 collision: Collision::Popup,
                 offsets: Some(&offsets),
+                preferred_side: None,
             }
             .resolve()
             .unwrap()
@@ -416,6 +417,7 @@ fn optional_offsets_override_only_their_axis_and_reject_nonfinite_values() {
             },
             collision: Collision::Popup,
             offsets,
+            preferred_side: None,
         }
         .resolve()
     };
@@ -497,6 +499,7 @@ fn measured_menu_offsets_match_browser_flips_and_available_height() {
                         },
                         collision,
                         offsets: Some(&offsets),
+                        preferred_side: None,
                     }
                     .resolve_with_flip(&mut flip)
                     .unwrap();

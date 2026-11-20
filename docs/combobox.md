@@ -159,7 +159,7 @@ frame hashes accompany the corrected dark-mode evidence.
   Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
   focus requests remain unverified. Programmatic focus automation is a different operation.
-- Available-height sizing, automatic active-option scroll reveal and broad overflow cases.
+- Automatic active-option scroll reveal and expanded overflow/boundary cases.
 - Source 100ms entrance/exit retention, interrupted transitions, all reactive reconfiguration
   cases and expanded raster/interaction comparisons. Static reduced-motion evidence does
   not close these gates.
@@ -327,3 +327,32 @@ raster/system colors and native platform assistive operations still require veri
 ![Native popup input](screenshots/native-combobox-trigger-nova-light-popup-keyboard-open.png)
 
 ![Official popup input](screenshots/browser-combobox-trigger-nova-light-popup-keyboard-open.png)
+
+## Viewport constraints and the open side
+
+The shared positioner resolves available width and height from the chosen side and
+the fitted, unrounded rectangle. Combobox applies both dimensions to its popup and
+publishes the available height to list descendants through source ancestry. The list
+caps its own scroll viewport to the smaller of 252 px and the available height minus
+36 px, clamped at zero. A standalone list has no inherited popup height. The actual scroll viewport contributes its intrinsic height before sizing.
+When collection rows mount in a separate widget update, the first cap and retained
+side wait for the rows to participate in layout.
+
+The default popup minimum tracks the device-rounded anchor width plus 28 px. An
+explicit anchor uses its device-rounded width directly. The available width still
+constrains an authored wider popup. This fixes the old fixed size caps, which let
+an anchored popup or its scroll viewport extend outside the available space.
+
+After the first settled open layout, its chosen side becomes the starting side for
+later placement. Filtering a tall list down to one option keeps the popup on that
+side when it fits. Closing resets the preference, so a later open can use the
+original requested side. A height or width cap can require more layout passes. These
+continue the same candidate history until the actual measured popup settles.
+
+ComboboxContentProps accepts a live State<PositionOffsets> for calculated side and
+alignment offsets. Those callbacks observe the actual fitted dimensions and the
+candidate placement. See [calculated popup offsets](popover.md#calculated-position-offsets).
+
+The official differential fixture in reference/check-combobox-space.mjs covers
+Nova and Vega with a long open list, filtering to one option, and reopening with the
+same query. It also covers a wider authored popup with an explicit horizontal anchor.

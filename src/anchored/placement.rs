@@ -197,6 +197,7 @@ pub(crate) struct ResolveInput<'a> {
     pub arrow: ArrowGeometry,
     pub collision: Collision,
     pub offsets: Option<&'a PositionOffsets>,
+    pub preferred_side: Option<Side>,
 }
 
 #[cfg(test)]
@@ -219,6 +220,7 @@ pub(crate) fn resolve_arrow(
         arrow: geometry,
         collision: Collision::Popup,
         offsets: None,
+        preferred_side: None,
     }
     .resolve()
 }
@@ -256,6 +258,7 @@ impl Collision {
             },
             collision: self,
             offsets: None,
+            preferred_side: None,
         }
         .resolve()
     }
@@ -281,6 +284,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
         arrow: geometry,
         collision,
         offsets,
+        preferred_side,
     } = input;
     let inputs = [
         a.x,
@@ -324,7 +328,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
     }
     let rtl = flow == Direction::Rtl;
     let initial = Candidate {
-        side: p.side.physical(direction),
+        side: preferred_side.unwrap_or(p.side).physical(direction),
         align: p.align,
     };
     let mut candidates = Vec::with_capacity(8);
@@ -544,8 +548,19 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
             _ => clipping_height,
         }
     };
+    let clipping_width = v.0 - pad[1] - pad[3];
+    let available_width = if context_menu {
+        clipping_width
+    } else {
+        match selected.side {
+            Side::Left => clipping_width.min(x + s.0 - pad[3]),
+            Side::Right => clipping_width.min(v.0 - pad[1] - x),
+            _ => clipping_width,
+        }
+    };
     Ok(ArrowPlacement {
         offset: arrow,
+        available_width: available_width.max(0.0),
         available_height: available_height.max(0.0),
         placement: Placement {
             x,

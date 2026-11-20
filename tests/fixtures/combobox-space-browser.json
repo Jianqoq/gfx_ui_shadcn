@@ -1,0 +1,32 @@
+[
+  {"style":"nova","kind":"default","phases":[
+    {"phase":"initial","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[37,42,159,84],"list":[37,42,159,84],"rows":19,"scrollHeight":540,"side":"top","align":"start","available":[330,120]},
+    {"phase":"filtered","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[37,90,159,36],"list":[37,90,159,36],"rows":1,"scrollHeight":36,"side":"top","align":"start","available":[330,120]},
+    {"phase":"reopened","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[37,170,159,29],"list":[37,170,159,29],"rows":1,"scrollHeight":36,"side":"bottom","align":"start","available":[330,65]}
+  ]},
+  {"style":"nova","kind":"callback","phases":[
+    {"phase":"initial","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[45,42,159,77.171875],"list":[45,42,159,77.171875],"rows":19,"scrollHeight":540,"side":"top","align":"start","available":[330,113.17675625]},
+    {"phase":"filtered","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[45,86,159,36],"list":[45,86,159,36],"rows":1,"scrollHeight":36,"side":"top","align":"start","available":[330,115.75]},
+    {"phase":"reopened","group":[36,132,160,32],"anchor":[37,132,130.796875,32],"popup":[45,170,159,29.171875],"list":[45,170,159,29.171875],"rows":1,"scrollHeight":36,"side":"bottom","align":"start","available":[330,65.17675625000001]}
+  ]},
+  {"style":"nova","kind":"horizontal","phases":[
+    {"phase":"initial","group":[155,84,116,32],"anchor":[155,84,116,32],"popup":[6,41,143,194],"list":[6,41,143,194],"rows":19,"scrollHeight":540,"side":"left","align":"start","available":[143,230]},
+    {"phase":"filtered","group":[155,84,116,32],"anchor":[155,84,116,32],"popup":[6,84,143,36],"list":[6,84,143,36],"rows":1,"scrollHeight":36,"side":"left","align":"start","available":[143,230]},
+    {"phase":"reopened","group":[155,84,116,32],"anchor":[155,84,116,32],"popup":[6,84,143,36],"list":[6,84,143,36],"rows":1,"scrollHeight":36,"side":"left","align":"start","available":[143,230]}
+  ]},
+  {"style":"vega","kind":"default","phases":[
+    {"phase":"initial","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[37,42,158,84],"list":[37,42,158,84],"rows":19,"scrollHeight":616,"side":"top","align":"start","available":[330,120]},
+    {"phase":"filtered","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[37,86,158,40],"list":[37,86,158,40],"rows":1,"scrollHeight":40,"side":"top","align":"start","available":[330,120]},
+    {"phase":"reopened","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[37,174,158,25],"list":[37,174,158,25],"rows":1,"scrollHeight":40,"side":"bottom","align":"start","available":[330,61]}
+  ]},
+  {"style":"vega","kind":"callback","phases":[
+    {"phase":"initial","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[45,42,158,77.171875],"list":[45,42,158,77.171875],"rows":19,"scrollHeight":616,"side":"top","align":"start","available":[330,113.17675625]},
+    {"phase":"filtered","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[45,82,158,40],"list":[45,82,158,40],"rows":1,"scrollHeight":40,"side":"top","align":"start","available":[330,115.5]},
+    {"phase":"reopened","group":[36,132,160,36],"anchor":[37,132,130,36],"popup":[45,174,158,25.40625],"list":[45,174,158,25.40625],"rows":1,"scrollHeight":40,"side":"bottom","align":"start","available":[330,61.41211250000002]}
+  ]},
+  {"style":"vega","kind":"horizontal","phases":[
+    {"phase":"initial","group":[155,84,116,36],"anchor":[155,84,116,36],"popup":[6,41,143,194],"list":[6,41,143,194],"rows":19,"scrollHeight":616,"side":"left","align":"start","available":[143,230]},
+    {"phase":"filtered","group":[155,84,116,36],"anchor":[155,84,116,36],"popup":[6,84,143,40],"list":[6,84,143,40],"rows":1,"scrollHeight":40,"side":"left","align":"start","available":[143,230]},
+    {"phase":"reopened","group":[155,84,116,36],"anchor":[155,84,116,36],"popup":[6,84,143,40],"list":[6,84,143,40],"rows":1,"scrollHeight":40,"side":"left","align":"start","available":[143,230]}
+  ]}
+]
