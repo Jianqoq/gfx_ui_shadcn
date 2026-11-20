@@ -381,7 +381,7 @@ component to verified parity.
 | attachment | in_progress | src/attachment.rs | 5 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
-| breadcrumb | in_progress | src/breadcrumb.rs | 21 | 120 |
+| breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
