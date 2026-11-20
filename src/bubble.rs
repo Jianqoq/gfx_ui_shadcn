@@ -92,13 +92,13 @@ part!(Bubble, Bubble);
 impl BubbleGroup {
     pub fn configure(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let part = self.part.as_ref().unwrap();
-        part.validate(ctx)?;
-        part.bindings.clear();
+        part.indexed.validate(ctx)?;
+        part.indexed.bindings.clear();
         self.data.as_ref().unwrap().bind(
             ctx,
             &State::new(data::Attributes::default().with("slot", "bubble-group")),
         )?;
-        skin::group(&mut self.root);
+        skin::group(&mut self.root, part);
         Ok(())
     }
 }
@@ -109,8 +109,8 @@ impl Bubble {
         props: BubbleProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         let part = self.part.as_ref().unwrap();
-        part.validate(ctx)?;
-        part.bindings.clear();
+        part.indexed.validate(ctx)?;
+        part.indexed.bindings.clear();
         let variant = props
             .variant_source
             .cloned()
@@ -122,17 +122,18 @@ impl Bubble {
         let v = variant.clone();
         let a = align.clone();
         let scope = part
+            .indexed
             .bindings
             .cell([v.dependency(), a.dependency()], move || Scope {
                 variant: v.get_val(),
                 align: a.get_val(),
             });
-        part.bind_scope_source(scope.as_state());
+        part.indexed.bind_scope_source(scope.as_state());
         let attrs = State::new(data::Attributes::default());
         self.data.as_ref().unwrap().bind(ctx, &attrs)?;
         // These are source attributes, not merely internal styling inputs. Other
         // component groups (notably Message) select the live Ghost variant.
-        part.bindings.watch(scope.as_state(), move |scope| {
+        part.indexed.bindings.watch(scope.as_state(), move |scope| {
             attrs.set_if_changed(
                 data::Attributes::default()
                     .with("slot", "bubble")

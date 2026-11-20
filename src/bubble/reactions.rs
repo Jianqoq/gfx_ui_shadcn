@@ -29,8 +29,7 @@ pub struct BubbleReactions {
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<BubbleReactions>> {
     let inner = BubbleReactionsSurface::build(ctx)?;
-    let mut part = Part::new(ctx, inner.as_ref(), Kind::Reactions)?;
-    part.verify_layout_inputs(ctx)?;
+    let part = Part::new(ctx, inner.as_ref(), Kind::Reactions)?;
     let data = data::Provider::new(ctx, inner.as_ref())?;
     Ok(Box::new(BubbleReactions {
         inner,
@@ -71,8 +70,8 @@ impl BubbleReactions {
         theme: &Theme,
         props: BubbleReactionsProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        self.part.validate(ctx)?;
-        self.part.bindings.clear();
+        self.part.indexed.validate(ctx)?;
+        self.part.indexed.bindings.clear();
         let side = props
             .side_source
             .cloned()
@@ -83,13 +82,14 @@ impl BubbleReactions {
             .unwrap_or_else(|| StateCell::new(props.align));
         let source_side = side.clone();
         let source_align = align.clone();
-        let state = self.part.bindings.cell(
+        let state = self.part.indexed.bindings.cell(
             [source_side.dependency(), source_align.dependency()],
             move || (source_side.get_val(), source_align.get_val()),
         );
         let attrs = State::new(data::Attributes::default());
         self.data.bind(ctx, &attrs)?;
         self.part
+            .indexed
             .bindings
             .watch(state.as_state(), move |(side, align)| {
                 attrs.set_if_changed(

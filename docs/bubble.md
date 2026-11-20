@@ -59,6 +59,25 @@ Use node reference/check-bubble-source-selectors.mjs for 52 source-derived cases
 Nova/Vega and light/dark. It includes raw direct and wrapped children to show the browser's
 structural matching boundaries. The native comparison in src/bubble/tests/selectors.rs covers live
 width, recipe and render-attribute precedence on retained roots.
+## Inline layout direction
+
+The Bubble parts read the current layout direction from their visual scope. This fixes
+the original native roots staying left-to-right under a right-to-left parent. Logical
+start/end alignment and the reaction row's child flow follow the authored direction.
+The reaction row itself keeps the source's physical insets: Start is 12 px from the
+left and End is 12 px from the right. The source's button caption remains physically
+left-aligned. Ordinary text and links inherit inline start, and a nested LTR declaration
+overrides its parent. DirectionProvider alone sets behavior context as in the source.
+
+The Chromium fixture covers 72 combinations of six scenes, a live LTR-to-RTL-to-LTR
+sequence, and Nova/Vega in both color modes. The native regression compares all five
+part boxes and the text position after each change, and checks retained part identity.
+Fixed author sizes isolate the direction rules from the intrinsic-width discrepancy
+documented below. Mixed-script shaping and additional display scales remain separate.
+
+To reproduce, run node reference/check-bubble-inline-direction.mjs --capture and
+cargo test --release --locked --features dx12 --test bubble_inline_direction.
+
 ## Reaction stacking
 
 The source places reactions at stacking level 10. The native reaction root uses that level for

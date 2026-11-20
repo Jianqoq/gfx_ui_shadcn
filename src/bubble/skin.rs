@@ -5,6 +5,7 @@ use super::{
 use crate::{
     data::SourceElement,
     interaction::VisualObservers,
+    layout_direction::LayoutDirection,
     motion,
     style::ControlColors,
     theme::{Mode, Theme, Tokens, alpha, from_oklab, mix_oklch, oklab},
@@ -21,16 +22,24 @@ use gfx_ui::{
     motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    text::{TextAlign, TextColorReading, TextStyle, TextWrap},
+    text::{TextAlign, TextAlignDirection, TextColorReading, TextStyle, TextWrap},
     var::StateCell,
 };
-pub(super) fn group(root: &mut DynChildren) {
+fn text_direction(direction: Option<LayoutDirection>) -> Option<TextAlignDirection> {
+    direction.map(|direction| match direction {
+        LayoutDirection::Ltr => TextAlignDirection::Ltr,
+        LayoutDirection::Rtl => TextAlignDirection::Rtl,
+    })
+}
+pub(super) fn group(root: &mut DynChildren, part: &Part) {
+    part.bind_direction(root);
     root.flex_direction(flex_column())
         .min_width(px(0.0))
         .gap(px(8.0));
 }
 pub(super) fn bubble(root: &mut DynChildren, part: &Part) {
-    let scope = &part.bindings;
+    part.bind_direction(root);
+    let scope = &part.indexed.bindings;
     root.width(taffy::Dimension::fit_content())
         .min_width(px(0.0))
         .flex_direction(flex_column())
@@ -152,7 +161,8 @@ pub(super) fn content(
     theme: &Theme,
     render: Option<(&VisualObservers, &TextColorReading)>,
 ) -> gfx_ui::errors::Result<()> {
-    let scope = &part.bindings;
+    part.bind_direction(root);
+    let scope = &part.indexed.bindings;
     let facts = part.facts();
     let f = facts.clone();
     root.display(taffy::Display::Block)
@@ -190,6 +200,7 @@ pub(super) fn content(
         }));
 
     let owner = root.id();
+    let direction = part.direction();
     if let Some((observers, reader)) = render {
         let inherited = reader.source();
         let tokens = theme.tokens.clone();
@@ -268,17 +279,23 @@ pub(super) fn content(
         }
         ctx.provide_default_text_style(
             owner,
-            scope.value([paint.dependency(), facts.dependency()], move || {
-                TextStyle {
+            scope.value(
+                [
+                    paint.dependency(),
+                    facts.dependency(),
+                    direction.dependency(),
+                ],
+                move || TextStyle {
                     font_size: Some(14.0),
                     line_height: Some(22.75.into()),
                     wrap: Some(TextWrap::BreakWord),
                     align: (facts.get_val().content_element == Some(SourceElement::Button))
                         .then_some(TextAlign::Left),
+                    align_direction: text_direction(direction.get_val()),
                     color: Some(Brush::Solid(paint.get_val().foreground)),
                     ..Default::default()
-                }
-            }),
+                },
+            ),
         )?;
     } else {
         let r = recipe.clone();
@@ -291,12 +308,15 @@ pub(super) fn content(
             .border_color(scope.value([r.dependency()], move || Brush::Solid(r.get_val().border)));
         ctx.provide_default_text_style(
             owner,
-            scope.value([recipe.dependency()], move || TextStyle {
-                font_size: Some(14.0),
-                line_height: Some(22.75.into()),
-                wrap: Some(TextWrap::BreakWord),
-                color: recipe.get_val().foreground.map(Brush::Solid),
-                ..Default::default()
+            scope.value([recipe.dependency(), direction.dependency()], move || {
+                TextStyle {
+                    font_size: Some(14.0),
+                    line_height: Some(22.75.into()),
+                    wrap: Some(TextWrap::BreakWord),
+                    align_direction: text_direction(direction.get_val()),
+                    color: recipe.get_val().foreground.map(Brush::Solid),
+                    ..Default::default()
+                }
             }),
         )?;
     }
@@ -311,7 +331,8 @@ pub(super) fn reactions(
     align: StateCell<BubbleAlign>,
     height: StateCell<f32>,
 ) -> gfx_ui::errors::Result<()> {
-    let scope = &part.bindings;
+    part.bind_direction(root);
+    let scope = &part.indexed.bindings;
     // Match the source z-10 stacking level for both paint and hit testing.
     root.paint_layer(10)
         .position(absolute())
@@ -396,13 +417,15 @@ pub(super) fn reactions(
             Brush::Solid(tokens.get_val().card)
         }),
     );
+    let direction = part.direction();
     ctx.provide_default_text_style(
         root.id(),
-        TextStyle {
+        scope.value([direction.dependency()], move || TextStyle {
             font_size: Some(14.0),
             line_height: Some(20.0.into()),
+            align_direction: text_direction(direction.get_val()),
             ..Default::default()
-        },
+        }),
     )?;
     Ok(())
 }

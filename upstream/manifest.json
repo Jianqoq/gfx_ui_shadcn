@@ -477,7 +477,8 @@
         "src/bubble/content.rs",
         "examples/bubble_content_actions.rs",
         "tests/bubble_wrapping.rs",
-        "src/bubble/tests/selectors.rs"
+        "src/bubble/tests/selectors.rs",
+        "tests/bubble_inline_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",

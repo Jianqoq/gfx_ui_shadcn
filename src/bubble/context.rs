@@ -2,9 +2,15 @@
 use super::{BubbleAlign, BubbleVariant};
 use crate::{
     data::{self, SourceElement, source::NamedGroup},
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     part_index::{Entries, Family as PartFamily},
 };
-use gfx_ui::{build::BuildContext, ids::ElementId};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    layout::StyleExt,
+    var::StateCell,
+};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Kind {
@@ -27,7 +33,52 @@ pub(super) struct Facts {
     pub button_descendant: bool,
 }
 pub(super) struct Family;
-pub(super) type Part = crate::part_index::Part<Family>;
+pub(super) struct Part {
+    pub indexed: crate::part_index::Part<Family>,
+    direction: LayoutDirectionReading,
+}
+
+impl Part {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        kind: Kind,
+    ) -> gfx_ui::errors::Result<Self> {
+        let mut indexed = crate::part_index::Part::new(ctx, root, kind)?;
+        if matches!(kind, Kind::Content | Kind::Reactions) {
+            indexed.verify_layout_inputs(ctx)?;
+        }
+        let direction = use_layout_direction(ctx, root)?;
+        Ok(Self { indexed, direction })
+    }
+
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.indexed.prepare(ctx)?;
+        self.direction.prepare(ctx)
+    }
+
+    pub fn facts(&self) -> StateCell<Facts> {
+        self.indexed.facts()
+    }
+
+    pub fn direction(&self) -> StateCell<Option<LayoutDirection>> {
+        self.direction.source()
+    }
+
+    pub fn bind_direction(&self, root: &mut impl StyleExt) {
+        let direction = self.direction();
+        // The layout direction is set per native node. Inherit the authored scope so
+        // logical flex alignment follows it while the reaction insets stay physical.
+        root.layout_direction(
+            &self
+                .indexed
+                .bindings
+                .cell([direction.dependency()], move || {
+                    direction.get_val().unwrap_or_default()
+                }),
+        );
+    }
+}
 impl PartFamily for Family {
     const NAME: &'static str = "Bubble";
     const ATTRIBUTE_SELECTORS: bool = true;

@@ -382,7 +382,7 @@ component to verified parity.
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
-| bubble | in_progress | src/bubble.rs | 9 | 16 |
+| bubble | in_progress | src/bubble.rs | 10 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
@@ -1034,7 +1034,9 @@ verified; the whole registry, App migration and legacy dependency retirement rem
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).
 
 
-Native Bubble parts and independent source evidence: [Bubble](bubble.md).
+Native Bubble parts and independent source evidence: [Bubble](bubble.md). The inline-direction
+oracle covers live logical alignment, physical reaction insets and nested direction scopes in
+Nova and Vega with both color modes.
 
 
 ## Native Tooltip content and shared anchored placement

@@ -122,9 +122,7 @@ impl<W: BubbleContentSurface> BubbleContentRender<W> {
         if self.root.bubble_surface_mut().id() != owner {
             return Err(anyhow::anyhow!("BubbleContent surface must own the render root").into());
         }
-        let mut part = Part::new(ctx, self.root.as_ref(), Kind::Content)?;
-        part.verify_layout_inputs(ctx)?;
-        self.part = Some(part);
+        self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Content)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
         Ok(())
     }
@@ -187,11 +185,11 @@ impl<W: BubbleContentSurface> BubbleContentRender<W> {
         theme: &Theme,
         props: Option<BubbleContentRenderProps<'_>>,
     ) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().validate(ctx)?;
+        self.part.as_ref().unwrap().indexed.validate(ctx)?;
         let element = props.map(|props| props.element);
         self.set_action_policy(is_action(element));
         let part = self.part.as_ref().unwrap();
-        let scope = &part.bindings;
+        let scope = &part.indexed.bindings;
         scope.clear();
         let data = self.data.as_ref().unwrap();
         data.set_source_element(Some(element.unwrap_or(SourceElement::Other)));
