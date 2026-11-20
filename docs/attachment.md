@@ -153,13 +153,12 @@ and the separate 1,792-pixel fade comparison.
 
 ## Remaining acceptance gates
 
-Attachment stays `in_progress`. Uploading/processing title shimmer still needs native
-implementation and acceptance.
+Attachment stays `in_progress`.
 Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
 the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
-Authored outline geometry, wheel animation timing, color transitions, non-reduced motion,
+Authored outline geometry, wheel animation timing, other color/motion transitions,
 assistive technology and physical DPI remain open.
 Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
 to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.
@@ -186,3 +185,29 @@ The component checkpoint passed 867 release tests (3 existing ignores, 82 suites
 external source installation, plus formatting and strict all-target Clippy. Two inventory
 regressions prevent implemented modules or the published parity table from silently losing
 their manifest references. The full 64-component completion gate remains intentionally open.
+
+### Uploading and processing title paint
+
+The title remains a compositional native span. One shared gradient in title coordinates
+replaces descendant glyph paint, including explicit span ink and the truncation marker.
+Inline SVGs continue to use their ordinary currentColor. The gradient width follows the
+title font's zero advance and the pinned 3ch + 40px spread. It moves on a single two-second
+linear cycle, follows visual RTL direction and stops when inactive or reduced motion is
+selected. Uploading to processing keeps the same cycle. Paint-only updates preserve the
+prepared glyphs, text selection, and layout.
+
+[Chrome's pinned source check](../reference/check-attachment-title-shimmer.mjs) covers
+live state, separate text spans, inline SVG color and the stylesheet's reduced-motion result.
+With `--capture-pixels` it records six phases per recipe. The [native window fixture](../examples/attachment_title_shimmer.rs)
+uses the same authored title box, background and phase times. The [pixel comparator](../tools/compare_attachment_title_shimmer.py)
+checks direction, original ink restoration, reduced motion and SVG currentColor in four
+Nova/Vega light/dark cases. It measures lightness gain against each engine's own base glyph
+coverage because the two renderers use different antialiasing. The two active cases differed
+by at most 10.2 levels on the 8-bit gain scale. The Processing frame matched the held
+Uploading frame on all sampled glyph pixels.
+
+Renderer `501dea4ffecd2b82d0ed593e05ef6fff81208574` provides the shared glyph gradient.
+Its DX12 tests cover 100%, 125% and 200% backing scale, both immediate and retained paint,
+rich spans, visible SVG and sibling isolation, and color recovery. The renderer passed
+2,246 Release tests and four documentation tests, formatting and strict all-target
+Release Clippy. Three existing suite ignores and one documentation ignore remain recorded.

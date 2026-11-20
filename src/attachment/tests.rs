@@ -561,3 +561,58 @@ fn idle_data_override_and_rebinding_do_not_leave_a_stale_dashed_outline() {
         );
     });
 }
+
+#[test]
+fn title_shimmer_runs_one_timeline_only_for_active_attachments_and_motion() {
+    use gfx_ui::motion::{MotionPolicy, binding::BindingState};
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = StateCell::new(AttachmentState::Done);
+        setup(
+            &mut scene,
+            ctx,
+            AttachmentProps {
+                state_source: Some(&state),
+                ..Default::default()
+            },
+        );
+        let theme = Theme::default();
+        scene.title.configure(ctx, &theme).unwrap();
+        let identity = (scene.title.id(), scene.name.id());
+        let mut animation = None;
+        for (status, motion, expected) in [
+            (AttachmentState::Done, true, BindingState::Pending),
+            (AttachmentState::Uploading, true, BindingState::Running),
+            (AttachmentState::Processing, true, BindingState::Running),
+            (AttachmentState::Processing, false, BindingState::Pending),
+            (AttachmentState::Uploading, false, BindingState::Pending),
+            (AttachmentState::Uploading, true, BindingState::Running),
+            (AttachmentState::Error, true, BindingState::Pending),
+            (AttachmentState::Idle, true, BindingState::Pending),
+            (AttachmentState::Processing, true, BindingState::Running),
+            (AttachmentState::Done, true, BindingState::Pending),
+        ] {
+            theme.motion.set(if motion {
+                MotionPolicy::Animated(std::time::Duration::from_millis(150))
+            } else {
+                MotionPolicy::Instant
+            });
+            state.set(status);
+            settled_semantic_snapshot(scene.as_mut(), ctx, (400., 350.)).unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            let cycles = ctx
+                .motion_manager
+                .get_component_animations(&scene.title.id());
+            assert_eq!(cycles.len(), 1);
+            let id = cycles[0];
+            assert_eq!(*animation.get_or_insert(id), id);
+            assert_eq!(
+                ctx.motion_manager.get(id).unwrap().state(),
+                expected,
+                "{status:?} {motion}"
+            );
+            assert_eq!(identity, (scene.title.id(), scene.name.id()));
+        }
+    });
+}

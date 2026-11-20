@@ -28,6 +28,7 @@ pub(super) struct Facts {
     pub error: bool,
     pub idle: bool,
     pub opaque: bool,
+    pub shimmer: bool,
     pub control: bool,
 }
 impl Default for Facts {
@@ -43,6 +44,7 @@ impl Default for Facts {
             error: false,
             idle: false,
             opaque: false,
+            shimmer: false,
             control: false,
         }
     }
@@ -85,6 +87,9 @@ impl PartFamily for Family {
                     f.error |= data.matches(ctx, a, "state", "error");
                     f.opaque |= data.matches(ctx, a, "state", "idle")
                         || data.matches(ctx, a, "state", "done");
+                    f.shimmer |= e.kind == Kind::Title
+                        && (data.matches(ctx, a, "state", "uploading")
+                            || data.matches(ctx, a, "state", "processing"));
                 }
             }
             if e.kind == Kind::Root {

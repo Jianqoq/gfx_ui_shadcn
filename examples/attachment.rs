@@ -23,21 +23,26 @@ impl WidgetInit for fixture::Case {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode) = choice();
-        self.configure(
-            ctx,
-            &Theme::new(
-                if mode == "dark" {
-                    Mode::Dark
-                } else {
-                    Mode::Light
-                },
-                if style == "vega" {
-                    Style::Vega
-                } else {
-                    Style::Nova
-                },
-            ),
-        )
+        let theme = Theme::new(
+            if mode == "dark" {
+                Mode::Dark
+            } else {
+                Mode::Light
+            },
+            if style == "vega" {
+                Style::Vega
+            } else {
+                Style::Nova
+            },
+        );
+        // The baseline browser capture uses reduced motion. The title fixture samples the
+        // running timeline separately, so idle waits here remain meaningful.
+        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+            theme
+                .motion
+                .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
+        }
+        self.configure(ctx, &theme)
     }
 }
 #[app(hierarchy:window,args:())]

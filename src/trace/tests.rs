@@ -1,7 +1,5 @@
-use super::{
-    title::{shimmer_endpoints, shimmer_stops},
-    *,
-};
+use super::{title::shimmer_endpoints, *};
+use crate::text_shimmer::stops as shimmer_stops;
 use crate::{
     collapsible::{
         CollapsibleContentProps, CollapsibleContentStatus, CollapsibleEvents, CollapsibleState,

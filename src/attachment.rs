@@ -4,6 +4,7 @@ mod action;
 mod context;
 mod group;
 mod skin;
+mod title;
 mod trigger;
 use crate::{data, theme::Theme};
 pub use action::{AttachmentAction, AttachmentActionProps};
@@ -16,6 +17,7 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 pub use group::AttachmentGroup;
+pub use title::AttachmentTitle;
 pub use trigger::{AttachmentTrigger, AttachmentTriggerProps};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -153,7 +155,6 @@ impl Attachment {
 }
 
 part!(AttachmentContent, Content);
-part!(AttachmentTitle, Title);
 part!(AttachmentDescription, Description);
 part!(AttachmentActions, Actions);
 impl Attachment {
@@ -239,7 +240,6 @@ macro_rules! configure_part {
     };
 }
 configure_part!(AttachmentContent, Content, "attachment-content");
-configure_part!(AttachmentTitle, Title, "attachment-title");
 configure_part!(AttachmentDescription, Description, "attachment-description");
 configure_part!(AttachmentActions, Actions, "attachment-actions");
 

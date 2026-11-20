@@ -89,6 +89,7 @@ pub mod table;
 pub mod tabs;
 pub mod text_field;
 mod text_filter;
+mod text_shimmer;
 pub mod textarea;
 pub mod theme;
 pub mod toast;

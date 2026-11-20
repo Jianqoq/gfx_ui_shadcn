@@ -4,10 +4,11 @@ use crate::{
     animation_cycle,
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
-    theme::{Mode, Theme, alpha, from_oklab, mix_oklch, oklab},
+    text_shimmer::{endpoints, spread, stops as shimmer_stops},
+    theme::Theme,
 };
 use gfx_ui::{
-    Brush, Color,
+    Brush,
     build::{BuildContext, Widget},
     elements::Text,
     layout::StyleExt,
@@ -15,7 +16,6 @@ use gfx_ui::{
     motion::MotionPolicy,
     prelude::*,
     text::{TextColorReading, TextColorScope, TextEllipsize, TextOverflow, TextWrap},
-    utils::gradient::{ColorStop, GradientStops},
     var::{StateCell, VarArg},
 };
 use std::{num::NonZeroUsize, time::Duration};
@@ -154,41 +154,8 @@ impl TraceTitle {
     }
 }
 
-pub(super) fn shimmer_stops(base: Color, mode: Mode) -> GradientStops {
-    let highlight = if mode == Mode::Dark {
-        let [l, a, b] = oklab(base);
-        from_oklab(
-            [(l + 0.4).clamp(0.8, 1.0), a, b],
-            (f64::from(base.a) / 255.0 + 0.4).min(1.0),
-        )
-    } else {
-        alpha(base, 0.2)
-    };
-    let mid = mix_oklch(highlight, base, 0.5);
-    GradientStops {
-        stops: [
-            (0.0, base),
-            (0.25, mid),
-            (0.5, highlight),
-            (0.75, mid),
-            (1.0, base),
-        ]
-        .into_iter()
-        .map(|(position, color)| ColorStop { position, color })
-        .collect(),
-    }
-}
-
 pub(super) fn shimmer_endpoints(width: f32, height: f32, phase: f32) -> ([f32; 2], [f32; 2]) {
-    // CSS: 3ch + 40px at the 14px Trace line size. Inter's zero is 1292 / 2048 em.
-    // The gradient's middle follows background-position in its 200% + 2*spread image.
-    const SPREAD: f32 = 40.0 + 3.0 * 14.0 * (1292.0 / 2048.0);
-    let (sin, cos) = 20.0_f32.to_radians().sin_cos();
-    let center = -SPREAD + (width + 2.0 * SPREAD) * phase;
-    let dx = SPREAD * cos;
-    let dy = SPREAD * sin;
-    (
-        [(center - dx) / width, 0.5 - dy / height],
-        [(center + dx) / width, 0.5 + dy / height],
-    )
+    // Trace uses its pinned Inter 14px line in the existing title recipe.
+    const ZERO_ADVANCE: f32 = 14.0 * (1292.0 / 2048.0);
+    endpoints(width, height, phase, spread(ZERO_ADVANCE))
 }
