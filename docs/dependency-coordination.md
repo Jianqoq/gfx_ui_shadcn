@@ -879,3 +879,13 @@ Core+Engine125/0, Engine client12/1 and workspace/packaging23/1 pass; seven targ
 scenarios and real historical/strategy Engine flows passed. These are owner-reported results,
 not this component candidate's integration acceptance. Preserve the accepted App graph and HOLD.
 The complete registry stays five verified / 59 in progress.
+
+### Source installer checkout ownership
+
+The generated installer bundle stores only paths relative to the component repository.
+Rust resolves embedded bytes with the current CLI manifest directory, and Cargo watches
+manifest-relative inputs and the source directories for changes to the file list.
+A shared build directory previously retained absolute file paths from an earlier Git worktree.
+The installer could then copy valid but outdated component source while compiling a newer
+CLI. A Release regression checks each embedded file against the current checkout, and the
+consumer compile-run includes API introduced by the candidate it installs.

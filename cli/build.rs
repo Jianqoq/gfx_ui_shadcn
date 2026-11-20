@@ -60,7 +60,10 @@ fn main() {
     ]);
     // Component dependency discovery selects assets later; bundling must not discard
     // binary data based on its format (for example ICU search tables).
-    println!("cargo:rerun-if-changed={}", root.join("assets").display());
+    // Cargo anchors relative watches to this manifest, even if OUT_DIR was produced by
+    // another checkout. Directories also invalidate file discovery on additions/removals.
+    println!("cargo:rerun-if-changed=../src");
+    println!("cargo:rerun-if-changed=../assets");
     files.extend(
         fs::read_dir(root.join("assets"))
             .unwrap()
@@ -71,15 +74,16 @@ fn main() {
     files.dedup();
     let mut code = String::from("pub static FILES:&[(&str,&[u8])]=&[\n");
     for path in files {
-        println!("cargo:rerun-if-changed={}", path.display());
         let relative = path
             .strip_prefix(&root)
             .unwrap()
             .to_string_lossy()
             .replace('\\', "/");
+        println!("cargo:rerun-if-changed=../{relative}");
+        // Resolve embedded bytes at rustc time in the current package. A reused generated
+        // file must never read source bytes through an older worktree's absolute path.
         code.push_str(&format!(
-            "({relative:?},include_bytes!({:?})),\n",
-            path.to_str().unwrap()
+            "({relative:?},include_bytes!(concat!(env!(\"CARGO_MANIFEST_DIR\"),\"/../\",{relative:?}))),\n"
         ));
     }
     code.push_str("];\n");

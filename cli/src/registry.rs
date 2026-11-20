@@ -258,6 +258,17 @@ mod tests {
         );
     }
     #[test]
+    fn bundle_contains_bytes_from_the_current_checkout() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        for (name, embedded) in bundle::FILES {
+            assert!(
+                std::fs::read(root.join(name)).unwrap() == *embedded,
+                "bundled {name} differs from this checkout"
+            );
+        }
+    }
+
+    #[test]
     fn bundle_has_no_unregistered_top_level_native_modules() {
         let registry = Registry::load().unwrap();
         for (path, _) in bundle::FILES {
