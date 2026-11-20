@@ -1,12 +1,14 @@
 //! Native replaced-image presentation with the direct-child Attachment media recipe.
+mod fallback;
 mod marker;
 
 use super::context::{Kind, Part};
 use crate::{bindings::Bindings, image_cover::centered_cover};
+use fallback::ImageFallback;
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Text},
+    elements::Rect,
     layout::StyleExt,
     lib::{peniko::kurbo::Affine, taffy::Dimension},
     macros::component,
@@ -15,7 +17,6 @@ use gfx_ui::{
     utils::brush::ImageBrush,
     var::{State, StateCell},
 };
-use marker::FailureMarker;
 use std::{cell::RefCell, rc::Rc};
 
 /// Reactive input supplied by the application's image loader.
@@ -36,7 +37,7 @@ struct Input {
 
 /// A native image, composed directly in AttachmentMedia for a square centered crop.
 /// When used elsewhere, the image respects its natural size and aspect ratio.
-#[component(hierarchy:root {picture fault alt_text},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {picture fallback},initialize:initialize,prepare:prepare)]
 pub struct AttachmentImage {
     #[child]
     #[clip]
@@ -45,9 +46,7 @@ pub struct AttachmentImage {
     #[view_transform]
     picture: Rect,
     #[child]
-    fault: FailureMarker,
-    #[child]
-    alt_text: Text,
+    fallback: ImageFallback,
     #[default(None)]
     part: Option<Part>,
     #[default(StateCell::new((0., 0.)))]
@@ -76,11 +75,6 @@ impl AttachmentImage {
             .inset_top(px(0.))
             .exclude_from_semantics();
         self.picture.visible(false);
-        self.alt_text
-            .min_width(px(0.))
-            .flex_shrink(1.)
-            .exclude_from_semantics();
-        self.alt_text.visible(false);
         self.root.align_items(align_start());
         self.bind_geometry(&part);
         self.part = Some(part);
@@ -142,7 +136,9 @@ impl AttachmentImage {
     }
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().prepare(ctx)?;
+        let part = self.part.as_ref().unwrap();
+        part.prepare(ctx)?;
+        self.fallback.set_cover(part.facts().get_val().cover_image);
         self.refresh();
         Ok(())
     }
@@ -200,7 +196,7 @@ impl AttachmentImage {
         } else {
             semantics.clear_name();
         }
-        self.alt_text.text(alt.unwrap_or_default().to_owned());
+        self.fallback.set_alt(alt);
     }
 
     fn refresh(&mut self) {
@@ -233,8 +229,7 @@ impl AttachmentImage {
             .color(Brush::Image(image.clone()))
             .visible(true);
         self.decoded_size.set_if_changed(Some(size));
-        self.fault.visible(false);
-        self.alt_text.visible(false);
+        self.fallback.visible(false);
     }
 
     fn show_fault(&mut self, failed: bool) {
@@ -243,8 +238,7 @@ impl AttachmentImage {
             self.picture.color(Brush::Solid(Color::TRANSPARENT));
             self.decoded_size.set_if_changed(None);
         }
-        self.fault.visible(failed);
-        self.alt_text.visible(failed);
+        self.fallback.visible(failed);
     }
 }
 

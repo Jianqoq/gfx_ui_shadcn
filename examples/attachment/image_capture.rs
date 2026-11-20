@@ -105,12 +105,16 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
                     marker_colors >= 12,
                     "Failed image marker lost its colored artwork ({marker_colors} pixels)"
                 );
-                for (name, x, y) in [("marker", 0..16, 0..16), ("alt text", 16..76, 0..42)] {
+                for (name, x, y) in [
+                    ("marker", 0..16, 0..16),
+                    ("alt first line", 16..76, 0..19),
+                    ("alt second line under marker", 0..16, 20..40),
+                ] {
                     let changes = y
                         .flat_map(|y| x.clone().map(move |x| (x, y)))
                         .filter(|&(x, y)| pixel(&image, x, y) != pixel(empty, x, y))
                         .count();
-                    anyhow::ensure!(changes >= 30, "Failure {name} was absent");
+                    anyhow::ensure!(changes >= 20, "Failure {name} was absent");
                 }
             }
             "retrying" => anyhow::ensure!(

@@ -4,9 +4,10 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     layout::StyleExt,
-    lib::peniko::kurbo::Affine,
+    lib::{peniko::kurbo::Affine, taffy::LengthPercentageAuto},
     macros::component,
     prelude::{absolute, px},
+    text::TextAlignDirection,
     utils::brush::ImageBrush,
 };
 
@@ -56,6 +57,21 @@ pub(super) struct FailureMarker {
 }
 
 impl FailureMarker {
+    pub(super) fn place(&mut self, inline: TextAlignDirection, offset: f32) {
+        let start = LengthPercentageAuto::length(offset);
+        let other = LengthPercentageAuto::auto();
+        let (left, right) = if inline == TextAlignDirection::Ltr {
+            (start, other)
+        } else {
+            (other, start)
+        };
+        self.root
+            .position(absolute())
+            .inset_left(left)
+            .inset_right(right)
+            .inset_top(px(offset));
+    }
+
     fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root
             .width(px(SIZE))

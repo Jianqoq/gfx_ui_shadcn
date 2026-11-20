@@ -259,18 +259,30 @@ each UI thread. This replaces the previous theme-colored outline with the artwor
 by the supported browser reference. The two resources and the notice also accompany
 source-installed Attachment. See [asset provenance](#chromium-fallback-artwork).
 
-The browser flows wrapped text back under its marker. Native text still occupies a
-column beside it while the shared inline-start exclusion is being validated.
+The marker floats at inline start. Nonempty alternative text uses the native shared
+line exclusion for just the rows it intersects. Later rows recover the full media
+width. Text layout, pointer geometry, and paint use the same prepared rows. Direction
+changes move the marker and reflow its label within the existing mounted fallback.
+The style's reserved image square and accessible identity remain stable.
+
+For a direct image with empty or absent alt, a 1 px silver outline encloses the
+20 px high fallback. It places the marker two logical pixels in from the top and
+inline start. Without the direct square recipe, an explicit empty alt hides the
+marker. The [browser fallback check](../reference/check-attachment-fallback.mjs)
+examines geometry in the user-agent image shadow tree for both directions and both
+textless states across Nova/Vega light/dark.
 
 ### Chromium fallback artwork
 
 The raw RGBA assets are lossless decodes of Chromium 156.0.8078.82's
-`third_party/blink/public/resources/default_100_percent/blink/broken_image.png`
+`third_party/blink/public/default_100_percent/blink/broken_image.png`
 (14 × 16) and the corresponding `default_200_percent` asset (28 × 32).
 The visible box is 16 × 16 in the browser at either resolution. Reference screenshots
 at 100%, 125%, 150%, and 200% matched the corresponding source image drawn into
 that box exactly before the native port. The [BSD notice](../assets/BSD-Chromium-Broken-Image.txt)
-accompanies both resources.
+accompanies both resources. The two encoded images match the original Chromium
+content resources byte for byte, before their later move into Blink.
+[Original Chromium resource directory](https://android.googlesource.com/platform/external/chromium_org/+/7f11db7/content/app/resources/).
 
 ### Caller-supplied SVG children
 

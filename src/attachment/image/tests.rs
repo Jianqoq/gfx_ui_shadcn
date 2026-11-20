@@ -191,7 +191,7 @@ fn pending_replacement_keeps_its_last_pixels_and_failure_keeps_the_image_box() {
             assert_eq!(id, fixture.image.id());
             assert_eq!(fixture.image.decoded_size.get_val(), expected_size);
             assert_eq!(fixture.image.picture.is_visible(), expected_size.is_some());
-            assert_eq!(fixture.image.fault.is_visible(), fault);
+            assert_eq!(fixture.image.fallback.is_visible(), fault);
         }
         fixture
             .image
@@ -203,7 +203,7 @@ fn pending_replacement_keeps_its_last_pixels_and_failure_keeps_the_image_box() {
                 .unique_node_by_automation_id("image-lifecycle")
                 .is_none()
         );
-        assert!(fixture.image.fault.is_visible());
+        assert!(fixture.image.fallback.is_visible());
     });
 }
 
@@ -235,7 +235,7 @@ fn replacing_or_dropping_the_owner_detaches_the_old_image_request() {
         old.set(AttachmentImageSource::Failed);
         settled_semantic_snapshot(fixture.as_mut(), ctx, (200., 120.)).unwrap();
         assert_eq!(fixture.image.decoded_size.get_val(), Some((120, 40)));
-        assert!(!fixture.image.fault.is_visible());
+        assert!(!fixture.image.fallback.is_visible());
 
         fixture
             .image
@@ -244,7 +244,7 @@ fn replacing_or_dropping_the_owner_detaches_the_old_image_request() {
         next.set(AttachmentImageSource::Failed);
         settled_semantic_snapshot(fixture.as_mut(), ctx, (200., 120.)).unwrap();
         assert_eq!(fixture.image.decoded_size.get_val(), Some((120, 40)));
-        assert!(!fixture.image.fault.is_visible());
+        assert!(!fixture.image.fallback.is_visible());
         assert!(fixture.image.input.borrow().is_none());
 
         fixture.image.bind_source(ctx, &next, None).unwrap();
