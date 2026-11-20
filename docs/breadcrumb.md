@@ -84,9 +84,41 @@ covers paint absent from the semantic tree, not just matching boxes or role meta
 
 This checkpoint passed all 322 release tests, formatting and strict all-target release Clippy.
 
+## Caller-owned render roots
+
+The pinned Base implementation applies the breadcrumb styling directly to the element supplied
+by `render`. A fixed TextLink used to make both custom content and alternate source tags
+unrepresentable, and the ordinary anchor had no source identity for tag selectors.
+`BreadcrumbLink<W>::configure_render` attaches the recipe to the actual native root. The
+author configures the widget's children, focus and activation. That root also owns layout and
+input. The standard `BreadcrumbLink<TextLink>::configure`
+continues to provide host-routed links and inert anchor placeholders.
+
+TextLink identifies its native root as an anchor. BreadcrumbLink publishes its default
+`data-slot` on that same root. A caller can retain the native widget's source tag or pass an
+explicit one, and provide independent retained component and render attribute states. For equal
+keys, the order is component default, caller attributes, then render attributes. Use
+`Attributes::without` for an explicit removal or omit the key to reveal the lower declaration.
+The attribute adapter can be rebound only by a live owner in the same window.
+
+Both link paths use the inherited color transition above. The render adapter observes hover
+directly and reattaches its handlers if the authored widget resets its event group. It leaves
+native keyboard/focus behavior with the authored widget. A same-root authored text color
+continues to override the breadcrumb color declaration.
+
+`node reference/check-breadcrumb-render-roots.mjs --capture` refreshes the source-hashed fixture
+across Nova and Vega in both modes. The source fixture exercises anchor, button and passive
+span roots, explicit attributes and their removal, icon-only children, authored dimensions,
+hovered currentColor, and pointer/Enter/Space activation. The Release unit tests check metadata,
+semantic ownership and retirement. The `breadcrumb_render_roots` example compares actual
+paint, bounds and input against the fixture with `SHADCN_STYLE` and `SHADCN_MODE` set. All four
+profiles matched the 24 exact icon RGBA samples, the two actionable-root sizes and centers
+per profile, and the browser's mouse, Enter and Space activation counts. The paired initial
+and passive-hover captures are listed in the manifest under docs/screenshots.
+
 ## Remaining completion gates
 
-This entry is in_progress. CSS-inherited RTL flipping, arbitrary non-text Link render adapters,
-complete attribute override precedence and additional wrapped-content/DPR cases remain unverified. These are required remaining work, not exceptions that redefine parity.
+This entry is in_progress. CSS-inherited RTL flipping, late reconfiguration of authored render
+roots and additional wrapped-content/DPR cases still need end-to-end coverage. These are required remaining work, not exceptions that redefine parity.
 The full 64-component/387-export registry, App migration and retirement of the old dependency
 remain unfinished.

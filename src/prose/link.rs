@@ -4,7 +4,7 @@ use super::{
     ProseContext,
     context::{Descendants, LinkRecipe},
 };
-use crate::{bindings::Bindings, interaction::Control, theme::Theme};
+use crate::{bindings::Bindings, data::Provider, interaction::Control, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Text},
@@ -68,6 +68,8 @@ pub struct TextLink {
     recipe: StateCell<Option<LinkRecipe>>,
     #[default(None)]
     prepared: Option<(u64, u64, bool)>,
+    #[default(None)]
+    _source_element: Option<Provider>,
 }
 impl TextLink {
     pub(crate) fn use_external_outline(&self, external: bool) {
@@ -80,6 +82,7 @@ impl TextLink {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
         self.descendants = Descendants::new(ctx, self.root.as_ref());
+        self._source_element = Some(Provider::link(ctx, self.root.as_ref())?);
         self.initialize_skin();
         self.bindings.attach(ctx, self.id())
     }

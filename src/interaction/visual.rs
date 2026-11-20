@@ -5,21 +5,14 @@ use gfx_ui::{
 };
 
 #[derive(Default)]
-pub(crate) struct VisualObservers {
+pub(crate) struct HoverObservers {
     pub hovered: StateCell<bool>,
-    pub focused: StateCell<bool>,
     enter: HandlerScope,
     leave: HandlerScope,
-    focus: HandlerScope,
-    blur: HandlerScope,
 }
 
-impl VisualObservers {
-    pub fn prepare(
-        &mut self,
-        ctx: &mut BuildContext,
-        root: &mut impl Widget,
-    ) -> gfx_ui::errors::Result<()> {
+impl HoverObservers {
+    pub fn prepare(&mut self, ctx: &mut BuildContext, root: &mut impl Widget) {
         let id = root.id();
         if !self.enter.is_alive() {
             let hover = self.hovered.clone();
@@ -37,6 +30,25 @@ impl VisualObservers {
             });
             self.leave = ctx.hovered_out_scope(id);
         }
+    }
+}
+
+#[derive(Default)]
+pub(crate) struct VisualObservers {
+    pub hover: HoverObservers,
+    pub focused: StateCell<bool>,
+    focus: HandlerScope,
+    blur: HandlerScope,
+}
+
+impl VisualObservers {
+    pub fn prepare(
+        &mut self,
+        ctx: &mut BuildContext,
+        root: &mut impl Widget,
+    ) -> gfx_ui::errors::Result<()> {
+        self.hover.prepare(ctx, root);
+        let id = root.id();
         if !self.focus.is_alive() {
             let focused = self.focused.clone();
             self.focus = ctx.observe_focused(id, move |event| {

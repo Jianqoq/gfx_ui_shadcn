@@ -211,7 +211,7 @@ pub(super) fn content(
     if let Some((observers, reader)) = render {
         let inherited = reader.source();
         let tokens = theme.tokens.clone();
-        let hover = observers.hovered.clone();
+        let hover = observers.hover.hovered.clone();
         let focus = observers.focused.clone();
         let target_facts = facts.clone();
         let policy = theme.motion.clone();

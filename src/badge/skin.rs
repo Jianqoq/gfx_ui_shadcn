@@ -172,7 +172,7 @@ impl Skin {
             }));
 
         let config = inputs.clone();
-        let hover = observers.hovered.clone();
+        let hover = observers.hover.hovered.clone();
         let focused = observers.focused.clone();
         let inherited_color = inherited.source();
         let ancestor = inherited_color.clone();
@@ -258,7 +258,7 @@ impl Skin {
 
         let underline_colors = colors.clone();
         let config = inputs.clone();
-        let hover = observers.hovered.clone();
+        let hover = observers.hover.hovered.clone();
         ctx.provide_default_text_style(
             owner,
             bindings.value(
@@ -289,7 +289,7 @@ impl Skin {
         )?;
 
         let config = inputs.clone();
-        let hover = observers.hovered.clone();
+        let hover = observers.hover.hovered.clone();
         let decoration = TextUnderline::new(4.0, 1.0).map_err(anyhow::Error::new)?;
         let underline = bindings
             .cell([config.dependency(), hover.dependency()], move || {

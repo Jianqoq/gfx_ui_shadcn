@@ -381,7 +381,7 @@ component to verified parity.
 | attachment | in_progress | src/attachment.rs | 5 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
-| breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
+| breadcrumb | in_progress | src/breadcrumb.rs | 13 | 80 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
@@ -1026,9 +1026,9 @@ exposed boxes (maximum delta 0.014648px) and matching native Enter/Space/Tab nav
 semantics and visible text use one live source; the failed-first missing-name case is fixed at
 that source. Default/custom separators, placeholders, retirement and node identity have focused
 tests. Fifty-six independent browser samples verify the inherited color transition; actual
-custom-color captures verify separator/ellipsis currentColor paint. [Breadcrumb](breadcrumb.md)
-records the remaining RTL, arbitrary render and complete override gates. The inventory is now 30 in progress, 34 pending and zero fully
-verified; the whole registry, App migration and legacy dependency retirement remain open.
+custom-color captures verify separator/ellipsis currentColor paint. The typed Link render adapter
+retains the native root and applies the source attribute precedence. [Breadcrumb](breadcrumb.md)
+records the evidence and remaining RTL, render reconfiguration and wrapped-content/DPR gates.
 
 
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).

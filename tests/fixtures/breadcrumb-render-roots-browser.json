@@ -1,0 +1,389 @@
+{
+  "sources": {
+    "upstream/base/breadcrumb.tsx": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "idle": [
+        {
+          "id": "anchor",
+          "tag": "a",
+          "slot": "breadcrumb-link",
+          "tone": null,
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "button",
+          "tag": "button",
+          "slot": "rendered",
+          "tone": "rendered",
+          "kept": "base",
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "span",
+          "tag": "span",
+          "slot": "breadcrumb-link",
+          "tone": "passive",
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": -1,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        }
+      ],
+      "hover": [
+        [
+          10,
+          10,
+          10,
+          255
+        ],
+        [
+          10,
+          10,
+          10,
+          255
+        ],
+        [
+          10,
+          10,
+          10,
+          255
+        ]
+      ],
+      "tones": [
+        "updated",
+        null,
+        "rendered"
+      ],
+      "activations": [
+        2,
+        3
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "idle": [
+        {
+          "id": "anchor",
+          "tag": "a",
+          "slot": "breadcrumb-link",
+          "tone": null,
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "button",
+          "tag": "button",
+          "slot": "rendered",
+          "tone": "rendered",
+          "kept": "base",
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "span",
+          "tag": "span",
+          "slot": "breadcrumb-link",
+          "tone": "passive",
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": -1,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        }
+      ],
+      "hover": [
+        [
+          250,
+          250,
+          250,
+          255
+        ],
+        [
+          250,
+          250,
+          250,
+          255
+        ],
+        [
+          250,
+          250,
+          250,
+          255
+        ]
+      ],
+      "tones": [
+        "updated",
+        null,
+        "rendered"
+      ],
+      "activations": [
+        2,
+        3
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "idle": [
+        {
+          "id": "anchor",
+          "tag": "a",
+          "slot": "breadcrumb-link",
+          "tone": null,
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "button",
+          "tag": "button",
+          "slot": "rendered",
+          "tone": "rendered",
+          "kept": "base",
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "span",
+          "tag": "span",
+          "slot": "breadcrumb-link",
+          "tone": "passive",
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": -1,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        }
+      ],
+      "hover": [
+        [
+          10,
+          10,
+          10,
+          255
+        ],
+        [
+          10,
+          10,
+          10,
+          255
+        ],
+        [
+          10,
+          10,
+          10,
+          255
+        ]
+      ],
+      "tones": [
+        "updated",
+        null,
+        "rendered"
+      ],
+      "activations": [
+        2,
+        3
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "idle": [
+        {
+          "id": "anchor",
+          "tag": "a",
+          "slot": "breadcrumb-link",
+          "tone": null,
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "button",
+          "tag": "button",
+          "slot": "rendered",
+          "tone": "rendered",
+          "kept": "base",
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": 0,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        },
+        {
+          "id": "span",
+          "tag": "span",
+          "slot": "breadcrumb-link",
+          "tone": "passive",
+          "kept": null,
+          "color": [
+            180,
+            35,
+            24,
+            255
+          ],
+          "tab": -1,
+          "size": [
+            24,
+            24
+          ],
+          "duration": "0.15s",
+          "ownChild": true
+        }
+      ],
+      "hover": [
+        [
+          250,
+          250,
+          250,
+          255
+        ],
+        [
+          250,
+          250,
+          250,
+          255
+        ],
+        [
+          250,
+          250,
+          250,
+          255
+        ]
+      ],
+      "tones": [
+        "updated",
+        null,
+        "rendered"
+      ],
+      "activations": [
+        2,
+        3
+      ]
+    }
+  ]
+}

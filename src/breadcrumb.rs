@@ -18,7 +18,7 @@ use gfx_ui::{
     text::{TextStyle, TextWeight, TextWrap},
     var::{State, StateCell},
 };
-pub use link::BreadcrumbLink;
+pub use link::{BreadcrumbLink, BreadcrumbLinkRenderProps};
 fn validate_owner(
     ctx: &BuildContext,
     owner: gfx_ui::ids::ElementId,
