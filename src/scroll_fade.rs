@@ -3,19 +3,23 @@ use gfx_ui::{
     build::{Recording, RecordingResultExt, RecordingScopeExt, RenderCtx},
     ids::ElementId,
     motion::Ease,
+    props::BorderRadius,
     rendering::backend::{
         Brush, Canvas, Compose, Mix, PaintColor, Radius, RetainedLayerDescriptor, RetainedNodeId,
-        kurbo::{Affine, BezPath, Rect, Shape},
+        kurbo::{Affine, BezPath, Rect, RoundedRect, Shape},
     },
 };
 use std::rc::Rc;
 
 pub(crate) const REVEAL: f32 = 96.;
+const CURVE_TOLERANCE: f64 = 0.01;
 const EASE_IN_OUT: Ease = Ease::CubicBezier(0.42, 0., 0.58, 1.);
 
 pub(crate) struct View {
     pub size: (f32, f32),
     pub transform: Affine,
+    /// The border box clips the completed masked surface, including its decorations.
+    pub border_clip: Option<BorderRadius>,
     pub vertical: bool,
     pub start: f32,
     pub end: f32,
@@ -23,6 +27,7 @@ pub(crate) struct View {
 #[derive(Clone, Copy, PartialEq)]
 struct Geometry {
     rect: Rect,
+    border_clip: Option<BorderRadius>,
     vertical: bool,
     start: f64,
     end: f64,
@@ -54,6 +59,7 @@ impl Geometry {
 struct Mask {
     geometry: Geometry,
     path: BezPath,
+    border_clip: Option<BezPath>,
     paint: Rc<Canvas>,
 }
 impl Mask {
@@ -81,7 +87,22 @@ impl Mask {
         }
         Self {
             geometry: g,
-            path: g.rect.to_path(0.1),
+            path: g.rect.to_path(CURVE_TOLERANCE),
+            border_clip: g
+                .border_clip
+                .filter(|r| *r != BorderRadius::default())
+                .map(|r| {
+                    RoundedRect::from_rect(
+                        g.rect,
+                        (
+                            f64::from(r.top_left),
+                            f64::from(r.top_right),
+                            f64::from(r.bottom_right),
+                            f64::from(r.bottom_left),
+                        ),
+                    )
+                    .to_path(CURVE_TOLERANCE)
+                }),
             paint: Rc::new(canvas),
         }
     }
@@ -108,12 +129,14 @@ impl ScrollFade {
         let extent = if view.vertical { h } else { w };
         let geometry = Geometry {
             rect: Rect::new(0., 0., w, h),
+            border_clip: view.border_clip,
             vertical: view.vertical,
             start: fade_depth(extent, view.start),
             end: fade_depth(extent, view.end),
             scale: ctx.target_canvas.scale_factor(),
         };
-        if geometry.start == 0. && geometry.end == 0. {
+        let fading = geometry.start != 0. || geometry.end != 0.;
+        if !fading && geometry.border_clip.is_none() {
             return draw(ctx);
         }
         let changed = self
@@ -130,23 +153,26 @@ impl ScrollFade {
         let mask = self.mask.as_ref().unwrap();
         let transform = view.transform;
         let isolate = owner.retained(28);
+        // Apply rounded coverage once, after all strokes/backgrounds are composited.
+        // Attenuating the white and colored focus strokes separately exposes a white fringe.
+        let border_clip = mask.border_clip.as_ref().unwrap_or(&mask.path);
         if !ctx
             .begin_retained_layer(
                 isolate,
                 self.revision,
                 RetainedLayerDescriptor::Isolate {
-                    path: mask.path.clone(),
+                    path: border_clip.clone(),
                     transform,
-                    tolerance: 0.1,
+                    tolerance: CURVE_TOLERANCE,
                 },
             )
             .recording()?
         {
             ctx.target_canvas
-                .push_isolate_layer(mask.path.clone(), transform, 0.1);
+                .push_isolate_layer(border_clip.clone(), transform, CURVE_TOLERANCE);
         }
         let result = match draw(ctx) {
-            Recording::Continue(()) => {
+            Recording::Continue(()) if fading => {
                 let clip = owner.retained(29);
                 if !ctx
                     .begin_retained_layer(

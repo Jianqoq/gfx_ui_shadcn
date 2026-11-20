@@ -1,9 +1,13 @@
 import assert from "node:assert/strict"
+import fs from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright-core"
 import { createServer } from "vite"
 import "./generate.mjs"
 
+const nativeArg = process.argv.indexOf("--native-logs")
+const nativeLogs = nativeArg === -1 ? null : process.argv[nativeArg + 1]
+assert(nativeArg === -1 || nativeLogs, "Pass a DX12 capture log prefix")
 const root = import.meta.dirname
 const entry = "attachment.html"
 const server = await createServer({
@@ -84,10 +88,16 @@ async function capture(page, group, recipe) {
       }
       return points
     }
+    const red = (left, width) =>
+      Array.from(focused.getImageData(left, y, width, 1).data.filter((_, index) => index % 4 === 0))
+    const cornerTopRed = red(x, 19)
+    const [middleTopRed] = red(x + Math.floor(width / 2), 1)
     return {
       height,
       middle: changed(x + Math.floor(width / 2), y - 2, 1, height + 4).map(([, y]) => y),
       corner: changed(x - 2, y - 2, 21, 23),
+      cornerTopRed,
+      cornerOverbright: cornerTopRed.some(value => value > middleTopRed + 4),
     }
   }, { before, after })
 }
@@ -103,15 +113,29 @@ try {
     for (const mode of ["light", "dark"]) {
       for (const recipe of cases) {
         await page.goto("http://127.0.0.1:4283/" + entry + "?style=" + style + "&mode=" + mode)
-        const { height, middle, corner } = await capture(page, page.getByTestId("group"), recipe)
+        const { height, middle, corner, cornerOverbright, cornerTopRed } = await capture(page, page.getByTestId("group"), recipe)
         const caseName = [style, mode, recipe.name].join(" ")
         assert.deepEqual(middle, recipe.middle(height, mode), caseName)
         if (recipe.noCorner) assert.deepEqual(corner, [], caseName)
         if (recipe.corner) {
+          // The edge fade masks the white outside band at the authored rounded corner.
+          if (mode === "dark") assert.equal(cornerOverbright, false, caseName)
           const row = corner.filter(([, y]) => y === 0)
           assert(row.length > 0 && row[0][0] >= recipe.corner[0] && row[0][0] <= recipe.corner[1], caseName)
         }
-        console.log(caseName, JSON.stringify({ height, middle, cornerChanges: corner.length }))
+        const cornerProfile = recipe.corner && mode === "dark" ? cornerTopRed : undefined
+        let maximumChannelError
+        if (nativeLogs && cornerProfile) {
+          const log = await fs.readFile(nativeLogs + "-" + style + "-" + mode + "-asymmetric.log", "utf8")
+          const capture = /^Asymmetric dark corner red: ([^\r\n]+)$/m.exec(log)
+          assert(capture, "Missing native corner samples in " + caseName)
+          const actual = JSON.parse(capture[1])
+          assert.equal(actual.length, cornerProfile.length, caseName)
+          maximumChannelError = Math.max(...actual.map((v, i) => Math.abs(v - cornerProfile[i])))
+          // Both renderers use the same clipping geometry. Their curve coverage differs at 1×.
+          assert(maximumChannelError <= 16, caseName + " dark corner coverage: " + maximumChannelError)
+        }
+        console.log(caseName, JSON.stringify({ height, middle, cornerChanges: corner.length, cornerProfile, maximumChannelError }))
       }
     }
   }

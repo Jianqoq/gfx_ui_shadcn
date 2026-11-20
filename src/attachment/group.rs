@@ -17,8 +17,8 @@ use crate::{
 use fade::GroupFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
-    elements::{DynChildren, Empty},
+    build::{BuildContext, Recording, RecordingResultExt, RenderCtx, SceneInfo, Widget},
+    elements::{ChildPaintPhase, DynChildren, Empty},
     ids::ElementId,
     interaction::component_event::HorizontalScrollDirection,
     layout::StyleExt,
@@ -28,8 +28,9 @@ use gfx_ui::{
     },
     macros::{WidgetTrace, component},
     prelude::*,
+    props::BorderRadius,
     scene::scene_ctx::{PresentationFrame, SceneCtx},
-    var::State,
+    var::{State, VarCellArg},
 };
 use outline::GroupOutline;
 use presentation::{InlineSpace, overflow_end};
@@ -244,6 +245,12 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
         return Ok(false);
     }
     let viewport = viewport_node.layout();
+    let border = viewport.border;
+    v.outline.minimum_border = border
+        .left
+        .min(border.right)
+        .min(border.top)
+        .min(border.bottom);
     let (parent_x, parent_y) = v.inner.root.get_base().get_parent_pos();
     let origin = (
         f64::from(parent_x) + f64::from(viewport.location.x),
@@ -347,6 +354,13 @@ fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
         v.scroll.maximum(),
         v.scroll.is_rtl(),
     );
+    let radius = v
+        .inner
+        .root
+        .surface()
+        .resolved_border_radius()
+        .recording()?;
+    let focused = v.outline.is_focused();
     let view = FadeView {
         size: (
             v.paint_bounds.width() as f32,
@@ -354,6 +368,7 @@ fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
         ),
         transform: viewport.world_transform()
             * Affine::translate((v.paint_bounds.x0, v.paint_bounds.y0)),
+        border_clip: (focused || radius != BorderRadius::default()).then_some(radius),
         vertical: false,
         start,
         end,
@@ -361,8 +376,25 @@ fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
     let id = v.inner.id();
     let (size, transform) = (view.size, view.transform);
     v.fade.mask.render(ctx, id, view, |ctx| {
-        v.inner.render(ctx)?;
-        v.outline.render(ctx, id, size, transform)
+        if !focused {
+            return v.inner.render(ctx);
+        }
+        let GroupSurface {
+            root,
+            frame,
+            content,
+            ..
+        } = v.inner.as_mut();
+        root.render_interleaved_children(
+            ctx,
+            |ctx, phase| {
+                if phase == ChildPaintPhase::BeforeDecoration {
+                    ctx.render_widget(frame.as_mut())?;
+                }
+                content.render_child_paint_phase(ctx, phase)
+            },
+            |ctx, _| v.outline.render(ctx, id, size, transform, radius),
+        )
     })
 }
 
@@ -404,6 +436,15 @@ impl AttachmentGroup {
         self.configure(ctx)?;
         self.outline.set_theme(theme);
         Ok(())
+    }
+
+    /// Move the keyboard-visible outline in logical pixels. Negative values inset it.
+    pub fn focus_outline_offset<'a>(
+        &mut self,
+        offset: impl Into<VarCellArg<'a, f32>>,
+    ) -> &mut Self {
+        self.outline.set_offset(offset.into());
+        self
     }
 
     /// Distance from the inline start, in logical pixels, including in RTL layouts.

@@ -137,6 +137,7 @@ pub struct Attachment {
 }
 impl Attachment {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root.positioned_paint(true);
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Root)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
         let id = self.id();

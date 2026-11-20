@@ -1,13 +1,15 @@
 use crate::{
     bindings::Bindings,
-    focus_outline::RectangleOutline,
+    focus_outline::{RectangleOutline, RectangleOutlineStyle},
     theme::{Theme, Tokens, alpha},
 };
 use gfx_ui::{
     Color,
-    build::{BuildContext, Recording, RenderCtx, Widget},
+    build::{BuildContext, Recording, RecordingResultExt, RenderCtx, Widget},
     ids::ElementId,
     lib::peniko::kurbo::Affine,
+    props::BorderRadius,
+    var::VarCellArg,
 };
 use std::{
     cell::Cell,
@@ -19,6 +21,9 @@ pub(super) struct GroupOutline {
     ring: Rc<Cell<Color>>,
     redraw: Weak<Cell<bool>>,
     theme: Bindings,
+    offset_bindings: Bindings,
+    offset: Rc<Cell<f32>>,
+    pub(super) minimum_border: f32,
     paint: RectangleOutline,
 }
 impl GroupOutline {
@@ -41,11 +46,16 @@ impl GroupOutline {
         });
         let theme = Bindings::default();
         theme.attach(ctx, viewport.id())?;
+        let offset_bindings = Bindings::default();
+        offset_bindings.attach(ctx, viewport.id())?;
         Ok(Self {
             focused,
             ring: Rc::new(Cell::new(alpha(Tokens::default().ring, 0.5))),
             redraw: Rc::downgrade(&viewport.get_base().get_redraw_signal()),
             theme,
+            offset_bindings,
+            offset: Rc::new(Cell::new(0.)),
+            minimum_border: 0.,
             paint: RectangleOutline::default(),
         })
     }
@@ -64,18 +74,87 @@ impl GroupOutline {
         });
     }
 
+    pub fn set_offset(&self, offset: VarCellArg<'_, f32>) {
+        self.offset_bindings.clear();
+        let value = self.offset.clone();
+        let redraw = self.redraw.clone();
+        let apply = move |offset| {
+            if value.replace(offset) != offset
+                && let Some(redraw) = redraw.upgrade()
+            {
+                redraw.set(true);
+            }
+        };
+        match offset {
+            VarCellArg::Value(offset) => apply(offset),
+            VarCellArg::State(source) => self.offset_bindings.watch(source, apply),
+        }
+    }
+
+    pub fn is_focused(&self) -> bool {
+        self.focused.get()
+    }
+
     pub fn render(
         &mut self,
         ctx: &mut RenderCtx,
         owner: ElementId,
         size: (f32, f32),
         transform: Affine,
+        radius: BorderRadius,
     ) -> Recording {
         if self.focused.get() {
+            let offset = self.offset.get();
+            if !offset.is_finite() {
+                return Err(anyhow::anyhow!(
+                    "Attachment Group outline offset must be finite"
+                ))
+                .recording();
+            }
+            let style = RectangleOutlineStyle {
+                radius,
+                minimum_border: self.minimum_border,
+                offset,
+            };
             self.paint
-                .render(ctx, owner, size, transform, self.ring.get())
+                .render(ctx, owner, size, transform, self.ring.get(), style)
         } else {
             Recording::Continue(())
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::{elements::Rect as Surface, testing::with_build_context, var::StateCell};
+
+    #[test]
+    fn authored_offset_updates_are_paint_only_and_retire_with_the_viewport() {
+        with_build_context(|ctx| {
+            let mut viewport = Surface::build(ctx).unwrap();
+            let outline = GroupOutline::new(ctx, viewport.as_mut()).unwrap();
+            let offset = StateCell::new(-1.);
+            outline.set_offset((&offset).into());
+            assert_eq!(outline.offset.get(), -1.);
+            let redraw = viewport.get_base().get_redraw_signal();
+            redraw.set(false);
+            offset.set(-4.);
+            assert_eq!(outline.offset.get(), -4.);
+            assert!(redraw.get());
+
+            outline.set_offset(3_f32.into());
+            redraw.set(false);
+            offset.set(-9.);
+            assert_eq!(outline.offset.get(), 3.);
+            assert!(!redraw.get());
+
+            outline.set_offset((&offset).into());
+            viewport.drop_widget(ctx).unwrap();
+            redraw.set(false);
+            offset.set(8.);
+            assert_eq!(outline.offset.get(), -9.);
+            assert!(!redraw.get());
+        });
     }
 }

@@ -384,3 +384,25 @@ captured geometry, the resulting native snap offset and the extended 524 px scro
 The [native window scenario](../examples/attachment/group_focus_capture.rs) presses Tab in
 both inline directions and compares the measured scroll offsets and target bounds for all
 five cases against Chrome.
+
+### Authored Group outline geometry
+
+The visible outline now reads the viewport's resolved per-corner radii, including live
+style and capsule changes. Its interior inset follows the thinnest border edge up to
+1 logical pixel. The public focus_outline_offset setter accepts native scalar or live
+state input and changes only paint. The fitted viewport border box clips the complete
+masked surface after the white and colored strokes are composited. Previously a
+rectangular viewport mask exposed the outside stroke at custom rounded corners.
+Clipping each stroke separately also left a bright fringe in dark mode.
+The geometry tests cover rounded corners, independent axis limits, positive offsets
+and paint-source retirement.
+
+The Group draws an inset outline after normal-flow and negative-z content. Positioned
+and positive-z children paint above it. For a custom native child whose source counterpart
+is positioned, set positioned_paint(true) so the native paint order matches. The marker
+does not change layout or sequential focus order. The Chrome and DX12 scenarios verify
+both paint phases, the top and bottom center rows, and the first visible asymmetric
+corner pixel. Dark-mode probes compare the raw red channel near that corner. They allow
+up to 16 channel steps for antialiasing until both engines' coverage matches. At 1× DX12,
+the measured maximum was 14 steps after clipping the complete surface. Exact curved-edge
+coverage and further DPI cases remain open.

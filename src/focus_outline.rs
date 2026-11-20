@@ -2,7 +2,7 @@
 mod path;
 mod rectangle;
 mod region;
-pub(crate) use rectangle::RectangleOutline;
+pub(crate) use rectangle::{RectangleOutline, RectangleOutlineStyle};
 
 const CORNER_RADIUS: f64 = 3.;
 const STROKE_WIDTH: f64 = 2.;

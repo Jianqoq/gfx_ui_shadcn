@@ -254,6 +254,7 @@ fn render(value: &mut CodeBlockContent, ctx: &mut RenderCtx) -> Recording {
     let geometry = fade::View {
         size: view.get_size(),
         transform: view.world_transform(),
+        border_clip: None,
         vertical,
         start,
         end,

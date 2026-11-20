@@ -1,4 +1,6 @@
 //! Actual-window Attachment variants, overflow, generated boxes and custom-root activation.
+#[path = "attachment/authored_outline_capture.rs"]
+mod authored_outline_capture;
 #[path = "attachment/capture.rs"]
 mod capture;
 #[path = "support/attachment_fixture.rs"]
@@ -50,6 +52,7 @@ impl WidgetInit for fixture::Case {
         if std::env::var_os("SHADCN_CAPTURE").is_some()
             || fixture::captures_image_lifecycle()
             || wheel_capture::enabled()
+            || authored_outline_capture::recipe().is_some()
             || group_focus_capture::direction().is_some()
             || fixture::svg_composition().is_some()
             || fixture::spinner_composition().is_some()
@@ -58,7 +61,10 @@ impl WidgetInit for fixture::Case {
                 .motion
                 .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
         }
-        if let Some(direction) = group_focus_capture::direction() {
+        if let Some(recipe) = authored_outline_capture::recipe() {
+            self.configure_surface(ctx, &theme)?;
+            authored_outline_capture::configure(&self.root, &theme, recipe)
+        } else if let Some(direction) = group_focus_capture::direction() {
             self.configure_surface(ctx, &theme)?;
             group_focus_capture::configure(&self.root, &theme, direction)
         } else {
@@ -88,6 +94,14 @@ fn main() -> anyhow::Result<()> {
                 .step("Reveal the presented descendant on Tab", move |ui| {
                     group_focus_capture::run(ui, direction)
                 }),
+        );
+    } else if let Some(recipe) = authored_outline_capture::recipe() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-attachment-authored-outline").step(
+                "Match visible pixels across authored child paint layers",
+                move |ui| authored_outline_capture::run(ui, recipe),
+            ),
         );
     } else if wheel_capture::enabled() {
         window = window.spawn_automation_test(
