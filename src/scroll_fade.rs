@@ -1,4 +1,4 @@
-//! The source mask fades preformatted output along the overflowing axis.
+//! Native paint for the shared shadcn scroll-fade utility.
 use gfx_ui::{
     build::{Recording, RecordingResultExt, RecordingScopeExt, RenderCtx},
     ids::ElementId,
@@ -10,10 +10,10 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
-const REVEAL: f64 = 96.;
+pub(crate) const REVEAL: f32 = 96.;
 const EASE_IN_OUT: Ease = Ease::CubicBezier(0.42, 0., 0.58, 1.);
 
-pub(super) struct View {
+pub(crate) struct View {
     pub size: (f32, f32),
     pub transform: Affine,
     pub vertical: bool,
@@ -88,7 +88,7 @@ impl Mask {
 }
 
 #[derive(Default)]
-pub(super) struct ScrollFade {
+pub(crate) struct ScrollFade {
     mask: Option<Mask>,
     transform: Option<Affine>,
     revision: u64,
@@ -180,8 +180,8 @@ impl ScrollFade {
     }
 }
 
-fn fade_depth(extent: f64, distance: f32) -> f64 {
-    let progress = (f64::from(distance) / REVEAL).clamp(0., 1.);
+pub(crate) fn fade_depth(extent: f64, distance: f32) -> f64 {
+    let progress = (f64::from(distance) / f64::from(REVEAL)).clamp(0., 1.);
     (extent * 0.12).min(40.)
         * EASE_IN_OUT
             .sample(progress)

@@ -107,10 +107,29 @@ handler claiming the same arrow alongside the button's passive press handling. T
 change is in renderer `9168bb7237514ba539e6f23aa916086ba1e0de0b`. The original 32 source/native states and 2,816 geometry
 comparisons remain covered in the same actual-window run.
 
+## Group edge fade
+
+The group fades its painted children into the actual background using the same retained
+compositing code as Code Block. The fade depth is capped at 12% of the viewport width and
+40 px. The pinned CSS uses the first 96 px of scroll distance and the CSS ease-in-out
+curve on each side. Native resolves the physical sides from inline direction and mirrors
+them for RTL without changing the scroll model. When the scroll range disappears,
+Chromium preserves only a completed leading fade. The resize test covers both completion
+and interruption of that fade.
+
+The [browser capture](../reference/check-attachment-fade.mjs) extracts RGB from the installed
+official group. The [pixel fixture](../tests/fixtures/attachment-fade-browser.json) covers
+eight phases from initial fit through short and long overflows and return to fit.
+The [native example](../examples/attachment_fade.rs) drives real wheel and resize commands
+and compares the same pixels over a colored parent. The four Nova/Vega light/dark retained
+DX12 windows matched 1,792 RGB samples across LTR and RTL with a maximum channel delta of 1.
+The full interaction example still matches 2,816 geometry boxes and 52 keyboard and
+36 wheel checkpoints.
+
 ## Remaining acceptance gates
 
-Attachment stays `in_progress`. Uploading/processing title shimmer and the group fading mask
-still need native implementation and acceptance.
+Attachment stays `in_progress`. Uploading/processing title shimmer still needs native
+implementation and acceptance.
 Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
@@ -126,8 +145,8 @@ The actual-window matrix in [attachment-comparison.json](attachment-comparison.j
 4 native windows, 32 live states and 2,816 committed boxes. The maximum geometry difference is
 0px. Physical action/open clicks, Space activation and disabled-click suppression match the
 Source event sequence. Four extra actual idle frames compare 40 non-scrolling root outlines
-in Nova/Vega light/dark: contrast and dash-gap checks reject a fallback solid border. Group-item
-fade masks remain a separate open gate. All 16 Source/native final/idle frames are archived with
+in Nova/Vega light/dark: contrast and dash-gap checks reject a fallback solid border. The group
+fade has its own pixel checkpoint above. All 16 Source/native final/idle frames are archived with
 SHA-256 hashes, the exact executable fingerprint and current native-source hashes.
 
 The dashed-border foundation is renderer `756415e76f5ce8dae1ddbe3d314ea17ac134b997`.

@@ -1,6 +1,5 @@
 //! Focusable preformatted viewport with a typed, live code document.
 mod body;
-mod fade;
 use super::{
     CodeBlockSource,
     family::{CodePart, Kind, Scope},
@@ -8,6 +7,7 @@ use super::{
 use crate::{
     native_alias::native_alias,
     scroll_area::{ScrollArea, ScrollAreaContext, ScrollAreaProps, ScrollOrientation},
+    scroll_fade as fade,
     theme::Theme,
 };
 use body::CodeBlockBody;

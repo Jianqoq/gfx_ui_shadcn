@@ -1,4 +1,5 @@
 //! Retained horizontal scrolling: native content stays mounted while its view transform moves.
+mod fade;
 mod snap;
 
 use super::context::{Kind, Part};
@@ -7,10 +8,12 @@ use crate::{
     data,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     native_alias::native_alias,
+    scroll_fade::View as FadeView,
 };
+use fade::GroupFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, FrameCallbackTrigger, Widget},
+    build::{BuildContext, FrameCallbackTrigger, Recording, RenderCtx, Widget},
     elements::{DynChildren, Empty},
     ids::ElementId,
     interaction::component_event::HorizontalScrollDirection,
@@ -51,6 +54,7 @@ pub struct AttachmentGroup {
     reading: data::Reading,
     direction: LayoutDirectionReading,
     scroll: Rc<Scroll>,
+    fade: GroupFade,
     wheel_end: FrameCallbackTrigger,
     selected_children: Vec<ElementId>,
     selector_revision: Option<(u64, u64, u64)>,
@@ -187,6 +191,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             reading,
             direction,
             scroll,
+            fade: GroupFade::default(),
             wheel_end,
             selected_children: Vec::new(),
             selector_revision: None,
@@ -270,6 +275,8 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
             .push(Area::new(id, start, layout.size.width, scrollport));
     }
     let old = v.scroll.offset.get_val();
+    v.fade
+        .update_range(v.scroll.maximum(), old, v.measured.maximum);
     if v.scroll.update_geometry(&mut v.measured) {
         v.wheel_end.cancel();
     }
@@ -308,7 +315,25 @@ fn hit(
     v.inner.hit_test(out, p, clip)
 }
 
-native_alias!([] AttachmentGroup=>GroupSurface,build:build,before:before,hit:hit,after:after);
+fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
+    let viewport = v.inner.root.get_base();
+    let (start, end) = v.fade.physical_edges(
+        v.scroll.offset.get_val(),
+        v.scroll.maximum(),
+        v.scroll.is_rtl(),
+    );
+    let view = FadeView {
+        size: viewport.get_size(),
+        transform: viewport.world_transform(),
+        vertical: false,
+        start,
+        end,
+    };
+    let id = v.inner.id();
+    v.fade.mask.render(ctx, id, view, |ctx| v.inner.render(ctx))
+}
+
+native_alias!([] AttachmentGroup=>GroupSurface,build:build,before:before,hit:hit,after:after,render:render);
 
 impl AttachmentGroup {
     pub fn configure(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
