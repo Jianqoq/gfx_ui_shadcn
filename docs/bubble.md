@@ -95,6 +95,30 @@ the trigger, chip and removal owner across the five live phases.
 Reproduce with node reference/check-bubble-control-source-tags.mjs --capture and
 cargo test --release --locked --features dx12 --test bubble_control_source_tags.
 
+## Nested reaction positioning
+
+The source places BubbleReactions relative to its nearest positioned box.
+Bubble establishes that box and BubbleGroup follows the source's static position.
+An authored relative wrapper can still establish its own containing block.
+The renderer converts Taffy's containing-block-relative coordinates before
+accumulating native parent positions. This fixes duplicated wrapper margins in
+paint, hit testing and accessibility.
+
+The browser fixture records 60 combinations across Nova, Vega, light and dark.
+The normal native Release regression compares 36 group and custom wrapper cases,
+including pointer targeting, explicit positioning and reconfiguration. The other
+24 cases describe nested BubbleContent. The explicit native clip covers all
+descendants even when their containing block is outside that clip. The ignored
+positioned_reactions_escape_a_static_content_clip_like_the_source test preserves
+the exact geometry and pointer expectations for this renderer gap. BubbleContent
+retains its existing default position until both painting and hit testing can
+follow the source's clip ancestry.
+
+Reproduce the browser fixture with node reference/check-bubble-positioning.mjs
+--capture. Run cargo test --release --locked --features dx12 --test
+bubble_positioning for the normal native checks and include -- --ignored for the
+nested content clip comparison.
+
 ## Reaction stacking
 
 The source places reactions at stacking level 10. The native reaction root uses that level for

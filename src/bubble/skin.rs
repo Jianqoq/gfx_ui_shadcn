@@ -33,14 +33,16 @@ fn text_direction(direction: Option<LayoutDirection>) -> Option<TextAlignDirecti
 }
 pub(super) fn group(root: &mut DynChildren, part: &Part) {
     part.bind_direction(root);
-    root.flex_direction(flex_column())
+    root.position(taffy::Position::Static)
+        .flex_direction(flex_column())
         .min_width(px(0.0))
         .gap(px(8.0));
 }
 pub(super) fn bubble(root: &mut DynChildren, part: &Part) {
     part.bind_direction(root);
     let scope = &part.indexed.bindings;
-    root.width(taffy::Dimension::fit_content())
+    root.position(relative())
+        .width(taffy::Dimension::fit_content())
         .min_width(px(0.0))
         .flex_direction(flex_column())
         .gap(px(4.0));

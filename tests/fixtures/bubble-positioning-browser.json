@@ -1,0 +1,492 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "themes": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "states": [
+    {
+      "phase": "default",
+      "cases": [
+        {
+          "id": "group-top",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            27,
+            -3,
+            26,
+            12
+          ],
+          "chip": [
+            33,
+            -1,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "group-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "content-top",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            27,
+            -3,
+            26,
+            12
+          ],
+          "chip": [
+            33,
+            -1,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "content-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "custom-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        }
+      ]
+    },
+    {
+      "phase": "positioned",
+      "cases": [
+        {
+          "id": "group-top",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            52,
+            12,
+            26,
+            12
+          ],
+          "chip": [
+            58,
+            14,
+            14,
+            8
+          ],
+          "position": "relative",
+          "containingBlock": "wrapper"
+        },
+        {
+          "id": "group-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            124,
+            56,
+            26,
+            12
+          ],
+          "chip": [
+            130,
+            58,
+            14,
+            8
+          ],
+          "position": "relative",
+          "containingBlock": "wrapper"
+        },
+        {
+          "id": "content-top",
+          "hit": false,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            53,
+            13,
+            26,
+            12
+          ],
+          "chip": [
+            59,
+            15,
+            14,
+            8
+          ],
+          "position": "relative",
+          "containingBlock": "wrapper"
+        },
+        {
+          "id": "content-bottom",
+          "hit": false,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            123,
+            55,
+            26,
+            12
+          ],
+          "chip": [
+            129,
+            57,
+            14,
+            8
+          ],
+          "position": "relative",
+          "containingBlock": "wrapper"
+        },
+        {
+          "id": "custom-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            124,
+            56,
+            26,
+            12
+          ],
+          "chip": [
+            130,
+            58,
+            14,
+            8
+          ],
+          "position": "relative",
+          "containingBlock": "wrapper"
+        }
+      ]
+    },
+    {
+      "phase": "restored",
+      "cases": [
+        {
+          "id": "group-top",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            27,
+            -3,
+            26,
+            12
+          ],
+          "chip": [
+            33,
+            -1,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "group-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "content-top",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            27,
+            -3,
+            26,
+            12
+          ],
+          "chip": [
+            33,
+            -1,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "content-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        },
+        {
+          "id": "custom-bottom",
+          "hit": true,
+          "shell": [
+            15,
+            6,
+            240,
+            76
+          ],
+          "wrapper": [
+            40,
+            21,
+            122,
+            38
+          ],
+          "reaction": [
+            217,
+            79,
+            26,
+            12
+          ],
+          "chip": [
+            223,
+            81,
+            14,
+            8
+          ],
+          "position": "static",
+          "containingBlock": "shell"
+        }
+      ]
+    }
+  ]
+}
