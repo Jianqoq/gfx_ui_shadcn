@@ -68,6 +68,69 @@ async fn verify_wheel_snap(ui: &UiAutomation) -> anyhow::Result<Vec<f64>> {
     Ok(offsets)
 }
 
+async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>> {
+    // Return from the last wheel position with real input. The last ordinary control in
+    // the fixture is immediately before the overflowing group's fallback in Tab order.
+    ui.scroll(800. / 40., 0.).await?;
+    anyhow::ensure!(
+        scroll_offset(&read(ui).await?) == 0.,
+        "Group did not return to its start"
+    );
+    ui.find_by_id("no-media-trigger").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    anyhow::ensure!(
+        snapshot
+            .unique_node_by_automation_id("group")
+            .is_some_and(|node| node.focused),
+        "Tab did not stop on the overflowing group"
+    );
+    let mut offsets = Vec::new();
+    for (key, expected) in [
+        (NamedKey::Home, 0.),
+        (NamedKey::ArrowRight, 272.),
+        (NamedKey::ArrowRight, 476.),
+        (NamedKey::End, 476.),
+        (NamedKey::ArrowLeft, 272.),
+        (NamedKey::PageUp, 272.),
+        (NamedKey::ArrowLeft, 0.),
+    ] {
+        ui.press_key(Key::Named(key)).await?;
+        let actual = scroll_offset(&read(ui).await?);
+        anyhow::ensure!(
+            (actual - expected).abs() < 0.07,
+            "Attachment {key:?} settled to {actual}px, expected {expected}px"
+        );
+        offsets.push(actual);
+    }
+    ui.invoke_command("attachment.keyboard-add-controls")
+        .await?;
+    ui.wait_for_id("group-native-control-first")
+        .visible()
+        .await?;
+    ui.find_by_id("no-media-trigger").await?.focus().await?;
+    for (id, expected) in [
+        ("group-native-control-first", 0.),
+        ("group-native-control-second", 476.),
+    ] {
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+        let actual = scroll_offset(&read(ui).await?);
+        anyhow::ensure!(
+            ui.semantics_snapshot()
+                .await?
+                .unique_node_by_automation_id(id)
+                .is_some_and(|node| node.focused),
+            "Tab did not reach {id}"
+        );
+        anyhow::ensure!(
+            (actual - expected).abs() < 0.07,
+            "Focus on {id} settled to {actual}px, expected {expected}px"
+        );
+        offsets.push(actual);
+    }
+    Ok(offsets)
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     ui.wait_for_id("h-default-trigger").visible().await?;
@@ -114,10 +177,11 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let frame = format!("artifacts/native-attachment-{style}-{mode}.png");
     ui.screenshot_full().await?.save(&frame)?;
     let wheel_offsets = verify_wheel_snap(&ui).await?;
+    let keyboard_offsets = verify_viewport_keyboard(&ui).await?;
     std::fs::write(
         format!("artifacts/native-attachment-{style}-{mode}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"phases":phases,"stateFrames":state_frames,"frame":frame,"wheelOffsets":wheel_offsets,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"phases":phases,"stateFrames":state_frames,"frame":frame,"wheelOffsets":wheel_offsets,"keyboardOffsets":keyboard_offsets,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

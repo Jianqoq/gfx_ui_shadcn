@@ -239,7 +239,9 @@
       "semantic_tests": [
         "src/attachment/tests.rs",
         "tests/attachment.rs",
-        "reference/check-attachment-snap.mjs"
+        "reference/check-attachment-snap.mjs",
+        "reference/check-attachment-keyboard.mjs",
+        "src/attachment/group/snap.rs"
       ],
       "visual_captures": [
         "docs/screenshots/attachment-native-nova-light.png",

@@ -387,6 +387,35 @@ impl Case {
                 group.configure(c)?;
                 group.width(px(340.));
                 f.record(c, "group", group.as_mut())?;
+                let content = group.inner.content.handle();
+                let command = gfx_ui::Command::new(
+                    "attachment.keyboard-add-controls",
+                    "Add focusable descendants to the existing group",
+                    move |_| {
+                        for (name, left) in [
+                            ("group-native-control-first", 276.),
+                            ("group-native-control-second", 552.),
+                        ] {
+                            content.push_with::<Rect, _>(move |control, _| {
+                                control.automation_id(name);
+                                control
+                                    .position(absolute())
+                                    .inset_left(px(left))
+                                    .inset_top(px(6.))
+                                    .width(px(264.))
+                                    .height(px(18.));
+                                control.interaction_handle().set_focus_target(true);
+                                Ok(())
+                            })?;
+                        }
+                        Ok(())
+                    },
+                );
+                let id = group.id();
+                group.inner.root.on_mounted(c, move |e| {
+                    e.build_context()?.register_command(id, &command)?;
+                    Ok(())
+                });
                 for name in ["one", "two", "three"] {
                     item(
                         &group.inner.content,

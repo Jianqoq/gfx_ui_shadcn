@@ -22,6 +22,21 @@ impl Area {
             end: origin + excess,
         }
     }
+    fn directional_offset(self, current: f32, step: f32, maximum: f32) -> Option<f32> {
+        let start = self.start.clamp(0., maximum);
+        let end = self.end.clamp(0., maximum);
+        let offset = if step > 0. && current < start {
+            start
+        } else if step < 0. && current > end {
+            end
+        } else if current >= start && current <= end {
+            (current + step).clamp(start, end)
+        } else {
+            return None;
+        };
+        (offset != current).then_some(offset)
+    }
+
     fn offset(self, intended: f32, maximum: f32) -> f32 {
         intended.clamp(self.start, self.end).clamp(0., maximum)
     }
@@ -68,13 +83,74 @@ impl Scroll {
         self.state.borrow().geometry.maximum
     }
 
+    pub fn is_rtl(&self) -> bool {
+        self.state.borrow().geometry.direction.is_rtl()
+    }
+
     pub fn relative_to(&self, physical_delta: f32) -> f32 {
-        let sign = if self.state.borrow().geometry.direction.is_rtl() {
-            1.
-        } else {
-            -1.
-        };
+        let sign = if self.is_rtl() { 1. } else { -1. };
         self.offset.get_val() + physical_delta * sign
+    }
+
+    pub fn key_step(&self, right: bool) -> bool {
+        let current = self.offset.get_val();
+        let mut state = self.state.borrow_mut();
+        // Chromium's direction-only strategy visits the next point, even when the ordinary
+        // fixed arrow step would end closer to the current point. Wide snap areas can pan.
+        let step = if right == state.geometry.direction.is_rtl() {
+            -40.
+        } else {
+            40.
+        };
+        let next = state
+            .geometry
+            .areas
+            .iter()
+            .filter_map(|area| {
+                area.directional_offset(current, step, state.geometry.maximum)
+                    .map(|offset| (offset, area.id))
+            })
+            .min_by(|(a, _), (b, _)| (a - current).abs().total_cmp(&(b - current).abs()));
+        let (offset, target) = if let Some((offset, id)) = next {
+            (offset, Some(id))
+        } else if state.geometry.areas.is_empty() {
+            ((current + step).clamp(0., state.geometry.maximum), None)
+        } else {
+            return false;
+        };
+        state.target = target;
+        drop(state);
+        self.offset.set_if_changed(offset);
+        offset != current
+    }
+
+    pub fn reveal_focus(&self, start: f32, end: f32, viewport: f32) -> bool {
+        let current = self.offset.get_val();
+        let visible = |offset| end > offset && start < offset + viewport;
+        if visible(current) || start >= end || viewport <= 0. {
+            return false;
+        }
+        let extent = (end - start).min(viewport);
+        let intended = if end <= current {
+            end - extent
+        } else {
+            start + extent - viewport
+        };
+        let mut state = self.state.borrow_mut();
+        let geo = &state.geometry;
+        let intended = intended.clamp(0., geo.maximum);
+        let candidate = geo
+            .areas
+            .iter()
+            .map(|area| (area.offset(intended, geo.maximum), area.id))
+            .filter(|(offset, _)| visible(*offset))
+            .min_by(|(a, _), (b, _)| (a - intended).abs().total_cmp(&(b - intended).abs()));
+        let (offset, target) =
+            candidate.map_or((intended, None), |(offset, id)| (offset, Some(id)));
+        state.target = target;
+        drop(state);
+        self.offset.set_if_changed(offset);
+        offset != current
     }
 
     pub fn preview(&self, requested: f32) -> bool {
@@ -115,5 +191,77 @@ impl Scroll {
         drop(state);
         self.offset.set_if_changed(offset);
         true
+    }
+}
+
+#[cfg(test)]
+mod keyboard_tests {
+    use super::*;
+
+    #[test]
+    fn direction_only_keys_match_both_flows_and_pan_the_oversized_interval() {
+        for direction in [Direction::Ltr, Direction::Rtl] {
+            let model = Scroll::default();
+            let mut measured = Geometry {
+                direction,
+                maximum: 434.,
+                areas: [
+                    Area::new(ElementId::new(1), 0., 120., 220.),
+                    Area::new(ElementId::new(2), 132., 360., 220.),
+                    Area::new(ElementId::new(3), 504., 150., 220.),
+                ]
+                .into(),
+            };
+            model.update_geometry(&mut measured);
+            let towards_end = !direction.is_rtl();
+            assert!(!model.key_step(!towards_end));
+            for expected in [128., 168., 208., 248., 276., 434.] {
+                assert!(model.key_step(towards_end));
+                assert_eq!(model.offset.get_val(), expected, "{direction:?}");
+            }
+            assert!(!model.key_step(towards_end));
+            for expected in [276., 236., 196., 156., 128., 0.] {
+                assert!(model.key_step(!towards_end));
+                assert_eq!(model.offset.get_val(), expected, "{direction:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn newly_focused_control_reveals_only_when_completely_outside() {
+        let model = Scroll::default();
+        model.update_geometry(&mut Geometry {
+            maximum: 476.,
+            areas: [0., 276., 552.]
+                .into_iter()
+                .enumerate()
+                .map(|(index, start)| {
+                    Area::new(ElementId::new(index as u64 + 1), start, 264., 340.)
+                })
+                .collect(),
+            ..Default::default()
+        });
+        assert!(!model.reveal_focus(276., 540., 340.));
+        assert!(model.reveal_focus(552., 816., 340.));
+        assert_eq!(model.offset.get_val(), 476.);
+        assert!(!model.reveal_focus(276., 540., 340.));
+        assert!(model.reveal_focus(12., 52., 340.));
+        assert_eq!(model.offset.get_val(), 0.);
+    }
+
+    #[test]
+    fn without_a_snap_area_keys_scroll_the_normal_fixed_increment() {
+        let model = Scroll::default();
+        model.update_geometry(&mut Geometry {
+            maximum: 64.,
+            ..Default::default()
+        });
+        assert!(model.key_step(true));
+        assert_eq!(model.offset.get_val(), 40.);
+        assert!(model.key_step(true));
+        assert_eq!(model.offset.get_val(), 64.);
+        assert!(!model.key_step(true));
+        assert!(model.key_step(false));
+        assert_eq!(model.offset.get_val(), 24.);
     }
 }

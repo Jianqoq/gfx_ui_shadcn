@@ -13,7 +13,8 @@ use gfx_ui::{
     build::{BuildContext, FrameCallbackTrigger, Widget},
     elements::{DynChildren, Empty},
     ids::ElementId,
-    layout::StyleExt,
+    input::{ElementState, Key, NamedKey},
+    layout::{LayoutTree, StyleExt},
     lib::{peniko::kurbo::Affine, taffy::Display},
     macros::{WidgetTrace, component},
     prelude::*,
@@ -137,6 +138,56 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             }
             Ok(())
         });
+        let end = wheel_end.clone();
+        let model = scroll.clone();
+        inner.root.on_keyboard_input(ctx, move |e, mods| {
+            if e.event.state != ElementState::Pressed
+                || mods.control_key()
+                || mods.alt_key()
+                || mods.super_key()
+            {
+                return Ok(());
+            }
+            let right = match e.event.logical_key {
+                Key::Named(NamedKey::ArrowRight) => true,
+                Key::Named(NamedKey::ArrowLeft) => false,
+                _ => return Ok(()),
+            };
+            end.cancel();
+            if model.key_step(right) {
+                e.request_redraw();
+            }
+            Ok(())
+        });
+        let viewport = inner.id();
+        let frame = inner.frame.id();
+        let content = inner.content.id();
+        let model = scroll.clone();
+        let end = wheel_end.clone();
+        // Focus transfers can complete in a frame without layout. Use the actual target
+        // event and the committed scrollport, rather than waiting for another measurement.
+        ctx.observe_descendant_focus(viewport, move |e| {
+            let target = e.event.id;
+            let span = focus_span(e.build_context()?.tree, target, content);
+            let Some((x, width)) = span else {
+                return Ok(());
+            };
+            let viewport_layout = e.taffy_layout(viewport)?;
+            let left = viewport_layout.border.left;
+            let right = viewport_layout.size.width - viewport_layout.border.right;
+            let origin = e.taffy_layout(frame)?.location.x + e.taffy_layout(content)?.location.x;
+            let physical = origin + x;
+            let start = if model.is_rtl() {
+                right - physical - width
+            } else {
+                physical - left
+            };
+            if model.reveal_focus(start, start + width, right - left) {
+                end.cancel();
+                e.request_redraw();
+            }
+            Ok(())
+        })?;
         Ok(Box::new(AttachmentGroup {
             inner,
             part,
@@ -231,7 +282,30 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
     if v.scroll.update_geometry(&mut v.measured) {
         v.wheel_end.cancel();
     }
+    let id = v.inner.root.id();
+    let fallback = v.scroll.maximum() > 0. && !ctx.has_sequential_focus_descendant(id);
+    let interaction = v.inner.root.interaction_handle();
+    interaction.set_tab_stop(fallback);
+    interaction.set_focus_target(fallback || ctx.focused_element() == Some(id));
     Ok(old != v.scroll.offset.get_val())
+}
+
+// Read committed content-space bounds. An independently projected surface is outside
+// the owner's scrolling viewport even when its native event ancestry remains attached.
+fn focus_span(tree: &LayoutTree, target: ElementId, content: ElementId) -> Option<(f32, f32)> {
+    let target = tree.node(target).ok()?;
+    let width = target.layout().size.width;
+    let mut x = 0.;
+    for ancestor in target.ancestors() {
+        if ancestor.id() == content {
+            return Some((x, width));
+        }
+        if !ancestor.is_visible() || tree.is_window_layout_root(ancestor.id()) {
+            break;
+        }
+        x += ancestor.layout().location.x;
+    }
+    None
 }
 
 fn hit(

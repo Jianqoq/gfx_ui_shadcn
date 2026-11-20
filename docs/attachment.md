@@ -37,6 +37,15 @@ upload, persistence and navigation logic. No browser runtime or legacy component
   between items. A single owner-scoped deferred callback settles native wheel bursts.
   Semantic and explicit requests settle immediately.
 
+- The group takes a fallback Tab stop when horizontal content overflows and no eligible
+  local descendant is in sequential focus order. Physical Left/Right keys on the group use
+  directional snapping. An oversized attachment pans in 40px steps within its interval.
+- Newly focused controls retain the current offset when any portion is visible. A completely
+  offscreen control triggers a reveal followed by a visible snap selection. Focus can change
+  without a layout commit, so the renderer delivers the real transfer to the group and it
+  uses the existing committed measurements. The event observer leaves portal focus in its
+  own layout domain.
+
 ## Evidence
 
 `reference/capture-attachment.mjs` executes the actual pinned source in Chrome. The source
@@ -65,6 +74,30 @@ run matched 32 existing states, 2,816 layout boxes with zero measured geometry
 deviation, and 40 idle outline samples. The workspace passed 1,437 Release tests,
 including the installed-source consumer. Five existing tests are ignored.
 
+### Browser keyboard reference
+
+Run `node reference/check-attachment-keyboard.mjs` to exercise the installed Nova and Vega
+groups. A group with horizontal overflow enters the Tab order when its content has no
+sequential focus target. Disabled and programmatic-only controls leave the fallback available.
+A group without overflow is skipped. [Chromium keyboard focus rules](https://developer.chrome.com/blog/keyboard-focusable-scrollers)
+
+Arrow keys choose the next target in their physical direction. An oversized item can scroll
+by 40px within its coverage interval before continuing to the next attachment. Home, End and
+Page Up left the horizontal position unchanged in this fixture. The normal offsets are
+0, 272 and 476px. In RTL the physical arrows reverse and Chromium reports negative offsets.
+[Chromium snap-selection strategies](https://chromium.googlesource.com/chromium/src/%2Bshow/main/cc/input/README.md)
+
+Tab moves focus onto an offscreen trigger and brings it into view. A partially visible trigger
+keeps the current position. Arrow keys still scroll from a focused trigger, while a focused
+text editor keeps them for editing. These cases are executable browser expectations for the
+native keyboard acceptance work.
+
+The native Nova/Vega light/dark matrix now matches all 36 keyboard and focus-scroll
+offsets for the tested viewport sequence, including a live descendant that replaces the
+fallback Tab stop and another that reveals from outside the viewport. It retains the
+36 wheel matches and 2,816 matching baseline boxes. This checkpoint uses renderer
+`5cbb50c619a45170282cf232bd37e893e2e8393e` for the local Tab query and committed descendant focus.
+
 ## Remaining acceptance gates
 
 Attachment stays `in_progress`. Uploading/processing title shimmer and the group fading mask
@@ -73,8 +106,9 @@ Arbitrary render replacements/HTML element selectors, arbitrary inherited font-s
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
 the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
-Native keyboard scrolling, wheel animation timing, color transitions, non-reduced motion,
-assistive technology and physical DPI remain open. The source rule for applying flex-none
+Default arrow scrolling from focused descendants, focus outline appearance, wheel animation
+timing, color transitions, non-reduced motion, assistive technology and physical DPI remain open.
+Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
 to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.
 
 ### Validated layout, interaction and idle-border checkpoint
