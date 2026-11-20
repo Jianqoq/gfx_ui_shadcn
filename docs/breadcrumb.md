@@ -56,9 +56,10 @@ color cases; leave it absent for the default palette.
 
 ## Inherited color and source transitions
 
-BreadcrumbLink reads its actual native ancestors before applying its own animated declaration.
-Excluding the link itself prevents animated paint from feeding back into the resting color. It
-uses the existing retained 150ms transition: hover, reversal, live palette changes and Instant
+BreadcrumbLink reads the native color beneath its retained text overlay. The source includes
+lower declarations on the actual render root and its native ancestry. The overlay preserves
+separate component recipe and authored fields on that root. It uses the existing retained 150ms
+transition for hover, reversal, live palette changes and Instant
 policy retarget paint without rebuilding nodes, shaping text again or walking ancestors each
 frame. Native non-solid text brushes remain inherited at rest; CSS color transitions apply to
 solid colors, with a discrete hover override for that native-only extension.
@@ -131,6 +132,12 @@ replacing the original handler. The failed-first run reproduced the hover color 
 All four native profiles matched the sixteen additional color samples and activation
 checks. The four disabled-hover screenshot pairs were pixel-identical.
 
+An authored render root can replace its own default text recipe while Breadcrumb is mounted.
+The root still owns its font size and other typography. Breadcrumb's color transition owns an
+independent overlay slot. It uses the root's updated resting color and keeps the hover target
+selected by the active theme. The browser and native lifecycle scenes exercise a replacement
+recipe while the pointer remains over the button, then compare the new resting color after exit.
+
 ## Inline direction and separator styling
 
 BreadcrumbList projects the nearest authored layout direction into the native flex row
@@ -163,9 +170,16 @@ cover the same profiles. The fixture comparisons found 64 differing pixels in li
 mode and 112 in dark mode, with the sampled differences concentrated on the chevron
 stroke and rounded-corner antialiasing.
 
+The text ownership regression runs against the released renderer with the same pinned
+Inter font in Chromium and the native window. All four Nova/Vega light/dark profiles
+validate the restored authored 18 px metric, on-hover foreground and authored resting
+green on pointer exit. Each 260 × 105 pixel capture matches the authored geometry and
+sampled colors. Glyph rasterization accounts for 200 differing pixels in each light
+capture and 308 in each dark capture.
+
 ## Remaining completion gates
 
-This entry is in_progress. Independent text recipes on an authored render root, wrapped text and
+This entry is in_progress. Wrapped text and
 additional DPR cases still need end-to-end coverage. These are required remaining work, not exceptions that redefine parity.
 The full 64-component/387-export registry, App migration and retirement of the old dependency
 remain unfinished.

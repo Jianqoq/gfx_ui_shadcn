@@ -244,6 +244,16 @@ impl Scene {
                 .set_enabled(phase != Phase::Disabled);
             root.semantics_handle()
                 .set_disabled(phase == Phase::Disabled);
+            if phase == Phase::Restored {
+                ctx.provide_default_text_style(
+                    root.id(),
+                    TextStyle {
+                        font_size: Some(18.0),
+                        color: Some(Brush::Solid(Color::rgb(23, 120, 53))),
+                        ..Default::default()
+                    },
+                )?;
+            }
         }
         Ok(())
     }
@@ -370,8 +380,14 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("status")
         .value(format!("{},{}", counts[0], counts[1]))
         .await?;
+    ui.move_mouse((226.0, 102.0)).await?;
+    ui.wait_until_idle(idle).await?;
+    paint(ui, point, &lifecycle["restoredIdle"]).await?;
+    ui.screenshot_full()
+        .await?
+        .save(format!("{prefix}-rebound.png"))?;
     println!(
-        "Breadcrumb render roots: {style}/{mode}, ten RGBA samples, native disabled/restored input"
+        "Breadcrumb render roots: {style}/{mode}, eleven RGBA samples, native disabled/restored input and rebound text recipe"
     );
     Ok(())
 }

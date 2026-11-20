@@ -213,7 +213,7 @@ fn compare(ctx: &mut BuildContext, profile: &Value) {
     )
     .unwrap();
     let color = ctx
-        .text_color_reader(ids[1], TextColorScope::SelfAndAncestors)
+        .text_color_reader(ids[1], gfx_ui::text::TextColorScope::SelfAndAncestors)
         .unwrap();
     color.prepare(ctx).unwrap();
     assert_eq!(*color.source().get_ref(), Some(Brush::Solid(authored)));
@@ -272,5 +272,47 @@ fn replacing_the_authored_event_group_restores_one_breadcrumb_hover_observer() {
         assert_eq!(counts(ctx), (2, 2));
         settled_semantic_snapshot(link.as_mut(), ctx, (100.0, 36.0)).unwrap();
         assert_eq!(counts(ctx), (2, 2));
+    });
+}
+
+#[test]
+fn render_recipe_reconfiguration_preserves_metrics_and_hover_on_the_same_root() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+        let mut link = BreadcrumbLink::<gfx_ui::elements::Rect>::build(ctx).unwrap();
+        link.configure_render(ctx, &theme, Default::default())
+            .unwrap();
+
+        let reading = ctx
+            .text_style_reader(link.id(), gfx_ui::text::TextStyleScope::SelfAndAncestors)
+            .unwrap();
+        let hover = link.hover.as_ref().unwrap().hovered.clone();
+        let first = Color::rgb(180, 35, 24);
+        let second = Color::rgb(23, 120, 53);
+        let recipe = |font_size, color| TextStyle {
+            font_size: Some(font_size),
+            color: Some(Brush::Solid(color)),
+            ..Default::default()
+        };
+        ctx.provide_default_text_style(link.id(), recipe(14.0, first))
+            .unwrap();
+        link.prepare(ctx).unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(*reading.source().get_ref(), recipe(14.0, first));
+
+        hover.set(true);
+        ctx.provide_default_text_style(link.id(), recipe(18.0, second))
+            .unwrap();
+        link.prepare(ctx).unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(
+            *reading.source().get_ref(),
+            recipe(18.0, theme.tokens.get_val().foreground)
+        );
+        hover.set(false);
+        link.prepare(ctx).unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(*reading.source().get_ref(), recipe(18.0, second));
     });
 }

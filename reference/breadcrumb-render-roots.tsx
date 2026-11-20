@@ -31,6 +31,7 @@ function Scene() {
   const renderTone = phase === "removed" ? undefined : phase === "updated" ? "updated" : "rendered"
   return <main data-phase={phase} data-activations={anchor + "," + button} data-replacement-actions={replaced}
     style={{ padding: 24, color: "#b42318", background: "var(--background)", width: 260, height: 105 }}>
+    <style>{'@layer utilities { .rebound-typography { color: #177835; font-size: 18px; } }'}</style>
     <Breadcrumb aria-label="Location">
       <BreadcrumbList style={{ color: "inherit" }}>
         <BreadcrumbItem>
@@ -44,6 +45,7 @@ function Scene() {
             data-kept="base" style={{ width: 48 }}
             render={<button type="button" data-slot="rendered" data-tone={renderTone}
               style={rootStyle} aria-label="Open button" disabled={phase === "disabled"}
+              className={phase === "restored" ? "rebound-typography" : undefined}
               onClick={() => (phase === "restored" ? setReplaced : setButton)(value => value + 1)}>
               <Icon />
             </button>}

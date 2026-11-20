@@ -13,7 +13,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     layout::StyleExt,
     macros::component,
-    text::{TextColorReading, TextColorScope, TextStyle},
+    text::{TextColorReading, TextStyle, TextStyleOverlay},
     var::{State, StateCell},
 };
 
@@ -35,6 +35,8 @@ pub struct BreadcrumbLink<W: Widget + StyleExt + 'static = TextLink> {
     bindings: Bindings,
     #[default(None)]
     color: Option<TextColorReading>,
+    #[default(None)]
+    text_overlay: Option<TextStyleOverlay>,
     #[default(None)]
     data: Option<Provider>,
     #[default(None)]
@@ -64,7 +66,9 @@ impl BreadcrumbLink<TextLink> {
 impl<W: Widget + StyleExt + 'static> BreadcrumbLink<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
-        self.color = Some(ctx.text_color_reader(self.id(), TextColorScope::Ancestors)?);
+        let text_overlay = ctx.text_style_overlay(self.root.as_ref())?;
+        self.color = Some(text_overlay.underlying_color(ctx)?);
+        self.text_overlay = Some(text_overlay);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
         // A disabled HTML button still matches CSS :hover. Native activation, focus and
         // pointer-events keep their own policy on the authored element.
@@ -155,8 +159,8 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbLink<W> {
             &theme.motion,
         );
         let (base, hover, tokens) = (inherited.source(), hovered.clone(), theme.tokens.clone());
-        ctx.provide_default_text_style(
-            self.id(),
+        self.text_overlay.as_ref().unwrap().set(
+            ctx,
             self.bindings.value(
                 [
                     base.dependency(),
