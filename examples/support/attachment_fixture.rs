@@ -15,6 +15,7 @@ use gfx_ui_shadcn::{
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
+    spinner::Spinner,
     theme::Theme,
 };
 use serde_json::{Value, json};
@@ -25,17 +26,25 @@ pub fn captures_image_lifecycle() -> bool {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum SvgComposition {
+pub enum MediaComposition {
     Direct,
     Wrapped,
     Authored,
 }
 
-pub fn svg_composition() -> Option<SvgComposition> {
-    match std::env::var("SHADCN_CAPTURE_ATTACHMENT_SVG").as_deref() {
-        Ok("direct") => Some(SvgComposition::Direct),
-        Ok("wrapped") => Some(SvgComposition::Wrapped),
-        Ok("authored") => Some(SvgComposition::Authored),
+pub fn svg_composition() -> Option<MediaComposition> {
+    media_composition("SHADCN_CAPTURE_ATTACHMENT_SVG")
+}
+
+pub fn spinner_composition() -> Option<MediaComposition> {
+    media_composition("SHADCN_CAPTURE_ATTACHMENT_SPINNER")
+}
+
+fn media_composition(variable: &str) -> Option<MediaComposition> {
+    match std::env::var(variable).as_deref() {
+        Ok("direct") => Some(MediaComposition::Direct),
+        Ok("wrapped") => Some(MediaComposition::Wrapped),
+        Ok("authored") => Some(MediaComposition::Authored),
         _ => None,
     }
 }
@@ -43,20 +52,20 @@ pub fn svg_composition() -> Option<SvgComposition> {
 fn compose_svg(
     media: &AttachmentMedia,
     name: &str,
-    composition: SvgComposition,
+    composition: MediaComposition,
 ) -> anyhow::Result<()> {
     const MARKER: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>"#;
     let id = format!("{name}-svg");
     let install = move |svg: &mut Box<Svg>, _: &mut BuildContext| {
         svg.automation_id(id);
         svg.data(MARKER)?;
-        if composition == SvgComposition::Authored {
+        if composition == MediaComposition::Authored {
             svg.width(px(29.)).height(px(21.));
         }
         Ok(())
     };
     let host = media.root.handle();
-    if composition == SvgComposition::Wrapped {
+    if composition == MediaComposition::Wrapped {
         host.push_with::<DynChildren, _>(move |wrapper, _| {
             wrapper.align_items(align_center());
             wrapper
@@ -67,6 +76,38 @@ fn compose_svg(
         })?;
     } else {
         host.push_with::<Svg, _>(install)?;
+    }
+    Ok(())
+}
+
+fn compose_spinner(
+    media: &AttachmentMedia,
+    name: &str,
+    theme: &Theme,
+    composition: MediaComposition,
+) -> anyhow::Result<()> {
+    let id = format!("{name}-spinner");
+    let theme = theme.clone();
+    let install = move |spinner: &mut Box<Spinner>, ctx: &mut BuildContext| {
+        spinner.configure(ctx, &theme, Default::default())?;
+        spinner.root.automation_id(id);
+        if composition == MediaComposition::Authored {
+            spinner.root.width(px(18.)).height(px(20.));
+        }
+        Ok(())
+    };
+    let host = media.root.handle();
+    if composition == MediaComposition::Wrapped {
+        host.push_with::<DynChildren, _>(move |wrapper, _| {
+            wrapper.align_items(align_center());
+            wrapper
+                .handle()
+                .push_with::<Spinner, _>(install)
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })?;
+    } else {
+        host.push_with::<Spinner, _>(install)?;
     }
     Ok(())
 }
@@ -204,7 +245,8 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                 a.root
                     .handle()
                     .push_with::<AttachmentMedia, _>(move |m, c| {
-                        let composition = (!spec.image).then(svg_composition).flatten();
+                        let svg = (!spec.image).then(svg_composition).flatten();
+                        let spinner = (!spec.image).then(spinner_composition).flatten();
                         m.configure(
                             c,
                             &t,
@@ -214,13 +256,16 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                                 } else {
                                     AttachmentMediaVariant::Icon
                                 },
-                                icon: (!spec.image && composition.is_none()).then_some(ICON),
+                                icon: (!spec.image && svg.is_none() && spinner.is_none())
+                                    .then_some(ICON),
                                 ..Default::default()
                             },
                         )
                         .map_err(anyhow::Error::from)?;
                         f.record(c, &format!("{n}-media"), m.as_mut())?;
-                        if let Some(composition) = composition {
+                        if let Some(composition) = spinner {
+                            compose_spinner(m, &n, &t, composition)?;
+                        } else if let Some(composition) = svg {
                             compose_svg(m, &n, composition)?;
                         }
                         if spec.image {

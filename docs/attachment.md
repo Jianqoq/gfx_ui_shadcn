@@ -274,5 +274,19 @@ the same 12 theme and composition combinations against the browser in the done,
 error, and restored states. SVG identity and bounds stay stable through both changes.
 All 216 geometry and sampled currentColor checks matched. The maximum sampled color
 channel difference was zero. The native regression checks the same sizes, hit policy, restored defaults
-on subsequent size changes, and unrelated SVGs outside the Media. The important size
-rule for a direct vertical Spinner still needs differential verification.
+on subsequent size changes, and unrelated SVGs outside the Media.
+
+### Direct Spinner children
+
+A vertical Media applies the official 24 px square to a direct child with the Spinner
+slot, including when the child declares a different size. Horizontal Media and wrapped
+Spinners retain their own dimensions. The renderer projects dimensions at the Media
+owner boundary without rewriting the child's declarations. Live dimension changes keep
+their authored values under the projection and become visible when the slot or orientation
+changes. The Media refreshes its projection on source-child topology and data revisions.
+
+The [browser and native comparison](../reference/check-attachment-media-spinner.mjs)
+matches 72 actual Spinner bounds across all three sizes, both orientations, Nova/Vega
+light/dark, and direct, nested and custom-sized children. Both interfaces expose the
+Spinner as a status named Loading. The Release regression changes the active slot,
+orientation and authored width on mounted children to cover restoration and isolation.

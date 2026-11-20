@@ -1,5 +1,5 @@
 //! Actual-window checks for the caller-owned media SVGs and reactive currentColor.
-use super::fixture::SvgComposition;
+use super::fixture::MediaComposition;
 use gfx_ui_shadcn::{
     gfx_ui::automation::UiAutomation,
     style::Style,
@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
 use serde_json::json;
 use std::{path::Path, time::Duration};
 
-pub async fn run(ui: UiAutomation, composition: SvgComposition) -> anyhow::Result<()> {
+pub async fn run(ui: UiAutomation, composition: MediaComposition) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     let tokens = Theme::new(
         if mode == "dark" {
@@ -59,7 +59,7 @@ pub async fn run(ui: UiAutomation, composition: SvgComposition) -> anyhow::Resul
                 .ok_or_else(|| anyhow::anyhow!("Missing {name} SVG"))?;
             let b = svg.bounds;
             let expected = match composition {
-                SvgComposition::Authored => (if name.ends_with("xs") { 28. } else { 29. }, 21.),
+                MediaComposition::Authored => (if name.ends_with("xs") { 28. } else { 29. }, 21.),
                 _ => (default_size, default_size),
             };
             anyhow::ensure!(

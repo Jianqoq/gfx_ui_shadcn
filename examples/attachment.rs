@@ -5,6 +5,8 @@ mod capture;
 mod fixture;
 #[path = "attachment/image_capture.rs"]
 mod image_capture;
+#[path = "attachment/spinner_capture.rs"]
+mod spinner_capture;
 #[path = "attachment/svg_capture.rs"]
 mod svg_capture;
 use gfx_ui_shadcn::{
@@ -44,6 +46,7 @@ impl WidgetInit for fixture::Case {
         if std::env::var_os("SHADCN_CAPTURE").is_some()
             || fixture::captures_image_lifecycle()
             || fixture::svg_composition().is_some()
+            || fixture::spinner_composition().is_some()
         {
             theme
                 .motion
@@ -74,6 +77,14 @@ fn main() -> anyhow::Result<()> {
                 "Preserve an Attachment image across loading states",
                 image_capture::run,
             ),
+        );
+    } else if let Some(composition) = fixture::spinner_composition() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-attachment-spinner")
+                .step("Preserve the direct-child Spinner size rule", move |ui| {
+                    spinner_capture::run(ui, composition)
+                }),
         );
     } else if let Some(composition) = fixture::svg_composition() {
         window = window.spawn_automation_test(
