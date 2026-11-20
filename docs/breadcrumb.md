@@ -116,9 +116,41 @@ profiles matched the 24 exact icon RGBA samples, the two actionable-root sizes a
 per profile, and the browser's mouse, Enter and Space activation counts. The paired initial
 and passive-hover captures are listed in the manifest under docs/screenshots.
 
+## Inline direction and separator styling
+
+BreadcrumbList projects the nearest authored layout direction into the native flex row
+and text alignment. BreadcrumbItem projects the same direction into its own flex row.
+The published layout scope remains live after mount. A nested LTR declaration restores
+its own row order and spacing. Declaration order still determines the native focus
+order and semantic tree.
+
+The pinned separator marks the default chevron for the shadcn CLI's RTL rotation rule.
+Tailwind's installed RTL selector can match an outer RTL declaration even below an
+explicit LTR subtree. The default glyph reads that rule independently of the nearest
+layout declaration. Its two validated SVG documents share the same viewport and
+currentColor source. An authored custom separator retains its original vector and
+therefore its authored orientation. [shadcn/ui RTL guide](https://ui.shadcn.com/docs/rtl)
+
+The physical scope registry keeps nearest inheritance and matching source declarations
+as separate reading modes. Matching observes the ancestor declarations it may select
+and rebinds on native topology and portal changes. Declarations that initially fail the
+predicate remain live inputs. Their later changes update matching without rescanning
+the tree. A moved or retired declaration releases its old subscriptions.
+
+`node reference/check-breadcrumb-rtl.mjs --capture` applies the official RTL marker
+expansion to the generated pinned source. It records two viewport widths, both palettes
+and both color modes, with five live direction states in every profile. The layout
+regression compares 640 boxes and tracks semantic order and element identity. Its
+failed-first run found 112 horizontal discrepancies in the inherited RTL cases. The
+native example matched the default and custom glyph orientation, actionable-root
+geometry and Tab traversal across sixteen actual windows. Paired full-size captures
+cover the same profiles. The fixture comparisons found 64 differing pixels in light
+mode and 112 in dark mode, with the sampled differences concentrated on the chevron
+stroke and rounded-corner antialiasing.
+
 ## Remaining completion gates
 
-This entry is in_progress. CSS-inherited RTL flipping, late reconfiguration of authored render
-roots and additional wrapped-content/DPR cases still need end-to-end coverage. These are required remaining work, not exceptions that redefine parity.
+This entry is in_progress. Late reconfiguration of authored render roots, wrapped text and
+additional DPR cases still need end-to-end coverage. These are required remaining work, not exceptions that redefine parity.
 The full 64-component/387-export registry, App migration and retirement of the old dependency
 remain unfinished.

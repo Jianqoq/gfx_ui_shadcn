@@ -4,7 +4,12 @@ mod link;
 pub use crate::prose::{
     TextLinkEvents as BreadcrumbLinkEvents, TextLinkProps as BreadcrumbLinkProps,
 };
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
+    style::Style,
+    theme::Theme,
+};
 pub use decoration::{BreadcrumbEllipsis, BreadcrumbSeparator};
 use gfx_ui::{
     Brush,
@@ -15,10 +20,21 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::{TextStyle, TextWeight, TextWrap},
+    text::{TextAlignDirection, TextStyle, TextWeight, TextWrap},
     var::{State, StateCell},
 };
 pub use link::{BreadcrumbLink, BreadcrumbLinkRenderProps};
+
+fn bind_layout_direction(
+    root: &mut impl StyleExt,
+    direction: &LayoutDirectionReading,
+    bindings: &Bindings,
+) {
+    let flow = direction.source();
+    root.layout_direction(&bindings.cell([flow.dependency()], move || {
+        flow.get_val().unwrap_or_default()
+    }));
+}
 fn validate_owner(
     ctx: &BuildContext,
     owner: gfx_ui::ids::ElementId,
@@ -54,12 +70,15 @@ pub struct BreadcrumbList<W: Widget + StyleExt + 'static = DynChildren> {
     #[default(StateCell::new(0.0))]
     viewport: StateCell<f32>,
     #[default(None)]
+    direction: Option<LayoutDirectionReading>,
+    #[default(None)]
     window: Option<LayoutTreeScope>,
 }
 impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
         self.bindings.attach(ctx, self.id())?;
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         let viewport = self.viewport.clone();
         self.root.on_viewport_resize_before_layout(ctx, move |e| {
             viewport.set_if_changed(e.window_size()?.0);
@@ -71,7 +90,7 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
         if let Some(size) = ctx.viewport_size() {
             self.viewport.set_if_changed(size.0);
         }
-        Ok(())
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
         &mut self,
@@ -80,6 +99,8 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
     ) -> gfx_ui::errors::Result<()> {
         validate_owner(ctx, self.id(), &self.window)?;
         self.bindings.clear();
+        let direction = self.direction.as_ref().unwrap();
+        bind_layout_direction(self.root.as_mut(), direction, &self.bindings);
         let (style, viewport) = (theme.style.clone(), self.viewport.clone());
         self.root
             .display(Display::Flex)
@@ -101,34 +122,55 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
                     }),
             );
         let tokens = theme.tokens.clone();
+        let flow = direction.source();
         ctx.provide_default_text_style(
             self.id(),
             self.bindings
-                .value([tokens.dependency()], move || TextStyle {
-                    font_size: Some(14.0),
-                    line_height: Some(20.0.into()),
-                    wrap: Some(TextWrap::WordOrGlyph),
-                    color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
-                    ..Default::default()
+                .value([tokens.dependency(), flow.dependency()], move || {
+                    TextStyle {
+                        font_size: Some(14.0),
+                        line_height: Some(20.0.into()),
+                        wrap: Some(TextWrap::WordOrGlyph),
+                        align_direction: flow.get_val().map(|direction| match direction {
+                            LayoutDirection::Ltr => TextAlignDirection::Ltr,
+                            LayoutDirection::Rtl => TextAlignDirection::Rtl,
+                        }),
+                        color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
+                        ..Default::default()
+                    }
                 }),
         )?;
         Ok(())
     }
 }
 
-#[component(hierarchy:root, initialize:initialize)]
+#[component(hierarchy:root, initialize:initialize, prepare:prepare)]
 pub struct BreadcrumbItem<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl<W: Widget + StyleExt + 'static> BreadcrumbItem<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        Ok(())
     }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
+    }
+
     pub fn configure(&mut self, theme: &Theme) {
         self.bindings.clear();
+        bind_layout_direction(
+            self.root.as_mut(),
+            self.direction.as_ref().unwrap(),
+            &self.bindings,
+        );
         let style = theme.style.clone();
         self.root
             .flex_direction(flex_row())

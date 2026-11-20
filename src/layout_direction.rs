@@ -87,3 +87,16 @@ pub fn use_layout_direction(
         ctx, owner,
     )?))
 }
+
+/// Tailwind's rtl: variant also matches descendants of an explicit RTL declaration.
+/// An inner LTR declaration resets layout while the outer direction can still match this selector.
+pub(crate) fn use_rtl_variant(
+    ctx: &mut BuildContext,
+    owner: &impl Widget,
+) -> gfx_ui::errors::Result<LayoutDirectionReading> {
+    Ok(LayoutDirectionReading(
+        scoped::Reading::new_source_matching(ctx, owner, |direction| {
+            direction == Some(LayoutDirection::Rtl)
+        })?,
+    ))
+}

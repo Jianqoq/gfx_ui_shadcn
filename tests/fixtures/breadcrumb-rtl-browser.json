@@ -1,0 +1,4754 @@
+{
+  "sources": {
+    "upstream/base/breadcrumb.tsx": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73",
+    "upstream/base/direction.tsx": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "viewport": 320,
+      "trailWidth": 106,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  50,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  50,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  30,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  10,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  50,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  50,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  30,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  10,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "viewport": 640,
+      "trailWidth": 168,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  112,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  112,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  72,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  22,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  22,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  112,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  112,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  72,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  22,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  22,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "viewport": 320,
+      "trailWidth": 106,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  50,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  50,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  30,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  10,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  50,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  50,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  30,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  10,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "viewport": 640,
+      "trailWidth": 168,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  112,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  112,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  72,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  22,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  22,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  112,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  112,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  72,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  22,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  22,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  56,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  29,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  82,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  102,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  102,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "viewport": 320,
+      "trailWidth": 106,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  48,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  48,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  28,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  8,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  48,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  48,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  28,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  8,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "viewport": 640,
+      "trailWidth": 168,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  110,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  110,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  86,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  8,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  8,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  110,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  110,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  86,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  8,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  8,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "viewport": 320,
+      "trailWidth": 106,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  48,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  48,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  28,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  8,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  48,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  81,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  48,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  28,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  8,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  62,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  62,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  106,
+                  46
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  64,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  84,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  0,
+                  26,
+                  44,
+                  20
+                ],
+                "page": [
+                  0,
+                  26,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "viewport": 640,
+      "trailWidth": 168,
+      "phases": [
+        {
+          "phase": "initial",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "css-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  110,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  110,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  86,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  8,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  8,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "context-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "both-rtl",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "rtl",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  110,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  143,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  110,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  86,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  62,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  8,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  8,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "180deg",
+              "custom": "none"
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "trails": [
+            {
+              "name": "inherited",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            },
+            {
+              "name": "nested-ltr",
+              "direction": "ltr",
+              "boxes": {
+                "list": [
+                  0,
+                  0,
+                  168,
+                  20
+                ],
+                "item": [
+                  0,
+                  0,
+                  58,
+                  20
+                ],
+                "first": [
+                  0,
+                  0,
+                  25,
+                  20
+                ],
+                "second": [
+                  31,
+                  0,
+                  27,
+                  20
+                ],
+                "default": [
+                  68,
+                  3,
+                  14,
+                  14
+                ],
+                "custom": [
+                  92,
+                  3,
+                  14,
+                  14
+                ],
+                "last": [
+                  116,
+                  0,
+                  44,
+                  20
+                ],
+                "page": [
+                  116,
+                  0,
+                  44,
+                  20
+                ]
+              },
+              "chevron": "none",
+              "custom": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

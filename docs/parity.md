@@ -381,7 +381,7 @@ component to verified parity.
 | attachment | in_progress | src/attachment.rs | 5 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
-| breadcrumb | in_progress | src/breadcrumb.rs | 13 | 80 |
+| breadcrumb | in_progress | src/breadcrumb.rs | 21 | 112 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
@@ -1028,7 +1028,7 @@ that source. Default/custom separators, placeholders, retirement and node identi
 tests. Fifty-six independent browser samples verify the inherited color transition; actual
 custom-color captures verify separator/ellipsis currentColor paint. The typed Link render adapter
 retains the native root and applies the source attribute precedence. [Breadcrumb](breadcrumb.md)
-records the evidence and remaining RTL, render reconfiguration and wrapped-content/DPR gates.
+records the RTL geometry, default chevron selector and remaining render reconfiguration and wrapped-text/DPR gates.
 
 
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).

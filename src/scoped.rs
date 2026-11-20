@@ -113,31 +113,43 @@ impl<V: Value> Registry<V> {
         let mut changes = Vec::with_capacity(readings.len());
         let source = self.source.borrow().clone();
         for reading in readings {
-            let skip = usize::from(reading.ancestors_only);
-            let provider = if reading.physical {
-                source
-                    .as_ref()
-                    .expect("physical reading owns a source projection")
-                    .source_ancestors(ctx, reading.owner)?
-                    .skip(skip)
-                    .find_map(|id| providers.get(&id).cloned())
-            } else {
-                ctx.tree
-                    .node(reading.owner)?
-                    .ancestors()
-                    .skip(skip)
-                    .find_map(|node| providers.get(&node.id()).cloned())
+            let candidates = match &reading.lookup {
+                Lookup::Logical => Candidates::Nearest(
+                    ctx.tree
+                        .node(reading.owner)?
+                        .ancestors()
+                        .find_map(|node| providers.get(&node.id()).cloned()),
+                ),
+                Lookup::Source { ancestors_only } => Candidates::Nearest(
+                    source
+                        .as_ref()
+                        .expect("physical reading owns a source projection")
+                        .source_ancestors(ctx, reading.owner)?
+                        .skip(usize::from(*ancestors_only))
+                        .find_map(|id| providers.get(&id).cloned()),
+                ),
+                Lookup::SourceMatching(_) => Candidates::Matching(
+                    source
+                        .as_ref()
+                        .expect("physical reading owns a source projection")
+                        .source_ancestors(ctx, reading.owner)?
+                        .filter_map(|id| providers.get(&id).cloned())
+                        .collect(),
+                ),
             };
-            changes.push((reading, provider));
+            changes.push((reading, candidates));
         }
         // No registry borrow survives publication. Cache first: observers may retire a scope.
         self.prepared.set(Some(key));
-        for (reading, provider) in changes {
+        for (reading, candidates) in changes {
             if self.key(ctx) != key {
                 break;
             }
             if reading.alive.get() {
-                reading.bind(provider.as_deref());
+                match candidates {
+                    Candidates::Nearest(provider) => reading.bind(provider.as_deref()),
+                    Candidates::Matching(providers) => reading.bind_matching(&providers),
+                }
             }
         }
         Ok(())
@@ -161,10 +173,25 @@ impl<V: Value> ProviderEntry<V> {
         }
     }
 }
+enum Lookup<V: Value> {
+    Logical,
+    Source { ancestors_only: bool },
+    SourceMatching(Box<SourceMatch<V>>),
+}
+
+struct SourceMatch<V: Value> {
+    predicate: fn(V) -> bool,
+    leases: RefCell<Vec<u64>>,
+}
+
+enum Candidates<V: Value> {
+    Nearest(Option<Rc<ProviderEntry<V>>>),
+    Matching(Vec<Rc<ProviderEntry<V>>>),
+}
+
 struct ReadingEntry<V: Value> {
     owner: ElementId,
-    ancestors_only: bool,
-    physical: bool,
+    lookup: Lookup<V>,
     lease: u64,
     alive: Cell<bool>,
     provider: Cell<Option<u64>>,
@@ -190,6 +217,41 @@ impl<V: Value> ReadingEntry<V> {
             self.publish(V::default());
         }
     }
+    fn bind_matching(self: &Rc<Self>, providers: &[Rc<ProviderEntry<V>>]) {
+        let Lookup::SourceMatching(query) = &self.lookup else {
+            unreachable!("matching candidates require a predicate");
+        };
+        let leases = providers.iter().map(|p| p.lease);
+        if query.leases.borrow().iter().copied().eq(leases.clone()) {
+            return;
+        }
+        query.leases.replace(leases.collect());
+        self.bindings.clear();
+        if providers.is_empty() {
+            self.publish(V::default());
+            return;
+        }
+
+        // Nonmatching declarations remain observed. A value can start matching without a
+        // topology update, and an inner nonmatch does not hide an eligible outer declaration.
+        let sources: Vec<_> = providers.iter().map(|p| p.value.clone()).collect();
+        let inputs: Vec<_> = sources.iter().map(StateCell::dependency).collect();
+        let predicate = query.predicate;
+        let selected = self.bindings.cell(inputs, move || {
+            sources
+                .iter()
+                .map(StateCell::get_val)
+                .find(|value| predicate(*value))
+                .unwrap_or_default()
+        });
+        let reading = Rc::downgrade(self);
+        self.bindings.watch(selected.as_state(), move |value| {
+            if let Some(reading) = reading.upgrade() {
+                reading.publish(value);
+            }
+        });
+    }
+
     fn publish(&self, value: V) {
         if self.alive.get() && self.value.get_val() != value {
             self.value.set(value);
@@ -262,29 +324,58 @@ pub(crate) struct Reading<V: Value> {
 }
 impl<V: Value> Reading<V> {
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        Self::register(ctx, owner, false, false)
+        Self::register(ctx, owner, Lookup::Logical)
     }
     pub fn new_source_ancestor(
         ctx: &mut BuildContext,
         owner: &impl Widget,
     ) -> gfx_ui::errors::Result<Self> {
-        Self::register(ctx, owner, true, true)
+        Self::register(
+            ctx,
+            owner,
+            Lookup::Source {
+                ancestors_only: true,
+            },
+        )
     }
     /// CSS inheritance uses source ancestry; React-style contexts use new().
     pub fn new_source(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        Self::register(ctx, owner, false, true)
+        Self::register(
+            ctx,
+            owner,
+            Lookup::Source {
+                ancestors_only: false,
+            },
+        )
     }
+
+    /// First matching authored declaration in the physical source chain. All candidates are
+    /// observed, including shadowed declarations and values that do not currently match.
+    pub fn new_source_matching(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+        predicate: fn(V) -> bool,
+    ) -> gfx_ui::errors::Result<Self> {
+        Self::register(
+            ctx,
+            owner,
+            Lookup::SourceMatching(Box::new(SourceMatch {
+                predicate,
+                leases: RefCell::default(),
+            })),
+        )
+    }
+
     fn register(
         ctx: &mut BuildContext,
         owner: &impl Widget,
-        ancestors_only: bool,
-        physical: bool,
+        lookup: Lookup<V>,
     ) -> gfx_ui::errors::Result<Self> {
         let registry = Registry::<V>::get(ctx, owner)?;
         let shared = registry.upgrade().expect("window owns context registry");
         shared.ensure_cleanup(ctx, owner.id())?;
         let lease = shared.lease();
-        if physical && shared.source.borrow().is_none() {
+        if !matches!(lookup, Lookup::Logical) && shared.source.borrow().is_none() {
             let projection = crate::data::Reading::new(
                 ctx,
                 Rc::downgrade(&owner.get_base().get_redraw_signal()),
@@ -293,8 +384,7 @@ impl<V: Value> Reading<V> {
         }
         let entry = Rc::new(ReadingEntry {
             owner: owner.id(),
-            ancestors_only,
-            physical,
+            lookup,
             lease,
             alive: Cell::new(true),
             provider: Cell::new(None),

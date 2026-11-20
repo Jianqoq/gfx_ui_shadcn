@@ -295,3 +295,56 @@ fn physical_scopes_invalidate_on_portal_lease_changes_without_rebuilding_the_tre
         assert_eq!(physical.value().get_val(), 9);
     });
 }
+
+#[test]
+fn source_matching_observes_shadowed_values_and_retires_departed_ancestors() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let outer = Provider::<Option<u64>>::new(ctx, tree.root.as_ref()).unwrap();
+        let inner = Provider::<Option<u64>>::new(ctx, tree.left.as_ref()).unwrap();
+        let right = Provider::<Option<u64>>::new(ctx, tree.right.as_ref()).unwrap();
+        outer.value().set(Some(2));
+        inner.value().set(Some(1));
+        let reading =
+            Reading::<Option<u64>>::new_source_matching(ctx, tree.child.as_ref(), |value| {
+                value == Some(2)
+            })
+            .unwrap();
+        let value = reading.value();
+        assert_eq!(value.get_val(), Some(2));
+
+        outer.value().set(Some(1));
+        assert_eq!(value.get_val(), None);
+        inner.value().set(Some(2));
+        assert_eq!(value.get_val(), Some(2));
+
+        ctx.tree
+            .set_children(tree.right.id(), &[tree.child.id()])
+            .unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(value.get_val(), None);
+        inner.value().set(Some(1));
+        inner.value().set(Some(2));
+        assert_eq!(value.get_val(), None);
+
+        right.value().set(Some(2));
+        assert_eq!(value.get_val(), Some(2));
+        drop(right);
+        reading.prepare(ctx).unwrap();
+        assert_eq!(value.get_val(), None);
+        outer.value().set(Some(2));
+        assert_eq!(value.get_val(), Some(2));
+
+        let portal =
+            crate::data::source::Portal::new(ctx, tree.right.as_ref(), tree.child.as_ref())
+                .unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(value.get_val(), None);
+        outer.value().set(None);
+        outer.value().set(Some(2));
+        assert_eq!(value.get_val(), None);
+        drop(portal);
+        reading.prepare(ctx).unwrap();
+        assert_eq!(value.get_val(), Some(2));
+    });
+}
