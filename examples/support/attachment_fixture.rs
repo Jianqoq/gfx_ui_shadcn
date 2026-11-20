@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::{BuildContext, Widget},
-        elements::{DynChildren, GeometryHandle, Text},
+        elements::{DynChildren, GeometryHandle, Svg, Text},
         input::{ElementState, Key, NamedKey},
         layout::StyleExt,
         lib::taffy::{Dimension, LengthPercentageAuto},
@@ -22,6 +22,53 @@ use std::{cell::RefCell, rc::Rc};
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>"#;
 pub fn captures_image_lifecycle() -> bool {
     std::env::var_os("SHADCN_CAPTURE_IMAGE_LIFECYCLE").is_some()
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SvgComposition {
+    Direct,
+    Wrapped,
+    Authored,
+}
+
+pub fn svg_composition() -> Option<SvgComposition> {
+    match std::env::var("SHADCN_CAPTURE_ATTACHMENT_SVG").as_deref() {
+        Ok("direct") => Some(SvgComposition::Direct),
+        Ok("wrapped") => Some(SvgComposition::Wrapped),
+        Ok("authored") => Some(SvgComposition::Authored),
+        _ => None,
+    }
+}
+
+fn compose_svg(
+    media: &AttachmentMedia,
+    name: &str,
+    composition: SvgComposition,
+) -> anyhow::Result<()> {
+    const MARKER: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>"#;
+    let id = format!("{name}-svg");
+    let install = move |svg: &mut Box<Svg>, _: &mut BuildContext| {
+        svg.automation_id(id);
+        svg.data(MARKER)?;
+        if composition == SvgComposition::Authored {
+            svg.width(px(29.)).height(px(21.));
+        }
+        Ok(())
+    };
+    let host = media.root.handle();
+    if composition == SvgComposition::Wrapped {
+        host.push_with::<DynChildren, _>(move |wrapper, _| {
+            wrapper.align_items(align_center());
+            wrapper
+                .handle()
+                .push_with::<Svg, _>(install)
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })?;
+    } else {
+        host.push_with::<Svg, _>(install)?;
+    }
+    Ok(())
 }
 
 type NamedGeometry = Rc<RefCell<Vec<(String, GeometryHandle)>>>;
@@ -157,6 +204,7 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                 a.root
                     .handle()
                     .push_with::<AttachmentMedia, _>(move |m, c| {
+                        let composition = (!spec.image).then(svg_composition).flatten();
                         m.configure(
                             c,
                             &t,
@@ -166,12 +214,15 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                                 } else {
                                     AttachmentMediaVariant::Icon
                                 },
-                                icon: (!spec.image).then_some(ICON),
+                                icon: (!spec.image && composition.is_none()).then_some(ICON),
                                 ..Default::default()
                             },
                         )
                         .map_err(anyhow::Error::from)?;
                         f.record(c, &format!("{n}-media"), m.as_mut())?;
+                        if let Some(composition) = composition {
+                            compose_svg(m, &n, composition)?;
+                        }
                         if spec.image {
                             m.root
                                 .handle()

@@ -269,6 +269,10 @@ caller-owned glyphs, which fixes the original glyph-only styling at its source.
 
 The [browser comparison](../reference/check-attachment-media-svg.mjs) checks 72 source
 cases across size, orientation, Nova/Vega light/dark, and plain, nested and explicitly
-sized SVGs. The native regression checks the same sizes, hit policy, restored defaults
+sized SVGs. The [window capture](../examples/attachment/svg_capture.rs) also checks
+the same 12 theme and composition combinations against the browser in the done,
+error, and restored states. SVG identity and bounds stay stable through both changes.
+All 216 geometry and sampled currentColor checks matched. The maximum sampled color
+channel difference was zero. The native regression checks the same sizes, hit policy, restored defaults
 on subsequent size changes, and unrelated SVGs outside the Media. The important size
 rule for a direct vertical Spinner still needs differential verification.
