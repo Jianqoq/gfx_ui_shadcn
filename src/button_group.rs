@@ -2,11 +2,11 @@
 mod children;
 mod member;
 mod parts;
+mod recipe;
 pub use crate::separator::Orientation;
 use crate::{
     bindings::Bindings,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
-    style::Style,
     theme::Theme,
 };
 pub use children::ButtonGroupHandle;
@@ -26,6 +26,7 @@ pub use member::{ButtonGroupGeometry, ButtonGroupItem, ButtonGroupItemKind, Butt
 pub use parts::{
     ButtonGroupSeparator, ButtonGroupSeparatorProps, ButtonGroupText, ButtonGroupTextProps,
 };
+pub use recipe::{ButtonGroupRecipe, button_group_variants};
 #[derive(Clone, Default)]
 pub struct ButtonGroupState {
     pub orientation: StateCell<Orientation>,
@@ -96,13 +97,21 @@ impl ButtonGroup {
             .flex_grow(1.0)
             .min_width(px(0.0))
             .align_items(align_stretch());
-        let direction = state.orientation.clone();
+        let orientation = state.orientation.clone();
+        let tokens = theme.tokens.clone();
+        let style = theme.style.clone();
+        let recipe = self.bindings.cell(
+            [
+                orientation.dependency(),
+                tokens.dependency(),
+                style.dependency(),
+            ],
+            move || button_group_variants(orientation.get_val(), style.get_val(), tokens.get_val()),
+        );
+        let layout = recipe.clone();
         self.content
-            .flex_direction(&self.bindings.cell([direction.dependency()], move || {
-                match direction.get_val() {
-                    Orientation::Horizontal => flex_row(),
-                    Orientation::Vertical => flex_column(),
-                }
+            .flex_direction(&self.bindings.cell([recipe.dependency()], move || {
+                layout.get_val().flex_direction()
             }));
         // CSS direction controls the flex row. Joining uses physical edges in source order.
         let flow = self.direction.as_ref().unwrap().source();
@@ -116,20 +125,8 @@ impl ButtonGroup {
                 gfx_ui::lib::taffy::LengthPercentage::length(gap.get_val())
             }));
         let model = self.model.clone();
-        self.bindings.watch(&state.orientation, move |orientation| {
-            model.set_orientation(orientation);
-        });
-        let t = theme.tokens.clone();
-        let s = theme.style.clone();
-        let radius = self
-            .bindings
-            .cell([t.dependency(), s.dependency()], move || {
-                t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 }
-            });
-        let model = self.model.clone();
-        self.bindings.watch(radius.as_state(), move |radius| {
-            model.set_radius(radius);
-        });
+        self.bindings
+            .watch(recipe.as_state(), move |recipe| model.set_recipe(recipe));
         if let Some(group) = &self.group {
             let base = self
                 .bindings

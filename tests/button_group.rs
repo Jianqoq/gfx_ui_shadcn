@@ -619,3 +619,45 @@ fn group_paint_observation_preserves_the_authored_focus_targets() {
         assert!(next.focusable && next.invokable);
     });
 }
+
+// The public recipe applies the same physical corners as the live group in both source variants.
+#[test]
+fn exported_button_group_recipe_preserves_connected_orientation_and_theme_metrics() {
+    use gfx_ui_shadcn::{
+        button_group::{ButtonGroupRecipe, button_group_variants},
+        gfx_ui::lib::taffy::FlexDirection,
+        theme::Tokens,
+    };
+    assert_eq!(
+        ButtonGroupRecipe::default().flex_direction(),
+        FlexDirection::Row
+    );
+    let tokens = Tokens::default();
+    for (style, end_radius) in [(Style::Nova, 10.0), (Style::Vega, 8.0)] {
+        for orientation in [Orientation::Horizontal, Orientation::Vertical] {
+            let recipe = button_group_variants(orientation, style, tokens);
+            assert_eq!(recipe.end_radius, end_radius);
+            assert_eq!(recipe.member_gap(false), 0.0);
+            assert_eq!(recipe.member_gap(true), 8.0);
+            assert!(!recipe.member_geometry(None).joined);
+            assert!(!recipe.member_geometry(Some((0, 0))).joined);
+            assert!(!recipe.member_geometry(Some((usize::MAX, 2))).joined);
+            let start = recipe.member_geometry(Some((0, 2)));
+            let end = recipe.member_geometry(Some((1, 2)));
+            assert_eq!(start.corners(end_radius, false).top_left, end_radius);
+            assert_eq!(end.corners(end_radius, false).bottom_right, end_radius);
+            assert_eq!(end.corners(end_radius, false).top_left, 0.0);
+            let joined_border = end.borders(1.0);
+            match orientation {
+                Orientation::Horizontal => {
+                    assert_eq!(recipe.flex_direction(), FlexDirection::Row);
+                    assert_eq!((joined_border.left, joined_border.top), (0.0, 1.0));
+                }
+                Orientation::Vertical => {
+                    assert_eq!(recipe.flex_direction(), FlexDirection::Column);
+                    assert_eq!((joined_border.left, joined_border.top), (1.0, 0.0));
+                }
+            }
+        }
+    }
+}

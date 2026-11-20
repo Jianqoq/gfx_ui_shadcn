@@ -499,6 +499,11 @@ The failing-first differential compares 144 member states, including restored an
 for both palettes, themes and orientations. Eight native windows check 48 live boxes and Tab
 transfers against Chromium; paired captures preserve the measured appearance.
 
+The source's exported orientation recipe has a native typed counterpart,
+`button_group_variants`. The actual group projects flex direction, connected
+radii and structural spacing from this recipe. A single committed recipe update
+publishes the new joins together and authored clients can resolve the same geometry.
+
 ButtonGroup stays in_progress: arbitrary custom render/font/color inheritance, remaining slotted component adapters and later Select
 trigger/trailing hidden-input composition still require implementation or verification, alongside
 broader raster/RTL fidelity. These remaining cases are part of the full target.

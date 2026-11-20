@@ -1,7 +1,5 @@
 //! Typed queued composition backed by gfx_ui's authoritative, committed child order.
-use super::{
-    ButtonGroupGeometry, ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember, Orientation,
-};
+use super::{ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember, ButtonGroupRecipe};
 use gfx_ui::{
     build::{BuildContext, FrameWidget},
     elements::{
@@ -20,8 +18,7 @@ struct Inner {
     alive: Cell<bool>,
     order: RefCell<Vec<DynChildId>>,
     items: RefCell<HashMap<DynChildId, ButtonGroupItem>>,
-    orientation: Cell<Orientation>,
-    radius: Cell<f32>,
+    recipe: Cell<ButtonGroupRecipe>,
     gap: StateCell<f32>,
     foreground: StateCell<Option<DynChildId>>,
 }
@@ -31,8 +28,7 @@ impl Default for Model {
             alive: Cell::new(true),
             order: RefCell::default(),
             items: RefCell::default(),
-            orientation: Cell::default(),
-            radius: Cell::new(10.0),
+            recipe: Cell::default(),
             gap: StateCell::new(0.0),
             foreground: StateCell::default(),
         }))
@@ -45,13 +41,8 @@ impl Model {
     pub(super) fn gap(&self) -> StateCell<f32> {
         self.0.gap.clone()
     }
-    pub(super) fn set_orientation(&self, orientation: Orientation) {
-        if self.0.alive.get() && self.0.orientation.replace(orientation) != orientation {
-            self.refresh();
-        }
-    }
-    pub(super) fn set_radius(&self, radius: f32) {
-        if self.0.alive.get() && self.0.radius.replace(radius) != radius {
+    pub(super) fn set_recipe(&self, recipe: ButtonGroupRecipe) {
+        if self.0.alive.get() && self.0.recipe.replace(recipe) != recipe {
             self.refresh();
         }
     }
@@ -90,26 +81,17 @@ impl Model {
             .filter(|i| i.kind() != ButtonGroupItemKind::Plain)
             .count();
         let mut slot = 0;
+        let recipe = self.0.recipe.get();
+        let has_nested_group = items
+            .iter()
+            .any(|item| item.kind() == ButtonGroupItemKind::NestedGroup);
         batch(|| {
-            self.0.gap.set_if_changed(
-                if items
-                    .iter()
-                    .any(|i| i.kind() == ButtonGroupItemKind::NestedGroup)
-                {
-                    8.0
-                } else {
-                    0.0
-                },
-            );
+            self.0
+                .gap
+                .set_if_changed(recipe.member_gap(has_nested_group));
             for item in items {
                 let joined = item.kind() != ButtonGroupItemKind::Plain;
-                item.publish(ButtonGroupGeometry {
-                    joined,
-                    orientation: self.0.orientation.get(),
-                    first: joined && slot == 0,
-                    last: joined && slot + 1 == count,
-                    end_radius: self.0.radius.get(),
-                });
+                item.publish(recipe.member_geometry(joined.then_some((slot, count))));
                 if joined {
                     slot += 1
                 }
