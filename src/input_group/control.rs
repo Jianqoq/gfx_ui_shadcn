@@ -5,7 +5,9 @@ use crate::{
     textarea::{Textarea, TextareaEvents, TextareaProps, TextareaState},
     theme::Theme,
 };
-use gfx_ui::{build::BuildContext, macros::component};
+use gfx_ui::{build::BuildContext, macros::component, var::StateCell};
+use std::num::NonZeroU32;
+
 macro_rules! control {
     ($name:ident, $inner:ident, $state:ident, $props:ident, $events:ident) => {
         #[component(hierarchy:root,initialize:initialize)]
@@ -37,6 +39,12 @@ macro_rules! control {
     };
 }
 control!(InputGroupInput, Input, InputState, InputProps, InputEvents);
+impl InputGroupInput {
+    /// Preferred number of visible characters for the contained single-line input.
+    pub fn columns(&self) -> StateCell<NonZeroU32> {
+        self.root.columns()
+    }
+}
 control!(
     InputGroupTextarea,
     Textarea,

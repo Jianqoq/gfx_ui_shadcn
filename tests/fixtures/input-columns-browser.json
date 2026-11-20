@@ -1,0 +1,13 @@
+{
+  "sources": {"upstream/base/input.tsx":"00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b","upstream/base/input-group.tsx":"b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe","upstream/styles/nova.css":"fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e","upstream/styles/vega.css":"10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e","assets/Inter.ttf":"29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031","reference/package-lock.json":"f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081","reference/input-columns.tsx":"faa78c4b0af45b6dd9776ef26ac8dd37f2ddb35fad3ac4d968877b8c1be31b4e"},
+  "profiles": [
+    {"style":"nova","mode":"light","width":520,"defaultWidths":[246,240,128],"changes":[{"columns":1,"widths":[75,69,128]},{"columns":10,"widths":[156,150,128]},{"columns":20,"widths":[246,240,128]},{"columns":30,"widths":[336,330,128]}]},
+    {"style":"nova","mode":"light","width":920,"defaultWidths":[221,215,128],"changes":[{"columns":1,"widths":[69,63,128]},{"columns":10,"widths":[141,135,128]},{"columns":20,"widths":[221,215,128]},{"columns":30,"widths":[301,295,128]}]},
+    {"style":"nova","mode":"dark","width":520,"defaultWidths":[246,240,128],"changes":[{"columns":1,"widths":[75,69,128]},{"columns":10,"widths":[156,150,128]},{"columns":20,"widths":[246,240,128]},{"columns":30,"widths":[336,330,128]}]},
+    {"style":"nova","mode":"dark","width":920,"defaultWidths":[221,215,128],"changes":[{"columns":1,"widths":[69,63,128]},{"columns":10,"widths":[141,135,128]},{"columns":20,"widths":[221,215,128]},{"columns":30,"widths":[301,295,128]}]},
+    {"style":"vega","mode":"light","width":520,"defaultWidths":[246,240,128],"changes":[{"columns":1,"widths":[75,69,128]},{"columns":10,"widths":[156,150,128]},{"columns":20,"widths":[246,240,128]},{"columns":30,"widths":[336,330,128]}]},
+    {"style":"vega","mode":"light","width":920,"defaultWidths":[221,215,128],"changes":[{"columns":1,"widths":[69,63,128]},{"columns":10,"widths":[141,135,128]},{"columns":20,"widths":[221,215,128]},{"columns":30,"widths":[301,295,128]}]},
+    {"style":"vega","mode":"dark","width":520,"defaultWidths":[246,240,128],"changes":[{"columns":1,"widths":[75,69,128]},{"columns":10,"widths":[156,150,128]},{"columns":20,"widths":[246,240,128]},{"columns":30,"widths":[336,330,128]}]},
+    {"style":"vega","mode":"dark","width":920,"defaultWidths":[221,215,128],"changes":[{"columns":1,"widths":[69,63,128]},{"columns":10,"widths":[141,135,128]},{"columns":20,"widths":[221,215,128]},{"columns":30,"widths":[301,295,128]}]}
+  ]
+}

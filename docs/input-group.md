@@ -321,6 +321,33 @@ at 920px. Adding text beyond the visible width preserves the preferred width and
 editor's horizontal scrolling. The [HTML rendering rules](https://html.spec.whatwg.org/multipage/rendering.html#the-input-element-as-a-text-entry-widget)
 specify the widget's independent intrinsic width.
 
+### Explicit column count
+
+The official Input forwards the HTML size attribute to the text control. Native Input and
+InputGroupInput expose the same positive preferred count through their `columns()` state.
+The default is `DEFAULT_INPUT_COLUMNS` (20). Publishing a different count updates layout on
+the existing editor, with the allocation of space still governed by its parent.
+
+```rust
+use gfx_ui_shadcn::input::DEFAULT_INPUT_COLUMNS;
+use std::num::NonZeroU32;
+
+let columns = input.columns();
+columns.set(NonZeroU32::new(10).unwrap());
+columns.set(DEFAULT_INPUT_COLUMNS);
+```
+
+The browser pairs check 1, 10, 20 and 30 columns. At the 520px window width, the standalone
+input measures 75px, 156px, 246px and 336px. The grouped editor measures 69px, 150px, 240px
+and 330px, using its own padding and addon. An authored 128px width keeps its fixed measure.
+The native scenario changes the count while the grouped editor is focused and replaces its
+existing selection with text longer than the preferred count.
+
+- [Browser compact Nova input](screenshots/browser-input-columns-nova-light-520.png)
+  and [native compact Nova input](screenshots/native-input-columns-nova-light-520.png).
+- [Browser wide Vega input](screenshots/browser-input-columns-vega-dark-920.png)
+  and [native wide Vega input](screenshots/native-input-columns-vega-dark-920.png).
+
 ### Known upstream fit-content case
 
 At a 320px window width, a horizontal automatic-width ButtonGroup with two buttons and a

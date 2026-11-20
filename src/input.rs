@@ -1,20 +1,35 @@
 //! Native translation of the official Base Input; editing policy lives in text_field.
 pub use crate::text_field::{
-    TextFieldEvents as InputEvents, TextFieldProps as InputProps, TextFieldState as InputState,
-    TextKeyHandler, TextKeyInput,
+    DEFAULT_INPUT_COLUMNS, TextFieldEvents as InputEvents, TextFieldProps as InputProps,
+    TextFieldState as InputState, TextKeyHandler, TextKeyInput,
 };
 use crate::{
     form::{Control, FormControl},
     text_field::{Mode, TextControl},
     theme::Theme,
 };
-use gfx_ui::{build::BuildContext, macros::component};
-#[component(hierarchy:root)]
+use gfx_ui::{build::BuildContext, macros::component, var::StateCell};
+use std::num::NonZeroU32;
+
+#[component(hierarchy:root,initialize:initialize)]
 pub struct Input {
     #[child]
     pub root: TextControl,
+    #[default(StateCell::new(DEFAULT_INPUT_COLUMNS))]
+    columns: StateCell<NonZeroU32>,
 }
 impl Input {
+    fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root.columns = Some(self.columns.clone());
+        Ok(())
+    }
+
+    /// Preferred number of visible characters for an automatically sized single-line input.
+    /// Set the returned state to update the live editor. Defaults to 20 columns.
+    pub fn columns(&self) -> StateCell<NonZeroU32> {
+        self.columns.clone()
+    }
+
     pub fn configure(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,

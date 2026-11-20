@@ -1,6 +1,10 @@
 //! Shared state and callback contracts for native Input and Textarea.
 use gfx_ui::var::{State, StateCell};
-use std::rc::Rc;
+use std::{num::NonZeroU32, rc::Rc};
+
+/// The HTML default preferred column count for a single-line text input.
+pub const DEFAULT_INPUT_COLUMNS: NonZeroU32 = NonZeroU32::new(20).unwrap();
+
 #[derive(Clone, Default)]
 pub struct TextFieldState {
     pub value: State<String>,

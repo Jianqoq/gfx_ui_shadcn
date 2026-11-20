@@ -1,5 +1,8 @@
 //! Native anatomy and input routing shared by the two upstream editable components.
-use super::{EditPolicy, Editor, Mode, TextFieldEvents, TextFieldState, geometry::Geometry};
+use super::{
+    DEFAULT_INPUT_COLUMNS, EditPolicy, Editor, Mode, TextFieldEvents, TextFieldState,
+    geometry::Geometry,
+};
 use crate::{
     animation_cycle,
     bindings::Bindings,
@@ -22,7 +25,7 @@ use gfx_ui::{
     text::{Family, TextWeight, TextWrap},
     var::StateCell,
 };
-use std::{rc::Rc, time::Duration};
+use std::{num::NonZeroU32, rc::Rc, time::Duration};
 #[derive(Clone, Copy, Default)]
 pub struct TextFieldProps<'a> {
     /// Explicit native aria-label. Empty leaves naming to label relationships or the host.
@@ -106,6 +109,8 @@ pub struct TextControl {
     pub(super) window: Option<gfx_ui::layout::LayoutTreeScope>,
     #[default(false)]
     pub(crate) input_group: bool,
+    #[default(None)]
+    pub(crate) columns: Option<StateCell<NonZeroU32>>,
     // Composite inputs own their surrounding border/ring and use an unstyled native editor.
     #[default(false)]
     pub(crate) unstyled: bool,
@@ -362,11 +367,17 @@ impl TextControl {
             // The first track gives the scrolling editor its intrinsic contribution. The
             // content spans both tracks so actual space can shrink or expand independently.
             let size = font.clone();
+            let columns = self.columns.clone();
+            let dependencies = std::iter::once(size.dependency())
+                .chain(columns.as_ref().map(StateCell::dependency));
             self.viewport
                 .display(grid())
                 .contain_inline_size(true)
-                .grid_template_columns(self.bindings.value([size.dependency()], move || {
-                    let intrinsic = super::intrinsic::inline_size(size.get_val());
+                .grid_template_columns(self.bindings.value(dependencies, move || {
+                    let columns = columns
+                        .as_ref()
+                        .map_or(DEFAULT_INPUT_COLUMNS, StateCell::get_val);
+                    let intrinsic = super::intrinsic::inline_size(size.get_val(), columns);
                     vec![
                         taffy::GridTemplateComponent::Single(taffy::TrackSizingFunction {
                             min: taffy::MinTrackSizingFunction::length(0.0),

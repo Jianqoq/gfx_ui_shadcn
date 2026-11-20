@@ -2055,6 +2055,10 @@
       ],
       "native_module": "src/input_group.rs",
       "semantic_tests": [
+        "tests/input_columns.rs",
+        "examples/input_columns.rs",
+        "reference/check-input-columns.mjs",
+        "tests/fixtures/input-columns-browser.json",
         "tests/input_group_button.rs",
         "src/input_group/tests.rs",
         "tests/input_group.rs",
@@ -2068,6 +2072,10 @@
         "tests/fixtures/button-group-input-group-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-input-columns-nova-light-520.png",
+        "docs/screenshots/native-input-columns-nova-light-520.png",
+        "docs/screenshots/browser-input-columns-vega-dark-920.png",
+        "docs/screenshots/native-input-columns-vega-dark-920.png",
         "docs/screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png",
         "docs/screenshots/native-button-group-input-group-nova-light-horizontal-focus.png",
         "docs/screenshots/browser-button-group-input-group-vega-dark-vertical.png",
@@ -2115,6 +2123,10 @@
       ],
       "native_module": "src/input.rs",
       "semantic_tests": [
+        "tests/input_columns.rs",
+        "examples/input_columns.rs",
+        "reference/check-input-columns.mjs",
+        "tests/fixtures/input-columns-browser.json",
         "tests/inputs.rs",
         "src/text_field/tests.rs",
         "tests/input_group_sizing.rs",
@@ -2128,6 +2140,10 @@
         "src/text_field/value_tests.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-input-columns-nova-light-520.png",
+        "docs/screenshots/native-input-columns-nova-light-520.png",
+        "docs/screenshots/browser-input-columns-vega-dark-920.png",
+        "docs/screenshots/native-input-columns-vega-dark-920.png",
         "docs/screenshots/native-inputs.png",
         "docs/screenshots/native-inputs-editing.png",
         "docs/screenshots/native-inputs-scroll.png",
