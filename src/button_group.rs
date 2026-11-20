@@ -3,6 +3,7 @@ mod children;
 mod member;
 mod parts;
 mod recipe;
+mod text;
 pub use crate::separator::Orientation;
 use crate::{
     bindings::Bindings,
@@ -23,10 +24,12 @@ use gfx_ui::{
 };
 pub(crate) use member::ring_radius;
 pub use member::{ButtonGroupGeometry, ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember};
-pub use parts::{
-    ButtonGroupSeparator, ButtonGroupSeparatorProps, ButtonGroupText, ButtonGroupTextProps,
-};
+pub use parts::{ButtonGroupSeparator, ButtonGroupSeparatorProps};
 pub use recipe::{ButtonGroupRecipe, button_group_variants};
+pub use text::{
+    ButtonGroupText, ButtonGroupTextProps, ButtonGroupTextRender, ButtonGroupTextRenderProps,
+    ButtonGroupTextSurface,
+};
 #[derive(Clone, Default)]
 pub struct ButtonGroupState {
     pub orientation: StateCell<Orientation>,

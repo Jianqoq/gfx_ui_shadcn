@@ -1,0 +1,1533 @@
+{
+  "sources": {
+    "upstream/base/button-group.tsx": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                61.03125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                85.03125,
+                24,
+                64.078125,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                95.03125,
+                30,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                149.109375,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "late",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                30,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                32,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                31,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                64.078125,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                30,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(173, 25, 58)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                273.78125,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "authored",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                30,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                32,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                31,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                73.6875,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                28,
+                52.6875,
+                24
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(150, 33, 75)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                283.390625,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": 53.21875
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                61.03125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                85.03125,
+                24,
+                64.078125,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                95.03125,
+                30,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                149.109375,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "late",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                30,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                32,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                31,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                64.078125,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                30,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                273.78125,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "authored",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                32
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                30,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                30,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                32,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                31,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                73.6875,
+                32
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                28,
+                52.6875,
+                24
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(173, 25, 58)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                283.390625,
+                24,
+                53.96875,
+                32
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": 53.21875
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                61.03125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                85.03125,
+                24,
+                64.078125,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                95.03125,
+                32,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                149.109375,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "late",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                32,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                34,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                33,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                64.078125,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                32,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                273.78125,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "authored",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                32,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                34,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                33,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                73.6875,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                30,
+                52.6875,
+                24
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(162, 29, 66)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                283.390625,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": 53.21875
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                61.03125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                85.03125,
+                24,
+                64.078125,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                95.03125,
+                32,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                149.109375,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "late",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                32,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                34,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                33,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                64.078125,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                32,
+                43.078125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(174, 25, 57)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                273.78125,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": null
+        },
+        {
+          "phase": "authored",
+          "actual": {
+            "prefix": {
+              "tag": "div",
+              "slot": "button-group-text",
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                24,
+                24,
+                185.703125,
+                36
+              ],
+              "leftBorder": 1
+            },
+            "prefix-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                35,
+                32,
+                39.03125,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "late-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                82.03125,
+                32,
+                64.671875,
+                20
+              ],
+              "leftBorder": 0
+            },
+            "default-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                154.703125,
+                34,
+                16,
+                16
+              ],
+              "leftBorder": 0
+            },
+            "authored-icon": {
+              "tag": "svg",
+              "slot": null,
+              "color": "rgb(23, 75, 171)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "none",
+              "box": [
+                178.703125,
+                33,
+                20,
+                18
+              ],
+              "leftBorder": 0
+            },
+            "rendered": {
+              "tag": "button",
+              "slot": "button-group-text",
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                209.703125,
+                24,
+                73.6875,
+                36
+              ],
+              "leftBorder": 0
+            },
+            "render-label": {
+              "tag": "span",
+              "slot": null,
+              "color": "rgb(71, 105, 31)",
+              "fontSize": 17,
+              "lineHeight": 24,
+              "fontWeight": 600,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                219.703125,
+                30,
+                52.6875,
+                24
+              ],
+              "leftBorder": 0
+            },
+            "after": {
+              "tag": "button",
+              "slot": "button",
+              "color": "rgb(162, 29, 66)",
+              "fontSize": 14,
+              "lineHeight": 20,
+              "fontWeight": 500,
+              "family": "Inter",
+              "pointerEvents": "auto",
+              "box": [
+                283.390625,
+                24,
+                53.96875,
+                36
+              ],
+              "leftBorder": 0
+            }
+          },
+          "opticalControl": 53.21875
+        }
+      ]
+    }
+  ]
+}

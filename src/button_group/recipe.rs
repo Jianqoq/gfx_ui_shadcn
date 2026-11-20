@@ -17,8 +17,12 @@ pub fn button_group_variants(
 ) -> ButtonGroupRecipe {
     ButtonGroupRecipe {
         orientation,
-        end_radius: tokens.radius * if style == Style::Nova { 1.0 } else { 0.8 },
+        end_radius: group_end_radius(style, tokens),
     }
+}
+
+pub(super) fn group_end_radius(style: Style, tokens: Tokens) -> f32 {
+    tokens.radius * if style == Style::Nova { 1.0 } else { 0.8 }
 }
 
 impl Default for ButtonGroupRecipe {

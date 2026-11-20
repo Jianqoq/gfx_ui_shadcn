@@ -635,6 +635,13 @@
         "reference/button-group-direction.html",
         "reference/button-group-direction.tsx",
         "reference/check-button-group-direction.mjs",
+        "tests/button_group_text.rs",
+        "examples/button_group_text.rs",
+        "examples/support/button_group_text_fixture.rs",
+        "tests/fixtures/button-group-text-browser.json",
+        "reference/button-group-text.html",
+        "reference/button-group-text.tsx",
+        "reference/check-button-group-text.mjs",
         "src/bindings.rs"
       ],
       "visual_captures": [
@@ -676,7 +683,23 @@
         "docs/screenshots/native-button-group-direction-vega-dark-horizontal.png",
         "docs/screenshots/native-button-group-direction-vega-dark-vertical.png",
         "docs/screenshots/native-button-group-direction-vega-light-horizontal.png",
-        "docs/screenshots/native-button-group-direction-vega-light-vertical.png"
+        "docs/screenshots/native-button-group-direction-vega-light-vertical.png",
+        "docs/screenshots/browser-button-group-text-nova-dark-authored.png",
+        "docs/screenshots/browser-button-group-text-nova-dark-late.png",
+        "docs/screenshots/browser-button-group-text-nova-light-authored.png",
+        "docs/screenshots/browser-button-group-text-nova-light-late.png",
+        "docs/screenshots/browser-button-group-text-vega-dark-authored.png",
+        "docs/screenshots/browser-button-group-text-vega-dark-late.png",
+        "docs/screenshots/browser-button-group-text-vega-light-authored.png",
+        "docs/screenshots/browser-button-group-text-vega-light-late.png",
+        "docs/screenshots/native-button-group-text-nova-dark-authored.png",
+        "docs/screenshots/native-button-group-text-nova-dark-late.png",
+        "docs/screenshots/native-button-group-text-nova-light-authored.png",
+        "docs/screenshots/native-button-group-text-nova-light-late.png",
+        "docs/screenshots/native-button-group-text-vega-dark-authored.png",
+        "docs/screenshots/native-button-group-text-vega-dark-late.png",
+        "docs/screenshots/native-button-group-text-vega-light-authored.png",
+        "docs/screenshots/native-button-group-text-vega-light-late.png"
       ],
       "status": "in_progress",
       "recipe_exports": [

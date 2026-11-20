@@ -254,6 +254,14 @@ envelope preserves the skin's padding+border minimum: 22px normally, 21px for th
 middle input. Otherwise flex-basis:0 reduced its semantic/focus box to zero while its inner surface
 still painted an inset. Installed-browser and native layout regressions independently check the
 100px URL group, including prefix width and input position. This fixes the box-model boundary.
+ButtonGroupText owns its typography on the actual painted root. The original leaf-level
+rules left late native children at the outer line height and SVGs at intrinsic size.
+A retained text overlay now supplies the source's 14px size, 20px line height and medium
+weight. Inherited ink, descendants' explicit dimensions and authored same-root text fields
+keep their precedence. An authored render root retains its own focus and activation.
+The SVG scope provides 16px fallback sizes, inherited currentColor and a passive pointer
+default throughout the subtree.
+
 ButtonGroupSeparator defaults to Vertical independently of standalone Separator. Its pinned
 zero-cross-axis-size selector behavior is preserved; explicit native size overrides remain possible.
 

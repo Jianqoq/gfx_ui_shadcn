@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 14 | 39 |
+| button-group | in_progress | src/button_group.rs | 21 | 55 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -504,9 +504,26 @@ The source's exported orientation recipe has a native typed counterpart,
 radii and structural spacing from this recipe. A single committed recipe update
 publishes the new joins together and authored clients can resolve the same geometry.
 
-ButtonGroup stays in_progress: arbitrary custom render/font/color inheritance, remaining slotted component adapters and later Select
-trigger/trailing hidden-input composition still require implementation or verification, alongside
-broader raster/RTL fidelity. These remaining cases are part of the full target.
+Built-in and authored ButtonGroupText roots share the text and SVG cascade. The
+failing-first native test exposed a late text child's 32px inherited line height;
+the installed source uses 20px. The fix also preserves nested inherited family
+and live currentColor, plus explicit SVG dimensions and same-root text overrides.
+The authored root keeps the existing native identity and action.
+
+The retained-content Chromium oracle measures both the default optical sizing
+and a separate optical-none control for the 17px authored caption. Default Chromium
+measures 52.6875px, while the native width is 53.21631px. The optical-none control
+measures 53.21875px. Default optical-size parity remains open at the shaping
+boundary recorded in [Cosmic Text optical sizing](cosmic-text-optical-sizing.md).
+
+Four native windows match the pinned source's 12 retained text-composition states,
+including keyboard activation, stable identity and inherited SVG ink. The independent
+optical-none width control matches strictly. Paired screenshots preserve default
+Chromium optical sizing.
+
+ButtonGroup stays in_progress. Remaining slotted component adapters, Select trigger
+and trailing hidden-input composition, and broader raster fidelity still require
+implementation or verification.
 
 ![Native Nova ButtonGroup](screenshots/native-groups.png)
 
