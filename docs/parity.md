@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 43 | 67 |
+| button-group | in_progress | src/button_group.rs | 48 | 71 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -544,6 +544,33 @@ show the smaller middle trigger. [Browser Vega vertical](screenshots/browser-but
 and [native Vega vertical](screenshots/native-button-group-select-vega-dark-vertical.png)
 show the fit-sized trigger next to a wider group member.
 
+### Authored divider roots
+
+The pinned ButtonGroupSeparator forwards Separator's render and orientation properties.
+The former native divider constructed a dedicated Rect and assigned dimensions from the
+configured orientation. It had no source slot or reactive selector for caller-authored
+data attributes.
+
+ButtonGroupSeparatorRender now uses the same source metadata, semantic orientation and
+selector lifecycle as Separator. It keeps the caller's widget as the actual direct
+ButtonGroup child. Its default slot is button-group-separator, its default orientation
+is vertical and the group recipe uses the input color and one-pixel inset. A caller can
+set the preferred orientation, override the accessible orientation and publish a
+different visual marker through DataAttributes. Explicit width and height on the
+authored widget keep their precedence while the orientation changes.
+
+The browser reference covers Nova and Vega, light and dark, both group orientations
+and four live states. It measures the default divider, the reactive divider and the
+authored focusable divider. Semantic tests verify the join, sibling placement, actual
+parent of the authored label, retained identities and cleanup after unmount. The native
+window compares the same bounds and Tab order.
+
+- [Browser Nova horizontal divider](screenshots/browser-button-group-separator-nova-light-horizontal-0.png)
+  and [native Nova horizontal divider](screenshots/native-button-group-separator-nova-light-horizontal-0.png).
+- [Browser Vega vertical divider](screenshots/browser-button-group-separator-vega-dark-vertical-1.png)
+  and [native Vega vertical divider](screenshots/native-button-group-separator-vega-dark-vertical-1.png).
+
+### Input and popup composition
 InputGroup joins through its own surface. Its retained editor keeps the original Tab and
 addon focus targets. See [InputGroup composition](input-group.md#buttongroup-composition-and-sequential-keyboard-focus)
 for the automatic-width and focus evidence.

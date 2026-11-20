@@ -24,7 +24,7 @@ use gfx_ui::{
 };
 pub(crate) use member::ring_radius;
 pub use member::{ButtonGroupGeometry, ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember};
-pub use parts::{ButtonGroupSeparator, ButtonGroupSeparatorProps};
+pub use parts::{ButtonGroupSeparator, ButtonGroupSeparatorProps, ButtonGroupSeparatorRender};
 pub use recipe::{ButtonGroupRecipe, button_group_variants};
 pub use text::{
     ButtonGroupText, ButtonGroupTextProps, ButtonGroupTextRender, ButtonGroupTextRenderProps,

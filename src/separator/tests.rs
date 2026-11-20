@@ -1,10 +1,14 @@
 use super::*;
-use crate::data::DataAttributes;
+use crate::data::{DataAttributes, Reading};
 use gfx_ui::{
     elements::Text,
-    semantics::AutomationNode,
+    prelude::*,
+    semantics::{AutomationNode, SemanticRole},
     testing::{semantic_snapshot, settled_semantic_snapshot, with_build_context},
+    var::State,
 };
+
+use std::rc::Rc;
 
 #[test]
 fn default_source_metadata_is_on_the_actual_native_root() {

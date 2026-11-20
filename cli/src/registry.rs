@@ -290,6 +290,23 @@ mod tests {
         }
     }
     #[test]
+    fn connected_divider_uses_the_shared_skin_without_expanding_standalone_installation() {
+        let registry = Registry::load().unwrap();
+        let standalone = registry.closure(&["separator".to_owned()].into()).unwrap();
+        let connected = registry
+            .closure(&["button-group".to_owned()].into())
+            .unwrap();
+        assert!(standalone.contains("separator") && !standalone.contains("button_group"));
+        assert!(connected.contains("separator") && connected.contains("button_group"));
+        assert!(
+            registry.modules["separator"]
+                .files
+                .iter()
+                .any(|file| { file.path.ends_with("separator/skin.rs") })
+        );
+    }
+
+    #[test]
     fn text_form_installation_keeps_shared_support_without_copying_the_other_wrapper() {
         let registry = Registry::load().unwrap();
         for (component, unrelated) in [("input", "textarea"), ("textarea", "input")] {
