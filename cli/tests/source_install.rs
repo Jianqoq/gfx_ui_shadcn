@@ -585,7 +585,26 @@ fn main() {
         attachment.configure(ctx,&widgets::theme::Theme::default(),widgets::attachment::AttachmentProps::default()).unwrap();
         let mut group=widgets::attachment::AttachmentGroup::build(ctx).unwrap();group.configure(ctx).unwrap();
         let mut media=widgets::attachment::AttachmentMedia::build(ctx).unwrap();
-        media.configure(ctx,&widgets::theme::Theme::default(),widgets::attachment::AttachmentMediaProps::default()).unwrap();
+        media.configure(ctx,&theme,widgets::attachment::AttachmentMediaProps {
+            variant: widgets::attachment::AttachmentMediaVariant::Image,
+            ..Default::default()
+        }).unwrap();
+        let photo = gfx_ui::var::State::new(widgets::attachment::AttachmentImageSource::Loading);
+        let bound = photo.clone();
+        media.root.handle().push_with::<widgets::attachment::AttachmentImage,_>(move |image,ctx| {
+            image.bind_source(ctx, &bound, Some("Installed thumbnail"))?;
+            image.root.automation_id("installed-attachment-image");
+            Ok(())
+        }).unwrap();
+        let pending = gfx_ui::testing::settled_semantic_snapshot(media.as_mut(), ctx, (200.,120.)).unwrap();
+        let label = pending.unique_node_by_automation_id("installed-attachment-image").unwrap();
+        let image_identity = (label.id, label.bounds);
+        let brush = gfx_ui::utils::brush::ImageBrush::from_rgba8(2,1,vec![15,60,210,255,10,160,55,255]).unwrap();
+        photo.set(widgets::attachment::AttachmentImageSource::Ready(brush));
+        let ready = gfx_ui::testing::settled_semantic_snapshot(media.as_mut(), ctx, (200.,120.)).unwrap();
+        let label = ready.unique_node_by_automation_id("installed-attachment-image").unwrap();
+        assert_eq!((label.id, label.bounds), image_identity);
+        assert_eq!(label.name.as_deref(), Some("Installed thumbnail"));
         let mut content=widgets::attachment::AttachmentContent::build(ctx).unwrap();content.configure(ctx,&widgets::theme::Theme::default()).unwrap();
         let mut title=widgets::attachment::AttachmentTitle::build(ctx).unwrap();title.configure(ctx,&widgets::theme::Theme::default()).unwrap();
         let mut description=widgets::attachment::AttachmentDescription::build(ctx).unwrap();description.configure(ctx,&widgets::theme::Theme::default()).unwrap();

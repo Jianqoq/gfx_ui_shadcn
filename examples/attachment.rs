@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/attachment_fixture.rs"]
 mod fixture;
+#[path = "attachment/image_capture.rs"]
+mod image_capture;
 use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -37,7 +39,7 @@ impl WidgetInit for fixture::Case {
         );
         // The baseline browser capture uses reduced motion. The title fixture samples the
         // running timeline separately, so idle waits here remain meaningful.
-        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+        if std::env::var_os("SHADCN_CAPTURE").is_some() || fixture::captures_image_lifecycle() {
             theme
                 .motion
                 .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
@@ -60,7 +62,15 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if fixture::captures_image_lifecycle() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-attachment-image").step(
+                "Preserve an Attachment image across loading states",
+                image_capture::run,
+            ),
+        );
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,

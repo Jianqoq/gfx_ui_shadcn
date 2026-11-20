@@ -18,7 +18,7 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 pub use group::AttachmentGroup;
-pub use image::AttachmentImage;
+pub use image::{AttachmentImage, AttachmentImageSource};
 pub use title::AttachmentTitle;
 pub use trigger::{AttachmentTrigger, AttachmentTriggerProps};
 

@@ -231,4 +231,27 @@ The [native window test](../examples/attachment/capture.rs) validated both ready
 in all four theme combinations. Each retained 32 states and 2,816 baseline layout boxes
 with zero geometry discrepancy. Nine interior samples per window verify the center
 stripe and reject stretched red image edges. The ready-image library passed 773 Release
-tests. Native timed loading and error fallback acceptance remain open.
+tests.
+
+AttachmentImageSource binds an application-owned loading, ready or failed result to the
+same native image node. A pending replacement retains its previous decoded brush and a
+first load reserves the styled viewport without painting a placeholder. A failed request
+retires the previous brush, keeps alt accessibility, and presents a decorative native image
+marker with the supplied alternative text. The marker and label add no accessible nodes.
+Source reconfiguration retires the old subscription. Node removal and window teardown
+release it even when the caller retains the widget. Ready dimensions are checked once per
+published source and reused on resize and paint. This state transition fixes blank and
+stale-image behavior at the source boundary.
+
+The [native lifecycle window checks](../examples/attachment/image_capture.rs) cover first
+load, ready, pending replacement, new ready, failure and retry in all four Nova/Vega
+light/dark combinations. The prior preview remains pixel-identical while its successor
+loads. Failure clears the previous image below independently detected fallback text and
+marker. Retry clears the fallback and restores the first-load frame. Bounds, ID and alt
+semantics stay stable. The browser check verifies the same retry transition on the
+original HTML image. Library tests also cover invalid decoded sources and subscription
+retirement, and the source installer verifies the copied component's update path.
+
+The native marker currently uses its own outline. The browser flows wrapped text back
+under its marker, while native text stays beside it. The marker glyph and wrapped fallback
+layout remain open fidelity gates.

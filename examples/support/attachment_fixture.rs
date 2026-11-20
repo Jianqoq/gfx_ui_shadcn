@@ -11,6 +11,7 @@ use gfx_ui_shadcn::{
         lib::taffy::{Dimension, LengthPercentageAuto},
         macros::component,
         prelude::*,
+        utils::brush::ImageBrush,
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
@@ -19,12 +20,17 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 use std::{cell::RefCell, rc::Rc};
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>"#;
+pub fn captures_image_lifecycle() -> bool {
+    std::env::var_os("SHADCN_CAPTURE_IMAGE_LIFECYCLE").is_some()
+}
+
 type NamedGeometry = Rc<RefCell<Vec<(String, GeometryHandle)>>>;
 #[derive(Clone)]
 pub struct Fixture {
     pub state: StateCell<AttachmentState>,
     pub disabled: StateCell<bool>,
     pub width: StateCell<Dimension>,
+    image: State<AttachmentImageSource>,
     pub events: Rc<RefCell<Vec<String>>>,
     boxes: NamedGeometry,
 }
@@ -34,6 +40,7 @@ impl Default for Fixture {
             state: StateCell::new(AttachmentState::Done),
             disabled: StateCell::new(false),
             width: StateCell::new(Dimension::length(264.)),
+            image: State::new(AttachmentImageSource::Loading),
             events: Default::default(),
             boxes: Default::default(),
         }
@@ -109,6 +116,23 @@ impl Default for Spec {
         }
     }
 }
+fn striped_image(portrait: bool, center: [u8; 4]) -> anyhow::Result<ImageBrush> {
+    let (width, height) = if portrait { (40, 120) } else { (120, 40) };
+    let rgba = (0..height)
+        .flat_map(|y| {
+            (0..width).flat_map(move |x| {
+                let position = if portrait { y } else { x };
+                if (40..80).contains(&position) {
+                    center
+                } else {
+                    [224, 32, 37, 255]
+                }
+            })
+        })
+        .collect();
+    ImageBrush::from_rgba8(width, height, rgba)
+}
+
 fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> anyhow::Result<()> {
     let (t, f, name) = (t.clone(), f.clone(), name.to_owned());
     host.handle()
@@ -151,27 +175,20 @@ fn item(host: &DynChildren, t: &Theme, f: &Fixture, name: &str, spec: Spec) -> a
                         if spec.image {
                             m.root
                                 .handle()
-                                .push_with::<AttachmentImage, _>(|image, ctx| {
-                                    let portrait =
-                                        std::env::var_os("SHADCN_IMAGE_PORTRAIT").is_some();
-                                    let (width, height) =
-                                        if portrait { (40, 120) } else { (120, 40) };
-                                    let rgba = (0..height)
-                                        .flat_map(|y| {
-                                            (0..width).flat_map(move |x| {
-                                                let position = if portrait { y } else { x };
-                                                if (40..80).contains(&position) {
-                                                    [37, 99, 235, 255]
-                                                } else {
-                                                    [224, 32, 37, 255]
-                                                }
-                                            })
-                                        })
-                                        .collect();
-                                    let source = gfx_ui::utils::brush::ImageBrush::from_rgba8(
-                                        width, height, rgba,
-                                    )?;
-                                    image.configure(ctx, &source, Some("Blue attachment"))
+                                .push_with::<AttachmentImage, _>({
+                                    let source = f.image.clone();
+                                    move |image, ctx| {
+                                        if captures_image_lifecycle() {
+                                            image.root.automation_id("attachment-decoded-image");
+                                            image.bind_source(ctx, &source, Some("Blue attachment"))
+                                        } else {
+                                            let portrait =
+                                                std::env::var_os("SHADCN_IMAGE_PORTRAIT").is_some();
+                                            let brush =
+                                                striped_image(portrait, [37, 99, 235, 255])?;
+                                            image.configure(ctx, &brush, Some("Blue attachment"))
+                                        }
+                                    }
                                 })
                                 .map_err(anyhow::Error::from)?;
                         }
@@ -523,6 +540,30 @@ impl Case {
                     Ok(())
                 },
             ));
+        }
+        if captures_image_lifecycle() {
+            for (name, state) in [
+                (
+                    "landscape",
+                    AttachmentImageSource::Ready(striped_image(false, [37, 99, 235, 255])?),
+                ),
+                (
+                    "portrait",
+                    AttachmentImageSource::Ready(striped_image(true, [23, 134, 71, 255])?),
+                ),
+                ("loading", AttachmentImageSource::Loading),
+                ("failed", AttachmentImageSource::Failed),
+            ] {
+                let image = self.fixture.image.clone();
+                commands.push(gfx_ui::Command::new(
+                    format!("attachment.image-{name}"),
+                    "Change Attachment image source",
+                    move |_| {
+                        image.set(state.clone());
+                        Ok(())
+                    },
+                ));
+            }
         }
         let (f, readout) = (self.fixture.clone(), self.readout.clone());
         commands.push(gfx_ui::Command::new(
