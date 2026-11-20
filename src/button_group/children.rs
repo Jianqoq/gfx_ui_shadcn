@@ -1,5 +1,6 @@
 //! Typed queued composition backed by gfx_ui's authoritative, committed child order.
 use super::{ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember, ButtonGroupRecipe};
+use crate::data::Reading;
 use gfx_ui::{
     build::{BuildContext, FrameWidget},
     elements::{
@@ -63,19 +64,35 @@ impl Model {
         }
         self.refresh();
     }
-    fn refresh(&self) {
+    fn committed_items(&self) -> Vec<ButtonGroupItem> {
+        let order = self.0.order.borrow();
+        let map = self.0.items.borrow();
+        order.iter().filter_map(|id| map.get(id).cloned()).collect()
+    }
+
+    pub(super) fn reconcile_slots(&self, ctx: &BuildContext, data: &Reading) -> bool {
         if !self.0.alive.get() {
-            return;
+            return false;
         }
+        let items = self.committed_items();
+        let mut changed = false;
+        for item in &items {
+            changed |= item.reconcile_slot(ctx, data);
+        }
+        if changed {
+            self.publish_geometry(items);
+        }
+        changed
+    }
+
+    fn refresh(&self) {
+        if self.0.alive.get() {
+            self.publish_geometry(self.committed_items());
+        }
+    }
+
+    fn publish_geometry(&self, items: Vec<ButtonGroupItem>) {
         // Never hold a container borrow while publishing: an observer may enqueue another child.
-        let items = {
-            let order = self.0.order.borrow();
-            let map = self.0.items.borrow();
-            order
-                .iter()
-                .filter_map(|id| map.get(id).cloned())
-                .collect::<Vec<_>>()
-        };
         let count = items
             .iter()
             .filter(|i| i.kind() != ButtonGroupItemKind::Plain)
@@ -114,6 +131,7 @@ impl Model {
 pub struct ButtonGroupHandle {
     pub(super) host: DynChildrenHandle,
     pub(super) model: Model,
+    pub(super) data: Reading,
 }
 enum Place {
     End,
@@ -183,7 +201,8 @@ impl ButtonGroupHandle {
             },
         )
     }
-    /// Retain arbitrary content without a data-slot; it keeps normal focus and painter promotion.
+    /// Retain arbitrary content and keep its focus and paint policy.
+    /// An authored data-slot participates in sibling joins; use a member adapter to style its own surface.
     pub fn push_plain_with<W, F>(
         &self,
         setup: F,
@@ -218,9 +237,12 @@ impl ButtonGroupHandle {
     {
         let item = ButtonGroupItem::new(kind, &self.model.0.foreground);
         let child = item.clone();
+        let data = self.data.clone();
         let setup = move |w: &mut Box<W>, ctx: &mut BuildContext<'_>| {
             setup(w, ctx, child.clone())?;
-            child.attach(ctx, w.as_mut(), managed_focus)
+            child.attach(ctx, w.as_mut(), managed_focus)?;
+            child.reconcile_slot(ctx, &data);
+            Ok(())
         };
         let result = match place {
             Place::End => self.host.push_with(setup),

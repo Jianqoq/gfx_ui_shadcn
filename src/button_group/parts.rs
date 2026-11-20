@@ -1,7 +1,6 @@
 //! The connected divider applies the Separator recipe to the caller's actual native root.
 use super::{ButtonGroupItem, ButtonGroupMember, Orientation};
 use crate::{
-    data::DataAttributes,
     separator::{SeparatorKind, SeparatorProps, SeparatorSkin, SeparatorSurface},
     theme::Theme,
 };
@@ -81,12 +80,6 @@ impl<W: SeparatorSurface> ButtonGroupSeparatorRender<W> {
 impl<W: SeparatorSurface> ButtonGroupMember for ButtonGroupSeparatorRender<W> {
     fn set_button_group_item(&mut self, item: ButtonGroupItem) {
         self.group = Some(item);
-    }
-}
-
-impl<W: SeparatorSurface> ButtonGroupMember for DataAttributes<ButtonGroupSeparatorRender<W>> {
-    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
-        self.root.set_button_group_item(item);
     }
 }
 

@@ -234,11 +234,14 @@ its computed line height and composed field height.
 
 ButtonGroup is an ordinary retained group, not a roving-tab composite. Its typed handle queues
 native children with membership installed before setup. Core's read-only committed order controls
-first/last slotted-child geometry before child preparation; reservations and rejected candidates
-never change live joining. Plain children are excluded, hidden slotted children still count as CSS
-structural siblings, and nested groups introduce the source's 8px gap. Reorder/insert/remove preserve
-surviving widget identities. Model publications happen outside container borrows and batch all
-geometry cells, allowing observers to enqueue a later structural commit safely.
+first/last slotted-child geometry. Reservations and rejected candidates leave live joining
+untouched. Effective data-slot declarations on physical child roots override the typed member
+defaults. Explicit removal restores the original contour, and an empty value still counts as a
+slot. Hidden slotted children still count as CSS structural siblings when present in the source.
+Any direct button-group marker adds the source's 8px gap. Slot and presence revisions reconcile
+the final declarations before layout, and general data changes keep the cached joining state.
+Reorder, insertion and removal retain the surviving widget identities. The model publishes all
+geometry together outside container borrows, allowing observers to enqueue a later commit.
 
 The foreground source is presentation-only. Button uses its actual focus-visible/disabled facts;
 Input/Textarea use their native editing focus. For other members the group passively observes the child's existing focus and blur.

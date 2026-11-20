@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 48 | 71 |
+| button-group | in_progress | src/button_group.rs | 53 | 75 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -570,6 +570,25 @@ window compares the same bounds and Tab order.
 - [Browser Vega vertical divider](screenshots/browser-button-group-separator-vega-dark-vertical-1.png)
   and [native Vega vertical divider](screenshots/native-button-group-separator-vega-dark-vertical-1.png).
 
+### Live data-slot declarations
+
+The native join previously classified a child only when it was queued. The browser resolves
+data-slot on the actual child element. The parent now reuses the retained data provider's
+effective declaration, including an explicit removal, an empty string and a nested group
+marker. The ordinary typed member style still applies when a custom native member supplies
+its own surface. Plain widgets keep their authored paint and participate in the neighboring
+joins when their root declares a slot.
+
+The source fixture adds and removes the markers while the first button retains focus.
+Eight layouts compare side borders, physical corner radii, the nested-group gap, authored
+bounds and the final restored state. Native semantic and window tests use the original
+children through the full sequence. Slot-specific invalidation avoids recalculating joins
+on unrelated attributes.
+
+- [Browser Nova restored edge](screenshots/browser-button-group-slots-nova-light-horizontal-1.png)
+  and [native Nova restored edge](screenshots/native-button-group-slots-nova-light-horizontal-1.png).
+- [Browser Vega stacked gap](screenshots/browser-button-group-slots-vega-dark-vertical-3.png)
+  and [native Vega stacked gap](screenshots/native-button-group-slots-vega-dark-vertical-3.png).
 ### Input and popup composition
 InputGroup joins through its own surface. Its retained editor keeps the original Tab and
 addon focus targets. See [InputGroup composition](input-group.md#buttongroup-composition-and-sequential-keyboard-focus)

@@ -44,6 +44,7 @@ struct Index {
     next: Cell<u64>,
     revision: Cell<u64>,
     presence_revision: Cell<u64>,
+    slot_revision: Cell<u64>,
     entries: RefCell<HashMap<ElementId, BTreeMap<u64, Weak<Entry>>>>,
     redraw: Weak<Cell<bool>>,
 }
@@ -54,6 +55,7 @@ impl Index {
             next: Cell::new(0),
             revision: Cell::new(0),
             presence_revision: Cell::new(0),
+            slot_revision: Cell::new(0),
             entries: RefCell::default(),
             redraw,
         }
@@ -115,6 +117,10 @@ impl Index {
             .set(self.presence_revision.get().wrapping_add(1));
         self.changed();
     }
+    fn slot_changed(&self) {
+        self.slot_revision
+            .set(self.slot_revision.get().wrapping_add(1));
+    }
     fn changed(&self) {
         self.revision.set(self.revision.get().wrapping_add(1));
         if let Some(redraw) = self.redraw.upgrade() {
@@ -149,8 +155,12 @@ impl Entry {
         };
         let values = source.get_ref().clone();
         if *self.values.borrow() != values {
+            let slot_changed = self.values.borrow().0.get("slot") != values.0.get("slot");
             self.values.replace(values);
             if let Some(index) = self.index.upgrade() {
+                if slot_changed {
+                    index.slot_changed();
+                }
                 index.changed();
             }
         }
@@ -178,8 +188,11 @@ impl Entry {
         self.generation.set(self.generation.get().wrapping_add(1));
         self.bindings.clear();
         self.source.borrow_mut().take();
-        self.values.replace(Attributes::default());
+        let had_slot = self.values.take().0.contains_key("slot");
         if let Some(index) = self.index.upgrade() {
+            if had_slot {
+                index.slot_changed();
+            }
             let mut entries = index.entries.borrow_mut();
             if let Some(owners) = entries.get_mut(&self.id) {
                 owners.remove(&self.token);
@@ -359,6 +372,11 @@ impl Reading {
             .upgrade()
             .map_or(0, |index| index.presence_revision.get())
     }
+    pub(crate) fn slot_revision(&self) -> (u64, u64) {
+        self.0.upgrade().map_or((0, 0), |index| {
+            (index.slot_revision.get(), index.presence_revision.get())
+        })
+    }
     pub fn revision(&self) -> u64 {
         self.0.upgrade().map_or(0, |index| index.revision.get())
     }
@@ -400,7 +418,8 @@ impl Reading {
                         .iter()
                         .copied()
                         .find(|&candidate| candidate == actual)
-                })??;
+                })
+                .flatten()??;
                 index.mounted(ctx, id).then_some((id, matching))
             })
             .collect()
@@ -413,9 +432,21 @@ impl Reading {
         key: &str,
         read: impl FnOnce(&str) -> T,
     ) -> Option<T> {
+        self.read_declaration(ctx, id, key, read).flatten()
+    }
+
+    /// A winning declaration can explicitly remove a lower-priority alias's attribute.
+    /// An absent source element also suppresses caller defaults.
+    pub(crate) fn read_declaration<T>(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        key: &str,
+        read: impl FnOnce(&str) -> T,
+    ) -> Option<Option<T>> {
         let index = self.0.upgrade()?;
         if !index.mounted(ctx, id) {
-            return None;
+            return Some(None);
         }
         index
             .entries
@@ -429,7 +460,7 @@ fn effective_attribute<T>(
     owners: &BTreeMap<u64, Weak<Entry>>,
     key: &str,
     read: impl FnOnce(&str) -> T,
-) -> Option<T> {
+) -> Option<Option<T>> {
     for entry in owners
         .values()
         .rev()
@@ -437,7 +468,7 @@ fn effective_attribute<T>(
         .filter(|entry| entry.alive.get())
     {
         if let Some(value) = entry.values.borrow().0.get(key) {
-            return value.as_deref().map(read);
+            return Some(value.as_deref().map(read));
         }
     }
     None

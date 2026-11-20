@@ -622,6 +622,11 @@
       ],
       "native_module": "src/button_group.rs",
       "semantic_tests": [
+        "src/data/tests.rs",
+        "tests/button_group_slots.rs",
+        "examples/button_group_slots.rs",
+        "reference/check-button-group-slots.mjs",
+        "tests/fixtures/button-group-slots-browser.json",
         "group_separator_publishes_its_default_slot_on_its_actual_root",
         "tests/button_group_separator.rs",
         "examples/button_group_separator.rs",
@@ -672,6 +677,10 @@
         "tests/fixtures/button-group-input-group-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-slots-nova-light-horizontal-1.png",
+        "docs/screenshots/native-button-group-slots-nova-light-horizontal-1.png",
+        "docs/screenshots/browser-button-group-slots-vega-dark-vertical-3.png",
+        "docs/screenshots/native-button-group-slots-vega-dark-vertical-3.png",
         "docs/screenshots/browser-button-group-separator-nova-light-horizontal-0.png",
         "docs/screenshots/native-button-group-separator-nova-light-horizontal-0.png",
         "docs/screenshots/browser-button-group-separator-vega-dark-vertical-1.png",

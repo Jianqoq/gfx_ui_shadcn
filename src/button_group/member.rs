@@ -1,9 +1,10 @@
 //! Retained group membership; no widget borrowing or structural edits during state delivery.
 use super::Orientation;
-use crate::bindings::Bindings;
+use crate::{bindings::Bindings, data::Reading};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildId,
+    ids::ElementId,
     props::{BorderRadius, BorderWidths},
     var::{DerivedCell, StateCell, WatchHandle},
 };
@@ -71,7 +72,9 @@ struct Item {
     alive: Cell<bool>,
     geometry: StateCell<ButtonGroupGeometry>,
     foreground: StateCell<Option<DynChildId>>,
-    kind: ButtonGroupItemKind,
+    default_kind: ButtonGroupItemKind,
+    kind: Cell<ButtonGroupItemKind>,
+    root: Cell<Option<ElementId>>,
 }
 /// Read-only membership supplied before a queued child's configure call.
 /// Custom native parts can observe geometry; only the committed parent order owns its value.
@@ -87,7 +90,9 @@ impl ButtonGroupItem {
             alive: Cell::new(true),
             geometry: StateCell::default(),
             foreground: foreground.clone(),
-            kind,
+            default_kind: kind,
+            kind: Cell::new(kind),
+            root: Cell::new(None),
         }))
     }
     pub fn geometry(&self) -> ButtonGroupGeometry {
@@ -103,7 +108,19 @@ impl ButtonGroupItem {
         self.0.key.set(Some(key))
     }
     pub(super) fn kind(&self) -> ButtonGroupItemKind {
-        self.0.kind
+        self.0.kind.get()
+    }
+    pub(super) fn reconcile_slot(&self, ctx: &BuildContext, data: &Reading) -> bool {
+        let Some(root) = self.0.root.get().filter(|_| self.0.alive.get()) else {
+            return false;
+        };
+        let kind = match data.read_declaration(ctx, root, "slot", |slot| slot == "button-group") {
+            Some(Some(true)) => ButtonGroupItemKind::NestedGroup,
+            Some(Some(false)) => ButtonGroupItemKind::Slotted,
+            Some(None) => ButtonGroupItemKind::Plain,
+            None => self.0.default_kind,
+        };
+        self.0.kind.replace(kind) != kind
     }
     pub(super) fn publish(&self, geometry: ButtonGroupGeometry) {
         self.0.geometry.set_if_changed(geometry);
@@ -128,6 +145,7 @@ impl ButtonGroupItem {
         widget: &mut W,
         managed_focus: bool,
     ) -> gfx_ui::errors::Result<()> {
+        self.0.root.set(Some(widget.id()));
         if !managed_focus {
             // Focus-visible only changes painter order. Passive children must remain outside Tab.
             let id = widget.id();

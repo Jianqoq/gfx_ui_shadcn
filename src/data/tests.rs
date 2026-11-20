@@ -253,3 +253,28 @@ fn foreign_widget_cannot_install_local_structural_data_with_a_reused_id() {
         accepted.validate(ctx).unwrap();
     });
 }
+
+#[test]
+fn slot_revision_ignores_unrelated_attributes_and_resolves_alias_removal() {
+    with_build_context(|ctx| {
+        let root = DataAttributes::<DataAttributes<Rect>>::build(ctx).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
+        let authored = Attributes::default();
+        let inner = State::new(authored.clone().with("slot", "button"));
+        let outer = State::new(authored.clone());
+        root.root.configure(ctx, &inner).unwrap();
+        root.configure(ctx, &outer).unwrap();
+        let first = reading.slot_revision();
+        outer.set(authored.clone().with("state", "open"));
+        assert_eq!(reading.slot_revision(), first);
+        let current = || reading.read_declaration(ctx, root.id(), "slot", str::to_owned);
+        assert_eq!(current(), Some(Some("button".to_owned())));
+        outer.set(authored.clone().without("slot"));
+        assert_ne!(reading.slot_revision(), first);
+        assert_eq!(current(), Some(None));
+        outer.set(authored.clone().with("slot", ""));
+        assert_eq!(current(), Some(Some(String::new())));
+        outer.set(authored);
+        assert_eq!(current(), Some(Some("button".to_owned())));
+    });
+}

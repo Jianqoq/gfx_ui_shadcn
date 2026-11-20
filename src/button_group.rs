@@ -7,6 +7,7 @@ mod text;
 pub use crate::separator::Orientation;
 use crate::{
     bindings::Bindings,
+    data::{Attributes, Provider, Reading},
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     theme::Theme,
 };
@@ -20,7 +21,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
 pub(crate) use member::ring_radius;
 pub use member::{ButtonGroupGeometry, ButtonGroupItem, ButtonGroupItemKind, ButtonGroupMember};
@@ -54,6 +55,12 @@ pub struct ButtonGroup {
     group: Option<ButtonGroupItem>,
     #[default(None)]
     direction: Option<LayoutDirectionReading>,
+    #[default(State::new(group_attributes(Orientation::Horizontal)))]
+    attributes: State<Attributes>,
+    #[default(None)]
+    data: Option<Reading>,
+    #[default(None)]
+    _provider: Option<Provider>,
 }
 impl ButtonGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -61,6 +68,24 @@ impl ButtonGroup {
         self.lifetime.attach(ctx, self.id())?;
         self.direction = Some(use_layout_direction(ctx, self.content.as_ref())?);
         self.content.foreground_child(self.model.foreground());
+        let provider = Provider::new(ctx, self.root.as_ref())?;
+        provider.bind(ctx, &self.attributes)?;
+        self._provider = Some(provider);
+        let data = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&self.root.get_base().get_redraw_signal()),
+        );
+        self.data = Some(data.clone());
+        let model = self.model.clone();
+        let seen = std::cell::Cell::new((data.slot_revision(), ctx.tree.structure_generation()));
+        // Resolve after authored and queued parts have published this frame's effective selectors.
+        ctx.on_layout_inputs_prepared(self.id(), move |ctx| {
+            let revision = (data.slot_revision(), ctx.tree.structure_generation());
+            if seen.replace(revision) == revision {
+                return Ok(false);
+            }
+            Ok(model.reconcile_slots(ctx, &data))
+        })?;
         let order = self.content.child_order_snapshot();
         let model = self.model.clone();
         let watch = order.watch(move |ids| model.commit(ids));
@@ -81,6 +106,7 @@ impl ButtonGroup {
         ButtonGroupHandle {
             host: self.content.handle(),
             model: self.model.clone(),
+            data: self.data.as_ref().unwrap().clone(),
         }
     }
     pub fn configure(
@@ -128,8 +154,11 @@ impl ButtonGroup {
                 gfx_ui::lib::taffy::LengthPercentage::length(gap.get_val())
             }));
         let model = self.model.clone();
-        self.bindings
-            .watch(recipe.as_state(), move |recipe| model.set_recipe(recipe));
+        let attributes = self.attributes.clone();
+        self.bindings.watch(recipe.as_state(), move |recipe| {
+            attributes.set_if_changed(group_attributes(recipe.orientation));
+            model.set_recipe(recipe);
+        });
         if let Some(group) = &self.group {
             let base = self
                 .bindings
@@ -145,5 +174,29 @@ impl ButtonGroupMember for ButtonGroup {
     }
     fn button_group_kind() -> ButtonGroupItemKind {
         ButtonGroupItemKind::NestedGroup
+    }
+}
+
+fn group_attributes(orientation: Orientation) -> Attributes {
+    Attributes::default().with("slot", "button-group").with(
+        "orientation",
+        match orientation {
+            Orientation::Horizontal => "horizontal",
+            Orientation::Vertical => "vertical",
+        },
+    )
+}
+
+impl<W: ButtonGroupMember + StyleExt> ButtonGroupMember for crate::data::DataAttributes<W> {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.root.set_button_group_item(item);
+    }
+
+    fn button_group_kind() -> ButtonGroupItemKind {
+        W::button_group_kind()
+    }
+
+    fn manages_group_focus() -> bool {
+        W::manages_group_focus()
     }
 }
