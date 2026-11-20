@@ -43,6 +43,22 @@ Ghost painted correctly inside Bubble but Message's descendant selector could no
 so Header and Footer retained incorrect horizontal padding. The regression uses the real
 native components and repeatedly changes the variant without remounting their children.
 
+The source keeps the recipe and effective attributes independent. The Bubble variant prop
+selects direct-child paint. The effective data-variant="ghost" declaration selects the full
+width cap, and data-align="end" selects its end alignment. An explicit removal restores the
+80% cap even with the Ghost variant prop. Native width now follows the same live attribute
+index as alignment, while the recipe still comes from the parent's variant prop.
+
+For custom BubbleContent roots, configure_render_with accepts BubbleContentRenderProps with
+the source tag, caller attributes and rendered-element attributes. The latter layer wins per
+key, and Attributes::without represents an explicit removal. Changing the layer keeps the
+native button or link identity and its interaction policy. A rendered data-slot override can
+turn off the parent's direct-child rule while preserving the BubbleContent base geometry.
+
+Use node reference/check-bubble-source-selectors.mjs for 52 source-derived cases across
+Nova/Vega and light/dark. It includes raw direct and wrapped children to show the browser's
+structural matching boundaries. The native comparison in src/bubble/tests/selectors.rs covers live
+width, recipe and render-attribute precedence on retained roots.
 ## Reaction stacking
 
 The source places reactions at stacking level 10. The native reaction root uses that level for

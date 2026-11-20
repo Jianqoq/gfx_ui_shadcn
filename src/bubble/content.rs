@@ -21,6 +21,24 @@ use gfx_ui::{
 
 pub type BubbleContent = BubbleContentRender<DynChildren>;
 
+/// Source declarations for the content component and its authored replacement element.
+#[derive(Clone, Copy)]
+pub struct BubbleContentRenderProps<'a> {
+    pub element: SourceElement,
+    pub attributes: Option<&'a State<data::Attributes>>,
+    pub render_attributes: Option<&'a State<data::Attributes>>,
+}
+
+impl Default for BubbleContentRenderProps<'_> {
+    fn default() -> Self {
+        Self {
+            element: SourceElement::Other,
+            attributes: None,
+            render_attributes: None,
+        }
+    }
+}
+
 /// A custom native part whose paintable surface owns its actual layout identity.
 pub trait BubbleContentSurface: Widget + StyleExt + 'static {
     fn bubble_surface_mut(&mut self) -> &mut Rect;
@@ -142,26 +160,64 @@ impl<W: BubbleContentSurface> BubbleContentRender<W> {
         theme: &Theme,
         element: SourceElement,
     ) -> gfx_ui::errors::Result<()> {
-        self.bind(ctx, theme, Some(element))
+        self.configure_render_with(
+            ctx,
+            theme,
+            BubbleContentRenderProps {
+                element,
+                ..Default::default()
+            },
+        )
+    }
+
+    /// Apply authored render attributes after the content caller's attributes, key by key.
+    /// A render declaration can remove a key through Attributes::without.
+    pub fn configure_render_with(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: BubbleContentRenderProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.bind(ctx, theme, Some(props))
     }
 
     fn bind(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
-        element: Option<SourceElement>,
+        props: Option<BubbleContentRenderProps<'_>>,
     ) -> gfx_ui::errors::Result<()> {
         self.part.as_ref().unwrap().validate(ctx)?;
+        let element = props.map(|props| props.element);
         self.set_action_policy(is_action(element));
         let part = self.part.as_ref().unwrap();
         let scope = &part.bindings;
         scope.clear();
         let data = self.data.as_ref().unwrap();
         data.set_source_element(Some(element.unwrap_or(SourceElement::Other)));
-        data.bind(
-            ctx,
-            &State::new(data::Attributes::default().with("slot", "bubble-content")),
-        )?;
+        let base = data::Attributes::default().with("slot", "bubble-content");
+        let props = props.unwrap_or_default();
+        let caller = props.attributes.cloned();
+        let rendered = props.render_attributes.cloned();
+        let inputs = [
+            caller.as_ref().map(|source| source.dependency()),
+            rendered.as_ref().map(|source| source.dependency()),
+        ];
+        if inputs.iter().any(Option::is_some) {
+            let attributes = scope.value(inputs.into_iter().flatten(), move || {
+                let mut actual = base.clone();
+                if let Some(caller) = &caller {
+                    actual.overlay(&caller.get_ref());
+                }
+                if let Some(rendered) = &rendered {
+                    actual.overlay(&rendered.get_ref());
+                }
+                actual
+            });
+            data.bind(ctx, attributes.as_state())?;
+        } else {
+            data.bind(ctx, &State::new(base))?;
+        }
         if self.render && element.is_none() {
             self.root.bubble_surface_mut().clear_ring();
         }

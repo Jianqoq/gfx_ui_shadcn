@@ -1,7 +1,9 @@
 //! Independently authored native parts of the pinned Base Bubble component.
 mod content;
 mod context;
-pub use content::{BubbleContent, BubbleContentRender, BubbleContentSurface};
+pub use content::{
+    BubbleContent, BubbleContentRender, BubbleContentRenderProps, BubbleContentSurface,
+};
 mod reactions;
 pub use reactions::BubbleReactions;
 mod skin;
@@ -138,7 +140,7 @@ impl Bubble {
                     .with("align", scope.align.as_str()),
             );
         });
-        skin::bubble(&mut self.root, part, variant);
+        skin::bubble(&mut self.root, part);
         Ok(())
     }
 }

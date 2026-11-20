@@ -29,20 +29,23 @@ pub(super) fn group(root: &mut DynChildren) {
         .min_width(px(0.0))
         .gap(px(8.0));
 }
-pub(super) fn bubble(root: &mut DynChildren, part: &Part, variant: StateCell<BubbleVariant>) {
+pub(super) fn bubble(root: &mut DynChildren, part: &Part) {
     let scope = &part.bindings;
     root.width(taffy::Dimension::fit_content())
         .min_width(px(0.0))
         .flex_direction(flex_column())
         .gap(px(4.0));
-    root.max_width(&scope.cell([variant.dependency()], move || {
-        taffy::LengthPercentageAuto::percent(if variant.get_val() == BubbleVariant::Ghost {
+    let facts = part.facts();
+    let width_facts = facts.clone();
+    // The recorded variant attribute controls the width selector. Parent recipe classes
+    // are authored independently by the variant prop and still style the direct child.
+    root.max_width(&scope.cell([width_facts.dependency()], move || {
+        taffy::LengthPercentageAuto::percent(if width_facts.get_val().full_width {
             1.0
         } else {
             0.8
         })
     }));
-    let facts = part.facts();
     root.align_self(&scope.cell([facts.dependency()], move || {
         facts.get_val().end.then(align_end)
     }));

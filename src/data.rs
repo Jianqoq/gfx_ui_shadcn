@@ -31,6 +31,10 @@ impl Attributes {
         self.0.insert(key.into(), None);
         self
     }
+    pub(crate) fn overlay(&mut self, attributes: &Self) {
+        self.0.extend(attributes.0.clone());
+    }
+
     pub fn get(&self, key: &str) -> Option<&str> {
         self.0.get(key).and_then(Option::as_deref)
     }

@@ -1,0 +1,1645 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "outline",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-only",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-prop-only",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-removed",
+          "variant": null,
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "caller-align",
+          "variant": "outline",
+          "align": "end",
+          "maxWidth": "80%",
+          "width": 140,
+          "x": 180,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "caller-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "caller",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "both-content-slots",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-slot-removed",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": null,
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-default-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "raw-direct-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "raw-wrapped-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "outline",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-only",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-prop-only",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-removed",
+          "variant": null,
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "caller-align",
+          "variant": "outline",
+          "align": "end",
+          "maxWidth": "80%",
+          "width": 140,
+          "x": 180,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "caller-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "caller",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "both-content-slots",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-slot-removed",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": null,
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-default-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "raw-direct-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "raw-wrapped-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "outline",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-only",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-prop-only",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-removed",
+          "variant": null,
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "caller-align",
+          "variant": "outline",
+          "align": "end",
+          "maxWidth": "80%",
+          "width": 140,
+          "x": 180,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "caller-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "caller",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "both-content-slots",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-slot-removed",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": null,
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "render-default-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "raw-direct-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "id": "raw-wrapped-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            229,
+            229,
+            229,
+            255
+          ],
+          "themeBackground": [
+            255,
+            255,
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "outline",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-only",
+          "variant": "ghost",
+          "align": "start",
+          "maxWidth": "100%",
+          "width": 320,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-prop-only",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "ghost-data-removed",
+          "variant": null,
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "caller-align",
+          "variant": "outline",
+          "align": "end",
+          "maxWidth": "80%",
+          "width": 140,
+          "x": 180,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "caller-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "caller",
+          "note": "caller-note",
+          "tag": "div",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-content-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "both-content-slots",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "rendered",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-slot-removed",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": null,
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "render-default-slot",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": "caller-note",
+          "tag": "button",
+          "padding": "8px 12px",
+          "radius": "14px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "raw-direct-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        },
+        {
+          "id": "raw-wrapped-child",
+          "variant": "outline",
+          "align": "start",
+          "maxWidth": "80%",
+          "width": 256,
+          "x": 0,
+          "slot": "bubble-content",
+          "note": null,
+          "tag": "div",
+          "padding": "0px",
+          "radius": "0px",
+          "background": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "border": [
+            245,
+            255,
+            255,
+            26
+          ],
+          "themeBackground": [
+            10,
+            10,
+            10,
+            255
+          ]
+        }
+      ]
+    }
+  ]
+}

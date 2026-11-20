@@ -23,6 +23,7 @@ pub(super) struct Facts {
     pub variant: Option<BubbleVariant>,
     pub content_element: Option<SourceElement>,
     pub end: bool,
+    pub full_width: bool,
     pub button_descendant: bool,
 }
 pub(super) struct Family;
@@ -42,6 +43,7 @@ impl PartFamily for Family {
         for (&id, entry) in live {
             let mut f = Facts::default();
             if entry.kind == Kind::Bubble {
+                f.full_width = data.matches(ctx, id, "variant", "ghost");
                 f.end = data.matches(ctx, id, "align", "end")
                     || data.source_ancestors(ctx, id)?.skip(1).any(|ancestor| {
                         data.has_named_group(ctx, ancestor, NamedGroup::Message)
