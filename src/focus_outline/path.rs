@@ -1,4 +1,5 @@
 //! Closed orthogonal contours become the rounded paths used by a native auto outline.
+use super::CORNER_RADIUS;
 use gfx_ui::{
     elements::{IconPath, IconPathCommand as Cmd},
     lib::peniko::kurbo::{Point, Rect},
@@ -20,7 +21,7 @@ pub(super) fn rounded(contours: &[Vec<Point>]) -> IconPath {
             .map(|i| {
                 let delta = contour[(i + 1) % count] - contour[i];
                 let length = delta.hypot();
-                delta * (3_f64.min(length * 0.5) / length)
+                delta * (CORNER_RADIUS.min(length * 0.5) / length)
             })
             .collect();
         let start = contour[0] + steps[0];
@@ -45,7 +46,7 @@ pub(super) fn rounded(contours: &[Vec<Point>]) -> IconPath {
     IconPath::new(commands)
 }
 fn rectangle(r: Rect) -> IconPath {
-    let radius = 3_f64.min(r.width() * 0.5).min(r.height() * 0.5);
+    let radius = CORNER_RADIUS.min(r.width() * 0.5).min(r.height() * 0.5);
     let k = radius * (4. * (2_f64.sqrt() - 1.) / 3.);
     IconPath::new(vec![
         Cmd::MoveTo {

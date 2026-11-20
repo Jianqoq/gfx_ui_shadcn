@@ -1,14 +1,17 @@
 //! Retained horizontal scrolling: native content stays mounted while its view transform moves.
 mod fade;
+mod outline;
 mod snap;
 
 use super::context::{Kind, Part};
 use crate::{
     bindings::Bindings,
     data,
+    focus_outline::fit_css_rect,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     native_alias::native_alias,
     scroll_fade::View as FadeView,
+    theme::Theme,
 };
 use fade::GroupFade;
 use gfx_ui::{
@@ -18,12 +21,16 @@ use gfx_ui::{
     ids::ElementId,
     interaction::component_event::HorizontalScrollDirection,
     layout::{LayoutTree, StyleExt},
-    lib::{peniko::kurbo::Affine, taffy::Display},
+    lib::{
+        peniko::kurbo::{Affine, Rect},
+        taffy::Display,
+    },
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
     var::State,
 };
+use outline::GroupOutline;
 use snap::{Area, Geometry, Scroll};
 use std::{rc::Rc, time::Duration};
 
@@ -55,6 +62,8 @@ pub struct AttachmentGroup {
     direction: LayoutDirectionReading,
     scroll: Rc<Scroll>,
     fade: GroupFade,
+    outline: GroupOutline,
+    paint_bounds: Rect,
     wheel_end: FrameCallbackTrigger,
     selected_children: Vec<ElementId>,
     selector_revision: Option<(u64, u64, u64)>,
@@ -183,6 +192,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             }
             Ok(())
         })?;
+        let outline = GroupOutline::new(ctx, inner.root.as_mut())?;
         Ok(Box::new(AttachmentGroup {
             inner,
             part,
@@ -192,6 +202,8 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             direction,
             scroll,
             fade: GroupFade::default(),
+            outline,
+            paint_bounds: Rect::ZERO,
             wheel_end,
             selected_children: Vec::new(),
             selector_revision: None,
@@ -235,6 +247,22 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
         return Ok(false);
     }
     let viewport = viewport_node.layout();
+    let (parent_x, parent_y) = v.inner.root.get_base().get_parent_pos();
+    let origin = (
+        f64::from(parent_x) + f64::from(viewport.location.x),
+        f64::from(parent_y) + f64::from(viewport.location.y),
+    );
+    // Chromium snaps the painted mask and outline to one box. Keeping the mask
+    // unsnapped masked part of the bottom stroke and let paint leak above the top.
+    v.paint_bounds = fit_css_rect(
+        Rect::new(
+            0.,
+            0.,
+            viewport.size.width.into(),
+            viewport.size.height.into(),
+        ),
+        origin,
+    );
     let frame = ctx.tree.layout(v.inner.frame.id())?;
     let content_node = ctx.tree.node(v.inner.content.id())?;
     let content = content_node.layout();
@@ -323,14 +351,22 @@ fn render(v: &mut AttachmentGroup, ctx: &mut RenderCtx) -> Recording {
         v.scroll.is_rtl(),
     );
     let view = FadeView {
-        size: viewport.get_size(),
-        transform: viewport.world_transform(),
+        size: (
+            v.paint_bounds.width() as f32,
+            v.paint_bounds.height() as f32,
+        ),
+        transform: viewport.world_transform()
+            * Affine::translate((v.paint_bounds.x0, v.paint_bounds.y0)),
         vertical: false,
         start,
         end,
     };
     let id = v.inner.id();
-    v.fade.mask.render(ctx, id, view, |ctx| v.inner.render(ctx))
+    let (size, transform) = (view.size, view.transform);
+    v.fade.mask.render(ctx, id, view, |ctx| {
+        v.inner.render(ctx)?;
+        v.outline.render(ctx, id, size, transform)
+    })
 }
 
 native_alias!([] AttachmentGroup=>GroupSurface,build:build,before:before,hit:hit,after:after,render:render);
@@ -359,6 +395,17 @@ impl AttachmentGroup {
             .gap(px(12.))
             .align_items(align_stretch());
         self.inner.content.surface_mut().color(Color::TRANSPARENT);
+        Ok(())
+    }
+
+    /// Apply a live theme to the group's own keyboard focus outline.
+    pub fn configure_with_theme(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure(ctx)?;
+        self.outline.set_theme(theme);
         Ok(())
     }
 

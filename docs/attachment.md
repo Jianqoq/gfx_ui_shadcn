@@ -126,6 +126,31 @@ DX12 windows matched 1,792 RGB samples across LTR and RTL with a maximum channel
 The full interaction example still matches 2,816 geometry boxes and 52 keyboard and
 36 wheel checkpoints.
 
+## Group keyboard outline
+
+The outline belongs to the viewport when native focus is visible. Focus on a child
+does not show the viewport outline. The default neutral ring is available through
+the existing configure method. Call configure_with_theme to bind the ring to the
+same live palette as the rest of the Attachment.
+
+The [rectangular auto outline](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/paint/outline_painter.cc)
+fits both layout edges to CSS pixels before applying the presentation affine and native scale.
+The viewport mask uses that same fitted box. A fractional layout origin previously clipped
+part of the bottom stroke and let a trace appear above the top edge. Computing the fitted
+box once fixes both edges and preserves the existing layout and hit geometry.
+
+The painter caches two rounded strokes above the group content. The default white outer
+stroke and the half-opacity theme ring stay inside the viewport and fade as the group scrolls.
+The strokes do not add a layout, hit or accessibility node.
+
+The [official focus comparison](../reference/check-attachment-group-focus.mjs)
+checks the paint bounds, ring color, trailing fade, and focus transfer in Nova and
+Vega light and dark. The [native example](../examples/attachment/capture.rs) passed
+the corresponding four DX12 cases, including the fractional viewport, clipped
+edges, focus loss and focus transferred to an attachment button. The same binaries
+passed the existing 52 keyboard checks, 36 wheel checks, 2,816 geometry comparisons,
+and the separate 1,792-pixel fade comparison.
+
 ## Remaining acceptance gates
 
 Attachment stays `in_progress`. Uploading/processing title shimmer still needs native
@@ -134,7 +159,7 @@ Arbitrary render replacements/HTML element selectors, arbitrary inherited font-s
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
 the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
-Focus outline appearance, wheel animation timing, color transitions, non-reduced motion,
+Authored outline geometry, wheel animation timing, color transitions, non-reduced motion,
 assistive technology and physical DPI remain open.
 Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
 to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.

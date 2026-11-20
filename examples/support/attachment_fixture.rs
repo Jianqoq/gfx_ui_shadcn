@@ -386,7 +386,7 @@ impl Case {
         self.root
             .handle()
             .push_with::<AttachmentGroup, _>(move |group, c| {
-                group.configure(c)?;
+                group.configure_with_theme(c, &t)?;
                 group.width(px(340.));
                 f.record(c, "group", group.as_mut())?;
                 let content = group.inner.content.handle();

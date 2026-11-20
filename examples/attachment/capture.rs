@@ -1,5 +1,5 @@
 use gfx_ui_shadcn::gfx_ui::{
-    automation::UiAutomation,
+    automation::{Screenshot, UiAutomation},
     input::{Key, ModifiersState, MouseButton, NamedKey},
     semantics::AutomationValue,
 };
@@ -72,6 +72,26 @@ async fn verify_wheel_snap(ui: &UiAutomation) -> anyhow::Result<Vec<f64>> {
     Ok(offsets)
 }
 
+fn outline_pixels(image: &Screenshot, bounds: [f32; 4]) -> [[u8; 3]; 8] {
+    let [x, y, width, height] = bounds;
+    let scale = image.width() as f32 / 900.;
+    let x_midpoint = x + width / 2.0;
+    [
+        (x_midpoint, y - 0.5),
+        (x_midpoint, y + 0.5),
+        (x_midpoint, y + 1.5),
+        (x_midpoint, y + height - 0.5),
+        (x_midpoint, y + height + 0.5),
+        (x + 0.5, y + 8.5),
+        (x + 15.5, y + 0.5),
+        (x + width - 2.5, y + 0.5),
+    ]
+    .map(|(x, y)| {
+        let at = ((y * scale) as usize * image.width() as usize + (x * scale) as usize) * 4;
+        image.rgba8()[at..at + 3].try_into().unwrap()
+    })
+}
+
 async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>> {
     // Return from the last wheel position with real input. The last ordinary control in
     // the fixture is immediately before the overflowing group's fallback in Tab order.
@@ -81,6 +101,13 @@ async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>>
         "Group did not return to its start"
     );
     ui.find_by_id("no-media-trigger").await?.focus().await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let bounds = snapshot
+        .unique_node_by_automation_id("group")
+        .unwrap()
+        .bounds;
+    let outline_bounds = [bounds.x, bounds.y, bounds.width, bounds.height];
+    let no_outline = outline_pixels(&ui.screenshot_full().await?, outline_bounds);
     ui.press_key(Key::Named(NamedKey::Tab)).await?;
     let snapshot = ui.semantics_snapshot().await?;
     anyhow::ensure!(
@@ -88,6 +115,30 @@ async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>>
             .unique_node_by_automation_id("group")
             .is_some_and(|node| node.focused),
         "Tab did not stop on the overflowing group"
+    );
+    let with_outline = outline_pixels(&ui.screenshot_full().await?, outline_bounds);
+    let ring = if super::choice().1 == "dark" { 63 } else { 208 };
+    for i in [1, 3, 5, 6] {
+        anyhow::ensure!(
+            with_outline[i]
+                .iter()
+                .all(|value| value.abs_diff(ring) <= 2)
+                && no_outline[i] != with_outline[i],
+            "Attachment group focus outline at {i}: {:?}; expected around {ring}",
+            with_outline[i],
+        );
+    }
+    for i in [0, 2, 4] {
+        anyhow::ensure!(
+            with_outline[i] == no_outline[i],
+            "Attachment group focus leaked at {i}: {:?} vs {:?}",
+            with_outline[i],
+            no_outline[i],
+        );
+    }
+    anyhow::ensure!(
+        with_outline[7][0].abs_diff(no_outline[7][0]) < ring.abs_diff(no_outline[7][0]) / 3,
+        "Attachment focus outline must fade on the trailing edge"
     );
     let mut offsets = Vec::new();
     for (key, expected) in [
@@ -113,6 +164,11 @@ async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>>
         .visible()
         .await?;
     ui.find_by_id("no-media-trigger").await?.focus().await?;
+    let after_outline = outline_pixels(&ui.screenshot_full().await?, outline_bounds);
+    anyhow::ensure!(
+        after_outline[1] == no_outline[1] && after_outline[3] == no_outline[3],
+        "Moving focus away must remove the group outline"
+    );
     for (id, expected) in [
         ("group-native-control-first", 0.),
         ("group-native-control-second", 476.),
@@ -125,6 +181,11 @@ async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>>
                 .unique_node_by_automation_id(id)
                 .is_some_and(|node| node.focused),
             "Tab did not reach {id}"
+        );
+        let child_pixels = outline_pixels(&ui.screenshot_full().await?, outline_bounds);
+        anyhow::ensure!(
+            child_pixels[1] == no_outline[1] && child_pixels[3] == no_outline[3],
+            "A focused descendant must not draw the group outline"
         );
         anyhow::ensure!(
             (actual - expected).abs() < 0.07,

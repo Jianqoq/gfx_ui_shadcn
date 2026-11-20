@@ -1,6 +1,22 @@
 //! Retained native auto-outline paint from prepared font fragments, independent of glyph layout.
 mod path;
+mod rectangle;
 mod region;
+pub(crate) use rectangle::RectangleOutline;
+
+const CORNER_RADIUS: f64 = 3.;
+const STROKE_WIDTH: f64 = 2.;
+
+pub(crate) fn fit_css_rect(rect: Rect, origin: (f64, f64)) -> Rect {
+    // CSS paints both edges from the layout pixel grid, including negative half-pixel ties.
+    let fit = |point: f64, origin: f64| (point + origin + 0.5).floor() - origin;
+    Rect::new(
+        fit(rect.x0, origin.0),
+        fit(rect.y0, origin.1),
+        fit(rect.x1, origin.0),
+        fit(rect.y1, origin.1),
+    )
+}
 use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
     Color,
@@ -37,12 +53,14 @@ impl Geometry {
             // Glyph geometry and pointer/selection bounds remain fractional and unchanged.
             // Browser layout rounding breaks half ties towards positive infinity. Language
             // round() expands a box straddling zero and changes it under integer translations.
-            let fit = |value: f64, phase: f64| (value + phase + 0.5).floor() - phase;
-            let r = Rect::new(
-                fit(f64::from(x), phase.0),
-                fit(f64::from(y), phase.1),
-                fit(f64::from(x) + f64::from(w), phase.0),
-                fit(f64::from(y) + f64::from(h), phase.1),
+            let r = fit_css_rect(
+                Rect::new(
+                    f64::from(x),
+                    f64::from(y),
+                    f64::from(x) + f64::from(w),
+                    f64::from(y) + f64::from(h),
+                ),
+                phase,
             );
             if r.width() > 0. && r.height() > 0. {
                 rects.push(r);
@@ -89,7 +107,7 @@ impl Geometry {
         }
         let stroke = |path: IconPath, color: Color| IconDrawCommand::StrokePath {
             path,
-            width: 2.,
+            width: STROKE_WIDTH,
             line_cap: IconLineCap::Round,
             line_join: IconLineJoin::Round,
             brush: IconBrush::solid([color.r, color.g, color.b, color.a]),
