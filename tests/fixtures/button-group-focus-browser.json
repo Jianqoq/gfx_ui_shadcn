@@ -1,0 +1,442 @@
+{
+  "sources": {
+    "upstream/base/button-group.tsx": "23c66d61df078fb1604fa7ba3ad8d16550adbb2243af36584bb94d62f014914f",
+    "upstream/base/separator.tsx": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "horizontal",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "vertical",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "vertical",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "horizontal",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "vertical",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "vertical",
+      "forward": [
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "after",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ],
+      "reverse": [
+        {
+          "id": "right",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "authored",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "left",
+          "visible": true,
+          "zIndex": "10"
+        },
+        {
+          "id": "before",
+          "visible": true,
+          "zIndex": "auto"
+        }
+      ]
+    }
+  ]
+}

@@ -479,6 +479,19 @@ The real window checks ring pixels in front of siblings, unchanged bounds/IDs an
 geometry recomputation from focus, ordinary Tab/Shift+Tab/arrows, disabled skipping, orientation
 changes and stable-ID reordering. Both Nova and Vega run the same interaction acceptance.
 
+The paint-order listener originally used native focus-registration methods, which also
+made passive Text, Separator and caller-authored children sequential focus targets. The
+group now observes actual focus and blur without creating focus or activation capability.
+This leaves the authored member's own focus policy in control and still raises a keyboard-
+focused member above its siblings.
+
+The failed-first semantic regression checks passive text, separator and plain content beside
+an authored focusable action. `node reference/check-button-group-focus.mjs --capture` and the
+`button_group_focus` example drive real Tab and Shift+Tab over the same source composition.
+Eight Nova/Vega light/dark horizontal/vertical native windows match all 72 browser transfers,
+including the authored button, an unavailable control and focus before and after the group.
+The original Nova/Vega painter-order scenarios also pass, including focused-ring visibility.
+
 ButtonGroup stays in_progress: arbitrary custom render/font/color inheritance, remaining slotted component adapters and later Select
 trigger/trailing hidden-input composition still require implementation or verification, alongside
 broader raster/RTL fidelity. These remaining cases are part of the full target.

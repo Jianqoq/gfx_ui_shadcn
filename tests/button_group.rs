@@ -542,3 +542,80 @@ fn failed_text_icon_replacement_keeps_the_original_content_and_native_nodes() {
         assert_eq!(before.nodes, after.nodes);
     });
 }
+
+#[test]
+fn group_paint_observation_preserves_the_authored_focus_targets() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut group = ButtonGroup::build(ctx).unwrap();
+        group.configure(
+            &theme,
+            &ButtonGroupState::default(),
+            ButtonGroupProps::default(),
+        );
+        let handle = group.handle();
+        let t = theme.clone();
+        handle
+            .push_with::<ButtonGroupText, _>(move |text, _| {
+                text.configure(
+                    &t,
+                    ButtonGroupTextProps {
+                        text: "Filter",
+                        ..Default::default()
+                    },
+                )?;
+                text.automation_id("text");
+                Ok(())
+            })
+            .unwrap();
+        let t = theme.clone();
+        handle
+            .push_with::<ButtonGroupSeparator, _>(move |line, _| {
+                line.configure(&t, Default::default());
+                line.automation_id("separator");
+                Ok(())
+            })
+            .unwrap();
+        handle
+            .push_plain_with::<Rect, _>(|plain, _| {
+                plain.width(px(24.)).height(px(32.)).automation_id("plain");
+                Ok(())
+            })
+            .unwrap();
+        handle
+            .push_plain_with::<Rect, _>(|action, ctx| {
+                action
+                    .width(px(32.))
+                    .height(px(32.))
+                    .automation_id("authored");
+                action
+                    .semantic_role(SemanticRole::Button)
+                    .accessible_name("Authored");
+                action.on_focused(ctx, |_| Ok(()));
+                action.on_activated(ctx, |_| Ok(()));
+                Ok(())
+            })
+            .unwrap();
+        button(&handle, &theme, "Next");
+        let snapshot = semantic_snapshot(group.as_mut(), ctx, (480.0, 240.0)).unwrap();
+        for (id, expected) in [
+            ("text", false),
+            ("separator", false),
+            ("plain", false),
+            ("authored", true),
+        ] {
+            let node = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.automation_id.as_deref() == Some(id))
+                .unwrap();
+            assert_eq!(node.focusable, expected, "{id}");
+        }
+        let next = snapshot
+            .nodes
+            .iter()
+            .find(|node| node.name.as_deref() == Some("Next"))
+            .unwrap();
+        assert!(next.focusable && next.invokable);
+    });
+}

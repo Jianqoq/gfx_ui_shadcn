@@ -126,16 +126,18 @@ impl ButtonGroupItem {
         managed_focus: bool,
     ) -> gfx_ui::errors::Result<()> {
         if !managed_focus {
+            // Focus-visible only changes painter order. Passive children must remain outside Tab.
+            let id = widget.id();
             let item = self.clone();
-            widget.on_focused(ctx, move |e| {
+            ctx.observe_focused(id, move |e| {
                 item.focus(e.event.focus_visible);
                 Ok(())
-            });
+            })?;
             let item = self.clone();
-            widget.on_blurred(ctx, move |_| {
+            ctx.observe_blurred(id, move |_| {
                 item.focus(false);
                 Ok(())
-            });
+            })?;
         }
         let item = self.clone();
         ctx.on_unmount(widget.id(), move |_| {

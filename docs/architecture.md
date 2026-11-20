@@ -241,8 +241,8 @@ surviving widget identities. Model publications happen outside container borrows
 geometry cells, allowing observers to enqueue a later structural commit safely.
 
 The foreground source is presentation-only. Button uses its actual focus-visible/disabled facts;
-Input/Textarea use their native editing focus. Other custom members retain ordinary native focus
-events. Focus does not publish membership geometry, reorder layout/Tab traversal, rebuild children
+Input/Textarea use their native editing focus. For other members the group passively observes the child's existing focus and blur.
+Observing painter order cannot register a new keyboard focus target. Focus does not publish membership geometry, reorder layout/Tab traversal, rebuild children
 or touch their values. A real-window test samples the focused middle button's ring over its next
 sibling, checks stable IDs/bounds, and observes zero membership recomputations across focus/Tab.
 It also verifies ordinary arrow behavior, disabled skipping, orientation changes and live reordering.
