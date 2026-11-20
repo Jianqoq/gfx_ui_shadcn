@@ -87,10 +87,7 @@ async fn sample_until(
                 .ok_or_else(|| anyhow::anyhow!("Missing wheel geometry for {id}"))
         };
         let offset = left("group")? - left("group-one")?;
-        if offsets
-            .last()
-            .is_none_or(|last| (last - offset).abs() >= 0.01)
-        {
+        if offsets.last() != Some(&offset) {
             offsets.push(offset);
         }
         if done(offset, snapshot.idle) {
