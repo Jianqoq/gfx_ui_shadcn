@@ -11,6 +11,8 @@ mod image_capture;
 mod spinner_capture;
 #[path = "attachment/svg_capture.rs"]
 mod svg_capture;
+#[path = "attachment/wheel_capture.rs"]
+mod wheel_capture;
 use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -47,6 +49,7 @@ impl WidgetInit for fixture::Case {
         // running timeline separately, so idle waits here remain meaningful.
         if std::env::var_os("SHADCN_CAPTURE").is_some()
             || fixture::captures_image_lifecycle()
+            || wheel_capture::enabled()
             || group_focus_capture::direction().is_some()
             || fixture::svg_composition().is_some()
             || fixture::spinner_composition().is_some()
@@ -80,6 +83,14 @@ fn main() -> anyhow::Result<()> {
                 .step("Reveal the presented descendant on Tab", move |ui| {
                     group_focus_capture::run(ui, direction)
                 }),
+        );
+    } else if wheel_capture::enabled() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-attachment-wheel").step(
+                "Present the continuous wheel trajectory",
+                wheel_capture::run,
+            ),
         );
     } else if fixture::captures_image_lifecycle() {
         window = window.spawn_automation_test(

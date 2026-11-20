@@ -17,7 +17,7 @@ use crate::{
 use fade::GroupFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, FrameCallbackTrigger, Recording, RenderCtx, SceneInfo, Widget},
+    build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
     elements::{DynChildren, Empty},
     ids::ElementId,
     interaction::component_event::HorizontalScrollDirection,
@@ -34,12 +34,9 @@ use gfx_ui::{
 use outline::GroupOutline;
 use presentation::{InlineSpace, overflow_end};
 use snap::{Area, Geometry, Scroll};
-use std::{cell::RefCell, rc::Rc, time::Duration};
+use std::{cell::RefCell, rc::Rc};
 
 const WHEEL_PIXELS: f32 = 40.;
-// The SDK reports wheel deltas, without a native gesture-end event. One owner-scoped
-// deferred callback coalesces a burst without running a timer or polling in idle frames.
-const WHEEL_SETTLE: Duration = Duration::from_millis(120);
 
 #[doc(hidden)]
 #[component(hierarchy:root {frame {content}})]
@@ -66,7 +63,6 @@ pub struct AttachmentGroup {
     fade: GroupFade,
     outline: GroupOutline,
     paint_bounds: Rect,
-    wheel_end: FrameCallbackTrigger,
     selected_children: Vec<ElementId>,
     selector_revision: Option<(u64, u64, u64)>,
     measured: Geometry,
@@ -111,14 +107,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             },
         ));
 
-        let weak = Rc::downgrade(&scroll);
-        let wheel_end = ctx.frame_callback(inner.id(), move || {
-            if let Some(scroll) = weak.upgrade() {
-                scroll.snap_to(scroll.offset.get_val());
-            }
-            Ok(())
-        })?;
-        let end = wheel_end.clone();
+        let viewport = inner.id();
         let model = scroll.clone();
         inner.root.on_wheel(ctx, move |e| {
             if e.event.modifiers.control_key() {
@@ -129,8 +118,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             let delta = if shift_vertical { y } else { x };
             let requested = model.relative_to(delta * WHEEL_PIXELS);
             if delta != 0. && requested.is_finite() {
-                if model.preview(requested) {
-                    end.request_after(WHEEL_SETTLE);
+                if model.apply_wheel(&mut e.build_context()?, viewport, requested)? {
                     e.request_redraw();
                 }
                 // The source contains horizontal overscroll at both edges.
@@ -142,38 +130,32 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             }
             Ok(())
         });
-        let end = wheel_end.clone();
         let model = scroll.clone();
         inner.root.on_scroll_by(ctx, move |e| {
             let (x, _) = e.remaining_delta();
             let requested = model.relative_to(x);
             if x != 0. && requested.is_finite() {
-                end.cancel();
                 model.snap_to(requested);
                 e.consume_delta(x, 0.);
                 e.request_redraw();
             }
             Ok(())
         });
-        let end = wheel_end.clone();
         let model = scroll.clone();
         ctx.on_horizontal_scroll_key(inner.id(), move |e| {
             if model.maximum() <= 0. {
                 return Ok(false);
             }
-            end.cancel();
             if model.key_step(e.event.direction == HorizontalScrollDirection::Right) {
                 e.request_redraw();
             }
             Ok(true)
         })?;
-        let viewport = inner.id();
         let frame = inner.frame.id();
         let content = inner.content.id();
         let presentation = Rc::new(RefCell::new(PresentationFrame::default()));
         let focus_presentation = presentation.clone();
         let model = scroll.clone();
-        let end = wheel_end.clone();
         // Focus transfers can complete in a frame without layout. Use the actual target
         // event and the committed scrollport, rather than waiting for another measurement.
         ctx.observe_descendant_focus(viewport, move |e| {
@@ -198,7 +180,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
                 .span(bounds)
                 .is_some_and(|(start, end)| model.reveal_focus(start, end, inline.width()))
             {
-                end.cancel();
                 e.request_redraw();
             }
             Ok(())
@@ -215,7 +196,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
             fade: GroupFade::default(),
             outline,
             paint_bounds: Rect::ZERO,
-            wheel_end,
             selected_children: Vec::new(),
             selector_revision: None,
             measured: Geometry::default(),
@@ -336,9 +316,7 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
     let old = v.scroll.offset.get_val();
     v.fade
         .update_range(v.scroll.maximum(), old, v.measured.maximum);
-    if v.scroll.update_geometry(&mut v.measured) {
-        v.wheel_end.cancel();
-    }
+    v.scroll.update_geometry(&mut v.measured);
     let id = v.inner.root.id();
     let fallback = v.scroll.maximum() > 0. && !ctx.has_sequential_focus_descendant(id);
     let interaction = v.inner.root.interaction_handle();
@@ -440,7 +418,6 @@ impl AttachmentGroup {
     /// Go to the eligible position nearest to the requested displacement from the inline start.
     pub fn scroll_to(&self, offset: f32) -> anyhow::Result<()> {
         anyhow::ensure!(offset.is_finite(), "AttachmentGroup offset must be finite");
-        self.wheel_end.cancel();
         self.scroll.snap_to(offset);
         Ok(())
     }

@@ -76,6 +76,30 @@ run matched 32 existing states, 2,816 layout boxes with zero measured geometry
 deviation, and 40 idle outline samples. The workspace passed 1,437 Release tests,
 including the installed-source consumer. Five existing tests are ignored.
 
+### Wheel snap animation
+
+The wheel delta updates the displayed offset immediately. A native Motion tween settles
+the remaining distance to the nearest eligible snap point. A new wheel tick starts from
+the position last presented by the current tween and retires that tween before publishing
+its replacement. Keyboard navigation, focus reveal and explicit scroll commands retire
+the active tween when they set a new offset. A layout change in the same inline direction
+clamps the current motion to the new range and reapplies the selected item's snap point
+when it finishes. This matches resizing the viewport, changing a card's size or removing
+a card during the Chrome correction.
+
+Clip and overscroll limits are applied before the correction. Corrections no greater than
+0.1 px settle directly. The Chromium wheel curve uses ease-in-out and 100–200 ms depending
+on distance. This fixes the earlier 120 ms pause followed by a jump to the snap point.
+The existing native animation scope retires work when the group unmounts.
+[Chromium scroll curve](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
+
+The [browser trajectory check](../reference/check-attachment-wheel-timing.mjs) captures a
+single tick, a small reversal to the first item, interrupted corrections during a burst,
+an immediate clamp at the end and a layout change during a correction. It runs with both reduced-motion media settings. The
+[DX12 window scenario](../examples/attachment/wheel_capture.rs) sends the same real input
+and checks the rendered intermediate positions and final offsets. The deterministic Release
+tests seek the registered Motion tween and verify replacement, reflow and unmount behavior.
+
 ### Browser keyboard reference
 
 Run `node reference/check-attachment-keyboard.mjs` to exercise the installed Nova and Vega

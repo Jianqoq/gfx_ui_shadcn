@@ -1,4 +1,6 @@
-use gfx_ui::{ids::ElementId, lib::taffy::Direction, var::StateCell};
+mod wheel;
+
+use gfx_ui::{ids::ElementId, lib::taffy::Direction, motion::AnimationHandle, var::StateCell};
 use std::cell::RefCell;
 
 /// Points use logical distance from inline start. An oversized item supplies an interval
@@ -71,11 +73,24 @@ struct State {
     target: Option<ElementId>,
 }
 
+impl State {
+    fn resnap(&mut self, intended: f32) -> f32 {
+        let (offset, target) = self
+            .target
+            .and_then(|id| self.geometry.areas.iter().find(|area| area.id == id))
+            .map(|area| (area.offset(intended, self.geometry.maximum), Some(area.id)))
+            .unwrap_or_else(|| self.geometry.choose(intended, None));
+        self.target = target;
+        offset
+    }
+}
+
 /// Scroll commands and layout changes publish the same retained view transform.
 #[derive(Default)]
 pub(super) struct Scroll {
     pub offset: StateCell<f32>,
     state: RefCell<State>,
+    wheel_motion: RefCell<Option<AnimationHandle>>,
 }
 
 impl Scroll {
@@ -120,6 +135,7 @@ impl Scroll {
         };
         state.target = target;
         drop(state);
+        self.interrupt_wheel();
         self.offset.set_if_changed(offset);
         offset != current
     }
@@ -149,23 +165,13 @@ impl Scroll {
             candidate.map_or((intended, None), |(offset, id)| (offset, Some(id)));
         state.target = target;
         drop(state);
+        self.interrupt_wheel();
         self.offset.set_if_changed(offset);
         offset != current
     }
 
-    pub fn preview(&self, requested: f32) -> bool {
-        let mut state = self.state.borrow_mut();
-        let offset = requested.clamp(0., state.geometry.maximum);
-        if offset == self.offset.get_val() {
-            return false;
-        }
-        state.target = None;
-        drop(state);
-        self.offset.set_if_changed(offset);
-        true
-    }
-
     pub fn snap_to(&self, requested: f32) {
+        self.interrupt_wheel();
         let offset = {
             let mut state = self.state.borrow_mut();
             let (offset, target) = state.geometry.choose(requested, state.target);
@@ -181,13 +187,17 @@ impl Scroll {
             return false;
         }
         let current = self.offset.get_val();
-        let (offset, target) = state
-            .target
-            .and_then(|id| measured.areas.iter().find(|area| area.id == id))
-            .map(|area| (area.offset(current, measured.maximum), Some(area.id)))
-            .unwrap_or_else(|| measured.choose(current, None));
+        let in_flight =
+            self.wheel_motion.borrow().is_some() && measured.direction == state.geometry.direction;
         std::mem::swap(&mut state.geometry, measured);
-        state.target = target;
+        let offset = if in_flight {
+            // Preserve the active trajectory on resize. Only the new scroll range
+            // constrains its samples. The selected item's new point applies on completion.
+            current.min(state.geometry.maximum)
+        } else {
+            self.interrupt_wheel();
+            state.resnap(current)
+        };
         drop(state);
         self.offset.set_if_changed(offset);
         true
