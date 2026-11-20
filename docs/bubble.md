@@ -43,6 +43,14 @@ Ghost painted correctly inside Bubble but Message's descendant selector could no
 so Header and Footer retained incorrect horizontal padding. The regression uses the real
 native components and repeatedly changes the variant without remounting their children.
 
+## Reaction stacking
+
+The source places reactions at stacking level 10. The native reaction root uses that level for
+both rendering and hit testing. This keeps a reaction button above a later overlapping peer
+at the default level. An authored peer at level 11 wins the same point. Changing either level
+preserves the source child order. The native and Chrome regressions cover both top and bottom
+positions, then restore the default level to exercise the invalidation path.
+
 ## Message alignment
 
 The root Bubble follows an end-aligned Message ancestor across caller wrappers. The selector

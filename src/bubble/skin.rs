@@ -163,7 +163,9 @@ pub(super) fn reactions(
     align: StateCell<BubbleAlign>,
     height: StateCell<f32>,
 ) -> gfx_ui::errors::Result<()> {
-    root.position(absolute())
+    // Match the source z-10 stacking level for both paint and hit testing.
+    root.paint_layer(10)
+        .position(absolute())
         .width(taffy::Dimension::fit_content())
         .flex_direction(flex_row())
         .align_items(align_center())
