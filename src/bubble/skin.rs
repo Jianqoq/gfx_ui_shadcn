@@ -21,7 +21,7 @@ use gfx_ui::{
     motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    text::{TextAlign, TextColorReading, TextStyle},
+    text::{TextAlign, TextColorReading, TextStyle, TextWrap},
     var::StateCell,
 };
 pub(super) fn group(root: &mut DynChildren) {
@@ -269,6 +269,7 @@ pub(super) fn content(
                 TextStyle {
                     font_size: Some(14.0),
                     line_height: Some(22.75.into()),
+                    wrap: Some(TextWrap::BreakWord),
                     align: (facts.get_val().content_element == Some(SourceElement::Button))
                         .then_some(TextAlign::Left),
                     color: Some(Brush::Solid(paint.get_val().foreground)),
@@ -290,6 +291,7 @@ pub(super) fn content(
             scope.value([recipe.dependency()], move || TextStyle {
                 font_size: Some(14.0),
                 line_height: Some(22.75.into()),
+                wrap: Some(TextWrap::BreakWord),
                 color: recipe.get_val().foreground.map(Brush::Solid),
                 ..Default::default()
             }),

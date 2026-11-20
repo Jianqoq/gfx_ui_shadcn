@@ -128,6 +128,33 @@ Use python tools/compare_bubble_content_actions.py with Pillow to compare the ca
 ![Native disabled Bubble action on hover](screenshots/native-bubble-action-nova-light-disabled-button-hover.png)
 
 ![Official browser disabled Bubble action on hover](screenshots/browser-bubble-action-nova-light-disabled-button-hover.png)
+## Long text and intrinsic width
+
+BubbleContent inherits the pinned CSS overflow-wrap:break-word policy for its ordinary text,
+buttons and links. Definite widths can split an oversized token after ordinary line breaks
+are considered. Min-content measures whole words, and max-content uses unconstrained sizing.
+The native renderer shares shaped paragraphs for intrinsic measurement and preserves the
+original text bytes and the actual widget through width changes.
+
+The Chromium oracle checks 288 combinations across four palettes, three root types, six
+sizing states and four samples, including combining marks. The retained native comparison
+checks exact source rows and logical size. The constrained text-layout comparison fixes the
+test surface to the measured browser inline width. The default-sizing comparison keeps the
+component's source fit-content and percentage limits. Both native comparisons match all
+288 sets of visual rows and line heights. Matched widths differ by at most 0.0098 px.
+
+The original native Word mode left long tokens on one clipped row. The new renderer
+BreakWord policy fixes text wrapping and retains min-content even when a long token can
+break in a placed line. The independent Taffy 0.15.1 fit-content difference remains visible.
+The constrained natural widths differ by up to 39.8340 px across this matrix.
+For example, a 100 px Chromium bubble becomes 87.981445 px for the ordinary-sentence sample
+in native layout. The reduced official dependency reproduction in [Message](message.md)
+fails with the same mechanism. The component continues to use its authored fit-content.
+
+To reproduce, run node reference/check-bubble-wrap.mjs --capture and
+cargo test --release --locked --features dx12 --test bubble_wrapping. The ignored
+bubble_natural_fit_content_matches_browser_at_every_width test can be run explicitly
+to probe the upstream layout difference.
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
@@ -157,6 +184,6 @@ This checkpoint passed all 347 release checks, formatting and strict all-target 
 ## Remaining completion gates
 
 The entry remains in_progress. Source tag coverage for remaining button-rendering parts, full arbitrary
-attribute/render precedence, long-word wrapping and additional DPR/RTL cases remain required.
+attribute/render precedence and additional DPR/RTL cases remain required.
 These are remaining fidelity work, not exemptions from the full port. App migration and legacy
 retirement are still separate required completion gates.

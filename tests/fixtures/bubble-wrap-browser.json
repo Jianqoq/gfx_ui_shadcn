@@ -1,0 +1,573 @@
+{
+  "sources": {
+    "upstream/base/bubble.tsx": "7b997c07146c49b4d3371272b937bc4f1b9852b3c47150de1537997de0ea85a0",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "states": [
+    {
+      "id": "wide",
+      "width": 830,
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 427.265625,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+              "width": 401.265625
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 356.640625,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Short words fit on a line before wrapping naturally",
+              "width": 330.640625
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 404.828125,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+              "width": 378.828125
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 235.4375,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+              "width": 209.4375
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narrow",
+      "width": 230,
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 109,
+          "rows": [
+            {
+              "text": "Before",
+              "width": 43.703125
+            },
+            {
+              "text": "Supercalifragilisticexpia",
+              "width": 157.5625
+            },
+            {
+              "text": "lidociousVeryLongToke",
+              "width": 153.4375
+            },
+            {
+              "text": "n after",
+              "width": 42.65625
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 86.25,
+          "rows": [
+            {
+              "text": "Short words fit on a line",
+              "width": 156.90625
+            },
+            {
+              "text": "before wrapping",
+              "width": 109.03125
+            },
+            {
+              "text": "naturally",
+              "width": 56.84375
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 86.25,
+          "rows": [
+            {
+              "text": "a1b2c3d4e5f6a1b2c3d",
+              "width": 150.046875
+            },
+            {
+              "text": "4e5f6a1b2c3d4e5f6a1b",
+              "width": 155.65625
+            },
+            {
+              "text": "2c3d4e5f6",
+              "width": 73.140625
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 63.5,
+          "rows": [
+            {
+              "text": "Zürich Zeiten",
+              "width": 87.34375
+            },
+            {
+              "text": "ÄÄÄÄÄÄÄÄÄÄÄÄ",
+              "width": 118.171875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tight",
+      "width": 125,
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 100,
+          "height": 177.25,
+          "rows": [
+            {
+              "text": "Before",
+              "width": 43.703125
+            },
+            {
+              "text": "Supercalifr",
+              "width": 72.265625
+            },
+            {
+              "text": "agilisticex",
+              "width": 65.46875
+            },
+            {
+              "text": "pialidociou",
+              "width": 71.640625
+            },
+            {
+              "text": "sVeryLong",
+              "width": 70.46875
+            },
+            {
+              "text": "Token",
+              "width": 40.140625
+            },
+            {
+              "text": "after",
+              "width": 30.453125
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 100,
+          "height": 154.5,
+          "rows": [
+            {
+              "text": "Short",
+              "width": 35.734375
+            },
+            {
+              "text": "words fit",
+              "width": 57.703125
+            },
+            {
+              "text": "on a line",
+              "width": 55.625
+            },
+            {
+              "text": "before",
+              "width": 43.109375
+            },
+            {
+              "text": "wrapping",
+              "width": 61.984375
+            },
+            {
+              "text": "naturally",
+              "width": 56.84375
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 100,
+          "height": 154.5,
+          "rows": [
+            {
+              "text": "a1b2c3d4e",
+              "width": 72.546875
+            },
+            {
+              "text": "5f6a1b2c3",
+              "width": 68.9375
+            },
+            {
+              "text": "d4e5f6a1b",
+              "width": 69.53125
+            },
+            {
+              "text": "2c3d4e5f6",
+              "width": 73.140625
+            },
+            {
+              "text": "a1b2c3d4e",
+              "width": 72.546875
+            },
+            {
+              "text": "5f6",
+              "width": 22.171875
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 100,
+          "height": 109,
+          "rows": [
+            {
+              "text": "Zürich",
+              "width": 42.171875
+            },
+            {
+              "text": "Zeiten",
+              "width": 41.234375
+            },
+            {
+              "text": "ÄÄÄÄÄÄÄ",
+              "width": 68.859375
+            },
+            {
+              "text": "ÄÄÄÄÄ",
+              "width": 49.125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restored",
+      "width": 230,
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 109,
+          "rows": [
+            {
+              "text": "Before",
+              "width": 43.703125
+            },
+            {
+              "text": "Supercalifragilisticexpia",
+              "width": 157.5625
+            },
+            {
+              "text": "lidociousVeryLongToke",
+              "width": 153.4375
+            },
+            {
+              "text": "n after",
+              "width": 42.65625
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 86.25,
+          "rows": [
+            {
+              "text": "Short words fit on a line",
+              "width": 156.90625
+            },
+            {
+              "text": "before wrapping",
+              "width": 109.03125
+            },
+            {
+              "text": "naturally",
+              "width": 56.84375
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 86.25,
+          "rows": [
+            {
+              "text": "a1b2c3d4e5f6a1b2c3d",
+              "width": 150.046875
+            },
+            {
+              "text": "4e5f6a1b2c3d4e5f6a1b",
+              "width": 155.65625
+            },
+            {
+              "text": "2c3d4e5f6",
+              "width": 73.140625
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 184,
+          "height": 63.5,
+          "rows": [
+            {
+              "text": "Zürich Zeiten",
+              "width": 87.34375
+            },
+            {
+              "text": "ÄÄÄÄÄÄÄÄÄÄÄÄ",
+              "width": 118.171875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min-content",
+      "width": 830,
+      "intrinsic": "min-content",
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 345.25,
+          "height": 86.25,
+          "rows": [
+            {
+              "text": "Before",
+              "width": 43.703125
+            },
+            {
+              "text": "SupercalifragilisticexpialidociousVeryLongToken",
+              "width": 319.265625
+            },
+            {
+              "text": "after",
+              "width": 30.453125
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 87.984375,
+          "height": 154.5,
+          "rows": [
+            {
+              "text": "Short",
+              "width": 35.734375
+            },
+            {
+              "text": "words fit",
+              "width": 57.703125
+            },
+            {
+              "text": "on a line",
+              "width": 55.625
+            },
+            {
+              "text": "before",
+              "width": 43.109375
+            },
+            {
+              "text": "wrapping",
+              "width": 61.984375
+            },
+            {
+              "text": "naturally",
+              "width": 56.84375
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 404.828125,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+              "width": 378.828125
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 144.15625,
+          "height": 63.5,
+          "rows": [
+            {
+              "text": "Zürich Zeiten",
+              "width": 87.34375
+            },
+            {
+              "text": "ÄÄÄÄÄÄÄÄÄÄÄÄ",
+              "width": 118.171875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max-content",
+      "width": 830,
+      "intrinsic": "max-content",
+      "parts": [
+        {
+          "id": "word-text",
+          "source": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 427.265625,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Before SupercalifragilisticexpialidociousVeryLongToken after",
+              "width": 401.265625
+            }
+          ]
+        },
+        {
+          "id": "sentences-text",
+          "source": "Short words fit on a line before wrapping naturally",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 356.640625,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Short words fit on a line before wrapping naturally",
+              "width": 330.640625
+            }
+          ]
+        },
+        {
+          "id": "identifier-text",
+          "source": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 404.828125,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6",
+              "width": 378.828125
+            }
+          ]
+        },
+        {
+          "id": "grapheme-text",
+          "source": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+          "tag": "div",
+          "overflowWrap": "break-word",
+          "width": 235.4375,
+          "height": 40.75,
+          "rows": [
+            {
+              "text": "Zürich Zeiten ÄÄÄÄÄÄÄÄÄÄÄÄ",
+              "width": 209.4375
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

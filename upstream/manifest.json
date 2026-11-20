@@ -475,7 +475,8 @@
         "src/bubble/context.rs",
         "src/bubble/skin.rs",
         "src/bubble/content.rs",
-        "examples/bubble_content_actions.rs"
+        "examples/bubble_content_actions.rs",
+        "tests/bubble_wrapping.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",
