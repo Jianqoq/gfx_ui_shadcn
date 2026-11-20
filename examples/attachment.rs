@@ -58,7 +58,12 @@ impl WidgetInit for fixture::Case {
                 .motion
                 .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
         }
-        self.configure(ctx, &theme)
+        if let Some(direction) = group_focus_capture::direction() {
+            self.configure_surface(ctx, &theme)?;
+            group_focus_capture::configure(&self.root, &theme, direction)
+        } else {
+            self.configure(ctx, &theme)
+        }
     }
 }
 #[app(hierarchy:window,args:())]
