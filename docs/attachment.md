@@ -38,8 +38,10 @@ upload, persistence and navigation logic. No browser runtime or legacy component
   Semantic and explicit requests settle immediately.
 
 - The group takes a fallback Tab stop when horizontal content overflows and no eligible
-  local descendant is in sequential focus order. Physical Left/Right keys on the group use
-  directional snapping. An oversized attachment pans in 40px steps within its interval.
+  local descendant is in sequential focus order. Physical Left/Right keys use directional
+  snapping when the group or an ordinary descendant button has focus. An oversized attachment
+  pans in 40px steps within its interval. Editor input and claimed shortcuts retain priority.
+  An overflowing group contains horizontal arrows at its edges.
 - Newly focused controls retain the current offset when any portion is visible. A completely
   offscreen control triggers a reveal followed by a visible snap selection. Focus can change
   without a layout commit, so the renderer delivers the real transfer to the group and it
@@ -98,6 +100,13 @@ fallback Tab stop and another that reveals from outside the viewport. It retains
 36 wheel matches and 2,816 matching baseline boxes. This checkpoint uses renderer
 `5cbb50c619a45170282cf232bd37e893e2e8393e` for the local Tab query and committed descendant focus.
 
+The descendant-arrow matrix matches 52 native keyboard and focus-scroll checkpoints across
+Nova and Vega in light and dark mode. It includes both horizontal arrows from a focused
+AttachmentTrigger, caret movement confirmed by inserting a character, and a custom raw
+handler claiming the same arrow alongside the button's passive press handling. The routing
+change is in renderer `9168bb7237514ba539e6f23aa916086ba1e0de0b`. The original 32 source/native states and 2,816 geometry
+comparisons remain covered in the same actual-window run.
+
 ## Remaining acceptance gates
 
 Attachment stays `in_progress`. Uploading/processing title shimmer and the group fading mask
@@ -106,8 +115,8 @@ Arbitrary render replacements/HTML element selectors, arbitrary inherited font-s
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
 the acceptance scene is a paint/opacity fixture, not proof of an image-loading implementation.
-Default arrow scrolling from focused descendants, focus outline appearance, wheel animation
-timing, color transitions, non-reduced motion, assistive technology and physical DPI remain open.
+Focus outline appearance, wheel animation timing, color transitions, non-reduced motion,
+assistive technology and physical DPI remain open.
 Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
 to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.
 

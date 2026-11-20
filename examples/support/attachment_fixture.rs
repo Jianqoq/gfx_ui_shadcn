@@ -6,13 +6,15 @@ use gfx_ui_shadcn::{
         self,
         build::{BuildContext, Widget},
         elements::{DynChildren, GeometryHandle, Rect, Text},
+        input::{ElementState, Key, NamedKey},
         layout::StyleExt,
-        lib::taffy::Dimension,
+        lib::taffy::{Dimension, LengthPercentageAuto},
         macros::component,
         prelude::*,
         semantics::SemanticRole,
         var::{State, StateCell},
     },
+    input::{Input, InputEvents, InputProps, InputState},
     theme::Theme,
 };
 use serde_json::{Value, json};
@@ -388,6 +390,8 @@ impl Case {
                 group.width(px(340.));
                 f.record(c, "group", group.as_mut())?;
                 let content = group.inner.content.handle();
+                let keyboard_theme = t.clone();
+                let keyboard_events = f.events.clone();
                 let command = gfx_ui::Command::new(
                     "attachment.keyboard-add-controls",
                     "Add focusable descendants to the existing group",
@@ -396,18 +400,72 @@ impl Case {
                             ("group-native-control-first", 276.),
                             ("group-native-control-second", 552.),
                         ] {
-                            content.push_with::<Rect, _>(move |control, _| {
+                            content.push_with::<AttachmentTrigger, _>(move |control, ctx| {
+                                control.configure(
+                                    ctx,
+                                    AttachmentTriggerProps {
+                                        accessible_name: "Open attachment",
+                                        ..Default::default()
+                                    },
+                                    ButtonEvents::default(),
+                                )?;
                                 control.automation_id(name);
                                 control
-                                    .position(absolute())
                                     .inset_left(px(left))
                                     .inset_top(px(6.))
+                                    .inset_right(LengthPercentageAuto::auto())
+                                    .inset_bottom(LengthPercentageAuto::auto())
                                     .width(px(264.))
                                     .height(px(18.));
-                                control.interaction_handle().set_focus_target(true);
                                 Ok(())
                             })?;
                         }
+                        let theme = keyboard_theme.clone();
+                        content.push_with::<Input, _>(move |editor, ctx| {
+                            let text = InputState::new("Filename");
+                            editor.configure(
+                                ctx,
+                                &theme,
+                                &text,
+                                InputProps::default(),
+                                InputEvents::default(),
+                            )?;
+                            editor.automation_id("group-native-editor");
+                            editor
+                                .position(absolute())
+                                .inset_left(px(300.))
+                                .inset_top(px(6.))
+                                .width(px(120.));
+                            Ok(())
+                        })?;
+                        let events = keyboard_events.clone();
+                        content.push_with::<AttachmentTrigger, _>(move |control, ctx| {
+                            control.configure(
+                                ctx,
+                                AttachmentTriggerProps {
+                                    accessible_name: "Own arrow keys",
+                                    ..Default::default()
+                                },
+                                ButtonEvents::default(),
+                            )?;
+                            control.automation_id("group-native-claimed-arrow");
+                            control
+                                .inset_left(px(350.))
+                                .inset_top(px(6.))
+                                .inset_right(LengthPercentageAuto::auto())
+                                .inset_bottom(LengthPercentageAuto::auto())
+                                .width(px(65.))
+                                .height(px(18.));
+                            control.root.on_keyboard_input(ctx, move |e, _| {
+                                if e.event.state == ElementState::Pressed
+                                    && e.event.logical_key == Key::Named(NamedKey::ArrowRight)
+                                {
+                                    events.borrow_mut().push("claimed-arrow".into());
+                                }
+                                Ok(())
+                            });
+                            Ok(())
+                        })?;
                         Ok(())
                     },
                 );

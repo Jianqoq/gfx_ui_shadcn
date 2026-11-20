@@ -1,6 +1,6 @@
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
-    input::{Key, MouseButton, NamedKey},
+    input::{Key, ModifiersState, MouseButton, NamedKey},
     semantics::AutomationValue,
 };
 use serde_json::{Value, json};
@@ -8,6 +8,10 @@ use sha2::{Digest, Sha256};
 use std::time::Duration;
 async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
+    read_current_frame(ui).await
+}
+
+async fn read_current_frame(ui: &UiAutomation) -> anyhow::Result<Value> {
     ui.invoke_command("attachment.read").await?;
     let s = ui.semantics_snapshot().await?;
     let n = s
@@ -128,6 +132,63 @@ async fn verify_viewport_keyboard(ui: &UiAutomation) -> anyhow::Result<Vec<f64>>
         );
         offsets.push(actual);
     }
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    let pressed = ui.press_key(Key::Named(NamedKey::Tab)).await;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    pressed?;
+    for (key, expected) in [(NamedKey::ArrowRight, 476.), (NamedKey::ArrowLeft, 272.)] {
+        ui.press_key(Key::Named(key)).await?;
+        let actual = scroll_offset(&read(ui).await?);
+        anyhow::ensure!(
+            ui.semantics_snapshot()
+                .await?
+                .unique_node_by_automation_id("group-native-control-first")
+                .is_some_and(|node| node.focused),
+            "Directional scroll moved focus away from the button"
+        );
+        anyhow::ensure!(
+            (actual - expected).abs() < 0.07,
+            "Arrow on a focused button: {key:?} settled to {actual}px, expected {expected}px"
+        );
+        offsets.push(actual);
+    }
+    ui.find_by_id("group-native-editor").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Home)).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
+    ui.type_text("X").await?;
+    // The focused input keeps scheduling caret blinks. Read the committed frame directly.
+    ui.render_frame().await?;
+    let actual = scroll_offset(&read_current_frame(ui).await?);
+    let snapshot = ui.semantics_snapshot().await?;
+    let editor = snapshot
+        .unique_node_by_automation_id("group-native-editor")
+        .ok_or_else(|| anyhow::anyhow!("Missing focused editor"))?;
+    anyhow::ensure!(
+        editor.focused && editor.value == Some(AutomationValue::Text("FXilename".into())),
+        "Editor did not keep its arrow input: {:?}",
+        editor.value
+    );
+    anyhow::ensure!(
+        (actual - 272.).abs() < 0.07,
+        "Editing unexpectedly scrolled to {actual}px"
+    );
+    offsets.push(actual);
+    ui.find_by_id("group-native-claimed-arrow")
+        .await?
+        .focus()
+        .await?;
+    ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
+    let report = read(ui).await?;
+    let actual = scroll_offset(&report);
+    anyhow::ensure!(
+        report["state"]["events"] == json!(["claimed-arrow"]),
+        "The focused control lost its own arrow handler"
+    );
+    anyhow::ensure!(
+        (actual - 272.).abs() < 0.07,
+        "A claimed arrow scrolled to {actual}px"
+    );
+    offsets.push(actual);
     Ok(offsets)
 }
 

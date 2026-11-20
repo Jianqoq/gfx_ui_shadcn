@@ -123,7 +123,7 @@ impl Control {
             Ok(())
         });
         let control = self.clone();
-        widget.on_keyboard_input(ctx, move |e, _| {
+        widget.on_passive_keyboard_input(ctx, move |e, _| {
             // Native button Enter activates immediately; Space retains the pressed visual until release.
             if accepts_space && e.event.logical_key == Key::Named(NamedKey::Space) {
                 control.space_changed(e.event.state == ElementState::Pressed);

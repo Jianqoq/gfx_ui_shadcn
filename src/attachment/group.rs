@@ -13,7 +13,7 @@ use gfx_ui::{
     build::{BuildContext, FrameCallbackTrigger, Widget},
     elements::{DynChildren, Empty},
     ids::ElementId,
-    input::{ElementState, Key, NamedKey},
+    interaction::component_event::HorizontalScrollDirection,
     layout::{LayoutTree, StyleExt},
     lib::{peniko::kurbo::Affine, taffy::Display},
     macros::{WidgetTrace, component},
@@ -140,25 +140,16 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AttachmentGroup>>
         });
         let end = wheel_end.clone();
         let model = scroll.clone();
-        inner.root.on_keyboard_input(ctx, move |e, mods| {
-            if e.event.state != ElementState::Pressed
-                || mods.control_key()
-                || mods.alt_key()
-                || mods.super_key()
-            {
-                return Ok(());
+        ctx.on_horizontal_scroll_key(inner.id(), move |e| {
+            if model.maximum() <= 0. {
+                return Ok(false);
             }
-            let right = match e.event.logical_key {
-                Key::Named(NamedKey::ArrowRight) => true,
-                Key::Named(NamedKey::ArrowLeft) => false,
-                _ => return Ok(()),
-            };
             end.cancel();
-            if model.key_step(right) {
+            if model.key_step(e.event.direction == HorizontalScrollDirection::Right) {
                 e.request_redraw();
             }
-            Ok(())
-        });
+            Ok(true)
+        })?;
         let viewport = inner.id();
         let frame = inner.frame.id();
         let content = inner.content.id();

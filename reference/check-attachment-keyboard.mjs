@@ -51,6 +51,14 @@ try {
             control.id = "control-" + i
             if (type === "disabled") control.disabled = true
             if (type === "programmatic") control.tabIndex = -1
+            if (type === "claimed") {
+              control.addEventListener("keydown", event => {
+                if (event.key === "ArrowRight") {
+                  event.preventDefault()
+                  control.dataset.claimed = String(Number(control.dataset.claimed ?? 0) + 1)
+                }
+              })
+            }
             if (type === "edit") {
               control.value = "Filename"
               control.style.width = "120px"
@@ -75,6 +83,7 @@ try {
         offset: group.scrollLeft,
         contained: focus.left >= bounds.left && focus.right <= bounds.right,
         selection: target instanceof HTMLInputElement ? target.selectionStart : null,
+        claimed: Number(target.dataset.claimed ?? 0),
       }
     })
     const press = async key => {
@@ -97,6 +106,11 @@ try {
     const reveals = await keys(["Tab", "Tab", "Shift+Tab", "ArrowRight", "ArrowLeft"])
     await prepare({ controls: ["edit", null, null] })
     const editing = await keys(["Tab", "Home", "ArrowRight", "ArrowRight"])
+    await page.keyboard.press("ArrowLeft")
+    await page.keyboard.insertText("X")
+    assert.equal(await page.locator("#control-0").inputValue(), "FXilename")
+    await prepare({ controls: ["claimed", null, null] })
+    const claimed = await keys(["Tab", "ArrowRight"])
     await prepare({ dir: "rtl" })
     const rtl = await keys(["Tab", "ArrowLeft", "ArrowLeft", "ArrowRight"])
     await prepare({ size: 220, widths: [120, 360, 150] })
@@ -114,9 +128,12 @@ try {
     assert.deepEqual(reveals.map(value => value.contained), [false, true, false, false, true])
     assert.deepEqual(editing.map(value => value.selection), [0, 0, 1, 2])
     assert.deepEqual(offsets(editing), [0, 0, 0, 0])
+    assert.deepEqual(focusOrder(claimed), ["control-0", "control-0"])
+    assert.deepEqual(offsets(claimed), [0, 0])
+    assert.deepEqual(claimed.map(value => value.claimed), [0, 1])
     assert.deepEqual(offsets(rtl), [0, -272, -476, -272])
     assert.deepEqual(offsets(oversized), [0, 128, 168, 208, 248, 276, 434, 276])
-    console.log(style, "Tab fallback, focus reveal, editor input, directional and oversized snapping matched")
+    console.log(style, "Tab fallback, focus reveal, editor input, claimed arrows and directional snapping matched")
   }
 } finally {
   await browser?.close()
