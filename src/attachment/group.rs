@@ -237,6 +237,10 @@ fn before(
             v.selected_children.push(child);
         }
     }
+    // The Group recipe applies flex-none to the same direct source children that
+    // provide snap areas. Preserve live authored flex values under the scoped rule.
+    ctx.tree
+        .set_owned_inflexible_children(v.inner.content.id(), v.selected_children.iter().copied())?;
     v.selector_revision = Some(revision);
     Ok(layout_changed)
 }

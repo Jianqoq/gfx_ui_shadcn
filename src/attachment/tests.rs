@@ -619,3 +619,97 @@ fn title_shimmer_runs_one_timeline_only_for_active_attachments_and_motion() {
 
 mod media_spinner;
 mod media_svg;
+
+#[test]
+fn group_projects_flex_none_on_live_direct_slots_and_restores_the_authored_values() {
+    use crate::data::DataAttributes;
+    use gfx_ui::{elements::DynChildren, lib::taffy::Dimension};
+    with_build_context(|c| {
+        let mut s = GroupScene::build(c).unwrap();
+        s.root
+            .width(px(340.))
+            .height(px(160.))
+            .align_items(align_start());
+        s.group.configure(c).unwrap();
+        s.group.width(px(150.));
+        let slot = || Attributes::default().with("slot", "attachment");
+        let first_slot = State::new(slot());
+        let grow = StateCell::new(3.);
+        let basis = StateCell::new(Dimension::length(37.));
+        let host = s.group.inner.content.handle();
+        let (effective_slot, authored_grow, authored_basis) =
+            (first_slot.clone(), grow.clone(), basis.clone());
+        host.push_with::<DataAttributes<Rect>, _>(move |item, c| {
+            item.configure(c, &effective_slot)?;
+            item.root
+                .width(px(96.))
+                .height(px(40.))
+                .flex_grow(&authored_grow)
+                .flex_shrink(2.)
+                .flex_basis(&authored_basis);
+            Ok(())
+        })
+        .unwrap();
+        host.push_with::<DataAttributes<DynChildren>, _>(move |wrapper, c| {
+            wrapper.configure(c, &State::new(Attributes::default()))?;
+            wrapper
+                .root
+                .width(px(20.))
+                .height(px(40.))
+                .flex_grow(1.)
+                .flex_shrink(1.)
+                .flex_basis(px(37.))
+                .min_width(px(0.));
+            wrapper
+                .root
+                .handle()
+                .push_with::<DataAttributes<Rect>, _>(move |nested, c| {
+                    nested.configure(c, &State::new(slot()))?;
+                    nested
+                        .root
+                        .width(px(40.))
+                        .height(px(10.))
+                        .flex_grow(3.)
+                        .flex_shrink(2.)
+                        .flex_basis(px(37.));
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })
+        .unwrap();
+        host.push_with::<DataAttributes<Rect>, _>(move |item, c| {
+            item.configure(c, &State::new(slot()))?;
+            item.root.width(px(56.)).height(px(40.));
+            Ok(())
+        })
+        .unwrap();
+
+        crate::test_frames::idle(s.as_mut(), c, (340., 160.)).unwrap();
+        let ids = c.tree.children(s.group.inner.content.id()).unwrap();
+        let nested = c.tree.children(ids[1]).unwrap()[0];
+        let style = |tree: &gfx_ui::layout::LayoutTree, id| {
+            let flex = tree.node(id).unwrap().style();
+            (flex.flex_grow, flex.flex_shrink, flex.flex_basis)
+        };
+        assert_eq!(style(c.tree, ids[0]), (0., 0., Dimension::auto()));
+        assert_eq!(style(c.tree, ids[1]), (1., 1., Dimension::length(37.)));
+        assert_eq!(style(c.tree, nested), (3., 2., Dimension::length(37.)));
+        assert_eq!(c.tree.layout(ids[0]).unwrap().size.width, 96.);
+        assert_eq!(c.tree.layout(ids[2]).unwrap().size.width, 56.);
+
+        grow.set(2.);
+        basis.set(Dimension::length(54.));
+        crate::test_frames::idle(s.as_mut(), c, (340., 160.)).unwrap();
+        assert_eq!(style(c.tree, ids[0]), (0., 0., Dimension::auto()));
+        first_slot.set(Attributes::default());
+        crate::test_frames::idle(s.as_mut(), c, (340., 160.)).unwrap();
+        assert_eq!(style(c.tree, ids[0]), (2., 2., Dimension::length(54.)));
+        assert!(c.tree.layout(ids[0]).unwrap().size.width < 96.);
+        first_slot.set(slot());
+        crate::test_frames::idle(s.as_mut(), c, (340., 160.)).unwrap();
+        assert_eq!(style(c.tree, ids[0]), (0., 0., Dimension::auto()));
+        assert_eq!(c.tree.layout(ids[0]).unwrap().size.width, 96.);
+        assert_eq!(c.tree.children(s.group.inner.content.id()).unwrap(), ids);
+    });
+}

@@ -159,8 +159,8 @@ image decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. Decoded ready images have their own paint checkpoint below.
 Authored outline geometry, wheel animation timing, other color/motion transitions,
 assistive technology and physical DPI remain open.
-Focus reveal of descendants with authored visual transforms also requires verification. The source rule for applying flex-none
-to arbitrary authored direct-child attachments also requires verification. Passing the baseline layout/activation matrix does not satisfy them.
+Focus reveal of descendants with authored visual transforms also requires verification.
+The baseline layout and activation matrix covers the default parts.
 
 ### Validated layout, interaction and idle-border checkpoint
 
@@ -318,3 +318,13 @@ matches 72 actual Spinner bounds across all three sizes, both orientations, Nova
 light/dark, and direct, nested and custom-sized children. Both interfaces expose the
 Spinner as a status named Loading. The Release regression changes the active slot,
 orientation and authored width on mounted children to cover restoration and isolation.
+
+### Direct Group item flexibility
+
+The Group projects zero grow, zero shrink and automatic basis onto each direct source
+child whose effective slot is `attachment`. Snap areas use the same selected IDs. This
+applies to custom roots and keeps nested marked elements outside the Group's direct-item
+rule. A slot change restores the latest authored flex values on the same child.
+The renderer reuses its owner-scoped layout declarations and reconciles them when a
+target moves or retires. Unchanged source data does not reapply the projection.
+[Browser reference](../reference/check-attachment-group-flex.mjs)
