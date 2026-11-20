@@ -422,7 +422,7 @@ impl TextControl {
         self.current.replace(Rc::downgrade(&model));
         self.root.semantic_required(&state.required);
         if ctx.scene.is_focused(self.root.id()) {
-            model.focus();
+            model.focus(gfx_ui::interaction::component_event::FocusOrigin::Programmatic);
         }
         let disabled = state.disabled.clone();
         let invalid = state.invalid.clone();

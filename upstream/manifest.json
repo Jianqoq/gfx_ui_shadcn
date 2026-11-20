@@ -650,9 +650,20 @@
         "reference/button-group-select.html",
         "reference/button-group-select.tsx",
         "reference/check-button-group-select.mjs",
-        "tests/fixtures/button-group-select-browser.json"
+        "tests/fixtures/button-group-select-browser.json",
+        "tests/button_group_input_group.rs",
+        "examples/button_group_input_group.rs",
+        "examples/support/button_group_input_group_fixture.rs",
+        "reference/button-group-input-group.html",
+        "reference/button-group-input-group.tsx",
+        "reference/check-button-group-input-group.mjs",
+        "tests/fixtures/button-group-input-group-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png",
+        "docs/screenshots/native-button-group-input-group-nova-light-horizontal-focus.png",
+        "docs/screenshots/browser-button-group-input-group-vega-dark-vertical.png",
+        "docs/screenshots/native-button-group-input-group-vega-dark-vertical.png",
         "docs/screenshots/browser-button-group-select-nova-light-horizontal.png",
         "docs/screenshots/native-button-group-select-nova-light-horizontal.png",
         "docs/screenshots/browser-button-group-select-vega-dark-vertical.png",
@@ -2034,9 +2045,17 @@
         "src/input_group_context/tests.rs",
         "src/input_group/group.rs",
         "src/part_index/tests.rs",
-        "tests/input_group_sizing.rs"
+        "tests/input_group_sizing.rs",
+        "tests/button_group_input_group.rs",
+        "examples/button_group_input_group.rs",
+        "reference/check-button-group-input-group.mjs",
+        "tests/fixtures/button-group-input-group-browser.json"
       ],
       "visual_captures": [
+        "docs/screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png",
+        "docs/screenshots/native-button-group-input-group-nova-light-horizontal-focus.png",
+        "docs/screenshots/browser-button-group-input-group-vega-dark-vertical.png",
+        "docs/screenshots/native-button-group-input-group-vega-dark-vertical.png",
         "docs/screenshots/input-group-parts-comparison.png",
         "docs/screenshots/input-group-composition-comparison.png"
       ],

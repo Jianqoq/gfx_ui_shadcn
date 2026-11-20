@@ -383,7 +383,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 29 | 59 |
+| button-group | in_progress | src/button_group.rs | 36 | 63 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 36 | 285 |
@@ -402,7 +402,7 @@ component to verified parity.
 | empty | in_progress | src/empty.rs | 6 | 7 |
 | field | in_progress | src/field.rs | 13 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
-| input-group | in_progress | src/input_group.rs | 7 | 2 |
+| input-group | in_progress | src/input_group.rs | 11 | 6 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 11 | 59 |
 | item | in_progress | src/item.rs | 19 | 15 |
@@ -544,8 +544,12 @@ show the smaller middle trigger. [Browser Vega vertical](screenshots/browser-but
 and [native Vega vertical](screenshots/native-button-group-select-vega-dark-vertical.png)
 show the fit-sized trigger next to a wider group member.
 
-ButtonGroup stays in_progress. Additional slotted component adapters and broader raster
-fidelity still require implementation or verification.
+InputGroup joins through its own surface. Its retained editor keeps the original Tab and
+addon focus targets. See [InputGroup composition](input-group.md#buttongroup-composition-and-sequential-keyboard-focus)
+for the automatic-width and focus evidence.
+
+ButtonGroup stays in_progress. Additional slotted component adapters, intrinsic editor
+width and broader raster fidelity still require implementation or verification.
 
 ![Native Nova ButtonGroup](screenshots/native-groups.png)
 

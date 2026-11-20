@@ -26,7 +26,7 @@ pub(super) fn install(
     let edit = model.clone();
     let g = geometry.clone();
     root.on_focused(ctx, move |e| {
-        edit.focus();
+        edit.focus(e.event.origin);
         edit.handle.selection().set_visible(true);
         e.set_ime_allowed(!edit.state.read_only.get_val())?;
         g.update(e)

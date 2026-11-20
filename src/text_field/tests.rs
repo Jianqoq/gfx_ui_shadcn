@@ -291,3 +291,43 @@ fn submit_callback_can_replace_its_controlled_value_without_borrowing_the_source
         }
     }
 }
+
+#[test]
+fn tab_entry_selects_the_single_line_value_without_resetting_other_focus_origins() {
+    use gfx_ui::{
+        elements::TextSelection, interaction::component_event::FocusOrigin,
+        lib::cosmic_text::Cursor,
+    };
+    with_build_context(|ctx| {
+        for mode in [Mode::SingleLine, Mode::Multiline] {
+            for origin in [
+                FocusOrigin::KeyboardNavigation { reverse: false },
+                FocusOrigin::KeyboardNavigation { reverse: true },
+                FocusOrigin::Pointer,
+                FocusOrigin::Programmatic,
+                FocusOrigin::Restoration,
+                FocusOrigin::KeyboardInput,
+            ] {
+                let (_text, _state, _scope, editor) =
+                    setup(ctx, "Cash", mode, TextFieldEvents::default());
+                let selection = editor.handle.selection();
+                let caret = TextSelection::collapsed(Cursor::new(0, 2));
+                selection.set(caret);
+                editor.focus(origin);
+                let selects = mode == Mode::SingleLine
+                    && matches!(origin, FocusOrigin::KeyboardNavigation { .. });
+                assert_eq!(
+                    selection.selected_text().as_deref(),
+                    selects.then_some("Cash"),
+                    "{origin:?}"
+                );
+                if !selects {
+                    assert_eq!(selection.get(), caret);
+                }
+                selection.set(caret);
+                editor.focus(FocusOrigin::KeyboardNavigation { reverse: false });
+                assert_eq!(selection.get(), caret);
+            }
+        }
+    });
+}

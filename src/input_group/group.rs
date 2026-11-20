@@ -1,6 +1,7 @@
 //! The actual caller-owned group root supplies border, state aggregation and layout.
 use crate::input_group_context::{Kind, Part, Scope, Structure};
 use crate::{
+    button_group::{ButtonGroupItem, ButtonGroupMember},
     data::{Attributes, Provider},
     style::{ControlColors, Style},
     theme::{Mode, Theme, Tokens, alpha},
@@ -26,6 +27,8 @@ pub struct InputGroup {
     part: Option<Part>,
     #[default(None)]
     data: Option<Provider>,
+    #[default(None)]
+    group: Option<ButtonGroupItem>,
 }
 impl InputGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -140,10 +143,15 @@ impl InputGroup {
                 Brush::Solid(c.get_val().background)
             }));
         let c = colors.clone();
-        self.root
-            .surface_mut()
-            .border_widths(BorderWidths::all(1.0))
-            .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
+        let surface = self.root.surface_mut();
+        if let Some(group) = &self.group {
+            // The actual InputGroup root is the direct data-slot. Its nested editor
+            // already delegates the border and keyboard focus ring to this surface.
+            surface.border_widths(&group.border_widths(b, 1.0));
+        } else {
+            surface.border_widths(BorderWidths::all(1.0));
+        }
+        surface.border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
         let c = colors.clone();
         self.root.surface_mut().ring(
             3.0,
@@ -151,19 +159,22 @@ impl InputGroup {
         );
         let t = theme.tokens.clone();
         let style = theme.style.clone();
-        self.root.surface_mut().border_radius(&b.cell(
-            [t.dependency(), style.dependency()],
-            move || {
-                BorderRadius::all(
-                    t.get_val().radius
-                        * if command || style.get_val() == Style::Nova {
-                            1.0
-                        } else {
-                            0.8
-                        },
-                )
-            },
-        ));
+        let radius = b.cell([t.dependency(), style.dependency()], move || {
+            BorderRadius::all(
+                t.get_val().radius
+                    * if command || style.get_val() == Style::Nova {
+                        1.0
+                    } else {
+                        0.8
+                    },
+            )
+        });
+        let radius = if let Some(group) = &self.group {
+            group.radius(b, &radius, false)
+        } else {
+            radius
+        };
+        self.root.surface_mut().border_radius(&radius);
         let style = theme.style.clone();
         let f = facts.clone();
         self.root.surface_mut().shadow(
@@ -179,6 +190,12 @@ impl InputGroup {
             Color::rgba(0, 0, 0, 0.05),
         );
         Ok(())
+    }
+}
+
+impl ButtonGroupMember for InputGroup {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.group = Some(item);
     }
 }
 

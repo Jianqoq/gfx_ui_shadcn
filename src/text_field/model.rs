@@ -6,6 +6,7 @@ use super::{
 use crate::bindings::Bindings;
 use gfx_ui::{
     elements::{TextEditHandle, TextSelection},
+    interaction::component_event::FocusOrigin,
     lib::cosmic_text::{Cursor, FontSystem, Motion},
     var::{State, StateCell},
 };
@@ -207,15 +208,22 @@ impl Editor {
         }
         changed
     }
-    pub fn focus(&self) {
+    pub fn focus(&self, origin: FocusOrigin) {
         self.close_typing();
+        // Keyboard traversal into a single-line input selects its value. Visual focus
+        // changes and addon/programmatic focus keep the existing caret and selection.
+        let select_value = !self.focused.get_val()
+            && self.mode == Mode::SingleLine
+            && matches!(origin, FocusOrigin::KeyboardNavigation { .. });
         if let Some(policy) = &self.policy {
             self.handle
                 .selection()
                 .set(policy.focus_selection(&self.handle.text()));
+        } else if select_value {
+            self.handle.selection().select_all();
         }
         self.focused.set(true);
-        if self.policy.is_some() {
+        if self.policy.is_some() || select_value {
             self.selection_changed();
         }
     }

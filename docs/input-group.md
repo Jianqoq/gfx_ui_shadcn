@@ -280,3 +280,45 @@ They currently fail as documented. The normal source fixture verifier is unchang
 filter differences. No Taffy fork, local algorithm patch or component-specific height compensation
 is added, in accordance with the accepted upstream-layout exception. This known difference and
 the remaining composition/provider/customization/raster review axes keep the component unverified.
+
+## ButtonGroup composition and sequential keyboard focus
+
+InputGroup supplies the actual direct slot surface to ButtonGroup. Membership joins that
+surface's corners and leading border as the group orientation and committed child order
+change. The existing editor owns focus and the addon forwards pointer focus to that editor.
+The editor's focus-visible state supplies the InputGroup ring. The direct-slot foreground
+rule only raises a member when that member itself receives visible keyboard focus.
+
+The joined-control browser fixture covers 40 groups across the eight Nova/Vega, light/dark
+and horizontal/vertical profiles. It includes the subgroup in leading, middle, trailing and
+single positions, along with fixed and automatic parent widths. Border checks use the
+actual native layout elements. The fixed-width release cases compare the outer group member
+and its original editor and addon.
+
+Chromium selects the existing single-line value on both forward and reverse Tab. The earlier
+native focus handler discarded the immutable focus origin,
+so Tab entry preserved a collapsed caret. The editor now selects the value only on real
+keyboard traversal into a single-line control. Programmatic and pointer focus preserve the
+caret, multiline controls keep their existing selection, and OTP retains its own selection
+policy. The real-window test covers both Tab directions, replacing the selected value, and
+adding text after pointer focus through an addon.
+
+The remaining automatic-width gap is the single-line editor's intrinsic inline measure.
+The browser's unbounded editor measures 240px at the 520px viewport, even when its value
+changes. Explicit size values of 1, 10, 20 and 30 yield 69px, 150px, 240px and 330px,
+respectively. Native automatic sizing currently measures the retained editor subtree,
+including its text width. Resolving the gap requires an intrinsic width derived from the
+default text control measure, as specified by the
+[HTML input rendering rules](https://html.spec.whatwg.org/multipage/rendering.html#the-input-element-as-a-text-entry-widget).
+The browser oracle retains both automatic-width cases for that work.
+
+Eight real-window runs validate 56 outer boxes at definite parent widths within 0.07px.
+Forward and reverse Tab select the single-line value, typing replaces it, and pointer
+focus through the addon preserves the caret. The Nova captures show native and browser
+selection colors each using their own palette. The two unbounded rows show the remaining
+intrinsic-width gap.
+
+- [Browser Nova keyboard focus](screenshots/browser-button-group-input-group-nova-light-horizontal-focus.png)
+  and [native Nova keyboard focus](screenshots/native-button-group-input-group-nova-light-horizontal-focus.png).
+- [Browser Vega vertical](screenshots/browser-button-group-input-group-vega-dark-vertical.png)
+  and [native Vega vertical](screenshots/native-button-group-input-group-vega-dark-vertical.png).

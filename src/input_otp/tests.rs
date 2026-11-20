@@ -4,6 +4,7 @@ use crate::{
     text_field::{TextChangeReason, TextFieldEvents},
 };
 use gfx_ui::{
+    interaction::component_event::FocusOrigin,
     lib::cosmic_text::Motion,
     motion::MotionPolicy,
     semantics::{AutomationValue, SemanticRole},
@@ -57,7 +58,7 @@ fn one_editor_keeps_the_otp_selection_on_fill_arrows_deletion_and_value_updates(
         )
         .unwrap();
         let editor = otp.editor.editor_ref().upgrade().unwrap();
-        editor.focus();
+        editor.focus(FocusOrigin::Programmatic);
         selected(&otp, 0, 0, false);
         assert!(editor.insert("12", TextChangeReason::Input).unwrap());
         selected(&otp, 2, 2, false);
@@ -109,7 +110,7 @@ fn default_paste_limits_inserted_text_while_transformed_paste_can_truncate_the_s
             otp.configure(ctx, &theme, &state, props, InputOTPEvents::default())
                 .unwrap();
             let editor = otp.editor.editor_ref().upgrade().unwrap();
-            editor.focus();
+            editor.focus(FocusOrigin::Programmatic);
             editor.move_cursor(ctx.font_system, Motion::Home, false);
             selected(&otp, 0, 1, false);
             assert!(!editor.insert("x", TextChangeReason::Paste).unwrap());
@@ -159,7 +160,7 @@ fn native_otp_accepts_arbitrary_text_by_default_and_keeps_whole_unicode_scalars(
         )
         .unwrap();
         let editor = otp.editor.editor_ref().upgrade().unwrap();
-        editor.focus();
+        editor.focus(FocusOrigin::Programmatic);
         assert!(editor.insert("β🙂x", TextChangeReason::Paste).unwrap());
         assert_eq!(&*state.value.get_ref(), "β🙂");
         selected(&otp, 1, 3, true);
@@ -332,7 +333,7 @@ fn accepted_identical_transformed_paste_notifies_without_repeating_completion() 
         )
         .unwrap();
         let editor = otp.editor.editor_ref().upgrade().unwrap();
-        editor.focus();
+        editor.focus(FocusOrigin::Programmatic);
         assert!(!editor.insert("6", TextChangeReason::Paste).unwrap());
         assert_eq!(&*changes.borrow(), &["123456"]);
         assert_eq!(complete.get(), 0);
@@ -360,7 +361,7 @@ fn a_paste_formatter_that_replaces_the_controlled_value_cannot_write_an_older_ed
         )
         .unwrap();
         let editor = otp.editor.editor_ref().upgrade().unwrap();
-        editor.focus();
+        editor.focus(FocusOrigin::Programmatic);
         assert!(!editor.insert("x", TextChangeReason::Paste).unwrap());
         assert_eq!(&*state.value.get_ref(), "654");
         assert_eq!(editor.handle.text(), "654");
