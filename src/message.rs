@@ -44,7 +44,11 @@ macro_rules! part {
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
-                self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+                let source = data::Provider::new(ctx, self.root.as_ref())?;
+                if Kind::$kind == Kind::Message {
+                    source.set_named_group(data::source::NamedGroup::Message);
+                }
+                self.data = Some(source);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

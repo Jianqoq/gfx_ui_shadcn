@@ -137,7 +137,7 @@ impl Bubble {
                     .with("align", scope.align.as_str()),
             );
         });
-        skin::bubble(&mut self.root, &part.bindings, variant, align);
+        skin::bubble(&mut self.root, part, variant);
         Ok(())
     }
 }

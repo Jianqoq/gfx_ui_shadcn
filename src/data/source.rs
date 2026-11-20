@@ -13,6 +13,12 @@ pub(super) enum Boundary {
     Root,
 }
 
+/// A source styling group keeps its identity when a caller changes data-slot.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum NamedGroup {
+    Message,
+}
+
 /// The source Portal has no element at its logical owner; its surface starts a
 /// separate physical tree. Keep both leases alive through placement rebindings.
 pub(crate) struct Portal {
@@ -40,6 +46,14 @@ impl Portal {
     }
 }
 impl Provider {
+    pub(crate) fn set_named_group(&self, group: NamedGroup) {
+        if self.0.named_group.replace(Some(group)) != Some(group)
+            && let Some(index) = self.0.index.upgrade()
+        {
+            index.changed();
+        }
+    }
+
     fn boundary(
         ctx: &mut BuildContext,
         owner: &impl Widget,
@@ -54,6 +68,25 @@ impl Provider {
     }
 }
 impl Reading {
+    pub(crate) fn has_named_group(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        group: NamedGroup,
+    ) -> bool {
+        self.0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+            .is_some_and(|index| {
+                index.entries.borrow().get(&id).is_some_and(|providers| {
+                    providers
+                        .values()
+                        .filter_map(std::rc::Weak::upgrade)
+                        .any(|entry| entry.alive.get() && entry.named_group.get() == Some(group))
+                })
+            })
+    }
+
     /// Includes the starting node and the physical root, but never crosses a
     /// Portal. No allocation; callers cache results by topology/source revision.
     pub(crate) fn source_ancestors<'a>(

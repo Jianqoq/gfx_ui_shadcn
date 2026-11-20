@@ -23,12 +23,8 @@ pub(super) fn group(root: &mut DynChildren) {
         .min_width(px(0.0))
         .gap(px(8.0));
 }
-pub(super) fn bubble(
-    root: &mut DynChildren,
-    scope: &Bindings,
-    variant: StateCell<BubbleVariant>,
-    align: StateCell<BubbleAlign>,
-) {
+pub(super) fn bubble(root: &mut DynChildren, part: &Part, variant: StateCell<BubbleVariant>) {
+    let scope = &part.bindings;
     root.width(taffy::Dimension::fit_content())
         .min_width(px(0.0))
         .flex_direction(flex_column())
@@ -40,12 +36,9 @@ pub(super) fn bubble(
             0.8
         })
     }));
-    root.align_self(&scope.cell([align.dependency()], move || {
-        if align.get_val() == BubbleAlign::End {
-            Some(align_end())
-        } else {
-            None
-        }
+    let facts = part.facts();
+    root.align_self(&scope.cell([facts.dependency()], move || {
+        facts.get_val().end.then(align_end)
     }));
 }
 #[derive(Clone, Copy, PartialEq)]

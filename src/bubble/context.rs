@@ -1,6 +1,9 @@
 //! CSS direct-child variants and group alignment follow actual native ancestry.
 use super::{BubbleAlign, BubbleVariant};
-use crate::part_index::{Entries, Family as PartFamily};
+use crate::{
+    data::{self, source::NamedGroup},
+    part_index::{Entries, Family as PartFamily},
+};
 use gfx_ui::{build::BuildContext, ids::ElementId};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -24,17 +27,25 @@ pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
 impl PartFamily for Family {
     const NAME: &'static str = "Bubble";
+    const ATTRIBUTE_SELECTORS: bool = true;
     type Kind = Kind;
     type Scope = Scope;
     type Facts = Facts;
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
-        _data: &crate::data::Reading,
+        data: &data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
-        let mut facts = HashMap::new();
+        let mut facts = HashMap::with_capacity(live.len());
         for (&id, entry) in live {
             let mut f = Facts::default();
+            if entry.kind == Kind::Bubble {
+                f.end = data.matches(ctx, id, "align", "end")
+                    || data.source_ancestors(ctx, id)?.skip(1).any(|ancestor| {
+                        data.has_named_group(ctx, ancestor, NamedGroup::Message)
+                            && data.matches(ctx, ancestor, "align", "end")
+                    });
+            }
             if entry.kind == Kind::Content {
                 let node = ctx.tree.node(id)?;
                 if let Some(parent) = node.parent().and_then(|p| live.get(&p.id()))
@@ -42,10 +53,9 @@ impl PartFamily for Family {
                 {
                     f.variant = parent.scope.get().map(|s| s.variant);
                 }
-                f.end = node.ancestors().skip(1).any(|n| {
-                    live.get(&n.id()).is_some_and(|e| {
-                        e.kind == Kind::Bubble
-                            && e.scope.get().is_some_and(|s| s.align == BubbleAlign::End)
+                f.end = data.source_ancestors(ctx, id)?.skip(1).any(|ancestor| {
+                    live.get(&ancestor).is_some_and(|entry| {
+                        entry.kind == Kind::Bubble && data.matches(ctx, ancestor, "align", "end")
                     })
                 });
             }

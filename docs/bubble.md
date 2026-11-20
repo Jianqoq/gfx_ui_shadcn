@@ -43,6 +43,19 @@ Ghost painted correctly inside Bubble but Message's descendant selector could no
 so Header and Footer retained incorrect horizontal padding. The regression uses the real
 native components and repeatedly changes the variant without remounting their children.
 
+## Message alignment
+
+The root Bubble follows an end-aligned Message ancestor across caller wrappers. The selector
+uses effective source alignment from the actual Message root, including caller overrides.
+Renaming data-slot does not change the source styling group. An unrelated wrapper with those
+same attributes cannot stand in for the Message group. A Portal creates a separate physical
+source tree, so a Bubble inside it does not inherit alignment from beyond that boundary.
+
+Previously Bubble only used its own configured alignment, leaving a start-aligned Bubble
+on the wrong side of an end-aligned Message. The layout regression changes both inputs,
+checks the settled relative x coordinate and confirms that the Bubble keeps its native ID.
+The pinned Chrome fixture exercises the same offsets in Nova and Vega, in both color modes.
+
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
@@ -72,7 +85,7 @@ This checkpoint passed all 347 release checks, formatting and strict all-target 
 ## Remaining completion gates
 
 The entry remains in_progress. Button/link render adapters and their focus/hover styles,
-Reactions' descendant-button padding selector, Message ancestor alignment, full arbitrary
+Reactions' descendant-button padding selector, full arbitrary
 attribute/render precedence, long-word wrapping and additional DPR/RTL cases remain required.
 These are remaining fidelity work, not exemptions from the full port. App migration and legacy
 retirement are still separate required completion gates.
