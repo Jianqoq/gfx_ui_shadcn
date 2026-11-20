@@ -14,7 +14,15 @@ pub(crate) struct HoverObservers {
 impl HoverObservers {
     pub fn prepare(&mut self, ctx: &mut BuildContext, root: &mut impl Widget) {
         let id = root.id();
-        if !self.enter.is_alive() {
+        let enter = !self.enter.is_alive();
+        let leave = !self.leave.is_alive();
+        if enter || leave {
+            // The control can replace its handler group while a pointer already hovers it.
+            // Synchronize to committed hover before listening for the next transition.
+            self.hovered
+                .set_if_changed(ctx.scene.hovered_components().contains(&id));
+        }
+        if enter {
             let hover = self.hovered.clone();
             root.on_hovered(ctx, move |_| {
                 hover.set_if_changed(true);
@@ -22,7 +30,7 @@ impl HoverObservers {
             });
             self.enter = ctx.hovered_scope(id);
         }
-        if !self.leave.is_alive() {
+        if leave {
             let hover = self.hovered.clone();
             root.on_hovered_out(ctx, move |_| {
                 hover.set_if_changed(false);

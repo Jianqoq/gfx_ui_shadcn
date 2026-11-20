@@ -22,13 +22,14 @@ function Scene() {
   const [phase, setPhase] = React.useState("initial")
   const [anchor, setAnchor] = React.useState(0)
   const [button, setButton] = React.useState(0)
+  const [replaced, setReplaced] = React.useState(0)
   React.useLayoutEffect(() => {
     const apply = (event: Event) => setPhase((event as CustomEvent<string>).detail)
     window.addEventListener("breadcrumb-render-phase", apply)
     return () => window.removeEventListener("breadcrumb-render-phase", apply)
   }, [])
   const renderTone = phase === "removed" ? undefined : phase === "updated" ? "updated" : "rendered"
-  return <main data-phase={phase} data-activations={anchor + "," + button}
+  return <main data-phase={phase} data-activations={anchor + "," + button} data-replacement-actions={replaced}
     style={{ padding: 24, color: "#b42318", background: "var(--background)", width: 260, height: 105 }}>
     <Breadcrumb aria-label="Location">
       <BreadcrumbList style={{ color: "inherit" }}>
@@ -42,7 +43,8 @@ function Scene() {
           <BreadcrumbLink data-probe="button" data-slot="caller" data-tone="caller"
             data-kept="base" style={{ width: 48 }}
             render={<button type="button" data-slot="rendered" data-tone={renderTone}
-              style={rootStyle} aria-label="Open button" onClick={() => setButton(value => value + 1)}>
+              style={rootStyle} aria-label="Open button" disabled={phase === "disabled"}
+              onClick={() => (phase === "restored" ? setReplaced : setButton)(value => value + 1)}>
               <Icon />
             </button>}
           >Caller child</BreadcrumbLink>

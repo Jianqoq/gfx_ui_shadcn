@@ -76,7 +76,15 @@ impl RenderRoot {
     }
 }
 
-#[component(hierarchy:root {trail {list {first {anchor} middle {button} last {span}}} status}, initialize:initialize)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+enum Phase {
+    #[default]
+    Initial,
+    Disabled,
+    Restored,
+}
+
+#[component(hierarchy:root {trail {list {first {anchor} middle {button} last {span}}} status phase_control}, initialize:initialize, prepare:prepare)]
 struct Scene {
     #[child]
     root: Rect,
@@ -98,6 +106,16 @@ struct Scene {
     span: BreadcrumbLink<RenderRoot>,
     #[child]
     status: Text,
+    #[child]
+    phase_control: Rect,
+    #[default(StateCell::new(0))]
+    initial_actions: StateCell<u32>,
+    #[default(StateCell::new(0))]
+    replacement_actions: StateCell<u32>,
+    #[default(StateCell::new(Phase::Initial))]
+    phase: StateCell<Phase>,
+    #[default(Phase::Initial)]
+    applied: Phase,
 }
 
 impl Scene {
@@ -116,7 +134,7 @@ impl Scene {
             },
         );
         let anchor = StateCell::new(0);
-        let button = StateCell::new(0);
+        let button = self.initial_actions.clone();
         self.root
             .width(pct(100.0))
             .height(pct(100.0))
@@ -178,6 +196,55 @@ impl Scene {
         self.status.semantic_value(SemanticValue::computed(move || {
             AutomationValue::Text(format!("{},{}", anchor.get_val(), button.get_val()))
         }));
+        self.phase_control
+            .position(absolute())
+            .inset_left(px(216.0))
+            .inset_top(px(65.0))
+            .width(px(24.0))
+            .height(px(24.0))
+            .semantic_role(SemanticRole::Button)
+            .accessible_name("Change button phase")
+            .automation_id("phase");
+        self.phase_control.activation_keys(ActivationKeys::Enter);
+        let phase = self.phase.clone();
+        self.phase_control.on_activated(ctx, move |_| {
+            phase.set(match phase.get_val() {
+                Phase::Initial => Phase::Disabled,
+                Phase::Disabled | Phase::Restored => Phase::Restored,
+            });
+            Ok(())
+        });
+        let (phase, actions) = (self.phase.clone(), self.replacement_actions.clone());
+        self.phase_control
+            .semantic_value(SemanticValue::computed(move || {
+                AutomationValue::Text(format!("{:?},{}", phase.get_val(), actions.get_val()))
+            }));
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let phase = self.phase.get_val();
+        if phase != self.applied {
+            self.applied = phase;
+            let root = self.button.root.as_mut();
+            root.drop_events(ctx)?;
+            let actions = if phase == Phase::Restored {
+                &self.replacement_actions
+            } else {
+                &self.initial_actions
+            };
+            root.activate(
+                ctx,
+                SemanticRole::Button,
+                ActivationKeys::EnterAndSpace,
+                "Open button",
+                actions,
+            );
+            root.interaction_handle()
+                .set_enabled(phase != Phase::Disabled);
+            root.semantics_handle()
+                .set_disabled(phase == Phase::Disabled);
+        }
         Ok(())
     }
 }
@@ -254,8 +321,57 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("status")
         .value(format!("{},{}", counts[0], counts[1]))
         .await?;
+    let lifecycle = &expected["lifecycle"];
+    let point = PROBES[1].1;
+    let original_root = ui.find_by_id("button").await?.snapshot().await?.id;
+    ui.move_mouse(point).await?;
+    ui.wait_until_idle(idle).await?;
+    ui.find_by_id("phase").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    ui.wait_for_id("phase").value("Disabled,0").await?;
+    ui.wait_until_idle(idle).await?;
+    paint(ui, point, &lifecycle["stationary"]).await?;
+    let disabled = ui.find_by_id("button").await?.snapshot().await?;
+    assert!(disabled.disabled && !disabled.invokable && !disabled.focusable);
+    ui.click(point, MouseButton::Left).await?;
+    ui.find_by_id("anchor").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    ui.wait_for_id("phase").focused(true).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    ui.wait_for_id("phase").value("Disabled,0").await?;
+    ui.wait_for_id("status")
+        .value(format!("{},{}", counts[0], counts[1]))
+        .await?;
+    ui.wait_until_idle(idle).await?;
+    ui.screenshot_full()
+        .await?
+        .save(format!("{prefix}-disabled.png"))?;
+
+    ui.move_mouse((226.0, 102.0)).await?;
+    ui.wait_until_idle(idle).await?;
+    paint(ui, point, &lifecycle["idle"]).await?;
+    ui.move_mouse(point).await?;
+    ui.wait_until_idle(idle).await?;
+    paint(ui, point, &lifecycle["entered"]).await?;
+    ui.find_by_id("phase").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    ui.wait_for_id("phase").value("Restored,0").await?;
+    ui.wait_until_idle(idle).await?;
+    paint(ui, point, &lifecycle["restored"]).await?;
+    let restored = ui.find_by_id("button").await?.snapshot().await?;
+    assert_eq!(restored.id, original_root);
+    assert!(!restored.disabled && restored.invokable && restored.focusable);
+    ui.click(point, MouseButton::Left).await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    ui.wait_for_id("phase")
+        .value(format!("Restored,{}", lifecycle["replaced"]))
+        .await?;
+    ui.wait_for_id("status")
+        .value(format!("{},{}", counts[0], counts[1]))
+        .await?;
     println!(
-        "Breadcrumb render roots: {style}/{mode}, six RGBA samples, native anchor/button input"
+        "Breadcrumb render roots: {style}/{mode}, ten RGBA samples, native disabled/restored input"
     );
     Ok(())
 }

@@ -99,7 +99,57 @@ try {
     await span.click()
     const activations = (await page.locator("main").getAttribute("data-activations")).split(",").map(Number)
     assert.deepEqual(activations, [2, 3])
-    profiles.push({ style, mode, idle, hover, tones, activations })
+
+    // Disabled HTML controls keep CSS hover. Native click, keyboard focus and activation stay gated.
+    const setPhase = async phase => {
+      await page.evaluate(phase => window.dispatchEvent(new CustomEvent("breadcrumb-render-phase", { detail: phase })), phase)
+      await page.locator("main[data-phase=" + phase + "]").waitFor()
+    }
+    const waitButtonColor = expected => page.waitForFunction(expected => {
+      const icon = document.querySelector('[data-probe="button"] svg')
+      const ctx = new OffscreenCanvas(1, 1).getContext("2d")
+      ctx.fillStyle = getComputedStyle(icon).color
+      ctx.fillRect(0, 0, 1, 1)
+      return ctx.getImageData(0, 0, 1, 1).data.every((value, index) => value === expected[index])
+    }, expected)
+    const identity = await button.elementHandle()
+    const bounds = await button.boundingBox()
+    const point = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2]
+    await button.hover()
+    await waitButtonColor(hover[1])
+    await setPhase("disabled")
+    assert.equal(await button.isDisabled(), true)
+    await waitButtonColor(hover[1])
+    const stationary = (await read())[1].color
+    await page.mouse.click(...point)
+    await anchor.focus()
+    await page.keyboard.press("Tab")
+    assert.equal(await button.evaluate(node => node === document.activeElement), false)
+    await page.keyboard.press("Enter")
+    await page.keyboard.press("Space")
+    assert.equal(await page.locator("main").getAttribute("data-activations"), activations.join(","))
+    if (capture) await page.screenshot({ path: prefix + "-disabled.png" })
+
+    await page.mouse.move(226, 102)
+    await waitButtonColor(idle[1].color)
+    const idleDisabled = (await read())[1].color
+    await page.mouse.move(...point)
+    await waitButtonColor(hover[1])
+    const entered = (await read())[1].color
+    await setPhase("restored")
+    assert.equal(await button.isDisabled(), false)
+    await waitButtonColor(hover[1])
+    const restored = (await read())[1].color
+    assert.equal(await button.evaluate((node, previous) => node === previous, identity), true)
+
+    await button.click()
+    await button.press("Enter")
+    await button.press("Space")
+    const replaced = Number(await page.locator("main").getAttribute("data-replacement-actions"))
+    assert.equal(replaced, 3)
+    assert.equal(await page.locator("main").getAttribute("data-activations"), activations.join(","))
+    const lifecycle = { stationary, idle: idleDisabled, entered, restored, replaced }
+    profiles.push({ style, mode, idle, hover, tones, activations, lifecycle })
     console.log(style, mode, "root metadata, animated hover, precedence and input", JSON.stringify(tones))
   }
   const sources = {}

@@ -66,6 +66,9 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbLink<W> {
         self.bindings.attach(ctx, self.id())?;
         self.color = Some(ctx.text_color_reader(self.id(), TextColorScope::Ancestors)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        // A disabled HTML button still matches CSS :hover. Native activation, focus and
+        // pointer-events keep their own policy on the authored element.
+        self.root.interaction_handle().set_hover_when_disabled(true);
         Ok(())
     }
 

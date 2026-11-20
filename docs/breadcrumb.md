@@ -116,6 +116,21 @@ profiles matched the 24 exact icon RGBA samples, the two actionable-root sizes a
 per profile, and the browser's mouse, Enter and Space activation counts. The paired initial
 and passive-hover captures are listed in the manifest under docs/screenshots.
 
+The authored button keeps CSS hover paint during a live transition to disabled. The
+native availability flag continues to gate clicks, Tab traversal and accessibility
+activation. Pointer-events still control pointer eligibility. A component that replaces
+its handlers can stay under a stationary pointer. Rebinding aligns the hover observer
+with the committed scene before handling subsequent pointer transitions.
+
+The lifecycle oracle in `check-breadcrumb-render-roots.mjs` drives the same retained
+browser button through enabled, disabled and restored phases. It records hover color
+while disabling in place, exit and re-entry, and restoration under the same pointer.
+The matching native scenario also verifies the retained element ID, disabled activation
+and focus gating, and exactly one callback per mouse, Enter or Space activation after
+replacing the original handler. The failed-first run reproduced the hover color loss.
+All four native profiles matched the sixteen additional color samples and activation
+checks. The four disabled-hover screenshot pairs were pixel-identical.
+
 ## Inline direction and separator styling
 
 BreadcrumbList projects the nearest authored layout direction into the native flex row
@@ -150,7 +165,7 @@ stroke and rounded-corner antialiasing.
 
 ## Remaining completion gates
 
-This entry is in_progress. Late reconfiguration of authored render roots, wrapped text and
+This entry is in_progress. Independent text recipes on an authored render root, wrapped text and
 additional DPR cases still need end-to-end coverage. These are required remaining work, not exceptions that redefine parity.
 The full 64-component/387-export registry, App migration and retirement of the old dependency
 remain unfinished.
