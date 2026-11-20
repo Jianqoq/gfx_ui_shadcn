@@ -412,7 +412,7 @@ pub struct Case {
     readout: State<String>,
 }
 impl Case {
-    pub fn configure(&mut self, c: &mut BuildContext, t: &Theme) -> anyhow::Result<()> {
+    pub fn configure_surface(&mut self, c: &mut BuildContext, t: &Theme) -> anyhow::Result<()> {
         self.root
             .width(px(900.))
             .height(px(900.))
@@ -426,9 +426,11 @@ impl Case {
         self.root
             .automation_id("attachment-case")
             .semantic_value(&self.readout);
-        if let Some(direction) = super::group_focus_capture::direction() {
-            return super::group_focus_capture::configure(&self.root, t, direction);
-        }
+        Ok(())
+    }
+
+    pub fn configure(&mut self, c: &mut BuildContext, t: &Theme) -> anyhow::Result<()> {
+        self.configure_surface(c, t)?;
         for row in ["horizontal", "vertical", "extras"] {
             let (t, f) = (t.clone(), self.fixture.clone());
             self.root
