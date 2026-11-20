@@ -252,9 +252,25 @@ semantics stay stable. The browser check verifies the same retry transition on t
 original HTML image. Library tests also cover invalid decoded sources and subscription
 retirement, and the source installer verifies the copied component's update path.
 
-The native marker currently uses its own outline. The browser flows wrapped text back
-under its marker, while native text stays beside it. The marker glyph and wrapped fallback
-layout remain open fidelity gates.
+A failed request paints Chromium's licensed fallback artwork in a 16 × 16 logical
+pixel slot. Chromium's 1x resource is selected below 200% scale, and its 2x resource
+is selected at or above 200%. The renderer shares one decoded brush per resource on
+each UI thread. This replaces the previous theme-colored outline with the artwork used
+by the supported browser reference. The two resources and the notice also accompany
+source-installed Attachment. See [asset provenance](#chromium-fallback-artwork).
+
+The browser flows wrapped text back under its marker. Native text still occupies a
+column beside it while the shared inline-start exclusion is being validated.
+
+### Chromium fallback artwork
+
+The raw RGBA assets are lossless decodes of Chromium 156.0.8078.82's
+`third_party/blink/public/resources/default_100_percent/blink/broken_image.png`
+(14 × 16) and the corresponding `default_200_percent` asset (28 × 32).
+The visible box is 16 × 16 in the browser at either resolution. Reference screenshots
+at 100%, 125%, 150%, and 200% matched the corresponding source image drawn into
+that box exactly before the native port. The [BSD notice](../assets/BSD-Chromium-Broken-Image.txt)
+accompanies both resources.
 
 ### Caller-supplied SVG children
 

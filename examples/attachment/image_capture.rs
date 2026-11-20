@@ -91,6 +91,20 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
                     image.rgba8()[lower_half..] == empty.rgba8()[lower_half..],
                     "Failure left old image paint below the fallback"
                 );
+                // The browser's fallback marker contains colored artwork. A theme-colored
+                // outline can pass visibility checks while completely missing those pixels.
+                let marker_size = image.width() * 16 / region.2;
+                let marker_colors = (0..marker_size)
+                    .flat_map(|y| (0..marker_size).map(move |x| (x, y)))
+                    .filter(|&(x, y)| {
+                        let [r, g, b, _] = pixel(&image, x, y);
+                        r.abs_diff(g).max(g.abs_diff(b)).max(b.abs_diff(r)) > 48
+                    })
+                    .count();
+                anyhow::ensure!(
+                    marker_colors >= 12,
+                    "Failed image marker lost its colored artwork ({marker_colors} pixels)"
+                );
                 for (name, x, y) in [("marker", 0..16, 0..16), ("alt text", 16..76, 0..42)] {
                     let changes = y
                         .flat_map(|y| x.clone().map(move |x| (x, y)))

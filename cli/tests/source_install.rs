@@ -177,6 +177,16 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
             .map(|c| c.name.as_str()),
     );
     success(installed(root, &arguments));
+    for asset in [
+        "BSD-Chromium-Broken-Image.txt",
+        "chromium-broken-image-100.rgba",
+        "chromium-broken-image-200.rgba",
+    ] {
+        assert!(
+            app.join("src/widgets/assets").join(asset).is_file(),
+            "missing {asset}"
+        );
+    }
     let repeated = success(installed(root, &arguments));
     assert!(!repeated.lines().any(|line| line.starts_with("write ")));
     assert_eq!(

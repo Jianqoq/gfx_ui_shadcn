@@ -1,10 +1,12 @@
 //! Native replaced-image presentation with the direct-child Attachment media recipe.
+mod marker;
+
 use super::context::{Kind, Part};
 use crate::{bindings::Bindings, image_cover::centered_cover};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, Text},
+    elements::{Rect, Text},
     layout::StyleExt,
     lib::{peniko::kurbo::Affine, taffy::Dimension},
     macros::component,
@@ -13,6 +15,7 @@ use gfx_ui::{
     utils::brush::ImageBrush,
     var::{State, StateCell},
 };
+use marker::FailureMarker;
 use std::{cell::RefCell, rc::Rc};
 
 /// Reactive input supplied by the application's image loader.
@@ -31,8 +34,6 @@ struct Input {
     observed: Option<u64>,
 }
 
-const FAILED_ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 2.5h12v11H2zM2 10.5l3-3 2.5 2.5 2-2 4.5 4.5M10.5 5h1.5"/></svg>"#;
-
 /// A native image, composed directly in AttachmentMedia for a square centered crop.
 /// When used elsewhere, the image respects its natural size and aspect ratio.
 #[component(hierarchy:root {picture fault alt_text},initialize:initialize,prepare:prepare)]
@@ -44,11 +45,9 @@ pub struct AttachmentImage {
     #[view_transform]
     picture: Rect,
     #[child]
-    fault: Svg,
+    fault: FailureMarker,
     #[child]
     alt_text: Text,
-    #[default(false)]
-    fault_initialized: bool,
     #[default(None)]
     part: Option<Part>,
     #[default(StateCell::new((0., 0.)))]
@@ -77,10 +76,6 @@ impl AttachmentImage {
             .inset_top(px(0.))
             .exclude_from_semantics();
         self.picture.visible(false);
-        self.fault.width(px(16.)).height(px(16.)).flex_shrink(0.);
-        self.fault.semantics_handle().set_excluded(true);
-        self.fault.inherit_current_color(ctx)?;
-        self.fault.visible(false);
         self.alt_text
             .min_width(px(0.))
             .flex_shrink(1.)
@@ -148,7 +143,8 @@ impl AttachmentImage {
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.as_ref().unwrap().prepare(ctx)?;
-        self.refresh()
+        self.refresh();
+        Ok(())
     }
 
     /// Install a ready source whose pixels are shared with native paint.
@@ -191,7 +187,8 @@ impl AttachmentImage {
                 input.replace(None);
             }
         });
-        self.refresh()
+        self.refresh();
+        Ok(())
     }
 
     fn apply_alt(&mut self, alt: Option<&str>) {
@@ -206,28 +203,27 @@ impl AttachmentImage {
         self.alt_text.text(alt.unwrap_or_default().to_owned());
     }
 
-    fn refresh(&mut self) -> gfx_ui::errors::Result<()> {
+    fn refresh(&mut self) {
         let publication = {
             let mut bound = self.input.borrow_mut();
             let Some(input) = bound.as_mut() else {
-                return Ok(());
+                return;
             };
             let revision = input.state.revision();
             if input.observed == Some(revision) {
-                return Ok(());
+                return;
             }
             input.observed = Some(revision);
             input.state.get_ref().clone()
         };
         match publication {
-            AttachmentImageSource::Loading => self.show_fault(false)?,
+            AttachmentImageSource::Loading => self.show_fault(false),
             AttachmentImageSource::Ready(image) => match image.dimensions() {
                 Ok(size) => self.install(&image, size),
-                Err(_) => self.show_fault(true)?,
+                Err(_) => self.show_fault(true),
             },
-            AttachmentImageSource::Failed => self.show_fault(true)?,
+            AttachmentImageSource::Failed => self.show_fault(true),
         }
-        Ok(())
     }
 
     fn install(&mut self, image: &ImageBrush, size: (u32, u32)) {
@@ -241,19 +237,14 @@ impl AttachmentImage {
         self.alt_text.visible(false);
     }
 
-    fn show_fault(&mut self, failed: bool) -> gfx_ui::errors::Result<()> {
+    fn show_fault(&mut self, failed: bool) {
         if failed {
-            if !self.fault_initialized {
-                self.fault.data(FAILED_ICON)?;
-                self.fault_initialized = true;
-            }
             self.picture.visible(false);
             self.picture.color(Brush::Solid(Color::TRANSPARENT));
             self.decoded_size.set_if_changed(None);
         }
         self.fault.visible(failed);
         self.alt_text.visible(failed);
-        Ok(())
     }
 }
 
