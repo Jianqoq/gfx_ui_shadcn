@@ -86,6 +86,7 @@ fn the_virtual_reference_is_root_owned_and_controlled_open_keeps_the_latest_poin
         let state = ContextMenuState::controlled(open.clone());
         let position = StateCell::new(ContextMenuProps::default().position);
         let measured = MeasuredPlacement::default();
+        let offsets = gfx_ui_shadcn::gfx_ui::var::State::new(PositionOffsets::default());
         scene
             .menu
             .configure(
@@ -94,6 +95,7 @@ fn the_virtual_reference_is_root_owned_and_controlled_open_keeps_the_latest_poin
                 &state,
                 ContextMenuProps {
                     position_source: Some(&position),
+                    offsets: Some(&offsets),
                     ..Default::default()
                 },
                 Default::default(),
@@ -119,6 +121,20 @@ fn the_virtual_reference_is_root_owned_and_controlled_open_keeps_the_latest_poin
         assert_eq!(menu.role, SemanticRole::Menu);
         assert_eq!(position_at(&measured), (142.0, 87.0));
         let id = menu.id;
+        offsets.set(PositionOffsets::default().with_side(|geometry| {
+            assert_eq!(
+                geometry.anchor,
+                OffsetSize {
+                    width: 0.0,
+                    height: 0.0
+                }
+            );
+            12.0
+        }));
+        let moved = frames::idle(scene.as_mut(), ctx, (640.0, 420.0)).unwrap();
+        assert_eq!(position_at(&measured), (154.0, 87.0));
+        assert_eq!(moved.unique_node_by_automation_id("menu").unwrap().id, id);
+        offsets.set(PositionOffsets::default());
         let mut other = ContextMenu::build(ctx).unwrap();
         other
             .configure(

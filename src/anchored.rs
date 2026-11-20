@@ -5,7 +5,7 @@ mod tests;
 use crate::direction::Direction;
 #[cfg(test)]
 pub(crate) use placement::resolve_arrow;
-pub(crate) use placement::{Collision, ResolveInput, resolve_dropdown};
+pub(crate) use placement::{Collision, FlipTrace, ResolveInput, resolve_dropdown};
 use std::rc::Rc;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct AnchorRect {
@@ -212,4 +212,5 @@ pub(crate) struct ArrowGeometry {
 pub(crate) struct ArrowPlacement {
     pub placement: Placement,
     pub offset: f64,
+    pub available_height: f64,
 }

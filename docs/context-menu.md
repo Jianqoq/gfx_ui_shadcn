@@ -59,3 +59,9 @@ right-button drag selection, other platforms and frame-by-frame motion still nee
 work. The browser can emit a stale cancel-open callback after Escape. The comparison omits
 that callback when the menu has already closed.
 [Native and browser evidence](context-menu-native.json)
+
+## Calculated positioning
+
+`ContextMenuProps::offsets` uses the shared [calculated menu positioning](dropdown-menu.md#calculated-positioning).
+The cursor is a virtual anchor with width and height zero. Its cursor-specific collision
+policy still controls which alignment and scroll height can fit.

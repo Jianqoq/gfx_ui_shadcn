@@ -18,7 +18,8 @@ pub use crate::dropdown_menu::{
     DropdownMenuShortcut as ContextMenuShortcut, DropdownMenuState as ContextMenuSubState,
     DropdownMenuStatus as ContextMenuStatus, DropdownMenuSubContent as ContextMenuSubContent,
     DropdownMenuSubTrigger as ContextMenuSubTrigger,
-    DropdownMenuSubTriggerOptions as ContextMenuSubTriggerOptions, Placement, Position, Side,
+    DropdownMenuSubTriggerOptions as ContextMenuSubTriggerOptions, OffsetContext, OffsetSize,
+    Placement, Position, PositionOffsets, Side,
 };
 pub use trigger::{ContextMenuTrigger, ContextMenuTriggerProps};
 
@@ -31,7 +32,7 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     layout::StyleExt,
     macros::component,
-    var::StateCell,
+    var::{State, StateCell},
 };
 
 #[derive(Clone, Default)]
@@ -58,6 +59,7 @@ impl ContextMenuState {
 pub struct ContextMenuProps<'a> {
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<PositionOffsets>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<Direction>>,
     pub loop_focus: bool,
@@ -74,6 +76,7 @@ impl Default for ContextMenuProps<'_> {
                 align_offset: 4.0,
             },
             position_source: None,
+            offsets: None,
             viewport: None,
             layout_direction: None,
             loop_focus: true,
@@ -87,6 +90,7 @@ impl<'a> From<ContextMenuProps<'a>> for DropdownMenuProps<'a> {
         Self {
             position: props.position,
             position_source: props.position_source,
+            offsets: props.offsets,
             viewport: props.viewport,
             layout_direction: props.layout_direction,
             loop_focus: props.loop_focus,

@@ -7,7 +7,9 @@ mod row;
 mod surface;
 mod trigger;
 
-pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
+pub use crate::anchored::{
+    Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
+};
 pub use crate::dialog::{
     DialogActionEvents as DropdownMenuTriggerEvents, DialogButton as DropdownMenuButton,
     DialogButtonProps as DropdownMenuButtonProps, DialogChangeEvent as DropdownMenuChangeEvent,

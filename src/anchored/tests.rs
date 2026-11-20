@@ -427,3 +427,114 @@ fn optional_offsets_override_only_their_axis_and_reject_nonfinite_values() {
     let invalid = PositionOffsets::default().with_align(|_| f64::NAN);
     assert_eq!(solve(Some(&invalid)), Err(GeometryError::InvalidInput));
 }
+
+#[test]
+fn measured_menu_offsets_match_browser_flips_and_available_height() {
+    let profiles: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/menu-offsets-browser.json"
+    ))
+    .unwrap();
+    for profile in profiles {
+        let kind = profile["kind"].as_str().unwrap();
+        let (side_requested, collision) = match kind {
+            "context" => (Side::Right, Collision::ContextMenu),
+            "submenu" => (Side::Right, Collision::Popup),
+            _ => (Side::Bottom, Collision::Dropdown),
+        };
+        let direction = if profile["dir"] == "rtl" {
+            Direction::Rtl
+        } else {
+            Direction::Ltr
+        };
+        let mut cap = f64::INFINITY;
+        for phase in profile["phases"].as_array().unwrap() {
+            let index = phase["phase"].as_f64().unwrap();
+            let field = |name: &str, i: usize| phase[name][i].as_f64().unwrap();
+            let width = field("popup", 2);
+            let natural_height = field("body", 3) + 8.0;
+            let mut height = natural_height.min(cap);
+            let anchor = AnchorRect {
+                x: field("anchor", 0),
+                y: field("anchor", 1),
+                width: field("anchor", 2),
+                height: field("anchor", 3),
+            };
+            let offsets = PositionOffsets::default()
+                .with_side(move |context| {
+                    let base = match context.side {
+                        Side::Top => 4.0,
+                        Side::Bottom => 7.0,
+                        Side::Left | Side::InlineStart => 9.0,
+                        _ => 5.0,
+                    };
+                    base + context.positioner.height / 8.0 + index
+                })
+                .with_align(|context| {
+                    context.positioner.width / 16.0
+                        + if context.align == Align::End {
+                            2.0
+                        } else {
+                            4.0
+                        }
+                });
+            let mut flip = FlipTrace::default();
+            let result = (0..64)
+                .find_map(|_| {
+                    let result = ResolveInput {
+                        anchor,
+                        size: (width, height),
+                        viewport: (328.0, 234.0),
+                        position: Position {
+                            side: side_requested,
+                            align: Align::Start,
+                            ..Default::default()
+                        },
+                        direction,
+                        flow: direction,
+                        arrow: ArrowGeometry {
+                            size: (0.0, 0.0),
+                            client: (width.round(), height.round()),
+                        },
+                        collision,
+                        offsets: Some(&offsets),
+                    }
+                    .resolve_with_flip(&mut flip)
+                    .unwrap();
+                    cap = result.available_height;
+                    // The tracked values are authored CSS boxes with 1/64px layout units.
+                    let next = (natural_height.min(cap) * 64.0).floor() / 64.0;
+                    let settled = height == next;
+                    height = next;
+                    settled.then_some(result)
+                })
+                .unwrap_or_else(|| {
+                    panic!("{kind} {direction:?} phase {index}: menu did not settle")
+                });
+            let label = (kind, direction, index);
+            assert_eq!(
+                result.placement.side,
+                side(phase["side"].as_str().unwrap()),
+                "{label:?}"
+            );
+            assert_eq!(
+                result.placement.align,
+                align(phase["align"].as_str().unwrap()),
+                "{label:?}"
+            );
+            assert_eq!(
+                (
+                    (result.placement.x + 0.5).floor(),
+                    (result.placement.y + 0.5).floor()
+                ),
+                (field("popup", 0), field("popup", 1)),
+                "{label:?}"
+            );
+            let expected_height = phase["availableHeight"].as_f64().unwrap();
+            assert!(
+                (result.available_height - expected_height).abs() < 0.025,
+                "{label:?}: {} != {expected_height}",
+                result.available_height
+            );
+        }
+    }
+}

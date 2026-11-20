@@ -204,3 +204,131 @@ fn canceled_open_never_constructs_and_foreign_triggers_cannot_attach() {
         });
     });
 }
+
+#[test]
+fn tall_menu_offsets_measure_the_capped_popup_and_preserve_the_body_on_resize() {
+    use gfx_ui_shadcn::{
+        direction::Direction,
+        gfx_ui::{layout::StyleExt, lib::taffy::Dimension, prelude::*},
+    };
+
+    let profiles: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!("fixtures/menu-offsets-browser.json")).unwrap();
+    for profile in profiles
+        .iter()
+        .filter(|profile| profile["kind"] == "dropdown")
+    {
+        with_build_context(|ctx| {
+            let mut scene = Scene::build(ctx).unwrap();
+            let theme = Theme::default();
+            theme.motion.set(MotionPolicy::Instant);
+            scene.root.width(px(328.0)).height(px(234.0));
+            let state = DropdownMenuState::new(true);
+            let flow = StateCell::new(if profile["dir"] == "rtl" {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            });
+            let height = StateCell::new(Dimension::length(48.0));
+            let offsets = State::new(PositionOffsets::default());
+            let publish_offsets = |phase: f64| {
+                offsets.set(
+                    PositionOffsets::default()
+                        .with_side(move |context| {
+                            let base = if context.side == Side::Top { 4.0 } else { 7.0 };
+                            base + context.positioner.height / 8.0 + phase
+                        })
+                        .with_align(|context| {
+                            context.positioner.width / 16.0
+                                + if context.align == Align::End {
+                                    2.0
+                                } else {
+                                    4.0
+                                }
+                        }),
+                );
+            };
+            publish_offsets(0.0);
+            let builds = Rc::new(Cell::new(0));
+            let mounted = Rc::new(std::cell::RefCell::new(None));
+            let (authored_height, body_builds, output) =
+                (height.clone(), builds.clone(), mounted.clone());
+            scene
+                .menu
+                .configure::<Rect, _>(
+                    ctx,
+                    &theme,
+                    &state,
+                    DropdownMenuProps {
+                        offsets: Some(&offsets),
+                        layout_direction: Some(&flow),
+                        ..Default::default()
+                    },
+                    Default::default(),
+                    move |popup, _, _| {
+                        body_builds.set(body_builds.get() + 1);
+                        output.replace(Some((popup.popup_id(), popup.placement())));
+                        popup
+                            .surface_mut()
+                            .width(px(144.0))
+                            .automation_id("offset-menu");
+                        popup.body_mut().height(&authored_height);
+                        Ok(())
+                    },
+                )
+                .unwrap();
+            scene
+                .trigger
+                .configure(
+                    ctx,
+                    &theme,
+                    &scene.menu.context(),
+                    ButtonProps {
+                        label: "Actions",
+                        ..Default::default()
+                    },
+                    Default::default(),
+                )
+                .unwrap();
+            scene
+                .trigger
+                .position(absolute())
+                .inset_left(px(136.0))
+                .inset_top(px(170.0))
+                .width(px(144.0))
+                .height(px(28.0));
+
+            let mut popup = None;
+            for (i, expected) in profile["phases"].as_array().unwrap().iter().enumerate() {
+                gfx_ui_shadcn::gfx_ui::var::batch(|| {
+                    height.set(Dimension::length([48.0, 250.0, 30.0][i]));
+                    publish_offsets(i as f64);
+                });
+                let snapshot = frames::idle(scene.as_mut(), ctx, (328.0, 234.0)).unwrap();
+                let id = snapshot
+                    .unique_node_by_automation_id("offset-menu")
+                    .unwrap()
+                    .id;
+                assert_eq!(*popup.get_or_insert(id), id);
+                let native = mounted.borrow();
+                let (layout_id, placement) = native.as_ref().unwrap();
+                let p = placement.get_val().unwrap();
+                let measured = ctx.tree.layout(*layout_id).unwrap().size;
+                let field = |i| expected["popup"][i].as_f64().unwrap();
+                assert_eq!(p.side, Side::Top);
+                assert_eq!(
+                    ((p.x + 0.5).floor(), (p.y + 0.5).floor()),
+                    (field(0_usize), field(1_usize))
+                );
+                assert!(
+                    (f64::from(measured.height) - field(3_usize)).abs() < 0.035,
+                    "{:?} phase {i}: {} != {}",
+                    profile["dir"],
+                    measured.height,
+                    field(3_usize)
+                );
+                assert_eq!(builds.get(), 1);
+            }
+        });
+    }
+}

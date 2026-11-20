@@ -59,3 +59,10 @@ Level 2](https://drafts.csswg.org/filter-effects-2/#BackdropFilterProperty)
 Window-edge sampling, inverted palette variants, touch, non-Windows behavior, scrollbar
 visuals and motion-frame fidelity still need parity work. [Native and browser
 evidence](menubar-native.json)
+
+## Calculated positioning
+
+Pass a `State<PositionOffsets>` as `MenubarMenuProps::menu.offsets` to calculate offsets
+from the actual menu and trigger size. See [calculated menu positioning](dropdown-menu.md#calculated-positioning)
+for the shared scroll height behavior. Submenus use the same callbacks on their own
+`DropdownMenuProps`.

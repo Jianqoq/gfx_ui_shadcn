@@ -17,7 +17,8 @@ pub use crate::dropdown_menu::{
     DropdownMenuStatus as MenubarStatus, DropdownMenuSub as MenubarSub,
     DropdownMenuSubContent as MenubarSubContent, DropdownMenuSubTrigger as MenubarSubTrigger,
     DropdownMenuSubTriggerOptions as MenubarSubTriggerOptions,
-    DropdownMenuTriggerEvents as MenubarTriggerEvents, Placement, Position, Side,
+    DropdownMenuTriggerEvents as MenubarTriggerEvents, OffsetContext, OffsetSize, Placement,
+    Position, PositionOffsets, Side,
     bar::{MenubarContext, MenubarState},
 };
 pub use crate::separator::Orientation;

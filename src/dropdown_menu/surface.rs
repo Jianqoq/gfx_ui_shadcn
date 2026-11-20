@@ -1,6 +1,6 @@
 use super::{
-    AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, Side,
-    model::MenuRecipe,
+    AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, PositionOffsets,
+    Side, model::MenuRecipe,
 };
 use crate::{
     anchored::Collision,
@@ -28,7 +28,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     semantics::{SemanticOrientation, SemanticRole},
     text::TextStyle,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::{cell::Cell, rc::Rc};
 
@@ -39,13 +39,15 @@ pub(crate) struct SurfaceConfig {
     pub(super) recipe: MenuRecipe,
     pub translucent: Option<StateCell<bool>>,
     pub position: StateCell<Position>,
+    pub offsets: State<PositionOffsets>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<Direction>,
 }
 impl SurfaceConfig {
     fn collision(&self) -> Collision {
         match (self.recipe, self.nested) {
-            (MenuRecipe::Context | MenuRecipe::Menubar, true) => Collision::Popup,
+            // Every official SubmenuRoot uses the popup fallback axis, including DropdownMenuSub.
+            (_, true) => Collision::Popup,
             (MenuRecipe::Context, false) => Collision::ContextMenu,
             _ => Collision::Dropdown,
         }
@@ -158,6 +160,7 @@ pub struct DropdownMenuContent<C: Widget + StyleExt + 'static = DynChildren> {
     boundary: crate::portal_boundary::Boundary,
     scroll: Rc<Scroll>,
     max_height: StateCell<LengthPercentageAuto>,
+    available_height: StateCell<Option<f32>>,
     fit: Option<Fit>,
     last_focused: Option<ElementId>,
     config: Option<SurfaceConfig>,
@@ -171,7 +174,8 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         let mut inner = Surface::<C>::build(ctx)?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
-        let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+        let mut layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+        let available_height = layout.track_available_height();
         let scroll = Rc::new(Scroll::default());
         let max_height = StateCell::new(LengthPercentageAuto::auto());
         inner
@@ -232,6 +236,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             boundary,
             scroll,
             max_height,
+            available_height,
             fit: None,
             last_focused: None,
             config: None,
@@ -266,7 +271,21 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         let natural = self.inner.body.get_base().get_size();
         let height = self.inner.viewport.get_base().get_size().1;
         let build = ctx.build_context();
-        if let Some(anchor) = self.anchor.as_ref().and_then(StateCell::get_val) {
+        let has_callbacks = !config.offsets.get_ref().is_empty();
+        if has_callbacks {
+            // Read the dimensions from the same measured placement that evaluated the
+            // author callbacks. A second solve from natural height would supply a size
+            // the positioner never published once the scrollport had been capped.
+            self.fit = None;
+            if let Some(available) = self.available_height.get_val() {
+                let cap = LengthPercentageAuto::length(available);
+                if self.max_height.get_val() != cap {
+                    self.layout.continue_after_sizing();
+                    self.max_height.set(cap);
+                    changed = true;
+                }
+            }
+        } else if let Some(anchor) = self.anchor.as_ref().and_then(StateCell::get_val) {
             let fit = Fit {
                 anchor,
                 viewport: config
@@ -378,7 +397,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
                 anchor: sources.anchor,
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
-                offsets: None,
+                offsets: Some(&config.offsets),
                 progress: Some(sources.progress),
                 viewport: None,
                 layout_direction: Some(&config.layout_direction),
@@ -577,8 +596,29 @@ mod tests {
             flow: Direction::Ltr,
             collision: Collision::Popup,
         };
-        // Neither side fits horizontally. A context submenu can fall below the row.
-        assert_eq!(fit.height().unwrap(), 183.0);
+        // Neither side fits horizontally. An official submenu can fall below the row.
+        gfx_ui::testing::with_build_context(|ctx| {
+            let menu = crate::dropdown_menu::DropdownMenu::build(ctx).unwrap();
+            let nested = SurfaceConfig {
+                menu: menu.context(),
+                nested: true,
+                recipe: MenuRecipe::Dropdown,
+                translucent: None,
+                position: StateCell::new(fit.position),
+                offsets: State::new(PositionOffsets::default()),
+                viewport: StateCell::new(None),
+                layout_direction: StateCell::new(Direction::Ltr),
+            };
+            assert_eq!(
+                Fit {
+                    collision: nested.collision(),
+                    ..fit
+                }
+                .height()
+                .unwrap(),
+                183.0
+            );
+        });
         assert_eq!(
             Fit {
                 collision: Collision::Dropdown,

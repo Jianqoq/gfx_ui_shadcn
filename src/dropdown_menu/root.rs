@@ -1,6 +1,6 @@
 use super::{
     Align, DropdownMenuContent, DropdownMenuContext, DropdownMenuEvents, DropdownMenuFocus,
-    DropdownMenuState, DropdownMenuSubContent, Position, Side,
+    DropdownMenuState, DropdownMenuSubContent, Position, PositionOffsets, Side,
     bar::MenubarContext,
     model::{Behavior, EntryFocus, MenuRecipe, Model},
     surface::SurfaceConfig,
@@ -20,7 +20,7 @@ use gfx_ui::{
     interaction::component_event::ActivationSource,
     layout::StyleExt,
     macros::component,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::rc::Rc;
 
@@ -28,6 +28,7 @@ use std::rc::Rc;
 pub struct DropdownMenuProps<'a> {
     pub position: Position,
     pub position_source: Option<&'a StateCell<Position>>,
+    pub offsets: Option<&'a State<PositionOffsets>>,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<Direction>>,
     pub loop_focus: bool,
@@ -42,6 +43,7 @@ impl Default for DropdownMenuProps<'_> {
                 ..Position::default()
             },
             position_source: None,
+            offsets: None,
             viewport: None,
             layout_direction: None,
             loop_focus: true,
@@ -258,7 +260,7 @@ impl DropdownMenu {
             ctx,
             props.position,
             props.position_source,
-            None,
+            props.offsets,
             props.viewport,
             props.layout_direction,
         )?;
@@ -364,6 +366,7 @@ impl DropdownMenu {
                     recipe,
                     translucent: translucent.clone(),
                     position: inputs.position.clone(),
+                    offsets: inputs.offsets.as_state().clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
                 },

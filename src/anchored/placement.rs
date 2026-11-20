@@ -5,10 +5,26 @@ struct Candidate {
     side: Side,
     align: Align,
 }
-struct Evaluated {
-    candidate: Candidate,
-    position: Position,
-    overflow: [f64; 3],
+/// A single positioning pass can restart after the scrollport changes the popup size.
+/// Floating UI retains its selected candidate and earlier overflow readings across that reset.
+#[derive(Default)]
+pub(crate) struct FlipTrace {
+    candidate: Option<Candidate>,
+    index: usize,
+    overflows: Vec<(Candidate, [f64; 3])>,
+}
+
+impl FlipTrace {
+    fn with_current(
+        &self,
+        candidate: Candidate,
+        overflow: [f64; 3],
+    ) -> impl Iterator<Item = (Candidate, [f64; 3])> + '_ {
+        self.overflows
+            .iter()
+            .copied()
+            .chain([(candidate, overflow)])
+    }
 }
 
 fn clamp(min: f64, value: f64, max: f64) -> f64 {
@@ -246,11 +262,15 @@ impl Collision {
 }
 impl ResolveInput<'_> {
     pub fn resolve(self) -> Result<ArrowPlacement, GeometryError> {
-        resolve(self)
+        self.resolve_with_flip(&mut FlipTrace::default())
+    }
+
+    pub fn resolve_with_flip(self, flip: &mut FlipTrace) -> Result<ArrowPlacement, GeometryError> {
+        resolve(self, flip)
     }
 }
 
-fn resolve(input: ResolveInput<'_>) -> Result<ArrowPlacement, GeometryError> {
+fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlacement, GeometryError> {
     let ResolveInput {
         anchor: a,
         size: s,
@@ -383,9 +403,9 @@ fn resolve(input: ResolveInput<'_>) -> Result<ArrowPlacement, GeometryError> {
     };
     let flip_pad = pad.map(|n| n + 1.0);
     let before = p.align == Align::Center;
-    let mut tested = Vec::with_capacity(8);
-    let mut winner = 0;
-    for (index, &candidate) in candidates.iter().enumerate() {
+    let mut candidate = flip.candidate.unwrap_or(initial);
+    let mut resets = 0;
+    let (selected, p, raw) = loop {
         let position = if let Some(offsets) = offsets {
             offsets.resolve(
                 p,
@@ -413,55 +433,43 @@ fn resolve(input: ResolveInput<'_>) -> Result<ArrowPlacement, GeometryError> {
         if !point.0.is_finite() || !point.1.is_finite() || over.iter().any(|n| !n.is_finite()) {
             return Err(GeometryError::Overflow);
         }
-        tested.push(Evaluated {
-            candidate,
-            position,
-            overflow: over,
-        });
-        if over.iter().all(|n| *n <= 0.0) {
-            winner = index;
-            break;
+        if over.iter().all(|n| *n <= 0.0) || resets == 50 {
+            break (candidate, position, raw);
         }
-        let next = candidates.get(index + 1);
-        let can_advance = next.is_some_and(|next| {
-            next.side.vertical() == initial.side.vertical()
-                || tested.iter().all(|test| {
-                    test.candidate.side.vertical() != initial.side.vertical()
-                        || test.overflow[0] > 0.0
-                })
-        });
-        if can_advance {
+        let considered = || flip.with_current(candidate, over);
+        if let Some(&next) = candidates.get(flip.index + 1)
+            && (next.side.vertical() == initial.side.vertical()
+                || considered()
+                    .all(|(c, o)| c.side.vertical() != initial.side.vertical() || o[0] > 0.0))
+        {
+            flip.overflows.push((candidate, over));
+            flip.index += 1;
+            candidate = next;
+            resets += 1;
             continue;
         }
-        let fitting = tested
-            .iter()
-            .enumerate()
-            .filter(|(_, test)| test.overflow[0] <= 0.0)
-            .min_by(|(_, a), (_, b)| a.overflow[1].total_cmp(&b.overflow[1]));
-        winner = if let Some((index, _)) = fitting {
-            index
-        } else {
-            tested
-                .iter()
-                .enumerate()
-                .filter(|(_, test)| {
-                    let vertical = test.candidate.side.vertical();
-                    vertical == initial.side.vertical() || vertical
-                })
-                .min_by(|(_, a), (_, b)| {
-                    let sum = |o: &[f64; 3]| o.iter().filter(|n| **n > 0.0).sum::<f64>();
-                    sum(&a.overflow).total_cmp(&sum(&b.overflow))
-                })
-                .map_or(0, |(index, _)| index)
-        };
-        break;
-    }
-    let Evaluated {
-        candidate: selected,
-        position: p,
-        ..
-    } = tested[winner];
-    let raw = coordinates(a, s, selected, p, rtl);
+        let winner = considered()
+            .filter(|(_, o)| o[0] <= 0.0)
+            .min_by(|(_, a), (_, b)| a[1].total_cmp(&b[1]))
+            .or_else(|| {
+                considered()
+                    .filter(|(test, _)| {
+                        let vertical = test.side.vertical();
+                        vertical == initial.side.vertical() || vertical
+                    })
+                    .min_by(|(_, a), (_, b)| {
+                        let sum = |o: &[f64; 3]| o.iter().filter(|n| **n > 0.0).sum::<f64>();
+                        sum(a).total_cmp(&sum(b))
+                    })
+            })
+            .map_or(initial, |(candidate, _)| candidate);
+        if winner == candidate {
+            break (candidate, position, raw);
+        }
+        candidate = winner;
+        resets += 1;
+    };
+    flip.candidate = Some(selected);
     let (mut x, mut y) = fit(selected, p, raw);
     // Client boxes can be integer CSS pixels while the measured floating rect stays fractional.
     let vertical = selected.side.vertical();
@@ -524,8 +532,21 @@ fn resolve(input: ResolveInput<'_>) -> Result<ArrowPlacement, GeometryError> {
     if ![x, y, origin.0, origin.1].iter().all(|n| n.is_finite()) {
         return Err(GeometryError::Overflow);
     }
+    // Floating UI size() uses the unrounded, fitted rectangle. Horizontal placement
+    // shifts on Y, and a cursor menu shifts on both axes, so their full clip height is available.
+    let clipping_height = v.1 - pad[0] - pad[2];
+    let available_height = if context_menu {
+        clipping_height
+    } else {
+        match selected.side {
+            Side::Top => clipping_height.min(y + s.1 - pad[0]),
+            Side::Bottom => clipping_height.min(v.1 - pad[2] - y),
+            _ => clipping_height,
+        }
+    };
     Ok(ArrowPlacement {
         offset: arrow,
+        available_height: available_height.max(0.0),
         placement: Placement {
             x,
             y,

@@ -4,11 +4,11 @@ pub(crate) use inputs::AnchoredInputs;
 
 use crate::{
     anchored::{
-        AnchorRect, ArrowGeometry, Collision, Placement, Position, PositionOffsets, ResolveInput,
-        Side,
+        AnchorRect, ArrowGeometry, Collision, FlipTrace, Placement, Position, PositionOffsets,
+        ResolveInput, Side,
     },
     bindings::Bindings,
-    direction::{DirectionReading, use_direction},
+    direction::{Direction, DirectionReading, use_direction},
     owner::Owner,
 };
 use gfx_ui::{
@@ -18,6 +18,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     var::{State, StateCell},
 };
+use std::{cell::Cell, rc::Rc};
 #[derive(Clone, Copy)]
 pub struct AnchoredContentProps<'a> {
     pub anchor: &'a StateCell<Option<AnchorRect>>,
@@ -43,6 +44,21 @@ impl<'a> AnchoredContentProps<'a> {
     }
 }
 
+struct MenuSizing {
+    available_height: StateCell<Option<f32>>,
+    resume: Cell<bool>,
+}
+
+#[derive(PartialEq)]
+struct SizingInputs {
+    anchor: AnchorRect,
+    viewport: (f64, f64),
+    position: Position,
+    direction: Direction,
+    flow: Direction,
+    offset_revision: u64,
+}
+
 pub(crate) struct AnchoredLayout {
     collision: Collision,
     pub bindings: Bindings,
@@ -55,6 +71,7 @@ pub(crate) struct AnchoredLayout {
     matrix: StateCell<Affine>,
     scale: StateCell<f32>,
     pub arrow: StateCell<Option<f64>>,
+    sizing: Option<Rc<MenuSizing>>,
     pub bounds: StateCell<Option<AnchorRect>>,
 }
 impl AnchoredLayout {
@@ -81,12 +98,31 @@ impl AnchoredLayout {
             matrix: StateCell::new(Affine::IDENTITY),
             scale: StateCell::new(ctx.scale_factor()),
             arrow: StateCell::new(None),
+            sizing: None,
             bounds: StateCell::new(None),
         })
     }
     pub fn set_collision(&mut self, collision: Collision) {
         self.collision = collision;
     }
+    pub fn track_available_height(&mut self) -> StateCell<Option<f32>> {
+        self.sizing
+            .get_or_insert_with(|| {
+                Rc::new(MenuSizing {
+                    available_height: StateCell::new(None),
+                    resume: Cell::new(false),
+                })
+            })
+            .available_height
+            .clone()
+    }
+
+    pub fn continue_after_sizing(&self) {
+        if let Some(sizing) = &self.sizing {
+            sizing.resume.set(true);
+        }
+    }
+
     pub fn size(&self) -> StateCell<Option<(f32, f32)>> {
         self.size.clone()
     }
@@ -108,7 +144,14 @@ impl AnchoredLayout {
     pub fn measure(&self, ctx: &SceneCtx, popup: &Rect) -> gfx_ui::errors::Result<bool> {
         let old = self.matrix.get_val();
         self.scale.set_if_changed(ctx.scale_factor());
-        self.size.set_if_changed(Some(popup.get_base().get_size()));
+        let measured_size = Some(popup.get_base().get_size());
+        if let Some(sizing) = &self.sizing
+            && measured_size == self.size.get_val()
+        {
+            // A cap with no effect on layout must not resume this pass on a later resize.
+            sizing.resume.set(false);
+        }
+        self.size.set_if_changed(measured_size);
         let parent = popup.get_base().get_parent_pos();
         let local = ctx.tree.layout(popup.id())?.location;
         self.origin
@@ -178,6 +221,8 @@ impl AnchoredLayout {
         let collision = self.collision;
         let offsets = props.offsets.cloned();
         let offset_dependency = offsets.as_ref().map(State::dependency);
+        let sizing = self.sizing.clone();
+        let trace = Cell::new(None::<(SizingInputs, FlipTrace)>);
         let reading = b.cell(
             [
                 a.dependency(),
@@ -191,22 +236,26 @@ impl AnchoredLayout {
             .chain(offset_dependency),
             move || {
                 let Some(anchor) = a.get_val() else {
+                    trace.set(None);
+                    if let Some(sizing) = &sizing {
+                        sizing.resume.set(false);
+                    }
                     return Ok(None);
                 };
                 let (viewport_width, viewport_height) = v.get_val();
                 // Release the state borrow before invoking application callbacks.
-                let offsets = offsets.as_ref().and_then(|source| {
+                let callbacks = offsets.as_ref().and_then(|source| {
                     let value = source.get_ref();
-                    (!value.is_empty()).then(|| value.clone())
+                    (!value.is_empty()).then(|| (source.revision(), value.clone()))
                 });
                 // Numeric positioning is already observable before layout. Callbacks need
                 // measured dimensions; a legitimate measured zero is still delivered.
                 let (width, height) = match s.get_val() {
                     Some(size) => size,
-                    None if offsets.is_some() => return Ok(None),
+                    None if callbacks.is_some() => return Ok(None),
                     None => (0.0, 0.0),
                 };
-                ResolveInput {
+                let input = ResolveInput {
                     anchor,
                     size: (width.into(), height.into()),
                     viewport: (viewport_width.into(), viewport_height.into()),
@@ -218,14 +267,38 @@ impl AnchoredLayout {
                         client: (f64::from(width).round(), f64::from(height).round()),
                     },
                     collision,
-                    offsets: offsets.as_ref(),
+                    offsets: callbacks.as_ref().map(|(_, value)| value),
+                };
+                if let (Some(sizing), Some((revision, _))) = (&sizing, callbacks.as_ref()) {
+                    let key = SizingInputs {
+                        anchor,
+                        viewport: input.viewport,
+                        position: input.position,
+                        direction: input.direction,
+                        flow: input.flow,
+                        offset_revision: *revision,
+                    };
+                    let resume = sizing.resume.replace(false);
+                    let mut flip = trace
+                        .take()
+                        .filter(|(prior, _)| resume && *prior == key)
+                        .map_or_else(FlipTrace::default, |(_, flip)| flip);
+                    let result = input.resolve_with_flip(&mut flip);
+                    if result.is_ok() {
+                        trace.set(Some((key, flip)));
+                    }
+                    return result.map(Some);
                 }
-                .resolve()
-                .map(Some)
+                trace.set(None);
+                if let Some(sizing) = &sizing {
+                    sizing.resume.set(false);
+                }
+                input.resolve().map(Some)
             },
         );
         let accepted = self.accepted.clone();
         let arrow = self.arrow.clone();
+        let sizing = self.sizing.clone();
         let reporter = ctx.error_reporter();
         b.watch(reading.as_state(), move |value| match value {
             Ok(value) => {
@@ -234,6 +307,11 @@ impl AnchoredLayout {
                 reporter.clear();
                 gfx_ui::var::batch(|| {
                     arrow.set_if_changed(value.map(|v| v.offset));
+                    if let Some(sizing) = &sizing {
+                        sizing
+                            .available_height
+                            .set_if_changed(value.map(|v| v.available_height as f32));
+                    }
                     accepted.set_if_changed(value.map(|v| v.placement));
                 });
             }

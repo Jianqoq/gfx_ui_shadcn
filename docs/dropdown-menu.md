@@ -56,3 +56,27 @@ callbacks on item activation. The native transaction emits one committed close. 
 scrollbar visuals, the non-default translucent and accent recipes, browser touch gestures,
 automatic GroupLabel association and motion-frame comparisons remain outside the measured
 surface. [Native and browser evidence](dropdown-menu-native.json)
+
+## Calculated positioning
+
+`DropdownMenuProps::offsets` takes a live `State<PositionOffsets>` for both root menus
+and submenus. A callback receives the actual positioner size and the candidate side,
+alignment and anchor dimensions. See [calculated popup offsets](popover.md#calculated-position-offsets)
+for an example.
+
+Menus with calculated offsets take their scroll height limit from the same resolved
+placement. This fixes the sizing mismatch that results from solving against the natural
+body, which can be taller than the clipped positioner presented to the callback.
+A height limit can require another measurement. The solver carries the candidate and
+overflow history across that sizing pass so the result follows Floating UI's rect reset.
+An anchor change, viewport change or replacement callback starts a new positioning pass.
+The open menu retains its current popup and authored rows.
+
+The pinned submenu positioner can fall back to the perpendicular axis when the first
+two sides do not fit. The original DropdownMenuSub used the root dropdown collision
+recipe, which disabled that fallback. All three native menu families now use the
+submenu collision policy for their nested menus.
+
+The browser fixture `reference/check-menu-offsets.mjs` compares dropdowns, submenus,
+context menus and menubars in both directions. It records short, scrollable and
+shortened menus after positioning settles.
