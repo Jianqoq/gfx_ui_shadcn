@@ -44,12 +44,17 @@ pub(super) struct Configuration<T: Clone + PartialEq + 'static> {
 struct FilterInputs {
     generation: u64,
     value: u64,
-    query: u64,
+    query: QueryRevision,
     items: Option<u64>,
     membership: u64,
     topology: u64,
     limit: u64,
     query_changed_after_open: bool,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum QueryRevision {
+    Editor(u64),
+    Closing(u64),
 }
 pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     alive: Cell<bool>,
@@ -73,6 +78,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub editor: RefCell<Option<(ElementId, Weak<crate::text_field::Editor>)>>,
     pub list: Cell<Option<ElementId>>,
     pub popup: Cell<Option<ElementId>>,
+    pub popup_present: Cell<bool>,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     pub input_inside_popup: StateCell<bool>,
     pub trigger: Cell<Option<ElementId>>,
@@ -90,6 +96,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pending_reveal: Cell<Option<ElementId>>,
     query_changed: Cell<bool>,
     query_changed_after_open: Cell<bool>,
+    close_query: State<Option<String>>,
     opening: Cell<bool>,
     pending_editor: Cell<bool>,
     last_value: Cell<Option<u64>>,
@@ -171,6 +178,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             editor: RefCell::new(None),
             list: Cell::new(None),
             popup: Cell::new(None),
+            popup_present: Cell::new(false),
             anchor: StateCell::new(None),
             input_inside_popup: StateCell::new(true),
             trigger: Cell::new(None),
@@ -188,6 +196,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             pending_reveal: Cell::new(None),
             query_changed: Cell::new(false),
             query_changed_after_open: Cell::new(false),
+            close_query: State::new(None),
             opening: Cell::new(false),
             pending_editor: Cell::new(false),
             last_value: Cell::new(None),
@@ -270,6 +279,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.form_focus.set(None);
         self.0.pending_editor.set(false);
         self.0.query_changed_after_open.set(false);
+        self.0.close_query.set_if_changed(None);
         let generation = self.generation();
         let watch = self.context();
         let observer = state.value.watch(move || {

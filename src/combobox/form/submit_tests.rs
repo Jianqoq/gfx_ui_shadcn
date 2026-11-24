@@ -52,6 +52,7 @@ fn explicit_combobox_submission_uses_the_published_value_and_normal_form_validat
         with_build_context(|ctx| {
             let kind = profile["kind"].as_str().unwrap();
             let theme = Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
             theme.provide_window_text_style(ctx).unwrap();
             let mut host = Host::build(ctx).unwrap();

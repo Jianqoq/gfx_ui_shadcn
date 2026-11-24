@@ -1,5 +1,5 @@
 //! Portal Tab order follows the Trigger without reparenting layout or trapping focus.
-use super::super::model::Model;
+use super::{super::model::Model, animation::Phase};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
@@ -10,6 +10,7 @@ use gfx_ui::{
 #[derive(Default)]
 pub(super) struct Lifecycle {
     had_open: bool,
+    completed_open: bool,
     focus: Option<FocusScopeOptions>,
     dismiss: Option<DismissScopeOptions>,
     peers: Option<[Option<ElementId>; 3]>,
@@ -24,12 +25,15 @@ impl Lifecycle {
         }
         self.peers = None;
         self.had_open = false;
+        self.completed_open = false;
     }
     pub fn sync<T: Clone + PartialEq + 'static>(
         &mut self,
         ctx: &mut BuildContext,
         popup: ElementId,
         model: &Model<T>,
+        phase: Phase,
+        positioned: bool,
     ) -> anyhow::Result<()> {
         let open = model.0.view.open.get_val();
         if open {
@@ -80,11 +84,20 @@ impl Lifecycle {
                 ctx.deactivate_focus_scope(popup);
             }
             self.peers = None;
-            if self.had_open {
-                model.complete_close()?;
+        }
+        if open {
+            self.had_open = true;
+            if phase == Phase::Open && positioned && !self.completed_open {
+                self.completed_open = true;
+                model.finish_popup(true)?;
+            }
+        } else {
+            self.completed_open = false;
+            if phase == Phase::Hidden && self.had_open {
+                self.had_open = false;
+                model.finish_popup(false)?;
             }
         }
-        self.had_open = open;
         Ok(())
     }
 }

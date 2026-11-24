@@ -41,6 +41,7 @@ struct PopupEditor {
 fn closed_combobox_search_editor_has_the_default_form_submitter() {
     with_build_context(|ctx| {
         let theme = Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         theme.provide_window_text_style(ctx).unwrap();
         let mut host = Host::build(ctx).unwrap();
@@ -103,6 +104,7 @@ fn editor_form_association_and_blocker_count_follow_the_official_portal_states()
             let default_button = kind.ends_with("default") || kind == "disabled-first";
             let states = profile["states"].as_array().unwrap();
             let theme = Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
             theme.provide_window_text_style(ctx).unwrap();
             let mut host = Host::build(ctx).unwrap();

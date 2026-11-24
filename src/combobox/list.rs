@@ -166,6 +166,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
                     .viewport_limit()
                     .map_or_else(LengthPercentageAuto::auto, LengthPercentageAuto::length)
             }));
+        let owner = context.clone();
+        self.bindings.on_retire(move || {
+            if let Ok(model) = owner.model()
+                && model.0.list.get() == Some(list)
+            {
+                model.0.list.set(None);
+                model.invalidate();
+            }
+        });
         self.context = Some(context.clone());
         Ok(())
     }

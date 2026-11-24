@@ -77,6 +77,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         reason: ComboboxChangeReason,
         source: Option<ActivationSource>,
         token: (u64, u64),
+        prior_editor_query: Option<&str>,
     ) -> anyhow::Result<bool> {
         let c = self.config()?;
         if c.state.open.get_val() == next {
@@ -95,11 +96,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if c.state.open.revision() != revision && c.state.open.get_val() != next {
             return Ok(false);
         }
-        if !next
-            && c.state.multiple()
-            && !c.state.input_value.get_ref().is_empty()
-            && (!self.0.input_inside_popup.get_val() || c.state.inline.get_val())
-        {
+        let multiple = c.state.multiple();
+        let inline = c.state.inline.get_val();
+        let popup_editor = self.0.input_inside_popup.get_val();
+        let previous_close_query = self.0.close_query.get_ref().clone();
+        let closing_query = (!next && self.0.query_changed_after_open.get()).then(|| {
+            previous_close_query.clone().unwrap_or_else(|| {
+                prior_editor_query.map_or_else(
+                    || search_text(&c.state.input_value.get_ref()).to_owned(),
+                    str::to_owned,
+                )
+            })
+        });
+        let reset_popup_editor =
+            next && multiple && popup_editor && !inline && previous_close_query.is_some();
+        let clear_editor = reset_popup_editor
+            || (closing_query.is_some() && multiple && (!popup_editor || inline));
+        if clear_editor && !c.state.input_value.get_ref().is_empty() {
             self.query(
                 String::new(),
                 ComboboxChangeReason::InputClear,
@@ -109,6 +122,19 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         if !self.current(token) {
             return Ok(false);
+        }
+        // Exit keeps the accepted filter even when the visible input has already
+        // cleared or a single selection has written its display label.
+        if reset_popup_editor {
+            self.0.query_changed_after_open.set(false);
+            self.0.close_query.set(None);
+        } else if let Some(query) = closing_query {
+            if !multiple && query.is_empty() {
+                self.0.query_changed_after_open.set(false);
+            }
+            if !inline {
+                self.0.close_query.set_if_changed(Some(query));
+            }
         }
         if !c.state.controlled_open && c.state.open.revision() == revision {
             c.state.open.set(next);
@@ -143,7 +169,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         reason: ComboboxChangeReason,
         source: Option<ActivationSource>,
     ) -> anyhow::Result<bool> {
-        self.open(next, reason, source, self.begin())
+        self.open(next, reason, source, self.begin(), None)
     }
     pub fn editor_input(&self, next: &str) -> anyhow::Result<bool> {
         let c = self.config()?;
@@ -206,7 +232,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.set_active(None, ComboboxChangeReason::Keyboard, None)?;
         }
         if has_query {
-            self.open(true, ComboboxChangeReason::InputChange, None, token)?;
+            self.open(true, ComboboxChangeReason::InputChange, None, token, None)?;
         }
         Ok(self.current(token))
     }
@@ -258,7 +284,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         source: Option<ActivationSource>,
     ) -> anyhow::Result<bool> {
         let token = self.begin();
-        let was_filtering = !search_text(&state.input_value.get_ref()).is_empty();
+        let editor_query = search_text(&state.input_value.get_ref()).to_owned();
         let multiple = state.multiple();
         let next = state.next_selection(item);
         if !self.current(token)
@@ -267,7 +293,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         }
         if multiple {
-            if was_filtering {
+            if !editor_query.is_empty() {
                 if self.0.input_inside_popup.get_val() {
                     self.query(
                         String::new(),
@@ -276,11 +302,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                         token,
                     )?;
                 } else {
-                    self.open(false, ComboboxChangeReason::ItemPress, source, token)?;
+                    self.open(
+                        false,
+                        ComboboxChangeReason::ItemPress,
+                        source,
+                        token,
+                        Some(&editor_query),
+                    )?;
                 }
             }
         } else {
-            self.open(false, ComboboxChangeReason::ItemPress, source, token)?;
+            self.open(
+                false,
+                ComboboxChangeReason::ItemPress,
+                source,
+                token,
+                Some(&editor_query),
+            )?;
         }
         Ok(self.current(token))
     }
@@ -346,12 +384,31 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.value(ComboboxSelection::Multiple(values), reason, source, token)
     }
+    pub fn finish_popup(&self, open: bool) -> anyhow::Result<()> {
+        let generation = self.generation();
+        let config = self.config()?;
+        if config.state.open.get_val() == open {
+            if let Some(callback) = config.events.on_open_change_complete {
+                callback(open)?;
+            }
+            if !open && self.valid(generation) {
+                self.complete_close()?;
+            }
+        }
+        Ok(())
+    }
+
     pub fn complete_close(&self) -> anyhow::Result<()> {
         let c = self.config()?;
         if c.state.open.get_val() {
             return Ok(());
         }
-        if self.0.query_changed_after_open.replace(false) {
+        let was_filtering = self.0.query_changed_after_open.replace(false);
+        let held_exit_query = self.0.close_query.get_ref().is_some();
+        if held_exit_query {
+            self.0.close_query.set(None);
+        }
+        if was_filtering || held_exit_query {
             self.invalidate();
         }
         let token = self.begin();

@@ -19,6 +19,7 @@ enum Mount {
     Empty,
     Queued,
     Ready,
+    Removing,
     Failed,
 }
 type Factory = Rc<dyn Fn(&DynSlotHandle) -> anyhow::Result<DynMutationTicket>>;
@@ -44,7 +45,7 @@ impl<T: Clone + PartialEq + 'static> Combobox<T> {
         ctx.on_layout_inputs_prepared(self.id(), move |ctx| {
             let rows = match mount.get() {
                 Mount::Empty if factory.borrow().is_some() => Rows::Unrequested,
-                Mount::Queued => Rows::Pending,
+                Mount::Queued | Mount::Removing => Rows::Pending,
                 _ if ctx.has_pending_widget_mutations() => Rows::Pending,
                 _ => Rows::Settled,
             };
@@ -69,7 +70,23 @@ impl<T: Clone + PartialEq + 'static> Combobox<T> {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let m = self.model.as_ref().unwrap();
         m.prepare(ctx)?;
-        if (m.0.view.open.get_val() || m.0.materialize.get())
+        let keep = m.0.view.open.get_val() || m.0.materialize.get() || m.0.popup_present.get();
+        if !keep && self.mount.get() == Mount::Ready {
+            let ticket = self.root.handle().clear().map_err(anyhow::Error::from)?;
+            self.mount.set(Mount::Removing);
+            let mount = self.mount.clone();
+            let generation = self.generation.clone();
+            let expected = generation.get();
+            ticket.on_complete(move |result| {
+                if generation.get() == expected {
+                    mount.set(if matches!(result, DynMutationOutcome::Rejected { .. }) {
+                        Mount::Ready
+                    } else {
+                        Mount::Empty
+                    });
+                }
+            });
+        } else if keep
             && self.mount.get() == Mount::Empty
             && let Some(factory) = self.factory.borrow().clone()
         {

@@ -1,0 +1,25 @@
+[
+  {
+    "action": "filtered",
+    "editor": "Ba",
+    "options": [
+      "Banana"
+    ]
+  },
+  {
+    "action": "closing",
+    "editor": "Ba",
+    "options": [
+      "Banana"
+    ]
+  },
+  {
+    "action": "reopened-during-exit",
+    "editor": "",
+    "options": [
+      "Apple",
+      "Banana",
+      "Cherry"
+    ]
+  }
+]

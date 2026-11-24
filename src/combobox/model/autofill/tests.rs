@@ -43,6 +43,7 @@ fn wire(value: &str) -> String {
 
 fn make(ctx: &mut BuildContext, kind: &str) -> (Box<Host>, ComboboxState, Rc<RefCell<Vec<Value>>>) {
     let theme = Theme::default();
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
     ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
     theme.provide_window_text_style(ctx).unwrap();
     let mut host = Host::build(ctx).unwrap();

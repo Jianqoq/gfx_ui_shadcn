@@ -1,4 +1,5 @@
 //! One retained portal surface: query edits change native rows, never recreate the popup owner.
+mod animation;
 mod lifecycle;
 use super::{ComboboxAnchor, ComboboxContext};
 pub use crate::anchored::{
@@ -14,6 +15,7 @@ use crate::{
     style::Style,
     theme::{Theme, alpha},
 };
+use animation::PopupMotion;
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -28,6 +30,7 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 use lifecycle::Lifecycle;
+use std::rc::Rc;
 #[derive(Clone)]
 pub struct ComboboxContentProps {
     pub position: Position,
@@ -103,6 +106,7 @@ pub struct ComboboxContent<
     _children_host: Provider,
     context: Option<ComboboxContext<T>>,
     lifecycle: Lifecycle,
+    motion: Rc<PopupMotion>,
     scale: StateCell<f32>,
     reference: Option<ComboboxAnchor>,
 }
@@ -136,8 +140,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .inset_left(px(0.))
             .inset_top(px(0.))
             .flex_direction(flex_column())
-            .translate(&layout.matrix())
             .clip_children(true);
+        let motion = PopupMotion::new(ctx, inner.popup.id());
         Ok(Box::new(Self {
             inner,
             layout,
@@ -150,6 +154,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             _children_host: children_host,
             context: None,
             lifecycle: Lifecycle::default(),
+            motion,
             scale: StateCell::new(ctx.scale_factor()),
             reference: None,
         }))
@@ -169,10 +174,20 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             let m = c.model()?;
             m.prepare(ctx)?;
             m.0.popup.set(Some(self.inner.popup.id()));
-            if !m.0.view.open.get_val() {
+            let frame = self.motion.frame().get_val();
+            if m.0.popup_present.replace(frame.visible()) != frame.visible() {
+                m.invalidate();
+            }
+            if !frame.visible() {
                 self.applied_space.set_if_changed(None);
             }
-            self.lifecycle.sync(ctx, self.inner.popup.id(), &m)?;
+            self.lifecycle.sync(
+                ctx,
+                self.inner.popup.id(),
+                &m,
+                frame.phase,
+                self.layout.accepted.get_val().is_some(),
+            )?;
         }
         self.inner.before_compute_layout(ctx, visible)
     }
@@ -242,8 +257,26 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(reference) = &props.anchor {
             reference.snapshot(ctx.tree)?;
         }
-        self.lifecycle.reset(ctx, self.inner.popup.id());
+        if self
+            .context
+            .as_ref()
+            .is_none_or(|previous| !previous.same_owner(context))
+        {
+            self.lifecycle.reset(ctx, self.inner.popup.id());
+            self.motion.reset();
+        }
         self.bindings.clear();
+        let popup_id = self.inner.popup.id();
+        let owner = context.clone();
+        self.bindings.on_retire(move || {
+            if let Ok(model) = owner.model()
+                && model.0.popup.get() == Some(popup_id)
+            {
+                model.0.popup.set(None);
+                model.0.popup_present.set(false);
+                model.invalidate();
+            }
+        });
         ctx.remove_events(self.inner.popup.id())?;
         // The source's data-chips rule depends on an explicit anchor prop, not chip state.
         let chips = props.anchor.is_some();
@@ -253,8 +286,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .map_or_else(|| m.0.anchor.clone(), ComboboxAnchor::source);
         self.reference = props.anchor;
         let open = m.0.view.open.clone();
-        self.layout.enable_lazy_flip(&open);
         let b = &self.bindings;
+        self.motion.bind(b, &open, &theme.motion);
+        let frame = self.motion.frame();
+        let visibility = frame.clone();
+        let present = b.cell([visibility.dependency()], move || {
+            visibility.get_val().visible()
+        });
+        self.layout.enable_lazy_flip(present.as_state());
         self.layout.configure(
             ctx,
             self.inner.root.as_mut(),
@@ -349,19 +388,54 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     Color::rgba(0, 0, 0, 0.1),
                 ),
             ]);
-        let ready = anchor.clone();
-        // Source useAnchorPositioning keeps unpositioned content transparent.
-        self.inner
-            .popup
-            .opacity(&b.cell([ready.dependency()], move || {
-                if ready.get_val().is_some() { 1. } else { 0. }
-            }));
-        self.inner.popup.visible(&open);
+        let accepted = self.layout.accepted.clone();
+        let base = self.layout.matrix();
+        let direction = self.layout.direction();
+        let requested = props.position.side;
+        let moving = frame.clone();
+        let placement = accepted.clone();
+        // Only paint and hit geometry follow the animated matrix. Positioning continues
+        // to measure the authored, unscaled bounds at least until the exit completes.
+        self.inner.popup.translate(&b.cell(
+            [
+                base.dependency(),
+                placement.dependency(),
+                moving.dependency(),
+                direction.dependency(),
+            ],
+            move || {
+                let base = base.get_val();
+                placement.get_val().map_or(base, |placement| {
+                    base * moving
+                        .get_val()
+                        .transform(placement, requested, direction.get_val())
+                })
+            },
+        ));
+        self.inner.popup.opacity(
+            &b.cell([accepted.dependency(), frame.dependency()], move || {
+                if accepted
+                    .get_val()
+                    .is_some_and(|placement| !placement.anchor_hidden)
+                {
+                    frame.get_val().opacity
+                } else {
+                    0.
+                }
+            }),
+        );
+        self.inner.popup.visible(present.as_state());
         let semantics = self.inner.popup.semantics_handle();
         let interaction = self.inner.popup.interaction_handle();
         b.watch(&open, move |open| {
+            use gfx_ui::interaction::PointerEvents;
             semantics.set_excluded(!open);
             interaction.set_enabled(open);
+            interaction.set_pointer_events(if open {
+                PointerEvents::Inherit
+            } else {
+                PointerEvents::None
+            });
         });
         let o = open.clone();
         let empty = m.0.view.empty.clone();
@@ -415,3 +489,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     }
 }
 crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>]ComboboxContent<T,W> => Surface<W>,build:Self::construct,before:Self::prepare_content,hit:Self::hit,after:Self::measured,projected:Self::projected);
+
+#[cfg(test)]
+mod tests;

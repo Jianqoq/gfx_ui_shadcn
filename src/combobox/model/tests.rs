@@ -133,6 +133,44 @@ fn single_and_multiple_selection_query_close_and_clear_follow_the_browser_oracle
     }
 }
 #[test]
+fn interrupted_exit_resets_the_multiple_popup_editor_as_in_the_browser() {
+    let source: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/combobox-motion-portal-query-browser.json"
+    ))
+    .unwrap();
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = ComboboxState::multiple_values(vec![]);
+        let items = State::new(["Apple", "Banana", "Cherry"].map(str::to_owned).into());
+        model
+            .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+            .unwrap();
+        assert!(type_query(&model, "Ba").unwrap());
+        for expected in source {
+            let action = expected["action"].as_str().unwrap();
+            match action {
+                "filtered" => {}
+                "closing" => assert!(key(ctx, &model, NamedKey::Escape, false)),
+                "reopened-during-exit" => assert!(key(ctx, &model, NamedKey::ArrowDown, false)),
+                _ => unreachable!(),
+            }
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                serde_json::json!(*state.input_value.get_ref()),
+                expected["editor"],
+                "{action}"
+            );
+            assert_eq!(
+                serde_json::json!(*model.0.filtered.get_ref()),
+                expected["options"],
+                "{action}"
+            );
+        }
+    });
+}
+
+#[test]
 fn canceled_and_controlled_value_proposals_do_not_mutate_the_source_or_close_after_veto() {
     for controlled in [false, true] {
         with_build_context(|ctx| {

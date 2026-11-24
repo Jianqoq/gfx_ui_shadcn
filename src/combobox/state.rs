@@ -60,6 +60,8 @@ pub struct ComboboxEvents<T> {
     pub on_value_change: Option<ComboboxChangeHandler<ComboboxSelection<T>>>,
     pub on_input_value_change: Option<ComboboxChangeHandler<String>>,
     pub on_open_change: Option<ComboboxChangeHandler<bool>>,
+    /// Called once when the corresponding popup entrance or exit completes.
+    pub on_open_change_complete: Option<Rc<dyn Fn(bool) -> anyhow::Result<()>>>,
     pub on_item_highlighted: Option<ComboboxHighlightHandler<T>>,
 }
 impl<T> Default for ComboboxEvents<T> {
@@ -68,6 +70,7 @@ impl<T> Default for ComboboxEvents<T> {
             on_value_change: None,
             on_input_value_change: None,
             on_open_change: None,
+            on_open_change_complete: None,
             on_item_highlighted: None,
         }
     }

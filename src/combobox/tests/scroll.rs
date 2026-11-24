@@ -51,6 +51,7 @@ fn combobox_virtual_highlight_reveals_the_same_rows_as_the_browser() {
             };
             let selected = profile["kind"] == "selected";
             let theme = Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             theme.style.set(style);
             ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
             theme.provide_window_text_style(ctx).unwrap();

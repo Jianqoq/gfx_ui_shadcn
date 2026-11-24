@@ -33,7 +33,7 @@ This is the source sizing algorithm, not a Taffy compensation.
 
 Mutating the provided reactive state does not recreate Input or popup content. When binding
 a different state object, configure the Root and the corresponding Input with that object.
-Popup content is retained across close/reopen. Opening intent survives a list registering before its queued item factories; a failed native comparison and regression caught initial selected highlight being consumed before any row existed. The intent settles once when rows arrive and does not overwrite subsequent navigation. Highlight, open and invalid-paint changes do not rerun the item filter. Derived filtering is keyed by the actual configuration, query, selection, catalog, membership, topology and limit revisions. A failing callback-count regression exposed redundant filtering during Arrow navigation; the derived inputs are now separate from visual invalidation. No gfx_components code is used.
+Popup content is retained during an interrupted exit. A completed exit releases the ordinary popup tree. Opening intent survives a list registering before its queued item factories; a failed native comparison and regression caught initial selected highlight being consumed before any row existed. The intent settles once when rows arrive and does not overwrite subsequent navigation. Highlight, open and invalid-paint changes do not rerun the item filter. Derived filtering is keyed by the actual configuration, query, selection, catalog, membership, topology and limit revisions. A failing callback-count regression exposed redundant filtering during Arrow navigation; the derived inputs are now separate from visual invalidation. No gfx_components code is used.
 
 ## Differential evidence
 
@@ -151,7 +151,7 @@ frame hashes accompany the corrected dark-mode evidence.
 
 ## Remaining full-component work
 
-- Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
+- Full multi-chip forms and unrestricted render composition remain unfinished.
 - Arbitrary source render composition and grouped collection variants.
 - Native platform autofill delivery and the remaining field, validation callback and reset cases.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
@@ -159,9 +159,8 @@ frame hashes accompany the corrected dark-mode evidence.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
   focus requests remain unverified. Programmatic focus automation is a different operation.
 - Additional overflow and clipping-boundary cases.
-- Source 100ms entrance/exit retention, interrupted transitions, all reactive reconfiguration
-  cases and expanded raster/interaction comparisons. Static reduced-motion evidence does
-  not close these gates.
+- Reactive reconfiguration during animation and expanded native raster and interaction
+  comparisons, including completion notifications on interrupted portal reopening and hidden anchors.
 - Configurable collator options beyond the default pinned filter contract.
 
 These remain requirements of the original all-component port, not accepted exceptions.
@@ -498,3 +497,32 @@ its own toggle, reopening it. The disclosure now belongs to the dismissal
 scope, and the editor ignores the intermediate blur from that press. Release
 does not toggle a second time. Tab still leaves the external editor and closes
 its popup. The window replay covers fourteen browser states.
+
+## Popup motion and lifetime
+
+An ordinary popup is mounted on demand. Its own typed Motion binding runs the
+source's 100 ms CSS ease with fade and scale on both transitions and an 8 px slide
+on entrance. The placement's transform origin and the resolved side drive paint
+and hit projection. Measurement uses the unscaled geometry, and the popup keeps
+its measured size and position through exit.
+
+Closing updates expansion and pointer targeting immediately. An interrupted
+exit retains the popup and starts the authored entrance keyframes again. A
+completed exit invokes the completion callback before the close-query cleanup
+and releases the ordinary popup tree. A hidden tree requested by form fill or
+trigger typeahead can remain mounted. Instant motion settles in the same layout
+cycle without waiting for a timeline.
+
+The exit retains the filter even when a multiple-selection editor clears its
+visible text. A regression showed every option flashing back in during exit.
+Filtering now uses the accepted query through exit, including an interrupted
+reopen with an external editor. A completed exit releases that query. A portal
+editor clears the previous query on interrupted reopen, as in the source.
+
+The frozen browser comparison records four sides, 52 samples, interrupted
+exit identity, final removal and completion callback order. It also captures
+seven external and portal multiple-selection filter states. The native frame
+tests seek the same window Motion binding and verify the layout projection and
+pointer policy. The native window example replays Arrow Down and Escape on all
+four sides, advancing real presentation frames and checking that both
+transitions complete and a finished exit releases the old options.

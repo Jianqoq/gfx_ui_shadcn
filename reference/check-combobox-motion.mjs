@@ -72,10 +72,15 @@ try {
           samples,
         }
       }
+      const completions = window.comboboxMotionCompletions
+      async function finish(animation, count) {
+        animation.finish()
+        for (let nth = 0; completions.length < count && nth < 10; nth++) await frame()
+      }
       const enter = await transition(true, "enter")
       const opening = await inspect(enter, "opening", [0, 25, 50, 75, 99])
-      enter.animation.finish()
-      await frame()
+      const openingCompletions = [...completions]
+      await finish(enter.animation, 1)
       const exit = await transition(false, "exit")
       const closing = await inspect(exit, "closing", [0, 25, 50, 75, 99])
 
@@ -84,18 +89,24 @@ try {
       const reopen = await transition(true, "enter")
       const reenter = await inspect(reopen, "reopen", [0, 25, 99])
       const kept = reopen.node === exit.node
-      reopen.animation.finish()
-      await frame()
+      const reopenCompletions = [...completions]
+      await finish(reopen.animation, 2)
       const final = await transition(false, "exit")
-      final.animation.finish()
+      await finish(final.animation, 3)
       for (let nth = 0; nth < 3; nth++) await frame()
-      return { opening, closing, reenter, kept, removed: findPopup() === null }
+      return {
+        opening, closing, reenter, kept, removed: findPopup() === null,
+        openingCompletions, reopenCompletions, completions: [...completions],
+      }
     })
     assert.equal(phases.opening.duration, 100, side)
     assert.equal(phases.closing.duration, 100, side)
     assert.equal(phases.opening.samples[0].side, side)
     assert.equal(phases.kept, true, side)
     assert.equal(phases.removed, true, side)
+    assert.deepEqual(phases.openingCompletions, [], side)
+    assert.deepEqual(phases.reopenCompletions, [true], side)
+    assert.deepEqual(phases.completions, [true, true, false], side)
     profiles.push({ side, ...phases })
   }
   const file = path.join(root, "../tests/fixtures/combobox-motion-browser.json")
@@ -103,6 +114,73 @@ try {
   if (process.argv.includes("--write")) await fs.writeFile(file, data)
   else assert.deepEqual(profiles, JSON.parse(await fs.readFile(file, "utf8")))
   console.log("Official Combobox motion: four sides, 52 time samples, reopen and removal")
+
+  await page.goto("http://127.0.0.1:4364/combobox-motion.html?side=bottom&multiple")
+  const editor = page.getByTestId("editor")
+  const completed = count => page.waitForFunction(count => window.comboboxMotionCompletions.length === count, count)
+  const query = async action => ({
+    action,
+    editor: await editor.inputValue(),
+    options: await page.locator('[data-slot="combobox-item"]').allTextContents(),
+  })
+  async function exit() {
+    await editor.press("Escape")
+    await page.evaluate(async () => {
+      for (let nth = 0; nth < 10; nth++) {
+        const popup = document.querySelector('[data-slot="combobox-content"]')
+        const animation = popup?.getAnimations().find(animation => animation.animationName === "exit")
+        if (animation) {
+          animation.pause()
+          await animation.ready
+          return
+        }
+        await new Promise(requestAnimationFrame)
+      }
+      throw new Error("missing multiple Combobox exit")
+    })
+  }
+  await editor.fill("Ba")
+  await completed(1)
+  const queryPhases = [await query("filtered")]
+  await exit()
+  queryPhases.push(await query("closing"))
+  await editor.press("ArrowDown")
+  await completed(2)
+  queryPhases.push(await query("reopened-during-exit"))
+  await exit()
+  await page.evaluate(() => {
+    const popup = document.querySelector('[data-slot="combobox-content"]')
+    popup.getAnimations().find(animation => animation.animationName === "exit").finish()
+  })
+  await completed(3)
+  await editor.press("ArrowDown")
+  await completed(4)
+  queryPhases.push(await query("reopened-after-exit"))
+
+  await page.goto("http://127.0.0.1:4364/combobox-motion.html?side=bottom&multiple&portal")
+  const trigger = page.getByTestId("trigger")
+  await trigger.click()
+  await completed(1)
+  await editor.fill("Ba")
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[data-slot="combobox-item"]')].map(node => node.textContent).join() === "Banana"
+  )
+  const portalPhases = [await query("filtered")]
+  await exit()
+  portalPhases.push(await query("closing"))
+  await trigger.press("ArrowDown")
+  await page.waitForFunction(() =>
+    document.querySelector('[data-testid="trigger"]').getAttribute("aria-expanded") === "true" &&
+    document.querySelector('[data-testid="editor"]')?.value === ""
+  )
+  portalPhases.push(await query("reopened-during-exit"))
+
+  for (const [name, phases] of [["query", queryPhases], ["portal-query", portalPhases]]) {
+    const file = path.join(root, "../tests/fixtures/combobox-motion-" + name + "-browser.json")
+    if (process.argv.includes("--write")) await fs.writeFile(file, JSON.stringify(phases, null, 2) + "\n")
+    else assert.deepEqual(phases, JSON.parse(await fs.readFile(file, "utf8")))
+  }
+  console.log("Official Combobox motion: seven external and portal multiple-selection filter states")
 } finally {
   await browser?.close()
   await server.close()

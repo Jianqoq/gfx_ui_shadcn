@@ -61,10 +61,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     continue;
                 }
             }
+            let close_query = self.0.close_query.get_ref().clone();
             let inputs = FilterInputs {
                 generation,
                 value: selection_revision,
-                query: state.input_value.revision(),
+                query: if close_query.is_some() {
+                    QueryRevision::Closing(self.0.close_query.revision())
+                } else {
+                    QueryRevision::Editor(state.input_value.revision())
+                },
                 items: config.items.as_ref().map(State::revision),
                 membership: self.0.membership.get(),
                 topology: ctx.tree.structure_generation(),
@@ -89,7 +94,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     ComboboxSelection::Single(Some(value)) => (state.label)(value),
                     _ => String::new(),
                 };
-                let query = search_text(&query);
+                let query = close_query
+                    .as_deref()
+                    .unwrap_or_else(|| search_text(&query));
                 let show_all = !self.0.query_changed_after_open.get()
                     && !selection.multiple()
                     && !selected_label.is_empty()

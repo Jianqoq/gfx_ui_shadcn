@@ -39,6 +39,7 @@ fn mounted_host(ctx: &mut gfx_ui::build::BuildContext) -> (Box<Host>, ComboboxSt
         .db_mut()
         .load_font_data(crate::theme::FONT_INTER.to_vec());
     let theme = crate::theme::Theme::default();
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
     let mut host = Host::build(ctx).unwrap();
     host.root.width(pct(100.)).height(pct(100.)).pad(px(24.));
     ctx.provide_text_style(
@@ -164,6 +165,7 @@ fn rejected_foreign_input_rebinding_keeps_existing_disabled_bindings() {
             .db_mut()
             .load_font_data(crate::theme::FONT_INTER.to_vec());
         let theme = crate::theme::Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         let mut a = Host::build(ctx).unwrap();
         a.root.width(px(900.)).height(px(650.));
         let state = ComboboxState::new(None::<String>);
@@ -217,6 +219,7 @@ fn rejected_foreign_input_rebinding_keeps_existing_disabled_bindings() {
 fn foreign_item_configuration_rejects_matching_numeric_element_ids() {
     with_build_context(|ctx| {
         let theme = crate::theme::Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         let a = Host::build(ctx).unwrap();
         let mut item = ComboboxItem::build(ctx).unwrap();
         a.owner
@@ -367,6 +370,7 @@ fn an_explicit_anchor_uses_anchor_width_without_the_default_input_addition() {
     with_build_context(|ctx| {
         let (mut host, _) = mounted_host(ctx);
         let theme = crate::theme::Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         let t = theme.clone();
         host.owner
             .set_content::<Body, _>(
@@ -411,6 +415,7 @@ fn retained_native_items_choose_the_updated_payload_after_a_keyed_catalog_update
     with_build_context(|ctx| {
         let (mut host, _) = mounted_host(ctx);
         let theme = crate::theme::Theme::default();
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         let t = theme.clone();
         let state =
             ComboboxState::new(None::<String>).with_comparison(|a, b| a.eq_ignore_ascii_case(b));
@@ -638,6 +643,7 @@ fn positioned_combobox_tracks_the_browser_caps_and_retains_the_side_until_closed
             let horizontal = kind == "horizontal";
             let phases = profile["phases"].as_array().unwrap();
             let theme = crate::theme::Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             theme.style.set(style);
             ctx.font_system
                 .db_mut()
@@ -753,10 +759,14 @@ fn positioned_combobox_tracks_the_browser_caps_and_retains_the_side_until_closed
                 let blueberry = snapshot
                     .unique_node_by_automation_id("space-Blueberry")
                     .unwrap();
-                assert_eq!(
-                    *stable_ids.get_or_insert((popup.id, blueberry.id)),
-                    (popup.id, blueberry.id)
-                );
+                let ids = (popup.id, blueberry.id);
+                if index == 2 {
+                    let (previous_popup, previous_row) = stable_ids.unwrap();
+                    assert_ne!(previous_popup, popup.id);
+                    assert_ne!(previous_row, blueberry.id);
+                } else {
+                    assert_eq!(*stable_ids.get_or_insert(ids), ids);
+                }
                 let output = observed.borrow();
                 let (popup_id, placement, list_id) = output.as_ref().unwrap();
                 let p = placement.get_val().unwrap();

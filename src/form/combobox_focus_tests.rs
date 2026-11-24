@@ -36,6 +36,7 @@ fn required_portal_validation_focuses_the_same_disclosure_as_the_official_combob
             let shown = kind.starts_with("portal-open");
             let disclose_inside_popup = !kind.ends_with("no-disclosure");
             let theme = Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
             theme.provide_window_text_style(ctx).unwrap();
             let mut host = Host::build(ctx).unwrap();

@@ -65,6 +65,7 @@ fn combobox_group_labels_follow_the_browser_through_replacement_and_removal() {
     for profile in profiles {
         with_build_context(|ctx| {
             let theme = Theme::default();
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
             theme.style.set(if profile["style"] == "nova" {
                 Style::Nova
             } else {
