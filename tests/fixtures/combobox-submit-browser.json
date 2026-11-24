@@ -1,0 +1,30 @@
+[
+  {"kind":"keyboard","steps":[
+    {"action":"initial","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"implicit","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"select","entries":[["notes","example"],["fruit","wire:Banana"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Banana"]]}]},
+    {"action":"reset","entries":[["notes","example"],["fruit","wire:Banana"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Banana"]]},{"type":"reset"}]},
+    {"action":"fieldset","entries":[["notes","example"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":true,"willValidate":false,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Banana"]]},{"type":"reset"}]}
+  ]},
+  {"kind":"cancelled","steps":[
+    {"action":"initial","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"implicit","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"select","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Apple"]]}]},
+    {"action":"reset","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Apple"]]},{"type":"reset"}]},
+    {"action":"fieldset","entries":[["notes","example"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":true,"willValidate":false,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"submit","data":[["notes","example"],["fruit","wire:Apple"]]},{"type":"reset"}]}
+  ]},
+  {"kind":"cancelled-empty","steps":[
+    {"action":"initial","entries":[["notes","example"],["fruit",""]],"editor":"","inputs":[{"type":"text","name":"fruit","value":"","required":true,"disabled":false,"willValidate":true,"valueMissing":true}],"events":[]},
+    {"action":"implicit","entries":[["notes","example"],["fruit",""]],"editor":"","inputs":[{"type":"text","name":"fruit","value":"","required":true,"disabled":false,"willValidate":true,"valueMissing":true}],"events":[]},
+    {"action":"select","entries":[["notes","example"],["fruit",""]],"editor":"","inputs":[{"type":"text","name":"fruit","value":"","required":true,"disabled":false,"willValidate":true,"valueMissing":true}],"events":[{"type":"value","value":"Banana"}]},
+    {"action":"reset","entries":[["notes","example"],["fruit",""]],"editor":"","inputs":[{"type":"text","name":"fruit","value":"","required":true,"disabled":false,"willValidate":true,"valueMissing":true}],"events":[{"type":"value","value":"Banana"},{"type":"reset"}]},
+    {"action":"fieldset","entries":[["notes","example"]],"editor":"","inputs":[{"type":"text","name":"fruit","value":"","required":true,"disabled":true,"willValidate":false,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"reset"}]}
+  ]},
+  {"kind":"manual","steps":[
+    {"action":"initial","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"implicit","entries":[["notes","example"],["fruit","wire:Apple"]],"editor":"Apple","inputs":[{"type":"text","name":"fruit","value":"wire:Apple","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[]},
+    {"action":"select","entries":[["notes","example"],["fruit","wire:Banana"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"}]},
+    {"action":"reset","entries":[["notes","example"],["fruit","wire:Banana"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":false,"willValidate":true,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"reset"}]},
+    {"action":"fieldset","entries":[["notes","example"]],"editor":"Banana","inputs":[{"type":"text","name":"fruit","value":"wire:Banana","required":true,"disabled":true,"willValidate":false,"valueMissing":false}],"events":[{"type":"value","value":"Banana"},{"type":"reset"}]}
+  ]}
+]

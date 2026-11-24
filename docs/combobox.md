@@ -153,8 +153,7 @@ frame hashes accompany the corrected dark-mode evidence.
 
 - Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
 - Arbitrary source render composition, grouped collection variants and non-selection modes.
-- Native form registration/reset, inherited FieldSet cases and implicit submission counts;
-  current form_snapshot only projects the selected values and required validity.
+- Expanded form coverage for implicit submission counts, invalid-focus transitions and autofill.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
   Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
@@ -397,3 +396,23 @@ The browser fixture in reference/check-combobox-groups.mjs records 10 Nova and V
 states across label replacement, removal, cross-group movement and restoration. The
 native replay checks real labelled-by targets, direct option ownership, group ancestry
 and measured label height.
+
+## Form ownership and explicit submission
+
+Combobox implements the native FormControl contract. Binding the Root to a form
+publishes its serialized selection and required constraint. Editable search text
+remains separate from successful form entries. The hidden input model inherits its
+physical FieldSet disability without changing the authored Root disabled state.
+The default form reset keeps the current selection, matching the pinned source.
+
+The opt-in submit_on_item_click flag applies to mouse activation and to Enter on a
+highlighted option. The source explicitly requests form submission after the value
+callback and updated selection are visible. The native route now uses the registered
+form owner and the same validation and submit callback as ordinary form requests.
+A value veto leaves the published selection available for that attempt. An invalid
+form suppresses the submit callback and retains the available validation focus target.
+
+The browser replay in reference/check-combobox-form.mjs records 40 states across
+single, empty, multiple, controlled, keyboard, cancellation and manual submission
+cases. Native regression tests compare form entries and FieldSet validity, plus the
+value-change and submit callback order for real registered option parts.

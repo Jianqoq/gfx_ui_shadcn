@@ -266,12 +266,39 @@ impl Model {
             .replace((FormProps::default(), FormEvents::default()));
     }
 }
+/// A live control may be rebound to a different form while keeping its native identity.
+pub(crate) struct ControlOwner {
+    registry: Weak<Registry>,
+    id: ElementId,
+}
+
+impl ControlOwner {
+    pub fn new(ctx: &mut BuildContext, id: ElementId) -> Self {
+        Self {
+            registry: ctx.window_shared(Registry::default),
+            id,
+        }
+    }
+
+    fn form(&self) -> Option<FormContext> {
+        let registry = self.registry.upgrade()?;
+        let field = registry
+            .controls
+            .borrow()
+            .get(&self.id)
+            .and_then(Weak::upgrade)?;
+        field.alive.get().then(|| FormContext(field.form.clone()))
+    }
+
+    /// An explicit request submits the associated form directly and returns any validation focus.
+    pub fn request_submit(&self, ctx: &BuildContext) -> anyhow::Result<Option<ElementId>> {
+        let Some(form) = self.form() else {
+            return Ok(None);
+        };
+        form.submit_in(ctx).map(|(_, focus)| focus)
+    }
+}
+
 pub(super) fn registered_owner(ctx: &mut BuildContext, id: ElementId) -> Option<FormContext> {
-    let registry = ctx.window_shared(Registry::default).upgrade()?;
-    let field = registry
-        .controls
-        .borrow()
-        .get(&id)
-        .and_then(Weak::upgrade)?;
-    field.alive.get().then(|| FormContext(field.form.clone()))
+    ControlOwner::new(ctx, id).form()
 }

@@ -8,6 +8,7 @@ use gfx_ui::{
     macros::component,
     scene::event_ctx::EventCtx,
 };
+pub(crate) use model::ControlOwner;
 use std::rc::Rc;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct FormData {
@@ -132,23 +133,28 @@ impl FormContext {
         Ok(self.model()?.collect(ctx)?.1.is_none())
     }
     pub fn submit<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
+        let (submitted, focus) = self.submit_in(&event.build_context()?)?;
+        if let Some(id) = focus {
+            event.request_focus_with_visibility(id, true);
+        }
+        Ok(submitted)
+    }
+
+    fn submit_in(&self, ctx: &BuildContext) -> anyhow::Result<(bool, Option<ElementId>)> {
         let model = self.model()?;
-        let (data, invalid) = model.collect(&event.build_context()?)?;
+        let (data, invalid) = model.collect(ctx)?;
         let configuration = model.configuration();
         if !configuration.0.no_validate
             && let Some(target) = invalid
         {
-            if let Some(target) = target {
-                event.request_focus_with_visibility(target, true);
-            }
-            return Ok(false);
+            return Ok((false, target));
         }
         let mut details = FormEvent::default();
         if let Some(handler) = configuration.1.on_submit {
             handler(&data, &mut details)?;
         }
         self.model()?;
-        Ok(!details.canceled)
+        Ok((!details.canceled, None))
     }
     pub fn reset<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
         let model = self.model()?;

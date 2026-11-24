@@ -110,8 +110,9 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         }
         Ok(self.visible)
     }
-    fn measured(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+    fn measured(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
         super::editor::measure(
+            ctx,
             self.context.as_ref(),
             self.inner.input.as_ref(),
             self.visible,

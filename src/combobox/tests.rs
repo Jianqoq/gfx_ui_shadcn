@@ -461,7 +461,7 @@ fn retained_native_items_choose_the_updated_payload_after_a_keyed_catalog_update
         assert_eq!(row.name.as_deref(), Some("APPLE"));
         let model = context.model().unwrap();
         assert_eq!(model.members().len(), 1);
-        model.members()[0].choose(None).unwrap();
+        model.members()[0].choose(ctx, None).unwrap();
         assert_eq!(
             *state.value.get_ref(),
             ComboboxSelection::Single(Some("APPLE".into()))

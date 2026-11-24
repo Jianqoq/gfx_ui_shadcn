@@ -82,6 +82,8 @@ pub struct ComboboxState<T: Clone + PartialEq + 'static = String> {
     pub required: StateCell<bool>,
     pub invalid: StateCell<bool>,
     pub open_on_input_click: StateCell<bool>,
+    /// Request submission of the associated form after an option is activated.
+    pub submit_on_item_click: StateCell<bool>,
     pub auto_highlight: StateCell<AutoHighlight>,
     pub loop_focus: StateCell<bool>,
     pub highlight_item_on_hover: StateCell<bool>,
@@ -116,6 +118,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxState<T> {
             required: StateCell::new(false),
             invalid: StateCell::new(false),
             open_on_input_click: StateCell::new(true),
+            submit_on_item_click: StateCell::new(false),
             auto_highlight: StateCell::new(AutoHighlight::Never),
             loop_focus: StateCell::new(true),
             highlight_item_on_hover: StateCell::new(true),

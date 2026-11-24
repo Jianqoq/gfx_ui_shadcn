@@ -18,17 +18,20 @@ use std::{cell::RefCell, rc::Rc};
 
 const VIEW: (f32, f32) = (340., 240.);
 
-fn key(model: &Model<String>, key: NamedKey) {
+fn key(ctx: &gfx_ui::build::BuildContext, model: &Model<String>, key: NamedKey) {
     assert!(
         model
-            .key(TextKeyInput {
-                key: &Key::Named(key),
-                modifiers: Default::default(),
-                composing: false,
-                repeat: false,
-                value: &model.config().unwrap().state.input_value.get_ref(),
-                selection: Default::default(),
-            })
+            .key(
+                ctx,
+                TextKeyInput {
+                    key: &Key::Named(key),
+                    modifiers: Default::default(),
+                    composing: false,
+                    repeat: false,
+                    value: &model.config().unwrap().state.input_value.get_ref(),
+                    selection: Default::default(),
+                }
+            )
             .unwrap()
     );
 }
@@ -112,8 +115,8 @@ fn combobox_virtual_highlight_reveals_the_same_rows_as_the_browser() {
                 let active = step["active"].as_str().unwrap();
                 match action {
                     "trigger" => assert!(context.open().unwrap()),
-                    "open-up" | "up" => key(&model, NamedKey::ArrowUp),
-                    "down" => key(&model, NamedKey::ArrowDown),
+                    "open-up" | "up" => key(ctx, &model, NamedKey::ArrowUp),
+                    "down" => key(ctx, &model, NamedKey::ArrowDown),
                     "hover" => model
                         .members()
                         .into_iter()
@@ -125,7 +128,7 @@ fn combobox_virtual_highlight_reveals_the_same_rows_as_the_browser() {
                         assert!(model.editor_input("Blueberry").unwrap());
                         state.input_value.set("Blueberry".to_owned());
                         idle(host.as_mut(), ctx, VIEW).unwrap();
-                        key(&model, NamedKey::ArrowDown);
+                        key(ctx, &model, NamedKey::ArrowDown);
                     }
                     _ => panic!("unexpected browser step: {action}"),
                 }

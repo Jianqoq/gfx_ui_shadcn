@@ -10,7 +10,11 @@ pub(super) struct PendingEnter {
     pub source: gfx_ui::interaction::component_event::ActivationSource,
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
-    pub fn key(&self, event: crate::text_field::TextKeyInput<'_>) -> anyhow::Result<bool> {
+    pub fn key(
+        &self,
+        ctx: &BuildContext,
+        event: crate::text_field::TextKeyInput<'_>,
+    ) -> anyhow::Result<bool> {
         let c = self.config()?;
         if !c.state.available()
             || event.composing
@@ -87,7 +91,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     return Ok(true);
                 }
                 if let Some(node) = self.active_node() {
-                    node.choose(source)?;
+                    node.choose(ctx, source)?;
                     return Ok(true);
                 }
                 if !c.state.inline.get_val() {

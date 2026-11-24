@@ -79,6 +79,9 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub input_visible: Cell<bool>,
     focus: RefCell<Option<focus::Intent>>,
     pub materialize: Cell<bool>,
+    pub fieldset: crate::fieldset::Reading,
+    form_owner: crate::form::ControlOwner,
+    form_focus: Cell<Option<ElementId>>,
     pending_navigation: Cell<Option<bool>>,
     pending_enter: Cell<Option<keyboard::PendingEnter>>,
     pending_reveal: Cell<Option<ElementId>>,
@@ -172,6 +175,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             input_visible: Cell::new(false),
             focus: RefCell::new(None),
             materialize: Cell::new(false),
+            fieldset: crate::fieldset::Reading::new(ctx, root)?,
+            form_owner: crate::form::ControlOwner::new(ctx, root.id()),
+            form_focus: Cell::new(None),
             pending_navigation: Cell::new(None),
             pending_enter: Cell::new(None),
             pending_reveal: Cell::new(None),
@@ -255,6 +261,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
         self.0.pending_reveal.set(None);
+        self.0.form_focus.set(None);
         self.0.pending_editor.set(false);
         self.0.query_changed_after_open.set(false);
         let generation = self.generation();
@@ -340,6 +347,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.trigger_anchor.set(None);
         self.0.input_anchor.set(None);
         self.0.focus.take();
+        self.0.form_focus.set(None);
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
         self.0.pending_reveal.set(None);

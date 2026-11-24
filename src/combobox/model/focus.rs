@@ -18,7 +18,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }));
         self.0.redraw.set(true);
     }
+    pub fn flush_form_focus(&self, ctx: &mut SceneCtx) {
+        if let Some(target) = self.0.form_focus.take()
+            && (ctx.focused_element() == Some(target) || ctx.request_focus(target, true))
+        {
+            self.0.focus.take();
+        }
+    }
+
     pub fn flush_focus(&self, ctx: &mut SceneCtx) -> anyhow::Result<()> {
+        self.flush_form_focus(ctx);
         let Some(intent) = *self.0.focus.borrow() else {
             return Ok(());
         };

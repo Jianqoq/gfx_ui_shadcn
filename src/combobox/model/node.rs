@@ -101,6 +101,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     }
     pub fn choose(
         &self,
+        ctx: &BuildContext,
         source: Option<gfx_ui::interaction::component_event::ActivationSource>,
     ) -> anyhow::Result<bool> {
         if !self.0.alive.get() || self.disabled() {
@@ -112,7 +113,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         let Ok(model) = self.0.context.model() else {
             return Ok(false);
         };
-        model.choose(value, source)
+        model.choose(ctx, value, source)
     }
     pub fn accessibility_focus(&self) -> anyhow::Result<Option<ElementId>> {
         if !self.0.alive.get() || self.disabled() || !self.0.visible.get_val() {

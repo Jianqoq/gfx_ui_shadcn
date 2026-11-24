@@ -210,7 +210,8 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
         self.indicator.exclude_from_semantics();
         let option = n.clone();
         self.root.on_activated_preserving_focus(ctx, move |e| {
-            option.choose(Some(e.event.source))?;
+            let source = e.event.source;
+            option.choose(&e.build_context()?, Some(source))?;
             Ok(())
         });
         let option = n.clone();

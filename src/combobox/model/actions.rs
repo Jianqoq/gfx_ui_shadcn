@@ -222,15 +222,45 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.begin(),
         )
     }
-    pub fn choose(&self, item: T, source: Option<ActivationSource>) -> anyhow::Result<bool> {
-        let c = self.config()?;
-        if !c.state.available() {
+    pub fn choose(
+        &self,
+        ctx: &BuildContext,
+        item: T,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        self.validate(ctx)?;
+        let state = self.config()?.state;
+        if !state.available() {
             return Ok(false);
         }
+        self.0.form_focus.set(None);
+        let generation = self.generation();
+        let requests_submit = state.submit_on_item_click.get_val();
+        let selected = self.select_item(&state, item, source)?;
+        // Source requests submission after the selection event, even when the value
+        // was vetoed. The form then validates and serializes the currently published value.
+        if requests_submit
+            && self.valid(generation)
+            && self.config()?.state.submit_on_item_click.get_val()
+            && let Some(target) = self.0.form_owner.request_submit(ctx)?
+            && self.valid(generation)
+        {
+            self.0.form_focus.set(Some(target));
+            self.0.redraw.set(true);
+        }
+        Ok(selected)
+    }
+
+    fn select_item(
+        &self,
+        state: &ComboboxState<T>,
+        item: T,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
         let token = self.begin();
-        let was_filtering = !search_text(&c.state.input_value.get_ref()).is_empty();
-        let multiple = c.state.multiple();
-        let next = c.state.next_selection(item);
+        let was_filtering = !search_text(&state.input_value.get_ref()).is_empty();
+        let multiple = state.multiple();
+        let next = state.next_selection(item);
         if !self.current(token)
             || !self.value(next, ComboboxChangeReason::ItemPress, source, token)?
         {

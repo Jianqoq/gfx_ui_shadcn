@@ -36,17 +36,20 @@ fn nodes(ctx: &mut BuildContext, host: &mut Host, model: &Model<String>) -> Vec<
     })
     .collect()
 }
-fn key(model: &Model<String>, key: NamedKey, composing: bool) -> bool {
+fn key(ctx: &BuildContext, model: &Model<String>, key: NamedKey, composing: bool) -> bool {
     let value = model.config().unwrap().state.input_value.get_ref().clone();
     model
-        .key(crate::text_field::TextKeyInput {
-            key: &Key::Named(key),
-            modifiers: Default::default(),
-            composing,
-            repeat: false,
-            value: &value,
-            selection: TextSelection::default(),
-        })
+        .key(
+            ctx,
+            crate::text_field::TextKeyInput {
+                key: &Key::Named(key),
+                modifiers: Default::default(),
+                composing,
+                repeat: false,
+                value: &value,
+                selection: TextSelection::default(),
+            },
+        )
         .unwrap()
 }
 fn type_query(model: &Model<String>, value: &str) -> anyhow::Result<bool> {
@@ -68,27 +71,27 @@ fn virtual_navigation_includes_disabled_items_and_the_input_but_cannot_choose_di
             .unwrap();
         let n = nodes(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
-        assert!(key(&m, NamedKey::ArrowDown, false));
+        assert!(key(ctx, &m, NamedKey::ArrowDown, false));
         m.prepare(ctx).unwrap();
         assert_eq!(m.0.active.get_val(), Some(n[0].id()));
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         assert_eq!(m.0.active.get_val(), Some(n[1].id()));
-        assert!(key(&m, NamedKey::Enter, false));
+        assert!(key(ctx, &m, NamedKey::Enter, false));
         assert!(state.value.get_ref().is_empty());
         assert!(state.open.get_val());
-        key(&m, NamedKey::ArrowDown, false);
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         assert!(m.0.active.get_val().is_none());
         n[1].hover(true).unwrap();
         assert!(
             m.0.active.get_val().is_none(),
             "disabled source rows have pointer-events:none while remaining keyboard-navigable"
         );
-        assert!(!key(&m, NamedKey::Home, false));
-        assert!(!key(&m, NamedKey::End, false));
-        assert!(!key(&m, NamedKey::Enter, true));
+        assert!(!key(ctx, &m, NamedKey::Home, false));
+        assert!(!key(ctx, &m, NamedKey::End, false));
+        assert!(!key(ctx, &m, NamedKey::Enter, true));
         assert!(state.open.get_val());
-        assert!(!key(&m, NamedKey::Enter, false));
+        assert!(!key(ctx, &m, NamedKey::Enter, false));
         assert!(!state.open.get_val());
     });
 }
@@ -113,8 +116,8 @@ fn single_and_multiple_selection_query_close_and_clear_follow_the_browser_oracle
             m.prepare(ctx).unwrap();
             assert_eq!(m.0.filtered.get_ref().as_slice(), ["Blueberry"]);
             assert!(m.0.active.get_val().is_none());
-            key(&m, NamedKey::ArrowDown, false);
-            key(&m, NamedKey::Enter, false);
+            key(ctx, &m, NamedKey::ArrowDown, false);
+            key(ctx, &m, NamedKey::Enter, false);
             m.complete_close().unwrap();
             assert!(!state.open.get_val());
             assert!(state.selected(&"Blueberry".into()));
@@ -151,7 +154,7 @@ fn canceled_and_controlled_value_proposals_do_not_mutate_the_source_or_close_aft
                 .unwrap();
             let n = nodes(ctx, &mut host, &m);
             m.prepare(ctx).unwrap();
-            assert_eq!(n[0].choose(None).unwrap(), controlled);
+            assert_eq!(n[0].choose(ctx, None).unwrap(), controlled);
             assert!(state.value.get_ref().is_empty());
             assert_eq!(state.open.get_val(), !controlled);
         });
@@ -176,7 +179,7 @@ fn callback_publication_and_retirement_win_over_an_older_choice() {
             .unwrap();
         let n = nodes(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
-        assert!(!n[0].choose(None).unwrap());
+        assert!(!n[0].choose(ctx, None).unwrap());
         assert!(state.selected(&"Newer".into()));
         assert!(state.input_value.get_ref().is_empty());
         assert!(state.open.get_val());
@@ -200,7 +203,7 @@ fn automatic_highlight_is_not_reapplied_over_each_keyboard_navigation_or_unrelat
             .unwrap();
         m.prepare(ctx).unwrap();
         assert_eq!(m.0.active.get_val(), Some(n[0].id()));
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         m.prepare(ctx).unwrap();
         assert_eq!(m.0.active.get_val(), Some(n[1].id()));
         state.invalid.set(true);
@@ -249,7 +252,7 @@ fn virtual_highlight_and_invalid_paint_changes_do_not_rerun_the_items_filter() {
             .unwrap();
         m.prepare(ctx).unwrap();
         let before = count.get();
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         m.prepare(ctx).unwrap();
         state.invalid.set(true);
         m.prepare(ctx).unwrap();
@@ -291,7 +294,7 @@ fn highlighted_callback_indexes_the_filtered_collection() {
         m.prepare(ctx).unwrap();
         type_query(&m, "Blue").unwrap();
         m.prepare(ctx).unwrap();
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         assert_eq!(
             seen.borrow().last(),
             Some(&(Some("Blueberry".to_owned()), Some(0)))
@@ -316,7 +319,7 @@ fn selected_highlight_waits_for_items_when_the_list_mounts_before_its_children()
         let n = nodes(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
         assert_eq!(m.0.active.get_val(), Some(n[0].id()));
-        key(&m, NamedKey::ArrowDown, false);
+        key(ctx, &m, NamedKey::ArrowDown, false);
         state.invalid.set(true);
         m.prepare(ctx).unwrap();
         assert_eq!(
@@ -680,9 +683,9 @@ fn navigation_and_enter_wait_for_real_rows_in_the_latest_filtered_collection() {
         model.prepare(ctx).unwrap();
         type_query(&model, "bl").unwrap();
         model.prepare(ctx).unwrap();
-        assert!(key(&model, NamedKey::ArrowDown, false));
+        assert!(key(ctx, &model, NamedKey::ArrowDown, false));
         assert!(
-            key(&model, NamedKey::Enter, false),
+            key(ctx, &model, NamedKey::Enter, false),
             "Enter belongs to pending navigation while real native rows commit"
         );
         let _nodes = nodes(ctx, &mut host, &model);
@@ -715,8 +718,8 @@ fn a_newer_edit_or_session_change_cancels_pending_option_confirmation() {
             model.prepare(ctx).unwrap();
             type_query(&model, "bl").unwrap();
             model.prepare(ctx).unwrap();
-            key(&model, NamedKey::ArrowDown, false);
-            key(&model, NamedKey::Enter, false);
+            key(ctx, &model, NamedKey::ArrowDown, false);
+            key(ctx, &model, NamedKey::Enter, false);
             assert!(model.0.pending_enter.get().is_some());
             match change {
                 "edit" => {

@@ -3,6 +3,7 @@ use super::*;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        self.0.fieldset.prepare(ctx)?;
         for _ in 0..64 {
             let Ok(config) = self.config() else {
                 return Ok(());
@@ -158,7 +159,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                         && state.input_value.revision() == pending.query
                         && self.0.active.get_val() == Some(target.id())
                     {
-                        target.choose(Some(pending.source))?;
+                        target.choose(ctx, Some(pending.source))?;
                     }
                 } else {
                     self.0.pending_navigation.set(Some(last));

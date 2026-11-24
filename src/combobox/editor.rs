@@ -74,7 +74,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
                 if !model.valid(generation) || reading.key(&event)? {
                     return Ok(true);
                 }
-                model.key(event)
+                model.key(ctx, event)
             })),
             ..Default::default()
         },
@@ -183,6 +183,7 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
     Ok(())
 }
 pub(super) fn measure<T: Clone + PartialEq + 'static>(
+    ctx: &mut gfx_ui::scene::scene_ctx::SceneCtx,
     context: Option<&ComboboxContext<T>>,
     input: &impl Widget,
     visible: bool,
@@ -203,5 +204,6 @@ pub(super) fn measure<T: Clone + PartialEq + 'static>(
         model.0.input_anchor.set_if_changed(anchor);
         model.0.input_visible.set(visible);
         model.publish_anchor();
+        model.flush_form_focus(ctx);
     }
 }
