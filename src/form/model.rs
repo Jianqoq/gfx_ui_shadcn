@@ -1,4 +1,5 @@
 //! One live binding per physical native control, including explicit external form owners.
+mod implicit;
 use super::*;
 use gfx_ui::layout::LayoutTreeScope;
 use std::{
@@ -9,6 +10,18 @@ use std::{
 #[derive(Default)]
 struct Registry {
     controls: RefCell<HashMap<ElementId, Weak<Entry>>>,
+    forms: RefCell<HashMap<ElementId, Weak<Model>>>,
+    implicit_inputs: RefCell<HashMap<ElementId, Weak<implicit::Input>>>,
+}
+
+impl Registry {
+    fn control(&self, id: ElementId) -> Option<Rc<Entry>> {
+        self.controls
+            .borrow()
+            .get(&id)
+            .and_then(Weak::upgrade)
+            .filter(|entry| entry.alive.get())
+    }
 }
 struct Entry {
     alive: Cell<bool>,
@@ -73,17 +86,25 @@ pub(super) struct Model {
 }
 impl Model {
     pub fn new(ctx: &mut BuildContext, owner: ElementId) -> Rc<Self> {
-        Rc::new(Self {
+        let registry = ctx.window_shared(Registry::default);
+        let this = Rc::new(Self {
             alive: Cell::new(true),
             owner,
             scope: ctx.tree.scope().clone(),
-            registry: ctx.window_shared(Registry::default),
+            registry: registry.clone(),
             fields: RefCell::default(),
             revision: Cell::new(0),
             order: RefCell::default(),
             prepared: Cell::new(None),
             configuration: RefCell::new((FormProps::default(), FormEvents::default())),
-        })
+        });
+        registry
+            .upgrade()
+            .unwrap()
+            .forms
+            .borrow_mut()
+            .insert(owner, Rc::downgrade(&this));
+        this
     }
     pub fn alive(&self) -> bool {
         self.alive.get()
@@ -223,7 +244,15 @@ impl Model {
             // A disabled default button suppresses implicit submission; do not fall through.
             return Ok(Implicit::Activate(id));
         }
-        let blocking = self
+        Ok(if self.implicit_blockers(ctx)? > 1 {
+            Implicit::None
+        } else {
+            Implicit::Submit
+        })
+    }
+
+    pub(super) fn implicit_blockers(&self, ctx: &BuildContext) -> anyhow::Result<usize> {
+        let registered = self
             .ordered(ctx)?
             .into_iter()
             .filter(|entry| {
@@ -234,11 +263,7 @@ impl Model {
                     .is_some_and(|control| control.blocker)
             })
             .count();
-        Ok(if blocking > 1 {
-            Implicit::None
-        } else {
-            Implicit::Submit
-        })
+        Ok(registered + implicit::additional_blockers(self, ctx)?)
     }
     pub fn reset(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         for field in self.ordered(ctx)? {
@@ -261,6 +286,9 @@ impl Model {
         for field in fields {
             field.retire();
         }
+        if let Some(registry) = self.registry.upgrade() {
+            registry.forms.borrow_mut().remove(&self.owner);
+        }
         self.order.borrow_mut().clear();
         self.configuration
             .replace((FormProps::default(), FormEvents::default()));
@@ -281,13 +309,8 @@ impl ControlOwner {
     }
 
     fn form(&self) -> Option<FormContext> {
-        let registry = self.registry.upgrade()?;
-        let field = registry
-            .controls
-            .borrow()
-            .get(&self.id)
-            .and_then(Weak::upgrade)?;
-        field.alive.get().then(|| FormContext(field.form.clone()))
+        let entry = self.registry.upgrade()?.control(self.id)?;
+        Some(FormContext(entry.form.clone()))
     }
 
     /// An explicit request submits the associated form directly and returns any validation focus.
@@ -299,6 +322,24 @@ impl ControlOwner {
     }
 }
 
-pub(super) fn registered_owner(ctx: &mut BuildContext, id: ElementId) -> Option<FormContext> {
-    ControlOwner::new(ctx, id).form()
+pub(super) fn registered_owner(
+    ctx: &mut BuildContext,
+    id: ElementId,
+) -> anyhow::Result<Option<FormContext>> {
+    let owner = ControlOwner::new(ctx, id);
+    if let Some(form) = owner.form() {
+        return Ok(Some(form));
+    }
+    let Some(registry) = owner.registry.upgrade() else {
+        return Ok(None);
+    };
+    let input = registry
+        .implicit_inputs
+        .borrow()
+        .get(&id)
+        .and_then(Weak::upgrade);
+    Ok(match input {
+        Some(input) => input.form(ctx, &registry)?,
+        None => None,
+    })
 }

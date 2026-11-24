@@ -89,7 +89,7 @@ fn virtual_navigation_includes_disabled_items_and_the_input_but_cannot_choose_di
         );
         assert!(!key(ctx, &m, NamedKey::Home, false));
         assert!(!key(ctx, &m, NamedKey::End, false));
-        assert!(!key(ctx, &m, NamedKey::Enter, true));
+        assert!(key(ctx, &m, NamedKey::Enter, true));
         assert!(state.open.get_val());
         assert!(!key(ctx, &m, NamedKey::Enter, false));
         assert!(!state.open.get_val());

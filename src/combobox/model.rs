@@ -80,7 +80,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     focus: RefCell<Option<focus::Intent>>,
     pub materialize: Cell<bool>,
     pub fieldset: crate::fieldset::Reading,
-    form_owner: crate::form::ControlOwner,
+    pub(super) form_owner: crate::form::ControlOwner,
     form_focus: Cell<Option<ElementId>>,
     pending_navigation: Cell<Option<bool>>,
     pending_enter: Cell<Option<keyboard::PendingEnter>>,

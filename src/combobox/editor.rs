@@ -147,7 +147,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
 
 /// A ref is attached to the actual native editor lifetime, not just to its first layout.
 pub(super) fn register<T: Clone + PartialEq + 'static>(
-    ctx: &BuildContext,
+    ctx: &mut BuildContext,
     context: &ComboboxContext<T>,
     input: &Input,
     bindings: &Bindings,
@@ -166,8 +166,20 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
     }
     model.0.input.set(Some(id));
     model.0.editor.replace(Some((id, input.root.editor_ref())));
+    let mounted = context.clone();
+    let form_input = model.0.form_owner.mount_implicit_input(
+        ctx,
+        id,
+        Rc::downgrade(&input.get_base().get_redraw_signal()),
+        move || {
+            mounted.model().is_ok_and(|model| {
+                !inside || model.0.input.get() == Some(id) && model.0.input_visible.get()
+            })
+        },
+    )?;
     let context = context.clone();
     bindings.on_retire(move || {
+        drop(form_input);
         if let Ok(model) = context.model()
             && model.0.input.get() == Some(id)
         {

@@ -47,6 +47,7 @@ type Read = Rc<dyn Fn(Option<&str>) -> anyhow::Result<FieldSnapshot>>;
 pub struct Control {
     scope: gfx_ui::layout::LayoutTreeScope,
     blocker: bool,
+    explicit_editor_owner: bool,
     read: Read,
     reset: Option<Rc<dyn Fn() -> anyhow::Result<()>>>,
 }
@@ -58,6 +59,7 @@ impl Control {
         Self {
             scope: ctx.tree.scope().clone(),
             blocker: false,
+            explicit_editor_owner: false,
             read: Rc::new(read),
             reset: None,
         }
@@ -66,6 +68,11 @@ impl Control {
         self.blocker = blocks;
         self
     }
+    pub(crate) fn with_explicit_editor_owner(mut self) -> Self {
+        self.explicit_editor_owner = true;
+        self
+    }
+
     /// Native value owners opt into reset; app-controlled models keep their published value.
     pub fn with_reset(mut self, reset: impl Fn() -> anyhow::Result<()> + 'static) -> Self {
         self.reset = Some(Rc::new(reset));
@@ -207,7 +214,7 @@ impl Form {
 pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> anyhow::Result<()> {
     let owner = {
         let mut ctx = event.build_context()?;
-        model::registered_owner(&mut ctx, id)
+        model::registered_owner(&mut ctx, id)?
     };
     if let Some(owner) = owner {
         let model = owner.model()?;
@@ -224,3 +231,6 @@ pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> 
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod implicit_tests;

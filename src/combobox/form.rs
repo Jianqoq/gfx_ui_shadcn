@@ -1,5 +1,7 @@
 //! Typed selection serializes separately from its editable search query.
-use super::{ComboboxContext, ComboboxSelection};
+use super::{Combobox, ComboboxContext, ComboboxSelection};
+use crate::form::{Control, FieldProps, FormContext, FormControl};
+use gfx_ui::build::BuildContext;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ComboboxFormSnapshot {
     pub entries: Vec<(String, String)>,
@@ -68,14 +70,24 @@ impl<T: Clone + PartialEq + 'static> ComboboxContext<T> {
     }
 }
 
-impl<T: Clone + PartialEq + 'static> crate::form::FormControl for super::Combobox<T> {
-    fn form_control(
+impl<T: Clone + PartialEq + 'static> Combobox<T> {
+    /// Explicitly associate the Root and its editor with this form, including in a Portal.
+    pub fn bind_form(
         &self,
-        ctx: &gfx_ui::build::BuildContext,
-    ) -> anyhow::Result<crate::form::Control> {
+        ctx: &mut BuildContext,
+        form: &FormContext,
+        props: FieldProps<'_>,
+    ) -> anyhow::Result<()> {
+        let control = self.form_control(ctx)?.with_explicit_editor_owner();
+        form.bind_control(ctx, self, props, control)
+    }
+}
+
+impl<T: Clone + PartialEq + 'static> FormControl for Combobox<T> {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<Control> {
         let owner = self.context();
         owner.model()?.validate(ctx)?;
-        Ok(crate::form::Control::new(ctx, move |name| {
+        Ok(Control::new(ctx, move |name| {
             let snapshot = owner.form_snapshot(name)?;
             let model = owner.model()?;
             Ok(crate::form::FieldSnapshot {

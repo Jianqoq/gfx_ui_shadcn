@@ -16,8 +16,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         event: crate::text_field::TextKeyInput<'_>,
     ) -> anyhow::Result<bool> {
         let c = self.config()?;
+        // Composing Enter accepts the IME candidate. Prevent the shared input's
+        // fallback from turning that same keystroke into an implicit form submission.
+        if event.composing {
+            return Ok(matches!(event.key, Key::Named(NamedKey::Enter)));
+        }
         if !c.state.available()
-            || event.composing
             || event.modifiers.intersects(
                 gfx_ui::input::ModifiersState::CONTROL
                     | gfx_ui::input::ModifiersState::ALT

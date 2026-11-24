@@ -416,3 +416,28 @@ The browser replay in reference/check-combobox-form.mjs records 40 states across
 single, empty, multiple, controlled, keyboard, cancellation and manual submission
 cases. Native regression tests compare form entries and FieldSet validity, plus the
 value-change and submit callback order for real registered option parts.
+
+## Implicit Enter submission
+
+The retained Combobox editor is an unnamed text input. Register it for keyboard
+submission and count it separately from the Root's hidden validation input.
+Search text, reset and validation remain owned by the existing controls.
+
+The editor resolves the nearest physical Form at submission time, stopping at
+source Portal boundaries. Use `Combobox::bind_form` for the source's explicit
+`form` association of both the Root and the editor. The ordinary `FormContext::bind`
+continues to register the Root's selection. A retained, closed popup editor no
+longer participates. A search editor in an open popup can still submit on Enter
+as the popup closes, using the form association of the originating keyboard event.
+
+The standard Form policy activates the existing default button or checks the
+number of blocking text controls. Enter on a highlighted option selects it.
+Enter during IME composition is consumed by the Combobox and never reaches the
+ordinary submission path.
+
+The official browser replay in reference/check-combobox-implicit.mjs records 32
+states with external and portaled editors, explicit ownership, additional fields,
+a disabled default button, and open popups with and without an active option.
+Native regression tests check association, additional text controls, default
+button routing, and live form rebinding.
+The combobox_implicit window replay also drives the real editor and default button through all 32 states.
