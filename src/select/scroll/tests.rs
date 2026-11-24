@@ -235,7 +235,10 @@ fn nearest_reveal_preserves_visible_and_oversized_spanning_rows() {
             300.,
         ),
     ] {
-        assert_eq!(nearest_offset(row, offset, height), expected);
+        assert_eq!(
+            crate::scroll_geometry::nearest_scroll_offset(row.top, row.height, offset, height),
+            expected
+        );
     }
 }
 

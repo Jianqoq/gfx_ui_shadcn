@@ -4,6 +4,7 @@ use crate::{
     bindings::Bindings,
     scoped::Reading,
     scroll_area::{ScrollArea, ScrollAreaProps},
+    scroll_geometry::nearest_scroll_offset,
     theme::Theme,
 };
 use gfx_ui::{
@@ -86,16 +87,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
             .inner
             .viewport
             .ring(0., gfx_ui::Color::TRANSPARENT);
-        self.root
-            .inner
-            .viewport
-            .interaction_handle()
-            .set_focus_target(false);
-        self.root
-            .inner
-            .viewport
-            .interaction_handle()
-            .set_tab_stop(false);
+        self.root.set_viewport_focusable(false);
         self.root.inner.root.semantic_role(SemanticRole::ListBox);
         let semantics = self.root.inner.root.semantics_handle();
         self.bindings.watch(&m.0.view.multiple, move |v| {
@@ -115,6 +107,52 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
                 gfx_ui::lib::taffy::LengthPercentage::length(if empty.get_val() { 0. } else { 4. })
             }));
         let space = self.space.as_ref().unwrap().value();
+        let read_space = space.clone();
+        let list = self.root.id();
+        let model = context.clone();
+        self.root.set_post_measure(move |tree, viewport, scroll| {
+            let space = read_space.get_val();
+            if space == ListSpace::Pending {
+                return Ok(false);
+            }
+            let Ok(model) = model.model() else {
+                return Ok(false);
+            };
+            let area = scroll.snapshot()?;
+            // Publishing a cap can update this binding after Taffy has measured the list.
+            // Keep the request until the current layout actually reflects the cap.
+            if area.viewport.1 <= 0.
+                || space
+                    .viewport_limit()
+                    .is_some_and(|limit| area.viewport.1 > limit)
+            {
+                return Ok(false);
+            }
+            let Some(active) = model.take_pending_reveal(list) else {
+                return Ok(false);
+            };
+            let Ok(row) = tree.node(active) else {
+                return Ok(false);
+            };
+            // Layout coordinates exclude the retained scroll transform. Count authored wrappers
+            // on the way to this viewport, and never reveal a row in a different scroll area.
+            let mut top = 0.;
+            for node in row.ancestors() {
+                if node.id() == viewport {
+                    let height = f64::from(area.viewport.1);
+                    let padding = 4_f64.min(height * 0.5);
+                    let next = nearest_scroll_offset(
+                        top,
+                        f64::from(row.size().1),
+                        f64::from(area.offset.1) + padding,
+                        height - padding * 2.,
+                    ) - padding;
+                    return scroll.scroll_to(area.offset.0, next as f32);
+                }
+                top += f64::from(node.layout().location.y);
+            }
+            Ok(false)
+        });
         // The actual scrollport participates in intrinsic layout. A previous-frame height
         // would let the positioner cap an empty or stale box before measuring this list.
         self.root.width(pct(100.));
@@ -125,10 +163,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
             .max_height(&self.bindings.cell([space.dependency()], move || {
                 space
                     .get_val()
-                    .0
-                    .map_or_else(LengthPercentageAuto::auto, |h| {
-                        LengthPercentageAuto::length((h - 36.0).clamp(0.0, 252.0))
-                    })
+                    .viewport_limit()
+                    .map_or_else(LengthPercentageAuto::auto, LengthPercentageAuto::length)
             }));
         self.context = Some(context.clone());
         Ok(())

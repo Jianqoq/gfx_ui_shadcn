@@ -74,6 +74,7 @@ pub mod resizable;
 mod retained_collection;
 pub mod scroll_area;
 mod scroll_fade;
+mod scroll_geometry;
 pub mod select;
 mod selection;
 pub mod separator;

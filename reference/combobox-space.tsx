@@ -8,14 +8,15 @@ type Offset = Extract<NonNullable<React.ComponentProps<typeof ComboboxContent>["
 const query = new URLSearchParams(location.search)
 const style = query.get("style") ?? "nova"
 const kind = query.get("kind") ?? "default"
+const selected = kind === "selected" ? "Fruit 18" : undefined
 const items = ["Blueberry", ...Array.from({length: 18}, (_, i) => "Fruit " + (i + 1))]
 const computedSideOffset: Offset = ({ side, positioner }) => (side === "top" ? 8 : 4) + positioner.height / 16
 const computedAlignOffset: Offset = ({ anchor }) => anchor.width / 16
 installDocumentTheme(style, "light")
 
 function Scene() {
-  const [open, setOpen] = React.useState(true)
-  const [inputValue, setInputValue] = React.useState("")
+  const [open, setOpen] = React.useState(kind !== "keyboard" && kind !== "selected")
+  const [inputValue, setInputValue] = React.useState(selected ?? "")
   const anchor = React.useRef<HTMLDivElement>(null)
   const horizontal = kind === "horizontal"
   React.useLayoutEffect(() => {
@@ -27,7 +28,7 @@ function Scene() {
   return (
     <main>
       <div style={{ position: "absolute", left: horizontal ? 155 : 36, top: horizontal ? 84 : 132, width: horizontal ? 116 : 160 }} ref={anchor} data-testid="anchor-shell">
-        <Combobox items={items} open={open} onOpenChange={setOpen} inputValue={inputValue} onInputValueChange={setInputValue}>
+        <Combobox items={items} defaultValue={selected} open={open} onOpenChange={setOpen} inputValue={inputValue} onInputValueChange={setInputValue}>
           <ComboboxInput data-testid="editor" aria-label="Fruit" />
           <ComboboxContent
             data-testid="popup"

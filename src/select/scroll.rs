@@ -162,7 +162,14 @@ impl Scroll {
             return Ok(0.);
         };
         let before = self.0.offset.get_val();
-        self.move_by(nearest_offset(row, before, self.0.height.get_val()) - before)
+        self.move_by(
+            crate::scroll_geometry::nearest_scroll_offset(
+                row.top,
+                row.height,
+                before,
+                self.0.height.get_val(),
+            ) - before,
+        )
     }
     pub fn clear_active(&self) {
         let callback = self.0.clear_active.borrow().clone();
@@ -203,29 +210,6 @@ impl Scroll {
         })
     }
 }
-// CSS scrollIntoView(block: nearest): leave a row spanning both edges in place,
-// otherwise align the nearest edge that can expose the row without unnecessary motion.
-fn nearest_offset(row: Row, offset: f64, height: f64) -> f64 {
-    let bottom = row.top + row.height;
-    if row.top < offset && bottom > offset + height {
-        offset
-    } else if row.top < offset {
-        if row.height <= height {
-            row.top
-        } else {
-            bottom - height
-        }
-    } else if bottom > offset + height {
-        if row.height >= height {
-            row.top
-        } else {
-            bottom - height
-        }
-    } else {
-        offset
-    }
-}
-
 // Match Base UI's visual edge policy without quantizing the retained scroll position.
 fn edge_offset(value: f64, maximum: f64) -> f64 {
     let value = value.max(0.).min(maximum);

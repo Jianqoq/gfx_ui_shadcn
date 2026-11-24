@@ -307,6 +307,17 @@ mod tests {
     }
 
     #[test]
+    fn select_scroll_geometry_does_not_install_the_scroll_area_component() {
+        let registry = Registry::load().unwrap();
+        let select = registry.closure(&["select".to_owned()].into()).unwrap();
+        assert!(select.contains("scroll_geometry"));
+        assert!(!select.contains("scroll_area"));
+        let combobox = registry.closure(&["combobox".to_owned()].into()).unwrap();
+        assert!(combobox.contains("scroll_geometry"));
+        assert!(combobox.contains("scroll_area"));
+    }
+
+    #[test]
     fn text_form_installation_keeps_shared_support_without_copying_the_other_wrapper() {
         let registry = Registry::load().unwrap();
         for (component, unrelated) in [("input", "textarea"), ("textarea", "input")] {

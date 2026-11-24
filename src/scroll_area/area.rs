@@ -15,7 +15,8 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Empty, Rect},
-    layout::StyleExt,
+    ids::ElementId,
+    layout::{LayoutTree, StyleExt},
     lib::{
         peniko::kurbo::Affine,
         taffy::{Display, Overflow},
@@ -56,6 +57,8 @@ pub struct Surface<C: Widget + StyleExt + 'static> {
     #[child]
     pub corner: Rect,
 }
+type PostMeasure = dyn Fn(&LayoutTree, ElementId, &ScrollAreaContext) -> anyhow::Result<bool>;
+
 /// Typed content stays mounted. Metrics and presentation transforms update without rebuilding it.
 #[derive(WidgetTrace)]
 pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
@@ -71,6 +74,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
     pointer: gfx_ui::interaction::PointerObserver,
+    post_measure: Option<Box<PostMeasure>>,
 }
 fn build<C: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
@@ -211,6 +215,7 @@ fn build<C: Widget + StyleExt + 'static>(
             viewport_tab_stop,
             attributes,
             pointer,
+            post_measure: None,
         }))
     })
 }
@@ -236,13 +241,16 @@ fn after<C: Widget + StyleExt + 'static>(
     ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
     let viewport = ctx.tree.layout(v.inner.viewport.id())?;
-    let changed = v.context.measure(
+    let mut changed = v.context.measure(
         (viewport.size.width, viewport.size.height),
         (
             viewport.scrollable_overflow_rect.right,
             viewport.scrollable_overflow_rect.bottom,
         ),
     )?;
+    if let Some(post_measure) = &v.post_measure {
+        changed |= post_measure(ctx.tree, v.inner.viewport.id(), &v.context)?;
+    }
     v.refresh_attributes()?;
     if changed {
         ctx.request_redraw();
@@ -260,6 +268,14 @@ fn hit<C: Widget + StyleExt + 'static>(
 }
 native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
 impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
+    /// Run after scroll metrics are updated, including on frames with unchanged dimensions.
+    pub(crate) fn set_post_measure(
+        &mut self,
+        callback: impl Fn(&LayoutTree, ElementId, &ScrollAreaContext) -> anyhow::Result<bool> + 'static,
+    ) {
+        self.post_measure = Some(Box::new(callback));
+    }
+
     fn refresh_attributes(&self) -> anyhow::Result<()> {
         for part in &self.attributes {
             part.refresh(&self.context, ScrollOrientation::Vertical)?;

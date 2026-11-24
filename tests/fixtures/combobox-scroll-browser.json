@@ -1,0 +1,32 @@
+[
+  {"style":"nova","kind":"keyboard","steps":[
+    {"action":"open-up","active":"Fruit 18","highlighted":"Fruit 18","offset":456,"maximum":456,"height":84,"top":508,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 17","highlighted":"Fruit 17","offset":456,"maximum":456,"height":84,"top":480,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 16","highlighted":"Fruit 16","offset":448,"maximum":456,"height":84,"top":452,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 15","highlighted":"Fruit 15","offset":420,"maximum":456,"height":84,"top":424,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 14","highlighted":"Fruit 14","offset":392,"maximum":456,"height":84,"top":396,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 13","highlighted":"Fruit 13","offset":364,"maximum":456,"height":84,"top":368,"row":28,"padding":4,"editorFocused":true},
+    {"action":"down","active":"Fruit 14","highlighted":"Fruit 14","offset":364,"maximum":456,"height":84,"top":396,"row":28,"padding":4,"editorFocused":true},
+    {"action":"hover","active":"Fruit 12","highlighted":"Fruit 12","offset":364,"maximum":456,"height":84,"top":340,"row":28,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 11","highlighted":"Fruit 11","offset":308,"maximum":456,"height":84,"top":312,"row":28,"padding":4,"editorFocused":true},
+    {"action":"search-down","active":"Blueberry","highlighted":"Blueberry","offset":0,"maximum":0,"height":36,"top":4,"row":28,"padding":4,"editorFocused":true}
+  ]},
+  {"style":"nova","kind":"selected","steps":[
+    {"action":"trigger","active":"Fruit 18","highlighted":"Fruit 18","offset":456,"maximum":456,"height":84,"top":508,"row":28,"padding":4,"editorFocused":true}
+  ]},
+  {"style":"vega","kind":"keyboard","steps":[
+    {"action":"open-up","active":"Fruit 18","highlighted":"Fruit 18","offset":532,"maximum":532,"height":84,"top":580,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 17","highlighted":"Fruit 17","offset":532,"maximum":532,"height":84,"top":548,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 16","highlighted":"Fruit 16","offset":512,"maximum":532,"height":84,"top":516,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 15","highlighted":"Fruit 15","offset":480,"maximum":532,"height":84,"top":484,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 14","highlighted":"Fruit 14","offset":448,"maximum":532,"height":84,"top":452,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 13","highlighted":"Fruit 13","offset":416,"maximum":532,"height":84,"top":420,"row":32,"padding":4,"editorFocused":true},
+    {"action":"down","active":"Fruit 14","highlighted":"Fruit 14","offset":416,"maximum":532,"height":84,"top":452,"row":32,"padding":4,"editorFocused":true},
+    {"action":"hover","active":"Fruit 12","highlighted":"Fruit 12","offset":416,"maximum":532,"height":84,"top":388,"row":32,"padding":4,"editorFocused":true},
+    {"action":"up","active":"Fruit 11","highlighted":"Fruit 11","offset":352,"maximum":532,"height":84,"top":356,"row":32,"padding":4,"editorFocused":true},
+    {"action":"search-down","active":"Blueberry","highlighted":"Blueberry","offset":0,"maximum":0,"height":40,"top":4,"row":32,"padding":4,"editorFocused":true}
+  ]},
+  {"style":"vega","kind":"selected","steps":[
+    {"action":"trigger","active":"Fruit 18","highlighted":"Fruit 18","offset":532,"maximum":532,"height":84,"top":580,"row":32,"padding":4,"editorFocused":true}
+  ]}
+]

@@ -81,6 +81,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub materialize: Cell<bool>,
     pending_navigation: Cell<Option<bool>>,
     pending_enter: Cell<Option<keyboard::PendingEnter>>,
+    pending_reveal: Cell<Option<ElementId>>,
     query_changed: Cell<bool>,
     query_changed_after_open: Cell<bool>,
     opening: Cell<bool>,
@@ -173,6 +174,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             materialize: Cell::new(false),
             pending_navigation: Cell::new(None),
             pending_enter: Cell::new(None),
+            pending_reveal: Cell::new(None),
             query_changed: Cell::new(false),
             query_changed_after_open: Cell::new(false),
             opening: Cell::new(false),
@@ -252,6 +254,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.active.set(None);
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
+        self.0.pending_reveal.set(None);
         self.0.pending_editor.set(false);
         self.0.query_changed_after_open.set(false);
         let generation = self.generation();
@@ -298,6 +301,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 if !open {
                     model.0.pending_navigation.set(None);
                     model.0.pending_enter.set(None);
+                    model.0.pending_reveal.set(None);
                 }
                 model.invalidate();
             }
@@ -338,6 +342,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.focus.take();
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
+        self.0.pending_reveal.set(None);
         self.0.view.open.set(false);
         self.0.view.disabled.set(true);
         self.0.view.retired.set(true);
@@ -375,6 +380,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         reason: ComboboxChangeReason,
         source: Option<gfx_ui::interaction::component_event::ActivationSource>,
     ) -> anyhow::Result<()> {
+        // Pointer highlighting leaves the current scroll position intact, even for a clipped row.
+        let reveal = id.filter(|_| reason != ComboboxChangeReason::Pointer);
+        if self.0.pending_reveal.replace(reveal) != reveal && reveal.is_some() {
+            self.0.redraw.set(true);
+        }
         if self.0.active.get_val() == id {
             return Ok(());
         }
@@ -397,6 +407,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(())
     }
+    pub fn take_pending_reveal(&self, list: ElementId) -> Option<ElementId> {
+        if self.0.list.get() != Some(list) || !self.0.view.open.get_val() {
+            return None;
+        }
+        self.0.pending_reveal.take()
+    }
+
     /// A chip receives the native key before its requested focus transfer is dispatched.
     /// Insert through the actual editor transaction: publishing query State directly loses undo.
     pub fn insert_editor_text(&self, text: &str) -> anyhow::Result<bool> {

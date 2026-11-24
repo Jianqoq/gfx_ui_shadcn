@@ -52,9 +52,24 @@ impl Default for ComboboxContentProps {
         }
     }
 }
-/// A finite available height inherited by the List from the source Positioner.
+/// The list's inherited sizing state. Inline lists do not depend on a Positioner.
 #[derive(Clone, Copy, Default, PartialEq)]
-pub(super) struct ListSpace(pub Option<f32>);
+pub(super) enum ListSpace {
+    #[default]
+    Inline,
+    Pending,
+    Available(f32),
+}
+
+impl ListSpace {
+    pub fn viewport_limit(self) -> Option<f32> {
+        if let Self::Available(height) = self {
+            Some((height - 36.0).clamp(0.0, 252.0))
+        } else {
+            None
+        }
+    }
+}
 
 // Placement outputs are bounded by the finite native viewport. The provider never publishes NaN.
 impl Eq for ListSpace {}
@@ -102,6 +117,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         layout.set_collision(Collision::Dropdown);
         let available = layout.track_available_space();
         let list_space = scoped::Provider::new(ctx, inner.popup.as_ref())?;
+        list_space.value().set(ListSpace::Pending);
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let data = Provider::new(ctx, inner.popup.as_ref())?;
@@ -278,7 +294,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             }));
         let list_space = self.list_space.value();
         b.watch(&space, move |space| {
-            list_space.set_if_changed(ListSpace(space.map(|(_, height)| height)));
+            list_space.set_if_changed(space.map_or(ListSpace::Pending, |(_, height)| {
+                ListSpace::Available(height)
+            }));
         });
         let semantics = self.inner.popup.semantics_handle();
         b.watch(&m.0.input_inside_popup, move |inside| {

@@ -159,7 +159,7 @@ frame hashes accompany the corrected dark-mode evidence.
   Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
   focus requests remain unverified. Programmatic focus automation is a different operation.
-- Automatic active-option scroll reveal and expanded overflow/boundary cases.
+- Additional overflow and clipping-boundary cases.
 - Source 100ms entrance/exit retention, interrupted transitions, all reactive reconfiguration
   cases and expanded raster/interaction comparisons. Static reduced-motion evidence does
   not close these gates.
@@ -334,7 +334,8 @@ The shared positioner resolves available width and height from the chosen side a
 the fitted, unrounded rectangle. Combobox applies both dimensions to its popup and
 publishes the available height to list descendants through source ancestry. The list
 caps its own scroll viewport to the smaller of 252 px and the available height minus
-36 px, clamped at zero. A standalone list has no inherited popup height. The actual scroll viewport contributes its intrinsic height before sizing.
+36 px, clamped at zero. A standalone list has no inherited popup height. The actual scroll
+viewport contributes its intrinsic height before sizing.
 When collection rows mount in a separate widget update, the first cap and retained
 side wait for the rows to participate in layout.
 
@@ -356,3 +357,25 @@ candidate placement. See [calculated popup offsets](popover.md#calculated-positi
 The official differential fixture in reference/check-combobox-space.mjs covers
 Nova and Vega with a long open list, filtering to one option, and reopening with the
 same query. It also covers a wider authored popup with an explicit horizontal anchor.
+
+## Keyboard and selected-option scrolling
+
+Virtual navigation moves the input's active descendant without moving native editor focus.
+Previously this changed the highlighted item while leaving the scroll viewport at the old
+offset. A non-pointer highlight now requests one reveal of the latest active native item.
+Pointer highlighting cancels a pending reveal and leaves even partially clipped items in
+place. Close, reconfiguration and retirement discard unconsumed requests.
+
+The Scroll Area resolves the request after measuring its current viewport. Popups wait
+until layout reflects the published height cap. Publishing it can happen one layout
+pass before the viewport shrinks, so consuming the request then loses the first reveal.
+The Scroll Area viewport stays out of the Tab order when its overflow state changes.
+The row's position comes from unscrolled layout coordinates relative to its viewport,
+so a previous scroll translation cannot affect the next calculation. The nearest edge follows the
+pinned list's 4 px scroll padding, and the Scroll Area clamps the final offset. Neither the
+list nor the option is rebuilt.
+
+The browser fixture in reference/check-combobox-scroll.mjs records 22 Nova and Vega states.
+It covers first-key opening, an offscreen preselected item, repeated and reverse navigation,
+hovering a clipped option, and filtering a scrolled list. The native replay compares item
+identity, active-descendant semantics, viewport height, row geometry and scroll offsets.
