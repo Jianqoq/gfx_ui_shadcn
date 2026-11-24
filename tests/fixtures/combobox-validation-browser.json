@@ -1,0 +1,641 @@
+[
+  {
+    "kind": "external",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": false,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": false,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "external-multiple",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": false,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          ""
+        ]
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": false,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          ""
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "external-selected",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "submit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "external-notes-first",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": false,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": false,
+        "after": "notes",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": null,
+          "type": null,
+          "name": "notes",
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "notes",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": null,
+          "type": null,
+          "name": "notes",
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": false,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": false,
+        "after": "trigger",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "combobox-trigger",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "trigger",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "combobox-trigger",
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-open",
+    "states": [
+      {
+        "action": "check",
+        "before": "editor",
+        "result": false,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "editor",
+        "result": false,
+        "after": null,
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "input-group-button",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "editor",
+        "result": null,
+        "after": null,
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "input-group-button",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-open-no-disclosure",
+    "states": [
+      {
+        "action": "check",
+        "before": "editor",
+        "result": false,
+        "after": "editor",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": "combobox",
+          "type": "text",
+          "name": null,
+          "slot": "input-group-control",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "editor",
+        "result": false,
+        "after": "trigger",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "combobox-trigger",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "editor",
+        "result": null,
+        "after": "trigger",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": "combobox",
+          "type": "button",
+          "name": null,
+          "slot": "combobox-trigger",
+          "ariaHidden": null
+        },
+        "expanded": true,
+        "events": [
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-notes-first",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": false,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": false,
+        "after": "notes",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": null,
+          "type": null,
+          "name": "notes",
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "notes",
+        "focusedElement": {
+          "tag": "INPUT",
+          "role": null,
+          "type": null,
+          "name": "notes",
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "notes",
+          "fruit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-fieldset",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "submit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-disabled",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "submit"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "portal-readonly",
+    "states": [
+      {
+        "action": "check",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "report",
+        "before": "sentinel",
+        "result": true,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": []
+      },
+      {
+        "action": "submit",
+        "before": "sentinel",
+        "result": null,
+        "after": "sentinel",
+        "focusedElement": {
+          "tag": "BUTTON",
+          "role": null,
+          "type": "button",
+          "name": null,
+          "slot": null,
+          "ariaHidden": null
+        },
+        "expanded": false,
+        "events": [
+          "submit"
+        ]
+      }
+    ]
+  }
+]
