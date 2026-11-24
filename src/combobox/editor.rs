@@ -8,6 +8,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
+    input::MouseButton,
     semantics::{SemanticPopup, SemanticRole},
 };
 use std::rc::Rc;
@@ -113,6 +114,16 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
         let Some(next) = event.focused_element() else {
             return Ok(());
         };
+        // An outside disclosure handles its press as an editor interaction.
+        // Native pointer focus is committed before the deferred editor focus,
+        // so ignore that intermediate blur. A Tab to the same button still closes.
+        let pointer = event.pointer();
+        if model.0.input_disclosure.get() == Some(next)
+            && pointer.buttons.contains(&MouseButton::Left)
+            && pointer.is_within(next)
+        {
+            return Ok(());
+        }
         let internal = {
             let ctx = event.build_context()?;
             peers.contains(&ctx, next)

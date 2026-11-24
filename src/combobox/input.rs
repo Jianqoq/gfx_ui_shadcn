@@ -11,10 +11,12 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
+    input::{ElementState, Key, MouseButton, NamedKey},
+    interaction::component_event::ActivationSource,
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
-    scene::scene_ctx::SceneCtx,
+    scene::{event_ctx::EventCtx, scene_ctx::SceneCtx},
 };
 #[derive(Clone, Copy)]
 pub struct ComboboxInputProps<'a> {
@@ -199,21 +201,53 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                 ..Default::default()
             },
             crate::button::ButtonEvents::new(move |e| {
-                let m = c.model()?;
-                let state = m.config()?.state;
-                if !state.available() {
-                    return Ok(());
+                // The source toggles a mouse interaction on down. Keyboard and
+                // accessibility activation still use the ordinary button route.
+                let source = e.event.source;
+                if !matches!(source, ActivationSource::Pointer { .. }) {
+                    toggle_disclosure(e, &c, input_id, source)?;
                 }
-                let open = state.open.get_val();
-                m.request_open(
-                    !open,
-                    ComboboxChangeReason::TriggerPress,
-                    Some(e.event.source),
-                )?;
-                e.request_focus_with_visibility(input_id, false);
                 Ok(())
             }),
         )?;
+        let trigger = &mut self.inner.trigger.root.root;
+        let c = context.clone();
+        trigger.on_mouse_down(ctx, MouseButton::Left, move |event| {
+            let source = ActivationSource::Pointer {
+                x: event.event.x,
+                y: event.event.y,
+                button: event.event.button,
+                modifiers: event.event.modifiers,
+            };
+            toggle_disclosure(event, &c, input_id, source)
+        });
+        super::trigger::bind_trigger_semantics(
+            trigger,
+            &self.bindings,
+            &model,
+            &state.required,
+            true,
+        );
+        let c = context.clone();
+        trigger.on_keyboard_input(ctx, move |event, _| {
+            if event.event.state == ElementState::Pressed
+                && matches!(
+                    event.event.logical_key,
+                    Key::Named(NamedKey::ArrowDown | NamedKey::ArrowUp)
+                )
+            {
+                let model = c.model()?;
+                if model.config()?.state.available() {
+                    model.request_open(
+                        true,
+                        ComboboxChangeReason::Keyboard,
+                        Some(ActivationSource::Keyboard),
+                    )?;
+                    event.request_focus_with_visibility(input_id, true);
+                }
+            }
+            Ok(())
+        });
         let t = theme.tokens.clone();
         self.inner
             .trigger
@@ -244,12 +278,6 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                 Ok(())
             }),
         )?;
-        self.inner
-            .trigger
-            .root
-            .root
-            .interaction_handle()
-            .set_tab_stop(false);
         self.inner
             .clear
             .root
@@ -298,4 +326,37 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         Ok(())
     }
 }
+fn toggle_disclosure<T: Clone + PartialEq + 'static, E>(
+    event: &mut EventCtx<E>,
+    context: &ComboboxContext<T>,
+    input: ElementId,
+    source: ActivationSource,
+) -> anyhow::Result<()> {
+    let model = context.model()?;
+    let state = model.config()?.state;
+    if !state.available() {
+        return Ok(());
+    }
+    let open = state.open.get_val();
+    let generation = model.generation();
+    let changed = model.request_open(!open, ComboboxChangeReason::TriggerPress, Some(source))?;
+    if !model.valid(generation) {
+        return Ok(());
+    }
+    if open && model.0.input_inside_popup.get_val() {
+        if changed && !state.open.get_val() {
+            model.queue_focus(
+                false,
+                event.focused_element(),
+                !matches!(source, ActivationSource::Pointer { .. }),
+            );
+        }
+    } else {
+        event.request_focus_with_visibility(input, false);
+    }
+    Ok(())
+}
 crate::native_alias::native_alias!([<T:Clone+PartialEq+'static>]ComboboxInput<T> => InputSurface,build:Self::construct,before:Self::prepare_input,hit:Self::hit,after:Self::measured);
+
+#[cfg(test)]
+mod tests;

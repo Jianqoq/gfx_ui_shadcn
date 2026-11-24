@@ -1,0 +1,20 @@
+{
+  "external": [
+    {"action":"initial","focus":"sentinel","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}},
+    {"action":"tab-to-editor","focus":"editor","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}},
+    {"action":"tab-to-disclosure","focus":"input-group-button","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}},
+    {"action":"disclosure-down-opens","focus":"editor","button":{"role":"button","popup":"listbox","expanded":true,"controls":"combobox-list","required":null,"tabIndex":0}},
+    {"action":"disclosure-up-stays-open","focus":"editor","button":{"role":"button","popup":"listbox","expanded":true,"controls":"combobox-list","required":null,"tabIndex":0}},
+    {"action":"disclosure-down-closes","focus":"editor","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}},
+    {"action":"disclosure-up-stays-closed","focus":"editor","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}},
+    {"action":"arrow-opens-editor","focus":"editor","button":{"role":"button","popup":"listbox","expanded":true,"controls":"combobox-list","required":null,"tabIndex":0}},
+    {"action":"tab-to-open-disclosure","focus":"input-group-button","button":{"role":"button","popup":"listbox","expanded":false,"controls":null,"required":null,"tabIndex":0}}
+  ],
+  "portal-open": [
+    {"action":"open","focus":"editor","button":{"role":"combobox","popup":"dialog","expanded":true,"controls":"combobox-content","required":"true","tabIndex":0}},
+    {"action":"tab-to-disclosure","focus":"input-group-button","button":{"role":"combobox","popup":"dialog","expanded":true,"controls":"combobox-content","required":"true","tabIndex":0}},
+    {"action":"arrow-refocuses-editor","focus":"editor","button":{"role":"combobox","popup":"dialog","expanded":true,"controls":"combobox-content","required":"true","tabIndex":0}},
+    {"action":"invalid","focus":"input-group-button","button":{"role":"combobox","popup":"dialog","expanded":true,"controls":"combobox-content","required":"true","tabIndex":0}},
+    {"action":"enter-on-disclosure","focus":"trigger","button":null}
+  ]
+}

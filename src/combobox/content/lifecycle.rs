@@ -12,7 +12,7 @@ pub(super) struct Lifecycle {
     had_open: bool,
     focus: Option<FocusScopeOptions>,
     dismiss: Option<DismissScopeOptions>,
-    peers: Option<(Option<ElementId>, Option<ElementId>)>,
+    peers: Option<[Option<ElementId>; 3]>,
 }
 impl Lifecycle {
     pub fn reset(&mut self, ctx: &mut BuildContext, popup: ElementId) {
@@ -65,9 +65,11 @@ impl Lifecycle {
                 self.dismiss = Some(options);
                 self.peers = None;
             }
-            let peers = (model.0.input.get(), trigger);
+            // The styled disclosure is beside the editor, not its descendant. Treat
+            // its press as internal so dismiss-on-down cannot close before its toggle.
+            let peers = [model.0.input.get(), trigger, model.0.input_disclosure.get()];
             if self.dismiss.is_some() && self.peers != Some(peers) {
-                ctx.set_dismiss_scope_pointer_targets(popup, peers.0.into_iter().chain(peers.1));
+                ctx.set_dismiss_scope_pointer_targets(popup, peers.into_iter().flatten());
                 self.peers = Some(peers);
             }
         } else {

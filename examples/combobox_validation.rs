@@ -1,8 +1,13 @@
-//! Real native validation focus for the official Combobox portal cases.
+//! Real native validation and disclosure focus for the official Combobox.
+#[path = "combobox_validation/disclosure.rs"]
+mod disclosure;
 use anyhow::{Context, ensure};
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
-    combobox::{Combobox, ComboboxInput, ComboboxInputProps, ComboboxState, ComboboxTrigger},
+    combobox::{
+        Combobox, ComboboxInput, ComboboxInputProps, ComboboxItem, ComboboxItemProps, ComboboxList,
+        ComboboxState, ComboboxTrigger,
+    },
     form::{FieldProps, Form, FormEvents},
     gfx_ui::{
         self, Command,
@@ -14,14 +19,14 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::AutomationValue,
-        var::State,
+        var::{State, StateCell},
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
 use serde_json::Value;
 use std::time::Duration;
 
-#[component(hierarchy:root {form {marker combo trigger}})]
+#[component(hierarchy:root {form {marker combo editor trigger}})]
 struct Scene {
     #[child]
     root: Rect,
@@ -32,7 +37,40 @@ struct Scene {
     #[child]
     combo: Combobox,
     #[child]
+    editor: ComboboxInput,
+    #[child]
     trigger: ComboboxTrigger,
+}
+
+#[component(hierarchy:root {editor list})]
+struct PopupBody {
+    #[child]
+    root: Rect,
+    #[child]
+    editor: ComboboxInput,
+    #[child]
+    list: ComboboxList,
+}
+
+fn configure_editor(
+    editor: &mut ComboboxInput,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    combo: &gfx_ui_shadcn::combobox::ComboboxContext,
+    show_trigger: bool,
+) -> gfx_ui::errors::Result<()> {
+    editor.configure(
+        ctx,
+        theme,
+        combo,
+        ComboboxInputProps {
+            show_trigger,
+            ..Default::default()
+        },
+    )?;
+    editor.width(px(220.));
+    editor.editor_mut().automation_id("editor");
+    Ok(())
 }
 
 impl WidgetInit for Scene {
@@ -75,31 +113,50 @@ impl WidgetInit for Scene {
             },
         )?;
         let combo = self.combo.context();
-        self.trigger
-            .configure(ctx, &theme, &combo, Default::default())?;
-        self.trigger
-            .root_mut()
-            .automation_id("trigger")
-            .height(px(32.));
+        let portal = disclosure::profile().as_deref() != Some("external");
+        self.editor.visible(&StateCell::new(!portal));
+        self.trigger.visible(&StateCell::new(portal));
+        if portal {
+            self.trigger
+                .configure(ctx, &theme, &combo, Default::default())?;
+            self.trigger
+                .root_mut()
+                .automation_id("trigger")
+                .height(px(32.));
+        } else {
+            configure_editor(&mut self.editor, ctx, &theme, &combo, true)?;
+        }
         let popup_theme = theme.clone();
         let show_trigger = !profile().ends_with("no-disclosure");
-        self.combo.set_content::<ComboboxInput, _>(
+        self.combo.set_content::<PopupBody, _>(
             ctx,
             &theme,
             Default::default(),
             move |popup, ctx, combo| {
-                let editor = popup.body_mut();
-                editor.configure(
-                    ctx,
-                    &popup_theme,
-                    combo,
-                    ComboboxInputProps {
-                        show_trigger,
-                        ..Default::default()
-                    },
-                )?;
-                editor.width(px(220.));
-                editor.editor_mut().automation_id("editor");
+                let body = popup.body_mut();
+                body.root.flex_direction(flex_column());
+                if portal {
+                    configure_editor(&mut body.editor, ctx, &popup_theme, combo, show_trigger)?;
+                } else {
+                    body.editor.visible(&StateCell::new(false));
+                }
+                body.list.configure(ctx, &popup_theme, combo)?;
+                for value in ["Apple", "Banana"] {
+                    let theme = popup_theme.clone();
+                    let combo = combo.clone();
+                    body.list
+                        .body_mut()
+                        .handle()
+                        .push_with::<ComboboxItem, _>(move |item, ctx| {
+                            item.configure(
+                                ctx,
+                                &theme,
+                                &combo,
+                                ComboboxItemProps::new(value.to_owned(), value),
+                            )
+                        })
+                        .expect("queue disclosure fixture option");
+                }
                 Ok(())
             },
         )?;
@@ -150,6 +207,9 @@ fn profile() -> String {
 }
 
 async fn replay(ui: UiAutomation) -> anyhow::Result<()> {
+    if let Some(kind) = disclosure::profile() {
+        return disclosure::replay(ui, &kind).await;
+    }
     let profile = profile();
     let cases: Vec<Value> = serde_json::from_str(include_str!(
         "../tests/fixtures/combobox-validation-browser.json"

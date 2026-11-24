@@ -1,6 +1,6 @@
 //! The standalone Trigger is an unstyled native button with the pinned disclosure icon.
 mod events;
-use super::{ComboboxContext, ComboboxValue};
+use super::{ComboboxContext, ComboboxValue, model::Model};
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider},
@@ -25,6 +25,42 @@ use std::{
     cell::{Cell, RefCell},
     rc::Rc,
 };
+pub(super) fn bind_trigger_semantics<T: Clone + PartialEq + 'static>(
+    root: &mut Rect,
+    bindings: &Bindings,
+    model: &Model<T>,
+    required: &StateCell<bool>,
+    tab_stop_with_external_editor: bool,
+) {
+    root.semantic_expanded(&model.0.view.open)
+        .semantic_controls(model.trigger_controls());
+    let semantics = root.semantics_handle();
+    let interaction = root.interaction_handle();
+    bindings.watch(&model.0.input_inside_popup, move |inside| {
+        let (role, popup) = if inside {
+            (SemanticRole::ComboBox, SemanticPopup::Dialog)
+        } else {
+            (SemanticRole::Button, SemanticPopup::ListBox)
+        };
+        semantics.set_role(role);
+        semantics.set_has_popup(popup);
+        interaction.set_tab_stop(inside || tab_stop_with_external_editor);
+    });
+    let inside = model.0.input_inside_popup.clone();
+    let required = required.clone();
+    let required = bindings.cell([inside.dependency(), required.dependency()], move || {
+        inside.get_val() && required.get_val()
+    });
+    let semantics = root.semantics_handle();
+    bindings.watch(required.as_state(), move |required| {
+        if required {
+            semantics.set_required(true);
+        } else {
+            semantics.clear_required();
+        }
+    });
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct ComboboxTriggerProps<'a> {
     pub accessible_name: Option<&'a str>,
@@ -125,37 +161,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner
             .root
             .semantic_disabled(&disabled)
-            .semantic_expanded(&model.0.view.open)
-            .semantic_controls(model.trigger_controls())
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .align_items(align_center());
         if let Some(name) = props.accessible_name {
             self.inner.root.accessible_name(name.to_owned());
         }
-        let semantics = self.inner.root.semantics_handle();
-        let interaction = self.inner.root.interaction_handle();
-        let required = state.required.clone();
-        self.bindings
-            .watch(&model.0.input_inside_popup, move |inside| {
-                semantics.set_role(if inside {
-                    SemanticRole::ComboBox
-                } else {
-                    SemanticRole::Button
-                });
-                semantics.set_has_popup(if inside {
-                    SemanticPopup::Dialog
-                } else {
-                    SemanticPopup::ListBox
-                });
-                semantics.set_required(inside && required.get_val());
-                interaction.set_tab_stop(inside);
-            });
-        let inside = model.0.input_inside_popup.clone();
-        let semantics = self.inner.root.semantics_handle();
-        self.bindings.watch(&state.required, move |required| {
-            semantics.set_required(required && inside.get_val())
-        });
+        bind_trigger_semantics(
+            &mut self.inner.root,
+            &self.bindings,
+            &model,
+            &state.required,
+            false,
+        );
         let open = model.0.view.open.clone();
         let disabled_data = disabled.clone();
         let empty = model.0.view.empty.clone();

@@ -480,3 +480,21 @@ remains a separate integration point.
 The frozen Chrome fixture drives the official hidden input with 19 replacement
 events and records selection and query callbacks, editor text and popup state.
 This verifies the fill handling contract using synthetic input events.
+
+## Input disclosure
+
+The input's styled disclosure stays in sequential keyboard order. Its source
+render composition keeps that Tab stop even with an external editor. It exposes
+the listbox or dialog relationship, expansion state and required metadata from
+the same policy as a standalone Trigger.
+
+Previously the native input treated the icon as a pointer-only button. The
+original tab stop and control semantics are now bound to the actual button.
+Arrow keys from it request the editor. When it closes a popup, the actual
+focused origin is retained so focus can return to the standalone Trigger.
+A mouse press toggles the popup and restores focus to the external editor.
+Native outside-dismiss and intermediate blur used to close the popup before
+its own toggle, reopening it. The disclosure now belongs to the dismissal
+scope, and the editor ignores the intermediate blur from that press. Release
+does not toggle a second time. Tab still leaves the external editor and closes
+its popup. The window replay covers fourteen browser states.
