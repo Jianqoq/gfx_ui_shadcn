@@ -152,7 +152,7 @@ frame hashes accompany the corrected dark-mode evidence.
 ## Remaining full-component work
 
 - Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
-- Group-label association, arbitrary source render composition and non-selection modes.
+- Arbitrary source render composition, grouped collection variants and non-selection modes.
 - Native form registration/reset, inherited FieldSet cases and implicit submission counts;
   current form_snapshot only projects the selected values and required validity.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
@@ -379,3 +379,21 @@ The browser fixture in reference/check-combobox-scroll.mjs records 22 Nova and V
 It covers first-key opening, an offscreen preselected item, repeated and reverse navigation,
 hovering a clipped option, and filtering a scrolled list. The native replay compares item
 identity, active-descendant semantics, viewport height, row geometry and scroll offsets.
+
+## Group labels
+
+A Combobox Label names its nearest logical Combobox Group. A native layout wrapper
+can sit between them without affecting the association. Nested groups own separate
+labels. The Group keeps the existing explicit accessible-name option for callers
+that provide one.
+
+Callers previously supplied the accessible name independently of the visible label.
+Group registration is now window-local. The label resolves ancestry
+when the native structure changes and releases the prior group on removal or
+reparenting. Weak handles avoid retaining a retired group or leaking an association
+across windows.
+
+The browser fixture in reference/check-combobox-groups.mjs records 10 Nova and Vega
+states across label replacement, removal, cross-group movement and restoration. The
+native replay checks real labelled-by targets, direct option ownership, group ancestry
+and measured label height.

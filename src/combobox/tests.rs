@@ -1,3 +1,4 @@
+mod groups;
 mod scroll;
 use super::*;
 use gfx_ui::{

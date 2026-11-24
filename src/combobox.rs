@@ -25,6 +25,7 @@ pub use content::{
 pub use input::{ComboboxInput, ComboboxInputProps};
 pub use item::{ComboboxItem, ComboboxItemProps};
 pub use root::Combobox;
+mod groups;
 mod list;
 mod parts;
 pub use crate::text_filter::{FilterQuery as ComboboxFilterQuery, StringFilter as ComboboxFilter};

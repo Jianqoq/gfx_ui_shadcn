@@ -1,5 +1,8 @@
 //! Small source parts retain their own native surfaces and caller-owned composition.
-use super::ComboboxContext;
+use super::{
+    ComboboxContext,
+    groups::{self, LabelGroup},
+};
 use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
     Brush,
@@ -11,45 +14,67 @@ use gfx_ui::{
     semantics::SemanticRole,
     text::TextAlign,
 };
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct ComboboxGroup {
     #[child]
     pub root: DynChildren,
 }
 impl ComboboxGroup {
-    pub fn configure(
-        &mut self,
-        _: &mut BuildContext,
-        _: &Theme,
-        accessible_name: &str,
-    ) -> gfx_ui::errors::Result<()> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root
             .width(pct(100.))
             .flex_direction(flex_column())
-            .semantic_role(SemanticRole::Group)
-            .accessible_name(accessible_name.to_owned());
+            .semantic_role(SemanticRole::Group);
+        groups::register(ctx, self.root.as_mut())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        _: &Theme,
+        accessible_name: &str,
+    ) -> gfx_ui::errors::Result<()> {
+        ctx.validate_widget_owner(self.root.as_ref())?;
+        let semantics = self.root.semantics_handle();
+        if accessible_name.is_empty() {
+            semantics.clear_name();
+        } else {
+            semantics.set_name(accessible_name);
+        }
         Ok(())
     }
 }
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct ComboboxLabel {
     #[child]
     pub root: Text,
+    #[default(None)]
+    group: Option<LabelGroup>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl ComboboxLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.group = Some(LabelGroup::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let label = self.id();
+        self.group.as_mut().unwrap().prepare(ctx, label)
+    }
+
     pub fn configure(
         &mut self,
-        _: &mut BuildContext,
+        ctx: &mut BuildContext,
         theme: &Theme,
         label: &str,
     ) -> gfx_ui::errors::Result<()> {
+        ctx.validate_widget_owner(self.root.as_ref())?;
         self.bindings.clear();
         self.root
+            .semantic_role(SemanticRole::Label)
+            .accessible_name(label)
             .text(label.to_owned())
             .pad_left(px(8.))
             .pad_right(px(8.))
