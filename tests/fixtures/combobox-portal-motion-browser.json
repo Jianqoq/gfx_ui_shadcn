@@ -1,0 +1,146 @@
+[
+  {
+    "profile": "no-disclosure",
+    "frames": [
+      {
+        "action": "filtered",
+        "editor": "Ba",
+        "focus": "editor",
+        "options": [
+          "Banana"
+        ],
+        "expanded": true,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "action": "exiting",
+        "editor": "Ba",
+        "focus": "editor",
+        "options": [
+          "Banana"
+        ],
+        "expanded": false,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "action": "reopened",
+        "editor": "",
+        "focus": "editor",
+        "options": [
+          "Apple",
+          "Banana",
+          "Cherry"
+        ],
+        "expanded": true,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "unmounted",
+        "editor": null,
+        "focus": "trigger",
+        "options": [],
+        "expanded": false,
+        "mounted": false,
+        "same": false,
+        "side": null,
+        "gap": null,
+        "completions": [
+          true,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "profile": "explicit-anchor",
+    "frames": [
+      {
+        "action": "filtered",
+        "editor": "Ba",
+        "focus": "editor",
+        "options": [
+          "Banana"
+        ],
+        "expanded": true,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "action": "exiting",
+        "editor": "Ba",
+        "focus": "editor",
+        "options": [
+          "Banana"
+        ],
+        "expanded": false,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "action": "reopened",
+        "editor": "",
+        "focus": "editor",
+        "options": [
+          "Apple",
+          "Banana",
+          "Cherry"
+        ],
+        "expanded": true,
+        "mounted": true,
+        "same": true,
+        "side": "bottom",
+        "gap": 6,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "action": "unmounted",
+        "editor": null,
+        "focus": "trigger",
+        "options": [],
+        "expanded": false,
+        "mounted": false,
+        "same": false,
+        "side": null,
+        "gap": null,
+        "completions": [
+          true,
+          true,
+          false
+        ]
+      }
+    ]
+  }
+]

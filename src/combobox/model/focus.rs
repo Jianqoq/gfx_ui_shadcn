@@ -35,6 +35,18 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.focus.take();
             return Ok(());
         }
+        if !intent.input && self.0.input_inside_popup.get_val() {
+            // The popup editor still owns keyboard input during exit. Restoring
+            // here while it is mounted cuts its focus short, and an interrupted
+            // close must drop the return request when the popup opens again.
+            if self.0.view.open.get_val() {
+                self.0.focus.take();
+                return Ok(());
+            }
+            if self.0.popup_present.get() {
+                return Ok(());
+            }
+        }
         let target = if intent.input {
             self.0.input.get()
         } else {

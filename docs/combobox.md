@@ -160,7 +160,7 @@ frame hashes accompany the corrected dark-mode evidence.
   focus requests remain unverified. Programmatic focus automation is a different operation.
 - Additional overflow and clipping-boundary cases.
 - Reactive reconfiguration during animation and expanded native raster and interaction
-  comparisons, including completion notifications on interrupted portal reopening and hidden anchors.
+  comparisons, including Tab paths during portal exit and hidden anchors.
 - Configurable collator options beyond the default pinned filter contract.
 
 These remain requirements of the original all-component port, not accepted exceptions.
@@ -526,3 +526,35 @@ tests seek the same window Motion binding and verify the layout projection and
 pointer policy. The native window example replays Arrow Down and Escape on all
 four sides, advancing real presentation frames and checking that both
 transitions complete and a finished exit releases the old options.
+
+### Portal anchor with a styled disclosure
+
+The pinned browser registry places its styled disclosure on the same Base UI
+Trigger part as the external opener. The shared trigger reference can then
+point at the disclosure inside the popup. Reopening during exit can make the
+popup position react to its own movement. In Chrome this kept restarting the
+100 ms max-height and transform-origin transitions, so Base UI's completion
+observer never saw all animations finish even after the entrance ended.
+
+The comparison replays the same keyboard gesture with either the internal
+disclosure disabled or an explicit anchor on the external trigger. Both keep
+the same mounted surface on reopening, settle at the external anchor, and
+produce the opening, reopening and closing completion notifications in order.
+The native component keeps the external trigger's placement registration
+separate from the input disclosure. The native placement check also exercises
+the implicit anchor with the disclosure present. The browser's self-referencing
+placement loop is recorded as an upstream layout difference.
+
+### Keyboard focus during portal exit
+
+The browser keeps a focused popup editor active until the exit finishes.
+Arrow Down sent directly to that editor can interrupt the exit and reopen
+the same popup. Native previously returned focus to the trigger immediately
+and disabled the whole exit subtree. The animated exit now disables pointer
+targeting while preserving the editor as the keyboard owner. The focus return
+waits until the popup is no longer present, and reopening discards it. The
+existing check for a newer focus owner still takes precedence.
+
+The native window replay holds the exit at 40 ms and sends Arrow Down through
+the current focus, without focusing the trigger. Its four states match the
+browser's editor text, focus, mount, expansion, and completion notifications.

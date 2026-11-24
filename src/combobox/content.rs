@@ -430,7 +430,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         b.watch(&open, move |open| {
             use gfx_ui::interaction::PointerEvents;
             semantics.set_excluded(!open);
-            interaction.set_enabled(open);
+            // The exit is pointer-transparent. Disabling the whole subtree
+            // would also invalidate the still-present editor's keyboard focus.
             interaction.set_pointer_events(if open {
                 PointerEvents::Inherit
             } else {

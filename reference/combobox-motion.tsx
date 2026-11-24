@@ -9,12 +9,15 @@ const items = ["Apple", "Banana", "Cherry"]
 const query = new URLSearchParams(location.search)
 const multiple = query.has("multiple")
 const portal = query.has("portal")
-const editor = <ComboboxInput data-testid="editor" aria-label="Fruit" />
+const editor = (
+  <ComboboxInput data-testid="editor" aria-label="Fruit" showTrigger={!query.has("no-disclosure")} />
+)
 installDocumentTheme("nova", "light")
 
 function Scene() {
   const [open, setOpen] = React.useState(false)
   const completions = React.useRef<boolean[]>([])
+  const trigger = React.useRef<HTMLButtonElement>(null)
   React.useLayoutEffect(() => {
     Object.assign(window, {
       setComboboxMotionOpen: setOpen,
@@ -30,8 +33,8 @@ function Scene() {
         onOpenChange={setOpen}
         onOpenChangeComplete={value => { completions.current.push(value) }}
       >
-        {portal ? <ComboboxTrigger data-testid="trigger">Fruit</ComboboxTrigger> : editor}
-        <ComboboxContent side={side}>
+        {portal ? <ComboboxTrigger data-testid="trigger" ref={trigger}>Fruit</ComboboxTrigger> : editor}
+        <ComboboxContent side={side} anchor={query.has("explicit-anchor") ? trigger : undefined}>
           {portal && editor}
           <ComboboxList>
             {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}

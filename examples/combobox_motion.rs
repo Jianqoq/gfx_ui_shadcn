@@ -1,9 +1,11 @@
 //! Real Windows replay for the Combobox Motion binding.
+#[path = "combobox_motion/portal.rs"]
+mod portal;
 use anyhow::{Context, ensure};
 use gfx_ui_shadcn::{
     combobox::{
-        Combobox, ComboboxContentProps, ComboboxEvents, ComboboxInput, ComboboxItem,
-        ComboboxItemProps, ComboboxList, ComboboxState, Position, Side,
+        Combobox, ComboboxContentProps, ComboboxContext, ComboboxEvents, ComboboxInput,
+        ComboboxItem, ComboboxItemProps, ComboboxList, ComboboxState, Position, Side,
     },
     gfx_ui::{
         self,
@@ -87,31 +89,38 @@ impl WidgetInit for Scene {
                 },
                 ..Default::default()
             },
-            move |popup, ctx, combo| {
-                let list = popup.body_mut();
-                list.configure(ctx, &body_theme, combo)?;
-                for label in rows {
-                    let theme = body_theme.clone();
-                    let combo = combo.clone();
-                    list.body_mut()
-                        .handle()
-                        .push_with::<ComboboxItem, _>(move |item, ctx| {
-                            item.configure(
-                                ctx,
-                                &theme,
-                                &combo,
-                                ComboboxItemProps::new(label.into(), label),
-                            )?;
-                            item.automation_id(label);
-                            Ok(())
-                        })
-                        .map_err(anyhow::Error::from)?;
-                }
-                Ok(())
-            },
+            move |popup, ctx, combo| populate(ctx, &body_theme, combo, popup.body_mut(), rows),
         )?;
         Ok(())
     }
+}
+
+fn populate(
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    combo: &ComboboxContext,
+    list: &mut ComboboxList,
+    rows: [&'static str; 3],
+) -> gfx_ui::errors::Result<()> {
+    list.configure(ctx, theme, combo)?;
+    for label in rows {
+        let theme = theme.clone();
+        let combo = combo.clone();
+        list.body_mut()
+            .handle()
+            .push_with::<ComboboxItem, _>(move |item, ctx| {
+                item.configure(
+                    ctx,
+                    &theme,
+                    &combo,
+                    ComboboxItemProps::new(label.into(), label),
+                )?;
+                item.automation_id(label);
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
+    }
+    Ok(())
 }
 
 async fn replay(ui: UiAutomation) -> anyhow::Result<()> {
@@ -186,6 +195,9 @@ fn requested_side() -> anyhow::Result<Side> {
 }
 
 fn main() -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_COMBOBOX_PORTAL_MOTION").is_some() {
+        return portal::run();
+    }
     let window = Window::new(WindowConfig {
         title: "Combobox motion window replay".into(),
         width: 980,
