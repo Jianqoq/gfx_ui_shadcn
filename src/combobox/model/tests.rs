@@ -30,6 +30,7 @@ fn nodes(ctx: &mut BuildContext, host: &mut Host, model: &Model<String>) -> Vec<
             root.as_mut(),
             model,
             value.into(),
+            value,
             StateCell::new(disabled),
         )
         .unwrap()

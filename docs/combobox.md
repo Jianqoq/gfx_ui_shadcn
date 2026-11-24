@@ -152,8 +152,8 @@ frame hashes accompany the corrected dark-mode evidence.
 ## Remaining full-component work
 
 - Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
-- Arbitrary source render composition, grouped collection variants and non-selection modes.
-- Form autofill and the remaining field, validation callback and reset cases.
+- Arbitrary source render composition and grouped collection variants.
+- Native platform autofill delivery and the remaining field, validation callback and reset cases.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
   Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
@@ -455,3 +455,28 @@ FormContext::report_validity requests this focus explicitly. check_validity read
 validity without a focus transfer, and invalid submit requests use the same target.
 The official reference checks 33 focus, validity and submission states. The native
 window replay checks focus, popup state and submission for the three portal cases.
+
+
+## Host-supplied autofill
+
+Combobox::Root in the pinned registry exposes single and multiple selection.
+Base UI's internal non-selection mode belongs to its separate Autocomplete
+component. The registry's Combobox does not expose that mode.
+
+ComboboxContext::apply_autofill accepts a form value from a native host.
+It matches single-select options using the current filtered collection and
+the source's Unicode lowercase string comparison. A serialized value or
+authored label can match before the list is mounted. A miss mounts the list
+without opening it so it can match the registered visible text in source order.
+The observer waits for committed native child factories before resolving the
+latter match, and later editor edits or fill requests can supersede it.
+
+A match uses the same cancelable selection and query callbacks as an ordinary
+value change. It does not activate the option or request form submission.
+Disabled, read-only and multiple-selection roots ignore the fill. The
+component receives values from its host, while platform autofill delivery
+remains a separate integration point.
+
+The frozen Chrome fixture drives the official hidden input with 19 replacement
+events and records selection and query callbacks, editor text and popup state.
+This verifies the fill handling contract using synthetic input events.

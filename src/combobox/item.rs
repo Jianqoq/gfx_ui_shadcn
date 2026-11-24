@@ -85,6 +85,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             c.state()
                 .map_or_else(|_| String::new(), |state| (state.label)(&value))
         });
+        self.node.as_ref().unwrap().bind_text(label.as_state());
         self.root.accessible_name(&label);
         self.label.text(label);
         Ok(())
@@ -106,7 +107,14 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             old.retire();
         }
         let disabled = props.disabled.cloned().unwrap_or_default();
-        let n = Node::new(ctx, self.root.as_ref(), &m, props.value, disabled.clone())?;
+        let n = Node::new(
+            ctx,
+            self.root.as_ref(),
+            &m,
+            props.value,
+            props.label,
+            disabled.clone(),
+        )?;
         let b = &self.bindings;
         self.root
             .width(pct(100.))

@@ -1,0 +1,21 @@
+[
+  {"kind":"wire","payload":"SKU-B","editor":"Display Beta","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"label","payload":"DISPLAY BETA","editor":"Display Beta","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"rendered","payload":"RENDERED TWO","editor":"Display Beta","expanded":false,"listMounted":true,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"serialized-before-rendered","payload":"SKU-A","editor":"Display Alpha","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"A","reason":"none"},{"type":"query","value":"Display Alpha","reason":"none"}]},
+  {"kind":"static-wire","payload":"SKU-B","editor":"Display Beta","expanded":false,"listMounted":true,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"static-rendered","payload":"rendered TWO","editor":"Display Beta","expanded":false,"listMounted":true,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"multiple","payload":"SKU-B","editor":"","expanded":false,"listMounted":false,"events":[]},
+  {"kind":"readonly","payload":"SKU-B","editor":"","expanded":false,"listMounted":false,"events":[]},
+  {"kind":"disabled","payload":"SKU-B","editor":"","expanded":false,"listMounted":false,"events":[]},
+  {"kind":"cancelled","payload":"SKU-B","editor":"","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"B","reason":"none"}]},
+  {"kind":"controlled","payload":"SKU-B","editor":"Display Beta","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"controlled-stale","payload":"SKU-B","editor":"Display Beta","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]},
+  {"kind":"missing","payload":"not found","editor":"","expanded":false,"listMounted":true,"events":[]},
+  {"kind":"space-sensitive","payload":" SKU-B ","editor":"","expanded":false,"listMounted":true,"events":[]},
+  {"kind":"prevented","payload":"SKU-B","editor":"","expanded":false,"listMounted":false,"events":[]},
+  {"kind":"filtered","payload":"SKU-B","editor":"Display Alpha","expanded":true,"listMounted":true,"events":[]},
+  {"kind":"limit","payload":"SKU-B","editor":"","expanded":false,"listMounted":true,"events":[]},
+  {"kind":"greek-lowercase","payload":"ος","editor":"Display Greek","expanded":false,"listMounted":false,"events":[{"type":"selection","value":"G","reason":"none"},{"type":"query","value":"Display Greek","reason":"none"}]},
+  {"kind":"disabled-option","payload":"SKU-B","editor":"Display Beta","expanded":true,"listMounted":true,"events":[{"type":"selection","value":"B","reason":"none"},{"type":"query","value":"Display Beta","reason":"none"}]}
+]

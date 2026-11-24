@@ -4,6 +4,7 @@ pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
     id: ElementId,
     value: RefCell<Option<T>>,
+    text: RefCell<State<String>>,
     disabled: StateCell<bool>,
     pub visible: StateCell<bool>,
     pub selected: StateCell<bool>,
@@ -31,6 +32,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         root: &impl Widget,
         model: &Model<T>,
         value: T,
+        label: &str,
         disabled: StateCell<bool>,
     ) -> anyhow::Result<Self> {
         model.validate(ctx)?;
@@ -38,6 +40,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
             alive: Cell::new(true),
             id: root.id(),
             value: RefCell::new(Some(value)),
+            text: RefCell::new(State::new(label.to_owned())),
             disabled,
             visible: StateCell::new(true),
             selected: StateCell::new(false),
@@ -80,6 +83,13 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
             }
         });
         self.0.bindings.on_retire(move || drop(watch));
+    }
+    pub fn bind_text(&self, label: &State<String>) {
+        self.0.text.replace(label.clone());
+    }
+    pub(super) fn matches_text(&self, needle: &str) -> bool {
+        let source = self.0.text.borrow().clone();
+        source.get_ref().to_lowercase() == needle
     }
     pub fn id(&self) -> ElementId {
         self.0.id

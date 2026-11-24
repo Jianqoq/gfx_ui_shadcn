@@ -1,5 +1,8 @@
 //! A logical native owner retains the caller's popup tree across query, value and appearance edits.
-use super::{ComboboxContext, ComboboxEvents, ComboboxState, model::Model};
+use super::{
+    ComboboxContext, ComboboxEvents, ComboboxState,
+    model::{Model, autofill::Rows},
+};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
@@ -34,7 +37,22 @@ pub struct Combobox<T: Clone + PartialEq + 'static = String> {
 }
 impl<T: Clone + PartialEq + 'static> Combobox<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.model = Some(Model::new(ctx, self.root.as_ref())?);
+        let model = Model::new(ctx, self.root.as_ref())?;
+        let context = model.context();
+        let mount = self.mount.clone();
+        let factory = self.factory.clone();
+        ctx.on_layout_inputs_prepared(self.id(), move |ctx| {
+            let rows = match mount.get() {
+                Mount::Empty if factory.borrow().is_some() => Rows::Unrequested,
+                Mount::Queued => Rows::Pending,
+                _ if ctx.has_pending_widget_mutations() => Rows::Pending,
+                _ => Rows::Settled,
+            };
+            context
+                .model()
+                .map_or(Ok(false), |model| model.flush_autofill(ctx, rows))
+        })?;
+        self.model = Some(model);
         self.root
             .position(absolute())
             .inset_left(px(0.))

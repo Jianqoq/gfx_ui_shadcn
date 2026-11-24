@@ -2,12 +2,12 @@
 use super::*;
 use gfx_ui::interaction::component_event::ActivationSource;
 impl<T: Clone + PartialEq + 'static> Model<T> {
-    fn begin(&self) -> (u64, u64) {
+    pub(super) fn begin(&self) -> (u64, u64) {
         let command = self.0.command.get().wrapping_add(1);
         self.0.command.set(command);
         (self.generation(), command)
     }
-    fn current(&self, token: (u64, u64)) -> bool {
+    pub(super) fn current(&self, token: (u64, u64)) -> bool {
         self.valid(token.0) && self.0.command.get() == token.1
     }
     fn query(
@@ -37,7 +37,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.invalidate();
         Ok(true)
     }
-    fn value(
+    pub(super) fn value(
         &self,
         next: ComboboxSelection<T>,
         reason: ComboboxChangeReason,
