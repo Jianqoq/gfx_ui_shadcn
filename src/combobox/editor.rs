@@ -7,6 +7,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
+    ids::ElementId,
     semantics::{SemanticPopup, SemanticRole},
 };
 use std::rc::Rc;
@@ -150,6 +151,7 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
     ctx: &mut BuildContext,
     context: &ComboboxContext<T>,
     input: &Input,
+    disclosure: Option<ElementId>,
     bindings: &Bindings,
 ) -> anyhow::Result<()> {
     let model = context.model()?;
@@ -165,6 +167,7 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
         model.invalidate();
     }
     model.0.input.set(Some(id));
+    model.0.input_disclosure.set(disclosure);
     model.0.editor.replace(Some((id, input.root.editor_ref())));
     let mounted = context.clone();
     let form_input = model.0.form_owner.mount_implicit_input(
@@ -186,6 +189,7 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
             // Root cause: a stored numeric editor ID outlived its native owner. Clearing
             // only this registration also protects a newer editor from older cleanup.
             model.0.input.set(None);
+            model.0.input_disclosure.set(None);
             model.0.editor.take();
             model.0.input_anchor.set_if_changed(None);
             model.0.input_visible.set(false);

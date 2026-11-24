@@ -89,7 +89,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxChipsInput<T> {
             model.validate(ctx)?;
             self.chips.prepare(ctx, context)?;
             if !self.published {
-                super::editor::register(ctx, context, self.inner.as_ref(), &self.bindings)?;
+                super::editor::register(ctx, context, self.inner.as_ref(), None, &self.bindings)?;
                 self.published = true;
             }
             model.prepare(ctx)?;

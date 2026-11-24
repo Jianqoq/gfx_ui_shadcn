@@ -387,16 +387,27 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .flex_direction(flex_column());
         let c = context.clone();
         self.inner.popup.on_dismiss_requested(ctx, move |e| {
+            let model = c.model()?;
             let reason = match e.event.source {
                 gfx_ui::interaction::component_event::DismissSource::Escape => {
                     super::ComboboxChangeReason::EscapeKey
                 }
                 gfx_ui::interaction::component_event::DismissSource::FocusOut { .. } => {
+                    // A validation focus transfer to the outer Trigger is internal
+                    // to the same Combobox, even though the editor is portaled.
+                    if model
+                        .0
+                        .trigger
+                        .get()
+                        .is_some_and(|target| e.focused_element() == Some(target))
+                    {
+                        return Ok(());
+                    }
                     super::ComboboxChangeReason::FocusOut
                 }
                 _ => super::ComboboxChangeReason::OutsidePress,
             };
-            c.model()?.request_open(false, reason, None)?;
+            model.request_open(false, reason, None)?;
             Ok(())
         });
         self.context = Some(context.clone());

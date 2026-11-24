@@ -139,6 +139,15 @@ impl FormContext {
     pub fn check_validity(&self, ctx: &BuildContext) -> anyhow::Result<bool> {
         Ok(self.model()?.collect(ctx)?.1.is_none())
     }
+    /// Validate and request focus for the first invalid control.
+    pub fn report_validity<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
+        let (_, invalid) = self.model()?.collect(&event.build_context()?)?;
+        if let Some(Some(id)) = invalid {
+            event.request_focus_with_visibility(id, true);
+        }
+        Ok(invalid.is_none())
+    }
+
     pub fn submit<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
         let (submitted, focus) = self.submit_in(&event.build_context()?)?;
         if let Some(id) = focus {
@@ -234,3 +243,6 @@ pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> 
 
 #[cfg(test)]
 mod implicit_tests;
+
+#[cfg(test)]
+mod combobox_focus_tests;

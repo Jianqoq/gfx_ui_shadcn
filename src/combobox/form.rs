@@ -90,17 +90,25 @@ impl<T: Clone + PartialEq + 'static> FormControl for Combobox<T> {
         Ok(Control::new(ctx, move |name| {
             let snapshot = owner.form_snapshot(name)?;
             let model = owner.model()?;
+            let parts = &model.0;
+            // The hidden validation input redirects focus to the source trigger when
+            // the editor lives in a popup. A mounted editor can supply that trigger.
+            let focus_target = if parts.input_visible.get() {
+                if parts.input_inside_popup.get_val() {
+                    parts.input_disclosure.get()
+                } else {
+                    parts.input.get()
+                }
+            } else {
+                None
+            }
+            .or(parts.trigger.get());
             Ok(crate::form::FieldSnapshot {
                 entries: snapshot.entries,
                 error: snapshot
                     .value_missing
                     .then_some(crate::form::ValidationError::ValueMissing),
-                focus_target: model
-                    .0
-                    .input
-                    .get()
-                    .filter(|_| model.0.input_visible.get())
-                    .or(model.0.trigger.get()),
+                focus_target,
             })
         })
         .blocks_implicit_submission(true))

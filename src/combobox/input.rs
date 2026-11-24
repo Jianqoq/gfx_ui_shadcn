@@ -10,6 +10,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
+    ids::ElementId,
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
@@ -56,6 +57,7 @@ pub struct ComboboxInput<T: Clone + PartialEq + 'static = String> {
     chips: super::chips::reading::Reading<T>,
     owner: crate::owner::Owner,
     context: Option<ComboboxContext<T>>,
+    disclosure: Option<ElementId>,
     published: bool,
     visible: bool,
 }
@@ -80,6 +82,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             chips,
             owner,
             context: None,
+            disclosure: None,
             published: false,
             visible: true,
         }))
@@ -95,7 +98,13 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             m.validate(ctx)?;
             self.chips.prepare(ctx, c)?;
             if !self.published {
-                super::editor::register(ctx, c, self.inner.input.root.as_ref(), &self.bindings)?;
+                super::editor::register(
+                    ctx,
+                    c,
+                    self.inner.input.root.as_ref(),
+                    self.disclosure,
+                    &self.bindings,
+                )?;
                 self.published = true;
             }
             m.prepare(ctx)?;
@@ -284,6 +293,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                 }
             }));
         self.context = Some(context.clone());
+        self.disclosure = props.show_trigger.then_some(self.inner.trigger.id());
         self.published = false;
         Ok(())
     }

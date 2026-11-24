@@ -15,7 +15,7 @@ native focus among the rendered chips and back to that same editor. The input us
 Disabled options remain keyboard-navigable but reject selection and pointer hover.
 Home/End retain caret semantics. IME composition does not select options. Enter with an
 active option is consumed; Enter without one closes the popup and leaves submission to
-the surrounding form policy. That surrounding form integration remains unfinished.
+the surrounding form policy. See the form ownership and validation sections below.
 
 A query edit is a cancelable proposal, not an external buffer replacement. The editor
 publishes its own accepted transaction, then the Root updates filtering/open policy.
@@ -153,7 +153,7 @@ frame hashes accompany the corrected dark-mode evidence.
 
 - Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
 - Arbitrary source render composition, grouped collection variants and non-selection modes.
-- Expanded form coverage for implicit submission counts, invalid-focus transitions and autofill.
+- Form autofill and the remaining field, validation callback and reset cases.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
   Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
@@ -441,3 +441,17 @@ a disabled default button, and open popups with and without an active option.
 Native regression tests check association, additional text controls, default
 button routing, and live form rebinding.
 The combobox_implicit window replay also drives the real editor and default button through all 32 states.
+
+## Validation focus
+
+The hidden required control redirects validation focus by editor placement. An
+external editor receives focus directly. A closed popup uses its standalone
+Trigger. An open popup prefers its own rendered disclosure button and uses the
+standalone Trigger when that button was omitted. A transfer to either Trigger
+keeps the popup open. The previous validation route sent focus straight back to
+the search editor whenever it happened to be visible.
+
+FormContext::report_validity requests this focus explicitly. check_validity reads
+validity without a focus transfer, and invalid submit requests use the same target.
+The official reference checks 33 focus, validity and submission states. The native
+window replay checks focus, popup state and submission for the three portal cases.

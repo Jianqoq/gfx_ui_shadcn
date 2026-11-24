@@ -68,6 +68,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub selected_values: State<Vec<T>>,
     pub active: StateCell<Option<ElementId>>,
     pub input: Cell<Option<ElementId>>,
+    pub input_disclosure: Cell<Option<ElementId>>,
     pub editor: RefCell<Option<(ElementId, Weak<crate::text_field::Editor>)>>,
     pub list: Cell<Option<ElementId>>,
     pub popup: Cell<Option<ElementId>>,
@@ -164,6 +165,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             selected_values: State::new(Vec::new()),
             active: StateCell::new(None),
             input: Cell::new(None),
+            input_disclosure: Cell::new(None),
             editor: RefCell::new(None),
             list: Cell::new(None),
             popup: Cell::new(None),
@@ -342,6 +344,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.active.set(None);
         self.0.anchor.set(None);
         self.0.input.set(None);
+        self.0.input_disclosure.set(None);
         self.0.editor.take();
         self.0.trigger.set(None);
         self.0.trigger_anchor.set(None);
