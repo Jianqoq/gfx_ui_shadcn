@@ -4161,7 +4161,9 @@
         "tests/slider_format.rs",
         "tests/slider_alignment.rs",
         "tests/slider_accessibility.rs",
-        "tests/slider_visibility.rs"
+        "tests/slider_visibility.rs",
+        "tests/slider_direction.rs",
+        "examples/slider_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",
@@ -4175,7 +4177,11 @@
         "docs/screenshots/slider-accessibility/native-slider-accessibility-nova-light-referenced-label-initial.png",
         "docs/screenshots/slider-accessibility/native-slider-accessibility-nova-dark-label-and-reference-relations.png",
         "docs/screenshots/slider-accessibility/native-slider-accessibility-vega-light-ordered-labels-initial.png",
-        "docs/screenshots/slider-accessibility/native-slider-accessibility-vega-dark-vertical-disabled-restore.png"
+        "docs/screenshots/slider-accessibility/native-slider-accessibility-vega-dark-vertical-disabled-restore.png",
+        "docs/screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-initial.png",
+        "docs/screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-initial.png",
+        "docs/screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-first-switch.png",
+        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-first-switch.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

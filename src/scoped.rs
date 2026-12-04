@@ -291,11 +291,23 @@ impl<V: Value> Provider<V> {
         order: ProviderOrder,
     ) -> gfx_ui::errors::Result<Self> {
         let registry = Registry::<V>::get(ctx, owner)?;
-        let shared = registry.upgrade().expect("window owns context registry");
-        shared.ensure_cleanup(ctx, owner.id())?;
+        Self::register(ctx, owner.id(), registry, value, order)
+    }
+
+    fn register(
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        registry: Weak<Registry<V>>,
+        value: StateCell<V>,
+        order: ProviderOrder,
+    ) -> gfx_ui::errors::Result<Self> {
+        let shared = registry
+            .upgrade()
+            .ok_or_else(|| anyhow::anyhow!("Context window has retired"))?;
+        shared.ensure_cleanup(ctx, owner)?;
         let lease = shared.lease();
         let entry = Rc::new(ProviderEntry {
-            owner: owner.id(),
+            owner,
             lease,
             alive: Cell::new(true),
             value,
@@ -308,7 +320,7 @@ impl<V: Value> Provider<V> {
         shared
             .owners
             .borrow_mut()
-            .get_mut(&owner.id())
+            .get_mut(&owner)
             .unwrap()
             .providers
             .push(lease);

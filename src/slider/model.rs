@@ -51,7 +51,7 @@ struct Inner {
     gesture: RefCell<Option<gesture::Gesture>>,
     dragging: Cell<bool>,
     captured: StateCell<bool>,
-    direction: StateCell<Direction>,
+    control_direction: StateCell<Direction>,
     fieldset: crate::fieldset::Reading,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
@@ -92,7 +92,7 @@ impl Model {
     pub fn new(
         ctx: &mut BuildContext,
         root: &impl Widget,
-        direction: StateCell<Direction>,
+        control_direction: StateCell<Direction>,
     ) -> gfx_ui::errors::Result<Self> {
         let fieldset = crate::fieldset::Reading::new(ctx, root)?;
         let model = Self(Rc::new(Inner {
@@ -109,7 +109,7 @@ impl Model {
             gesture: RefCell::default(),
             dragging: Cell::new(false),
             captured: StateCell::new(false),
-            direction,
+            control_direction,
             fieldset,
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
@@ -121,8 +121,8 @@ impl Model {
         })?;
         Ok(model)
     }
-    pub fn direction(&self) -> Direction {
-        self.0.direction.get_val()
+    pub fn control_direction(&self) -> Direction {
+        self.0.control_direction.get_val()
     }
     pub fn captured(&self) -> StateCell<bool> {
         self.0.captured.clone()
@@ -307,16 +307,19 @@ impl Model {
         }
         Ok(())
     }
-    pub fn key(&self, ordinal: usize, key: SliderKey, shift: bool) -> anyhow::Result<bool> {
+    pub fn key(
+        &self,
+        ordinal: usize,
+        key: SliderKey,
+        shift: bool,
+        direction: Direction,
+    ) -> anyhow::Result<bool> {
         let s = self.snapshot()?;
         if s.disabled || ordinal >= s.thumb_count || s.values.is_empty() {
             return Ok(false);
         }
         let index = s.thumb_index(ordinal);
-        let Some(value) =
-            s.scale
-                .keyboard(&s.value, index, key, self.0.direction.get_val(), shift)?
-        else {
+        let Some(value) = s.scale.keyboard(&s.value, index, key, direction, shift)? else {
             return Ok(false);
         };
         let change = SliderChange {

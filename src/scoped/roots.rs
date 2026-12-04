@@ -151,19 +151,28 @@ impl<V: Value> ProviderRoots<V> {
         ctx: &mut BuildContext,
         root: &impl Widget,
     ) -> gfx_ui::errors::Result<()> {
-        self.member.validate(ctx)?;
         ctx.validate_widget_owner(root)?;
+        self.add_root_id(ctx, root.id())
+    }
+
+    pub(crate) fn add_root_id(
+        &self,
+        ctx: &mut BuildContext,
+        root: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        self.member.validate(ctx)?;
+        ctx.validate_owner(root)?;
         let entry = &self.member.entry;
         entry.prepare_roots(ctx)?;
         {
             let roots = entry.roots.borrow();
-            if roots.iter().any(|p| p.member.entry.owner == root.id()) {
+            if roots.iter().any(|p| p.member.entry.owner == root) {
                 drop(roots);
                 return self.prepare(ctx);
             }
             for member in roots.iter() {
-                if contains(ctx, member.member.entry.owner, root.id())?
-                    || contains(ctx, root.id(), member.member.entry.owner)?
+                if contains(ctx, member.member.entry.owner, root)?
+                    || contains(ctx, root, member.member.entry.owner)?
                 {
                     return Err(anyhow::anyhow!("Context roots must be disjoint").into());
                 }
@@ -179,7 +188,7 @@ impl<V: Value> ProviderRoots<V> {
             .borrow()
             .values()
             .filter_map(Weak::upgrade)
-            .filter(|p| p.alive.get() && p.owner == root.id())
+            .filter(|p| p.alive.get() && p.owner == root)
         {
             if let ProviderOrder::Roots(order) = &provider.order
                 && !entry.order.related(order)
@@ -190,9 +199,10 @@ impl<V: Value> ProviderRoots<V> {
                 .into());
             }
         }
-        let provider = Provider::with_value(
+        let provider = Provider::register(
             ctx,
             root,
+            self.member.registry.clone(),
             entry.value.clone(),
             ProviderOrder::Roots(entry.order.clone()),
         )?;
@@ -205,14 +215,23 @@ impl<V: Value> ProviderRoots<V> {
         ctx: &BuildContext,
         root: &impl Widget,
     ) -> gfx_ui::errors::Result<()> {
-        self.member.validate(ctx)?;
         ctx.validate_widget_owner(root)?;
+        self.remove_root_id(ctx, root.id())
+    }
+
+    pub(crate) fn remove_root_id(
+        &self,
+        ctx: &BuildContext,
+        root: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        self.member.validate(ctx)?;
+        ctx.validate_owner(root)?;
         let entry = &self.member.entry;
         let removed = {
             let mut roots = entry.roots.borrow_mut();
             roots
                 .iter()
-                .position(|p| p.member.entry.owner == root.id())
+                .position(|p| p.member.entry.owner == root)
                 .map(|i| roots.remove(i))
         };
         drop(removed);

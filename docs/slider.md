@@ -939,8 +939,31 @@ independent; finite caches and controlled values retain their original contracts
 
 ## Direction scope for composed parts
 
-Base UI 1.6.0 resolves pointer direction at Slider Control and keyboard direction at each
-Thumb. The pinned shadcn wrapper creates those parts together under the same provider.
-The native Slider currently reads both directions from Control. Acceptance of custom
-part composition must cover a nested provider around an individual Thumb, keeping pointer
-mapping at Control and resolving keyboard direction at the Thumb's own scope.
+Base UI 1.6.0 resolves pointer direction at Slider Control. Each Thumb independently
+uses its nearest direction for horizontal keyboard steps and its half-width centering
+translation. CSS inline direction chooses the positioning edge separately. The pinned
+shadcn wrapper creates these parts under one provider by default.
+
+A failed-first geometry test found a 12-pixel displacement in Nova when Control was
+RTL and the first Thumb was LTR. The Slider was reusing the Control reading for both
+thumbs. Each native Thumb now owns a retained direction reading, with the Control
+reading reserved for pointer mapping. Live updates preserve the numeric input owner,
+focused element and current values.
+
+For custom composition, add a mounted physical Thumb to a normal DirectionScope with
+Slider::thumb_direction_target and DirectionScope::add_target. The target belongs to
+one window and one mounted thumb. It survives value changes, can be removed from the
+scope to restore inheritance and expires when its corresponding thumb is removed.
+A later part at the same ordinal receives a different target.
+
+Run node reference/capture-slider-direction.mjs to replay the installed Base UI parts
+with the pinned shadcn recipes in Chromium. The 12 profiles cover horizontal LTR and
+RTL layout and vertical layout in Nova/Vega Light/Dark. The native geometry regression
+replays the 96 measured states. The slider_direction example checks physical input
+and focus in the same profiles. The native click sequence resets the starting values
+between the LTR and RTL passes to keep the click point clear of the thumbs.
+
+[Chromium Nova capture](screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-initial.png)
+and [native Nova capture](screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-initial.png)
+show the first Thumb with its local LTR value and the second with inherited RTL.
+Slider remains in progress for the other composition, form, platform and raster cases.

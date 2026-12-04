@@ -102,9 +102,11 @@ impl Pointer {
                     p.sync_hover(event);
                     if model.active_index().is_some() {
                         let before = model.active_index();
-                        if let Some(value) =
-                            p.value_for(&model.snapshot()?, event.position, model.direction())?
-                        {
+                        if let Some(value) = p.value_for(
+                            &model.snapshot()?,
+                            event.position,
+                            model.control_direction(),
+                        )? {
                             model.move_to(value)?;
                         }
                         if before != model.active_index() {
@@ -249,7 +251,7 @@ impl Pointer {
             0.
         });
         let value = self
-            .value_for(&s, point, model.direction())?
+            .value_for(&s, point, model.control_direction())?
             .unwrap_or(s.scale.min);
         if model.press(ordinal, direct.is_some(), value)? {
             self.last_position.set(Some(point));

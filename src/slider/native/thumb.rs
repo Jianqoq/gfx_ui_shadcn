@@ -8,11 +8,17 @@ use gfx_ui::{
         SemanticsHandle,
     },
 };
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 mod input;
 mod skin;
+pub(super) struct ThumbDirection {
+    pub target: DirectionTarget,
+    pub reading: DirectionReading,
+}
+
 pub(super) struct Part {
     pub ordinal: usize,
+    pub direction: OnceCell<ThumbDirection>,
     pub id: Cell<Option<ElementId>>,
     pub target: Cell<Option<ElementId>>,
     pub size: Cell<(f32, f32)>,
@@ -46,6 +52,7 @@ impl Part {
     pub fn new(ordinal: usize, observe_resize: bool) -> Self {
         Self {
             ordinal,
+            direction: OnceCell::new(),
             id: Cell::new(None),
             target: Cell::new(None),
             size: Cell::new((0., 0.)),
@@ -115,6 +122,15 @@ impl Thumb {
         self.inner.numeric.surface_mut().drop_events(ctx)?;
         self.model = Some(model.clone());
         self.value_text_revision = None;
+        let root = self.inner.root.as_ref();
+        let direction = ThumbDirection {
+            target: DirectionTarget::new(ctx, root)?,
+            reading: use_direction(ctx, root)?,
+        };
+        let keyboard_direction = direction.reading.source();
+        part.direction
+            .set(direction)
+            .map_err(|_| anyhow::anyhow!("Slider thumb already has a retained root"))?;
         self.part = Some(part.clone());
         self.theme = Some(theme.clone());
         part.id.set(Some(self.inner.numeric.id()));
@@ -227,7 +243,8 @@ impl Thumb {
                     Key::Named(NamedKey::End) => super::super::SliderKey::End,
                     _ => return Ok(()),
                 };
-                weak.model()?.key(ordinal, key, mods.shift_key())?;
+                weak.model()?
+                    .key(ordinal, key, mods.shift_key(), keyboard_direction.get_val())?;
                 Ok(())
             });
         let weak = model.clone();
@@ -256,6 +273,11 @@ impl Thumb {
 }
 fn before(v: &mut Thumb, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
     if let (Some(context), Some(part), Some(theme)) = (&v.model, &v.part, &v.theme) {
+        part.direction
+            .get()
+            .expect("configured Thumb owns a direction reading")
+            .reading
+            .prepare(ctx)?;
         let model = context.model()?;
         let reading = model.thumb_reading(part.ordinal)?;
         // A locale can change readable text while the numeric/geometry cache stays valid.

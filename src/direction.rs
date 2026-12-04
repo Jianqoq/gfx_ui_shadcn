@@ -10,7 +10,7 @@ use gfx_ui::{
     macros::component,
     var::StateCell,
 };
-pub use scope::DirectionScope;
+pub use scope::{DirectionScope, DirectionTarget};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Direction {

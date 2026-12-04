@@ -55,7 +55,11 @@ fn absent_default_uses_first_configured_min_and_scalar_keeps_two_physical_thumbs
             !model.press(1, false, 60.).unwrap(),
             "the source's scalar track tie can select an invalid physical ordinal"
         );
-        assert!(model.key(1, SliderKey::Right, false).unwrap());
+        assert!(
+            model
+                .key(1, SliderKey::Right, false, model.control_direction())
+                .unwrap()
+        );
         assert_eq!(state.value(), Some(SliderValue::Scalar(11.)));
     });
 }
@@ -64,7 +68,9 @@ fn one_element_array_pointer_proposal_is_scalar_but_default_template_stays_one_t
     with_build_context(|ctx| {
         let state = SliderState::new(SliderValue::Array(vec![35.]));
         let (_root, model) = configured(ctx, &state, SliderEvents::default());
-        model.key(0, SliderKey::Right, false).unwrap();
+        model
+            .key(0, SliderKey::Right, false, model.control_direction())
+            .unwrap();
         assert_eq!(state.value(), Some(SliderValue::Array(vec![36.])));
         model.press(0, false, 60.).unwrap();
         model.release(false).unwrap();
@@ -173,7 +179,11 @@ fn keyboard_cancel_errors_and_canceled_capture_never_commit() {
                 on_value_committed: Some(Rc::new(|_| panic!("canceled changes must not commit"))),
             },
         );
-        assert!(!model.key(0, SliderKey::Right, false).unwrap());
+        assert!(
+            !model
+                .key(0, SliderKey::Right, false, model.control_direction())
+                .unwrap()
+        );
         assert_eq!(state.value(), Some(SliderValue::Array(vec![20., 70.])));
         model
             .configure(
@@ -185,7 +195,11 @@ fn keyboard_cancel_errors_and_canceled_capture_never_commit() {
                 },
             )
             .unwrap();
-        assert!(model.key(0, SliderKey::Right, false).is_err());
+        assert!(
+            model
+                .key(0, SliderKey::Right, false, model.control_direction())
+                .is_err()
+        );
         assert_eq!(state.value(), Some(SliderValue::Array(vec![20., 70.])));
         model
             .configure(
@@ -213,7 +227,11 @@ fn raw_arrays_stay_unclamped_empty_arrays_have_no_parts_and_invalid_updates_are_
         assert_eq!(model.snapshot().unwrap().values, vec![-20., 120.]);
         state.set_value(SliderValue::Array(vec![]));
         assert_eq!(model.snapshot().unwrap().thumb_count, 0);
-        assert!(!model.key(0, SliderKey::Right, false).unwrap());
+        assert!(
+            !model
+                .key(0, SliderKey::Right, false, model.control_direction())
+                .unwrap()
+        );
         state.set_value(SliderValue::Scalar(f64::NAN));
         assert!(model.snapshot().is_err());
     });
@@ -269,18 +287,26 @@ fn native_controller_matches_all_frozen_browser_keyboard_phases_and_callback_ord
                 let op = phase["op"].as_str().unwrap();
                 match op {
                     "right" => {
-                        model.key(0, SliderKey::Right, false).unwrap();
+                        model
+                            .key(0, SliderKey::Right, false, model.control_direction())
+                            .unwrap();
                     }
                     "large-up" => {
-                        model.key(0, SliderKey::Up, true).unwrap();
+                        model
+                            .key(0, SliderKey::Up, true, model.control_direction())
+                            .unwrap();
                     }
                     "end" => {
-                        model.key(0, SliderKey::End, false).unwrap();
+                        model
+                            .key(0, SliderKey::End, false, model.control_direction())
+                            .unwrap();
                     }
                     "home-last" => {
                         let count = model.snapshot().unwrap().thumb_count;
                         if count > 0 {
-                            model.key(count - 1, SliderKey::Home, false).unwrap();
+                            model
+                                .key(count - 1, SliderKey::Home, false, model.control_direction())
+                                .unwrap();
                         }
                     }
                     _ => {}
@@ -439,7 +465,11 @@ fn rejected_candidates_cannot_replace_a_committed_slider_configuration() {
             model.snapshot().unwrap().value,
             SliderValue::Array(vec![20., 70.])
         );
-        assert!(model.key(0, SliderKey::Right, false).unwrap());
+        assert!(
+            model
+                .key(0, SliderKey::Right, false, model.control_direction())
+                .unwrap()
+        );
         assert_eq!(original.value(), Some(SliderValue::Array(vec![21., 70.])));
     });
 }
@@ -466,7 +496,11 @@ fn retained_single_value_thumbs_share_the_official_logical_index_in_every_path()
             assert_eq!(model.snapshot().unwrap().thumb_count, 2);
             let expected = match action {
                 "key" => {
-                    assert!(model.key(1, SliderKey::Right, false).unwrap());
+                    assert!(
+                        model
+                            .key(1, SliderKey::Right, false, model.control_direction())
+                            .unwrap()
+                    );
                     Some(SliderValue::Array(vec![26.]))
                 }
                 "input" => {

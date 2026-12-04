@@ -29,7 +29,6 @@ fn update_thumb(
     s: &SliderSnapshot,
     size: (f32, f32),
     control_content: (f32, f32),
-    behavior_direction: Direction,
     indicator: &mut (Option<f64>, Option<f64>),
 ) -> bool {
     if !part.ready.get() {
@@ -105,7 +104,14 @@ fn update_thumb(
         } else {
             distance
         };
-        let shift = if behavior_direction == Direction::Rtl {
+        let direction = part
+            .direction
+            .get()
+            .expect("mounted Thumb owns a direction reading")
+            .reading
+            .source()
+            .get_val();
+        let shift = if direction == Direction::Rtl {
             extent.0 * 0.5
         } else {
             -extent.0 * 0.5
@@ -149,14 +155,7 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
     });
     let mut changed = false;
     for part in v.parts.borrow().iter() {
-        changed |= update_thumb(
-            part,
-            s,
-            size,
-            control_content,
-            v.direction.source().get_val(),
-            &mut v.indicator_position,
-        );
+        changed |= update_thumb(part, s, size, control_content, &mut v.indicator_position);
     }
     let track_size = v.inner.track.get_base().get_size();
     let axis = f64::from(if vertical { track_size.1 } else { track_size.0 });

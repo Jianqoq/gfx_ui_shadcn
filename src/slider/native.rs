@@ -8,7 +8,7 @@ use super::{
 };
 use crate::{
     bindings::Bindings,
-    direction::{Direction, DirectionReading, use_direction},
+    direction::{Direction, DirectionReading, DirectionTarget, use_direction},
     native_alias::native_alias,
     style::Style,
     theme::Theme,
@@ -107,6 +107,16 @@ impl Slider {
     }
     pub fn control_mut(&mut self) -> &mut Rect {
         self.inner.control.as_mut()
+    }
+    /// Returns the retained direction root of a mounted physical thumb.
+    /// Call after the Slider's initial layout or the value-shape change has committed.
+    pub fn thumb_direction_target(&self, ordinal: usize) -> Option<DirectionTarget> {
+        self.parts
+            .borrow()
+            .get(ordinal)?
+            .direction
+            .get()
+            .map(|scope| scope.target.clone())
     }
     pub fn track_mut(&mut self) -> &mut Rect {
         self.inner.track.as_mut()
