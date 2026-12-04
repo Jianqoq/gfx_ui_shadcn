@@ -53,7 +53,7 @@ try {
   for (const mode of ["default", "auto", "preserve", "ref", "resolve", "resolve-default", "resolve-preserve"]) {
     cases.push(await capture(page, mode, "keyboard", "escape"))
   }
-  for (const mode of ["default", "ref", "resolve"]) {
+  for (const mode of ["default", "auto", "ref", "resolve", "resolve-default", "resolve-preserve"]) {
     cases.push(await capture(page, mode, "mouse", "outside"))
   }
   cases.push(await capture(page, "resolve", "activation", "escape"))
