@@ -146,6 +146,32 @@ let receipt = inline.configure(
 )?;
 ```
 
+
+### Native controls between text runs
+
+An `InlineNode::Widget` reserves space for a retained native control in the same paragraph.
+Pass one `InlineWidget` factory per key to `configure_with_widgets`. An unmatched or repeated
+binding is rejected before a replacement is queued. A factory failure returns a rejected
+receipt and preserves the previously committed controls, text and navigation handlers.
+
+An inline host is outside the paragraph's Taffy flow. It first takes its own native
+layout size, then contributes that width, ascent and descent through the renderer's
+prepared text layout. `InlineWidget::new` uses the bottom edge as the baseline.
+`InlineWidget::with_text_baseline` accepts a selector for a descendant `Text` and uses
+its first prepared baseline. The same glyph layout resolves wrapping, writing direction
+and placement. An object stays whole at a wrap boundary. Its real widget owns painting,
+pointer activation, keyboard focus and accessibility. Control and link focus order
+follows their position in the paragraph. Text-only labels omit generated object markers
+because the control has its own accessible node.
+
+Width changes reflow the text around the mounted control without reconstructing it.
+A change to the control's measured metrics requests a layout retry before the frame
+can be presented. Stable metrics reuse the existing inline measure and placements.
+The [Card example](../examples/support/card_inline_widgets.rs) shows a real Badge and
+Button with a native text baseline and an application-owned activation callback.
+Browser-style selection and clipboard serialization across arbitrary embedded controls
+need separate verification.
+
 ### Segment breaks across text leaves
 
 The inline compiler now keeps the previous character, the pending space's source

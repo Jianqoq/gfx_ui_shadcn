@@ -235,15 +235,33 @@ for a Card with emphasis, a wrapping link and an image between literal text runs
 
 The [segment-break comparison](prose.md#segment-breaks-across-text-leaves)
 covers source whitespace around inline links within title and description.
-A browser-only follow-up used installed Badge and Button children between text
-runs across 260px, 172px and 122px Card widths, in LTR and RTL. Both Nova and
-Vega kept the same focused Button through resizing and supported Enter and
-pointer activation. The Badge and Button stayed intact while surrounding text
-wrapped. The native inline formatter still needs an atomic inline layout
-participant for retained widget children to cover this composition. The pinned
-Cosmic Text ShapeLine API preserved an object's full measured width, ascent and
-descent at a single replacement cluster through LTR and RTL wrapping. That
-validates the text-layout input for a future native retained widget integration.
+CardTitle and CardDescription can host an actual Badge or Button between text
+runs. The paragraph uses the control's natural size and baseline to wrap the text,
+and repositions the same native instance as the Card resizes. See [Prose](prose.md#native-controls-between-text-runs)
+for the binding and measurement rules.
+
+The native DX12 and pinned Chromium fixtures each exercise Nova/Vega, light/dark,
+LTR/RTL, and two additional cases with links on both sides of the Button. Across
+Card widths of 260px, 172px and 122px, both surfaces preserve Button focus and
+identity, support Enter and pointer activation, and place the Button between the
+links in Tab order. The 30 states match all Card, Title and Description boxes.
+The largest Button position difference is 0.029px horizontally. The Badge differs
+by up to 0.672px horizontally and 1px vertically at the narrow Vega wrap. These
+measurements cover box geometry and the described interactions. Glyph raster
+equivalence and other inline hosts remain separate fidelity checks.
+
+The narrow Vega title leaves the Badge alone on a 24px row. Chromium keeps the
+title's 18px baseline offset on that row. The native row derives its ascent and
+descent from the Arial glyph that shaped the U+FFFC placeholder, moving the
+baseline to 17px. The native row with both Badge and Inter text retains 18px.
+A separate Chromium run with optical sizing disabled on the title brings the
+Badge's LTR horizontal position from 0.671875px of difference to an exact match.
+The main comparison keeps default Chromium optical sizing.
+
+Build with `cargo build --release --locked --features dx12 --example card_inline_widgets`.
+Run `node reference/capture-card-inline-widgets.mjs --capture-native` to reproduce
+the native and browser screenshots, interaction checks and comparison in
+`artifacts/card-atomic-inline`.
 
 ## Inline layout direction
 

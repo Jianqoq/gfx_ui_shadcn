@@ -7,6 +7,8 @@ use gfx_ui::{
 };
 use std::collections::HashSet;
 
+const OBJECT: char = '\u{fffc}';
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum InlineNode {
     Text {
@@ -17,6 +19,8 @@ pub enum InlineNode {
     /// A structural inline group. Leaf declarations retain their explicit typography.
     Group(Vec<InlineNode>),
     Link(InlineLink),
+    /// A live native widget supplied through InlineText::configure_with_widgets.
+    Widget(String),
 }
 impl InlineNode {
     pub fn text(text: impl Into<String>) -> Self {
@@ -46,6 +50,19 @@ pub(super) struct Anchor {
     pub direct: bool,
     pub range: TextSelection,
 }
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct Atom {
+    pub key: String,
+    pub metadata: usize,
+    anchor: usize,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub(super) enum Part {
+    Anchor,
+    Widget(usize),
+}
+
 /// Immutable CSS-normal inline text. Collapse applies across spans and anchors; explicit Break
 /// nodes remain hard breaks. Nonbreaking spaces and every non-collapsible Unicode scalar survive.
 #[derive(Clone, Debug, PartialEq)]
@@ -54,6 +71,8 @@ pub struct InlineContent {
     text: String,
     empty: bool,
     pub(super) anchors: Vec<Anchor>,
+    pub(super) widgets: Vec<Atom>,
+    pub(super) parts: Vec<Part>,
 }
 impl InlineContent {
     pub fn new(nodes: impl IntoIterator<Item = InlineNode>) -> anyhow::Result<Self> {
@@ -83,8 +102,10 @@ impl InlineContent {
                     cursor.index += ch.len_utf8();
                 }
             }
-            if span.metadata > 0 {
-                let i = span.metadata - 1;
+            let atom = compiler.widgets.get(usize::MAX - span.metadata);
+            let anchor_metadata = atom.map_or(span.metadata, |atom| atom.anchor);
+            if anchor_metadata > 0 {
+                let i = anchor_metadata - 1;
                 let anchor = &mut compiler.anchors[i];
                 anchor.range = TextSelection::new(
                     if started[i] {
@@ -95,7 +116,7 @@ impl InlineContent {
                     Some(cursor),
                 );
                 started[i] = true;
-                if compiler.default_names[i] {
+                if compiler.default_names[i] && atom.is_none() {
                     anchor.name.push_str(&span.text);
                 }
             }
@@ -111,11 +132,26 @@ impl InlineContent {
             source,
             text,
             anchors: compiler.anchors,
+            widgets: compiler.widgets,
+            parts: compiler.parts,
         })
     }
     pub fn text(&self) -> &str {
         &self.text
     }
+    pub(super) fn semantic_text(&self) -> String {
+        if self.widgets.is_empty() {
+            return self.text.clone();
+        }
+        // Only generated replacement characters belong to separately exposed controls.
+        self.source
+            .spans()
+            .iter()
+            .filter(|span| usize::MAX - span.metadata >= self.widgets.len())
+            .map(|span| span.text.as_str())
+            .collect()
+    }
+
     pub fn source(&self) -> &RichText {
         &self.source
     }
@@ -144,6 +180,9 @@ struct Compiler {
     anchors: Vec<Anchor>,
     default_names: Vec<bool>,
     scope_count: usize,
+    widgets: Vec<Atom>,
+    widget_keys: HashSet<String>,
+    parts: Vec<Part>,
 }
 struct PendingSpace {
     style: TextSpanStyle,
@@ -232,6 +271,31 @@ impl Compiler {
                 self.has_break = true;
             }
             InlineNode::Group(nodes) => self.children(nodes, metadata)?,
+            InlineNode::Widget(key) => {
+                anyhow::ensure!(
+                    !key.is_empty() && self.widget_keys.insert(key.clone()),
+                    "inline widget keys must be nonempty and unique"
+                );
+                if let Some(pending) = self.pending.take()
+                    && keep_collapsed_space(pending.segment_break, self.previous, OBJECT)
+                {
+                    self.append(" ", &pending.style, pending.metadata);
+                }
+                let index = self.widgets.len();
+                let object_metadata = usize::MAX - index;
+                self.widgets.push(Atom {
+                    key,
+                    metadata: object_metadata,
+                    anchor: metadata,
+                });
+                self.parts.push(Part::Widget(index));
+                self.append(
+                    OBJECT.encode_utf8(&mut [0; 4]),
+                    &TextSpanStyle::default(),
+                    object_metadata,
+                );
+                self.previous = Some(OBJECT);
+            }
             InlineNode::Link(link) => {
                 anyhow::ensure!(metadata == 0, "inline anchors cannot be nested");
                 anyhow::ensure!(
@@ -240,6 +304,7 @@ impl Compiler {
                 );
                 let next = self.anchors.len() + 1;
                 self.default_names.push(link.accessible_name.is_none());
+                self.parts.push(Part::Anchor);
                 self.anchors.push(Anchor {
                     id: link.id,
                     href: link.href,
@@ -265,6 +330,35 @@ mod tests {
             accessible_name: None,
             children: nodes,
         })
+    }
+    #[test]
+    fn widget_markers_preserve_source_order_and_do_not_erase_authored_characters() {
+        let content = InlineContent::new([
+            InlineNode::text("A\u{fffc} \n "),
+            InlineNode::Widget("badge".into()),
+            InlineNode::text(" "),
+            link("docs", vec![InlineNode::text("read")]),
+            InlineNode::Widget("button".into()),
+        ])
+        .unwrap();
+        assert_eq!(content.text(), "A\u{fffc} \u{fffc} read\u{fffc}");
+        assert_eq!(content.semantic_text(), "A\u{fffc}  read");
+        assert_eq!(
+            content.parts,
+            [Part::Widget(0), Part::Anchor, Part::Widget(1)]
+        );
+        assert_eq!(
+            content.anchors[0].range,
+            TextSelection::new(Some(Cursor::new(0, 9)), Some(Cursor::new(0, 13)))
+        );
+        assert!(InlineContent::new([InlineNode::Widget("".into())]).is_err());
+        assert!(
+            InlineContent::new([
+                InlineNode::Widget("badge".into()),
+                InlineNode::Widget("badge".into())
+            ])
+            .is_err()
+        );
     }
     #[test]
     fn collapse_crosses_styles_and_anchor_edges_without_losing_unicode_or_source_identity() {

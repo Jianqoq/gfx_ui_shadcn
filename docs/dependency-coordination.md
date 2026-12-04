@@ -904,3 +904,19 @@ tests passing, along with four separately enabled UI regressions.
 The independent Combobox candidate uses renderer
 `52b4acf5345d3948abd447507e097f969175c5ae` for its Release verification.
 The dependency combinations require separate validation before App adoption.
+
+
+## Card inline widgets candidate — HOLD
+
+This independent shadcn candidate pins renderer
+`75c263ac65260e8d85176e7f153e99389d2425a7`. The renderer publishes native
+inline-object extents and projected placements. Shadcn consumes them through
+`InlineText::configure_with_widgets`, retaining the actual Badge and Button
+instances during text reflow. The [Card validation](card.md#inline-content-and-literal-text)
+records keyboard and pointer behavior, resize identity, and the residual box differences.
+The App's accepted Win32 minimize and restore pair remains its integration baseline.
+
+The candidate passed 1,541 Release tests in 160 suites with seven existing
+ignores, including a separate application built from CLI-installed component source.
+The reference integrity suite passed eight tests, and the actual DX12 and
+Chromium comparison matched the documented geometry over 30 retained states.

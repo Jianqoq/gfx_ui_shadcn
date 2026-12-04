@@ -1,5 +1,10 @@
 //! The paragraph shapes once; native link leaves project those same prepared fragments.
-use super::{anchor::AnchorSurface, content::InlineContent, owner::InlineOwner};
+use super::{
+    anchor::AnchorSurface,
+    content::{InlineContent, Part},
+    owner::InlineOwner,
+    widget::{InlineWidget, Retirement, WidgetHost},
+};
 use crate::{
     bindings::Bindings,
     prose::{
@@ -21,9 +26,16 @@ use gfx_ui::{
     prelude::*,
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
-    text::{TextSpanPaint, TextSpanPaints, TextUnderline},
+    text::{TextInlinePlacement, TextSpanPaint, TextSpanPaints, TextUnderline},
     var::StateCell,
 };
+use std::collections::HashMap;
+pub(super) struct Composition {
+    pub(super) content: InlineContent,
+    pub(super) events: TextLinkEvents,
+    pub(super) widgets: HashMap<String, InlineWidget>,
+}
+
 #[derive(WidgetTrace)]
 pub(super) struct InlineBody {
     #[widget_trace]
@@ -32,6 +44,9 @@ pub(super) struct InlineBody {
     text: Box<Text>,
     #[widget_trace]
     anchors: Vec<AnchorSurface>,
+    #[widget_trace]
+    widgets: Vec<WidgetHost>,
+    placements: HashMap<usize, TextInlinePlacement>,
     bindings: Bindings,
     selection_policy: TextSelectionPolicyReading,
     text_interaction: bool,
@@ -44,7 +59,8 @@ pub(super) struct InlineBody {
     owner: Option<InlineOwner>,
 }
 impl InlineBody {
-    pub fn configure(
+    #[cfg(test)]
+    fn configure(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
@@ -53,14 +69,40 @@ impl InlineBody {
         events: TextLinkEvents,
         formatter: gfx_ui::ids::ElementId,
     ) -> Result<()> {
+        self.configure_composition(
+            ctx,
+            theme,
+            context,
+            Composition {
+                content,
+                events,
+                widgets: HashMap::new(),
+            },
+            formatter,
+        )
+    }
+
+    pub(super) fn configure_composition(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: Option<ProseContext>,
+        composition: Composition,
+        formatter: gfx_ui::ids::ElementId,
+    ) -> Result<()> {
         ctx.validate_owner(self.id())?;
+        let Composition {
+            content,
+            events,
+            mut widgets,
+        } = composition;
         self.context = context;
         self.formatter = Some(formatter);
         self.text
             .rich_text(content.source().clone())
             .visible(!content.is_empty())
             .semantic_role(SemanticRole::Label)
-            .accessible_name(content.text().to_owned());
+            .accessible_name(content.semantic_text());
         self.text.selectable(ctx)?;
         self.text.interaction_handle().set_tab_stop(false);
         if let Some(commands) = self.text.selection_commands() {
@@ -68,11 +110,25 @@ impl InlineBody {
             self.root.register_command(ctx, &commands.select_all)?;
         }
         let owner = InlineOwner::new(self.text.selection_handle(), self.text.id());
-        for spec in content.anchors {
-            let mut anchor = AnchorSurface::build(ctx)?;
-            anchor.configure(ctx, theme, spec, events.clone(), owner.clone())?;
-            ctx.add_child(self.id(), anchor.id())?;
-            self.anchors.push(*anchor);
+        let mut anchors = content.anchors.into_iter();
+        for part in content.parts {
+            match part {
+                Part::Anchor => {
+                    let spec = anchors.next().expect("anchor part has a source definition");
+                    let mut anchor = AnchorSurface::build(ctx)?;
+                    anchor.configure(ctx, theme, spec, events.clone(), owner.clone())?;
+                    ctx.add_child(self.id(), anchor.id())?;
+                    self.anchors.push(*anchor);
+                }
+                Part::Widget(index) => {
+                    let atom = &content.widgets[index];
+                    let widget = widgets
+                        .remove(&atom.key)
+                        .expect("validated native widget binding");
+                    self.widgets
+                        .push(WidgetHost::mount(ctx, self.id(), atom.metadata, widget)?);
+                }
+            }
         }
         self.owner = Some(owner);
         let tokens = theme.tokens.clone();
@@ -121,6 +177,8 @@ impl StyleExt for InlineBody {
     }
 }
 impl Widget for InlineBody {
+    const HAS_PORTALS: bool = true;
+
     fn root(&self) -> &impl Widget {
         self.root.as_ref()
     }
@@ -147,6 +205,8 @@ impl Widget for InlineBody {
                 root,
                 text,
                 anchors: Vec::new(),
+                widgets: Vec::new(),
+                placements: HashMap::new(),
                 bindings,
                 selection_policy,
                 text_interaction: true,
@@ -188,6 +248,9 @@ impl Widget for InlineBody {
         self.text.before_compute_layout(ctx, visible)?;
         for anchor in &mut self.anchors {
             anchor.before_compute_layout(ctx, visible)?;
+        }
+        for widget in &mut self.widgets {
+            widget.prepare(ctx, visible)?;
         }
         Ok(visible)
     }
@@ -242,6 +305,32 @@ impl Widget for InlineBody {
             );
             anchor.after_compute_layout(&mut child)?;
         }
+        if !self.widgets.is_empty() {
+            self.placements.clear();
+            let transform = self
+                .text
+                .with_prepared_layout(|layout| {
+                    self.placements
+                        .extend(layout.inline_objects().map(|atom| (atom.metadata, atom)));
+                    layout.content_to_window()
+                })
+                .unwrap_or(Affine::IDENTITY);
+            let mut changed = false;
+            for widget in &mut self.widgets {
+                changed |= widget.place(
+                    &mut child,
+                    self.placements.get(&widget.metadata()).copied(),
+                    transform,
+                )?;
+            }
+            if changed {
+                // A first measurement or changed intrinsic extent may alter line breaks.
+                // Retry this frame before paint or native input sees stale placement.
+                self.text
+                    .set_inline_objects(self.widgets.iter().filter_map(WidgetHost::metrics))?;
+                ctx.request_redraw();
+            }
+        }
         Ok(info)
     }
     fn contains_point(&self, p: (f32, f32)) -> Result<bool> {
@@ -261,10 +350,18 @@ impl Widget for InlineBody {
         }
         if c.is_none_or(|c| c.region.contains_point(p.0, p.1)) {
             let mut hit = false;
-            for anchor in self.anchors.iter().rev() {
-                if anchor.hit_test(r, p, c)? {
+            for widget in self.widgets.iter().rev() {
+                if widget.hit_test(r, p, c)? {
                     hit = true;
                     break;
+                }
+            }
+            if !hit {
+                for anchor in self.anchors.iter().rev() {
+                    if anchor.hit_test(r, p, c)? {
+                        hit = true;
+                        break;
+                    }
                 }
             }
             if hit || (self.text_interaction && self.text.hit_test(r, p, c)?) {
@@ -284,12 +381,32 @@ impl Widget for InlineBody {
         for anchor in &mut self.anchors {
             ctx.render_widget(anchor)?;
         }
+        for widget in &mut self.widgets {
+            widget.render(ctx)?;
+        }
         Recording::Continue(())
+    }
+    fn render_portals(&mut self, ctx: &mut RenderCtx) -> Recording {
+        for widget in &mut self.widgets {
+            widget.render_portals(ctx)?;
+        }
+        Recording::Continue(())
+    }
+    fn hit_test_portals(&self, result: &mut BoxHitTestResult, point: (f32, f32)) -> Result<bool> {
+        for widget in self.widgets.iter().rev() {
+            if widget.hit_test_portals(result, point)? {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
     fn drop_widget(&mut self, ctx: &mut BuildContext) -> Result<()> {
         let mut errors = TeardownErrors::default();
         for anchor in &mut self.anchors {
             errors.record(anchor.drop_widget(ctx));
+        }
+        for widget in &mut self.widgets {
+            errors.record(widget.retire(ctx, Retirement::Widget));
         }
         errors.record(self.text.drop_widget(ctx));
         errors.record(self.root.drop_widget(ctx));
@@ -300,6 +417,9 @@ impl Widget for InlineBody {
         for anchor in &mut self.anchors {
             errors.record(anchor.drop_events(ctx));
         }
+        for widget in &mut self.widgets {
+            errors.record(widget.retire(ctx, Retirement::Events));
+        }
         errors.record(self.text.drop_events(ctx));
         errors.record(self.root.drop_events(ctx));
         errors.finish()
@@ -308,6 +428,9 @@ impl Widget for InlineBody {
         let mut errors = TeardownErrors::default();
         for anchor in &mut self.anchors {
             errors.record(anchor.drop_animations(ctx));
+        }
+        for widget in &mut self.widgets {
+            errors.record(widget.retire(ctx, Retirement::Animations));
         }
         errors.record(self.text.drop_animations(ctx));
         errors.record(self.root.drop_animations(ctx));

@@ -6,7 +6,7 @@ mod paragraph;
 mod text_node;
 pub use context::ProseContext;
 pub(crate) use context::ProseScope;
-pub use inline::{InlineContent, InlineLink, InlineNode, InlineText};
+pub use inline::{InlineContent, InlineLink, InlineNode, InlineText, InlineWidget};
 pub use link::{TextLink, TextLinkEvents, TextLinkHandler, TextLinkProps};
 pub use paragraph::Paragraph;
 pub use text_node::TextNode;

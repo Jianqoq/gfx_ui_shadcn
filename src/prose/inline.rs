@@ -4,6 +4,7 @@ mod body;
 mod content;
 mod owner;
 mod scroll;
+mod widget;
 use super::{ProseContext, TextLinkEvents};
 use crate::{owner::Owner, theme::Theme};
 pub use content::{InlineContent, InlineLink, InlineNode};
@@ -15,6 +16,8 @@ use gfx_ui::{
     macros::component,
     prelude::*,
 };
+use std::collections::HashMap;
+pub use widget::InlineWidget;
 #[component(hierarchy:root,initialize:initialize)]
 pub struct InlineText {
     #[child]
@@ -41,6 +44,20 @@ impl InlineText {
         content: InlineContent,
         events: TextLinkEvents,
     ) -> gfx_ui::errors::Result<DynMutationTicket> {
+        self.configure_with_widgets(ctx, theme, context, content, events, [])
+    }
+
+    /// Supply the native widgets named by the paragraph's Widget nodes. Reflow keeps
+    /// these mounted controls and their state. A replacement validates and commits atomically.
+    pub fn configure_with_widgets(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: Option<&ProseContext>,
+        content: InlineContent,
+        events: TextLinkEvents,
+        widgets: impl IntoIterator<Item = InlineWidget>,
+    ) -> gfx_ui::errors::Result<DynMutationTicket> {
         self.owner.as_ref().unwrap().validate(ctx)?;
         ctx.validate_owner(self.id())?;
         if let Some(context) = context {
@@ -53,6 +70,28 @@ impl InlineText {
                 anyhow::anyhow!("inline destinations require a host navigation handler").into(),
             );
         }
+        let mut bindings = HashMap::new();
+        for widget in widgets {
+            if bindings.insert(widget.key.clone(), widget).is_some() {
+                return Err(anyhow::anyhow!("inline widget bindings must be unique").into());
+            }
+        }
+        if bindings.len() != content.widgets.len()
+            || content
+                .widgets
+                .iter()
+                .any(|widget| !bindings.contains_key(&widget.key))
+        {
+            return Err(anyhow::anyhow!(
+                "inline widget bindings must match the paragraph's widget keys"
+            )
+            .into());
+        }
+        let composition = body::Composition {
+            content,
+            events,
+            widgets: bindings,
+        };
         let formatter = self.id();
         let theme = theme.clone();
         let context = context.cloned();
@@ -60,7 +99,7 @@ impl InlineText {
             .root
             .handle()
             .set_with::<body::InlineBody, _>(move |body, ctx| {
-                body.configure(ctx, &theme, context, content, events, formatter)
+                body.configure_composition(ctx, &theme, context, composition, formatter)
             })
             .map_err(anyhow::Error::new)?;
         Ok(ticket)
