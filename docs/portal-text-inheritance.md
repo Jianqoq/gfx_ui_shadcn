@@ -71,17 +71,19 @@ ancestry is not claimed.
 - Driver controls are outside this comparison scope; their screenshots do not assert whole-scene
   pixel identity. Older screenshots/reports retain their original names and bytes.
 
-## Remaining optical-sizing failure
+## Optical sizing
 
-Strict geometry comparison remains FAILED. In body and hidden phases, Inter 18px/500 text is
-123.328125px wide in Chromium and 125.4287109375px natively: 2.1005859375px difference. There are
-exactly these two width differences in each profile, with no other compared box differences.
+The earlier checkpoint differed in body and hidden phases. At Inter 18px/500,
+Chromium measured 123.328125px and native measured 125.4287109375px. The optical-none
+browser control measured 125.4375px, tracing the width difference to the optical axis
+that the pinned Cosmic Text uses at its default coordinate.
 
-Browser font-optical-sizing:none produces 125.4375px, confirming the axis difference. Pinned
-official Cosmic Font::new constructs a location using wght only; its Attrs has no optical sizing
-declaration. Keep the official dependency and browser oracle. Do not relax the threshold, disable
-source optical sizing, or compensate using tracking/geometry. Default 14px and local Consolas
-geometry pass. This remains unfinished fidelity work and does not justify App adoption.
+With the [prepared Inter face](cosmic-text-optical-sizing.md), the same 18px text
+measures 123.3369140625px. The verified physical face uses the 18px derivative name;
+the remaining logical family is Inter. All 24 live states pass the original 0.02px
+threshold against the unchanged browser oracle. The maximum box difference is
+0.008789px, including when the logical owner is hidden. Default 14px and the
+local Consolas override continue to pass.
 
 ## Reproduction and evidence
 
@@ -91,9 +93,9 @@ Build the real DX12 example in Release, then run:
     python -m unittest discover -s tools -p test_portal_text.py -v
 
 The verifier includes hidden states in strict comparison, checks binary/oracle hashes before and
-after capture, and currently exits 1 for the documented optical-sizing differences. Its six
-regressions reject missing hidden captures, hidden floating text, logical font leakage and hidden
-geometry drift. It writes new native-portal-text-roots captures and portal-text-roots-comparison.json
+after capture, and fails on any geometry outside the original threshold. Its seven
+regressions cover missing hidden captures, hidden floating text, logical font leakage, hidden
+geometry drift, and an incorrect prepared font face. It writes new native-portal-text-roots captures and portal-text-roots-comparison.json
 under artifacts, preserving older evidence. A scoped frozen snapshot and input hashes live in
 docs/screenshots/portal-text-roots-evidence.json; this is diagnostic evidence, not component acceptance.
 

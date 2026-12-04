@@ -187,17 +187,20 @@ and restored default. It verifies the same retained title and action on both sid
 Tab, Space and pointer activation. The four Nova and Vega light and dark scenes compare
 136 live boxes and 40 structural paint samples, with at most one RGB unit of paint difference.
 
-The unmodified browser's implicit Title and Description columns differ by at most
-0.592773px when the Action slot is removed. Its 16px Inter title advance is 134.890625px.
-Disabling only browser optical sizing in a separately labeled isolation run raises that
-advance to 136.0625px. The implicit column moves by about half the change as its two auto
-tracks share the available space. Under the isolated condition the maximum layout delta is
-0.013672px. The default source comparison and captures remain separate. The native font
-axis difference is tracked with [the shared text evidence](empty.md).
+At the earlier checkpoint, the unmodified browser's implicit Title and Description
+columns differed by at most 0.592773px when the Action slot was removed. Chromium
+measures a 16px Inter title advance of 134.890625px with its default optical sizing
+and 136.0625px in the optical-none control. The two implicit tracks share the
+available space, moving the column by about half the change in advance.
+
+With the theme's prepared Inter face at 16px, the 136 native boxes now match
+unmodified Chromium within 0.013672px. The separate optical-none control differs
+by up to 0.586914px across the 16 affected cells. All 40 paint samples and the
+retained control interactions pass again.
 
 Run `node reference/capture-card-structure.mjs`, then the `card_structure` release example
 with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
-`python tools/compare_card_structure.py` reports both the original and isolated results.
+`python tools/compare_card_structure.py` gates unmodified Chromium and reports the control.
 
 [Native Nova default Card](screenshots/native-card-structure-nova-light-initial.png) ·
 [Chromium Nova default Card](screenshots/browser-card-structure-nova-light-initial.png)
@@ -255,11 +258,12 @@ resolved Inter metrics and keeps the 18px baseline used by Chromium. The
 browser comparator gates all vertical coordinates exactly and still checks
 focus, keyboard and pointer activation after wrapping.
 
-The largest remaining horizontal offsets are 0.671875px for the Badge and
-0.028321px for the Button. A separate Chromium run with optical sizing disabled
-on the title removes the observed LTR Badge offset. The main comparison keeps
-default Chromium optical sizing. [Optical-size fidelity](cosmic-text-optical-sizing.md)
-and other inline hosts remain separate verification work.
+The bundled theme now loads a prepared Inter face at the title's 16px optical
+coordinate. With the original Chromium defaults, the maximum Badge horizontal
+offset drops from 0.671875px to 0.015625px. The Button's maximum remains 0.028321px.
+The automated comparison gates these residual horizontal advances and exact
+vertical coordinates. [Optical font coverage](cosmic-text-optical-sizing.md)
+describes the shipped instances and the remaining coordinate and raster checks.
 
 Build with `cargo build --release --locked --features dx12 --example card_inline_widgets`.
 Run `node reference/capture-card-inline-widgets.mjs --capture-native` to reproduce

@@ -46,18 +46,20 @@ Vega, light and dark. Tests also cover live variant/theme replacement, releasing
 and rounding when returning to Default, explicit child font metrics, foreign/removed configuration,
 retained identity and whole-window teardown.
 
-The browser harness preserves its unmodified/default optical-auto metrics and PNGs. Inter has an
-opsz axis (default 14, range 14–32); Chrome changes it with font size while cosmic-text 0.19 currently
-sets only the weight variation. A direct browser isolation check measures the same 18px heading at
-121.625px with optical:auto and 123.828125px with optical:none, the latter matching native shaping.
-This is an outstanding general font-axis difference, not a component padding bug.
+The first native checkpoint used the unmodified Inter font via cosmic-text 0.19, which
+sets weight but leaves the optical-size axis at its default of 14. For the same 18px Vega
+heading, Chromium measured 121.625px with optical:auto and 123.828125px with optical:none.
+The isolated browser condition matched that earlier native font and remains the reference
+for the headless test that registers only the original Inter face.
 
-A **separately labelled** optical-none browser condition matches the current native font position
-and isolates component layout. The strict layout regression uses that condition; the default-source
-capture is retained and compared separately. tools/compare_empty.py reports both results, checks
-surface pixels and verifies real text ink. Default font parity is not claimed by the normalized case.
-No source snapshot, default screenshot, Taffy implementation or component geometry is changed to
-conceal the difference.
+The default native theme now registers [prepared Inter faces](cosmic-text-optical-sizing.md)
+before window layout, including the 18px Vega heading instance. The actual DX12 comparison
+uses unmodified Chromium, with separately captured optical-none as a control. All 108 boxes
+are within 0.033211 logical px. Nova's maximum is 0.019531px and the Vega residual is a
+text width difference. Twelve surface and twenty text-ink checks pass. The disabled-optical
+control differs by up to 2.639069px. To repeat the current comparison, run
+`node reference/capture-empties.mjs`, capture the two native profiles below and run
+`python tools/compare_empty.py`.
 
 The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
 removes that native fixture override and adds fresh evidence instead of relabelling these pictures.

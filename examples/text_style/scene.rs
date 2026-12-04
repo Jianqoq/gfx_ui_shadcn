@@ -204,10 +204,15 @@ impl Scene {
             reading.prepare(ctx)?;
             let buffer = text.get_buffer();
             let attrs = buffer.lines[0].attrs_list().defaults();
-            let family = match attrs.family {
+            let face_name = match attrs.family {
                 BufferFamily::Name(name) => name.to_owned(),
                 BufferFamily::Serif => "serif".to_owned(),
                 other => format!("{other:?}").to_lowercase(),
+            };
+            let family = if face_name.starts_with("Shadcn Optical ") {
+                "Inter"
+            } else {
+                &face_name
             };
             let color = match reading.source().get_ref().as_ref() {
                 Some(Brush::Solid(color)) => [color.r, color.g, color.b],
@@ -224,7 +229,7 @@ impl Scene {
             let fonts: Vec<_> = faces.into_iter().map(|(family, post_script)|
                 serde_json::json!({"family":family,"post_script":post_script})).collect();
             rows.push(serde_json::json!({
-                "part":part,"family":family,"weight":attrs.weight.0,"color":color,"fonts":fonts,
+                "part":part,"family":family,"face":face_name,"weight":attrs.weight.0,"color":color,"fonts":fonts,
                 "font_size":text.get_font_size(),"line_height":text.get_line_height()
             }));
         }

@@ -17,8 +17,7 @@ try {
   assert.equal(get("icon-media").box.width,style==="nova"?32:40);assert.equal(get("image-media").box.width,64);
   assert.equal(get("plain").border,"0px");assert.equal(get("plain-title").role,null);assert.equal(get("icon-title").optical,"auto");
   await page.screenshot({path:path.join(artifacts,`browser-empty-${style}.png`)});all.push({style,rows});
-  // Keep the unmodified/default source evidence above. The additional, explicitly labelled
-  // condition isolates component layout: native cosmic-text currently leaves the opsz axis at 14.
+  // Preserve the unmodified source above and capture an explicit optical-none control.
   await page.addStyleTag({content:"body { font-optical-sizing: none; }"});
   const matched=await metrics(page);assert.equal(matched.find(r=>r.id==="light-icon-title").optical,"none");
   await page.screenshot({path:path.join(artifacts,`browser-empty-layout-${style}.png`)});

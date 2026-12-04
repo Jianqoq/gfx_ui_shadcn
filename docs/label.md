@@ -92,22 +92,18 @@ child insertion and live root sizing.
 [Unmodified browser](screenshots/browser-label-typography-nova-light-append.png) ·
 [Native dark](screenshots/native-label-typography-nova-dark-append.png)
 
-The unmodified browser default is always captured. A separate explicitly named
-font-optical-sizing:none control isolates the portable font optical-axis gap.
-Across its 168 source/native boxes the maximum difference is 0.02636719 logical
-pixels. Chromium quantizes sibling advances to 1/64px; native Taffy layout stays
-fractional. All 312 actual ink checks pass, including the untouched browser.
+The original window used the base Inter face at all sizes. In the 18px/600
+Root override, the unmodified browser width was 115.21875px, the optical-none
+control was 117px, and the native width was 116.99121px. Sixteen default width
+mismatches were isolated to this difference at 18px and the resize to 20px.
 
-This does not establish complete optical or Label parity. At 18px/600 the
-unmodified browser's Root override width is 115.21875px; changing only its optical
-sizing to none produces 117px, versus native 116.99121px. The unmodified source
-retains 16 width mismatches across the four profiles/states. The comparator's
-default strict invocation still rejects them. Its --matched-optical option
-verifies the separate control and reports every remaining default mismatch.
+With [prepared Inter faces](cosmic-text-optical-sizing.md), all 168 native boxes
+are within 0.041016 logical px of default Chromium. Positions and heights stay
+within two 1/64px browser layout units. The largest width difference at 20px
+fits within three units. All 312 ink checks and all retained-owner actions
+pass. The optical-none control differs by up to 2.509766px. The fresh Chromium
+capture has identical measured rows and source hashes to the committed fixture.
 
-The pinned official Cosmic Text attributes do not expose an optical-axis
-declaration. [Official Attrs source](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/attrs.rs)
-No font-specific spacing compensation or dependency fork is introduced.
 Arbitrary-content geometry/overflow, complete label naming, general portal association,
 pointer/focus timing and broader raster review remain open;
 Label and Field remain in progress.
@@ -122,8 +118,8 @@ cargo build --release --features dx12 --example label_typography
 Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
 SHADCN_MODE=light/dark pair. The pixel tool uses Pillow only for verification;
 install tools/requirements.txt in the capture Python environment. Run
-python tools/compare_label_typography.py artifacts for the strict default,
-or add --matched-optical to verify and report the controlled comparison.
+python tools/compare_label_typography.py artifacts to check the browser default and
+report the separate optical-none control.
 
 
 ## Current implicit association

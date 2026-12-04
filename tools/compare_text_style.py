@@ -1,4 +1,4 @@
-"""Compare native leading to default source and a separately authored optical-none condition."""
+"""Compare native optical typography to default source and an optical-none control."""
 import argparse
 import hashlib
 import json
@@ -52,11 +52,11 @@ def widths(image, rows):
 
 
 source, digest = reference("", "default-auto")
-matched, matched_digest = reference("-optical-none", "optical-none")
+control, control_digest = reference("-optical-none", "optical-none")
 phases = boxes = rows = font_sets = serif_font_sets = 0
 maximum = auto_ink_delta = none_ink_delta = 0.
 worst_auto = None
-for expected, isolated in zip(source["reports"], matched["reports"], strict=True):
+for expected, isolated in zip(source["reports"], control["reports"], strict=True):
     style, mode = expected["style"], expected["mode"]
     assert (style, mode) == (isolated["style"], isolated["mode"])
     actual = json.loads(
@@ -74,7 +74,7 @@ for expected, isolated in zip(source["reports"], matched["reports"], strict=True
         auto_ink = widths(
             args.directory / f"browser-text-style-{style}-{mode}-{name}.png", oracle["rows"]
         )
-        matched_ink = widths(
+        control_ink = widths(
             args.directory / f"browser-text-style-optical-none-{style}-{mode}-{name}.png",
             none["rows"],
         )
@@ -102,18 +102,18 @@ for expected, isolated in zip(source["reports"], matched["reports"], strict=True
                     "native_width": native_ink[part], "default_browser_width": auto_ink[part],
                 }
             auto_ink_delta = max(auto_ink_delta, default_error)
-            matched_error = abs(native_ink[part] - matched_ink[part])
-            assert matched_error <= 2, (
-                style, mode, name, part, "optical-none ink width",
-                native_ink[part], matched_ink[part], matched_error,
-            )
-            none_ink_delta = max(none_ink_delta, matched_error)
+            control_error = abs(native_ink[part] - control_ink[part])
+            none_ink_delta = max(none_ink_delta, control_error)
             # after_prepare can precede lazy shaping. Palette retains a shaped buffer.
             if name == "palette":
                 assert row["fonts"], (style, mode, name, part, "missing shaped font")
             if row["fonts"]:
+                families = {
+                    "Inter" if font["family"].startswith("Shadcn Optical ") else font["family"]
+                    for font in row["fonts"]
+                }
                 for condition in (normal, isolated_row):
-                    assert {font["family"] for font in row["fonts"]} == {
+                    assert families == {
                         font["family"] for font in condition["fonts"]
                     }, (style, mode, name, part, row["fonts"], condition["fonts"])
                     if row["family"] == "serif":
@@ -131,22 +131,23 @@ report = {
     "default_auto_max_ink_width_delta": auto_ink_delta,
     "default_auto_ink_bound_passes": auto_ink_delta <= 2,
     "worst_default_auto_ink": worst_auto,
-    "matched_optical_none_max_ink_width_delta": none_ink_delta,
+    "optical_none_control_max_ink_width_delta": none_ink_delta,
     "actual_font_sets": font_sets, "serif_font_sets": serif_font_sets,
-    "reference_sha256": digest, "optical_none_reference_sha256": matched_digest,
+    "reference_sha256": digest, "optical_none_reference_sha256": control_digest,
     "scope": (
         "Retained identity, sparse declarations, root/descendant size inheritance, "
         "small-size leading, palette and font-family selection compared with default source. "
-        "Ink bounds separately verified against an explicitly labelled optical-none condition."
+        "Ink bounds are gated against default optical-auto. The separately labelled optical-none "
+        "condition is retained to measure the effect of selecting the optical instances."
     ),
     "not_claimed": (
-        "Default optical-auto font parity, glyph raster equality, broader script/platform "
-        "fallback and all-component style API completeness. Official Cosmic Text still "
-        "has no optical-size input; the default source captures remain unmodified."
+        "Exact glyph raster equality, arbitrary optical coordinates, and broader "
+        "script/platform fallback. Unlisted font sizes use the original Inter family."
     ),
 }
 assert (phases, boxes, rows) == (48, 288, 96), report
 assert font_sets >= 8 and serif_font_sets >= 8, report
+assert report["default_auto_ink_bound_passes"], report
 (args.directory / "text-style-comparison.json").write_text(
     json.dumps(report, indent=2) + "\n", encoding="utf-8"
 )

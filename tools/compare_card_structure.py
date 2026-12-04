@@ -35,7 +35,7 @@ def compare_paint(scene, phase, boxes):
 
 def compare():
     count = samples = color_delta = optical_cells = 0
-    matched_maximum = default_maximum = 0.0
+    control_maximum = default_maximum = 0.0
     for style in ("nova", "vega"):
         for mode in ("light", "dark"):
             scene = f"card-structure-{style}-{mode}"
@@ -45,32 +45,29 @@ def compare():
                 assert report["activations"] == 2
                 assert set(report["phases"]) == set(PHASES)
             for phase in PHASES:
-                expected, actual, matched = (
+                expected, actual, control = (
                     report["phases"][phase] for report in (browser, native, isolated)
                 )
-                assert actual["padding"] == expected["padding"] == matched["padding"]
-                assert actual["layout"].keys() == expected["layout"].keys() == matched["layout"].keys()
+                assert actual["padding"] == expected["padding"] == control["padding"]
+                assert actual["layout"].keys() == expected["layout"].keys() == control["layout"].keys()
                 for part, want in expected["layout"].items():
-                    got, optical_none = actual["layout"][part], matched["layout"][part]
+                    got, optical_none = actual["layout"][part], control["layout"][part]
                     if want is None:
                         assert got is None and optical_none is None, (scene, phase, part)
                         continue
                     assert got is not None and optical_none is not None, (scene, phase, part)
                     default = [abs(a - b) for a, b in zip(want, got)]
-                    isolated_delta = max(abs(a - b) for a, b in zip(optical_none, got))
-                    assert isolated_delta < 0.03, (scene, phase, part, optical_none, got)
+                    assert max(default) < 0.03, (scene, phase, part, want, got)
+                    control_delta = max(abs(a - b) for a, b in zip(optical_none, got))
                     if phase in ("initial", "restored") and part in ("title", "description"):
                         # The implicit auto tracks share extra space. Changing only the title's
                         # Inter advance moves this track by half of the measured advance change.
-                        advance_change = matched["titleAdvance"] - expected["titleAdvance"]
+                        advance_change = control["titleAdvance"] - expected["titleAdvance"]
                         assert advance_change > 1.0, (scene, phase, advance_change)
                         assert abs(optical_none[2] - want[2] - advance_change / 2) < 0.03
-                        assert max(default[0], default[1], default[3]) < 0.03
                         optical_cells += 1
-                    else:
-                        assert max(default) < 0.03, (scene, phase, part, want, got)
                     default_maximum = max(default_maximum, max(default))
-                    matched_maximum = max(matched_maximum, isolated_delta)
+                    control_maximum = max(control_maximum, control_delta)
                     count += 1
                 if phase in ("initial", "expanded"):
                     measured, delta = compare_paint(scene, phase, expected["layout"])
@@ -78,8 +75,9 @@ def compare():
                     color_delta = max(color_delta, delta)
     print(f"{count} live Card boxes, {samples} structural paint samples "
           f"(max RGB delta {color_delta}), retained controls and activation match")
-    print(f"Default optical sizing: max {default_maximum:.6f}px across {optical_cells} affected cells")
-    print(f"Matched optical-none layout: max {matched_maximum:.6f}px")
+    print(f"Default optical sizing: max {default_maximum:.6f}px")
+    print(f"Explicit optical-none control separation: max {control_maximum:.6f}px "
+          f"across {optical_cells} affected cells")
 
 
 if __name__ == "__main__":

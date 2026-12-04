@@ -943,3 +943,27 @@ remains its accepted configuration.
 The component workspace passed 1,541 Release tests in 160 suites with seven
 existing ignores, including compilation and execution in a separate application
 using CLI-installed sources. Formatting and strict all-target Release Clippy passed.
+
+
+## Prepared Inter optical fonts candidate — HOLD
+
+The native theme uses renderer `d22b7a3553bcb0ad885f5566a1186dbe4932ff27`.
+The bundled Inter collection registers six optical instances at window startup,
+using 16, 18, 20, 24, 28 and 32 logical px. Larger sizes use the 32px instance.
+Unlisted in-range sizes retain the original Inter face. The aliases stay out
+of implicit fallback, and layout and paint share the selected face. The
+official Cosmic Text, Taffy, Tileink and Motion revisions are unchanged.
+
+Renderer validation passed 2,313 Release tests across 49 suites, with four
+existing ignores, formatting and strict all-target Release Clippy. The
+component workspace passed 1,541 Release tests across 160 suites, with seven
+existing ignores, including the copied-source consumer. Formatting and
+strict all-target Release Clippy passed. The pinned source integrity suite
+passed eight checks and the Python tools passed 108 tests.
+
+Actual DX12 and unchanged Chromium profiles passed 30 Card states, 96 dynamic
+typography rows and the default Card structure, Empty, Label and Portal layout
+comparisons. See [optical sizing and limits](cosmic-text-optical-sizing.md).
+The App's accepted Win32 pairing remains shadcn
+`faa3efbac863c20487e077f56564f44ddd8f03c5` with renderer
+`e6d803390a64f7b0b2df900260e5d3541c2bb948`. No App adoption is requested.

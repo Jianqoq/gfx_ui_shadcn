@@ -1,11 +1,29 @@
 //! Semantic color tokens from the pinned official Neutral theme.
 mod typography;
 use crate::style::Style;
-use gfx_ui::{Color, text::Family, var::StateCell};
+use gfx_ui::{
+    Color,
+    text::{Family, OpticalFont, OpticalFontFamily},
+    var::StateCell,
+};
 pub(crate) use typography::ui_monospace_family;
 
 pub const FONT_INTER: &[u8] = include_bytes!("../assets/Inter.ttf");
-pub const FONT_FAMILY: Family = Family::Name("Inter");
+static INTER_OPTICAL: OpticalFontFamily = OpticalFontFamily::new(
+    "Inter",
+    32.,
+    &[
+        OpticalFont::new(16., "Shadcn Optical 16"),
+        OpticalFont::new(18., "Shadcn Optical 18"),
+        OpticalFont::new(20., "Shadcn Optical 20"),
+        OpticalFont::new(24., "Shadcn Optical 24"),
+        OpticalFont::new(28., "Shadcn Optical 28"),
+        OpticalFont::new(32., "Shadcn Optical 32"),
+    ],
+    &[include_bytes!("../assets/Shadcn-Optical.ttc")],
+);
+/// Default family for a shadcn window, including the bundled optical instances.
+pub const FONT_FAMILY: Family = Family::Optical(&INTER_OPTICAL);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Mode {

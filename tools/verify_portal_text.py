@@ -40,7 +40,15 @@ def compare_profile(source, native):
         text = expected_state["rows"]["floating-text"]
         for actual, expected in [("font_size", "fontSize"), ("line_height", "lineHeight"), ("weight", "weight")]:
             assert metrics[actual] == text[expected], (identity, phase, actual, metrics[actual], text[expected])
-        assert text["family"].strip('"') in metrics["family"], (identity, phase, "family")
+        expected_family = text["family"].strip('"')
+        actual_family = metrics["family"].removeprefix('Name("').removesuffix('")')
+        if actual_family.startswith("Shadcn Optical "):
+            # The capture exposes the selected physical face. Require the
+            # prepared face for this size before comparing its source family.
+            optical_size = min(float(metrics["font_size"]), 32)
+            assert actual_family == f"Shadcn Optical {optical_size:g}", (identity, phase, actual_family)
+            actual_family = "Inter"
+        assert expected_family == actual_family, (identity, phase, "family")
         color = COLOR.fullmatch(metrics["color"])
         assert color and [int(value) for value in color.groups()] == text["rgba"], (identity, phase, "color")
         assert metrics["align"] == "Some(" + text["align"].capitalize() + ")", (identity, phase, "align")

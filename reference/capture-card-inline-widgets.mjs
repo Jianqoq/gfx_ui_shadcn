@@ -13,10 +13,10 @@ const repo = path.join(root, "..")
 const artifacts = path.join(repo, "artifacts", "card-atomic-inline")
 const parts = ["card", "title", "description", "badge", "apply"]
 const widths = [260, 172, 122]
-// The reference keeps default Inter optical sizing. Fractional horizontal advance
-// is the only residual difference allowed by this geometry regression.
+// The shipped optical instance follows the unmodified Chromium default.
+// Only fractional differences in the horizontal advances are allowed.
 const advanceDifference = {
-  badge: { x: 0.7, width: 1 / 64 },
+  badge: { x: 1 / 64, width: 1 / 64 },
   apply: { x: 1 / 32, width: 1 / 64 },
 }
 const profiles = ["nova", "vega"].flatMap(style => [

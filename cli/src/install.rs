@@ -362,6 +362,7 @@ mod tests {
         );
         assert!(p.root.join("src/ui/button.rs").exists());
         assert!(p.root.join("src/ui/assets/Inter.ttf").exists());
+        assert!(p.root.join("src/ui/assets/Shadcn-Optical.ttc").exists());
         let manifest = p.manifest_text().unwrap();
         assert!(!manifest.contains("gfx_ui_shadcn"));
         assert!(manifest.contains("gfx_ui"));

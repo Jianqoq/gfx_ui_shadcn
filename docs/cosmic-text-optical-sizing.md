@@ -1,10 +1,45 @@
-# Official Cosmic Text optical-size boundary
+# Native Inter optical sizing
 
-This is an open fidelity requirement, not a resolved component issue. Keep official
-Cosmic Text and the default browser source unchanged. No dependency fork, geometry
-compensation or font-asset replacement is used.
+## Default window integration
 
-## Reproduction and evidence
+The bundled theme's `FONT_FAMILY` now selects pre-generated optical Inter
+faces at 16, 18, 20, 24, 28 and 32 logical px. Use that family as
+`WindowConfig.default_font` and load `FONT_INTER` as usual. The original
+Inter handles sizes below the font's optical minimum of 14px. The 32px
+instance covers sizes above the maximum. Unlisted in-range coordinates use
+the original face. `Family::Name("Inter")` also selects the original face
+directly when the caller chooses to opt out.
+
+The renderer registers the collection at window initialization and excludes
+the aliases from ordinary font fallback. Plain and rich text, edits,
+intrinsic measurement and glyph drawing use the selected face. The shared
+collection is 3,584,744 bytes. With those bytes already resident, an isolated
+release-mode FontDB benchmark registered six faces in 0.0066ms median and
+0.0068ms p95 over 100 measurements on the Windows test host. That measures
+only registration of the six already-resident faces. Instance construction takes
+place during asset generation.
+
+Regenerate `assets/Shadcn-Optical.ttc` with FontTools 4.63.0 and
+`python tools/generate_inter_optical.py`. Two generations produced the
+same SHA-256 `f2f3e7b49dc77b67779d16e386c31f71fa17bb39492b0330d2c52e5400508be8`.
+The input remains `assets/Inter.ttf`, and the renamed instances retain the
+weight axis, full character mapping, original glyph IDs and bundled OFL.
+Rust builds and CLI source installation use the embedded collection.
+
+On the integrated DX12 candidate, all 288 measured typography boxes match
+the unmodified Chromium reference. The 96 text rows have at most 1 physical
+pixel of horizontal ink-width difference. The 30 actual Card states match
+all vertical coordinates and reduce the maximum Badge horizontal offset
+to 0.015625 logical px. Default Chromium comparison also passes 136 Card
+structure boxes, 108 Empty boxes, and 168 Label typography boxes, with
+maximum differences of 0.013672, 0.033211 and 0.041016 logical px
+respectively. Another 24 physical Portal states pass the original 0.02px
+threshold with a maximum difference of 0.008789px. Scope is the shipped
+size set and tested Windows scenes.
+Other in-range optical coordinates, per-pixel raster parity and the
+remaining component acceptance work stay open.
+
+## Original fidelity gap
 
 Pinned Cosmic Text: `5ea7aae78611652a6c88ba84d8ef3e3099fb32cf`.
 Both the browser and native reference load the exact same `assets/Inter.ttf`.
@@ -46,9 +81,10 @@ A complete solution must route the same optical coordinates through shaping,
 measurement, line breaking, glyph caching and rasterization. Rescaling a Text box,
 changing font weight or substituting a fixed font would not implement that contract.
 
-## Completion status
+## Historical validation status
 
-The matched optical-none condition isolates component leading and is labelled in the
+On the original native font path, the matched optical-none condition isolated
+component leading and is labelled in the
 report. It is not evidence that default optical-auto font parity is complete.
 `text-style-comparison.json` preserves `default_auto_ink_bound_passes: false`.
 The existing [Empty evidence](empty.md) independently records this same upstream
@@ -97,9 +133,10 @@ establish absence of every possible upstream fix.
 
 The component and renderer continue using the pinned official dependency. The default
 browser oracle, its optical:auto behavior and comparison thresholds stay unchanged.
-The independently recorded Portal failure (Inter 18px/500: browser 123.328125px,
-native 125.4287109375px) therefore remains an explicit fidelity gap. See
-[Portal evidence](portal-text-inheritance.md); no registry acceptance status is promoted.
+At this earlier checkpoint the Portal measurement was 123.328125px in
+Chromium and 125.4287109375px natively at Inter 18px/500. The current
+[Portal evidence](portal-text-inheritance.md) traces how the prepared face
+addresses that case.
 
 ## Card advance isolation — 2026-12-04
 
@@ -182,5 +219,5 @@ changes. An official shaping-level axis API would let resolved coordinates
 flow through the `FontSystem` key, glyph identity, and Tileink's scaler.
 Tileink's current glyph key contains face, weight and size, and its scaler
 applies only `wght`. The demonstrated native instances carry both shaping
-and drawing through the same face bytes. The released components still
-use their existing font path.
+and drawing through the same face bytes. This experiment informed the
+preloaded production instances described above.

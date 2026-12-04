@@ -53,6 +53,17 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
                 _ => 14.,
             };
             anyhow::ensure!(row["font_size"] == font);
+            let expected_face = if custom {
+                "serif".to_owned()
+            } else if font > 14. {
+                format!("Shadcn Optical {font}")
+            } else {
+                "Inter".to_owned()
+            };
+            anyhow::ensure!(
+                row["face"] == expected_face,
+                "unexpected prepared face: {row}"
+            );
             let leading = if title {
                 if style == "nova" { 1.375 } else { 1.5 }
             } else {

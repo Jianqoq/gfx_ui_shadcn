@@ -24,6 +24,14 @@ class PortalTextEvidenceTests(unittest.TestCase):
     def test_all_six_states_are_compared(self):
         self.assertEqual(compare_profile(self.source, self.native)["geometry_differences"], [])
 
+    def test_prepared_inter_name_matches_only_the_expected_optical_size(self):
+        body = self.native["states"][2]["metrics"]
+        body["family"] = 'Name("Shadcn Optical 18")'
+        self.assertEqual(compare_profile(self.source, self.native)["geometry_differences"], [])
+        body["family"] = 'Name("Shadcn Optical 20")'
+        with self.assertRaises(AssertionError):
+            compare_profile(self.source, self.native)
+
     def test_missing_hidden_capture_is_rejected(self):
         del self.native["states"][4]
         with self.assertRaises(AssertionError):
