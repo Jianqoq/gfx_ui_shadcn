@@ -118,3 +118,69 @@ Its font constructor selects only weight, and the cache key remains face ID plus
 weight. Issue 406 is open. [Official constructor](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/font/mod.rs) ·
 [Official cache](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/font/system.rs) ·
 [Upstream issue](https://github.com/pop-os/cosmic-text/issues/406).
+
+## Native optical instance experiment — 2026-12-04
+
+The probe runs the actual Windows DX12 examples against unchanged Chromium
+captures on shadcn `edba62a34be03ee45873119bd84326e036520c6f` and renderer
+`4d795f268cae8fb0824cd9b1553782dbe7c7336e`. Its input is the bundled Inter
+with SHA-256 `29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031`.
+FontTools 4.63.0 and HarfBuzz 8.2.2 independently fixed the optical axis while
+retaining the full character map, glyph IDs, and variable weight axis. Test-only
+family names allowed the original and instanced faces to coexist. The ordinary
+Cosmic Text buffer, wrapping, baseline, glyph preparation, and DX12 paint code
+processed each face.
+
+In the Card test, only the 16px title selected the optical instance. Each of
+the three conditions ran 10 physical windows and 30 states, including width
+changes with retained focus, pointer and keyboard activation, LTR/RTL, and
+both palettes and styles.
+
+| Inter in the Card title | Maximum Badge x difference | Maximum vertical difference |
+| --- | ---: | ---: |
+| Original face | 0.671875px | 0px |
+| FontTools instance at 16 | 0.015625px | 0px |
+| HarfBuzz instance at 16 | 0.015625px | 0px |
+
+The typography test selected 16, 18, 24 and 28 optical instances as the real
+title and label changed size. Each native condition measured 48 states and
+96 actual text rows against the default Chromium reference. The capture
+preserved the retained widget IDs and ran resize, palette, serif and reset
+actions. All measured boxes and line heights matched. The ink-width check
+uses the same screenshot threshold as `tools/compare_text_style.py`.
+
+| Inter logical font size | Rows | Original max ink-width error | Instanced max ink-width error |
+| --- | ---: | ---: | ---: |
+| 14px | 24 | 1px | 1px |
+| 16px | 16 | 2px | 0px |
+| 18px | 16 | 2px | 1px |
+| 24px | 8 | 9px | 1px |
+| 28px | 8 | 14px | 1px |
+
+Serif controls had 0px of ink-width difference in both native conditions.
+The ink result measures the horizontal colored extent of the screenshots.
+Individual antialiased pixels and other platforms are outside that comparison.
+The local reference and measured output are under
+`artifacts/card-optical-sizing`.
+
+For this font, retaining the full face produced 634,156 to 640,404 bytes per
+HarfBuzz instance. Twenty release-mode runs per coordinate measured medians
+of 31.908 to 53.403ms and a maximum of 58.008ms on the Windows test host.
+The process already had the source face in memory. File I/O, database
+registration, and later shaping are outside those timings. FontTools took
+1.21 to 1.59 seconds per coordinate during the one-time cross-check. The
+released `hb-subset` 0.3.0 Rust wrapper failed to build on MSVC with a Unix
+path import and signedness errors. Its bundled upstream C API compiled
+successfully and supplied the HarfBuzz measurements.
+[HarfBuzz axis instancing](https://harfbuzz.github.io/harfbuzz-hb-subset.html#hb-subset-input-pin-axis-location) ·
+[FontTools partial instancing](https://fonttools.readthedocs.io/en/latest/varLib/instancer.html).
+
+Cold font-instance construction at these costs needs to happen ahead of
+layout or on a worker. A runtime instance cache also needs to preserve
+the source face's fallback behavior during custom and fractional font-size
+changes. An official shaping-level axis API would let resolved coordinates
+flow through the `FontSystem` key, glyph identity, and Tileink's scaler.
+Tileink's current glyph key contains face, weight and size, and its scaler
+applies only `wght`. The demonstrated native instances carry both shaping
+and drawing through the same face bytes. The released components still
+use their existing font path.
