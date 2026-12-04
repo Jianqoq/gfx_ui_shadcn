@@ -129,7 +129,7 @@ impl Lifecycle {
                     }
                     FocusScopeInitialFocus::Preserve
                 }
-                ComboboxFocusTarget::Auto if portal_editor => {
+                ComboboxFocusTarget::Auto if portal_editor || model.0.input.get().is_some() => {
                     // The editor becomes focusable after popup layout. A scope
                     // entry before that falls back to another tabbable child.
                     if !focus_inside(ctx, popup) {

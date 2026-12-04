@@ -4,7 +4,7 @@ use anyhow::{Context, ensure};
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
     combobox::{
-        Combobox, ComboboxChangeReason, ComboboxEvents, ComboboxFocusInteraction,
+        Combobox, ComboboxChangeReason, ComboboxContext, ComboboxEvents, ComboboxFocusInteraction,
         ComboboxFocusTarget, ComboboxInput, ComboboxInputProps, ComboboxItem, ComboboxItemProps,
         ComboboxList, ComboboxPopupFocus, ComboboxState, ComboboxTrigger, ComboboxTriggerProps,
     },
@@ -20,7 +20,7 @@ use gfx_ui_shadcn::{
         motion::binding::BindingState,
         prelude::*,
         semantics::AutomationValue,
-        var::State,
+        var::{State, StateCell},
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
@@ -31,9 +31,11 @@ use std::{
     time::{Duration, Instant},
 };
 
-const CASES: &str = include_str!("../tests/fixtures/combobox-popup-focus-browser.json");
+const PORTAL_CASES: &str = include_str!("../tests/fixtures/combobox-popup-focus-browser.json");
+const EXTERNAL_CASES: &str =
+    include_str!("../tests/fixtures/combobox-external-popup-focus-browser.json");
 
-#[component(hierarchy:root {outside combo trigger return_target})]
+#[component(hierarchy:root {outside combo trigger editor return_target})]
 struct Scene {
     #[child]
     root: Rect,
@@ -43,6 +45,8 @@ struct Scene {
     combo: Combobox,
     #[child]
     trigger: ComboboxTrigger,
+    #[child]
+    editor: ComboboxInput,
     #[child]
     return_target: Button,
 }
@@ -112,6 +116,26 @@ fn place_button(
     Ok(())
 }
 
+fn configure_editor(
+    editor: &mut ComboboxInput,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    combo: &ComboboxContext,
+) -> anyhow::Result<gfx_ui::ids::ElementId> {
+    editor.configure(
+        ctx,
+        theme,
+        combo,
+        ComboboxInputProps {
+            show_trigger: false,
+            ..Default::default()
+        },
+    )?;
+    let editor = editor.editor_mut();
+    editor.automation_id("editor");
+    Ok(editor.id())
+}
+
 impl WidgetInit for Scene {
     type Args<'a> = Value;
 
@@ -149,6 +173,7 @@ impl WidgetInit for Scene {
                     move |change| {
                         let reason = match change.reason {
                             ComboboxChangeReason::Keyboard => "list-navigation",
+                            ComboboxChangeReason::InputChange => "input-change",
                             ComboboxChangeReason::TriggerPress => "trigger-press",
                             ComboboxChangeReason::EscapeKey => "escape-key",
                             ComboboxChangeReason::OutsidePress => "outside-press",
@@ -174,21 +199,30 @@ impl WidgetInit for Scene {
             Some("en-US"),
         )?;
         let combo = self.combo.context();
-        self.trigger.configure(
-            ctx,
-            &theme,
-            &combo,
-            ComboboxTriggerProps {
-                accessible_name: Some("Fruit"),
-                ..Default::default()
-            },
-        )?;
-        self.trigger
-            .root_mut()
-            .width(px(76.))
-            .height(px(32.))
-            .automation_id("trigger");
-        let trigger_id = self.trigger.id();
+        let external = case["opening"] == "type";
+        self.editor.visible(&StateCell::new(external));
+        self.trigger.visible(&StateCell::new(!external));
+        let external_editor = if external {
+            self.editor.width(px(190.));
+            Some(configure_editor(&mut self.editor, ctx, &theme, &combo)?)
+        } else {
+            self.trigger.configure(
+                ctx,
+                &theme,
+                &combo,
+                ComboboxTriggerProps {
+                    accessible_name: Some("Fruit"),
+                    ..Default::default()
+                },
+            )?;
+            self.trigger
+                .root_mut()
+                .width(px(76.))
+                .height(px(32.))
+                .automation_id("trigger");
+            None
+        };
+        let trigger_id = (!external).then(|| self.trigger.id());
         let portal = Rc::new(Cell::new(None));
         let editor = Rc::new(Cell::new(None));
         let alternate = Rc::new(Cell::new(None));
@@ -207,17 +241,12 @@ impl WidgetInit for Scene {
                     place_button(&mut body.alternate, ctx, &theme, "alternate", "Alternate")?;
                     let alternate_id = body.alternate.id();
                     alternate.set(Some(alternate_id));
-                    body.editor.configure(
-                        ctx,
-                        &theme,
-                        combo,
-                        ComboboxInputProps {
-                            show_trigger: false,
-                            ..Default::default()
-                        },
-                    )?;
-                    body.editor.editor_mut().automation_id("editor");
-                    let editor_id = body.editor.editor_mut().id();
+                    let editor_id = if let Some(editor_id) = external_editor {
+                        body.editor.visible(&StateCell::new(false));
+                        editor_id
+                    } else {
+                        configure_editor(&mut body.editor, ctx, &theme, combo)?
+                    };
                     editor.set(Some(editor_id));
                     body.list.configure(ctx, &theme, combo)?;
                     for label in rows {
@@ -258,7 +287,7 @@ impl WidgetInit for Scene {
             let ctx = event.build_context()?;
             let focus = focused.and_then(|id| {
                 [
-                    (Some(trigger_id), "trigger"),
+                    (trigger_id, "trigger"),
                     (Some(outside_id), "outside"),
                     (Some(return_id), "return"),
                     (editor.get(), "editor"),
@@ -336,11 +365,14 @@ async fn verify(ui: &UiAutomation, case: &Value, phase: &str) -> anyhow::Result<
 }
 
 async fn replay(ui: UiAutomation, case: Value) -> anyhow::Result<()> {
-    let trigger = ui.find_by_id("trigger").await?;
     match case["opening"].as_str().context("opening gesture")? {
-        "mouse" => trigger.click().await?,
+        "type" => {
+            ui.find_by_id("editor").await?.focus().await?;
+            ui.type_text("Ba").await?;
+        }
+        "mouse" => ui.find_by_id("trigger").await?.click().await?,
         opening => {
-            trigger.focus().await?;
+            ui.find_by_id("trigger").await?.focus().await?;
             let key = if opening == "activation" {
                 NamedKey::Enter
             } else {
@@ -374,7 +406,13 @@ fn main() -> anyhow::Result<()> {
     let index: usize = std::env::var("SHADCN_COMBOBOX_FOCUS_CASE")
         .unwrap_or_else(|_| "0".into())
         .parse()?;
-    let cases: Vec<Value> = serde_json::from_str(CASES)?;
+    let cases: Vec<Value> = serde_json::from_str(
+        if std::env::var_os("SHADCN_COMBOBOX_EXTERNAL_FOCUS").is_some() {
+            EXTERNAL_CASES
+        } else {
+            PORTAL_CASES
+        },
+    )?;
     let case = cases
         .get(index)
         .context("known focus fixture case")?

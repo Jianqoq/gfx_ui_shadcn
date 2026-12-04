@@ -591,8 +591,9 @@ and mouse presses identify their corresponding interaction.
 
 The popup registers a native focus scope for configured policies. Requesting entry
 before editor layout could focus a neighboring button. Editor and explicit target
-requests now wait for native layout. Closing suspends the focus scope and
-retains the focused editor while it retires dismissal ownership. The popup
+requests now wait for native layout. With an external editor, automatic entry
+keeps or focuses that editor as in the browser. Closing suspends the focus scope
+and retains the focused editor while it retires dismissal ownership. The popup
 lifetime owns the final resolver, so release calls it after close completion even
 if the host could not register a focus scope. A caller-managed popup applies its
 return policy on explicit unmount. Reopening before release starts a new entry
@@ -601,7 +602,8 @@ supersedes its older focus decision.
 
 Automatic return respects a focus owner already outside the popup. A fixed
 target or a resolver can explicitly redirect focus, including a resolver that
-selects the default target. The browser fixture with 15 scenarios checks these policies
-for Arrow Down, Enter, Escape and mouse presses. The native window replay uses
-the same target names and callback order, and a Release model regression
-covers veto, retained reentry and a later programmatic close.
+selects the default target. The browser fixtures cover 15 portal-editor and 14
+external-editor scenarios with Arrow Down, Enter, text entry, Escape and mouse
+presses. The native window replay checks the same targets and callback order.
+A Release model regression covers veto, retained reentry and a later
+programmatic close.
