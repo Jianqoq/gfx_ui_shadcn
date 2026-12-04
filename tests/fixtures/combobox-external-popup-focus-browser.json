@@ -1,0 +1,1036 @@
+[
+  {
+    "mode": "default",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "auto",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "preserve",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "ref",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "alternate",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "alternate",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "return",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "ref-editor",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "return",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "alternate",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "alternate",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "return",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "keyboard"
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve-default",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "keyboard"
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve-preserve",
+    "opening": "type",
+    "closing": "escape",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "escape-key"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "keyboard"
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "default",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "auto",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "ref",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "alternate",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "return",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "alternate",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "return",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "mouse"
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve-default",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "editor",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "mouse"
+        ]
+      ]
+    }
+  },
+  {
+    "mode": "resolve-preserve",
+    "opening": "type",
+    "closing": "outside",
+    "opened": {
+      "focus": "editor",
+      "expanded": true,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ]
+      ]
+    },
+    "held": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": true,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ]
+      ]
+    },
+    "released": {
+      "focus": "outside",
+      "expanded": false,
+      "mounted": false,
+      "events": [
+        [
+          "request",
+          true,
+          "input-change"
+        ],
+        [
+          "initial",
+          ""
+        ],
+        [
+          "complete",
+          true
+        ],
+        [
+          "request",
+          false,
+          "outside-press"
+        ],
+        [
+          "complete",
+          false
+        ],
+        [
+          "final",
+          "mouse"
+        ]
+      ]
+    }
+  }
+]

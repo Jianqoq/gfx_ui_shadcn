@@ -6,6 +6,7 @@ import "./generated/reference.css"
 
 const params = new URLSearchParams(location.search)
 const mode = params.get("focus") ?? "default"
+const external = params.has("external")
 const explicitAnchor = React.createRef<HTMLButtonElement>()
 const alternate = React.createRef<HTMLButtonElement>()
 const editor = React.createRef<HTMLInputElement>()
@@ -39,6 +40,7 @@ function Scene() {
       releasePopupFocus: () => actions.current?.unmount(),
     })
   }, [])
+  const input = <ComboboxInput ref={editor} showTrigger={false} data-testid="editor" aria-label="Fruit" />
   return (
     <div style={{ position: "absolute", top: 150, left: 170, width: 190 }}>
       <button data-testid="outside" type="button">Outside</button>
@@ -52,14 +54,14 @@ function Scene() {
         }}
         onOpenChangeComplete={next => events.push(["complete", next])}
       >
-        <ComboboxTrigger ref={explicitAnchor} data-testid="trigger">Fruit</ComboboxTrigger>
+        {external ? input : <ComboboxTrigger ref={explicitAnchor} data-testid="trigger">Fruit</ComboboxTrigger>}
         <ComboboxContent
-          anchor={explicitAnchor}
+          anchor={external ? undefined : explicitAnchor}
           initialFocus={focusPolicy("initial", alternate)}
           finalFocus={focusPolicy("final", returnTarget)}
         >
           <button ref={alternate} type="button" data-testid="alternate">Alternate</button>
-          <ComboboxInput ref={editor} showTrigger={false} data-testid="editor" aria-label="Fruit" />
+          {!external && input}
           <ComboboxList>
             {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
           </ComboboxList>
