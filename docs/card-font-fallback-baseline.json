@@ -1,0 +1,774 @@
+{
+  "componentBase": "09b738c7f6d756d7673bb790f5c7c67af2268543",
+  "renderer": "52b4acf5345d3948abd447507e097f969175c5ae",
+  "cosmicText": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "sourceHash": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+  "browser": "158.0.8127.108",
+  "nativeExecutableSha256": "003677847c00d47d1d8f4f00d18084fc279815cfa4c8aea1fb796ec10a51fcc1",
+  "summary": {
+    "scenes": 32,
+    "textBoxes": 64,
+    "sameFamilies": 28,
+    "sameFamiliesOpticalNone": 28,
+    "missingGlyphRows": 0,
+    "maxBoxDelta": 0.0,
+    "maxInkWidthDelta": 8,
+    "maxAdvanceDelta": 8.3106
+  },
+  "novaLight": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "latin",
+      "browserLocale": "en",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Inter"
+          ],
+          "nativeFamilies": [
+            "Inter"
+          ],
+          "browserFaces": [
+            "Inter-16pt-Medium"
+          ],
+          "nativeFaces": [
+            "Inter-Regular"
+          ],
+          "opticalNoneFamilies": [
+            "Inter"
+          ],
+          "browserAdvance": 117.8125,
+          "nativeAdvance": 118.8594,
+          "opticalNoneAdvance": 118.8594,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 117,
+            "height": 16
+          },
+          "nativeInk": {
+            "width": 118,
+            "height": 16
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Inter"
+          ],
+          "nativeFamilies": [
+            "Inter"
+          ],
+          "browserFaces": [
+            "Inter"
+          ],
+          "nativeFaces": [
+            "Inter-Regular"
+          ],
+          "opticalNoneFamilies": [
+            "Inter"
+          ],
+          "browserAdvance": 102.4062,
+          "nativeAdvance": 102.3955,
+          "opticalNoneAdvance": 102.4062,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 101,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 101,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "han-default",
+      "browserLocale": "en",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Noto Sans SC"
+          ],
+          "nativeFamilies": [
+            "Yu Gothic"
+          ],
+          "browserFaces": [
+            "Noto-Sans-SC-Medium"
+          ],
+          "nativeFaces": [
+            "YuGothic-Medium"
+          ],
+          "opticalNoneFamilies": [
+            "Noto Sans SC"
+          ],
+          "browserAdvance": 80,
+          "nativeAdvance": 80.0,
+          "opticalNoneAdvance": 80,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 79,
+            "height": 15
+          },
+          "nativeInk": {
+            "width": 78,
+            "height": 14
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Noto Sans SC"
+          ],
+          "nativeFamilies": [
+            "Microsoft YaHei UI"
+          ],
+          "browserFaces": [
+            "Noto-Sans-SC"
+          ],
+          "nativeFaces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "opticalNoneFamilies": [
+            "Noto Sans SC"
+          ],
+          "browserAdvance": 70,
+          "nativeAdvance": 70.0,
+          "opticalNoneAdvance": 70,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 69,
+            "height": 13
+          },
+          "nativeInk": {
+            "width": 70,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "han-zh",
+      "browserLocale": "zh-CN",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Microsoft YaHei"
+          ],
+          "nativeFamilies": [
+            "Yu Gothic"
+          ],
+          "browserFaces": [
+            "MicrosoftYaHei"
+          ],
+          "nativeFaces": [
+            "YuGothic-Medium"
+          ],
+          "opticalNoneFamilies": [
+            "Microsoft YaHei"
+          ],
+          "browserAdvance": 80,
+          "nativeAdvance": 80.0,
+          "opticalNoneAdvance": 80,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 80,
+            "height": 16
+          },
+          "nativeInk": {
+            "width": 78,
+            "height": 14
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Microsoft YaHei"
+          ],
+          "nativeFamilies": [
+            "Microsoft YaHei UI"
+          ],
+          "browserFaces": [
+            "MicrosoftYaHei"
+          ],
+          "nativeFaces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "opticalNoneFamilies": [
+            "Microsoft YaHei"
+          ],
+          "browserAdvance": 70,
+          "nativeAdvance": 70.0,
+          "opticalNoneAdvance": 70,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 70,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 70,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "han-ja",
+      "browserLocale": "ja",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Yu Gothic Medium"
+          ],
+          "nativeFamilies": [
+            "Yu Gothic"
+          ],
+          "browserFaces": [
+            "YuGothic-Medium"
+          ],
+          "nativeFaces": [
+            "YuGothic-Medium"
+          ],
+          "opticalNoneFamilies": [
+            "Yu Gothic Medium"
+          ],
+          "browserAdvance": 80,
+          "nativeAdvance": 80.0,
+          "opticalNoneAdvance": 80,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 79,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 78,
+            "height": 14
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Yu Gothic"
+          ],
+          "nativeFamilies": [
+            "Microsoft YaHei UI"
+          ],
+          "browserFaces": [
+            "YuGothic-Regular"
+          ],
+          "nativeFaces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "opticalNoneFamilies": [
+            "Yu Gothic"
+          ],
+          "browserAdvance": 70,
+          "nativeAdvance": 70.0,
+          "opticalNoneAdvance": 70,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 69,
+            "height": 13
+          },
+          "nativeInk": {
+            "width": 70,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "arabic",
+      "browserLocale": "ar",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Inter",
+            "Segoe UI Semibold"
+          ],
+          "nativeFamilies": [
+            "Dubai",
+            "Inter"
+          ],
+          "browserFaces": [
+            "Inter-16pt-Medium",
+            "SegoeUI-Semibold"
+          ],
+          "nativeFaces": [
+            "Dubai-Medium",
+            "Inter-Regular"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Segoe UI Semibold"
+          ],
+          "browserAdvance": 107.0781,
+          "nativeAdvance": 100.4416,
+          "opticalNoneAdvance": 107.1406,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 107,
+            "height": 16
+          },
+          "nativeInk": {
+            "width": 100,
+            "height": 15
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Inter",
+            "Segoe UI"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Segoe UI"
+          ],
+          "browserFaces": [
+            "Inter",
+            "SegoeUI"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "SegoeUI"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Segoe UI"
+          ],
+          "browserAdvance": 93.9531,
+          "nativeAdvance": 93.9531,
+          "opticalNoneAdvance": 93.9531,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 93,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 93,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "devanagari",
+      "browserLocale": "hi",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "browserFaces": [
+            "Inter-16pt-Medium",
+            "NirmalaUI"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "browserAdvance": 77.1094,
+          "nativeAdvance": 77.1641,
+          "opticalNoneAdvance": 77.1719,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 78,
+            "height": 17
+          },
+          "nativeInk": {
+            "width": 78,
+            "height": 17
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "browserFaces": [
+            "Inter",
+            "NirmalaUI"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Nirmala UI"
+          ],
+          "browserAdvance": 67.7344,
+          "nativeAdvance": 67.7236,
+          "opticalNoneAdvance": 67.7344,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 68,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 68,
+            "height": 14
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "emoji",
+      "browserLocale": "en",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "browserFaces": [
+            "Inter-16pt-Medium",
+            "SegoeUIEmoji"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "SegoeUIEmoji"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "browserAdvance": 100.7031,
+          "nativeAdvance": 101.1016,
+          "opticalNoneAdvance": 101.1094,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 97,
+            "height": 17
+          },
+          "nativeInk": {
+            "width": 97,
+            "height": 16
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "browserFaces": [
+            "Inter",
+            "SegoeUIEmoji"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "SegoeUIEmoji"
+          ],
+          "opticalNoneFamilies": [
+            "Inter",
+            "Segoe UI Emoji"
+          ],
+          "browserAdvance": 88.0625,
+          "nativeAdvance": 88.0605,
+          "opticalNoneAdvance": 88.0625,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 85,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 84,
+            "height": 13
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "mixed",
+      "browserLocale": "en",
+      "nativeLocale": "en-US",
+      "runs": [
+        {
+          "part": "title",
+          "browserFamilies": [
+            "Arial",
+            "Inter",
+            "Noto Sans SC",
+            "Segoe UI Emoji"
+          ],
+          "nativeFamilies": [
+            "Dubai",
+            "Inter",
+            "Segoe UI Emoji",
+            "Yu Gothic"
+          ],
+          "browserFaces": [
+            "ArialMT",
+            "Inter-16pt-Medium",
+            "Noto-Sans-SC-Medium",
+            "SegoeUIEmoji"
+          ],
+          "nativeFaces": [
+            "Dubai-Medium",
+            "Inter-Regular",
+            "SegoeUIEmoji",
+            "YuGothic-Medium"
+          ],
+          "opticalNoneFamilies": [
+            "Arial",
+            "Inter",
+            "Noto Sans SC",
+            "Segoe UI Emoji"
+          ],
+          "browserAdvance": 184.5781,
+          "nativeAdvance": 192.0136,
+          "opticalNoneAdvance": 185.3281,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 180,
+            "height": 16
+          },
+          "nativeInk": {
+            "width": 187,
+            "height": 16
+          }
+        },
+        {
+          "part": "description",
+          "browserFamilies": [
+            "Arial",
+            "Inter",
+            "Noto Sans SC",
+            "Segoe UI Emoji"
+          ],
+          "nativeFamilies": [
+            "Inter",
+            "Microsoft YaHei UI",
+            "Segoe UI",
+            "Segoe UI Emoji"
+          ],
+          "browserFaces": [
+            "ArialMT",
+            "Inter",
+            "Noto-Sans-SC",
+            "SegoeUIEmoji"
+          ],
+          "nativeFaces": [
+            "Inter-Regular",
+            "MicrosoftYaHeiUI",
+            "SegoeUI",
+            "SegoeUIEmoji"
+          ],
+          "opticalNoneFamilies": [
+            "Arial",
+            "Inter",
+            "Noto Sans SC",
+            "Segoe UI Emoji"
+          ],
+          "browserAdvance": 162.3281,
+          "nativeAdvance": 170.6387,
+          "opticalNoneAdvance": 162.3281,
+          "boxDelta": 0.0,
+          "missingNativeGlyphs": 0,
+          "browserInk": {
+            "width": 158,
+            "height": 14
+          },
+          "nativeInk": {
+            "width": 166,
+            "height": 16
+          }
+        }
+      ]
+    }
+  ],
+  "localeControls": [
+    {
+      "id": "arabic",
+      "locale": "ar",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "Dubai-Medium",
+            "Inter-Regular"
+          ],
+          "advance": 100.4416
+        },
+        {
+          "part": "description",
+          "faces": [
+            "Inter-Regular",
+            "SegoeUI"
+          ],
+          "advance": 93.9531
+        }
+      ]
+    },
+    {
+      "id": "devanagari",
+      "locale": "hi",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "advance": 77.1641
+        },
+        {
+          "part": "description",
+          "faces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "advance": 67.7236
+        }
+      ]
+    },
+    {
+      "id": "han-default",
+      "locale": "en",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-ja",
+      "locale": "ja",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "YuGothic-Regular"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-zh",
+      "locale": "zh-CN",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-ja",
+      "locale": "ja",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "YuGothic-Regular"
+          ],
+          "advance": 70.0
+        }
+      ]
+    }
+  ]
+}

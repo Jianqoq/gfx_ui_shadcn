@@ -1,0 +1,50 @@
+[
+  {
+    "id": "latin",
+    "lang": "en",
+    "direction": "ltr",
+    "text": "Market settings"
+  },
+  {
+    "id": "han-default",
+    "lang": "en",
+    "direction": "ltr",
+    "text": "設定與通知"
+  },
+  {
+    "id": "han-zh",
+    "lang": "zh-CN",
+    "direction": "ltr",
+    "text": "設定與通知"
+  },
+  {
+    "id": "han-ja",
+    "lang": "ja",
+    "direction": "ltr",
+    "text": "設定與通知"
+  },
+  {
+    "id": "arabic",
+    "lang": "ar",
+    "direction": "rtl",
+    "text": "إعدادات الحساب"
+  },
+  {
+    "id": "devanagari",
+    "lang": "hi",
+    "direction": "ltr",
+    "text": "खाता सेटिंग्स"
+  },
+  {
+    "id": "emoji",
+    "lang": "en",
+    "direction": "ltr",
+    "text": "Status 🧑‍💻 ⚙️"
+  },
+  {
+    "id": "mixed",
+    "lang": "en",
+    "direction": "ltr",
+    "text": "Market 中文 / العربية — ☕"
+  }
+]
