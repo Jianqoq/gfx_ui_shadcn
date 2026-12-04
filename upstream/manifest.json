@@ -2928,6 +2928,7 @@
       "native_module": "src/pagination.rs",
       "semantic_tests": [
         "tests/pagination.rs",
+        "tests/pagination_directions.rs",
         "src/bubble/tests/navigation_source_tags.rs"
       ],
       "visual_captures": [

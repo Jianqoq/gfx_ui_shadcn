@@ -414,7 +414,7 @@ component to verified parity.
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 7 | 16 |
-| pagination | in_progress | src/pagination.rs | 2 | 8 |
+| pagination | in_progress | src/pagination.rs | 3 | 8 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
@@ -825,10 +825,11 @@ differences are below 0.01 logical px; `node reference/compare-pagination.mjs` i
 the saved native/browser evidence. This measurement is geometry evidence, not a claim of matching
 all font antialiasing pixels or every composition case. See [Pagination usage](pagination.md).
 
-Pagination remains `in_progress`: complete anchor/render attribute composition, installer-enabled
-RTL icon transformation and arbitrary link content/inherited typography still require parity work.
-The inherited Vega Outline shadow now has separate native/browser verification below. Default-source RTL flow is
-captured separately from an RTL-transformed install. These are remaining parity work.
+Pagination now matches inherited direction in both the physical recipe and the logical
+RTL installation. A live direction change keeps link identity and current-page state.
+The direction matrix covers 80 browser states with native geometry checks for both
+chevrons, compact labels and padding. Complete anchor/render attributes and arbitrary
+link content with inherited typography are still open. The component remains `in_progress`.
 
 ![Native Pagination](screenshots/native-pagination.png)
 

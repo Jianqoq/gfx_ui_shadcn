@@ -2,12 +2,15 @@ use gfx_ui_shadcn::{
     button::{ButtonEvents, ButtonSize},
     gfx_ui::{
         build::Widget,
+        elements::Rect,
         layout::StyleExt,
+        macros::component,
         prelude::px,
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
         var::StateCell,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     pagination::*,
     style::Style,
     theme::{FONT_INTER, Theme},
@@ -312,5 +315,73 @@ fn content_direction_changes_order_without_replacing_items_or_retaining_old_sour
             .find(|n| n.name.as_deref() == Some("Second"))
             .unwrap();
         assert!(first.bounds.x < second.bounds.x);
+    });
+}
+
+#[component(hierarchy:root {previous next})]
+struct DirectionalLinks {
+    #[child]
+    root: Rect,
+    #[child]
+    previous: PaginationPrevious,
+    #[child]
+    next: PaginationNext,
+}
+
+#[test]
+fn layout_direction_reverses_real_link_contents_without_reordering_native_owners() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut host = LayoutDirectionProvider::<DirectionalLinks>::build(ctx).unwrap();
+        let flow = StateCell::new(LayoutDirection::Ltr);
+        host.configure(ctx, &flow).unwrap();
+        let theme = Theme::default();
+        let compact = StateCell::new(false);
+        host.root
+            .previous
+            .configure(
+                ctx,
+                &theme,
+                PaginationDirectionProps {
+                    compact: Some(&compact),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        host.root
+            .next
+            .configure(
+                ctx,
+                &theme,
+                PaginationDirectionProps {
+                    compact: Some(&compact),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+
+        let identities = (host.root.previous.id(), host.root.next.id());
+        for direction in [
+            LayoutDirection::Ltr,
+            LayoutDirection::Rtl,
+            LayoutDirection::Ltr,
+        ] {
+            flow.set(direction);
+            semantic_snapshot(host.as_mut(), ctx, (720.0, 120.0)).unwrap();
+            let previous = &host.root.previous.root.root;
+            let next = &host.root.next.root.root;
+            let previous_icon_x = previous.leading.get_base().world_bounds().x0;
+            let previous_text_x = previous.label.get_base().world_bounds().x0;
+            let next_icon_x = next.trailing.get_base().world_bounds().x0;
+            let next_text_x = next.label.get_base().world_bounds().x0;
+            assert_eq!(
+                previous_icon_x > previous_text_x,
+                direction == LayoutDirection::Rtl
+            );
+            assert_eq!(next_icon_x < next_text_x, direction == LayoutDirection::Rtl);
+            assert_eq!((host.root.previous.id(), host.root.next.id()), identities);
+        }
     });
 }

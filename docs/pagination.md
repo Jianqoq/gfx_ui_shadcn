@@ -16,9 +16,9 @@ The navigation landmark defaults to the accessible name `pagination`; provide an
 `Pagination::configure` for multiple independent paginations. Current-page state is published with
 `aria-current=page` semantics rather than selection. Previous/Next always retain their full
 accessible names even below the default 640px window breakpoint. Supply `compact` explicitly for
-an application-controlled compact presentation. Supply a shared `rtl` cell to content and
-directional parts for right-to-left flow. The pinned default source's installer-enabled icon
-transformation remains a separate parity item.
+an application-controlled compact presentation. Pagination content and link surfaces inherit
+authored visual direction from `LayoutDirectionProvider`. The optional `rtl` cell supplies a
+local visual override.
 
 Run the retained native acceptance window with `SHADCN_CAPTURE=1 cargo run --release --features
 dx12 --example pagination`, repeat with `SHADCN_STYLE=vega`, then run `node
@@ -33,3 +33,31 @@ The actual native root still uses Button's visual recipe and publishes paginatio
 with the caller's live data-active declaration. Reaction rows apply their anchor
 padding case. The Chromium composition test verifies numbered and directional links
 across four palettes.
+
+
+## RTL installation styles
+
+The default directional link recipe uses the original physical Button and Pagination
+padding classes. Use `configure_with_logical_sides` on Previous and Next for the
+logical spacing and rotated chevrons supplied by an RTL installation. Flow and
+logical padding follow the closest authored visual direction. The Tailwind RTL icon
+selector also matches under an RTL ancestor when an inner surface explicitly resets
+its visual layout to LTR. Base DirectionProvider supplies logical direction context.
+
+The native components previously reversed individual rows from optional Boolean
+arguments. They now observe authored direction at their own layout roots. Padding
+uses the shared Button metrics, and active direction changes retain the link nodes,
+their current-page state and focus. The first layout reads the viewport size before
+choosing whether to show directional labels. A window opened below 640px therefore
+uses the compact labels from its first frame. Chevron paint switches between cached validated
+SVG documents of equal intrinsic size.
+
+Run `node reference/check-pagination-directions.mjs --capture` for the fixed shadcn
+recipes. The matrix covers Nova and Vega, both palettes, widths of 580 and 720,
+and five live direction phases. Native comparison checks the role, positions,
+icons, label bounds and asymmetric padding. For real-window captures run the
+`pagination_directions` example with `SHADCN_CAPTURE=1`, `SHADCN_PAGINATION_RECIPE`
+(physical or logical) and `SHADCN_WIDTH` (580 or 720) in addition to
+`SHADCN_STYLE` and `SHADCN_MODE`. Use `python tools/compare_pagination_directions.py`
+to verify both painted arrows in each inherited RTL screenshot. The 16 browser and
+16 native captures matched the expected direction for all 64 painted chevrons.
