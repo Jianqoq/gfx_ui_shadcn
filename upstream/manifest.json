@@ -4181,7 +4181,11 @@
         "docs/screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-initial.png",
         "docs/screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-initial.png",
         "docs/screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-first-switch.png",
-        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-first-switch.png"
+        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-first-switch.png",
+        "docs/screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png",
+        "docs/screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png",
+        "docs/screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png",
+        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

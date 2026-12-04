@@ -15,16 +15,19 @@ use gfx_ui_shadcn::{
         testing::with_build_context,
         var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     slider::{Slider, SliderOrientation, SliderProps, SliderState, SliderValue},
     style::Style,
     theme::{Mode, Theme},
 };
 use serde_json::Value;
 
-#[component(hierarchy:root {provider})]
+#[component(hierarchy:root {inline {provider}})]
 struct Scene {
     #[child]
     root: Rect,
+    #[child]
+    inline: LayoutDirectionProvider,
     #[child]
     provider: DirectionProvider<Slider>,
 }
@@ -92,9 +95,6 @@ fn independently_scoped_thumbs_match_source_geometry_without_remounting() {
             if report["orientation"] == "vertical" {
                 state.orientation.set(SliderOrientation::Vertical);
             }
-            if report["css"] == "rtl" {
-                state.css_direction.set(Direction::Rtl);
-            }
             let theme = Theme::new(
                 if report["mode"] == "dark" {
                     Mode::Dark
@@ -110,6 +110,13 @@ fn independently_scoped_thumbs_match_source_geometry_without_remounting() {
             let control = StateCell::new(Direction::Rtl);
             let first = StateCell::new(Direction::Ltr);
             let mut scene = configured_scene(ctx, &theme, &state, &control);
+            let (original, flipped, local_override) = if report["css"] == "rtl" {
+                (LayoutDirection::Rtl, LayoutDirection::Ltr, Direction::Rtl)
+            } else {
+                (LayoutDirection::Ltr, LayoutDirection::Rtl, Direction::Ltr)
+            };
+            let inline = StateCell::new(original);
+            scene.inline.configure(ctx, &inline).unwrap();
             assert!(scene.provider.root.thumb_direction_target(0).is_none());
             let initial = frames::idle(scene.as_mut(), ctx, (400., 260.)).unwrap();
             let ids: Vec<_> = initial
@@ -129,6 +136,10 @@ fn independently_scoped_thumbs_match_source_geometry_without_remounting() {
                     "first-switch" => first.set(Direction::Rtl),
                     "second-switch" => control.set(Direction::Ltr),
                     "track-rtl" => control.set(Direction::Rtl),
+                    "ancestor-flip" => inline.set(flipped),
+                    "local-override" => state.css_direction.set(Some(local_override)),
+                    "local-reset" => state.css_direction.set(None),
+                    "ancestor-restore" => inline.set(original),
                     _ => {}
                 }
                 let thumbs = phase["thumbs"].as_array().unwrap();
@@ -142,6 +153,22 @@ fn independently_scoped_thumbs_match_source_geometry_without_remounting() {
                 let label = format!(
                     "{}/{}/{}/{}",
                     report["style"], report["mode"], report["css"], phase["label"]
+                );
+                let direction = if phase["direction"] == "rtl" {
+                    Direction::Rtl
+                } else {
+                    Direction::Ltr
+                };
+                assert_eq!(
+                    scene
+                        .provider
+                        .root
+                        .context()
+                        .snapshot()
+                        .unwrap()
+                        .css_direction,
+                    direction,
+                    "{label}"
                 );
                 for name in ["control", "range"] {
                     compare(
@@ -168,7 +195,49 @@ fn independently_scoped_thumbs_match_source_geometry_without_remounting() {
             }
         });
     }
-    assert_eq!(states, 96);
+    assert_eq!(states, 156);
+}
+
+#[test]
+fn live_inline_sources_resolve_before_the_next_frame_and_retire_when_replaced() {
+    with_build_context(|ctx| {
+        // LayoutDirectionProvider and Slider alias the same physical root in this composition.
+        let mut slider = LayoutDirectionProvider::<Slider>::build(ctx).unwrap();
+        let state = SliderState::new(SliderValue::Array(vec![25., 75.]));
+        let previous = StateCell::new(LayoutDirection::Rtl);
+        slider.configure(ctx, &previous).unwrap();
+        slider
+            .root
+            .configure(
+                ctx,
+                &Theme::default(),
+                &state,
+                SliderProps::default(),
+                Default::default(),
+            )
+            .unwrap();
+        frames::idle(slider.as_mut(), ctx, (400., 260.)).unwrap();
+        let context = slider.root.context();
+        let direction = || context.snapshot().unwrap().css_direction;
+        assert_eq!(direction(), Direction::Rtl);
+
+        state.css_direction.set(Some(Direction::Ltr));
+        assert_eq!(direction(), Direction::Ltr);
+        previous.set(LayoutDirection::Ltr);
+        previous.set(LayoutDirection::Rtl);
+        assert_eq!(direction(), Direction::Ltr);
+        state.css_direction.set(None);
+        assert_eq!(direction(), Direction::Rtl);
+
+        let replacement = StateCell::new(LayoutDirection::Ltr);
+        slider.configure(ctx, &replacement).unwrap();
+        assert_eq!(direction(), Direction::Ltr);
+        previous.set(LayoutDirection::Ltr);
+        previous.set(LayoutDirection::Rtl);
+        assert_eq!(direction(), Direction::Ltr);
+        replacement.set(LayoutDirection::Rtl);
+        assert_eq!(direction(), Direction::Rtl);
+    });
 }
 
 #[test]

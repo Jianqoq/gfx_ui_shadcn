@@ -23,6 +23,8 @@ const tokens = THEMES.find(theme => theme.name === "neutral")!.cssVars![mode]
 const theme = Object.fromEntries(Object.entries(tokens).map(([key, value]) => ["--" + key, value]))
 
 function Scene() {
+  const [outer, setOuter] = React.useState<Direction>(css)
+  const [local, setLocal] = React.useState<Direction | undefined>()
   const [control, setControl] = React.useState<Direction>("rtl")
   const [first, setFirst] = React.useState<Direction>("ltr")
   const [value, setValue] = React.useState([25, 75])
@@ -32,6 +34,8 @@ function Scene() {
     Object.assign(window, {
       setFirst,
       setControl,
+      setOuter,
+      setLocal,
       resetControlRtl: () => {
         setValue([25, 75])
         setControl("rtl")
@@ -51,10 +55,11 @@ function Scene() {
     />
   )
   return (
-    <main dir={css} className={"style-" + style + (mode === "dark" ? " dark" : "")}
+    <main dir={outer} className={"style-" + style + (mode === "dark" ? " dark" : "")}
       style={{ ...theme, position: "relative", width: 400, height: 260, background: "var(--background)" }}>
       <Slider.Root
         data-testid="slider"
+        dir={local}
         className="data-horizontal:w-full data-vertical:h-full"
         data-slot="slider"
         orientation={vertical ? "vertical" : "horizontal"}

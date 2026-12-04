@@ -346,7 +346,7 @@ impl Slider {
 }
 fn before(v: &mut Slider, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
     v.direction.prepare(ctx)?;
-    v.model.prepare_fieldset(ctx)?;
+    v.model.prepare_ancestry(ctx)?;
     if v.theme.is_some() {
         v.refresh(ctx)?;
     }

@@ -95,11 +95,11 @@ impl Authored {
             .set_if_changed(props["disabled"] == true);
         self.state
             .css_direction
-            .set_if_changed(if props["css"] == "rtl" {
+            .set_if_changed(Some(if props["css"] == "rtl" {
                 Direction::Rtl
             } else {
                 Direction::Ltr
-            });
+            }));
         self.context.set_if_changed(if props["context"] == "rtl" {
             Direction::Rtl
         } else {

@@ -38,8 +38,9 @@ pub struct SliderState {
     pub orientation: StateCell<SliderOrientation>,
     pub thumb_alignment: StateCell<SliderThumbAlignment>,
     pub collision: StateCell<SliderCollisionBehavior>,
-    /// CSS-like placement direction; behavior inherits the independent DirectionProvider.
-    pub css_direction: StateCell<Direction>,
+    /// Inline direction declared on the Slider. None inherits the closest layout declaration.
+    /// Pointer and keyboard directions come from the independent DirectionProvider context.
+    pub css_direction: StateCell<Option<Direction>>,
     /// Language preferences for readable numeric values; raw values and form entries stay numeric.
     pub locale: State<super::NumberLocale>,
     /// Optional native ECMA-402 options; None differs from an explicit empty decimal format.

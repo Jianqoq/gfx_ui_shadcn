@@ -44,6 +44,7 @@ try {
             }
             return {
               control: box(document.querySelector('[data-testid="control"]')),
+              direction: getComputedStyle(document.querySelector('[data-testid="control"]')).direction,
               range: box(document.querySelector('[data-slot="slider-range"]')),
               thumbs: Array.from(document.querySelectorAll('[data-slot="slider-thumb"]'), thumb => {
                 const input = thumb.querySelector("input")
@@ -83,6 +84,20 @@ try {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       await page.mouse.click(...point)
       await read("track-rtl")
+      const flipped = css === "rtl" ? "ltr" : "rtl"
+      const step = async (name, direction, setter, screenshot = false) => {
+        const previous = phases.at(-1).events
+        await page.evaluate(({setter, direction}) => window[setter](direction), { setter, direction })
+        await read(name, screenshot)
+        assert.deepEqual(phases.at(-1).events, previous, name)
+      }
+      await step("ancestor-flip", flipped, "setOuter", true)
+      await step("local-override", css, "setLocal")
+      await step("local-reset", undefined, "setLocal")
+      await step("ancestor-restore", css, "setOuter")
+      await inputs.nth(0).focus()
+      await page.keyboard.press("ArrowRight")
+      await read("after-layout-right")
       assert.ok(phases[0].thumbs.every(thumb => thumb.box[2] > 0 && thumb.box[3] > 0))
       assert.deepEqual(errors, [])
       reports.push({ style, mode, css, orientation, phases })

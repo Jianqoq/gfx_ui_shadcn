@@ -11,9 +11,10 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
-        semantics::{AutomationValue, SemanticRole},
+        semantics::{AutomationBounds, AutomationValue, SemanticRole},
         var::StateCell,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     slider::{Slider, SliderOrientation, SliderProps, SliderScale, SliderState, SliderValue},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -34,10 +35,12 @@ fn initial_value() -> SliderValue {
     SliderValue::Array(vec![25., 75.])
 }
 
-#[component(hierarchy:root {slider},prepare:prepare)]
+#[component(hierarchy:root {inline {slider}},prepare:prepare)]
 struct Scene {
     #[child]
     root: Rect,
+    #[child]
+    inline: LayoutDirectionProvider,
     #[child]
     slider: DirectionProvider<Slider>,
     #[default(None)]
@@ -89,9 +92,13 @@ impl WidgetInit for Scene {
         if vertical {
             state.orientation.set(SliderOrientation::Vertical);
         }
-        if css == "rtl" {
-            state.css_direction.set(Direction::Rtl);
-        }
+        let (original, flipped, local_override) = if css == "rtl" {
+            (LayoutDirection::Rtl, LayoutDirection::Ltr, Direction::Rtl)
+        } else {
+            (LayoutDirection::Ltr, LayoutDirection::Rtl, Direction::Ltr)
+        };
+        let inline = StateCell::new(original);
+        self.inline.configure(ctx, &inline)?;
         let control = StateCell::new(Direction::Rtl);
         let first = StateCell::new(Direction::Ltr);
         self.slider.configure(ctx, Some(&control))?;
@@ -115,9 +122,13 @@ impl WidgetInit for Scene {
             slider.height(px(160.));
         }
         slider.control_mut().automation_id("control");
+        slider.indicator_mut().automation_id("range");
 
         let owner = self.root.id();
         let control_ltr = control.clone();
+        let flip_inline = inline.clone();
+        let set_local = state.css_direction.clone();
+        let reset_local = state.css_direction.clone();
         let commands = [
             Command::new("first-rtl", "Use RTL on first thumb", move |_| {
                 first.set(Direction::Rtl);
@@ -133,6 +144,34 @@ impl WidgetInit for Scene {
                 move |_| {
                     state.set_value(initial_value());
                     control.set(Direction::Rtl);
+                    Ok(())
+                },
+            ),
+            Command::new(
+                "ancestor-flip",
+                "Flip inherited layout direction",
+                move |_| {
+                    flip_inline.set(flipped);
+                    Ok(())
+                },
+            ),
+            Command::new("local-override", "Use local layout direction", move |_| {
+                set_local.set(Some(local_override));
+                Ok(())
+            }),
+            Command::new(
+                "local-reset",
+                "Restore inherited layout direction",
+                move |_| {
+                    reset_local.set(None);
+                    Ok(())
+                },
+            ),
+            Command::new(
+                "ancestor-restore",
+                "Restore outer layout direction",
+                move |_| {
+                    inline.set(original);
                     Ok(())
                 },
             ),
@@ -153,6 +192,18 @@ async fn focus(ui: &UiAutomation, ordinal: usize) -> anyhow::Result<()> {
         .await?
         .focus()
         .await?;
+    Ok(())
+}
+
+fn compare_bounds(actual: AutomationBounds, expected: &Value, label: &str) -> anyhow::Result<()> {
+    let values = [actual.x, actual.y, actual.width, actual.height];
+    for (value, source) in values.into_iter().zip(expected.as_array().unwrap()) {
+        let source = source.as_f64().unwrap();
+        anyhow::ensure!(
+            (f64::from(value) - source).abs() < 0.03,
+            "{label}: bounds coordinate {value} vs {source}"
+        );
+    }
     Ok(())
 }
 
@@ -221,10 +272,24 @@ async fn acceptance(ui: UiAutomation) -> anyhow::Result<()> {
                 ui.mouse_down(MouseButton::Left).await?;
                 ui.mouse_up(MouseButton::Left).await?;
             }
+            "ancestor-flip" | "local-override" | "local-reset" | "ancestor-restore" => {
+                ui.invoke_command(label).await?;
+            }
+            "after-layout-right" => {
+                focus(&ui, 0).await?;
+                ui.press_key(right.clone()).await?;
+            }
             _ => anyhow::bail!("Unknown phase {label}"),
         }
         ui.wait_until_idle(idle).await?;
         let snapshot = ui.semantics_snapshot().await?;
+        for part in ["control", "range"] {
+            compare_bounds(
+                snapshot.unique_node_by_automation_id(part).unwrap().bounds,
+                &phase[part],
+                label,
+            )?;
+        }
         let thumbs: Vec<_> = snapshot
             .nodes
             .iter()
@@ -253,15 +318,19 @@ async fn acceptance(ui: UiAutomation) -> anyhow::Result<()> {
                 thumb.focused,
                 expected["focused"]
             );
+            compare_bounds(thumb.bounds, &expected["box"], label)?;
         }
-        if matches!(label, "initial" | "first-switch" | "track-ltr") {
+        if matches!(
+            label,
+            "initial" | "first-switch" | "track-ltr" | "ancestor-flip"
+        ) {
             ui.screenshot_full().await?.save(format!(
                 "artifacts/native-slider-direction-{style}-{mode}-{css}-{orientation}-{label}.png"
             ))?;
         }
     }
     println!(
-        "Slider direction {style}/{mode}/{css}/{orientation}: eight source-matched native states"
+        "Slider direction {style}/{mode}/{css}/{orientation}: 13 source-matched native states"
     );
     Ok(())
 }

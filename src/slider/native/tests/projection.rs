@@ -187,11 +187,11 @@ fn retained_projection_matches_140_measured_states_across_resize_shape_orientati
                 });
                 state
                     .css_direction
-                    .set_if_changed(if props["css"] == "rtl" {
+                    .set_if_changed(Some(if props["css"] == "rtl" {
                         Direction::Rtl
                     } else {
                         Direction::Ltr
-                    });
+                    }));
                 direction.set_if_changed(if props["context"] == "rtl" {
                     Direction::Rtl
                 } else {

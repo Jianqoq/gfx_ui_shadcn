@@ -6,7 +6,12 @@ use super::{
     SliderChange, SliderChangeReason, SliderEvents, SliderKey, SliderSnapshot, SliderState,
     SliderValue,
 };
-use crate::{bindings::Bindings, checkable::ChangeDecision, direction::Direction};
+use crate::{
+    bindings::Bindings,
+    checkable::ChangeDecision,
+    direction::Direction,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -53,6 +58,7 @@ struct Inner {
     captured: StateCell<bool>,
     control_direction: StateCell<Direction>,
     fieldset: crate::fieldset::Reading,
+    inline_direction: LayoutDirectionReading,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
 }
@@ -95,6 +101,7 @@ impl Model {
         control_direction: StateCell<Direction>,
     ) -> gfx_ui::errors::Result<Self> {
         let fieldset = crate::fieldset::Reading::new(ctx, root)?;
+        let inline_direction = use_layout_direction(ctx, root)?;
         let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             owner: root.id(),
@@ -111,6 +118,7 @@ impl Model {
             captured: StateCell::new(false),
             control_direction,
             fieldset,
+            inline_direction,
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
         }));
@@ -204,11 +212,24 @@ impl Model {
                 model.invalidate();
             }
         });
+        let weak = self.context();
+        self.0
+            .bindings
+            .watch(&self.0.inline_direction.source(), move |_| {
+                if let Ok(model) = weak.model()
+                    && model
+                        .configuration()
+                        .is_ok_and(|config| config.state.css_direction.get_val().is_none())
+                {
+                    model.invalidate();
+                }
+            });
         self.invalidate();
         self.prepare()
     }
-    pub fn prepare_fieldset(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        self.0.fieldset.prepare(ctx)
+    pub fn prepare_ancestry(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.0.fieldset.prepare(ctx)?;
+        self.0.inline_direction.prepare(ctx)
     }
     fn invalidate(&self) {
         self.0.dirty.set(true);
@@ -248,7 +269,18 @@ impl Model {
             input_disabled: state.disabled.get_val() || self.0.fieldset.is_disabled(),
             orientation: state.orientation.get_val(),
             thumb_alignment: state.thumb_alignment.get_val(),
-            css_direction: state.css_direction.get_val(),
+            css_direction: state.css_direction.get_val().unwrap_or_else(|| {
+                match self
+                    .0
+                    .inline_direction
+                    .source()
+                    .get_val()
+                    .unwrap_or_default()
+                {
+                    LayoutDirection::Ltr => Direction::Ltr,
+                    LayoutDirection::Rtl => Direction::Rtl,
+                }
+            }),
             dragging: self.0.dragging.get(),
         };
         self.0.dirty.set(false);

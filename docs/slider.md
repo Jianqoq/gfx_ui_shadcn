@@ -959,11 +959,42 @@ A later part at the same ordinal receives a different target.
 Run node reference/capture-slider-direction.mjs to replay the installed Base UI parts
 with the pinned shadcn recipes in Chromium. The 12 profiles cover horizontal LTR and
 RTL layout and vertical layout in Nova/Vega Light/Dark. The native geometry regression
-replays the 96 measured states. The slider_direction example checks physical input
+replays the source states. The slider_direction example checks physical input, bounds
 and focus in the same profiles. The native click sequence resets the starting values
 between the LTR and RTL passes to keep the click point clear of the thumbs.
 
 [Chromium Nova capture](screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-initial.png)
 and [native Nova capture](screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-initial.png)
 show the first Thumb with its local LTR value and the second with inherited RTL.
-Slider remains in progress for the other composition, form, platform and raster cases.
+### Inherited inline direction
+
+The earlier reference put dir on the containing main element. The native fixture
+injected that same value directly into the Slider, so it missed inherited RTL.
+With a real native LayoutDirectionProvider, the first Nova thumb initially landed at
+97px while Chromium placed it at 199px.
+
+Slider now reads the nearest source layout declaration. SliderState::css_direction
+is a StateCell<Option<Direction>>. None inherits the current layout declaration and
+falls back to LTR at the document default. Some(Direction::Ltr) explicitly overrides
+an RTL ancestor. SliderSnapshot::css_direction still reports the effective direction.
+A live ancestor publication is visible in the snapshot before the next frame. The
+logical DirectionProvider still supplies the Control pointer direction and each
+Thumb's keyboard direction and centering translation.
+
+All 156 source and DX12 states across the 12 profiles match their measured boxes to
+within 0.03 logical pixels. They cover a live ancestor flip, local override, removal
+of that override, restoration and a subsequent keyboard step. Native focus, values
+and thumb IDs remain stable through the direction-only phases. The lifetime
+regression also exercises replacement of a provider's live input.
+
+The Vega Dark horizontal RTL capture shows a remaining hover paint difference.
+An ancestor flip moves the second thumb away from the stationary pointer. Chromium
+clears the hover halo, while the native thumb retains it at the new position.
+The pinned renderer's hover reconciliation requires an explicit pending refresh
+and the layout publication does not signal one. This interaction stays open along
+with broader composition, form, platform and raster acceptance.
+
+| Ancestor flip | Chromium | DX12 |
+| --- | --- | --- |
+| Nova Light | [Browser](screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png) | [Native](screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png) |
+| Vega Dark | [Browser](screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) | [Native](screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) |

@@ -56,11 +56,11 @@ pub fn fixture(case: &Value) -> (SliderState, SliderEvents, Events, Direction) {
     } else {
         SliderOrientation::Horizontal
     });
-    state.css_direction.set(if case["css"] == "rtl" {
+    state.css_direction.set(Some(if case["css"] == "rtl" {
         Direction::Rtl
     } else {
         Direction::Ltr
-    });
+    }));
     state
         .collision
         .set(match case["thumbCollisionBehavior"].as_str() {

@@ -8,8 +8,8 @@
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate-slider.mjs": "0978ca2aef13c2d440bc12c0c023d267dec936f81134e8f5f08ad4f457ac5f7a",
     "reference/slider-direction.html": "b4877e0889b612503646302ab41e6c2d8014c0c263d893c640c0009e3affe0e3",
-    "reference/slider-direction.tsx": "5d6b90bb7ab99f94a345423ec16b5b0c89ddcffc67262260fa62b6bb73e66109",
-    "reference/capture-slider-direction.mjs": "b91efa0a07eef30fcfc85a01ba21765aecf6e64de932b2f7baf7131cf597aa08",
+    "reference/slider-direction.tsx": "b035655ada3e2420453abea3e29a74dc0ec93228b1b022186d76d558b5a793be",
+    "reference/capture-slider-direction.mjs": "a5070e9ae11210970b55014a229281e11ba419426ab72cfd293e1cb48c1ee97c",
     "reference/node_modules/@base-ui/react/slider/control/SliderControl.mjs": "c38fb4fe2ce5705153cf3ffabffd6eb17d4331e3ad847b27209e5dcf6ebec29a",
     "reference/node_modules/@base-ui/react/slider/root/SliderRoot.mjs": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341",
     "reference/node_modules/@base-ui/react/slider/thumb/SliderThumb.mjs": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
@@ -31,6 +31,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -69,6 +70,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -116,6 +118,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -171,6 +174,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -226,6 +230,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -289,6 +294,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -360,6 +366,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             137.1875,
             40,
@@ -439,6 +446,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             182.796875,
             40,
@@ -517,6 +525,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            103.015625,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                97,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            182.796875,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            103.015625,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                97,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            182.796875,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            171.390625,
+            40,
+            45.59375,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                177.390625,
+                36,
+                12,
+                12
+              ],
+              "value": 55,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                55,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -534,6 +990,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103,
             40,
@@ -572,6 +1029,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103.015625,
             40,
@@ -619,6 +1077,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.421875,
             40,
@@ -674,6 +1133,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.421875,
             40,
@@ -729,6 +1189,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.40625,
             40,
@@ -792,6 +1253,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103,
             40,
@@ -863,6 +1325,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             182.8125,
             40,
@@ -942,6 +1405,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             137.203125,
             40,
@@ -1020,6 +1484,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            103,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                109,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.203125,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                211,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            103,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                109,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.203125,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                211,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.21875,
+            40,
+            91.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                222.40625,
+                36,
+                12,
+                12
+              ],
+              "value": 20,
+              "focused": true
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                20,
+                60
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -1037,6 +1949,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83,
@@ -1075,6 +1988,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -1122,6 +2036,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.421875,
@@ -1177,6 +2092,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.421875,
@@ -1232,6 +2148,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.40625,
@@ -1295,6 +2212,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83,
@@ -1366,6 +2284,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -1445,6 +2364,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -1523,6 +2443,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            59.1875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                136.203125,
+                12,
+                12
+              ],
+              "value": 35,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                35,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -1540,6 +2908,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -1578,6 +2947,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -1625,6 +2995,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -1680,6 +3051,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             114.390625,
             40,
@@ -1735,6 +3107,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -1798,6 +3171,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             103,
             40,
@@ -1869,6 +3243,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             137.1875,
             40,
@@ -1948,6 +3323,7 @@
             240,
             4
           ],
+          "direction": "ltr",
           "range": [
             182.796875,
             40,
@@ -2026,6 +3402,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            103.015625,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                97,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            182.796875,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            103.015625,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                97,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            182.796875,
+            40,
+            34.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            171.390625,
+            40,
+            45.59375,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                177.390625,
+                36,
+                12,
+                12
+              ],
+              "value": 55,
+              "focused": true
+            },
+            {
+              "box": [
+                223,
+                36,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                55,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -2043,6 +3867,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103,
             40,
@@ -2081,6 +3906,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103.015625,
             40,
@@ -2128,6 +3954,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.421875,
             40,
@@ -2183,6 +4010,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.421875,
             40,
@@ -2238,6 +4066,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             114.40625,
             40,
@@ -2301,6 +4130,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             103,
             40,
@@ -2372,6 +4202,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             182.8125,
             40,
@@ -2451,6 +4282,7 @@
             240,
             4
           ],
+          "direction": "rtl",
           "range": [
             137.203125,
             40,
@@ -2529,6 +4361,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            103,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                109,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.203125,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                211,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "ltr",
+          "range": [
+            103,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                109,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                188.796875,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.203125,
+            40,
+            79.796875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                211,
+                36,
+                12,
+                12
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            4
+          ],
+          "direction": "rtl",
+          "range": [
+            137.21875,
+            40,
+            91.1875,
+            4
+          ],
+          "thumbs": [
+            {
+              "box": [
+                222.40625,
+                36,
+                12,
+                12
+              ],
+              "value": 20,
+              "focused": true
+            },
+            {
+              "box": [
+                131.203125,
+                36,
+                12,
+                12
+              ],
+              "value": 60,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                20,
+                60
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -2546,6 +4826,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83,
@@ -2584,6 +4865,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -2631,6 +4913,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.421875,
@@ -2686,6 +4969,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.421875,
@@ -2741,6 +5025,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             90.40625,
@@ -2804,6 +5089,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83,
@@ -2875,6 +5161,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -2954,6 +5241,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             54,
             83.015625,
@@ -3032,6 +5320,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            51.796875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                128.8125,
+                12,
+                12
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            54,
+            83.015625,
+            4,
+            59.1875
+          ],
+          "thumbs": [
+            {
+              "box": [
+                50,
+                136.203125,
+                12,
+                12
+              ],
+              "value": 35,
+              "focused": true
+            },
+            {
+              "box": [
+                50,
+                77,
+                12,
+                12
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                35,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -3049,6 +5785,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -3087,6 +5824,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -3134,6 +5872,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -3189,6 +5928,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -3244,6 +5984,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -3307,6 +6048,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -3378,6 +6120,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             137.59375,
             40,
@@ -3457,6 +6200,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             182.390625,
             40,
@@ -3535,6 +6279,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            104.015625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                96,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            182.390625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            104.015625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                96,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            182.390625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            171.1875,
+            40,
+            44.796875,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                179.1875,
+                35,
+                16,
+                16
+              ],
+              "value": 55,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                55,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -3552,6 +6744,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104,
             40,
@@ -3590,6 +6783,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104.015625,
             40,
@@ -3637,6 +6831,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.21875,
             40,
@@ -3692,6 +6887,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.21875,
             40,
@@ -3747,6 +6943,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.203125,
             40,
@@ -3810,6 +7007,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104,
             40,
@@ -3881,6 +7079,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             182.40625,
             40,
@@ -3960,6 +7159,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             137.609375,
             40,
@@ -4038,6 +7238,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            104,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                112,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                208,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            104,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                112,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                208,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            89.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                219.203125,
+                35,
+                16,
+                16
+              ],
+              "value": 20,
+              "focused": true
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                20,
+                60
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -4055,6 +7703,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84,
@@ -4093,6 +7742,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -4140,6 +7790,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.21875,
@@ -4195,6 +7846,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.21875,
@@ -4250,6 +7902,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.203125,
@@ -4313,6 +7966,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84,
@@ -4384,6 +8038,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -4463,6 +8118,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -4541,6 +8197,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            57.59375
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                133.609375,
+                16,
+                16
+              ],
+              "value": 35,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                35,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -4558,6 +8662,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -4596,6 +8701,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -4643,6 +8749,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -4698,6 +8805,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             115.1875,
             40,
@@ -4753,6 +8861,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -4816,6 +8925,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             104,
             40,
@@ -4887,6 +8997,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             137.59375,
             40,
@@ -4966,6 +9077,7 @@
             240,
             6
           ],
+          "direction": "ltr",
           "range": [
             182.390625,
             40,
@@ -5044,6 +9156,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            104.015625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                96,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            182.390625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            104.015625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                96,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            182.390625,
+            40,
+            33.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            171.1875,
+            40,
+            44.796875,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                179.1875,
+                35,
+                16,
+                16
+              ],
+              "value": 55,
+              "focused": true
+            },
+            {
+              "box": [
+                224,
+                35,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                60,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                55,
+                75
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -5061,6 +9621,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104,
             40,
@@ -5099,6 +9660,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104.015625,
             40,
@@ -5146,6 +9708,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.21875,
             40,
@@ -5201,6 +9764,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.21875,
             40,
@@ -5256,6 +9820,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             115.203125,
             40,
@@ -5319,6 +9884,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             104,
             40,
@@ -5390,6 +9956,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             182.40625,
             40,
@@ -5469,6 +10036,7 @@
             240,
             6
           ],
+          "direction": "rtl",
           "range": [
             137.609375,
             40,
@@ -5547,6 +10115,454 @@
               ]
             ]
           ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            104,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                112,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                208,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "ltr",
+          "range": [
+            104,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                112,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                190.390625,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            78.390625,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                208,
+                35,
+                16,
+                16
+              ],
+              "value": 25,
+              "focused": false
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": true
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            240,
+            6
+          ],
+          "direction": "rtl",
+          "range": [
+            137.609375,
+            40,
+            89.59375,
+            6
+          ],
+          "thumbs": [
+            {
+              "box": [
+                219.203125,
+                35,
+                16,
+                16
+              ],
+              "value": 20,
+              "focused": true
+            },
+            {
+              "box": [
+                129.609375,
+                35,
+                16,
+                16
+              ],
+              "value": 60,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                40
+              ]
+            ],
+            [
+              "track-press",
+              1,
+              [
+                25,
+                60
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                20,
+                60
+              ]
+            ]
+          ]
         }
       ]
     },
@@ -5564,6 +10580,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84,
@@ -5602,6 +10619,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -5649,6 +10667,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.21875,
@@ -5704,6 +10723,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.21875,
@@ -5759,6 +10779,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             91.203125,
@@ -5822,6 +10843,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84,
@@ -5893,6 +10915,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -5972,6 +10995,7 @@
             32,
             160
           ],
+          "direction": "ltr",
           "range": [
             53,
             84.015625,
@@ -6046,6 +11070,454 @@
               0,
               [
                 40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-flip",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-override",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "local-reset",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "rtl",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "ancestor-restore",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            50.390625
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                126.40625,
+                16,
+                16
+              ],
+              "value": 40,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "after-layout-right",
+          "control": [
+            40,
+            40,
+            32,
+            160
+          ],
+          "direction": "ltr",
+          "range": [
+            53,
+            84.015625,
+            6,
+            57.59375
+          ],
+          "thumbs": [
+            {
+              "box": [
+                48,
+                133.609375,
+                16,
+                16
+              ],
+              "value": 35,
+              "focused": true
+            },
+            {
+              "box": [
+                48,
+                76,
+                16,
+                16
+              ],
+              "value": 75,
+              "focused": false
+            }
+          ],
+          "events": [
+            [
+              "keyboard",
+              0,
+              [
+                30,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                30,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                25,
+                70
+              ]
+            ],
+            [
+              "keyboard",
+              1,
+              [
+                25,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "track-press",
+              0,
+              [
+                40,
+                75
+              ]
+            ],
+            [
+              "keyboard",
+              0,
+              [
+                35,
                 75
               ]
             ]

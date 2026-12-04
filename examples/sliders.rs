@@ -190,7 +190,7 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
             ButtonEvents::new(move |_| {
-                css.set(flip(css.get_val()));
+                css.set(Some(flip(css.get_val().unwrap_or_default())));
                 Ok(())
             }),
         )?;
