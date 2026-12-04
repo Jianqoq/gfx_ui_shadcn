@@ -1,0 +1,545 @@
+{
+  "profiles": [
+    {
+      "rows": "implicit",
+      "direction": "ltr",
+      "loop": true,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Date",
+          "highlights": [
+            "Elder",
+            "Date"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "implicit",
+      "direction": "ltr",
+      "loop": false,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Cherry",
+          "highlights": [
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Amber",
+          "highlights": [
+            "Berry",
+            "Amber"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "implicit",
+      "direction": "rtl",
+      "loop": true,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Date",
+          "highlights": [
+            "Elder",
+            "Date"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "implicit",
+      "direction": "rtl",
+      "loop": false,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Cherry",
+          "highlights": [
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Amber",
+          "highlights": [
+            "Berry",
+            "Amber"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "authored",
+      "direction": "ltr",
+      "loop": true,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "authored",
+      "direction": "ltr",
+      "loop": false,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "authored",
+      "direction": "rtl",
+      "loop": true,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        }
+      ]
+    },
+    {
+      "rows": "authored",
+      "direction": "rtl",
+      "loop": false,
+      "steps": [
+        {
+          "stage": "highlight-first",
+          "active": "Amber",
+          "highlights": [
+            "Amber"
+          ]
+        },
+        {
+          "stage": "towards-disabled",
+          "active": "Berry",
+          "highlights": [
+            "Amber",
+            "Berry"
+          ]
+        },
+        {
+          "stage": "next-enabled",
+          "active": "Cherry",
+          "highlights": [
+            "Berry",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "vertical-down",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "vertical-next",
+          "active": "Elder",
+          "highlights": [
+            "Elder"
+          ]
+        },
+        {
+          "stage": "vertical-up",
+          "active": "Date",
+          "highlights": [
+            "Date"
+          ]
+        },
+        {
+          "stage": "horizontal-previous",
+          "active": "Cherry",
+          "highlights": [
+            "Date",
+            "Cherry"
+          ]
+        },
+        {
+          "stage": "live-direction",
+          "active": "Berry",
+          "highlights": [
+            "Cherry",
+            "Berry"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "reference/check-combobox-grid.mjs": "1e61cda4c58d89f23e7b1d1e81c6b16999edc463a599811ce3dcb55d1baedb1f",
+    "reference/combobox-grid.html": "e7384630824ed71d5b6ef216b0b3af637b4a35fb43e5bfd74c77bed5b1a1ad10",
+    "reference/combobox-grid.tsx": "09822f8c45cdee9a483c59bba0ed7cd71b5a543c59fe4cc5b7530e9eb4092842"
+  }
+}

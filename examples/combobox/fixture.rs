@@ -62,7 +62,15 @@ impl Case {
                 ..Default::default()
             }),
         )?;
-        let state = ComboboxState::new((super::kind() == "selected").then(|| "Apple".to_owned()));
+        let kind = super::kind();
+        let state = ComboboxState::new((kind == "selected").then(|| "Apple".to_owned()));
+        let state = if kind == "grid" {
+            state.grid.set(true);
+            state.input_value.set("ab".into());
+            state.with_filter(|_, _| true)
+        } else {
+            state
+        };
         let events = Rc::new(RefCell::new(Vec::<serde_json::Value>::new()));
         let v = events.clone();
         let q = events.clone();

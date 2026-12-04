@@ -518,6 +518,13 @@ impl Editor {
         }
         self.cancel_composition();
         self.close_typing();
+        // Up and Down reach the endpoints in a browser's single-line input. The
+        // glyph buffer's vertical motion needs an adjacent rendered line instead.
+        let motion = match (self.mode, motion) {
+            (Mode::SingleLine, Motion::Up) => Motion::BufferStart,
+            (Mode::SingleLine, Motion::Down) => Motion::BufferEnd,
+            (_, motion) => motion,
+        };
         let previous = self.handle.selection().get();
         // A non-extending horizontal key collapses an existing browser input range at its
         // corresponding edge before the composite projects the next selected character.

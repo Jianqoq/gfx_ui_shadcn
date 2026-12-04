@@ -35,6 +35,9 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<serde_json::Value> {
 }
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("input").visible().await?;
+    if super::kind() == "grid" {
+        return grid(&ui).await;
+    }
     let mut phases = Vec::new();
     phases.push(serde_json::json!({"op":"initial","state":read(&ui).await?}));
     ui.click((70., 40.), MouseButton::Left).await?;
@@ -90,6 +93,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.screenshot_full().await?.save(&frame)?;
     ui.find_by_id("readonly").await?.click().await?;
     ui.find_by_id("input").await?.click().await?;
+    ui.wait_until_idle(Duration::from_secs(4)).await?;
     ui.find_by_id("item-Blueberry").await?.click().await?;
     let pointer = read(&ui).await?;
     anyhow::ensure!(
@@ -102,5 +106,64 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             &serde_json::json!({"style":style,"mode":mode,"name":name,"phases":phases,"frame":frame,"pointer":pointer,"full_component_parity":false,"reduced_motion":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-browser.json")?))}),
         )?,
     )?;
+    Ok(())
+}
+
+async fn grid(ui: &UiAutomation) -> anyhow::Result<()> {
+    ui.find_by_id("input").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::End)).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowLeft)).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    anyhow::ensure!(
+        read(ui).await?["open"] == false,
+        "closed grid intercepted ArrowDown"
+    );
+    ui.type_text("X").await?;
+    let typed = read(ui).await?;
+    anyhow::ensure!(
+        typed["input"] == "abX" && typed["open"] == true,
+        "closed caret or typed disclosure: {typed}"
+    );
+
+    ui.press_key(Key::Named(NamedKey::ArrowLeft)).await?;
+    ui.type_text("Y").await?;
+    let edited = read(ui).await?;
+    anyhow::ensure!(
+        edited["input"] == "abYX" && edited["active"].is_null(),
+        "unhighlighted grid intercepted ArrowLeft: {edited}"
+    );
+
+    for (key, value) in [
+        (NamedKey::ArrowDown, "Apple"),
+        (NamedKey::ArrowRight, "Banana"),
+        (NamedKey::Enter, "Banana"),
+        (NamedKey::ArrowDown, "Café"),
+        (NamedKey::ArrowLeft, "Blueberry"),
+    ] {
+        ui.press_key(Key::Named(key)).await?;
+        let state = read(ui).await?;
+        anyhow::ensure!(
+            state["open"] == true
+                && state["active"] == value
+                && state["focused"] == "input"
+                && state["value"].is_null(),
+            "unexpected grid state after {key:?}: {state}"
+        );
+    }
+    let (style, mode) = super::choice();
+    ui.screenshot_full()
+        .await?
+        .save(format!("artifacts/native-combobox-{style}-{mode}-grid.png"))?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    let selected = read(ui).await?;
+    anyhow::ensure!(
+        selected["value"] == "Blueberry"
+            && selected["open"] == false
+            && selected["focused"] == "input",
+        "grid selection failed: {selected}"
+    );
+    println!(
+        "Combobox grid in {style}/{mode}: closed and open caret, arrows, disabled option and selection passed"
+    );
     Ok(())
 }

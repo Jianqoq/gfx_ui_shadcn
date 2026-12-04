@@ -37,7 +37,12 @@ fn nodes(ctx: &mut BuildContext, host: &mut Host, model: &Model<String>) -> Vec<
     })
     .collect()
 }
-fn key(ctx: &BuildContext, model: &Model<String>, key: NamedKey, composing: bool) -> bool {
+pub(super) fn key(
+    ctx: &BuildContext,
+    model: &Model<String>,
+    key: NamedKey,
+    composing: bool,
+) -> bool {
     let value = model.config().unwrap().state.input_value.get_ref().clone();
     model
         .key(
@@ -801,4 +806,35 @@ fn a_newer_edit_or_session_change_cancels_pending_option_confirmation() {
             assert!(model.0.pending_enter.get().is_none());
         });
     }
+}
+
+#[test]
+fn grid_preserves_the_editor_caret_until_there_is_a_highlight() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = ComboboxState::new(None::<String>);
+        state.grid.set(true);
+        model
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let items = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+
+        assert!(!key(ctx, &model, NamedKey::ArrowDown, false));
+        assert!(!state.open.get_val());
+        assert!(!key(ctx, &model, NamedKey::ArrowLeft, false));
+        state.open.set(true);
+        model.prepare(ctx).unwrap();
+
+        assert!(!key(ctx, &model, NamedKey::ArrowRight, false));
+        assert!(model.active_node().is_none());
+        assert!(key(ctx, &model, NamedKey::ArrowDown, false));
+        assert_eq!(model.0.active.get_val(), Some(items[0].id()));
+        assert!(key(ctx, &model, NamedKey::ArrowRight, false));
+        assert_eq!(model.0.active.get_val(), Some(items[1].id()));
+        assert!(key(ctx, &model, NamedKey::Enter, false));
+        assert!(state.open.get_val());
+        assert!(state.value.get_ref().is_empty());
+    });
 }

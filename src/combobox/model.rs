@@ -2,6 +2,7 @@
 mod actions;
 pub(super) mod autofill;
 mod focus;
+mod grid_keyboard;
 mod keyboard;
 mod node;
 mod query;
@@ -10,7 +11,11 @@ use query::search_text;
 #[cfg(test)]
 mod tests;
 use super::{popup_focus::ComboboxFocusInteraction, state::*};
-use crate::{bindings::Bindings, text_filter::StringFilter};
+use crate::{
+    bindings::Bindings,
+    direction::{DirectionReading, use_direction},
+    text_filter::StringFilter,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -38,6 +43,7 @@ pub(super) struct View {
     pub disabled: StateCell<bool>,
     pub retired: StateCell<bool>,
     pub multiple: StateCell<bool>,
+    pub grid: StateCell<bool>,
     pub text: State<String>,
     pub has_value: StateCell<bool>,
     pub empty: StateCell<bool>,
@@ -98,6 +104,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     focus_transition: Cell<Option<focus::Transition>>,
     pub materialize: Cell<bool>,
     pub fieldset: crate::fieldset::Reading,
+    direction: DirectionReading,
     pub(super) form_owner: crate::form::ControlOwner,
     form_focus: Cell<Option<ElementId>>,
     pending_navigation: Cell<Option<bool>>,
@@ -207,6 +214,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             focus_transition: Cell::new(None),
             materialize: Cell::new(false),
             fieldset: crate::fieldset::Reading::new(ctx, root)?,
+            direction: use_direction(ctx, root)?,
             form_owner: crate::form::ControlOwner::new(ctx, root.id()),
             form_focus: Cell::new(None),
             pending_navigation: Cell::new(None),
@@ -367,6 +375,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             open_on_input_click,
             auto_highlight,
             loop_focus,
+            grid,
             highlight_item_on_hover,
             keep_highlight,
             modal,
@@ -436,20 +445,33 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         reason: ComboboxChangeReason,
         source: Option<gfx_ui::interaction::component_event::ActivationSource>,
     ) -> anyhow::Result<()> {
+        self.publish_active(id, reason, source, false)
+    }
+
+    fn publish_active(
+        &self,
+        id: Option<ElementId>,
+        reason: ComboboxChangeReason,
+        source: Option<gfx_ui::interaction::component_event::ActivationSource>,
+        repeat: bool,
+    ) -> anyhow::Result<()> {
         // Pointer highlighting leaves the current scroll position intact, even for a clipped row.
         let reveal = id.filter(|_| reason != ComboboxChangeReason::Pointer);
         if self.0.pending_reveal.replace(reveal) != reveal && reveal.is_some() {
             self.0.redraw.set(true);
         }
-        if self.0.active.get_val() == id {
+        let changed = self.0.active.get_val() != id;
+        if !changed && (!repeat || id.is_none()) {
             return Ok(());
         }
         let config = self.config()?;
         let value = id
             .and_then(|id| self.0.nodes.borrow().get(&id).and_then(Weak::upgrade))
             .and_then(|n| Node(n).value());
-        self.0.active.set_if_changed(id);
-        self.invalidate();
+        if changed {
+            self.0.active.set(id);
+            self.invalidate();
+        }
         if let Some(callback) = config.events.on_item_highlighted {
             let index = id.and_then(|id| self.members().iter().position(|node| node.id() == id));
             callback(

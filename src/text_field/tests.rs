@@ -331,3 +331,23 @@ fn tab_entry_selects_the_single_line_value_without_resetting_other_focus_origins
         }
     });
 }
+
+#[test]
+fn single_line_vertical_keys_reach_endpoints_and_extend_from_the_same_anchor() {
+    use gfx_ui::{elements::TextSelection, lib::cosmic_text::Cursor};
+    with_build_context(|ctx| {
+        let (_text, _state, _scope, editor) =
+            setup(ctx, "aéz", Mode::SingleLine, TextFieldEvents::default());
+        let selection = editor.handle.selection();
+        selection.set(TextSelection::collapsed(Cursor::new(0, 1)));
+        editor.move_cursor(ctx.font_system, Motion::Down, false);
+        assert_eq!(selection.get().active().unwrap().index, 4);
+        assert!(!selection.get().has_range());
+
+        selection.set(TextSelection::collapsed(Cursor::new(0, 3)));
+        editor.move_cursor(ctx.font_system, Motion::Up, true);
+        let range = selection.get();
+        assert_eq!(range.anchor().unwrap().index, 3);
+        assert_eq!(range.active().unwrap().index, 0);
+    });
+}

@@ -607,3 +607,34 @@ external-editor scenarios with Arrow Down, Enter, text entry, Escape and mouse
 presses. The native window replay checks the same targets and callback order.
 A Release model regression covers veto, retained reentry and a later
 programmatic close.
+
+## Grid mode
+
+Set `ComboboxState.grid` to expose an editable combobox with a grid popup.
+Use `ComboboxRow` for an authored row with caller-supplied native layout. Options inside that
+row expose grid-cell semantics. Options outside a row retain option semantics.
+The editable field continues owning keyboard focus and reports the current option
+through its active descendant.
+
+An open grid moves vertically by column. The fallback has two columns, while
+uneven authored rows use their own item positions and clamp to the nearest cell
+in a shorter row. Horizontal arrows follow the Root direction and the existing
+loop settings. Before the first highlight, horizontal keys reach the editor so
+the caret can move. Closed-grid arrow keys also reach the editor. A real-window
+regression caught Down leaving the caret in the middle of a one-line buffer. The
+shared editor now moves to the start or end for Up or Down in single-line fields
+and preserves vertical line navigation in multiline fields. Enter continues
+using the current option's activation, including its disabled state.
+
+The old navigation path applied one vertical policy regardless of the source
+grid mode. The failed-first regression catches a closed grid opening on
+ArrowDown. The browser fixture verifies the eight combinations of authored or
+implicit rows, LTR or RTL, and looping on or off. It captures current-option
+notifications as well as the final highlight. The native tests compare those
+arrow sequences and verify grid, row, cell and popup semantics on retained
+native nodes. Run `node reference/check-combobox-grid.mjs` to reproduce the reference.
+
+For the native example set `SHADCN_CAPTURE=1` and `SHADCN_COMBOBOX_CASE=grid`. Nova and Vega passed in both
+palettes. These four windows verify caret placement by typing into it, move
+through a disabled option and confirm that selecting an enabled option returns
+the value while the editor retains keyboard focus.

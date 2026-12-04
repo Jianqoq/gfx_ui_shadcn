@@ -85,10 +85,17 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
         .root
         .root
         .semantic_role(SemanticRole::EditableComboBox)
-        .semantic_has_popup(SemanticPopup::ListBox)
         .semantic_expanded(&model.0.view.open)
         .semantic_controls(model.control_targets())
         .semantic_active_descendant(model.active_descendant());
+    let semantics = input.root.root.semantics_handle();
+    bindings.watch(&model.0.view.grid, move |grid| {
+        semantics.set_has_popup(if grid {
+            SemanticPopup::Grid
+        } else {
+            SemanticPopup::ListBox
+        });
+    });
     let reading = chips.clone();
     input.root.root.on_keyboard_input(ctx, move |event, _| {
         if event.event.state == gfx_ui::input::ElementState::Pressed

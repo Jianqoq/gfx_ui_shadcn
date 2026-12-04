@@ -1,11 +1,13 @@
 //! Part registrations are weak and cannot erase a newer registration for the same native ID.
 use super::*;
+use crate::combobox::row::RowOwner;
 pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
     id: ElementId,
     value: RefCell<Option<T>>,
     text: RefCell<State<String>>,
     disabled: StateCell<bool>,
+    row: StateCell<Option<RowOwner>>,
     pub visible: StateCell<bool>,
     pub selected: StateCell<bool>,
     pub highlighted: StateCell<bool>,
@@ -42,6 +44,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
             value: RefCell::new(Some(value)),
             text: RefCell::new(State::new(label.to_owned())),
             disabled,
+            row: StateCell::default(),
             visible: StateCell::new(true),
             selected: StateCell::new(false),
             highlighted: StateCell::new(false),
@@ -84,6 +87,17 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         });
         self.0.bindings.on_retire(move || drop(watch));
     }
+    pub fn bind_row(&self, source: &StateCell<Option<RowOwner>>) {
+        let row = self.0.row.clone();
+        self.0
+            .bindings
+            .watch(source, move |owner| row.set_if_changed(owner));
+    }
+
+    pub(super) fn row(&self) -> Option<ElementId> {
+        self.0.row.get_val().map(|owner| owner.0)
+    }
+
     pub fn bind_text(&self, label: &State<String>) {
         self.0.text.replace(label.clone());
     }

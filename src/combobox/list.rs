@@ -14,7 +14,7 @@ use gfx_ui::{
     lib::taffy::{Dimension, LengthPercentageAuto},
     macros::component,
     prelude::*,
-    semantics::SemanticRole,
+    semantics::{SemanticOrientation, SemanticRole},
 };
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct ComboboxList<
@@ -88,7 +88,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxLis
             .viewport
             .ring(0., gfx_ui::Color::TRANSPARENT);
         self.root.set_viewport_focusable(false);
-        self.root.inner.root.semantic_role(SemanticRole::ListBox);
+        let semantics = self.root.inner.root.semantics_handle();
+        self.bindings.watch(&m.0.view.grid, move |grid| {
+            semantics.set_role(if grid {
+                SemanticRole::Grid
+            } else {
+                SemanticRole::ListBox
+            });
+            if grid {
+                semantics.set_orientation(SemanticOrientation::Horizontal);
+            } else {
+                semantics.clear_orientation();
+            }
+        });
         let semantics = self.root.inner.root.semantics_handle();
         self.bindings.watch(&m.0.view.multiple, move |v| {
             semantics.set_multiselectable(v)

@@ -4,6 +4,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
         self.0.fieldset.prepare(ctx)?;
+        self.0.direction.prepare(ctx)?;
         for _ in 0..64 {
             let Ok(config) = self.config() else {
                 return Ok(());
@@ -141,6 +142,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .disabled
                 .set_if_changed(state.disabled.get_val());
             self.0.view.multiple.set_if_changed(selection.multiple());
+            self.0.view.grid.set_if_changed(state.grid.get_val());
             self.0.view.has_value.set_if_changed(!selection.is_empty());
             self.0
                 .view

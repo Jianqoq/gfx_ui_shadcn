@@ -20,6 +20,7 @@ mod input;
 pub use chips_input::ComboboxChipsInput;
 mod item;
 mod root;
+mod row;
 pub use content::{
     Align, AnchorRect, ComboboxContent, ComboboxContentProps, OffsetContext, OffsetSize, Placement,
     Position, PositionOffsets, Side,
@@ -27,6 +28,7 @@ pub use content::{
 pub use input::{ComboboxInput, ComboboxInputProps};
 pub use item::{ComboboxItem, ComboboxItemProps};
 pub use root::Combobox;
+pub use row::ComboboxRow;
 mod groups;
 mod list;
 mod parts;

@@ -1,6 +1,6 @@
 //! Options retain virtual highlight while the editable input owns actual native focus.
-use super::{ComboboxContext, model::Node};
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use super::{ComboboxContext, model::Node, row::RowOwner};
+use crate::{bindings::Bindings, scoped, style::Style, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -28,7 +28,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxItemProps<'_, T> {
         }
     }
 }
-#[component(hierarchy:root {label indicator},initialize:initialize)]
+#[component(hierarchy:root {label indicator},initialize:initialize,prepare:prepare)]
 pub struct ComboboxItem<T: Clone + PartialEq + 'static = String> {
     #[child]
     #[opacity]
@@ -41,6 +41,8 @@ pub struct ComboboxItem<T: Clone + PartialEq + 'static = String> {
     node: Option<Node<T>>,
     #[default(None)]
     owner: Option<crate::owner::Owner>,
+    #[default(None)]
+    row: Option<scoped::Reading<Option<RowOwner>>>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -51,7 +53,12 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             self.root.as_ref(),
             "Combobox Item",
         )?);
+        self.row = Some(scoped::Reading::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.row.as_ref().unwrap().prepare(ctx)
     }
     /// Bind a function-child Collection row, retaining current payloads after keyed updates.
     pub fn configure_collection_item(
@@ -116,13 +123,22 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             disabled.clone(),
         )?;
         let b = &self.bindings;
+        let row = self.row.as_ref().unwrap().value();
+        n.bind_row(&row);
+        let semantics = self.root.semantics_handle();
+        b.watch(&row, move |row| {
+            semantics.set_role(if row.is_some() {
+                SemanticRole::GridCell
+            } else {
+                SemanticRole::ListBoxOption
+            });
+        });
         self.root
             .width(pct(100.))
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(8.))
             .pad_right(px(32.))
-            .semantic_role(SemanticRole::ListBoxOption)
             .accessible_name(props.label.to_owned())
             .semantic_selected(&n.selected())
             .semantic_disabled(&disabled)

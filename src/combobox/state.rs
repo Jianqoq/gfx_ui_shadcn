@@ -91,6 +91,8 @@ pub struct ComboboxState<T: Clone + PartialEq + 'static = String> {
     pub submit_on_item_click: StateCell<bool>,
     pub auto_highlight: StateCell<AutoHighlight>,
     pub loop_focus: StateCell<bool>,
+    /// Enable the Base combobox's grid roles and two-axis virtual navigation.
+    pub grid: StateCell<bool>,
     pub highlight_item_on_hover: StateCell<bool>,
     pub keep_highlight: StateCell<bool>,
     pub modal: StateCell<bool>,
@@ -127,6 +129,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxState<T> {
             submit_on_item_click: StateCell::new(false),
             auto_highlight: StateCell::new(AutoHighlight::Never),
             loop_focus: StateCell::new(true),
+            grid: StateCell::new(false),
             highlight_item_on_hover: StateCell::new(true),
             keep_highlight: StateCell::new(false),
             modal: StateCell::new(false),

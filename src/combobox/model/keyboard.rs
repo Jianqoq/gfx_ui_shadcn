@@ -35,6 +35,17 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         };
         let source = Some(gfx_ui::interaction::component_event::ActivationSource::Keyboard);
+        if c.state.grid.get_val()
+            && matches!(
+                key,
+                NamedKey::ArrowLeft
+                    | NamedKey::ArrowRight
+                    | NamedKey::ArrowUp
+                    | NamedKey::ArrowDown
+            )
+        {
+            return self.grid_key(&c.state, *key);
+        }
         match key {
             NamedKey::ArrowDown | NamedKey::ArrowUp => {
                 let last = *key == NamedKey::ArrowUp;
