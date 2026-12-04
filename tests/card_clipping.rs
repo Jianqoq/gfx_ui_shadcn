@@ -1,12 +1,13 @@
 //! Regression for arbitrary external hierarchy crossing a Card alias's rounded root clip.
 use gfx_ui_shadcn::{
-    card::{Card, CardProps},
+    card::{Card, CardHeader, CardProps, CardSectionProps},
     gfx_ui::{
         self,
         build::Widget,
         elements::Rect,
         hit_test::result::BoxHitTestResult,
         layout::StyleExt,
+        lib::taffy::Position,
         macros::component,
         prelude::*,
         testing::{settled_semantic_snapshot, with_build_context},
@@ -24,12 +25,13 @@ struct ExternalCard {
 }
 
 #[test]
-fn card_rounding_clips_external_static_content_without_a_second_boundary() {
+fn card_rounding_clips_its_positioned_content_when_it_is_the_containing_block() {
     for style in [Style::Nova, Style::Vega] {
         for mode in [Mode::Light, Mode::Dark] {
             with_build_context(|ctx| {
                 let theme = Theme::new(mode, style);
                 let mut card = ExternalCard::build(ctx).unwrap();
+                card.card.position(Position::Relative);
                 card.card
                     .configure(ctx, &theme, CardProps::default())
                     .unwrap();
@@ -57,6 +59,7 @@ fn card_rounding_clips_external_static_content_without_a_second_boundary() {
                 assert!(hits.entries().iter().any(|e| e.target == content));
                 // An explicit caller override still changes the real boundary without remounting.
                 card.card.root.clip_children(false);
+                settled_semantic_snapshot(&mut *card, ctx, (200.0, 200.0)).unwrap();
                 let mut hits = BoxHitTestResult::default();
                 card.hit_test(&mut hits, (110.0, 50.0), None).unwrap();
                 assert!(hits.entries().iter().any(|e| e.target == content));
@@ -74,6 +77,90 @@ struct ConstrainedCard {
     card: Card,
     #[child]
     content: Rect,
+}
+
+#[component(hierarchy:parent {card {header {nested} direct}})]
+struct PositionedCard {
+    #[child]
+    parent: Rect,
+    #[child]
+    card: Card,
+    #[child]
+    header: CardHeader,
+    #[child]
+    nested: Rect,
+    #[child]
+    direct: Rect,
+}
+
+#[test]
+fn positioned_card_child_only_escapes_when_its_containing_block_is_outside() {
+    for style in [Style::Nova, Style::Vega] {
+        for mode in [Mode::Light, Mode::Dark] {
+            with_build_context(|ctx| {
+                let mut scene = PositionedCard::build(ctx).unwrap();
+                let theme = Theme::new(mode, style);
+                scene.parent.width(px(240.)).height(px(160.));
+                scene
+                    .card
+                    .margin_left(px(24.))
+                    .width(px(80.))
+                    .height(px(72.));
+                scene
+                    .card
+                    .configure(ctx, &theme, CardProps::default())
+                    .unwrap();
+                scene
+                    .header
+                    .configure(ctx, &theme, CardSectionProps::default())
+                    .unwrap();
+                for (target, name, top) in [
+                    (scene.direct.as_mut(), "direct", 30.),
+                    (scene.nested.as_mut(), "nested", 50.),
+                ] {
+                    target
+                        .position(Position::Absolute)
+                        .inset_left(px(114.))
+                        .inset_top(px(top))
+                        .width(px(16.))
+                        .height(px(12.))
+                        .automation_id(name);
+                }
+                let direct = scene.direct.id();
+                let nested = scene.nested.id();
+
+                // The installed browser Card and Header are both static. Verify their child
+                // coordinates, hit order and caller overrides across the same mounted tree.
+                for (position, left, expected) in [
+                    (None, 114., true),
+                    (Some(Position::Relative), 138., false),
+                    (Some(Position::Static), 114., true),
+                ] {
+                    if let Some(position) = position {
+                        scene.card.position(position);
+                        scene
+                            .card
+                            .configure(ctx, &theme, CardProps::default())
+                            .unwrap();
+                    }
+                    let semantics =
+                        settled_semantic_snapshot(&mut *scene, ctx, (240., 160.)).unwrap();
+                    for (target, name, top) in [(direct, "direct", 30.), (nested, "nested", 50.)] {
+                        let node = semantics.unique_node_by_automation_id(name).unwrap();
+                        assert_eq!((node.bounds.x, node.bounds.y), (left, top), "{name}");
+                        let point = (left + 4., top + 4.);
+                        let mut hits = BoxHitTestResult::default();
+                        scene.hit_test(&mut hits, point, None).unwrap();
+                        assert_eq!(
+                            hits.entries().iter().any(|entry| entry.target == target),
+                            expected,
+                            "{style:?}/{mode:?}/{position:?}/{name}: hit at {point:?}",
+                        );
+                    }
+                }
+            });
+        }
+    }
 }
 
 #[test]

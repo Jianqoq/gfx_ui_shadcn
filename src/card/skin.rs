@@ -44,6 +44,9 @@ pub(super) fn install(
     match kind {
         Kind::Card => {
             let space = spacing(part);
+            // CSS overflow-hidden clips flow and positioned descendants owned by this
+            // containing block. An intermediate static Card must let outside anchors through.
+            root.surface_mut().clip_children_follow_positioning(true);
             root.clip_children(true);
             // CSS overflow-hidden also changes the automatic minimum of flex and grid
             // items. The rounded paint and hit-test clip alone leaves that minimum intact.

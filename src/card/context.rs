@@ -8,7 +8,10 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
+    elements::DynChildren,
     ids::ElementId,
+    layout::StyleExt,
+    lib::taffy::Position,
     text::{TextStyle, TextStyleReading, TextStyleScope},
     var::{DerivedCell, State, StateCell},
 };
@@ -171,9 +174,12 @@ pub(super) struct CardPart {
 impl CardPart {
     pub fn new(
         ctx: &mut BuildContext,
-        root: &mut impl Widget,
+        root: &mut DynChildren,
         kind: Kind,
     ) -> gfx_ui::errors::Result<Self> {
+        // The official parts are static divs. Install the default once so reconfiguring
+        // spacing or theme does not overwrite a caller's authored containing block.
+        root.position(Position::Static);
         let mut part = Part::new(ctx, root, kind)?;
         // Any part can supply inherited spacing to caller-authored styles. Reconcile the
         // committed facts if a later child or sibling changes what this part already used.

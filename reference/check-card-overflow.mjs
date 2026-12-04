@@ -57,6 +57,49 @@ try {
     assert.deepEqual(sizes.map(result => result.hidden), [[96, 80], [96, 80], [96, 80]])
     assert.deepEqual(sizes.map(result => result.contents), [[200, 144], [200, 144], [200, 144]])
     assert.deepEqual(sizes.map(result => result.visible), [[200, 80], [96, unboundedHeight], [200, unboundedHeight]])
+    for (const mode of ["light", "dark"]) {
+      await page.goto("http://127.0.0.1:4237/" + entry + "?" + new URLSearchParams({ style, mode }))
+      await source.waitFor()
+      const positioned = await source.evaluate(card => {
+        const outer = document.createElement("div")
+        outer.dir = "ltr"
+        Object.assign(outer.style, { position: "relative", width: "240px", height: "160px" })
+        const clone = card.cloneNode(false)
+        Object.assign(clone.style, { width: "80px", height: "72px", marginLeft: "24px" })
+        const target = document.createElement("button")
+        Object.assign(target.style, {
+          position: "absolute", left: "114px", top: "30px", width: "16px", height: "12px",
+          background: "#d9377d",
+        })
+        const header = card.querySelector('[data-slot="card-header"]').cloneNode(false)
+        outer.append(clone)
+        card.parentElement.replaceChildren(outer)
+        const origin = outer.getBoundingClientRect()
+        const rows = []
+        for (const nested of [false, true]) {
+          clone.replaceChildren(...(nested ? [header] : [target]))
+          if (nested) header.replaceChildren(target)
+          for (const position of ["static", "relative"]) {
+            clone.style.position = position
+            const bounds = target.getBoundingClientRect()
+            rows.push({
+              nested,
+              position,
+              anchor: target.offsetParent === outer ? "outer" : target.offsetParent === clone ? "card" : "header",
+              x: bounds.x - origin.x,
+              y: bounds.y - origin.y,
+              hit: document.elementFromPoint(bounds.x + 4, bounds.y + 4) === target,
+            })
+          }
+        }
+        return rows
+      })
+      assert.deepEqual(positioned, [false, true].flatMap(nested => [
+        { nested, position: "static", anchor: "outer", x: 114, y: 30, hit: true },
+        { nested, position: "relative", anchor: "card", x: 138, y: 30, hit: false },
+      ]))
+      console.log(style, mode, JSON.stringify(positioned))
+    }
     console.log(style, JSON.stringify(sizes))
   }
 } finally {

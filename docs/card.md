@@ -83,6 +83,28 @@ The broader actual-window matrix also passed with this layout rule enabled. Acro
 12 query boxes and 86 structural paint samples match the installed browser
 reference. Maximum measured geometry deviation is 0.028137px.
 
+## Positioned children and rounded overflow
+
+The seven official Card parts are static by default. A Card can contain an
+absolutely positioned child anchored by a positioned ancestor outside the Card.
+That child can paint and receive pointer input outside the Card's rounded
+padding box. In-flow children and children positioned relative to the Card
+still use its clipping boundary. The old hard subtree clip and the renderer's
+default Relative position both prevented that behavior.
+
+The native parts establish the static default once at construction. A caller
+can set its own positioning before or after configuration and keep it across
+theme and spacing changes. The Card's rounded mask uses the renderer's
+containing-block chain, and `card.root.clip_children(false)` disables the
+same boundary. The Chromium checker compares direct and CardHeader-nested
+children in Nova and Vega light and dark. The native regression checks their
+coordinates and hit regions on the same mounted Card as its position changes.
+The four actual DX12 windows agree on all 16 geometry, paint and dispatched
+pointer probes. Run the `card_positioned_overflow` Release example with
+`SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark` for the native checks
+and captures. The existing structure scenes also pass with 136 layout boxes
+and 40 paint samples across the same profiles.
+
 ## Live spacing and edge-to-edge content
 
 `CardProps::spacing` is a fixed override in logical pixels. Bind `spacing_source` to a

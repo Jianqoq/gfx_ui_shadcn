@@ -386,7 +386,7 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 36 | 285 |
+| card | in_progress | src/card.rs | 37 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 7 | 33 |
@@ -1057,7 +1057,10 @@ also follows the installed grid's intrinsic width. The native named width readin
 uses the closest ancestor's content box, including when only padding changes.
 Committed Footer, image, Action and size changes now settle their selectors in the same frame.
 The live browser comparison isolates an automatic optical sizing difference in implicit grid
-columns. Broader composition and raster review remain open. See [Card details](card.md).
+columns. Direct and Header-nested absolute children now follow the browser's containing-block
+overflow policy in all four profiles. Positioning, layout and the rounded hit boundary are checked
+as the same Card changes position. Broader composition and raster review remain open.
+See [Card details](card.md).
 
 
 ## Native Empty composition
