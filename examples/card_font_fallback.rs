@@ -109,6 +109,14 @@ impl Sample {
         })
     }
 
+    fn requested_locale(&self) -> Option<&str> {
+        match self.locale_mode {
+            LocaleMode::Platform => None,
+            LocaleMode::Document => Some(&self.language),
+            LocaleMode::Japanese => Some("ja-JP"),
+        }
+    }
+
     fn theme(&self) -> Theme {
         Theme::new(
             if self.mode == "dark" {
@@ -129,19 +137,6 @@ impl WidgetInit for Scene {
     type Args<'a> = Sample;
 
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, sample: Sample) -> anyhow::Result<()> {
-        let locale = match sample.locale_mode {
-            LocaleMode::Platform => None,
-            LocaleMode::Document => Some(sample.language.clone()),
-            LocaleMode::Japanese => Some("ja".into()),
-        };
-        if let Some(locale) = locale {
-            // The alternate captures control only locale. Reuse the window's loaded faces
-            // before any Card text is shaped, and keep both original and control evidence.
-            *ctx.font_system = gfx_ui::lib::cosmic_text::FontSystem::new_with_locale_and_db(
-                locale,
-                ctx.font_system.db().clone(),
-            );
-        }
         let theme = sample.theme();
         theme.provide_window_text_style(ctx)?;
         self.root.configure(ctx, sample.direction)?;
@@ -218,6 +213,7 @@ async fn capture(ui: UiAutomation, sample: Sample) -> anyhow::Result<()> {
     result["style"] = json!(sample.style);
     result["mode"] = json!(sample.mode);
     result["id"] = json!(sample.id);
+    result["requestedLocale"] = json!(sample.requested_locale());
     for row in result["rows"].as_array_mut().context("native font rows")? {
         let part = row["part"].as_str().context("native Card part")?;
         let bounds = snapshot
@@ -269,7 +265,7 @@ fn main() -> anyhow::Result<()> {
             let sample = sample.clone();
             move |ui| capture(ui, sample.clone())
         });
-    let window = Window::new(WindowConfig {
+    let mut window = Window::new(WindowConfig {
         title: "Card font fallback capture".into(),
         width: 460,
         height: 190,
@@ -280,5 +276,8 @@ fn main() -> anyhow::Result<()> {
     })
     .load_fonts(&[FONT_INTER])
     .spawn_automation_test(1, scenario);
+    if let Some(locale) = sample.requested_locale() {
+        window = window.with_text_locale(locale);
+    }
     AppRunner::new(Demo { window }).run(sample)
 }

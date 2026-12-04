@@ -32,6 +32,27 @@ dark scenes, 64 text boxes and six separate native locale controls.
   Title demonstrates that a differing family label can still name the same
   PostScript face, so the report also records actual face names.
 
+## Native window language
+
+Document language is set before any widget prepares text. The crate pins gfx_ui
+renderer `81101f9e07a73f327a64df185b78f84a69479192`, so a native host can opt in
+by calling `Window::with_text_locale("ja-JP")` while setting up its window. The
+same window font system serves its Card and Portal children. An omitted language
+uses the window's system default.
+
+The official Cosmic Text fallback looks up Japanese under the exact key `ja`.
+The renderer maps `ja-JP` to that key and retains the loaded system and embedded
+font database. This fixes the missing document-language input at window creation.
+The native controls assert both the requested tag and the resolved fallback key,
+then compare the selected Japanese description face with Chromium.
+
+The [window-language report](card-font-fallback-window-locale.json) covers 38
+fresh DX12 windows on that revision. Without an override, all 64 text boxes
+still match the browser exactly and no native glyphs are missing. Both the
+`ja` and `ja-JP` controls select `YuGothic-Regular` for the Japanese
+description, matching Chromium. The system-default control selects
+`MicrosoftYaHeiUI` for the same text on the validation machine.
+
 ## Ownership and remaining fidelity
 
 Card already supplies the official title/description typography and line boxes.
@@ -55,9 +76,12 @@ node reference/capture-card-font-fallback.mjs --optical-none
 
 The `card_font_fallback` Windows example uses `SHADCN_STYLE` (`nova` or `vega`),
 `SHADCN_MODE` (`light` or `dark`) and `SHADCN_CARD_FONT_CASE` (a fixture ID).
-The default sample uses the system language. Set `SHADCN_CARD_FONT_NATIVE_LOCALE=case`
-for the sample's document language or `ja` for the Japanese control. Run
-`python tools/compare_card_font_fallback.py` after capturing all 32 default windows
-to compare the exact measurements and PNGs in `artifacts/card-font-fallback`.
+Run `cargo run --release --locked --features dx12 --example card_font_fallback`
+for each combination. Capture all 32 default windows with
+`SHADCN_CARD_FONT_NATIVE_LOCALE` unset. With Nova/light, additionally set it to
+`case` for `han-default`, `han-zh`, `han-ja`, `arabic` and `devanagari`, then to
+`ja` for `han-ja` to pass `ja-JP`. Run
+`python tools/compare_card_font_fallback.py` to compare the exact measurements
+and PNGs in `artifacts/card-font-fallback` and verify all six locale controls.
 
 [Official Cosmic Text fallback iterator](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/font/fallback/mod.rs)

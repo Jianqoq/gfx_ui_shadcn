@@ -77,6 +77,7 @@ def compare(artifacts):
         optical = optical_scenes[key]
         native = read_json(artifacts / f"native-{suffix}.json")
         assert scene_key(native) == key
+        assert native["requestedLocale"] is None, key
         assert len(source["rows"]) == len(native["rows"]) == len(optical["rows"]) == 2
 
         browser_size, browser_pixels = read_png(artifacts / f"browser-{suffix}.png")
@@ -110,11 +111,23 @@ def compare(artifacts):
         "maxAdvanceDelta": round(max(abs(row["browserAdvance"] - row["nativeAdvance"]) for row in rows), 4),
     }
     controls = []
-    for path in sorted(artifacts.glob("native-*-locale-*.json")):
-        scene = read_json(path)
+    locales = {
+        ("document", "arabic"): ("ar", "ar"),
+        ("document", "devanagari"): ("hi", "hi"),
+        ("document", "han-default"): ("en", "en"),
+        ("document", "han-ja"): ("ja", "ja"),
+        ("document", "han-zh"): ("zh-CN", "zh-CN"),
+        ("ja", "han-ja"): ("ja-JP", "ja"),
+    }
+    for (control, case), (requested, resolved) in locales.items():
+        scene = read_json(artifacts / f"native-{control}-locale-nova-light-{case}.json")
+        assert scene_key(scene) == ("nova", "light", case)
+        assert (scene["requestedLocale"], scene["locale"]) == (requested, resolved), scene
+        assert all(row["missing"] == 0 for row in scene["rows"]), scene
         controls.append({
             "id": scene["id"],
             "locale": scene["locale"],
+            "requestedLocale": scene["requestedLocale"],
             "runs": [
                 {
                     "part": row["part"],
@@ -124,6 +137,13 @@ def compare(artifacts):
                 for row in scene["rows"]
             ],
         })
+    # The regional tag should select the same real Japanese face as plain ja.
+    japanese = next(scene for scene in results if scene_key(scene) == ("nova", "light", "han-ja"))
+    description = next(row for row in japanese["runs"] if row["part"] == "description")
+    for scene in controls:
+        if scene["locale"] == "ja":
+            row = next(row for row in scene["runs"] if row["part"] == "description")
+            assert row["faces"] == description["browserFaces"], (row, description)
     return {
         "browser": browser["browser"],
         "source": browser["source"],

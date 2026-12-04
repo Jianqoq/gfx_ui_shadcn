@@ -1,0 +1,226 @@
+{
+  "renderer": "81101f9e07a73f327a64df185b78f84a69479192",
+  "cosmicText": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "sourceHash": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+  "browser": "158.0.8127.108",
+  "nativeExecutableSha256": "14271e4d9014a85e44a84351788f7fecf71a28de7f3d2510ac17ca564c0a0584",
+  "summary": {
+    "scenes": 32,
+    "textBoxes": 64,
+    "sameFamilies": 28,
+    "sameFamiliesOpticalNone": 28,
+    "missingGlyphRows": 0,
+    "maxBoxDelta": 0.0,
+    "maxInkWidthDelta": 8,
+    "maxAdvanceDelta": 8.3106
+  },
+  "japaneseDefaultLocale": {
+    "style": "nova",
+    "mode": "light",
+    "id": "han-ja",
+    "browserLocale": "ja",
+    "nativeLocale": "en-US",
+    "runs": [
+      {
+        "part": "title",
+        "browserFamilies": [
+          "Yu Gothic Medium"
+        ],
+        "nativeFamilies": [
+          "Yu Gothic"
+        ],
+        "browserFaces": [
+          "YuGothic-Medium"
+        ],
+        "nativeFaces": [
+          "YuGothic-Medium"
+        ],
+        "opticalNoneFamilies": [
+          "Yu Gothic Medium"
+        ],
+        "browserAdvance": 80,
+        "nativeAdvance": 80.0,
+        "opticalNoneAdvance": 80,
+        "boxDelta": 0.0,
+        "missingNativeGlyphs": 0,
+        "browserInk": {
+          "width": 79,
+          "height": 14
+        },
+        "nativeInk": {
+          "width": 78,
+          "height": 14
+        }
+      },
+      {
+        "part": "description",
+        "browserFamilies": [
+          "Yu Gothic"
+        ],
+        "nativeFamilies": [
+          "Microsoft YaHei UI"
+        ],
+        "browserFaces": [
+          "YuGothic-Regular"
+        ],
+        "nativeFaces": [
+          "MicrosoftYaHeiUI"
+        ],
+        "opticalNoneFamilies": [
+          "Yu Gothic"
+        ],
+        "browserAdvance": 70,
+        "nativeAdvance": 70.0,
+        "opticalNoneAdvance": 70,
+        "boxDelta": 0.0,
+        "missingNativeGlyphs": 0,
+        "browserInk": {
+          "width": 69,
+          "height": 13
+        },
+        "nativeInk": {
+          "width": 70,
+          "height": 14
+        }
+      }
+    ]
+  },
+  "localeControls": [
+    {
+      "id": "arabic",
+      "locale": "ar",
+      "requestedLocale": "ar",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "Dubai-Medium",
+            "Inter-Regular"
+          ],
+          "advance": 100.4416
+        },
+        {
+          "part": "description",
+          "faces": [
+            "Inter-Regular",
+            "SegoeUI"
+          ],
+          "advance": 93.9531
+        }
+      ]
+    },
+    {
+      "id": "devanagari",
+      "locale": "hi",
+      "requestedLocale": "hi",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "advance": 77.1641
+        },
+        {
+          "part": "description",
+          "faces": [
+            "Inter-Regular",
+            "NirmalaUI"
+          ],
+          "advance": 67.7236
+        }
+      ]
+    },
+    {
+      "id": "han-default",
+      "locale": "en",
+      "requestedLocale": "en",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-ja",
+      "locale": "ja",
+      "requestedLocale": "ja",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "YuGothic-Regular"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-zh",
+      "locale": "zh-CN",
+      "requestedLocale": "zh-CN",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "MicrosoftYaHeiUI"
+          ],
+          "advance": 70.0
+        }
+      ]
+    },
+    {
+      "id": "han-ja",
+      "locale": "ja",
+      "requestedLocale": "ja-JP",
+      "runs": [
+        {
+          "part": "title",
+          "faces": [
+            "YuGothic-Medium"
+          ],
+          "advance": 80.0
+        },
+        {
+          "part": "description",
+          "faces": [
+            "YuGothic-Regular"
+          ],
+          "advance": 70.0
+        }
+      ]
+    }
+  ],
+  "japaneseCaptureSha256": {
+    "browser-nova-light-han-ja.png": "9f8ae56d743390ad6f64331ed79b919172845e68c535de6ea0a5f66d4979ce43",
+    "native-nova-light-han-ja.png": "ffbd9db3e2693e52d4715a3a90b82a213d580921700d6f19370d3cce168a31a5",
+    "native-ja-locale-nova-light-han-ja.png": "41dadd675c2e5fc8fe47d182aeefbde7dd6e9649e16d640987e808c570df6f81",
+    "native-ja-locale-nova-light-han-ja.json": "f9bb25aacbdc0845a5cea1a0815ff7037af7381057bf969b72e1e64c13f0f24b"
+  }
+}
