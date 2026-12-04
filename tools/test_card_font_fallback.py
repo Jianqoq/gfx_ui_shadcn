@@ -2,7 +2,7 @@
 
 import unittest
 
-from compare_card_font_fallback import compare_run, index_scenes
+from compare_card_font_fallback import compare_run, index_scenes, validate_fidelity
 
 
 class CardFallbackEvidenceTests(unittest.TestCase):
@@ -45,6 +45,13 @@ class CardFallbackEvidenceTests(unittest.TestCase):
             index_scenes(scenes[:-1], cases)
         with self.assertRaises(AssertionError):
             index_scenes(scenes[:-1] + scenes[:1], cases)
+
+    def test_fidelity_requires_glyph_advance_visible_width_and_family_matches(self):
+        summary = {"maxAdvanceDelta": 0.0225, "maxInkWidthDelta": 1, "sameFamilies": 64, "textBoxes": 64}
+        validate_fidelity(summary)
+        for key, value in [("maxAdvanceDelta", 6.69), ("maxInkWidthDelta", 2), ("sameFamilies", 56)]:
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                validate_fidelity({**summary, key: value})
 
     def test_missing_glyph_is_rejected_even_with_identical_bounds(self):
         self.native["missing"] = 1

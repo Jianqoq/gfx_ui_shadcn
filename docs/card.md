@@ -387,8 +387,9 @@ proves the same behavior using the installed components and one inherited CSS de
 The direction scene verifies an RTL header, Arabic copy, right-aligned inline links,
 and a nested LTR Card. Each theme matches the source Tab order for all 16 focus targets.
 The Arabic sample explicitly uses Arial in both renderers to compare the same system
-font. Default Arabic font fallback can differ between the native text engine and Chromium.
-The mixed-script [font fallback comparison](card-font-fallback.md) measures the actual faces and ink.
+font. The Windows theme now prefers fallback families by the window's document language.
+The mixed-script [font fallback comparison](card-font-fallback.md) gates actual selected
+families and ink against Chromium using the same language in each profile.
 
 The remaining Card review covers broader arbitrary native content composition and
 text fallback and raster cases. App migration and legacy retirement remain part of the

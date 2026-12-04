@@ -1,4 +1,6 @@
 //! Semantic color tokens from the pinned official Neutral theme.
+#[cfg(windows)]
+mod font_fallback;
 mod typography;
 use crate::style::Style;
 use gfx_ui::{
@@ -9,19 +11,24 @@ use gfx_ui::{
 pub(crate) use typography::ui_monospace_family;
 
 pub const FONT_INTER: &[u8] = include_bytes!("../assets/Inter.ttf");
-static INTER_OPTICAL: OpticalFontFamily = OpticalFontFamily::new(
-    "Inter",
-    32.,
-    &[
-        OpticalFont::new(16., "Shadcn Optical 16"),
-        OpticalFont::new(18., "Shadcn Optical 18"),
-        OpticalFont::new(20., "Shadcn Optical 20"),
-        OpticalFont::new(24., "Shadcn Optical 24"),
-        OpticalFont::new(28., "Shadcn Optical 28"),
-        OpticalFont::new(32., "Shadcn Optical 32"),
-    ],
-    &[include_bytes!("../assets/Shadcn-Optical.ttc")],
-);
+static INTER_OPTICAL: OpticalFontFamily = {
+    let family = OpticalFontFamily::new(
+        "Inter",
+        32.,
+        &[
+            OpticalFont::new(16., "Shadcn Optical 16"),
+            OpticalFont::new(18., "Shadcn Optical 18"),
+            OpticalFont::new(20., "Shadcn Optical 20"),
+            OpticalFont::new(24., "Shadcn Optical 24"),
+            OpticalFont::new(28., "Shadcn Optical 28"),
+            OpticalFont::new(32., "Shadcn Optical 32"),
+        ],
+        &[include_bytes!("../assets/Shadcn-Optical.ttc")],
+    );
+    #[cfg(windows)]
+    let family = family.with_preferred_fallbacks(&font_fallback::WindowsFallback);
+    family
+};
 /// Default family for a shadcn window, including the bundled optical instances.
 pub const FONT_FAMILY: Family = Family::Optical(&INTER_OPTICAL);
 

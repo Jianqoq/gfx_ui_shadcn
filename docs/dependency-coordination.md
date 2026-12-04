@@ -967,3 +967,32 @@ comparisons. See [optical sizing and limits](cosmic-text-optical-sizing.md).
 The App's accepted Win32 pairing remains shadcn
 `faa3efbac863c20487e077f56564f44ddd8f03c5` with renderer
 `e6d803390a64f7b0b2df900260e5d3541c2bb948`. No App adoption is requested.
+
+## Windows document font fallback candidate — HOLD
+
+Renderer `8fdf474f033777e86b7da780f61e3c3e7a721d9f` adds preferred
+script-family ordering to text preparation using the existing Cosmic Text
+shaper. It picks an installed face for missing clusters and restores
+authored style spans before editing. Stable text reuses its selected
+faces. The pinned Cosmic Text and Taffy sources are unchanged.
+
+The shadcn Windows theme enables the reference's Arabic and Han family
+choices by document language. The accepted App pair remains shadcn
+`faa3efbac863c20487e077f56564f44ddd8f03c5` with renderer
+`e6d803390a64f7b0b2df900260e5d3541c2bb948`.
+
+Renderer Release verification passed 2,315 tests in 49 suites, with four
+existing ignores. The component workspace passed 1,542 Release tests in
+160 suites, with seven existing ignores, including exact CLI bundle
+verification and a separate executable using installed sources. Formatting,
+documentation tests and strict all-target Release Clippy passed in both
+repositories. The component also passed 113 evidence-tool tests and
+eight source integrity checks.
+
+With the immutable pair, 65 native windows cover both language-matched
+Chromium groups and a regional Japanese control. Each comparison has
+64 rows with matching font families, no missing glyphs, at most 0.023px
+advance difference and one physical pixel of ink-width difference.
+All 30 Card inline interaction states and 24 Portal states pass again.
+See [Card font comparison](card-font-fallback.md) for the matrix and
+coverage limits.

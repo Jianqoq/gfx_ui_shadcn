@@ -176,13 +176,13 @@ impl Scene {
                     }
                     if let Some(face) = ctx.font_system.db().face(glyph.font_id) {
                         *counts
-                            .entry((&face.families[0].0, &face.post_script_name))
+                            .entry((&face.families[0].0, &face.post_script_name, glyph.font_weight.0))
                             .or_insert(0) += 1;
                     }
                 }
             }
-            let fonts: Vec<_> = counts.into_iter().map(|((family, postscript), glyphs)| {
-                json!({ "family": family, "postscript": postscript, "glyphs": glyphs })
+            let fonts: Vec<_> = counts.into_iter().map(|((family, postscript, weight), glyphs)| {
+                json!({ "family": family, "postscript": postscript, "weight": weight, "glyphs": glyphs })
             }).collect();
             json!({
                 "part": part,

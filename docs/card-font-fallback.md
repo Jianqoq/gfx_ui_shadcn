@@ -53,7 +53,40 @@ still match the browser exactly and no native glyphs are missing. Both the
 description, matching Chromium. The system-default control selects
 `MicrosoftYaHeiUI` for the same text on the validation machine.
 
-## Current language-matched comparison
+## Default Windows document-language policy
+
+The normal Windows shadcn theme now passes the reference `Inter, sans-serif`
+script preferences to the renderer. The renderer keeps Inter for covered
+graphemes. For missing Arabic or Han graphemes, the owning window's document
+language determines the order of applicable installed families. A missing
+family or unsupported cluster falls through to the ordinary shaping path.
+Cosmic Text and Taffy stay on their original official revisions.
+
+The same-font comparisons use unmodified Chromium optical sizing with the
+same language on both sides. Each source case runs with its documented
+language, then also with the native default language on both sides. This
+matters for Arabic. The Chromium `sans-serif` face is Segoe UI under `ar`
+and Arial under `en-US`, even for the same string. Comparing a Windows
+default-English Card with Chromium explicitly set to Arabic compares
+different font policies.
+
+With the final locked renderer in DX12, both language-matched groups agree on all 64
+font family sets and text boxes. There are no missing glyphs across 65
+native captures. Maximum advance difference is 0.023 logical px and
+maximum screenshot ink width difference is one physical pixel.
+The Arabic title under `ar` takes Segoe UI Semibold at its physical
+weight of 600 for the requested 500. The English mixed sample uses
+Arial and Noto Sans SC. Native glyph records confirm weights of 400 and
+500 for the Noto variable face, even though its base PostScript name
+includes Thin. The visible source text and glyph ranges remain the same
+during measurement, painting and editing.
+
+This policy covers the tested Windows Arabic and Han cases. Other
+scripts continue through the renderer's ordinary font matching path.
+Window language is an initialization setting. Subtree language,
+broader font inventories and per-pixel raster parity remain under review.
+
+## Optical font and window-language baseline
 
 With renderer `d22b7a3553bcb0ad885f5566a1186dbe4932ff27` and the prepared Inter
 theme, the matrix captures each of 32 Nova/Vega light/dark browser scenes twice
@@ -113,21 +146,22 @@ emoji presentation, cursor ranges and explicit caller styles. Per-subtree
 language and general raster equivalence remain open. This evidence does
 not promote the Card acceptance status.
 
-Reproduce the browser with:
-
-```powershell
-node reference/capture-card-font-fallback.mjs
-node reference/capture-card-font-fallback.mjs --optical-none
-```
-
-Then build and capture the native comparison:
+## Reproduction
 
 ```powershell
 cargo build --release --locked --features dx12 --example card_font_fallback
 python tools/capture_card_font_fallback.py --exe target/release/examples/card_font_fallback.exe
+node reference/capture-card-font-fallback.mjs
+node reference/capture-card-font-fallback.mjs --optical-none
+node reference/capture-card-font-fallback.mjs --platform-language
+node reference/capture-card-font-fallback.mjs --platform-language --optical-none
 python tools/compare_card_font_fallback.py
 ```
 
-The report in `artifacts/card-font-fallback/comparison.json` contains
-platform and matching-document metrics and the regional Japanese control.
-Existing frozen baseline reports retain their original software and inputs.
+The report in `artifacts/card-font-fallback/comparison.json` measures both
+language-matched groups and the Japanese regional control. It checks visible
+width, advance, selected families, text boxes and missing glyphs. It retains
+the optical-none capture as an independent control. Physical PostScript
+names remain in the report when a browser and font database give one face
+different family labels. Existing frozen baseline reports retain their
+original software and inputs.

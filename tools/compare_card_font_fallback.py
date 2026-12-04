@@ -47,6 +47,12 @@ def families(row):
             assert family == f"Shadcn Optical {size:g}", (font, size)
             assert font["postscript"] == f"ShadcnOptical-{size:g}", (font, size)
             family = "Inter"
+        # Chromium can report the physical subfamily where FontDB reports the
+        # typographic family. Normalize only when the actual face identifies it.
+        if (family, font["postscript"]) == ("Segoe UI Semibold", "SegoeUI-Semibold"):
+            family = "Segoe UI"
+        if (family, font["postscript"]) == ("Yu Gothic Medium", "YuGothic-Medium"):
+            family = "Yu Gothic"
         names.add(family)
     return sorted(names)
 
@@ -55,9 +61,9 @@ def scene_key(scene):
     return scene["style"], scene["mode"], scene["id"]
 
 
-def index_scenes(scenes, cases):
+def index_scenes(scenes, cases, locale=None):
     expected = {
-        (style, mode, case["id"]): case["lang"]
+        (style, mode, case["id"]): locale or case["lang"]
         for style in ("nova", "vega")
         for mode in ("light", "dark")
         for case in cases
@@ -83,6 +89,7 @@ def compare_run(source, native, optical_none):
         "nativeFamilies": families(native),
         "browserFaces": sorted({font["postscript"] for font in source["fonts"]}),
         "nativeFaces": sorted({font["postscript"] for font in native["fonts"]}),
+        "nativeWeights": sorted({font["weight"] for font in native["fonts"] if "weight" in font}),
         "opticalNoneFamilies": families(optical_none),
         "browserAdvance": round(source["advance"], 4),
         "nativeAdvance": round(native["advance"], 4),
@@ -114,8 +121,7 @@ def compare_scene(artifacts, source, optical, native_prefix, browser_size, brows
     assert scene_key(native) == key
     requested = source["locale"] if native_prefix == "native-document-locale" else None
     assert native["requestedLocale"] == requested, (key, native["requestedLocale"], requested)
-    if requested:
-        assert native["locale"] == requested, (key, native["locale"], requested)
+    assert native["locale"] == source["locale"], (key, native["locale"], source["locale"])
     assert len(source["rows"]) == len(native["rows"]) == len(optical["rows"]) == 2
     native_size, native_pixels = read_png(artifacts / f"{native_name}.png")
     assert browser_size == native_size, (key, browser_size, native_size)
@@ -136,22 +142,38 @@ def compare_scene(artifacts, source, optical, native_prefix, browser_size, brows
     }
 
 
-def compare(artifacts):
-    browser = read_json(artifacts / "browser.json")
-    optical_none = read_json(artifacts / "browser-optical-none.json")
+def compare_reference(artifacts, prefix, native_prefix, cases):
+    browser = read_json(artifacts / f"{prefix}.json")
+    optical_none = read_json(artifacts / f"{prefix}-optical-none.json")
     assert browser["source"] == optical_none["source"]
     assert browser["browser"] == optical_none["browser"]
-    cases = read_json(Path(__file__).resolve().parents[1] / "tests/fixtures/card-font-fallback-cases.json")
-    default_scenes = index_scenes(browser["scenes"], cases)
-    optical_scenes = index_scenes(optical_none["scenes"], cases)
-    platform, document = [], []
+    locale = browser.get("locale")
+    assert locale == optical_none.get("locale")
+    assert bool(locale) == (native_prefix == "native")
+    default_scenes = index_scenes(browser["scenes"], cases, locale)
+    optical_scenes = index_scenes(optical_none["scenes"], cases, locale)
+    scenes = []
     for key, source in default_scenes.items():
         suffix = "-".join(key)
-        size, paint = read_png(artifacts / f"browser-{suffix}.png")
-        control = optical_scenes[key]
-        platform.append(compare_scene(artifacts, source, control, "native", size, paint))
-        document.append(compare_scene(artifacts, source, control, "native-document-locale", size, paint))
+        size, paint = read_png(artifacts / f"{prefix}-{suffix}.png")
+        scenes.append(compare_scene(
+            artifacts, source, optical_scenes[key], native_prefix, size, paint
+        ))
+    return browser, scenes
 
+
+def validate_fidelity(summary):
+    assert summary["maxAdvanceDelta"] < 0.032, ("advance difference", summary)
+    assert summary["maxInkWidthDelta"] <= 1, ("visible width difference", summary)
+    assert summary["sameFamilies"] == summary["textBoxes"], ("font families differ", summary)
+
+
+def compare(artifacts):
+    cases = read_json(Path(__file__).resolve().parents[1] / "tests/fixtures/card-font-fallback-cases.json")
+    browser, document = compare_reference(artifacts, "browser", "native-document-locale", cases)
+    platform_browser, platform = compare_reference(artifacts, "browser-platform", "native", cases)
+    assert browser["source"] == platform_browser["source"]
+    assert browser["browser"] == platform_browser["browser"]
     japanese = next(scene for scene in document if scene_key(scene) == ("nova", "light", "han-ja"))
     region = read_json(artifacts / "native-ja-locale-nova-light-han-ja.json")
     assert scene_key(region) == ("nova", "light", "han-ja")
@@ -166,6 +188,7 @@ def compare(artifacts):
     return {
         "browser": browser["browser"],
         "source": browser["source"],
+        "platformLocale": platform_browser["locale"],
         "summary": summarize(platform),
         "results": platform,
         "documentSummary": summarize(document),
@@ -181,7 +204,8 @@ def main():
     report = compare(args.artifacts)
     (args.artifacts / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for name, key in (("Platform default", "summary"), ("Matched document locale", "documentSummary")):
-        print(f"{name}: {json.dumps(report[key], sort_keys=True)}")
+        print(f"{name}: {json.dumps(report[key], sort_keys=True)}", flush=True)
+        validate_fidelity(report[key])
 
 
 if __name__ == "__main__":

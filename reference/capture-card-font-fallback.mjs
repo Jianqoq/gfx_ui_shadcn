@@ -10,7 +10,11 @@ const root = import.meta.dirname
 const repo = path.join(root, "..")
 const artifacts = path.join(repo, "artifacts", "card-font-fallback")
 const opticalNone = process.argv.includes("--optical-none")
-const captureName = opticalNone ? "browser-optical-none" : "browser"
+const platformLocale = process.argv.includes("--platform-language")
+  ? JSON.parse(await fs.readFile(path.join(artifacts, "native-nova-light-latin.json"), "utf8")).locale
+  : null
+if (process.argv.includes("--platform-language")) assert.ok(platformLocale, "capture the native default locale first")
+const captureName = ["browser", platformLocale && "platform", opticalNone && "optical-none"].filter(Boolean).join("-")
 const cases = JSON.parse(await fs.readFile(path.join(repo, "tests/fixtures/card-font-fallback-cases.json"), "utf8"))
 await fs.mkdir(artifacts, { recursive: true })
 const server = await createServer({
@@ -24,6 +28,7 @@ const server = await createServer({
 async function capture(page, cdp, sample, style, mode) {
   await page.goto(`http://127.0.0.1:4373/card-font-fallback.html?case=${sample.id}&style=${style}&mode=${mode}`)
   await page.getByTestId("card").waitFor()
+  if (platformLocale) await page.evaluate(locale => { document.documentElement.lang = locale }, platformLocale)
   await page.evaluate(() => document.fonts.ready)
   if (opticalNone) await page.evaluate(() => { document.body.style.fontOpticalSizing = "none" })
 
@@ -59,7 +64,7 @@ async function capture(page, cdp, sample, style, mode) {
     assert.ok(row.fonts.length, `no rendered font for ${sample.id} ${row.part}`)
   }
   await page.screenshot({ path: path.join(artifacts, `${captureName}-${style}-${mode}-${sample.id}.png`) })
-  return { style, mode, id: sample.id, locale: sample.lang, rows }
+  return { style, mode, id: sample.id, locale: platformLocale ?? sample.lang, rows }
 }
 
 let browser
@@ -85,6 +90,7 @@ try {
   const result = {
     browser: browser.version(),
     platform: process.platform,
+    ...(platformLocale ? { locale: platformLocale } : {}),
     source: createHash("sha256").update(source).digest("hex"),
     scenes,
   }
