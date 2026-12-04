@@ -188,3 +188,12 @@ No SDK/dependency change or App version-lock update is required by this feature.
 continues pinning renderer ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f; adoption remains HOLD.
 The existing optical-size/text-fidelity gate stays open. The full inventory remains at five
 fully verified entries; Direction stays in_progress while pending consumer integration remains.
+
+## Navigation Menu consumer
+
+Navigation Menu reads the nearest direction independently at each list, vertical trigger
+and popup panel. The visible Content subtree is mounted inside the shared Positioner,
+so it subscribes to its authored item's live direction. This inherited default is
+lower priority than explicit aliases and DirectionScope roots at the panel, with
+ordinary nearest-scope behavior for descendants. The provider and its subscription
+retire with the panel. See [the keyboard checks](navigation-menu.md#nested-direction-providers).

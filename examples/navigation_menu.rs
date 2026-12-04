@@ -37,6 +37,7 @@ struct Case {
     direction: Direction,
     orientation: Orientation,
     edge: bool,
+    scoped_direction: bool,
 }
 impl Case {
     fn current() -> Self {
@@ -54,6 +55,7 @@ impl Case {
                 Orientation::Horizontal
             },
             edge: std::env::var("SHADCN_EDGE").as_deref() == Ok("true"),
+            scoped_direction: std::env::var_os("SHADCN_NAVIGATION_DIRECTION_SCOPES").is_some(),
         }
     }
 
@@ -69,7 +71,11 @@ impl Case {
             "horizontal"
         };
         let edge = if self.edge { "-edge" } else { "" };
-        format!("{}-{}-{direction}-{axis}{edge}", self.style, self.mode)
+        let scope = if self.scoped_direction { "-scopes" } else { "" };
+        format!(
+            "{}-{}-{direction}-{axis}{edge}{scope}",
+            self.style, self.mode
+        )
     }
 }
 

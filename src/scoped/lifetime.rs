@@ -132,6 +132,11 @@ pub(super) struct Membership<T: Entry<V>, V: Value> {
 }
 impl<T: Entry<V>, V: Value> Membership<T, V> {
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.validate_read(ctx)?;
+        ctx.validate_owner(self.entry.owner())
+    }
+
+    pub(super) fn validate_read(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.window == *ctx.tree.scope(),
             "Context belongs to another window"
@@ -140,7 +145,7 @@ impl<T: Entry<V>, V: Value> Membership<T, V> {
             self.entry.alive().get() && ctx.tree.has_node(self.entry.owner()),
             "Context has retired"
         );
-        ctx.validate_owner(self.entry.owner())
+        Ok(())
     }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;

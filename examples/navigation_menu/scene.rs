@@ -1,7 +1,7 @@
 use super::Case;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonVariant},
-    direction::DirectionProvider,
+    direction::{Direction, DirectionProvider},
     gfx_ui::{
         Command,
         build::{BuildContext, Widget},
@@ -55,7 +55,7 @@ struct Page {
     #[child]
     before: Button,
     #[child]
-    navigation: NavigationMenu<Section, NavigationMenuList<Strip>>,
+    navigation: NavigationMenu<Section, DirectionProvider<NavigationMenuList<Strip>>>,
     #[child]
     after: Button,
 }
@@ -64,7 +64,7 @@ struct Strip {
     #[child]
     root: Rect,
     #[child]
-    explore: NavigationMenuItem<Explore>,
+    explore: DirectionProvider<NavigationMenuItem<Explore>>,
     #[child]
     guides: NavigationMenuItem<NavigationMenuTrigger>,
     #[child]
@@ -77,7 +77,7 @@ struct Explore {
     #[child]
     root: Rect,
     #[child]
-    trigger: NavigationMenuTrigger,
+    trigger: DirectionProvider<NavigationMenuTrigger>,
     #[child]
     indicator: NavigationMenuIndicator,
 }
@@ -153,17 +153,51 @@ impl Scene {
             .automation_id("nav");
         let menu = nav.context();
         let list = nav.body_mut();
-        list.root.automation_id("list");
-        let strip = list.body_mut();
+        let scoped = if case.scoped_direction {
+            Direction::Rtl
+        } else {
+            case.direction
+        };
+        list.configure(ctx, Some(&StateCell::new(scoped)))?;
+        list.root.root.automation_id("list");
+        let strip = list.root.body_mut();
         if case.orientation == Orientation::Vertical {
             strip
                 .root
                 .flex_direction(flex_column())
                 .align_items(align_stretch());
         }
-        strip.explore.root.automation_id("explore-item");
-        let explore = strip.explore.context(ctx, &menu, Section::Explore)?;
-        let trigger = &mut strip.explore.body_mut().trigger;
+        strip
+            .explore
+            .configure(ctx, Some(&StateCell::new(scoped)))?;
+        let explore_item = &mut strip.explore.root;
+        explore_item.root.automation_id("explore-item");
+        let explore = explore_item.context(ctx, &menu, Section::Explore)?;
+        let trigger = &mut explore_item.body_mut().trigger;
+        let trigger_direction = StateCell::new(
+            if case.scoped_direction && case.orientation == Orientation::Horizontal {
+                Direction::Ltr
+            } else {
+                scoped
+            },
+        );
+        trigger.configure(ctx, Some(&trigger_direction))?;
+        page.root.register_command(
+            ctx,
+            &Command::new(
+                "navigation.flip-direction",
+                "Switch trigger direction",
+                move |_| {
+                    trigger_direction.set(if trigger_direction.get_val() == Direction::Rtl {
+                        Direction::Ltr
+                    } else {
+                        Direction::Rtl
+                    });
+                    Ok(())
+                },
+            ),
+        )?;
+        let trigger = &mut trigger.root;
         trigger.configure(
             ctx,
             theme,
@@ -172,7 +206,7 @@ impl Scene {
         )?;
         trigger.label(theme, "Explore");
         trigger.inner.root.automation_id("explore");
-        let indicator = &mut strip.explore.body_mut().indicator;
+        let indicator = &mut explore_item.body_mut().indicator;
         indicator.configure(theme);
         indicator
             .root

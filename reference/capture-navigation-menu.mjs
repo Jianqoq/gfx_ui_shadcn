@@ -1,3 +1,4 @@
+import assert from "node:assert/strict"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright-core"
@@ -7,20 +8,32 @@ import "./generate.mjs"
 const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
 const port = 4202
+const scopedDirection = process.argv.includes("--scoped-direction")
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
   cacheDir: path.join(artifacts, ".vite-navigation-menu"),
   optimizeDeps: {
-    entries: ["navigation-menu.html"],
+    entries: [scopedDirection ? "navigation-menu-directions.html" : "navigation-menu.html"],
     include: ["react", "react-dom/client", "@base-ui/react/navigation-menu"],
   },
-  server: { port, strictPort: true },
+  server: { port, strictPort: true, watch: null },
 })
 let browser
 try {
   await server.listen()
   await fs.mkdir(artifacts, { recursive: true })
   browser = await chromium.launch({ channel: "chrome", headless: true })
+  if (scopedDirection) {
+    await checkScopedDirection(browser)
+  } else {
+    await captureStandardScenes(browser)
+  }
+} finally {
+  await browser?.close()
+  await server.close()
+}
+
+async function captureStandardScenes(browser) {
   const reports = []
   const cases = [
     { direction: "ltr", orientation: "horizontal" },
@@ -51,9 +64,57 @@ try {
   }
   await fs.writeFile(path.join(artifacts, "browser-navigation-menu.json"),
     JSON.stringify({ browser: browser.version(), reports }, null, 2))
-} finally {
-  await browser?.close()
-  await server.close()
+}
+
+async function checkScopedDirection(browser) {
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    for (const orientation of ["horizontal", "vertical"]) {
+      const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
+      try {
+        const query = new URLSearchParams({ style, mode, orientation })
+        await page.goto("http://127.0.0.1:" + port + "/navigation-menu-directions.html?" + query)
+        const explore = page.getByTestId("explore")
+        const original = await explore.elementHandle()
+        const focused = id => page.waitForFunction(
+          target => document.activeElement?.getAttribute("data-testid") === target,
+          id,
+          { timeout: 2_000 },
+        )
+        const key = name => page.keyboard.press(name)
+        await explore.focus()
+        if (orientation === "horizontal") {
+          await key("ArrowLeft")
+          await focused("guides")
+          await key("ArrowRight")
+          await focused("explore")
+          await key("ArrowDown")
+        } else {
+          await key("ArrowRight")
+          assert.equal(await explore.getAttribute("aria-expanded"), "false")
+          await key("ArrowLeft")
+        }
+        await focused("overview")
+        await key("ArrowLeft")
+        await focused("details")
+        await key("ArrowRight")
+        await focused("overview")
+        await page.screenshot({ path: path.join(artifacts, "browser-navigation-menu-" + style + "-" + mode + "-ltr-" + orientation + "-scopes.png"), animations: "disabled" })
+        await key("Escape")
+        await focused("explore")
+        if (orientation === "vertical") {
+          await page.evaluate(() => window.flipNavigationDirection())
+          await key("ArrowLeft")
+          assert.equal(await explore.getAttribute("aria-expanded"), "false")
+          await key("ArrowRight")
+          await focused("overview")
+        }
+        assert.equal(await original.evaluate(el => el === document.querySelector('[data-testid="explore"]')), true)
+        console.log(style, mode, orientation, "list, trigger and portaled content directions passed")
+      } finally {
+        await page.close()
+      }
+    }
+  }
 }
 
 async function exercise(page, input, label) {

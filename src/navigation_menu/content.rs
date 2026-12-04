@@ -1,6 +1,9 @@
 //! The active content alone participates in intrinsic measurement and tab order.
-use super::{NavigationMenuActivationDirection, NavigationMenuContext, NavigationMenuItemContext};
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use super::{
+    NavigationMenuActivationDirection, NavigationMenuContext, NavigationMenuItemContext,
+    keyboard_scope::KeyboardScope,
+};
+use crate::{bindings::Bindings, direction::Direction, scoped, style::Style, theme::Theme};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -22,7 +25,7 @@ pub struct NavigationMenuContentContext<T: Clone + PartialEq + 'static = usize> 
     pub(super) id: ElementId,
 }
 
-#[component(hierarchy:root {body}, initialize:initialize)]
+#[component(hierarchy:root {body}, initialize:initialize, prepare:prepare)]
 pub struct NavigationMenuContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     #[opacity]
@@ -34,11 +37,17 @@ pub struct NavigationMenuContent<W: Widget + StyleExt + 'static = DynChildren> {
     bindings: Bindings,
     #[default(StateCell::new(0.0))]
     width: StateCell<f64>,
+    #[default(None)]
+    inherited_direction: Option<scoped::Provider<Direction>>,
+    #[default(None)]
+    keyboard_scope: Option<KeyboardScope>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.inherited_direction = Some(scoped::Provider::inherited(ctx, self.root.as_ref())?);
+        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref())?);
         self.root
             .color(Color::TRANSPARENT)
             .visible(false)
@@ -58,6 +67,10 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuContent<W> {
         Ok(())
     }
 
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.keyboard_scope.as_ref().unwrap().prepare(ctx)
+    }
+
     pub fn configure<T: Clone + PartialEq + 'static>(
         &mut self,
         ctx: &BuildContext,
@@ -65,10 +78,19 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuContent<W> {
         item: &NavigationMenuItemContext<T>,
     ) -> gfx_ui::errors::Result<NavigationMenuContentContext<T>> {
         let model = item.menu.validate(ctx)?;
+        // A dynamic mount can observe the committed item while configuring its
+        // candidate panel. The source item prepares its reading in its own lifecycle.
+        let item_direction = item.direction.read_source(ctx)?;
         let id = self.id();
         self.bindings.clear();
         let b = &self.bindings;
         model.register_panel(ctx, id, item.value.clone(), b)?;
+        // Mounting into the shared popup relocates this subtree. Forward the
+        // author's live item context to the panel's real native root.
+        let inherited = self.inherited_direction.as_ref().unwrap().value();
+        b.watch(&item_direction, move |direction| {
+            inherited.set_if_changed(direction);
+        });
         let visual = &model.presentation;
         let panels = visual.panels.clone();
         self.root.visible(&b.cell([panels.dependency()], move || {

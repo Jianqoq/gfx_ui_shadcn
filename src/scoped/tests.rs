@@ -348,3 +348,36 @@ fn source_matching_observes_shadowed_values_and_retires_departed_ancestors() {
         assert_eq!(value.get_val(), Some(2));
     });
 }
+
+#[test]
+fn authored_scopes_override_live_inheritance_on_the_same_portal_root() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let inherited = Provider::<u64>::inherited(ctx, tree.left.as_ref()).unwrap();
+        let alias = Provider::<u64>::new(ctx, tree.left.as_ref()).unwrap();
+        let forest = ProviderRoots::<u64>::new(ctx, tree.root.as_ref()).unwrap();
+        forest.add_root(ctx, tree.left.as_ref()).unwrap();
+        let forest_value = StateCell::new(17);
+        forest.configure(ctx, Some(&forest_value)).unwrap();
+        inherited.value().set(25);
+        alias.value().set(31);
+        let reading = Reading::<u64>::new(ctx, tree.child.as_ref()).unwrap();
+
+        assert_eq!(reading.value().get_val(), 31);
+        inherited.value().set(58);
+        drop(alias);
+        reading.prepare(ctx).unwrap();
+        assert_eq!(reading.value().get_val(), 17);
+        forest.remove_root(ctx, tree.left.as_ref()).unwrap();
+        reading.prepare(ctx).unwrap();
+        assert_eq!(reading.value().get_val(), 58);
+        inherited.value().set(64);
+        assert_eq!(reading.value().get_val(), 64);
+
+        let ancestor = Provider::<u64>::new(ctx, tree.root.as_ref()).unwrap();
+        ancestor.value().set(49);
+        drop(inherited);
+        reading.prepare(ctx).unwrap();
+        assert_eq!(reading.value().get_val(), 49);
+    });
+}

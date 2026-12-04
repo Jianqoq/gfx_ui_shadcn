@@ -166,6 +166,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         id: ElementId,
         key: &Key,
         state: ElementState,
+        trigger_direction: Option<Direction>,
     ) -> anyhow::Result<Option<ElementId>> {
         let Key::Named(key) = key else {
             return Ok(None);
@@ -176,9 +177,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let Some(member) = self.member(id) else {
             return Ok(None);
         };
-        let dir = self.direction.source().get_val();
+        let fallback = self.direction.source().get_val();
         let orientation = self.orientation.get_val();
-        let enter = match (orientation, dir) {
+        let enter = match (orientation, trigger_direction.unwrap_or(fallback)) {
             (Orientation::Horizontal, _) => NamedKey::ArrowDown,
             (Orientation::Vertical, Direction::Ltr) => NamedKey::ArrowRight,
             (Orientation::Vertical, Direction::Rtl) => NamedKey::ArrowLeft,
@@ -194,6 +195,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(None);
         }
         let panel = member.content();
+        let group = member.group.get_val();
+        let dir = group.map_or(fallback, |group| group.direction);
+        let group_owner = group.map(|group| group.owner);
         let forward = match *key {
             NamedKey::ArrowRight if panel.is_some() || orientation == Orientation::Horizontal => {
                 Some(dir == Direction::Ltr)
@@ -216,6 +220,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let entries = self.entries.borrow();
         let candidates = |entry: &&std::rc::Rc<super::Member<T>>| {
             entry.content() == panel
+                && entry.group.get_val().map(|group| group.owner) == group_owner
                 && !entry.disabled.get_val()
                 && ctx.tree.node(entry.id).is_ok_and(|node| node.is_visible())
         };

@@ -6,6 +6,7 @@ use super::{
     AnchorRect, NavigationMenuActivationDirection as ActivationDirection,
     NavigationMenuChangeEvent, NavigationMenuChangeReason as Reason, NavigationMenuEvents,
     NavigationMenuProps, NavigationMenuState, Orientation, Placement,
+    keyboard_scope::KeyboardGroup,
 };
 use crate::{bindings::Bindings, direction::DirectionReading, owner::Owner};
 use gfx_ui::{
@@ -56,6 +57,7 @@ impl<T: Clone + PartialEq + 'static> NavigationMenuContext<T> {
 pub struct NavigationMenuItemContext<T: Clone + PartialEq + 'static = usize> {
     pub(super) menu: NavigationMenuContext<T>,
     pub(super) value: T,
+    pub(super) direction: Rc<DirectionReading>,
 }
 
 #[derive(Clone)]
@@ -68,6 +70,7 @@ pub(super) struct Member<T> {
     pub id: ElementId,
     pub kind: MemberKind<T>,
     pub disabled: StateCell<bool>,
+    pub group: StateCell<Option<KeyboardGroup>>,
     pub geometry: Cell<Option<AnchorRect>>,
 }
 
@@ -288,6 +291,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         id: ElementId,
         kind: MemberKind<T>,
         disabled: StateCell<bool>,
+        group: StateCell<Option<KeyboardGroup>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         self.owner.validate(ctx)?;
@@ -295,6 +299,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             id,
             kind,
             disabled,
+            group,
             geometry: Cell::new(None),
         });
         {

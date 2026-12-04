@@ -2,6 +2,7 @@
 mod action;
 mod content;
 mod indicator;
+mod keyboard_scope;
 mod model;
 mod state;
 mod surface;
@@ -24,7 +25,10 @@ pub use state::{
 };
 pub use surface::{NavigationMenuPositioner, NavigationMenuPositionerProps};
 
-use crate::{direction::use_direction, theme::Theme};
+use crate::{
+    direction::{DirectionReading, use_direction},
+    theme::Theme,
+};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -35,6 +39,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
 };
+use keyboard_scope::KeyboardScope;
 use std::{rc::Rc, time::Duration};
 
 #[derive(Clone, Copy)]
@@ -136,16 +141,19 @@ impl<T: Clone + PartialEq + 'static> NavigationMenu<T> {
     }
 }
 
-#[component(hierarchy:root {body}, initialize:initialize)]
+#[component(hierarchy:root {body}, initialize:initialize, prepare:prepare)]
 pub struct NavigationMenuList<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: Rect,
     #[child]
     body: W,
+    #[default(None)]
+    keyboard_scope: Option<KeyboardScope>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuList<W> {
-    fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref())?);
         self.root
             .color(Color::TRANSPARENT)
             .semantic_role(SemanticRole::List);
@@ -155,6 +163,10 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuList<W> {
             .justify_content(justify_center())
             .gap(px(0.0));
         Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.keyboard_scope.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn body_mut(&mut self) -> &mut Box<W> {
@@ -168,20 +180,27 @@ impl NavigationMenuList {
     }
 }
 
-#[component(hierarchy:root {body}, initialize:initialize)]
+#[component(hierarchy:root {body}, initialize:initialize, prepare:prepare)]
 pub struct NavigationMenuItem<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: Rect,
     #[child]
     body: W,
+    #[default(None)]
+    direction: Option<Rc<DirectionReading>>,
 }
 impl<W: Widget + StyleExt + 'static> NavigationMenuItem<W> {
-    fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction = Some(Rc::new(use_direction(ctx, self.root.as_ref())?));
         self.root
             .color(Color::TRANSPARENT)
             .semantic_role(SemanticRole::ListItem)
             .align_items(align_start());
         Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn context<T: Clone + PartialEq + 'static>(
@@ -191,9 +210,12 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuItem<W> {
         value: T,
     ) -> gfx_ui::errors::Result<NavigationMenuItemContext<T>> {
         menu.validate(ctx)?;
+        let direction = self.direction.as_ref().unwrap();
+        direction.prepare(ctx)?;
         Ok(NavigationMenuItemContext {
             menu: menu.clone(),
             value,
+            direction: direction.clone(),
         })
     }
 

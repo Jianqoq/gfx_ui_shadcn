@@ -152,8 +152,81 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     Ok(())
 }
 
+async fn check_settled_focus(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
+    // Opening keys queue a dynamic child mount before the new panel can receive focus.
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    ui.wait_for_id(id).focused(true).await?;
+    Ok(())
+}
+
+async fn scoped_direction(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
+    ui.wait_for_id("explore").visible().await?;
+    let initial = ui.find_by_id("explore").await?.snapshot().await?.id;
+    ui.find_by_id("explore").await?.focus().await?;
+    if case.orientation == Orientation::Horizontal {
+        key(ui, NamedKey::ArrowLeft).await?;
+        check_settled_focus(ui, "guides").await?;
+        key(ui, NamedKey::ArrowRight).await?;
+        check_settled_focus(ui, "explore").await?;
+        key(ui, NamedKey::ArrowDown).await?;
+    } else {
+        key(ui, NamedKey::ArrowRight).await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        anyhow::ensure!(
+            !ui.find_by_id("explore")
+                .await?
+                .snapshot()
+                .await?
+                .expanded
+                .unwrap_or_default(),
+            "the LTR arrow opened the RTL trigger"
+        );
+        key(ui, NamedKey::ArrowLeft).await?;
+    }
+    check_settled_focus(ui, "overview").await?;
+    key(ui, NamedKey::ArrowLeft).await?;
+    check_settled_focus(ui, "details").await?;
+    key(ui, NamedKey::ArrowRight).await?;
+    check_settled_focus(ui, "overview").await?;
+    ui.screenshot_full().await?.save(format!(
+        "artifacts/native-navigation-menu-{}.png",
+        case.key()
+    ))?;
+    key(ui, NamedKey::Escape).await?;
+    check_settled_focus(ui, "explore").await?;
+    if case.orientation == Orientation::Vertical {
+        ui.invoke_command("navigation.flip-direction").await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        key(ui, NamedKey::ArrowLeft).await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        anyhow::ensure!(
+            !ui.find_by_id("explore")
+                .await?
+                .snapshot()
+                .await?
+                .expanded
+                .unwrap_or_default(),
+            "the old direction still opens the trigger"
+        );
+        key(ui, NamedKey::ArrowRight).await?;
+        check_settled_focus(ui, "overview").await?;
+    }
+    assert_eq!(
+        ui.find_by_id("explore").await?.snapshot().await?.id,
+        initial
+    );
+    println!(
+        "{}: list, trigger and portaled content directions passed",
+        case.key()
+    );
+    Ok(())
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let case = Case::current();
+    if case.scoped_direction {
+        return scoped_direction(&ui, &case).await;
+    }
     let mut phases = Vec::new();
     let result = exercise(&ui, &case, &mut phases).await;
     std::fs::write(

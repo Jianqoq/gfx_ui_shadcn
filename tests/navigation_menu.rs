@@ -3,6 +3,7 @@
 mod frames;
 
 use gfx_ui_shadcn::{
+    direction::{Direction, DirectionProvider, DirectionReading, use_direction},
     gfx_ui::{
         build::{BuildContext, Widget},
         elements::Rect,
@@ -249,5 +250,88 @@ fn navigation_menu_veto_reentry_and_owner_retirement() {
         ctx.remove(menu.id()).unwrap();
         assert!(context.value().is_err());
         assert!(context.select(Some(Destination::Workspace)).is_err());
+    });
+}
+
+#[component(hierarchy:root, initialize:initialize, prepare:prepare)]
+struct PortalDirectionProbe {
+    #[child]
+    root: Rect,
+    #[default(None)]
+    direction: Option<DirectionReading>,
+}
+impl PortalDirectionProbe {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        self.direction = Some(use_direction(ctx, self.root.as_ref())?);
+        self.root.width(px(120.0)).height(px(32.0));
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
+    }
+}
+
+type ScopedEntries =
+    NavigationMenuList<DirectionProvider<NavigationMenuItem<NavigationMenuTrigger>>>;
+
+#[test]
+fn relocated_content_tracks_its_source_item_and_respects_nested_overrides() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let state = NavigationMenuState::<u8>::default();
+        let mut menu = NavigationMenu::<u8, ScopedEntries>::build(ctx).unwrap();
+        menu.configure(ctx, &theme, &state, Default::default(), Default::default())
+            .unwrap();
+        let root = menu.context();
+        let direction = StateCell::new(Direction::Rtl);
+        let item_provider = menu.body_mut().body_mut();
+        item_provider.configure(ctx, Some(&direction)).unwrap();
+        let item = item_provider.root.context(ctx, &root, 1).unwrap();
+        let trigger = item_provider.root.body_mut();
+        trigger
+            .configure(ctx, &theme, &item, NavigationMenuTriggerProps::new("Pages"))
+            .unwrap();
+        trigger.label(&theme, "Pages");
+
+        let mounted = Rc::new(RefCell::new(None));
+        let observed = Rc::clone(&mounted);
+        menu.positioner_mut()
+            .mount_content::<_, DirectionProvider<PortalDirectionProbe>, _>(
+                ctx,
+                &theme,
+                &item,
+                true,
+                move |panel, ctx, _| {
+                    let panel_direction = use_direction(ctx, panel.root.as_ref())?;
+                    let child = panel.body_mut();
+                    child.configure(ctx, None)?;
+                    let child_direction = child.root.direction.as_ref().unwrap().source();
+                    assert!(
+                        observed.borrow().is_none(),
+                        "the retained panel must mount only once"
+                    );
+                    observed.replace(Some((panel_direction, child_direction)));
+                    Ok(())
+                },
+            )
+            .unwrap();
+
+        root.select(Some(1)).unwrap();
+        frames::idle(menu.as_mut(), ctx, (640.0, 360.0)).unwrap();
+        let observed = mounted.borrow();
+        let (panel, child) = observed.as_ref().expect("native portal mounted");
+        panel.prepare(ctx).unwrap();
+        assert_eq!(panel.source().get_val(), Direction::Rtl);
+        assert_eq!(child.get_val(), Direction::Ltr);
+
+        let topology = ctx.tree.structure_generation();
+        direction.set(Direction::Ltr);
+        assert_eq!(panel.source().get_val(), Direction::Ltr);
+        direction.set(Direction::Rtl);
+        assert_eq!(panel.source().get_val(), Direction::Rtl);
+        assert_eq!(child.get_val(), Direction::Ltr);
+        assert_eq!(ctx.tree.structure_generation(), topology);
     });
 }

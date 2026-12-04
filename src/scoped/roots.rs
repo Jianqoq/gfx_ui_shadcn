@@ -181,7 +181,7 @@ impl<V: Value> ProviderRoots<V> {
             .filter_map(Weak::upgrade)
             .filter(|p| p.alive.get() && p.owner == root.id())
         {
-            if let Some(order) = &provider.order
+            if let ProviderOrder::Roots(order) = &provider.order
                 && !entry.order.related(order)
             {
                 return Err(anyhow::anyhow!(
@@ -190,8 +190,12 @@ impl<V: Value> ProviderRoots<V> {
                 .into());
             }
         }
-        let provider =
-            Provider::with_value(ctx, root, entry.value.clone(), Some(entry.order.clone()))?;
+        let provider = Provider::with_value(
+            ctx,
+            root,
+            entry.value.clone(),
+            ProviderOrder::Roots(entry.order.clone()),
+        )?;
         entry.roots.borrow_mut().push(provider);
         entry.prepared.set(None);
         self.prepare(ctx)

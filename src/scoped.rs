@@ -160,16 +160,25 @@ struct ProviderEntry<V: Value> {
     lease: u64,
     alive: Cell<bool>,
     value: StateCell<V>,
-    order: Option<Rc<roots::ScopeOrder>>,
+    order: ProviderOrder,
 }
+
+enum ProviderOrder {
+    Alias,
+    Roots(Rc<roots::ScopeOrder>),
+    Inherited,
+}
+
 impl<V: Value> ProviderEntry<V> {
     fn precedes(&self, other: &Self) -> bool {
         match (&self.order, &other.order) {
-            // Inner root aliases build first and are inside an external forest scope.
-            (None, None) => self.lease < other.lease,
-            (None, Some(_)) => true,
-            (Some(_), None) => false,
-            (Some(a), Some(b)) => a.descends_from(b.id),
+            // Same-root aliases build inside-out. Authored scopes shadow a portal's
+            // inherited direction even when the portal registered its fallback first.
+            (ProviderOrder::Alias, ProviderOrder::Alias)
+            | (ProviderOrder::Inherited, ProviderOrder::Inherited) => self.lease < other.lease,
+            (ProviderOrder::Alias, _) | (_, ProviderOrder::Inherited) => true,
+            (_, ProviderOrder::Alias) | (ProviderOrder::Inherited, _) => false,
+            (ProviderOrder::Roots(a), ProviderOrder::Roots(b)) => a.descends_from(b.id),
         }
     }
 }
@@ -268,13 +277,18 @@ pub(crate) struct Provider<V: Value> {
 }
 impl<V: Value> Provider<V> {
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        Self::with_value(ctx, owner, StateCell::default(), None)
+        Self::with_value(ctx, owner, StateCell::default(), ProviderOrder::Alias)
+    }
+
+    /// Supplies a logically inherited value at the root of a relocated subtree.
+    pub fn inherited(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        Self::with_value(ctx, owner, StateCell::default(), ProviderOrder::Inherited)
     }
     fn with_value(
         ctx: &mut BuildContext,
         owner: &impl Widget,
         value: StateCell<V>,
-        order: Option<Rc<roots::ScopeOrder>>,
+        order: ProviderOrder,
     ) -> gfx_ui::errors::Result<Self> {
         let registry = Registry::<V>::get(ctx, owner)?;
         let shared = registry.upgrade().expect("window owns context registry");
@@ -417,6 +431,10 @@ impl<V: Value> Reading<V> {
     }
     pub fn value(&self) -> StateCell<V> {
         self.member.entry.value.clone()
+    }
+    pub fn read_source(&self, ctx: &BuildContext) -> anyhow::Result<StateCell<V>> {
+        self.member.validate_read(ctx)?;
+        Ok(self.value())
     }
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.member.validate(ctx)

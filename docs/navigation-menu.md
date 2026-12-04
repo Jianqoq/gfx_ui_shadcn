@@ -62,6 +62,35 @@ behavior while the browser is still animating. The remaining geometry samples ar
 Nested inline navigation, touch, full frame-by-frame raster comparison and non-Windows
 acceptance remain part of the parity work. [Native and browser evidence](navigation-menu-native.json)
 
+## Nested direction providers
+
+The horizontal list uses the direction at its own composite root. A vertical trigger
+uses its local direction for the opening key. Each popup panel uses the direction
+authored at its item, preserving that context when the shared Positioner mounts the
+panel. Arrows in one composite stay within that list or panel. An explicit provider on
+the panel or within its body can override the inherited direction for its scope.
+
+These rules fix two causes of incorrect arrow handling. The menu previously routed
+all keys using one root-level direction, and moving Content to its popup dropped the
+item's context. The popup now subscribes to the live source item reading while its
+candidate subtree is being built. The candidate can read the committed source without
+mutating it, and subscriptions retire with the panel. Context updates preserve native
+node identity and visual layout direction.
+
+Run the pinned browser checks with
+`node reference/capture-navigation-menu.mjs --scoped-direction`. For the release
+example, set `SHADCN_CAPTURE=1`, `SHADCN_NAVIGATION_DIRECTION_SCOPES=1`, and
+`SHADCN_DIRECTION=ltr`. Run horizontal and vertical scenes across the four style and
+palette combinations. The scenarios assert list movement, local open keys, movement
+inside the portaled content, Escape focus restoration and live changes to the trigger
+direction. The Release integration test also keeps a panel mounted while changing its
+item direction and checks an explicit nested reset without replacing nodes.
+
+All eight native DX12 and eight Chromium direction scenes passed. The existing 16-scene
+matrix also matched 372 interaction states and 5,552 element boxes. The maximum
+difference was 0.02441 logical pixels. The separate browser direction fixture leaves
+the byte-pinned Indicator scene available for reproducing earlier measurements.
+
 ## Indicator acceptance
 
 `node reference/capture-navigation-indicator.mjs` collects 72 official browser states:

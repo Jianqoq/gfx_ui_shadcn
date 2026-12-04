@@ -67,6 +67,9 @@ impl DirectionReading {
     pub fn source(&self) -> StateCell<Direction> {
         self.0.value()
     }
+    pub(crate) fn read_source(&self, ctx: &BuildContext) -> anyhow::Result<StateCell<Direction>> {
+        self.0.read_source(ctx)
+    }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.0.prepare(ctx)
     }

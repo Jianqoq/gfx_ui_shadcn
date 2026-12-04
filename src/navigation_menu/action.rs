@@ -2,9 +2,16 @@
 mod skin;
 use super::{
     AnchorRect, NavigationMenuContentContext, NavigationMenuContext, NavigationMenuItemContext,
-    model::MemberKind,
+    keyboard_scope::KeyboardGroup, model::MemberKind,
 };
-use crate::{bindings::Bindings, data, native_alias::native_alias, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data,
+    direction::{Direction, DirectionReading, use_direction},
+    native_alias::native_alias,
+    scoped,
+    theme::Theme,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Svg, SvgDocument, Text},
@@ -85,6 +92,8 @@ pub struct NavigationMenuTrigger<W: Widget + StyleExt + 'static = Text> {
     bindings: Bindings,
     skin: skin::ActionSkin,
     geometry: Option<GeometryCallback>,
+    direction: DirectionReading,
+    keyboard_scope: scoped::Reading<Option<KeyboardGroup>>,
 }
 type GeometryCallback = Rc<dyn Fn(Option<AnchorRect>)>;
 
@@ -93,11 +102,15 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         let inner = TriggerView::build(ctx)?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let direction = use_direction(ctx, inner.root.as_ref())?;
+        let keyboard_scope = scoped::Reading::new(ctx, inner.root.as_ref())?;
         Ok(Box::new(Self {
             inner,
             bindings,
             skin: skin::ActionSkin::default(),
             geometry: None,
+            direction,
+            keyboard_scope,
         }))
     }
 
@@ -121,6 +134,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
             id,
             MemberKind::Trigger(item.value.clone()),
             disabled.clone(),
+            self.keyboard_scope.value(),
             &self.bindings,
         )?;
         let menu = item.menu.clone();
@@ -167,7 +181,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         });
         root.interaction_handle().set_focus_target(true);
         root.interaction_handle().set_tab_stop(true);
-        bind_navigation_events(ctx, root, &item.menu, id);
+        bind_navigation_events(ctx, root, &item.menu, id, Some(self.direction.source()));
         let menu = item.menu.clone();
         root.on_hovered(ctx, move |event| {
             if let Ok(model) = menu.model() {
@@ -219,6 +233,8 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
     }
 
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.direction.prepare(ctx)?;
+        self.keyboard_scope.prepare(ctx)?;
         let visible = self.inner.before_compute_layout(ctx, visible)?;
         if !visible && let Some(read) = &self.geometry {
             read(None);
@@ -305,7 +321,7 @@ impl NavigationMenuLinkEvents {
     }
 }
 
-#[component(hierarchy:root {body}, initialize:initialize)]
+#[component(hierarchy:root {body}, initialize:initialize, prepare:prepare)]
 pub struct NavigationMenuLink<W: Widget + StyleExt + 'static = Text> {
     #[child]
     #[opacity]
@@ -322,6 +338,8 @@ pub struct NavigationMenuLink<W: Widget + StyleExt + 'static = Text> {
     trigger_style: bool,
     #[default(None)]
     source_element: Option<data::Provider>,
+    #[default(None)]
+    keyboard_scope: Option<scoped::Reading<Option<KeyboardGroup>>>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
@@ -333,12 +351,17 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
             &State::new(data::Attributes::default().with("slot", "navigation-menu-link")),
         )?;
         self.source_element = Some(source);
+        self.keyboard_scope = Some(scoped::Reading::new(ctx, self.root.as_ref())?);
         self.root.cursor_icon(CursorIcon::Pointer);
         self.root
             .semantic_role(SemanticRole::Link)
             .flex_direction(flex_row())
             .align_items(align_center());
         Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.keyboard_scope.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn configure<T: Clone + PartialEq + 'static>(
@@ -374,7 +397,8 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
             ctx,
             id,
             MemberKind::Link(panel),
-            disabled.clone(),
+            disabled,
+            self.keyboard_scope.as_ref().unwrap().value(),
             &self.bindings,
         )?;
         skin::ActionStyle {
@@ -393,7 +417,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
         self.root.interaction_handle().set_focus_target(true);
         self.root.interaction_handle().set_tab_stop(true);
         self.root.interaction_handle().set_activation_target(true);
-        bind_navigation_events(ctx, self.root.as_mut(), menu, id);
+        bind_navigation_events(ctx, self.root.as_mut(), menu, id, None);
         let menu = menu.clone();
         let href = props.href.to_owned();
         let close = props.close_on_click;
@@ -432,12 +456,14 @@ fn bind_navigation_events<T: Clone + PartialEq + 'static>(
     widget: &mut Rect,
     menu: &NavigationMenuContext<T>,
     id: gfx_ui::ids::ElementId,
+    trigger_direction: Option<StateCell<Direction>>,
 ) {
     let nav = menu.clone();
     widget.on_keyboard_input(ctx, move |event, _| {
         if let Ok(model) = nav.model() {
             let (key, state) = (event.event.logical_key.clone(), event.event.state);
-            let target = model.keyboard(&event.build_context()?, id, &key, state)?;
+            let direction = trigger_direction.as_ref().map(StateCell::get_val);
+            let target = model.keyboard(&event.build_context()?, id, &key, state, direction)?;
             if let Some(target) = target {
                 event.request_focus(target);
             }
