@@ -1,0 +1,378 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/toggle-content.html": "5da2fe4556fb36d8caf6f96ad491a85e20528cf5ca07bbeb1078330ee1fcc7ab",
+    "reference/toggle-content.tsx": "cd03ff4ce178771b0af415b51f25a44d57c4d79136d17060f227a8fe6996ec87",
+    "reference/capture-toggle-content.mjs": "435568ea154bbeeca7d27c292b75af42d7dd6e455d0414422061f816f5405993",
+    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": ""
+        },
+        {
+          "phase": "child",
+          "toggle": {
+            "pressed": true,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true"
+        },
+        {
+          "phase": "space",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false"
+        },
+        {
+          "phase": "stopped",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "secondary",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "release-outside",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "group-child",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": true,
+            "focused": true
+          },
+          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": ""
+        },
+        {
+          "phase": "child",
+          "toggle": {
+            "pressed": true,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true"
+        },
+        {
+          "phase": "space",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false"
+        },
+        {
+          "phase": "stopped",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "secondary",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "release-outside",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "group-child",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": true,
+            "focused": true
+          },
+          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": ""
+        },
+        {
+          "phase": "child",
+          "toggle": {
+            "pressed": true,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true"
+        },
+        {
+          "phase": "space",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false"
+        },
+        {
+          "phase": "stopped",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "secondary",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "release-outside",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "group-child",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": true,
+            "focused": true
+          },
+          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": ""
+        },
+        {
+          "phase": "child",
+          "toggle": {
+            "pressed": true,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true"
+        },
+        {
+          "phase": "space",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false"
+        },
+        {
+          "phase": "stopped",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "secondary",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "release-outside",
+          "toggle": {
+            "pressed": false,
+            "focused": true
+          },
+          "item": {
+            "pressed": false,
+            "focused": false
+          },
+          "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "group-child",
+          "toggle": {
+            "pressed": false,
+            "focused": false
+          },
+          "item": {
+            "pressed": true,
+            "focused": true
+          },
+          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+        }
+      ]
+    }
+  ]
+}

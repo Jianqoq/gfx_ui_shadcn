@@ -434,8 +434,8 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
-| toggle | in_progress | src/toggle.rs | 2 | 10 |
+| toggle-group | in_progress | src/toggle_group.rs | 3 | 16 |
+| toggle | in_progress | src/toggle.rs | 3 | 14 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -727,17 +727,34 @@ failed/disabled/retired/controlled change transactions. Native window acceptance
 checks pointer/Space/Enter, cancellation, keyboard focus rings and caller-owned content event
 retention through parent reconfiguration. Its pressed automation property matches aria-pressed.
 
-The custom-content interaction case explicitly stops DOM propagation in the browser and uses the
-native default non-bubbling Clicked event. Unstopped descendant DOM bubbling is not automatically
-implemented and remains an open parity requirement; this scene does not prove that contract.
-Arbitrary custom content/font inheritance, further RTL/raster fidelity, and transition timing review
-also remain open. Toggle stays in_progress, not verified. The subsequent ToggleGroup implementation below uses the same pressed/activation contract.
+Custom content uses the renderer's opt-in primary-click routing. A child with a raw click
+handler retains the matching press and release, and the Toggle receives pointer focus. On a
+matched click, native child handlers run in order before the existing pressed-change transaction.
+A child can call `event.stop_propagation()` to retain its click without changing the Toggle.
+Standalone and grouped Toggle use the same route. The earlier raw child handler claimed the
+press, which prevented the outer control from receiving pointer activation.
+
+[The custom-content browser oracle](../tests/fixtures/toggle-content-browser.json) covers nested
+handler order, focus, Space after pointer focus, explicit propagation stop, right click, release
+outside, and the item/group transaction. Native automation replays the oracle's 28 states across
+Nova and Vega in both modes. Independent native input surfaces keep their own ownership,
+including separately focusable controls. Chromium retargets a press and release on different
+child spans to their shared parent. Moving from the ordinary child to the stopped child in
+this scene reaches the Toggle and records only its change callback. Native currently requires
+the press and release to hit the same original target. Broader custom content/font inheritance,
+RTL/raster fidelity, and transition timing review remain open.
 
 ![Native Nova Toggle](screenshots/native-toggles.png)
 
 ![Official Nova Toggle](screenshots/browser-toggles.png)
 
 ![Native Vega keyboard focus](screenshots/native-toggles-focus-vega.png)
+
+[Native custom content in Nova Light](screenshots/toggle-content/native-toggle-content-nova-light.png)
+and [the Chromium capture](screenshots/toggle-content/browser-toggle-content-nova-light.png).
+
+[Native custom content in Vega Dark](screenshots/toggle-content/native-toggle-content-vega-dark.png)
+and [the Chromium capture](screenshots/toggle-content/browser-toggle-content-vega-dark.png).
 
 
 ## Native ToggleGroup
@@ -767,8 +784,8 @@ behavior. Native code and failed-first regressions now follow the corrected refe
 ToggleGroup remains in_progress: implicit missing/empty generated values, nested toolbar composition,
 arbitrary custom-child style/event inheritance, full transition timing, remaining accessibility edge
 cases (including empty/all-disabled composites) and broader RTL/raster fidelity still need review.
-Its standalone custom-content bubbling gap remains the Toggle gap documented above. Passing this
-scene does not declare the complete registry or even these two components fully verified.
+The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
+callbacks. The custom content checks above cover that path.
 
 ![Official Nova ToggleGroup](screenshots/browser-toggle-groups.png)
 

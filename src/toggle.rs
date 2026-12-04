@@ -28,6 +28,8 @@ pub struct ToggleProps<'a> {
     pub icon: Option<&'a str>,
     /// Corresponds to an SVG's optional inline-start / inline-end data marker.
     pub icon_position: ToggleIconPosition,
+    /// Render authored content. A child click can activate the Toggle unless the child stops
+    /// propagation or owns independent focus/activation.
     pub custom: bool,
 }
 #[component(hierarchy:root {surface {leading label trailing content} ring},initialize:initialize,prepare:prepare)]
@@ -112,6 +114,9 @@ impl Toggle {
         };
         self.control
             .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
+        self.root
+            .interaction_handle()
+            .set_descendant_click_activation(props.custom);
         self.apply_skin(ctx, theme, &state, props, document);
         state::install(
             self.root.as_mut(),

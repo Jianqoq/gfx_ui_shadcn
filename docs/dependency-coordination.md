@@ -996,3 +996,18 @@ advance difference and one physical pixel of ink-width difference.
 All 30 Card inline interaction states and 24 Portal states pass again.
 See [Card font comparison](card-font-fallback.md) for the matrix and
 coverage limits.
+
+## Toggle custom-content activation candidate
+
+Renderer 22bb1ce77067f898ca41d9eec928aa7aa8ed9c81 adds opt-in primary-click routing for controls
+with authored non-focusable descendants. The raw child keeps press ownership and can stop click
+propagation. An unstopped matching gesture focuses and activates the same control through its
+existing pointer activation path. Toggle and ToggleGroupItem opt in for custom content.
+
+The renderer passed 2,293 Release tests with four existing ignores, formatting and strict
+all-target Release Clippy. The component workspace passed 1,556 Release and documentation tests
+with seven existing ignores, including the installed-source consumer. Formatting and strict
+all-target Release Clippy passed. Four DX12 windows match 28 behavioral states in Chromium 158 across Nova and Vega in both modes, and four
+additional DX12 windows passed the established Toggle and ToggleGroup regressions.
+The evidence tools and pinned source checks passed 113 Python and eight Node tests.
+See [Toggle parity and the cross-descendant release difference](parity.md#native-toggle).

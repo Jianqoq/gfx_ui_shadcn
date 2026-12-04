@@ -303,7 +303,8 @@ impl Panel {
                     .line_height(20.0)
                     .weight(TextWeight::MEDIUM)
                     .color(color);
-                child.root.on_clicked(c, MouseButton::Left, move |_| {
+                child.root.on_clicked(c, MouseButton::Left, move |event| {
+                    event.stop_propagation();
                     message.set("Custom clicked".to_owned());
                     Ok(())
                 });
