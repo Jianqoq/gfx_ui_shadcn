@@ -4,7 +4,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self, Command,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
-        automation::{AutomationScenario, AutomationSelector, UiAutomation},
+        automation::{AutomationScenario, AutomationSelector, Screenshot, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
         elements::Rect,
         input::{Key, MouseButton, NamedKey},
@@ -21,6 +21,8 @@ use gfx_ui_shadcn::{
 };
 use serde_json::Value;
 use std::time::Duration;
+
+const VIEWPORT: (u32, u32) = (400, 260);
 
 fn profile() -> [String; 4] {
     [
@@ -207,6 +209,33 @@ fn compare_bounds(actual: AutomationBounds, expected: &Value, label: &str) -> an
     Ok(())
 }
 
+fn check_hover_exit(image: &Screenshot, thumb: AutomationBounds) -> anyhow::Result<()> {
+    let region = image.region();
+    let scale_x = region.width as f32 / VIEWPORT.0 as f32;
+    let scale_y = region.height as f32 / VIEWPORT.1 as f32;
+    let x = ((thumb.x + thumb.width * 0.5) * scale_x) as usize;
+    let outside = ((thumb.y - 3.) * scale_y) as usize;
+    let background = ((thumb.y - 11.) * scale_y) as usize;
+    let width = region.width as usize;
+    anyhow::ensure!(
+        x < width && outside < region.height as usize && background < region.height as usize
+    );
+    let sample = |y| {
+        let offset = (y * width + x) * 4;
+        &image.rgba8()[offset..offset + 3]
+    };
+    anyhow::ensure!(
+        sample(outside)
+            .iter()
+            .zip(sample(background))
+            .all(|(a, b)| a.abs_diff(*b) < 6),
+        "stationary pointer retained thumb hover after layout: pixel {:?}, background {:?}",
+        sample(outside),
+        sample(background)
+    );
+    Ok(())
+}
+
 async fn acceptance(ui: UiAutomation) -> anyhow::Result<()> {
     let [style, mode, css, orientation] = profile();
     let source: Value = serde_json::from_str(include_str!(
@@ -302,7 +331,7 @@ async fn acceptance(ui: UiAutomation) -> anyhow::Result<()> {
             "{label}: thumb identities changed"
         );
         for (ordinal, (thumb, expected)) in thumbs
-            .into_iter()
+            .iter()
             .zip(phase["thumbs"].as_array().unwrap())
             .enumerate()
         {
@@ -324,9 +353,20 @@ async fn acceptance(ui: UiAutomation) -> anyhow::Result<()> {
             label,
             "initial" | "first-switch" | "track-ltr" | "ancestor-flip"
         ) {
-            ui.screenshot_full().await?.save(format!(
+            let image = ui.screenshot_full().await?;
+            image.save(format!(
                 "artifacts/native-slider-direction-{style}-{mode}-{css}-{orientation}-{label}.png"
             ))?;
+            if label == "ancestor-flip"
+                && style == "vega"
+                && mode == "dark"
+                && css == "rtl"
+                && orientation == "horizontal"
+            {
+                // The second thumb was under the last click. The direction change moves it away
+                // without sending pointer motion; this band is outside the thumb and inside its ring.
+                check_hover_exit(&image, thumbs[1].bounds)?;
+            }
         }
     }
     println!(
@@ -342,8 +382,8 @@ fn main() -> anyhow::Result<()> {
     std::fs::create_dir_all("artifacts")?;
     let window = Window::new(WindowConfig {
         title: "Native Slider direction".into(),
-        width: 400,
-        height: 260,
+        width: VIEWPORT.0,
+        height: VIEWPORT.1,
         pixel_align: false,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

@@ -987,14 +987,19 @@ of that override, restoration and a subsequent keyboard step. Native focus, valu
 and thumb IDs remain stable through the direction-only phases. The lifetime
 regression also exercises replacement of a provider's live input.
 
-The Vega Dark horizontal RTL capture shows a remaining hover paint difference.
-An ancestor flip moves the second thumb away from the stationary pointer. Chromium
-clears the hover halo, while the native thumb retains it at the new position.
-The pinned renderer's hover reconciliation requires an explicit pending refresh
-and the layout publication does not signal one. This interaction stays open along
-with broader composition, form, platform and raster acceptance.
+The earlier Vega Dark horizontal RTL capture exposed stale hover after an ancestor
+flip moved the second thumb away from the stationary pointer. The native hover halo
+followed the moved thumb until another pointer event. At the affected pixel, the
+old native frame read RGB (63, 63, 63) against background (10, 10, 10).
+
+Renderer 74bb827b65615bd1510fac684845bd6b991824ca now queues its existing hover reconciliation
+when a committed geometry change affects the last hit path or reaches the pointer.
+The Slider uses the normal exit event to clear its halo. The native acceptance
+checks the region above that thumb after the flip, with the pointer held still,
+and the revised capture reads RGB (10, 10, 10), matching Chromium. Broader
+composition, form, platform and raster acceptance remains in progress.
 
 | Ancestor flip | Chromium | DX12 |
 | --- | --- | --- |
 | Nova Light | [Browser](screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png) | [Native](screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png) |
-| Vega Dark | [Browser](screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) | [Native](screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) |
+| Vega Dark | [Browser](screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) | [Native before fix](screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png) · [Native after fix](screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-hover-reconciled.png) |

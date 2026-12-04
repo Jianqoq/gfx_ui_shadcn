@@ -4185,7 +4185,8 @@
         "docs/screenshots/slider-direction/browser-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png",
         "docs/screenshots/slider-direction/native-slider-direction-nova-light-ltr-horizontal-ancestor-flip.png",
         "docs/screenshots/slider-direction/browser-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png",
-        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png"
+        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-ancestor-flip.png",
+        "docs/screenshots/slider-direction/native-slider-direction-vega-dark-rtl-horizontal-hover-reconciled.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
