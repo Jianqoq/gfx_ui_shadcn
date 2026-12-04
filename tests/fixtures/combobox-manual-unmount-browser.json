@@ -1,0 +1,340 @@
+[
+  {
+    "mode": "external",
+    "frames": [
+      {
+        "action": "unmount-before-opening",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": null,
+        "editor": "",
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false
+        ]
+      },
+      {
+        "action": "filtered",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "exiting",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 0.317459,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "held-after-motion",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "reopened-without-unmount",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "unmount-mid-animation",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "",
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "unmount-again",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "",
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "action": "fresh-open",
+        "mounted": true,
+        "same": false,
+        "sameAsFresh": true,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "unmount-while-open",
+        "mounted": true,
+        "same": false,
+        "sameAsFresh": true,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Apple",
+          "Banana",
+          "Cherry"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "portal",
+    "frames": [
+      {
+        "action": "unmount-before-opening",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": null,
+        "editor": null,
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false
+        ]
+      },
+      {
+        "action": "filtered",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "exiting",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 0.317459,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "held-after-motion",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "reopened-without-unmount",
+        "mounted": true,
+        "same": true,
+        "sameAsFresh": false,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Apple",
+          "Banana",
+          "Cherry"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "unmount-mid-animation",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "trigger",
+        "editor": null,
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "unmount-again",
+        "mounted": false,
+        "same": false,
+        "sameAsFresh": false,
+        "expanded": false,
+        "focus": "trigger",
+        "editor": null,
+        "options": [],
+        "opacity": null,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "action": "fresh-open",
+        "mounted": true,
+        "same": false,
+        "sameAsFresh": true,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "Ba",
+        "options": [
+          "Banana"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "unmount-while-open",
+        "mounted": true,
+        "same": false,
+        "sameAsFresh": true,
+        "expanded": true,
+        "focus": "editor",
+        "editor": "",
+        "options": [
+          "Apple",
+          "Banana",
+          "Cherry"
+        ],
+        "opacity": 1,
+        "completions": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  }
+]

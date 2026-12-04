@@ -60,7 +60,9 @@ pub struct ComboboxEvents<T> {
     pub on_value_change: Option<ComboboxChangeHandler<ComboboxSelection<T>>>,
     pub on_input_value_change: Option<ComboboxChangeHandler<String>>,
     pub on_open_change: Option<ComboboxChangeHandler<bool>>,
-    /// Called once when the corresponding popup entrance or exit completes.
+    /// Called when the popup entrance or automatic exit completes.
+    ///
+    /// A caller-managed exit completes on an explicit context unmount.
     pub on_open_change_complete: Option<Rc<dyn Fn(bool) -> anyhow::Result<()>>>,
     pub on_item_highlighted: Option<ComboboxHighlightHandler<T>>,
 }
@@ -97,6 +99,7 @@ pub struct ComboboxState<T: Clone + PartialEq + 'static = String> {
     pub(super) controlled_value: bool,
     pub(super) controlled_query: bool,
     pub(super) controlled_open: bool,
+    pub(super) manual_unmount: bool,
     pub(super) equal: ComboboxEquality<T>,
     pub(super) label: ComboboxText<T>,
     pub(super) wire: ComboboxText<T>,
@@ -132,6 +135,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxState<T> {
             controlled_value: false,
             controlled_query: false,
             controlled_open: false,
+            manual_unmount: false,
             equal: Rc::new(|a, b| a == b),
             label: Rc::new(label),
             wire: Rc::new(wire),
@@ -153,6 +157,14 @@ impl<T: Clone + PartialEq + 'static> ComboboxState<T> {
         self.controlled_open = true;
         self
     }
+    /// Leave the closed popup mounted until its context is explicitly unmounted.
+    ///
+    /// This is the native equivalent of supplying Base UI's Root actions ref.
+    pub fn with_manual_unmount(mut self) -> Self {
+        self.manual_unmount = true;
+        self
+    }
+
     pub fn with_comparison(mut self, f: impl Fn(&T, &T) -> bool + 'static) -> Self {
         self.equal = Rc::new(f);
         self

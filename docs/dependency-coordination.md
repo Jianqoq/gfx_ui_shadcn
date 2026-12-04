@@ -889,3 +889,18 @@ A shared build directory previously retained absolute file paths from an earlier
 The installer could then copy valid but outdated component source while compiling a newer
 CLI. A Release regression checks each embedded file against the current checkout, and the
 consumer compile-run includes API introduced by the candidate it installs.
+
+## Accepted Win32 minimize and restore integration — 2026-12-04
+
+The App confirmed revision `820d1777e89dc4663b39bb52d56d566b40542bee` with shadcn
+`faa3efbac863c20487e077f56564f44ddd8f03c5` and renderer
+`e6d803390a64f7b0b2df900260e5d3541c2bb948` in all three lockfiles.
+The title bar insets stay within the client area. The client area is empty on
+minimize, and restoration publishes the recovered size and requests a repaint.
+Two connected App window cycles reported 3440×1392 → 0×0 → 3440×1392.
+The App reported 1,987 renderer, 683 shadcn, 987 App UI and 309 Host Release
+tests passing, along with four separately enabled UI regressions.
+
+The independent Combobox candidate uses renderer
+`52b4acf5345d3948abd447507e097f969175c5ae` for its Release verification.
+The dependency combinations require separate validation before App adoption.

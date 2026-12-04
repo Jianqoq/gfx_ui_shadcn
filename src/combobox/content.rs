@@ -287,7 +287,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.reference = props.anchor;
         let open = m.0.view.open.clone();
         let b = &self.bindings;
-        self.motion.bind(b, &open, &theme.motion);
+        self.motion.bind(b, &open, &theme.motion, &m.0.view.exit);
         let frame = self.motion.frame();
         let visibility = frame.clone();
         let present = b.cell([visibility.dependency()], move || {

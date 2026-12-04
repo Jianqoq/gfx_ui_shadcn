@@ -1,4 +1,5 @@
 //! Source enter/exit keyframes driven by one native popup-owned Motion binding.
+use super::super::model::PopupExit;
 use crate::{
     anchored::{Placement, Side},
     bindings::Bindings,
@@ -15,7 +16,7 @@ use gfx_ui::{
     },
     var::StateCell,
 };
-use std::{rc::Rc, time::Duration};
+use std::{cell::Cell, rc::Rc, time::Duration};
 
 const DURATION: Duration = Duration::from_millis(100);
 
@@ -26,6 +27,7 @@ pub(super) enum Phase {
     Entering,
     Open,
     Exiting,
+    Held,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -54,20 +56,24 @@ impl Frame {
     }
 }
 
-fn settled(open: bool) -> Frame {
-    if open {
-        Frame {
-            phase: Phase::Open,
-            opacity: 1.,
-        }
+fn settled(open: bool, exit: PopupExit, was_visible: bool) -> Frame {
+    let phase = if open {
+        Phase::Open
+    } else if exit == PopupExit::Retain && was_visible {
+        // Source CSS restores its underlying (opaque) paint when the exit
+        // finishes. A consumer-managed closed popup stays at that paint
+        // until the client actually invokes unmount.
+        Phase::Held
     } else {
-        Frame::default()
-    }
+        return Frame::default();
+    };
+    Frame { phase, opacity: 1. }
 }
 
 pub(super) struct PopupMotion {
     frame: StateCell<Frame>,
     driver: NumberMotion,
+    exit: Rc<Cell<PopupExit>>,
 }
 
 impl PopupMotion {
@@ -75,6 +81,8 @@ impl PopupMotion {
         let frame = StateCell::new(Frame::default());
         let samples = frame.clone();
         let completed = frame.clone();
+        let exit = Rc::new(Cell::new(PopupExit::Automatic));
+        let completion_exit = exit.clone();
         let (id, driver) = ctx
             .motion_manager
             .binding(owner, DURATION)
@@ -102,14 +110,22 @@ impl PopupMotion {
                 // during publication can already have installed the next initial frame.
                 let frame = completed.get_val();
                 match frame.phase {
-                    Phase::Entering if frame.opacity == 1. => completed.set(settled(true)),
-                    Phase::Exiting if frame.opacity == 0. => completed.set(settled(false)),
+                    Phase::Entering if frame.opacity == 1. => {
+                        completed.set(settled(true, completion_exit.get(), true));
+                    }
+                    Phase::Exiting if frame.opacity == 0. => {
+                        completed.set(settled(false, completion_exit.get(), true));
+                    }
                     _ => {}
                 }
             })
             .build_with_trigger();
         ctx.motion_manager.pause_animation(id);
-        Rc::new(Self { frame, driver })
+        Rc::new(Self {
+            frame,
+            driver,
+            exit,
+        })
     }
 
     pub fn frame(&self) -> StateCell<Frame> {
@@ -126,24 +142,32 @@ impl PopupMotion {
         bindings: &Bindings,
         open: &StateCell<bool>,
         policy: &StateCell<MotionPolicy>,
+        exit: &StateCell<PopupExit>,
     ) {
-        let (open, policy) = (open.clone(), policy.clone());
-        let requested = bindings.cell([open.dependency(), policy.dependency()], move || {
-            (open.get_val(), policy.get_val())
-        });
+        let (open, policy, exit) = (open.clone(), policy.clone(), exit.clone());
+        let requested = bindings.cell(
+            [open.dependency(), policy.dependency(), exit.dependency()],
+            move || (open.get_val(), policy.get_val(), exit.get_val()),
+        );
         let playback = self.clone();
-        bindings.watch(requested.as_state(), move |(open, policy)| {
-            playback.sync(open, policy)
+        bindings.watch(requested.as_state(), move |(open, policy, exit)| {
+            playback.sync(open, policy, exit);
         });
     }
 
-    fn sync(&self, open: bool, policy: MotionPolicy) {
+    fn sync(&self, open: bool, policy: MotionPolicy, exit: PopupExit) {
+        self.exit.set(exit);
         let current = self.frame.get_val();
-        if policy == MotionPolicy::Instant {
+        if policy == MotionPolicy::Instant
+            || !open
+                && (exit == PopupExit::Released
+                    || current.phase == Phase::Held && exit != PopupExit::Retain)
+        {
             if matches!(current.phase, Phase::Entering | Phase::Exiting) {
                 self.driver.cancel();
             }
-            self.frame.set_if_changed(settled(open));
+            self.frame
+                .set_if_changed(settled(open, exit, current.visible()));
             return;
         }
         let already_requested = matches!(current.phase, Phase::Entering | Phase::Open) == open;
@@ -177,7 +201,8 @@ impl PopupMotion {
                 opacity: from,
             });
         } else {
-            self.frame.set_if_changed(settled(open));
+            self.frame
+                .set_if_changed(settled(open, exit, current.visible()));
         }
     }
 }

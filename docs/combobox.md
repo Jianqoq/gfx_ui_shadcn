@@ -558,3 +558,24 @@ existing check for a newer focus owner still takes precedence.
 The native window replay holds the exit at 40 ms and sends Arrow Down through
 the current focus, without focusing the trigger. Its four states match the
 browser's editor text, focus, mount, expansion, and completion notifications.
+
+### Caller-managed unmount
+
+`ComboboxState::with_manual_unmount()` gives the caller control over when the
+ordinary popup is removed, matching Base UI's Root `actionsRef`. Closing still
+updates expansion and disables popup hit testing immediately. The exit retains
+the accepted filter and the portal editor keeps keyboard focus. At the end of
+motion, the held popup uses the source's underlying opaque paint and remains
+mounted. Reopening reuses that popup and follows the usual editor-specific
+query rules.
+
+`ComboboxContext::unmount()` releases a closed popup, including during motion.
+It reports close completion before resetting the filter. A call while already
+closed still reports completion. A call while logically open resets the filter
+and active option while keeping the open state and popup identity. The deferred
+focus return respects the current focus owner when the portal is released.
+
+Previously, motion completion always owned close cleanup and removal. The two
+lifetimes now share one Motion binding and differ only in what releases the
+popup. The browser fixture covers 18 states for external and portal editors.
+The native window replay checks the nine portal states with real keyboard focus.

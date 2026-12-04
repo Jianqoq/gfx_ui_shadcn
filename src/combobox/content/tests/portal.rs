@@ -5,11 +5,11 @@ use crate::combobox::{
 };
 
 #[component(hierarchy:root {combo trigger})]
-struct PortalHost {
+pub(super) struct PortalHost {
     #[child]
     root: Rect,
     #[child]
-    combo: Combobox,
+    pub(super) combo: Combobox,
     #[child]
     trigger: ComboboxTrigger,
 }
@@ -22,6 +22,99 @@ struct PortalBody {
     editor: ComboboxInput,
     #[child]
     list: ComboboxList,
+}
+
+pub(super) fn build_portal(
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    state: &ComboboxState<String>,
+    events: ComboboxEvents<String>,
+    show_trigger: bool,
+    explicit: bool,
+) -> (Box<PortalHost>, Rc<RefCell<Option<PopupProbe>>>) {
+    ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+    theme.provide_window_text_style(ctx).unwrap();
+    let mut host = PortalHost::build(ctx).unwrap();
+    host.root.width(px(VIEWPORT.0)).height(px(VIEWPORT.1));
+    let rows = ["Apple", "Banana", "Cherry"];
+    let items = State::new(rows.map(str::to_owned).into());
+    host.combo
+        .configure(ctx, state, events, Some(&items), Some("en-US"))
+        .unwrap();
+    let combo = host.combo.context();
+    host.trigger
+        .configure(
+            ctx,
+            theme,
+            &combo,
+            ComboboxTriggerProps {
+                accessible_name: Some("Fruit"),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    let trigger = host.trigger.root_mut();
+    trigger
+        .position(absolute())
+        .inset_left(px(390.))
+        .inset_top(px(280.))
+        .width(px(57.))
+        .height(px(36.));
+    let anchor = explicit.then(|| {
+        let anchor = use_combobox_anchor();
+        anchor.bind(ctx, trigger).unwrap();
+        anchor
+    });
+    let created = Rc::new(RefCell::new(None));
+    let report = created.clone();
+    let body_theme = theme.clone();
+    host.combo
+        .set_content::<PortalBody, _>(
+            ctx,
+            theme,
+            ComboboxContentProps {
+                anchor,
+                ..Default::default()
+            },
+            move |popup, ctx, combo| {
+                report.replace(Some(PopupProbe {
+                    id: popup.popup_id(),
+                    placement: popup.placement(),
+                    frame: popup.motion.frame(),
+                }));
+                let body = popup.body_mut();
+                body.root.flex_direction(flex_column());
+                body.editor.configure(
+                    ctx,
+                    &body_theme,
+                    combo,
+                    ComboboxInputProps {
+                        show_trigger,
+                        ..Default::default()
+                    },
+                )?;
+                body.list.configure(ctx, &body_theme, combo)?;
+                for label in rows {
+                    let theme = body_theme.clone();
+                    let combo = combo.clone();
+                    body.list
+                        .body_mut()
+                        .handle()
+                        .push_with::<ComboboxItem, _>(move |item, ctx| {
+                            item.configure(
+                                ctx,
+                                &theme,
+                                &combo,
+                                ComboboxItemProps::new(label.into(), label),
+                            )
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                Ok(())
+            },
+        )
+        .unwrap();
+    (host, created)
 }
 
 #[test]
@@ -44,103 +137,24 @@ fn portal_reopening_preserves_the_external_anchor_and_completes_again() {
             .unwrap();
         with_build_context(|ctx| {
             let theme = Theme::default();
-            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
-            theme.provide_window_text_style(ctx).unwrap();
-            let mut host = PortalHost::build(ctx).unwrap();
-            host.root.width(px(VIEWPORT.0)).height(px(VIEWPORT.1));
-            let rows = ["Apple", "Banana", "Cherry"];
-            let items = State::new(rows.map(str::to_owned).into());
             let state = ComboboxState::multiple_values(vec![]);
             let completed = Rc::new(RefCell::new(Vec::new()));
             let report = completed.clone();
-            host.combo
-                .configure(
-                    ctx,
-                    &state,
-                    ComboboxEvents {
-                        on_open_change_complete: Some(Rc::new(move |open| {
-                            report.borrow_mut().push(open);
-                            Ok(())
-                        })),
-                        ..Default::default()
-                    },
-                    Some(&items),
-                    Some("en-US"),
-                )
-                .unwrap();
-            let combo = host.combo.context();
-            host.trigger
-                .configure(
-                    ctx,
-                    &theme,
-                    &combo,
-                    ComboboxTriggerProps {
-                        accessible_name: Some("Fruit"),
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            let trigger = host.trigger.root_mut();
-            trigger
-                .position(absolute())
-                .inset_left(px(390.))
-                .inset_top(px(280.))
-                .width(px(57.))
-                .height(px(36.));
-            let anchor = explicit.then(|| {
-                let anchor = use_combobox_anchor();
-                anchor.bind(ctx, trigger).unwrap();
-                anchor
-            });
-            let created = Rc::new(RefCell::new(None));
-            let report = created.clone();
-            let body_theme = theme.clone();
-            host.combo
-                .set_content::<PortalBody, _>(
-                    ctx,
-                    &theme,
-                    ComboboxContentProps {
-                        anchor,
-                        ..Default::default()
-                    },
-                    move |popup, ctx, combo| {
-                        report.replace(Some(PopupProbe {
-                            id: popup.popup_id(),
-                            placement: popup.placement(),
-                            frame: popup.motion.frame(),
-                        }));
-                        let body = popup.body_mut();
-                        body.root.flex_direction(flex_column());
-                        body.editor.configure(
-                            ctx,
-                            &body_theme,
-                            combo,
-                            ComboboxInputProps {
-                                show_trigger,
-                                ..Default::default()
-                            },
-                        )?;
-                        body.list.configure(ctx, &body_theme, combo)?;
-                        for label in rows {
-                            let theme = body_theme.clone();
-                            let combo = combo.clone();
-                            body.list
-                                .body_mut()
-                                .handle()
-                                .push_with::<ComboboxItem, _>(move |item, ctx| {
-                                    item.configure(
-                                        ctx,
-                                        &theme,
-                                        &combo,
-                                        ComboboxItemProps::new(label.into(), label),
-                                    )
-                                })
-                                .map_err(anyhow::Error::from)?;
-                        }
+            let (mut host, created) = build_portal(
+                ctx,
+                &theme,
+                &state,
+                ComboboxEvents {
+                    on_open_change_complete: Some(Rc::new(move |open| {
+                        report.borrow_mut().push(open);
                         Ok(())
-                    },
-                )
-                .unwrap();
+                    })),
+                    ..Default::default()
+                },
+                show_trigger,
+                explicit,
+            );
+            let combo = host.combo.context();
             combo.open().unwrap();
             idle(host.as_mut(), ctx, VIEWPORT).unwrap();
             let popup = created.borrow().clone().unwrap();

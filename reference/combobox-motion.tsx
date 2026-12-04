@@ -18,9 +18,11 @@ function Scene() {
   const [open, setOpen] = React.useState(false)
   const completions = React.useRef<boolean[]>([])
   const trigger = React.useRef<HTMLButtonElement>(null)
+  const actions = React.useRef<{ unmount: () => void }>(null)
   React.useLayoutEffect(() => {
     Object.assign(window, {
       setComboboxMotionOpen: setOpen,
+      unmountComboboxMotion: () => actions.current?.unmount(),
       comboboxMotionCompletions: completions.current,
     })
   }, [])
@@ -31,6 +33,7 @@ function Scene() {
         multiple={multiple}
         open={open}
         onOpenChange={setOpen}
+        actionsRef={query.has("manual") ? actions : undefined}
         onOpenChangeComplete={value => { completions.current.push(value) }}
       >
         {portal ? <ComboboxTrigger data-testid="trigger" ref={trigger}>Fruit</ComboboxTrigger> : editor}

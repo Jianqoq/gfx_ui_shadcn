@@ -398,11 +398,38 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         Ok(())
     }
 
-    pub fn complete_close(&self) -> anyhow::Result<()> {
-        let c = self.config()?;
-        if c.state.open.get_val() {
-            return Ok(());
+    pub fn unmount_popup(&self) -> anyhow::Result<()> {
+        let config = self.config()?;
+        let open = config.state.open.get_val();
+        let token = self.begin();
+        if !open {
+            self.0.view.exit.set_if_changed(PopupExit::Released);
+            self.invalidate();
         }
+        // Base's explicit action reports close completion before it resets the
+        // search, including for an already closed or still logically open Root.
+        if let Some(callback) = config.events.on_open_change_complete {
+            callback(false)?;
+        }
+        if self.current(token) && config.state.open.get_val() == open {
+            self.restore_closed_query(&config.state, token)?;
+        }
+        Ok(())
+    }
+
+    pub fn complete_close(&self) -> anyhow::Result<()> {
+        let state = self.config()?.state;
+        if !state.open.get_val() {
+            self.restore_closed_query(&state, self.begin())?;
+        }
+        Ok(())
+    }
+
+    fn restore_closed_query(
+        &self,
+        state: &ComboboxState<T>,
+        token: (u64, u64),
+    ) -> anyhow::Result<()> {
         let was_filtering = self.0.query_changed_after_open.replace(false);
         let held_exit_query = self.0.close_query.get_ref().is_some();
         if held_exit_query {
@@ -411,16 +438,19 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if was_filtering || held_exit_query {
             self.invalidate();
         }
-        let token = self.begin();
-        let text = if c.state.multiple() || self.0.input_inside_popup.get_val() {
+        self.set_active(None, ComboboxChangeReason::None, None)?;
+        if !self.current(token) {
+            return Ok(());
+        }
+        let text = if state.multiple() || self.0.input_inside_popup.get_val() {
             String::new()
         } else {
-            c.state.display_value()
+            state.display_value()
         };
         if !self.current(token) {
             return Ok(());
         }
-        if *c.state.input_value.get_ref() != text {
+        if *state.input_value.get_ref() != text {
             let reason = if text.is_empty() {
                 ComboboxChangeReason::InputClear
             } else {

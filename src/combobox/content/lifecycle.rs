@@ -1,5 +1,8 @@
 //! Portal Tab order follows the Trigger without reparenting layout or trapping focus.
-use super::{super::model::Model, animation::Phase};
+use super::{
+    super::model::{Model, PopupExit},
+    animation::Phase,
+};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
@@ -95,7 +98,9 @@ impl Lifecycle {
             self.completed_open = false;
             if phase == Phase::Hidden && self.had_open {
                 self.had_open = false;
-                model.finish_popup(false)?;
+                if model.0.view.exit.get_val() == PopupExit::Automatic {
+                    model.finish_popup(false)?;
+                }
             }
         }
         Ok(())

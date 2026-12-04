@@ -23,9 +23,18 @@ use std::{
     collections::HashMap,
     rc::{Rc, Weak},
 };
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub(super) enum PopupExit {
+    #[default]
+    Automatic,
+    Retain,
+    Released,
+}
+
 #[derive(Clone, Default)]
 pub(super) struct View {
     pub open: StateCell<bool>,
+    pub exit: StateCell<PopupExit>,
     pub disabled: StateCell<bool>,
     pub retired: StateCell<bool>,
     pub multiple: StateCell<bool>,
@@ -137,6 +146,14 @@ impl<T: Clone + PartialEq + 'static> ComboboxContext<T> {
         self.model()?
             .request_open(false, ComboboxChangeReason::None, None)
     }
+    /// Complete the close immediately, including during an exit animation.
+    ///
+    /// With manual unmount enabled, an ordinary exit retains the popup until
+    /// this action is called. An open popup keeps its logical open state.
+    pub fn unmount(&self) -> anyhow::Result<()> {
+        self.model()?.unmount_popup()
+    }
+
     pub fn filtered_items(&self) -> anyhow::Result<State<Vec<T>>> {
         Ok(self.model()?.0.filtered.clone())
     }
@@ -317,11 +334,21 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.bindings.on_retire(move || drop(observer));
         }
         macro_rules! watch {($($field:ident),*)=>{$(let c=self.context();self.0.bindings.watch(&state.$field,move|_|{if let Ok(m)=c.model(){m.invalidate();}});)*}}
+        let exit = if state.manual_unmount {
+            PopupExit::Retain
+        } else {
+            PopupExit::Automatic
+        };
+        if state.open.get_val() || self.0.view.exit.get_val() != PopupExit::Released {
+            self.0.view.exit.set_if_changed(exit);
+        }
         let c = self.context();
         self.0.bindings.watch(&state.open, move |open| {
             if let Ok(model) = c.model() {
                 // Observe authoritative close boundaries, including close/reopen before a frame.
-                if !open {
+                if open {
+                    model.0.view.exit.set_if_changed(exit);
+                } else {
                     model.0.pending_navigation.set(None);
                     model.0.pending_enter.set(None);
                     model.0.pending_reveal.set(None);
