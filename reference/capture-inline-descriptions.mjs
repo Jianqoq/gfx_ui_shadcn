@@ -3,9 +3,17 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {createServer} from "vite";
 import {chromium} from "playwright-core";
+import "./generate.mjs";
 const root=import.meta.dirname;
+const browserFixture=path.join(root,"../tests/fixtures/inline-descriptions-browser.json");
+const verify=process.argv.includes("--verify");
 const cases=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/inline-description-cases.json"),"utf8"));
-const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});
+const server=await createServer({
+ root,configFile:path.join(root,"vite.config.mjs"),
+ cacheDir:path.join(root,"../artifacts/.vite-inline-descriptions"),
+ optimizeDeps:{entries:["index.html"]},
+ server:{watch:null},
+});
 let browser;
 async function settle(page){await page.clock.runFor(200);await page.evaluate(()=>{for(const a of document.getAnimations())a.finish();});}
 async function read(page){return page.evaluate(()=>{
@@ -59,6 +67,14 @@ try {
   await record("selection");reports.push({style,mode,name:spec.name,phases});await page.close();
  }
  assert.deepEqual(errors,[]);
- await fs.writeFile(path.join(root,"../tests/fixtures/inline-descriptions-browser.json"),JSON.stringify(reports,null,2)+"\n");
+ if(verify){
+  const expected=JSON.parse(await fs.readFile(browserFixture,"utf8"));
+  assert.equal(reports.length,expected.length);
+  for(const [index,report] of reports.entries()){
+   assert.deepEqual(report,expected[index],report.style+"/"+report.mode+"/"+report.name);
+  }
+ }else{
+  await fs.writeFile(browserFixture,JSON.stringify(reports,null,2)+"\n");
+ }
  console.log(reports.length+" actual source inline-description scenes; "+reports.reduce((n,r)=>n+r.phases.length,0)+" states");
 } finally{await browser?.close();await server.close();}

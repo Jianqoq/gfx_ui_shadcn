@@ -22,6 +22,9 @@ impl Fallback for WindowsFallback {
                 }
             }
             FontScript::Han => han_families(locale),
+            // Chromium's Windows sans-serif fallback uses Arial for Hebrew across
+            // the tested Hebrew, Yiddish and English document languages.
+            FontScript::Hebrew => &["Arial"],
             _ => &[],
         }
     }

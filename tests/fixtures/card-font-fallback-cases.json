@@ -30,6 +30,12 @@
     "text": "إعدادات الحساب"
   },
   {
+    "id": "hebrew",
+    "lang": "he",
+    "direction": "rtl",
+    "text": "פרטי החשבון 2026"
+  },
+  {
     "id": "devanagari",
     "lang": "hi",
     "direction": "ltr",

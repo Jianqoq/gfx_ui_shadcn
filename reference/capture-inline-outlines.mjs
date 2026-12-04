@@ -1,13 +1,23 @@
 // Outline-only captures retain the official component, metrics, clip and native UA focus style.
+import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
 import {createServer} from "vite";
 import {chromium} from "playwright-core";
+import "./generate.mjs";
 const root=import.meta.dirname;
+const browserFixture=path.join(root,"../tests/fixtures/inline-outlines-browser.json");
+const verify=process.argv.includes("--verify");
 const bytes=await fs.readFile(path.join(root,"../tests/fixtures/inline-description-cases.json"));
 const cases=JSON.parse(bytes).filter(c=>c.runs.some(r=>r.link));
-const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
+const server=await createServer({
+ root,configFile:path.join(root,"vite.config.mjs"),
+ cacheDir:path.join(root,"../artifacts/.vite-inline-outlines"),
+ optimizeDeps:{entries:["index.html"]},
+ server:{watch:null},
+});
+let browser;
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const reports=[];
@@ -38,7 +48,18 @@ try{
   reports.push({name:spec.name,style,mode,scale,viewport,phases});await page.close();
  }
  const report={paint_isolation:"Transparent glyphs, text fill and decorations; original metrics, clip and UA outline retained",browser:browser.version(),case_sha256:createHash('sha256').update(bytes).digest('hex'),reports};
- await fs.writeFile(path.join(root,"../tests/fixtures/inline-outlines-browser.json"),JSON.stringify(report,null,2)+"\n");
+ if(verify){
+  const pinned=JSON.parse(await fs.readFile(browserFixture,"utf8"));
+  assert.equal(report.case_sha256,pinned.case_sha256);
+  assert.equal(reports.length,pinned.reports.length);
+  for(const [index,scene] of reports.entries()){
+   assert.deepEqual(scene,pinned.reports[index],scene.style+"/"+scene.mode+"/"+scene.name+"/"+scene.viewport+"/"+scene.scale);
+  }
+  console.log("Verified frozen "+pinned.browser+" measurements with Chromium "+report.browser);
+ }else{
+  await fs.writeFile(browserFixture,JSON.stringify(report,null,2)+"\n");
+ }
+ await fs.writeFile(path.join(root,"../artifacts/browser-inline-outlines.json"),JSON.stringify(report,null,2)+"\n");
  console.log(`${reports.length} actual browser outline scenes / ${reports.reduce((n,r)=>n+r.phases.length,0)} states`);
  console.log(JSON.stringify(reports.filter(r=>r.scale===1&&r.style==='nova'&&r.name==='wrapped-link'&&r.viewport==='expanded').map(r=>({mode:r.mode,outline:r.phases[1].state.outline}))));
 }finally{await browser?.close();await server.close()}

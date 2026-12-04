@@ -58,8 +58,9 @@ description, matching Chromium. The system-default control selects
 The normal Windows shadcn theme now passes the reference `Inter, sans-serif`
 script preferences to the renderer. The renderer keeps Inter for covered
 graphemes. For missing Arabic or Han graphemes, the owning window's document
-language determines the order of applicable installed families. A missing
-family or unsupported cluster falls through to the ordinary shaping path.
+language determines the order of applicable installed families. Hebrew requests
+prefer Arial in the tested Windows inventory. A missing family or unsupported
+cluster falls through to the ordinary shaping path.
 Cosmic Text and Taffy stay on their original official revisions.
 
 The same-font comparisons use unmodified Chromium optical sizing with the
@@ -81,10 +82,18 @@ Arial and Noto Sans SC. Native glyph records confirm weights of 400 and
 includes Thin. The visible source text and glyph ranges remain the same
 during measurement, painting and editing.
 
-This policy covers the tested Windows Arabic and Han cases. Other
-scripts continue through the renderer's ordinary font matching path.
-Window language is an initialization setting. Subtree language,
-broader font inventories and per-pixel raster parity remain under review.
+The expanded matrix adds Hebrew and Inter digits under both Hebrew and
+platform-default English. Native and Chromium use ArialMT for Hebrew in all
+eight title/description comparisons per language group. Inter supplies the
+digits and spaces. Both language groups agree on 72 family sets and text boxes.
+Across 73 actual native windows there are no missing glyphs, the largest
+advance difference is 0.0224 logical px, and the largest ink-width difference
+is one physical pixel. This policy also drives the
+[RTL ItemDescription link](prose.md#evidence-and-remaining-fidelity).
+
+Other scripts use the renderer's ordinary font matching path. Window language is an
+initialization setting. Subtree language, broader font inventories and per-pixel
+raster parity remain under review.
 
 ## Optical font and window-language baseline
 

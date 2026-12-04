@@ -405,7 +405,7 @@ component to verified parity.
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 15 | 63 |
-| item | in_progress | src/item.rs | 19 | 15 |
+| item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | in_progress | src/label.rs | 16 | 276 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
@@ -1271,11 +1271,12 @@ direct-child link styling. All 64 initial paragraph boxes and anchor font-conten
 match the browser; 24 additional measured font cases cover size/weight/nested-font boundaries.
 Arbitrary separate children do not yet merge into that inline flow.
 Focus scrolling in the explicit description/paragraph composition matches 40 real native Tab
-states and retains shaped runs through zoom/rotation and viewport resize. RTL link width,
-general ancestor scroll chains and unrestricted host/slot composition remain open. Explicit inline
-focus paint now follows the rounded union of expanded fragments, with 252 actual outline-only
-native/browser scenes / 612 states; inherited clipping stays authoritative. Small pixel-fitting,
-fractional clip-edge, RTL and full raster/monitor-DPI differences remain documented. A further
+states and retains shaped runs through zoom/rotation and viewport resize. The Windows Hebrew
+fallback aligns 40 initial and 72 focused anchor boxes with Chromium within 0.03px.
+General ancestor scroll chains and unrestricted host/slot composition remain open. Explicit inline
+focus paint now follows the rounded union of expanded fragments. All 252 outline-only
+native/browser scenes and 612 states pass the strict font-box and interior contour checks.
+Fractional clip edges and full raster and physical monitor-DPI fidelity remain under review. A further
 148 actual native/browser input cases separate focus ownership, reveal and ring presence across
 hidden/visible programmatic focus, Tab and physical pointer actions. Item stays in progress. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See

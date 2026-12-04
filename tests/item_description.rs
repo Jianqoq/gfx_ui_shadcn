@@ -96,3 +96,62 @@ fn description_preserves_the_source_paragraph_role() {
         );
     });
 }
+
+#[cfg(windows)]
+#[path = "../examples/support/item_inline_fixture.rs"]
+mod inline_fixture;
+
+#[cfg(windows)]
+#[test]
+fn rtl_item_link_uses_browser_fallback_advance_and_preserves_its_source() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{semantics::SemanticRole, testing::settled_semantic_snapshot},
+        style::Style,
+        theme::{FONT_INTER, Mode},
+    };
+
+    let browser: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/inline-descriptions-browser.json")).unwrap();
+    for (style_name, style) in [("nova", Style::Nova), ("vega", Style::Vega)] {
+        for (mode_name, mode) in [("light", Mode::Light), ("dark", Mode::Dark)] {
+            let case = browser
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|case| {
+                    case["name"] == "rtl"
+                        && case["style"] == style_name
+                        && case["mode"] == mode_name
+                })
+                .unwrap();
+            let expected = &case["phases"][0]["state"]["links"][0];
+            with_build_context(|ctx| {
+                ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+                let mut page = inline_fixture::Page::build(ctx).unwrap();
+                inline_fixture::configure_case(&mut page, ctx, &Theme::new(mode, style), "rtl")
+                    .unwrap();
+                let snapshot = settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
+
+                let link = snapshot
+                    .nodes
+                    .iter()
+                    .find(|node| node.role == SemanticRole::Link)
+                    .unwrap();
+                assert_eq!(link.name.as_deref(), expected["text"].as_str());
+                assert_eq!(link.url.as_deref(), Some("#notes"));
+                for (edge, actual) in [
+                    ("x", link.bounds.x),
+                    ("y", link.bounds.y),
+                    ("width", link.bounds.width),
+                    ("height", link.bounds.height),
+                ] {
+                    let expected = expected["box"][edge].as_f64().unwrap();
+                    assert!(
+                        (f64::from(actual) - expected).abs() < 0.03,
+                        "{style_name}/{mode_name} {edge}: native {actual}, Chromium {expected}",
+                    );
+                }
+            });
+        }
+    }
+}

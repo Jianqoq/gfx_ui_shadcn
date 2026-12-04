@@ -96,7 +96,7 @@ complete source copy and the original soft-wrap cutoff. Existing default/xs tran
 content remain covered separately.
 
 ```shell
-node reference/capture-inline-descriptions.mjs
+node reference/capture-inline-descriptions.mjs --verify
 cargo test --release --features dx12 --test item_description --test item_rich_description
 cargo build --release --features dx12 --example item_rich_text
 ```
@@ -177,15 +177,16 @@ Matching other rectangles must not be described as full visual parity.
   the current retained-source global budget does not merge arbitrary native child widgets.
 - Description's explicit InlineText composition now shares one glyph source and its direct-child
   underline/4px-offset/primary-hover recipe. Sixty-four real native paragraph captures match the
-  browser part boxes and verify Enter/Space activation. Actual font-fragment verticals now
-  match in every case, with a separate 24-measurement font regression. Forty actual native Tab
-  states also match browser focus scrolling, with shaped runs preserved.
+  browser part boxes and verify Enter/Space activation. Forty initial and 72 focused anchor
+  boxes agree on all four edges within 0.03px after applying the Windows Hebrew fallback policy.
+  Forty actual Tab states match browser focus scrolling, with shaped runs preserved.
   The bounding-box focus cue is now replaced by the expanded fragment-region contour, including
-  its outer white stroke, with 252 outline-only native/browser scenes and 612 states. Source
-  clipping stays in force; original and expanded viewports are compared separately.
+  its outer white stroke, with 252 outline-only native/browser scenes and 612 states. All
+  states pass the strict font-box and contour coverage gate. The comparison records clip-edge
+  pixels separately across original, expanded and fractional viewports.
   A separate 148-case actual input matrix now checks hidden/visible programmatic focus, Tab and
   physical pointer focus: ownership, reveal and ring presence are independent. Glyph allocations
-  remain retained. RTL link width, general ancestor scroll chains, broader restoration/prevent-scroll
+  remain retained. General ancestor scroll chains, broader restoration/prevent-scroll
   policies and full outline raster/monitor-DPI conformance
   still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive

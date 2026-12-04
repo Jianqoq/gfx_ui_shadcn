@@ -2262,6 +2262,7 @@
         "tools/compare_inline_outlines.py",
         "examples/support/item_inline_focus.rs",
         "tools/compare_inline_modality.py",
+        "tools/compare_item_inline.py",
         "tests/item_rich_description.rs"
       ],
       "visual_captures": [
@@ -2278,6 +2279,7 @@
         "docs/screenshots/native-items-long-description.png",
         "docs/screenshots/browser-items-long-description.png",
         "docs/screenshots/items-description-comparison.png",
+        "docs/screenshots/item-inline-links-comparison.png",
         "docs/screenshots/item-inline-focus-comparison.png",
         "docs/screenshots/item-inline-outline-comparison.png"
       ],

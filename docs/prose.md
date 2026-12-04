@@ -219,15 +219,25 @@ original glyph allocations and does not reshape or alter selection. The
 [CSS inline height rules](https://www.w3.org/TR/CSS22/visudet.html#inline-non-replaced) distinguish
 font content from line-box height; no fixed 2px offset or 4px height reduction is encoded.
 
-This is not complete browser inline parity. `compare_item_inline.py --strict-anchors` additionally
-requires every horizontal bound and currently fails the RTL Hebrew link: native width
-85.1416015625px versus browser 75.578125px. Chrome's platform-font query reports Arial for nine
-Hebrew glyphs and Inter for one space. The shared native fallback/cascade contract still needs
-verification; changing fragment height must not hide a glyph-width difference. The ordinary
-comparison retains those deltas while gating all paragraph boxes and anchor verticals.
-Selection across arbitrary native widget hosts and full text raster parity remain unverified.
-The explicit paragraph outline implementation and its remaining paint deltas are recorded below.
-Component status stays in_progress.
+The Windows theme now supplies Arial as the preferred fallback for Hebrew. The affected
+link originally measured 85.141602px natively and 75.578125px in Chromium. Chromium reports
+Arial for the Hebrew glyphs and Inter for the space. The same link now measures 75.571289px
+in each of four Nova/Vega light/dark native windows. The native regression exercises the real
+ItemDescription composition and checks the original link text, destination and bounds.
+The focus and reveal regressions also compare the revision and glyph allocations of the
+read-only prepared layout. Taking an editable buffer in those checks would retire the
+fallback projection before focus, inducing an extra reflow during the test.
+
+`node reference/capture-inline-descriptions.mjs --verify` reproduces the frozen 64 browser
+scenes and 228 states. Build the matching `item_inline_links` Release example. Capture each
+case with `SHADCN_CAPTURE=1` and the corresponding `SHADCN_INLINE`, `SHADCN_STYLE` and
+`SHADCN_MODE` values. `python tools/compare_item_inline.py --strict-anchors` checks all four
+edges of 40 initial and 72 focused link boxes. The maximum deviation is 0.029297px. The
+comparison writes the refreshed contact sheets into `artifacts`.
+
+The remaining work includes selection across arbitrary native hosts and per-pixel text and
+focus paint. See [Windows font policy](card-font-fallback.md) for the actual rendered faces
+and [the current focus comparison](screenshots/item-inline-focus-comparison.png).
 
 ### Revealing clipped native links
 
@@ -348,7 +358,7 @@ input. Native 1x/1.25x/2x are **authored content affines**, not a claim about ph
 changes or font-cache transitions. The ordinary 64-scene text matrix also remains required.
 
 ```shell
-node reference/capture-inline-outlines.mjs
+node reference/capture-inline-outlines.mjs --verify
 cargo build --release --locked --features dx12 --example item_inline_links
 # SHADCN_CAPTURE=1, SHADCN_INLINE=<link-case>, SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark
 # SHADCN_OUTLINE=source|expanded|fractional, SHADCN_OUTLINE_SCALE=1|1.25|2
@@ -356,14 +366,16 @@ python tools/compare_inline_outlines.py
 python tools/compare_inline_outlines.py --strict-geometry
 ```
 
-The comparison gates source identity, paragraph/font verticals, input completion and focus reveal.
-It reports both full-viewport and outline-ink RGB differences, contour coverage and clip-edge
-pixels. The strict gate additionally requires horizontal font bounds and contour coverage within
-one logical pixel rounded out to device pixels; it remains failing for the known RTL font-width difference. Small independent
-font-advance rounding can move an edge by one logical pixel; fractional clip-edge coverage and
-curve antialiasing also differ. These are retained evidence, not browser raster parity or complete
-Item acceptance. Standalone TextLink's earlier single-box focus skin is not changed by this
-explicit InlineText correction and remains subject to its own conformance review.
+Chromium 158.0.8127.108 reproduces the pinned Chromium 156.0.8078.80 measurements for all
+252 scenes and 612 states. The strict gate now passes every state, including horizontal bounds,
+focus reveal and contour coverage within one logical pixel rounded out to device pixels. The
+largest font-box deviation is 0.029297px. At 1.25x in the original viewport, the wrapped link
+has one 48px run on the outermost top clip edge in Chromium across all four profiles.
+The same run appears in a Chromium CSS scale(1.25) control at device scale 1. The comparison
+retains the clip-edge counts and the full RGB deltas.
+
+Per-pixel clip-edge and curve antialiasing, physical monitor-DPI changes and the standalone
+TextLink focus skin remain under review.
 
 The six permanent regressions cover stepped gaps, overlaps/duplicates/input order, holes,
 point contacts, empty/invalid/fractional/large geometry, atomic rejection and retained path reuse.

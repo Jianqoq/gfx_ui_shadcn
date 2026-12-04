@@ -6,6 +6,7 @@ use crate::{
     theme::FONT_INTER,
 };
 use gfx_ui::{
+    lib::cosmic_text::LayoutGlyph,
     macros::component,
     testing::{settled_semantic_snapshot, with_build_context},
     text::{TextSpanStyle, TextStyle, TextWeight, TextWrap},
@@ -88,6 +89,20 @@ fn configure(page: &mut Page, ctx: &mut BuildContext, spec: &Value) {
         )
         .unwrap();
 }
+// Inspect the prepared view directly. Mutable buffer access retires generated
+// fallback attributes, which would itself induce the reflow these tests guard against.
+fn prepared_glyphs(page: &Page) -> (u64, Vec<*const LayoutGlyph>) {
+    page.body
+        .text
+        .with_prepared_layout(|view| {
+            (
+                view.revision(),
+                view.runs().map(|run| run.glyphs.as_ptr()).collect(),
+            )
+        })
+        .unwrap()
+}
+
 #[test]
 fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
     let source: Value = serde_json::from_str(include_str!(
@@ -112,7 +127,7 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
         .as_array()
         .unwrap()
         .iter()
-        .filter(|r| r["scale"] == 1)
+        .filter(|r| r["scale"] == 1 && r["phases"].as_array().unwrap().len() > 1)
     {
         with_build_context(|ctx| {
             let spec = source
@@ -124,14 +139,7 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
             let mut page = Page::build(ctx).unwrap();
             configure(&mut page, ctx, spec);
             settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
-            let pointers: Vec<_> = page
-                .body
-                .text
-                .get_buffer()
-                .layout_runs()
-                .map(|r| r.glyphs.as_ptr())
-                .collect();
-            page.body.text.get_buffer_mut().set_redraw(false);
+            let prepared = prepared_glyphs(&page);
             for (index, phase) in case["phases"]
                 .as_array()
                 .unwrap()
@@ -150,16 +158,7 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
                         case["name"]
                     ));
                 }
-                assert_eq!(
-                    pointers,
-                    page.body
-                        .text
-                        .get_buffer()
-                        .layout_runs()
-                        .map(|r| r.glyphs.as_ptr())
-                        .collect::<Vec<_>>()
-                );
-                assert!(!page.body.text.get_buffer().redraw());
+                assert_eq!(prepared_glyphs(&page), prepared);
             }
         });
     }
@@ -199,27 +198,11 @@ fn a_larger_explicit_viewport_clears_old_scroll_without_reshaping() {
         focus(&page, 2);
         settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
         assert!(page.body.scroll.transform.get_val() != Affine::IDENTITY);
-        let pointers: Vec<_> = page
-            .body
-            .text
-            .get_buffer()
-            .layout_runs()
-            .map(|r| r.glyphs.as_ptr())
-            .collect();
-        page.body.text.get_buffer_mut().set_redraw(false);
+        let prepared = prepared_glyphs(&page);
         page.description.height(px(120.)).pad_bottom(px(10.));
         settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
         assert_eq!(page.body.scroll.transform.get_val(), Affine::IDENTITY);
-        assert_eq!(
-            pointers,
-            page.body
-                .text
-                .get_buffer()
-                .layout_runs()
-                .map(|r| r.glyphs.as_ptr())
-                .collect::<Vec<_>>()
-        );
-        assert!(!page.body.text.get_buffer().redraw());
+        assert_eq!(prepared_glyphs(&page), prepared);
     });
 }
 #[test]
@@ -280,14 +263,7 @@ fn programmatic_focus_without_a_keyboard_affordance_reveals_the_same_prepared_so
                 .unwrap();
             configure(&mut page, ctx, spec);
             settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
-            let pointers: Vec<_> = page
-                .body
-                .text
-                .get_buffer()
-                .layout_runs()
-                .map(|r| r.glyphs.as_ptr())
-                .collect();
-            page.body.text.get_buffer_mut().set_redraw(false);
+            let prepared = prepared_glyphs(&page);
             let index = observation["index"].as_u64().unwrap() as usize;
             let metadata = page.body.anchors[index].spec.as_ref().unwrap().metadata;
             page.body.owner.as_ref().unwrap().focused(
@@ -313,16 +289,7 @@ fn programmatic_focus_without_a_keyboard_affordance_reveals_the_same_prepared_so
                     .iter()
                     .all(|a| !a.control.state.get_val().focused)
             );
-            assert_eq!(
-                pointers,
-                page.body
-                    .text
-                    .get_buffer()
-                    .layout_runs()
-                    .map(|r| r.glyphs.as_ptr())
-                    .collect::<Vec<_>>()
-            );
-            assert!(!page.body.text.get_buffer().redraw());
+            assert_eq!(prepared_glyphs(&page), prepared);
         });
     }
 }
