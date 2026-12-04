@@ -30,6 +30,96 @@ fn success(output: Output) -> String {
     );
     String::from_utf8(output.stdout).unwrap()
 }
+fn build_and_run_consumer(root: &Path, package: &str) {
+    // A different target directory avoids recursively waiting on the parent Cargo test lock.
+    let target = env::var_os("CARGO_TARGET_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../target"))
+        .join("source-consumer-tests");
+    success(
+        Command::new(cargo())
+            .args([
+                "rustc",
+                "--release",
+                "--offline",
+                "-p",
+                package,
+                "--",
+                "-D",
+                "warnings",
+            ])
+            .env("CARGO_TARGET_DIR", &target)
+            .current_dir(root)
+            .output()
+            .unwrap(),
+    );
+    success(
+        Command::new(
+            target
+                .join("release")
+                .join(format!("{package}{}", env::consts::EXE_SUFFIX)),
+        )
+        .output()
+        .unwrap(),
+    );
+}
+
+#[test]
+fn cargo_command_installs_direction_without_any_component_consumers() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    let package = "direction-source-consumer";
+    fs::write(
+        root.join("Cargo.toml"),
+        "[workspace]\nresolver=\"3\"\n[package]\nname=\"direction-source-consumer\"\nversion=\"0.1.0\"\nedition=\"2024\"\n",
+    )
+    .unwrap();
+    fs::create_dir_all(root.join("src")).unwrap();
+    fs::write(
+        root.join("src/main.rs"),
+        r#"
+pub mod widgets;
+
+use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context, var::StateCell};
+use widgets::direction::{Direction, DirectionProvider, use_direction};
+
+fn main() {
+    with_build_context(|ctx| {
+        let mut provider = DirectionProvider::<DirectionProvider<Rect>>::build(ctx).unwrap();
+        let outer = StateCell::new(Direction::Rtl);
+        let inner = StateCell::new(Direction::Ltr);
+        let reading = use_direction(ctx, provider.as_ref()).unwrap();
+        provider.configure(ctx, Some(&outer)).unwrap();
+        assert_eq!(reading.source().get_val(), Direction::Ltr);
+        provider.root.configure(ctx, Some(&inner)).unwrap();
+        let generation = ctx.tree.structure_generation();
+        inner.set(Direction::Rtl);
+        assert_eq!(reading.source().get_val(), Direction::Rtl);
+        assert_eq!(provider.id(), provider.root.root.id());
+        assert_eq!(ctx.tree.structure_generation(), generation);
+        provider.root.configure(ctx, None).unwrap();
+        assert_eq!(reading.source().get_val(), Direction::Ltr);
+    });
+}
+"#,
+    )
+    .unwrap();
+
+    success(installed(root, &["init", "--module", "widgets"]));
+    success(installed(root, &["add", "direction"]));
+    let namespace = fs::read_to_string(root.join("src/widgets/mod.rs")).unwrap();
+    assert!(namespace.contains("pub mod direction;"));
+    for consumer in ["radio_group", "slider", "toggle_group"] {
+        assert!(
+            !root
+                .join("src/widgets")
+                .join(format!("{consumer}.rs"))
+                .exists()
+        );
+    }
+    build_and_run_consumer(root, package);
+}
+
 #[test]
 fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles_and_runs() {
     let temp = tempfile::tempdir().unwrap();
@@ -640,37 +730,7 @@ fn main() {
     assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");
 }
 "#).unwrap();
-    // A different target directory avoids recursively waiting on the parent Cargo test lock.
-    let target = env::var_os("CARGO_TARGET_DIR")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../target"))
-        .join("source-consumer-tests");
-    success(
-        Command::new(cargo())
-            .args([
-                "rustc",
-                "--release",
-                "--offline",
-                "-p",
-                "app",
-                "--",
-                "-D",
-                "warnings",
-            ])
-            .env("CARGO_TARGET_DIR", &target)
-            .current_dir(root)
-            .output()
-            .unwrap(),
-    );
-    success(
-        Command::new(
-            target
-                .join("release")
-                .join(format!("app{}", env::consts::EXE_SUFFIX)),
-        )
-        .output()
-        .unwrap(),
-    );
+    build_and_run_consumer(root, "app");
     let path = app.join("src/widgets/button.rs");
     fs::write(&path, "// owned and changed by the application\n").unwrap();
     let before = fs::read(app.join("Cargo.toml")).unwrap();

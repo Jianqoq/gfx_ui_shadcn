@@ -86,13 +86,9 @@ cargo run --release --features dx12 --example directions
 python tools/compare_directions.py
 ```
 
-The entry remains `in_progress`. The multi-root fragment capability is now implemented;
-source-specific integration into other pending component families is still separate work.
-Accordion's Root dir and owned descendant layout integration are now implemented; see
-[Accordion direction](accordion.md#direction-and-native-retirement). The earlier horizontal-focus
-note was incorrect: pinned Base UI 1.6.0 deliberately has no Accordion roving/arrow navigation,
-even with horizontal orientation. Ordinary Tab order is the faithful behavior.
-This checkpoint does not verify those pending families, the full registry, or the App migration.
+Accordion's Root dir and owned descendant layout integration use this context; see
+[Accordion direction](accordion.md#direction-and-native-retirement). Pinned Base UI 1.6.0
+uses ordinary Tab order even with horizontal orientation.
 
 
 Direction's logical-context implementation now lives in the internal typed scoped module, also
@@ -186,8 +182,8 @@ inputs, the actual executable, captures and validation log hashes:
 
 No SDK/dependency change or App version-lock update is required by this feature. The candidate
 continues pinning renderer ae3bc25dac9462182c1ce4f672f3e9c0a9a7f55f; adoption remains HOLD.
-The existing optical-size/text-fidelity gate stays open. The full inventory remains at five
-fully verified entries; Direction stays in_progress while pending consumer integration remains.
+At that checkpoint, the inventory had five fully verified entries. Typography and the
+component-specific integration gates were still open.
 
 ## Navigation Menu consumer
 
@@ -197,3 +193,21 @@ so it subscribes to its authored item's live direction. This inherited default i
 lower priority than explicit aliases and DirectionScope roots at the panel, with
 ordinary nearest-scope behavior for descendants. The provider and its subscription
 retire with the panel. See [the keyboard checks](navigation-menu.md#nested-direction-providers).
+
+## Verified public Direction exports
+
+Both pinned shadcn exports are verified. The provider supplies only context, and the reading
+resolves the nearest value or LTR. Live replacement preserves the existing root and children.
+The programmatic update, reentrant retirement and reparenting regressions exercise the same
+registry used by the real windows. An independent Cargo consumer installs only the Direction
+component, compiles the copied sources with warnings denied, and exercises same-root nesting,
+the default reset and live source changes without mounting dependent controls.
+
+Fresh Chromium and native DX12 runs cover single-root and fragment scopes in all four
+Nova/Vega Light/Dark combinations. The two scenes match 240 boxes with a maximum
+difference of 0.00292969 logical pixels and 32 keyboard transitions and selection outcomes.
+Manual comparison checked the context values, unchanged control placement and live portal
+label in the rendered windows. The grayscale/native and browser text rendering differences
+stay tracked under the components that own those glyphs. The provider adds no paint of its own.
+
+Dependency versions and App acceptance stay on their existing revisions.

@@ -396,7 +396,7 @@ component to verified parity.
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 11 | 21 |
-| direction | in_progress | src/direction.rs | 4 | 48 |
+| direction | verified | src/direction.rs | 5 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
@@ -1492,5 +1492,7 @@ tests. Original/fragment native and pinned browser scenes cover eight native win
 within 0.002930px and 32 keyboard/selection outcomes.
 [Direction](direction.md) records the interface, source/executable hashes and captures.
 
-Pending consumer integration, optical-size/text fidelity and App adoption remain open.
-The full goal remains all 64 pinned components and 387 exports; five entries are fully verified.
+The two public Direction exports now pass native acceptance, including a direct
+source install in an independent Cargo project. The registry has six verified entries
+out of 64. Consumer-specific paint and typography, App migration and legacy retirement
+remain open.

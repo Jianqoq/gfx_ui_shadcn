@@ -935,3 +935,12 @@ repeated HTML IDREF differences and does not close the complete Slider parity ga
 App-accepted invalid-cache correction with the newer alignment and Root metadata
 APIs. Original source defect captures and separate measured references remain
 independent; finite caches and controlled values retain their original contracts.
+
+
+## Direction scope for composed parts
+
+Base UI 1.6.0 resolves pointer direction at Slider Control and keyboard direction at each
+Thumb. The pinned shadcn wrapper creates those parts together under the same provider.
+The native Slider currently reads both directions from Control. Acceptance of custom
+part composition must cover a nested provider around an individual Thumb, keeping pointer
+mapping at Control and resolving keyboard direction at the Thumb's own scope.

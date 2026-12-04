@@ -1740,7 +1740,8 @@
         "tests/direction.rs",
         "src/toggle_group/model/tests.rs",
         "tests/direction_roots.rs",
-        "src/scoped/tests.rs"
+        "src/scoped/tests.rs",
+        "cli/tests/source_install.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-directions-nova-light-rtl.png",
@@ -1792,7 +1793,7 @@
         "docs/screenshots/native-directions-fragment-vega-dark-ltr.png",
         "docs/screenshots/native-directions-fragment-vega-dark.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
