@@ -100,3 +100,21 @@ browser oracle, its optical:auto behavior and comparison thresholds stay unchang
 The independently recorded Portal failure (Inter 18px/500: browser 123.328125px,
 native 125.4287109375px) therefore remains an explicit fidelity gap. See
 [Portal evidence](portal-text-inheritance.md); no registry acceptance status is promoted.
+
+## Card advance isolation — 2026-12-04
+
+On the 16px, weight-500 Card title, the advance of `Market is ` up to the Badge
+is 74.734375px in the native layout and 74.0625px in default Chromium. Explicitly
+setting Chromium to optical coordinate 16 reproduces its default advance, and
+coordinate 14 reproduces its optical-none result of 74.734375px. A temporary
+direct HarfRust measurement of the original bundled Inter font gives 74.734375px
+at the default optical coordinate 14 and 74.046875px at coordinate 16. Changing
+that coordinate accounts for the measured horizontal difference to within one
+Chromium layout unit (1/64px). This isolates shaping advance for this text;
+pixel output and automatic coordinate selection across fonts still need verification.
+
+The official main ref resolves to `b07cb90a872cb9fec7fea1c72d734f81907fe3ad`.
+Its font constructor selects only weight, and the cache key remains face ID plus
+weight. Issue 406 is open. [Official constructor](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/font/mod.rs) ·
+[Official cache](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/font/system.rs) ·
+[Upstream issue](https://github.com/pop-os/cosmic-text/issues/406).

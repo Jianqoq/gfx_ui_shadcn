@@ -13,6 +13,12 @@ const repo = path.join(root, "..")
 const artifacts = path.join(repo, "artifacts", "card-atomic-inline")
 const parts = ["card", "title", "description", "badge", "apply"]
 const widths = [260, 172, 122]
+// The reference keeps default Inter optical sizing. Fractional horizontal advance
+// is the only residual difference allowed by this geometry regression.
+const advanceDifference = {
+  badge: { x: 0.7, width: 1 / 64 },
+  apply: { x: 1 / 32, width: 1 / 64 },
+}
 const profiles = ["nova", "vega"].flatMap(style => [
   ...["light", "dark"].flatMap(mode =>
     ["ltr", "rtl"].map(direction => ({ style, mode, direction, links: false })),
@@ -110,7 +116,8 @@ async function compareNative(scenes) {
         const worst = roles.get(part)
         for (const axis of Object.keys(worst)) {
           const delta = Math.abs(native[index].measurements[part][axis] - browser.measurements[part][axis])
-          assert.ok(delta <= 1, `${name}/${browser.width} ${part}.${axis} differs by ${delta}px`)
+          const limit = advanceDifference[part]?.[axis] ?? 0
+          assert.ok(delta <= limit, `${name}/${browser.width} ${part}.${axis} differs by ${delta}px (limit ${limit}px)`)
           worst[axis] = Math.max(worst[axis], delta)
         }
       }

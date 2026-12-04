@@ -244,19 +244,22 @@ The native DX12 and pinned Chromium fixtures each exercise Nova/Vega, light/dark
 LTR/RTL, and two additional cases with links on both sides of the Button. Across
 Card widths of 260px, 172px and 122px, both surfaces preserve Button focus and
 identity, support Enter and pointer activation, and place the Button between the
-links in Tab order. The 30 states match all Card, Title and Description boxes.
-The largest Button position difference is 0.029px horizontally. The Badge differs
-by up to 0.672px horizontally and 1px vertically at the narrow Vega wrap. These
-measurements cover box geometry and the described interactions. Glyph raster
-equivalence and other inline hosts remain separate fidelity checks.
+links in Tab order. In all 30 states, the Card, Title and Description boxes
+match exactly. The Badge and Button also match the browser's vertical position
+and height. Their widths differ by at most 0.0078125px.
 
-The narrow Vega title leaves the Badge alone on a 24px row. Chromium keeps the
-title's 18px baseline offset on that row. The native row derives its ascent and
-descent from the Arial glyph that shaped the U+FFFC placeholder, moving the
-baseline to 17px. The native row with both Badge and Inter text retains 18px.
-A separate Chromium run with optical sizing disabled on the title brings the
-Badge's LTR horizontal position from 0.671875px of difference to an exact match.
-The main comparison keeps default Chromium optical sizing.
+The narrow Vega title leaves the Badge alone on a 24px row. Previously, the
+renderer used the Arial fallback metrics of the U+FFFC marker, moving that
+row's baseline to 17px. The shared text projection now uses the paragraph's
+resolved Inter metrics and keeps the 18px baseline used by Chromium. The
+browser comparator gates all vertical coordinates exactly and still checks
+focus, keyboard and pointer activation after wrapping.
+
+The largest remaining horizontal offsets are 0.671875px for the Badge and
+0.028321px for the Button. A separate Chromium run with optical sizing disabled
+on the title removes the observed LTR Badge offset. The main comparison keeps
+default Chromium optical sizing. [Optical-size fidelity](cosmic-text-optical-sizing.md)
+and other inline hosts remain separate verification work.
 
 Build with `cargo build --release --locked --features dx12 --example card_inline_widgets`.
 Run `node reference/capture-card-inline-widgets.mjs --capture-native` to reproduce

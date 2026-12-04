@@ -920,3 +920,26 @@ The candidate passed 1,541 Release tests in 160 suites with seven existing
 ignores, including a separate application built from CLI-installed component source.
 The reference integrity suite passed eight tests, and the actual DX12 and
 Chromium comparison matched the documented geometry over 30 retained states.
+
+
+## Card inline object baselines candidate — HOLD
+
+The Card branch updates the renderer to
+`4d795f268cae8fb0824cd9b1553782dbe7c7336e`, retaining the same official
+Cosmic Text, Taffy, Tileink and Motion revisions. Its paragraph strut
+also applies when an object occupies its own row. The renderer passed
+2,311 Release tests in 49 suites with four existing ignores, formatting
+and strict workspace/all-target Release Clippy. This includes the intrinsic
+measurement path and a failed-first 17px versus 18px baseline regression.
+
+The updated Card comparison matches all vertical bounds in 30 actual DX12
+and Chromium states, including the originally failing narrow Vega Badge.
+Its strict vertical gate fails on the previous pair and passes on this one.
+See [Card inline content](card.md#inline-content-and-literal-text) for the
+remaining fractional advance differences. The installed reference still
+passes all eight integrity tests. The App's Win32 minimize and restore pair
+remains its accepted configuration.
+
+The component workspace passed 1,541 Release tests in 160 suites with seven
+existing ignores, including compilation and execution in a separate application
+using CLI-installed sources. Formatting and strict all-target Release Clippy passed.
