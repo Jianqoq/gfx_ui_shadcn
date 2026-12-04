@@ -3,12 +3,14 @@ mod fixture;
 #[path = "support/frames.rs"]
 mod frames;
 use gfx_ui_shadcn::{
+    card::{Card, CardDescription, CardHeader, CardProps, CardSectionProps, CardTitle, InlineText},
     gfx_ui::{
-        build::Widget, elements::DynChildren, semantics::AutomationBounds,
+        build::Widget, elements::DynChildren, macros::component, semantics::AutomationBounds,
         testing::with_build_context,
     },
+    prose::{InlineContent, InlineLink, InlineNode, TextLinkEvents},
     style::Style,
-    theme::FONT_INTER,
+    theme::{FONT_INTER, Mode, Theme},
 };
 use serde_json::Value;
 fn assert_bounds(label: &str, actual: AutomationBounds, expected: &Value) {
@@ -76,6 +78,93 @@ fn independent_card_compositions_match_official_installed_layouts() {
                         );
                     }
                 }
+            });
+        }
+    }
+}
+
+#[component(hierarchy:card {header {title {heading} description {copy}}})]
+struct InlineCard {
+    #[child]
+    card: Card,
+    #[child]
+    header: CardHeader,
+    #[child]
+    title: CardTitle,
+    #[child]
+    description: CardDescription,
+    #[child]
+    heading: InlineText,
+    #[child]
+    copy: InlineText,
+}
+
+#[test]
+fn card_inline_segment_break_matches_explicitly_collapsed_link_geometry() {
+    for style in [Style::Nova, Style::Vega] {
+        for mode in [Mode::Light, Mode::Dark] {
+            with_build_context(|ctx| {
+                ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+                let theme = Theme::new(mode, style);
+                theme.provide_window_text_style(ctx).unwrap();
+                let mut card = InlineCard::build(ctx).unwrap();
+                card.card
+                    .configure(ctx, &theme, CardProps::default())
+                    .unwrap();
+                card.header
+                    .configure(ctx, &theme, CardSectionProps::default())
+                    .unwrap();
+                card.title.configure(ctx, &theme).unwrap();
+                card.description.configure(ctx, &theme).unwrap();
+
+                let mut capture = |label| {
+                    for (paragraph, location) in [
+                        (&mut card.heading, "#title"),
+                        (&mut card.copy, "#description"),
+                    ] {
+                        let content = InlineContent::new([
+                            InlineNode::text("A\u{200b}"),
+                            InlineNode::Link(InlineLink {
+                                id: location.to_owned(),
+                                href: Some(location.to_owned()),
+                                accessible_name: None,
+                                children: vec![InlineNode::Group(vec![InlineNode::text(label)])],
+                            }),
+                            InlineNode::text(" C"),
+                        ])
+                        .unwrap();
+                        paragraph
+                            .configure(
+                                ctx,
+                                &theme,
+                                None,
+                                content,
+                                TextLinkEvents::new(|_, _| Ok(())),
+                            )
+                            .unwrap();
+                    }
+                    let snapshot = frames::idle(card.as_mut(), ctx, (300., 150.)).unwrap();
+                    let rendered = snapshot
+                        .nodes
+                        .iter()
+                        .filter(|node| node.name.as_deref() == Some("A\u{200b}B C"))
+                        .count();
+                    assert_eq!(rendered, 2);
+                    ["#title", "#description"].map(|location| {
+                        let link = snapshot
+                            .nodes
+                            .iter()
+                            .find(|node| node.url.as_deref() == Some(location))
+                            .unwrap();
+                        assert_eq!(link.name.as_deref(), Some("B"));
+                        assert!(link.visible && link.focusable && link.invokable);
+                        assert!(link.bounds.width > 0.0);
+                        link.bounds
+                    })
+                };
+                let control = capture("B");
+                let actual = capture("\n\tB");
+                assert_eq!(actual, control);
             });
         }
     }

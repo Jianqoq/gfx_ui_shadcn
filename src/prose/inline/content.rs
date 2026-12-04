@@ -1,4 +1,5 @@
 //! One normalized paragraph, with explicit anchor keys and source cursor ranges.
+use crate::source_whitespace::{ZERO_WIDTH_SPACE, keep_collapsed_space};
 use gfx_ui::{
     elements::TextSelection,
     lib::cosmic_text::Cursor,
@@ -136,13 +137,21 @@ impl Default for InlineContent {
 #[derive(Default)]
 struct Compiler {
     spans: Vec<TextSpan>,
-    pending: Option<TextSpan>,
-    line_has_text: bool,
+    pending: Option<PendingSpace>,
+    previous: Option<char>,
     has_break: bool,
     ids: HashSet<String>,
     anchors: Vec<Anchor>,
     default_names: Vec<bool>,
+    scope_count: usize,
 }
+struct PendingSpace {
+    style: TextSpanStyle,
+    metadata: usize,
+    segment_break: bool,
+    scope: usize,
+}
+
 impl Compiler {
     fn append(&mut self, text: &str, style: &TextSpanStyle, metadata: usize) {
         if let Some(last) = self.spans.last_mut()
@@ -158,7 +167,16 @@ impl Compiler {
             });
         }
     }
-    fn node(&mut self, node: InlineNode, metadata: usize, depth: usize) -> anyhow::Result<()> {
+    fn children(&mut self, children: Vec<InlineNode>, metadata: usize) -> anyhow::Result<()> {
+        self.scope_count += 1;
+        let scope = self.scope_count;
+        for child in children {
+            self.node(child, metadata, scope)?;
+        }
+        Ok(())
+    }
+
+    fn node(&mut self, node: InlineNode, metadata: usize, scope: usize) -> anyhow::Result<()> {
         match node {
             InlineNode::Text { text, style } => {
                 // Validate authored metrics even if all text collapses away. Only construction
@@ -168,35 +186,52 @@ impl Compiler {
                     style: style.clone(),
                     metadata,
                 }])?;
+                if text.is_empty() {
+                    return Ok(());
+                }
+                let is_collapsible = |ch| matches!(ch, ' ' | '\t' | '\r' | '\n' | '\x0c');
+                if let Some(pending) = &self.pending {
+                    let erased_break =
+                        pending.segment_break && self.previous == Some(ZERO_WIDTH_SPACE);
+                    // A whitespace-only sibling cannot replace a preceding collapsible run.
+                    // After a removed newline, a later item with its own context starts a new run.
+                    if text.chars().all(is_collapsible) && (!erased_break || pending.scope == scope)
+                    {
+                        return Ok(());
+                    }
+                    if erased_break {
+                        self.pending = None;
+                    }
+                }
                 for ch in text.chars() {
-                    if matches!(ch, ' ' | '\t' | '\r' | '\n' | '\x0c') {
-                        if self.line_has_text && self.pending.is_none() {
-                            self.pending = Some(TextSpan {
-                                text: " ".to_owned(),
+                    if is_collapsible(ch) {
+                        if self.previous.is_some() {
+                            let pending = self.pending.get_or_insert_with(|| PendingSpace {
                                 style: style.clone(),
                                 metadata,
+                                segment_break: false,
+                                scope,
                             });
+                            pending.segment_break |= ch == '\n';
                         }
-                    } else {
-                        if let Some(pending) = self.pending.take() {
-                            self.append(&pending.text, &pending.style, pending.metadata);
-                        }
-                        self.append(ch.encode_utf8(&mut [0; 4]), &style, metadata);
-                        self.line_has_text = true;
+                        continue;
                     }
+                    if let Some(pending) = self.pending.take()
+                        && keep_collapsed_space(pending.segment_break, self.previous, ch)
+                    {
+                        self.append(" ", &pending.style, pending.metadata);
+                    }
+                    self.append(ch.encode_utf8(&mut [0; 4]), &style, metadata);
+                    self.previous = Some(ch);
                 }
             }
             InlineNode::Break => {
                 self.pending = None;
                 self.append("\n", &TextSpanStyle::default(), metadata);
-                self.line_has_text = false;
+                self.previous = None;
                 self.has_break = true;
             }
-            InlineNode::Group(nodes) => {
-                for child in nodes {
-                    self.node(child, metadata, depth + 1)?;
-                }
-            }
+            InlineNode::Group(nodes) => self.children(nodes, metadata)?,
             InlineNode::Link(link) => {
                 anyhow::ensure!(metadata == 0, "inline anchors cannot be nested");
                 anyhow::ensure!(
@@ -210,12 +245,10 @@ impl Compiler {
                     href: link.href,
                     name: link.accessible_name.unwrap_or_default(),
                     metadata: next,
-                    direct: depth == 0,
+                    direct: scope == 0,
                     range: TextSelection::default(),
                 });
-                for child in link.children {
-                    self.node(child, next, depth + 1)?;
-                }
+                self.children(link.children, next)?;
             }
         }
         Ok(())
@@ -256,6 +289,65 @@ mod tests {
                 .iter()
                 .any(|s| s.metadata == anchor.metadata)
         );
+    }
+    #[test]
+    fn zero_width_segment_breaks_do_not_add_visible_space_or_extend_anchor_ranges() {
+        let content = InlineContent::new([
+            InlineNode::text("A\u{200b}"),
+            link(
+                "docs",
+                vec![InlineNode::Group(vec![InlineNode::text("\n\tB")])],
+            ),
+            InlineNode::text(" C"),
+        ])
+        .unwrap();
+        assert_eq!(content.text(), "A\u{200b}B C");
+        assert_eq!(
+            content.anchors[0].range,
+            TextSelection::new(Some(Cursor::new(0, 4)), Some(Cursor::new(0, 5)))
+        );
+
+        let content = InlineContent::new([
+            InlineNode::text("A\t"),
+            InlineNode::Group(vec![InlineNode::text("\n \u{200b} B")]),
+        ])
+        .unwrap();
+        assert_eq!(content.text(), "A\u{200b} B");
+    }
+    #[test]
+    fn a_whitespace_only_leaf_preserves_the_pending_source_space() {
+        for (pieces, expected) in [
+            (&["A\u{200b} ", "\n", "B"][..], "A\u{200b} B"),
+            (&["A\u{200b}", "\n", " ", "B"][..], "A\u{200b}B"),
+            (&["A ", "\n", "\u{200b}B"][..], "A \u{200b}B"),
+            (&["A\n", " ", "\u{200b}B"][..], "A\u{200b}B"),
+            (&["A\u{200b}", "\rB"][..], "A\u{200b} B"),
+            (&["A\u{200b}", " \tB"][..], "A\u{200b} B"),
+        ] {
+            let content = InlineContent::new(pieces.iter().copied().map(InlineNode::text)).unwrap();
+            assert_eq!(content.text(), expected, "{pieces:?}");
+        }
+    }
+    #[test]
+    fn removing_a_segment_break_preserves_the_next_text_items_own_space() {
+        let content = InlineContent::new([
+            InlineNode::text("A\u{200b}\n"),
+            link("docs", vec![InlineNode::text(" B")]),
+        ])
+        .unwrap();
+        assert_eq!(content.text(), "A\u{200b} B");
+        assert_eq!(
+            content.anchors[0].range,
+            TextSelection::new(Some(Cursor::new(0, 4)), Some(Cursor::new(0, 6)))
+        );
+
+        let content = InlineContent::new([
+            InlineNode::text("A\u{200b}\n"),
+            InlineNode::Group(vec![InlineNode::text(" ")]),
+            InlineNode::text("B"),
+        ])
+        .unwrap();
+        assert_eq!(content.text(), "A\u{200b} B");
     }
     #[test]
     fn hard_breaks_drop_adjacent_collapsible_spaces_but_keep_empty_lines_and_terminal_struts() {

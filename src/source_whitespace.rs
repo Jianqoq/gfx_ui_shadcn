@@ -8,7 +8,6 @@ pub(crate) fn collapse_inline_literal(source: &str) -> String {
         return String::new();
     }
 
-    const ZERO_WIDTH_SPACE: char = '\u{200b}';
     let mut text = String::with_capacity(source.len());
     let mut previous = None;
     let mut pending_space = None;
@@ -23,15 +22,26 @@ pub(crate) fn collapse_inline_literal(source: &str) -> String {
 
         // A newline adjacent to a zero-width space vanishes after the surrounding
         // collapsible characters have been grouped. Other internal runs emit one space.
-        if pending_space.take().is_some_and(|has_segment_break| {
-            !has_segment_break || (previous != Some(ZERO_WIDTH_SPACE) && ch != ZERO_WIDTH_SPACE)
-        }) {
+        if pending_space
+            .take()
+            .is_some_and(|segment_break| keep_collapsed_space(segment_break, previous, ch))
+        {
             text.push(' ');
         }
         text.push(ch);
         previous = Some(ch);
     }
     text
+}
+
+pub(crate) const ZERO_WIDTH_SPACE: char = '\u{200b}';
+
+pub(crate) fn keep_collapsed_space(
+    segment_break: bool,
+    previous: Option<char>,
+    next: char,
+) -> bool {
+    !segment_break || (previous != Some(ZERO_WIDTH_SPACE) && next != ZERO_WIDTH_SPACE)
 }
 
 #[cfg(test)]

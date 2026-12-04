@@ -146,6 +146,34 @@ let receipt = inline.configure(
 )?;
 ```
 
+### Segment breaks across text leaves
+
+The inline compiler now keeps the previous character, the pending space's source
+style and anchor, and whether its run contains a segment break. A line feed next
+to U+200B can remove the pending space across a link or nested span boundary.
+Ordinary spaces still collapse to one. Chromium restores a preceding space when
+a wholly collapsible later text leaf contributes no layout item. Keep that
+space's original source metadata. After a removed segment break, a later text
+item or separate inline scope can introduce its own space. An explicit Break
+resets the pending run.
+
+Previously the compiler emitted a space at the next visible character for every
+pending run, without recording whether the source contained a segment break.
+This inserted a visible gap and extended an adjacent link's source range.
+The compiler now shares the segment-break decision with the literal TextNode
+and builds anchor ranges from the resulting text. The browser regression
+`node reference/check-card-inline-whitespace.mjs` checks rendered text,
+width and link bounds in both Card title and description, across Nova/Vega
+and light/dark. The native `cards` integration test uses the real components
+and compares the committed paragraph and link bounds with an explicit control.
+An exhaustive short-run differential used the public Rust InlineContent API
+against 9,216 rendered Chromium strings, including adjacent text nodes and
+independent span scopes. All outputs matched. The browser version was
+158.0.8127.108 and the capture SHA-256 was
+`5bf48a689516a1eda96df35f1ccbfa51e65cf67c01a6927beddfc755e848886b`.
+[CSS segment-break rules](https://www.w3.org/TR/css-text-3/#line-break-transform) ·
+[Chromium's whitespace processing](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/core/layout/inline/inline_items_builder.cc).
+
 ### Evidence and remaining fidelity
 
 `examples/item_inline_links.rs` exercises all 16 retained browser cases in Nova/Vega and

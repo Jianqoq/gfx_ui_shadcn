@@ -233,6 +233,18 @@ card.root.handle().push_with::<TextNode, _>(|text, _| {
 See [Prose](prose.md) for mixed runs and [the shared example](../examples/support/card_fixture.rs)
 for a Card with emphasis, a wrapping link and an image between literal text runs.
 
+The [segment-break comparison](prose.md#segment-breaks-across-text-leaves)
+covers source whitespace around inline links within title and description.
+A browser-only follow-up used installed Badge and Button children between text
+runs across 260px, 172px and 122px Card widths, in LTR and RTL. Both Nova and
+Vega kept the same focused Button through resizing and supported Enter and
+pointer activation. The Badge and Button stayed intact while surrounding text
+wrapped. The native inline formatter still needs an atomic inline layout
+participant for retained widget children to cover this composition. The pinned
+Cosmic Text ShapeLine API preserved an object's full measured width, ascent and
+descent at a single replacement cluster through LTR and RTL wrapping. That
+validates the text-layout input for a future native retained widget integration.
+
 ## Inline layout direction
 
 Apply `LayoutDirectionProvider<Card>` for a direction declaration on the Card itself.
