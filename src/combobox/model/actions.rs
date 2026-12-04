@@ -139,6 +139,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if !c.state.controlled_open && c.state.open.revision() == revision {
             c.state.open.set(next);
         }
+        if self.current(token) && c.state.open.get_val() == next {
+            self.record_focus_transition(&c.state, next, reason, source);
+        }
         if next {
             self.0.opening.set(true);
         } else {

@@ -1,7 +1,9 @@
 //! Native typed, editable Combobox primitives from the pinned Base registry.
 mod model;
+mod popup_focus;
 mod state;
 pub use model::ComboboxContext;
+pub use popup_focus::{ComboboxFocusInteraction, ComboboxFocusTarget, ComboboxPopupFocus};
 pub use state::{
     AutoHighlight, ComboboxChange, ComboboxChangeReason, ComboboxEquality, ComboboxEvents,
     ComboboxFilterFn, ComboboxHighlightDetails, ComboboxHighlightHandler, ComboboxSelection,

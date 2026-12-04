@@ -9,7 +9,7 @@ mod reconcile;
 use query::search_text;
 #[cfg(test)]
 mod tests;
-use super::state::*;
+use super::{popup_focus::ComboboxFocusInteraction, state::*};
 use crate::{bindings::Bindings, text_filter::StringFilter};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -95,6 +95,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub input_anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     pub input_visible: Cell<bool>,
     focus: RefCell<Option<focus::Intent>>,
+    focus_transition: Cell<Option<focus::Transition>>,
     pub materialize: Cell<bool>,
     pub fieldset: crate::fieldset::Reading,
     pub(super) form_owner: crate::form::ControlOwner,
@@ -203,6 +204,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             input_anchor: StateCell::new(None),
             input_visible: Cell::new(false),
             focus: RefCell::new(None),
+            focus_transition: Cell::new(None),
             materialize: Cell::new(false),
             fieldset: crate::fieldset::Reading::new(ctx, root)?,
             form_owner: crate::form::ControlOwner::new(ctx, root.id()),
@@ -294,6 +296,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.pending_autofill.take();
         self.0.pending_reveal.set(None);
         self.0.form_focus.set(None);
+        self.0.focus_transition.set(None);
         self.0.pending_editor.set(false);
         self.0.query_changed_after_open.set(false);
         self.0.close_query.set_if_changed(None);

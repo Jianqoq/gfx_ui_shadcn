@@ -8,6 +8,7 @@ const params = new URLSearchParams(location.search)
 const mode = params.get("focus") ?? "default"
 const explicitAnchor = React.createRef<HTMLButtonElement>()
 const alternate = React.createRef<HTMLButtonElement>()
+const editor = React.createRef<HTMLInputElement>()
 const returnTarget = React.createRef<HTMLButtonElement>()
 const actions = React.createRef<{ unmount: () => void }>()
 const items = ["Apple", "Banana", "Cherry"]
@@ -19,6 +20,7 @@ function focusPolicy(phase: "initial" | "final", ref: React.RefObject<HTMLButton
   if (mode === "auto") return true
   if (mode === "preserve") return false
   if (mode === "ref") return ref
+  if (mode === "ref-editor") return phase === "initial" ? editor : ref
   if (mode.startsWith("resolve")) {
     return (type: string) => {
       events.push([phase, type])
@@ -57,7 +59,7 @@ function Scene() {
           finalFocus={focusPolicy("final", returnTarget)}
         >
           <button ref={alternate} type="button" data-testid="alternate">Alternate</button>
-          <ComboboxInput showTrigger={false} data-testid="editor" aria-label="Fruit" />
+          <ComboboxInput ref={editor} showTrigger={false} data-testid="editor" aria-label="Fruit" />
           <ComboboxList>
             {(item: string) => <ComboboxItem key={item} value={item}>{item}</ComboboxItem>}
           </ComboboxList>

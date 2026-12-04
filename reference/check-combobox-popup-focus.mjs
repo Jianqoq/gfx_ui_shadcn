@@ -50,7 +50,7 @@ try {
   })
   const page = await browser.newPage({ viewport: { width: 960, height: 660 } })
   const cases = []
-  for (const mode of ["default", "auto", "preserve", "ref", "resolve", "resolve-default", "resolve-preserve"]) {
+  for (const mode of ["default", "auto", "preserve", "ref", "ref-editor", "resolve", "resolve-default", "resolve-preserve"]) {
     cases.push(await capture(page, mode, "keyboard", "escape"))
   }
   for (const mode of ["default", "auto", "ref", "resolve", "resolve-default", "resolve-preserve"]) {

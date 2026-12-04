@@ -1,7 +1,7 @@
 //! One retained portal surface: query edits change native rows, never recreate the popup owner.
 mod animation;
 mod lifecycle;
-use super::{ComboboxAnchor, ComboboxContext};
+use super::{ComboboxAnchor, ComboboxContext, ComboboxPopupFocus};
 pub use crate::anchored::{
     Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,
 };
@@ -240,6 +240,17 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     pub fn popup_id(&self) -> gfx_ui::ids::ElementId {
         self.inner.popup.id()
     }
+    /// Customize the focus target for popup entry and release.
+    ///
+    /// A caller-managed popup applies its final policy on explicit unmount.
+    pub fn set_popup_focus(
+        &mut self,
+        initial_focus: ComboboxPopupFocus,
+        final_focus: ComboboxPopupFocus,
+    ) {
+        self.lifecycle.set_focus(initial_focus, final_focus);
+    }
+
     pub fn placement(&self) -> StateCell<Option<Placement>> {
         self.layout.accepted.clone()
     }

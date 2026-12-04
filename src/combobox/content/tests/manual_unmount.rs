@@ -23,8 +23,15 @@ fn manual_unmount_tracks_the_browser_across_both_editor_locations() {
                 ..Default::default()
             };
             if portal {
-                let (mut host, popup) =
-                    super::portal::build_portal(ctx, &theme, &state, events, false, false);
+                let (mut host, popup) = super::portal::build_portal(
+                    ctx,
+                    &theme,
+                    &state,
+                    events,
+                    false,
+                    false,
+                    (ComboboxPopupFocus::Default, ComboboxPopupFocus::Default),
+                );
                 let combo = host.combo.context();
                 replay(ctx, host.as_mut(), &combo, &popup, &completed, frames, true);
             } else {

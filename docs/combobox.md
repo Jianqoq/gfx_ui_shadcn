@@ -579,3 +579,29 @@ Previously, motion completion always owned close cleanup and removal. The two
 lifetimes now share one Motion binding and differ only in what releases the
 popup. The browser fixture covers 18 states for external and portal editors.
 The native window replay checks the nine portal states with real keyboard focus.
+
+### Popup focus policy
+
+`ComboboxContent::set_popup_focus(initial, final)` accepts the ordinary component
+default, automatic entry or return, preserved focus, an element ID, or a resolver.
+Resolvers receive the opening or closing interaction from the committed state
+transition. A vetoed change has no focus callback. Arrow navigation into the popup
+and direct controlled updates can have no input type. Keyboard activation, Escape
+and mouse presses identify their corresponding interaction.
+
+The popup registers a native focus scope for configured policies. Requesting entry
+before editor layout could focus a neighboring button. Editor and explicit target
+requests now wait for native layout. Closing suspends the focus scope and
+retains the focused editor while it retires dismissal ownership. The popup
+lifetime owns the final resolver, so release calls it after close completion even
+if the host could not register a focus scope. A caller-managed popup applies its
+return policy on explicit unmount. Reopening before release starts a new entry
+and discards the prior return. A resolver that publishes a newer open state
+supersedes its older focus decision.
+
+Automatic return respects a focus owner already outside the popup. A fixed
+target or a resolver can explicitly redirect focus, including a resolver that
+selects the default target. The browser fixture with 15 scenarios checks these policies
+for Arrow Down, Enter, Escape and mouse presses. The native window replay uses
+the same target names and callback order, and a Release model regression
+covers veto, retained reentry and a later programmatic close.

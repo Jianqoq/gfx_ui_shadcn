@@ -31,6 +31,7 @@ pub(super) fn build_portal(
     events: ComboboxEvents<String>,
     show_trigger: bool,
     explicit: bool,
+    focus: (ComboboxPopupFocus, ComboboxPopupFocus),
 ) -> (Box<PortalHost>, Rc<RefCell<Option<PopupProbe>>>) {
     ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
     theme.provide_window_text_style(ctx).unwrap();
@@ -77,6 +78,7 @@ pub(super) fn build_portal(
                 ..Default::default()
             },
             move |popup, ctx, combo| {
+                popup.set_popup_focus(focus.0.clone(), focus.1.clone());
                 report.replace(Some(PopupProbe {
                     id: popup.popup_id(),
                     placement: popup.placement(),
@@ -153,6 +155,7 @@ fn portal_reopening_preserves_the_external_anchor_and_completes_again() {
                 },
                 show_trigger,
                 explicit,
+                (ComboboxPopupFocus::Default, ComboboxPopupFocus::Default),
             );
             let combo = host.combo.context();
             combo.open().unwrap();
@@ -238,4 +241,102 @@ fn portal_reopening_preserves_the_external_anchor_and_completes_again() {
             }
         });
     }
+}
+
+/// A vetoed request does not run focus callbacks. Reopening a held popup keeps
+/// its scope but starts a new entry, and a direct controlled close has no input source.
+#[test]
+fn popup_focus_resolves_committed_transitions_and_discards_an_interrupted_return() {
+    use crate::combobox::{ComboboxFocusInteraction, ComboboxFocusTarget};
+    use gfx_ui::interaction::component_event::ActivationSource;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let open = StateCell::new(false);
+        let state = ComboboxState::new(None)
+            .with_controlled_open(open.clone())
+            .with_manual_unmount();
+        let accept = Rc::new(std::cell::Cell::new(false));
+        let observations = Rc::new(RefCell::new(Vec::new()));
+        let policy = |opening| {
+            let observations = observations.clone();
+            ComboboxPopupFocus::Resolve(Rc::new(move |interaction| {
+                observations.borrow_mut().push((opening, interaction));
+                ComboboxFocusTarget::Preserve
+            }))
+        };
+        let (mut host, observed) = build_portal(
+            ctx,
+            &theme,
+            &state,
+            ComboboxEvents {
+                on_open_change: Some(Rc::new({
+                    let accept = accept.clone();
+                    let open = open.clone();
+                    move |change| {
+                        if accept.get() {
+                            open.set(*change.value);
+                        } else {
+                            change.cancel();
+                        }
+                        Ok(())
+                    }
+                })),
+                ..Default::default()
+            },
+            false,
+            false,
+            (policy(true), policy(false)),
+        );
+        let combo = host.combo.context();
+        let model = combo.model().unwrap();
+        let opening = || {
+            model.request_open(
+                true,
+                ComboboxChangeReason::TriggerPress,
+                Some(ActivationSource::Keyboard),
+            )
+        };
+        assert!(!opening().unwrap());
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        assert!(observations.borrow().is_empty());
+
+        accept.set(true);
+        assert!(opening().unwrap());
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        let first = observed.borrow().as_ref().unwrap().id;
+        model
+            .request_open(false, ComboboxChangeReason::EscapeKey, None)
+            .unwrap();
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        assert!(ctx.tree.has_node(first));
+        assert_eq!(
+            *observations.borrow(),
+            [(true, Some(ComboboxFocusInteraction::Keyboard))]
+        );
+
+        model
+            .request_open(
+                true,
+                ComboboxChangeReason::Keyboard,
+                Some(ActivationSource::Keyboard),
+            )
+            .unwrap();
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        assert_eq!(observed.borrow().as_ref().unwrap().id, first);
+        open.set(false);
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        combo.unmount().unwrap();
+        idle(host.as_mut(), ctx, VIEWPORT).unwrap();
+        assert!(!ctx.tree.has_node(first));
+        assert_eq!(
+            *observations.borrow(),
+            [
+                (true, Some(ComboboxFocusInteraction::Keyboard)),
+                (true, None),
+                (false, None),
+            ]
+        );
+    });
 }
