@@ -19,9 +19,10 @@ use gfx_ui_shadcn::{
 };
 
 #[component(hierarchy:root {
-    direct sibling_label sibling wrapped_label { wrapped { native_button_content } }
-    implicit_label { implicit inline_tail }
-    named_label { named } adjacent_label adjacent read_only disabled update
+    direct sibling_label sibling native_extra wrapped_label { wrapped { native_button_content } }
+    outer_fallback implicit_label { implicit inline_tail }
+    named_label { named } adjacent_early adjacent adjacent_label ordered_first ordered_second ordered
+    read_only disabled update
 })]
 struct Scene {
     #[child]
@@ -33,11 +34,15 @@ struct Scene {
     #[child]
     sibling: Switch,
     #[child]
+    native_extra: Label,
+    #[child]
     wrapped_label: Label,
     #[child]
     wrapped: Switch,
     #[child]
     native_button_content: Text,
+    #[child]
+    outer_fallback: Label,
     #[child]
     implicit_label: Label,
     #[child]
@@ -49,9 +54,17 @@ struct Scene {
     #[child]
     named: Switch,
     #[child]
+    adjacent_early: Label,
+    #[child]
     adjacent_label: Label,
     #[child]
     adjacent: Switch,
+    #[child]
+    ordered_first: Label,
+    #[child]
+    ordered_second: Label,
+    #[child]
+    ordered: Switch,
     #[child]
     read_only: Switch,
     #[child]
@@ -133,12 +146,20 @@ impl WidgetInit for Scene {
                 176.,
             ),
             (
+                &mut self.ordered,
+                CheckableState::default(),
+                "ordered",
+                "Ignored ordered name",
+                false,
+                208.,
+            ),
+            (
                 &mut self.read_only,
                 read_only,
                 "read-only",
                 "Send receipts",
                 false,
-                208.,
+                240.,
             ),
             (
                 &mut self.disabled,
@@ -146,7 +167,7 @@ impl WidgetInit for Scene {
                 "disabled",
                 "Delivery tracking",
                 true,
-                240.,
+                272.,
             ),
         ] {
             switch.configure_render(
@@ -232,6 +253,69 @@ impl WidgetInit for Scene {
             label.width(px(250.)).height(px(24.));
             label.link().connect(ctx, switch.as_mut())?;
         }
+        let outer_id = self.implicit.id();
+        let order_id = self.ordered.id();
+        for (label, target, text, x, y) in [
+            (&mut self.native_extra, sibling_id, "Backup sync", 248., 48.),
+            (
+                &mut self.outer_fallback,
+                outer_id,
+                "Earlier external label",
+                248.,
+                112.,
+            ),
+            (
+                &mut self.adjacent_early,
+                adjacent_id,
+                "Earlier alternative",
+                248.,
+                176.,
+            ),
+            (
+                &mut self.ordered_first,
+                order_id,
+                "First ordered label",
+                16.,
+                208.,
+            ),
+            (
+                &mut self.ordered_second,
+                order_id,
+                "Second ordered label",
+                248.,
+                208.,
+            ),
+        ] {
+            label.configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text,
+                    target: Some(target),
+                    ..Default::default()
+                },
+            )?;
+            position(label.as_mut(), x, y);
+            label.width(px(158.)).height(px(24.));
+        }
+        self.native_extra
+            .link()
+            .connect(ctx, self.sibling.as_mut())?;
+        self.outer_fallback
+            .link()
+            .connect(ctx, self.implicit.as_mut())?;
+        self.adjacent_early.automation_id("earlier-adjacent-label");
+        self.adjacent_label.automation_id("adjacent-label");
+        self.adjacent_early
+            .link()
+            .connect(ctx, self.adjacent.as_mut())?;
+        self.ordered_second
+            .link()
+            .connect(ctx, self.ordered.as_mut())?;
+        self.ordered_first
+            .link()
+            .connect(ctx, self.ordered.as_mut())?;
+
         self.native_button_content
             .text("Cloud".to_owned())
             .semantic_role(SemanticRole::Label)
@@ -267,7 +351,7 @@ impl WidgetInit for Scene {
                 Ok(())
             }),
         )?;
-        position(self.update.as_mut(), 16., 272.);
+        position(self.update.as_mut(), 16., 304.);
         self.update.automation_id("update");
         Ok(())
     }
@@ -281,8 +365,8 @@ struct Demo {
 fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Switch platform accessibility".into(),
-        width: 290,
-        height: 324,
+        width: 420,
+        height: 356,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

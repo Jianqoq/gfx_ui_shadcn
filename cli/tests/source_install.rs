@@ -152,6 +152,10 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["init", "-p", "app", "--module", "widgets"],
     ));
+    success(installed(root, &["add", "-p", "app", "switch"]));
+    assert!(app.join("src/widgets/switch.rs").is_file());
+    assert!(app.join("src/widgets/label/link/relations.rs").is_file());
+    assert!(!app.join("src/widgets/label/link/tests.rs").exists());
     success(installed(root, &["add", "-p", "app", "resizable"]));
     assert!(app.join("src/widgets/resizable/model/resize.rs").is_file());
     assert!(

@@ -197,10 +197,23 @@ An explicit name on the Label takes precedence. Native-button Label fallback
 reads the surrounding content and excludes the button's subtree. This preserves
 both kinds of wrapping label while the renderer publishes one resolved name.
 
-Switch remains in progress for multiple associated labels. The pinned Base UI
-browser chooses the wrapping label first, then an explicit label immediately
-after the hidden input, then the first native association in document order.
-The native association model still exposes all associated labels in order.
+For a nonnative Switch, the generated reference selects the direct wrapping
+Label first, then an explicit Label immediately following the generated input,
+then the first association in authored order. The input is a source sibling of
+the Switch root. Native layout hosts inside Label and FieldLabel preserve the
+authored parent and sibling topology. Native buttons still combine their
+ordered fallback labels. Every associated Label keeps its activation route.
+
+The Windows matrix covers all three generated-reference branches with multiple
+labels, native-button fallback, and activation of both competing adjacent
+labels. The semantic regressions also reorder retained siblings, remove a
+blocking source element, toggle native-button mode and add an authored wrapper
+over a native layout host.
+
+Switch remains in progress for a CSS-hidden selected label. Chromium still
+includes that label's text through the generated reference. Native semantic
+publication currently omits the hidden target. Source render-null removal is
+already covered by the selection regressions.
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_accessibility

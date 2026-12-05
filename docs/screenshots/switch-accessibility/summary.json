@@ -6,8 +6,8 @@
     "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
     "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
     "reference/switch-accessibility.html": "065f4dfa6c45023f3b2324d90c91c1724454aa67ba0f1685fb40688d26ead4f2",
-    "reference/switch-accessibility.tsx": "b79866ac658e08702c903faa49b401d1520f1e3360d71f0dcc3427e1ea8b28f7",
-    "reference/capture-switch-accessibility.mjs": "bd2a502e5643e788c3b24219ecfa5b194034ea834cf2865b2c8048a3a6938b2b",
+    "reference/switch-accessibility.tsx": "e3c33931622a681f4633597e52ed56c1de5926268ae39fa5d3f1f9566dfb1997",
+    "reference/capture-switch-accessibility.mjs": "9e5caf067ee03cb802977905d390bb941e649a1ef1ff7da4b8f94fd9f8795245",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
@@ -28,7 +28,7 @@
         "enabled": true,
         "checked": false,
         "focusable": true,
-        "identity": "29"
+        "identity": "32"
       },
       "wrapped": {
         "name": "Data archive",
@@ -36,7 +36,7 @@
         "enabled": true,
         "checked": false,
         "focusable": true,
-        "identity": "30"
+        "identity": "33"
       },
       "implicit": {
         "name": "Local storage Hidden input fallback privacy",
@@ -44,7 +44,7 @@
         "enabled": true,
         "checked": false,
         "focusable": true,
-        "identity": "31"
+        "identity": "34"
       },
       "named": {
         "name": "Notification policy",
@@ -52,7 +52,7 @@
         "enabled": true,
         "checked": false,
         "focusable": true,
-        "identity": "33"
+        "identity": "36"
       },
       "adjacent": {
         "name": "Adjacent label",
@@ -60,7 +60,15 @@
         "enabled": true,
         "checked": false,
         "focusable": true,
-        "identity": "36"
+        "identity": "39"
+      },
+      "ordered": {
+        "name": "First ordered label",
+        "role": "switch",
+        "enabled": true,
+        "checked": false,
+        "focusable": true,
+        "identity": "44"
       },
       "read-only": {
         "name": "Send receipts",
@@ -68,7 +76,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "19"
+        "identity": "22"
       },
       "disabled": {
         "name": "Delivery tracking",
@@ -76,7 +84,7 @@
         "enabled": false,
         "checked": true,
         "focusable": false,
-        "identity": "23"
+        "identity": "26"
       }
     },
     "toggled": {
@@ -94,7 +102,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "29"
+        "identity": "32"
       },
       "wrapped": {
         "name": "Data archive",
@@ -102,7 +110,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "30"
+        "identity": "33"
       },
       "implicit": {
         "name": "Local storage Hidden input fallback privacy",
@@ -110,7 +118,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "31"
+        "identity": "34"
       },
       "named": {
         "name": "Notification policy",
@@ -118,7 +126,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "33"
+        "identity": "36"
       },
       "adjacent": {
         "name": "Adjacent label",
@@ -126,7 +134,15 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "36"
+        "identity": "39"
+      },
+      "ordered": {
+        "name": "First ordered label",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "44"
       },
       "read-only": {
         "name": "Send receipts",
@@ -134,7 +150,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "19"
+        "identity": "22"
       },
       "disabled": {
         "name": "Delivery tracking",
@@ -142,7 +158,7 @@
         "enabled": false,
         "checked": true,
         "focusable": false,
-        "identity": "23"
+        "identity": "26"
       }
     },
     "updated": {
@@ -155,12 +171,12 @@
         "identity": "9"
       },
       "sibling": {
-        "name": "Auto sync",
+        "name": "Auto sync Backup sync",
         "role": "switch",
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "29"
+        "identity": "32"
       },
       "wrapped": {
         "name": "Saved archive",
@@ -168,7 +184,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "30"
+        "identity": "33"
       },
       "implicit": {
         "name": "Local storage Device backup privacy",
@@ -176,7 +192,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "31"
+        "identity": "34"
       },
       "named": {
         "name": "Notification policy",
@@ -184,7 +200,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "33"
+        "identity": "36"
       },
       "adjacent": {
         "name": "Adjacent label",
@@ -192,7 +208,15 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "36"
+        "identity": "39"
+      },
+      "ordered": {
+        "name": "First ordered label",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "44"
       },
       "read-only": {
         "name": "Send receipts",
@@ -200,7 +224,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "19"
+        "identity": "22"
       },
       "disabled": {
         "name": "Delivery tracking",
@@ -208,7 +232,7 @@
         "enabled": false,
         "checked": true,
         "focusable": false,
-        "identity": "23"
+        "identity": "26"
       }
     },
     "blocked": {
@@ -221,12 +245,12 @@
         "identity": "9"
       },
       "sibling": {
-        "name": "Auto sync",
+        "name": "Auto sync Backup sync",
         "role": "switch",
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "29"
+        "identity": "32"
       },
       "wrapped": {
         "name": "Saved archive",
@@ -234,7 +258,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "30"
+        "identity": "33"
       },
       "implicit": {
         "name": "Local storage Device backup privacy",
@@ -242,7 +266,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "31"
+        "identity": "34"
       },
       "named": {
         "name": "Notification policy",
@@ -250,7 +274,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "33"
+        "identity": "36"
       },
       "adjacent": {
         "name": "Adjacent label",
@@ -258,7 +282,15 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "36"
+        "identity": "39"
+      },
+      "ordered": {
+        "name": "First ordered label",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "44"
       },
       "read-only": {
         "name": "Send receipts",
@@ -266,7 +298,7 @@
         "enabled": true,
         "checked": true,
         "focusable": true,
-        "identity": "19"
+        "identity": "22"
       },
       "disabled": {
         "name": "Delivery tracking",
@@ -274,10 +306,22 @@
         "enabled": false,
         "checked": true,
         "focusable": false,
-        "identity": "23"
+        "identity": "26"
       }
     }
   },
+  "labelActivation": [
+    {
+      "id": "earlier-adjacent-label",
+      "checked": false,
+      "name": "Adjacent label"
+    },
+    {
+      "id": "adjacent-label",
+      "checked": true,
+      "name": "Adjacent label"
+    }
+  ],
   "native": {
     "phases": {
       "initial": {
@@ -289,7 +333,7 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.2.0.0"
+          "identity": "42.1903072.4.1.2.0.0"
         },
         "sibling": {
           "name": "Sync controls",
@@ -299,7 +343,7 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.10.0.0"
+          "identity": "42.1903072.4.1.10.0.0"
         },
         "wrapped": {
           "name": "Data archive",
@@ -309,7 +353,7 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.18.0.0"
+          "identity": "42.1903072.4.1.22.0.0"
         },
         "implicit": {
           "name": "Local storage Hidden input fallback privacy",
@@ -319,7 +363,7 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.27.0.0"
+          "identity": "42.1903072.4.1.35.0.0"
         },
         "named": {
           "name": "Notification policy",
@@ -329,7 +373,7 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.36.0.0"
+          "identity": "42.1903072.4.1.44.0.0"
         },
         "adjacent": {
           "name": "Adjacent label",
@@ -339,7 +383,17 @@
           "enabled": true,
           "focusable": true,
           "checked": false,
-          "identity": "42.15665038.4.1.44.0.0"
+          "identity": "42.1903072.4.1.56.0.0"
+        },
+        "ordered": {
+          "name": "First ordered label",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": false,
+          "identity": "42.1903072.4.1.68.0.0"
         },
         "read-only": {
           "name": "Send receipts",
@@ -349,7 +403,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.48.0.0"
+          "identity": "42.1903072.4.1.72.0.0"
         },
         "disabled": {
           "name": "Delivery tracking",
@@ -359,7 +413,7 @@
           "enabled": false,
           "focusable": false,
           "checked": true,
-          "identity": "42.15665038.4.1.52.0.0"
+          "identity": "42.1903072.4.1.76.0.0"
         }
       },
       "toggled": {
@@ -371,7 +425,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.2.0.0"
+          "identity": "42.1903072.4.1.2.0.0"
         },
         "sibling": {
           "name": "Sync controls",
@@ -381,7 +435,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.10.0.0"
+          "identity": "42.1903072.4.1.10.0.0"
         },
         "wrapped": {
           "name": "Data archive",
@@ -391,7 +445,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.18.0.0"
+          "identity": "42.1903072.4.1.22.0.0"
         },
         "implicit": {
           "name": "Local storage Hidden input fallback privacy",
@@ -401,7 +455,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.27.0.0"
+          "identity": "42.1903072.4.1.35.0.0"
         },
         "named": {
           "name": "Notification policy",
@@ -411,7 +465,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.36.0.0"
+          "identity": "42.1903072.4.1.44.0.0"
         },
         "adjacent": {
           "name": "Adjacent label",
@@ -421,7 +475,17 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.44.0.0"
+          "identity": "42.1903072.4.1.56.0.0"
+        },
+        "ordered": {
+          "name": "First ordered label",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1903072.4.1.68.0.0"
         },
         "read-only": {
           "name": "Send receipts",
@@ -431,7 +495,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.48.0.0"
+          "identity": "42.1903072.4.1.72.0.0"
         },
         "disabled": {
           "name": "Delivery tracking",
@@ -441,7 +505,7 @@
           "enabled": false,
           "focusable": false,
           "checked": true,
-          "identity": "42.15665038.4.1.52.0.0"
+          "identity": "42.1903072.4.1.76.0.0"
         }
       },
       "updated": {
@@ -453,17 +517,17 @@
           "enabled": false,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.2.0.0"
+          "identity": "42.1903072.4.1.2.0.0"
         },
         "sibling": {
-          "name": "Auto sync",
+          "name": "Auto sync Backup sync",
           "role": "ControlType.Button",
           "localizedRole": "button",
           "ariaRole": "switch",
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.10.0.0"
+          "identity": "42.1903072.4.1.10.0.0"
         },
         "wrapped": {
           "name": "Saved archive",
@@ -473,7 +537,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.18.0.0"
+          "identity": "42.1903072.4.1.22.0.0"
         },
         "implicit": {
           "name": "Local storage Device backup privacy",
@@ -483,7 +547,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.27.0.0"
+          "identity": "42.1903072.4.1.35.0.0"
         },
         "named": {
           "name": "Notification policy",
@@ -493,7 +557,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.36.0.0"
+          "identity": "42.1903072.4.1.44.0.0"
         },
         "adjacent": {
           "name": "Adjacent label",
@@ -503,7 +567,17 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.44.0.0"
+          "identity": "42.1903072.4.1.56.0.0"
+        },
+        "ordered": {
+          "name": "First ordered label",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1903072.4.1.68.0.0"
         },
         "read-only": {
           "name": "Send receipts",
@@ -513,7 +587,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.48.0.0"
+          "identity": "42.1903072.4.1.72.0.0"
         },
         "disabled": {
           "name": "Delivery tracking",
@@ -523,7 +597,7 @@
           "enabled": false,
           "focusable": false,
           "checked": true,
-          "identity": "42.15665038.4.1.52.0.0"
+          "identity": "42.1903072.4.1.76.0.0"
         }
       },
       "blocked": {
@@ -535,17 +609,17 @@
           "enabled": false,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.2.0.0"
+          "identity": "42.1903072.4.1.2.0.0"
         },
         "sibling": {
-          "name": "Auto sync",
+          "name": "Auto sync Backup sync",
           "role": "ControlType.Button",
           "localizedRole": "button",
           "ariaRole": "switch",
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.10.0.0"
+          "identity": "42.1903072.4.1.10.0.0"
         },
         "wrapped": {
           "name": "Saved archive",
@@ -555,7 +629,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.18.0.0"
+          "identity": "42.1903072.4.1.22.0.0"
         },
         "implicit": {
           "name": "Local storage Device backup privacy",
@@ -565,7 +639,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.27.0.0"
+          "identity": "42.1903072.4.1.35.0.0"
         },
         "named": {
           "name": "Notification policy",
@@ -575,7 +649,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.36.0.0"
+          "identity": "42.1903072.4.1.44.0.0"
         },
         "adjacent": {
           "name": "Adjacent label",
@@ -585,7 +659,17 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.44.0.0"
+          "identity": "42.1903072.4.1.56.0.0"
+        },
+        "ordered": {
+          "name": "First ordered label",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1903072.4.1.68.0.0"
         },
         "read-only": {
           "name": "Send receipts",
@@ -595,7 +679,7 @@
           "enabled": true,
           "focusable": true,
           "checked": true,
-          "identity": "42.15665038.4.1.48.0.0"
+          "identity": "42.1903072.4.1.72.0.0"
         },
         "disabled": {
           "name": "Delivery tracking",
@@ -605,7 +689,7 @@
           "enabled": false,
           "focusable": false,
           "checked": true,
-          "identity": "42.15665038.4.1.52.0.0"
+          "identity": "42.1903072.4.1.76.0.0"
         }
       }
     },
@@ -616,20 +700,37 @@
       "implicit": "accepted",
       "named": "accepted",
       "adjacent": "accepted",
+      "ordered": "accepted",
       "read-only": "accepted",
       "disabled": "disabled",
       "updated": "disabled"
-    }
+    },
+    "labelActivation": [
+      {
+        "id": "earlier-adjacent-label",
+        "checked": false,
+        "name": "Adjacent label"
+      },
+      {
+        "id": "adjacent-label",
+        "checked": true,
+        "name": "Adjacent label"
+      }
+    ]
   },
-  "nativeExecutable": "14f1194807948c5180e1d9a27795d2b37480b25289c4d3490b6132fbaf33a14d",
+  "nativeExecutable": "111a859f77ac510d6ce369ee70dd5ba475679aefb0e0582dcfbaa666f1e32eec",
   "nativeSources": {
     "Cargo.lock": "680fb5f53bea1007082081e050fe7b367c652d15bc5fac4ec7866415f17606c5",
-    "src/switch.rs": "ab9da86ed622237fbf6cfe7e2af827d8b827591918c6e7a39c7b1ab774a78263",
+    "src/switch.rs": "c33c9718fde3bdcdb3c9feb239d21d00b9fff449a8be21ec55123ccada400416",
     "src/checkable.rs": "8d47e71c55c10b3c052713fa151d58b1ec8a577e618952b4f2120d3b61f475fb",
-    "src/label.rs": "b144699ac882c2213573627e70d3ea594bb3eacfcd76937645b23d7cf871fe55",
-    "src/label/link.rs": "3242be0fb641f5244696d1f30fc3960b579bab79c1efb19db5f6a03298be81fe",
-    "examples/switch_accessibility.rs": "13558037476cb0f86822bc4324c57ead22835043cdba5552523d7f96c356dde1",
-    "tools/capture_switch_uia.ps1": "1f90aab320be6aa98e49ab2f4825bae398a1a92713a45785b9b37837c5264e67",
+    "src/data.rs": "e645bcf23c4a6a2c917864b1473dd8bdba97e3cea0345732c146005dc123530e",
+    "src/field/label.rs": "12409d68dfebe17332803fa4929e83bdfe5aca581e6624508766eb68f56cd958",
+    "src/label.rs": "2ad1d5902173731a0ab11cb4c1166bf197754ba0816189531c93995f109187ad",
+    "src/label/link.rs": "1bce7934abe8c4505c7ba10a90f6bccffd0e87949178e1b427fa9fc8b23dc22a",
+    "src/label/link/model.rs": "1eca0cc6a9a0113aa8981ded5b487d3678a4f5ee0c30d2a55fbe6023de5c92b8",
+    "src/label/link/relations.rs": "2970e3f11964c4b0bd84803e02286232e505772f9652788797044a78584eaeb8",
+    "examples/switch_accessibility.rs": "fecf294c5427be05e3e1da8f7e6fe282a52145a8ad23eb10567ddcf122d9871b",
+    "tools/capture_switch_uia.ps1": "06b17877223110beb5ff66953ee780b52e557c28f0a8ca3bb513028b44d2f21f",
     "tools/windows_uia_properties.cs": "d90da4c3db000d1777b3266e97138bffe9855e50da333443e8b0dbe31ade9d6a"
   },
   "mismatches": []

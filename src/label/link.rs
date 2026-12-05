@@ -58,6 +58,14 @@ impl LabelLink {
         })?;
         Ok(())
     }
+    pub(crate) fn use_generated_reference(
+        ctx: &mut BuildContext,
+        owner: &mut impl Widget,
+        generated: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        Ok(relations::use_generated_reference(ctx, owner, generated)?)
+    }
+
     pub(crate) fn rebind(&self, target: Option<ElementId>, implicit_control: bool) {
         self.model.rebind(target, implicit_control);
     }

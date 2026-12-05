@@ -1,3 +1,5 @@
+mod switch_selection;
+
 use super::*;
 use crate::{
     button::{Button, ButtonEvents, ButtonProps},

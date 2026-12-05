@@ -56,6 +56,8 @@ pub struct FieldLabel {
     bindings: Bindings,
     #[default(None)]
     typography: Option<Typography>,
+    #[default(None)]
+    source_hosts: Option<[data::Provider; 4]>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(StateCell::default())]
@@ -64,6 +66,12 @@ pub struct FieldLabel {
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.root.as_ref())?;
+        self.source_hosts = Some([
+            data::Provider::children_host(ctx, self.surface.as_ref())?,
+            data::Provider::children_host(ctx, self.text.as_ref())?,
+            data::Provider::children_host(ctx, self.content.as_ref())?,
+            data::Provider::children_host(ctx, self.ring.as_ref())?,
+        ]);
         self.typography = Some(Typography::new(ctx, self.id())?);
         // A painted focus ring is decoration, never a hit layer above the wrapped native control.
         self.ring.set_enabled(false);

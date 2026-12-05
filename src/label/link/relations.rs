@@ -9,7 +9,7 @@ use gfx_ui::{
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     rc::{Rc, Weak},
 };
 #[derive(Default)]
@@ -58,6 +58,9 @@ struct Connection {
 #[derive(Default)]
 struct Control {
     root: Option<ElementId>,
+    generated_reference: bool,
+    source_parent: Option<ElementId>,
+    source_next: Option<ElementId>,
     labels: Vec<Connection>,
     focus: HandlerScope,
     blur: HandlerScope,
@@ -71,6 +74,46 @@ struct Index {
     source: data::Reading,
 }
 impl Index {
+    fn shared(ctx: &mut BuildContext, root: &impl Widget) -> Weak<Self> {
+        let source = data::Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
+        let scope = ctx.tree.scope().clone();
+        ctx.window_shared(|| Self {
+            scope,
+            entries: RefCell::default(),
+            controls: RefCell::default(),
+            revision: Cell::new(0),
+            prepared: Cell::new(None),
+            source,
+        })
+    }
+
+    fn register_control(
+        self: &Rc<Self>,
+        ctx: &mut BuildContext,
+        id: ElementId,
+    ) -> anyhow::Result<()> {
+        if !self.controls.borrow().contains_key(&id) {
+            let index = Rc::downgrade(self);
+            ctx.on_unmount(id, move |_| {
+                if let Some(index) = index.upgrade() {
+                    index.remove_control(id);
+                }
+                Ok(())
+            })?;
+            self.controls.borrow_mut().insert(id, Control::default());
+        }
+        Ok(())
+    }
+
+    fn targets(index: &Weak<Self>, id: ElementId) -> SemanticTargets {
+        let index = index.clone();
+        SemanticTargets::computed(move || {
+            index
+                .upgrade()
+                .map_or_else(Vec::new, |index| index.labels(id))
+        })
+    }
+
     fn changed(&self) {
         self.revision.set(self.revision.get().wrapping_add(1));
     }
@@ -93,7 +136,9 @@ impl Index {
                 .borrow_mut()
                 .prepare(ctx, entry.id, &self.source)?;
         }
-        for (&id, control) in self.controls.borrow_mut().iter_mut() {
+        let mut parents = HashSet::new();
+        let mut controls = self.controls.borrow_mut();
+        for (&id, control) in controls.iter_mut() {
             control.root = if self.source.is_mounted(ctx, id) {
                 ctx.tree.node(id)?.ancestors().last().map(|node| node.id())
             } else {
@@ -108,6 +153,27 @@ impl Index {
                 let b = b.label.upgrade().unwrap();
                 a.position.borrow().path.cmp(&b.position.borrow().path)
             });
+            control.source_parent = None;
+            control.source_next = None;
+            if control.generated_reference && control.root.is_some() {
+                control.source_parent = self.source.source_parent(ctx, id)?;
+                if let Some(parent) = control.source_parent
+                    && control.labels.len() > 1
+                {
+                    parents.insert(parent);
+                }
+            }
+        }
+        // Read each relevant source sibling list once. Only registered controls need a
+        // cached successor, even when a parent has many unrelated children.
+        for parent in parents {
+            let mut previous = None;
+            self.source.visit_source_children(ctx, parent, |child| {
+                if let Some(control) = previous.replace(child).and_then(|id| controls.get_mut(&id))
+                {
+                    control.source_next = Some(child);
+                }
+            })?;
         }
         self.prepared.set(Some(key));
         Ok(())
@@ -117,20 +183,45 @@ impl Index {
         let Some(control) = controls.get(&id).filter(|control| control.root.is_some()) else {
             return Vec::new();
         };
-        control
-            .labels
-            .iter()
-            .filter_map(|connection| {
-                let entry = connection.label.upgrade()?;
-                let model = entry.model.upgrade()?;
-                let position = entry.position.borrow();
-                (model.active.get_val()
-                    && model.target.get_val() == Some(id)
-                    && position.present
-                    && position.root == control.root)
-                    .then_some(entry.id)
-            })
-            .collect()
+        if control.generated_reference
+            && let Some(parent) = control.source_parent
+            && let Some(entry) = self.entries.borrow().get(&parent).and_then(Weak::upgrade)
+            && entry
+                .model
+                .upgrade()
+                .is_some_and(|model| model.active.get_val())
+        {
+            // The generated checkbox is a source sibling of the Switch root. A direct
+            // wrapping Label names it even if the Label's explicit activation target differs.
+            return vec![parent];
+        }
+
+        let mut labels = control.labels.iter().filter_map(|connection| {
+            let entry = connection.label.upgrade()?;
+            let model = entry.model.upgrade()?;
+            let position = entry.position.borrow();
+            (model.active.get_val()
+                && model.target.get_val() == Some(id)
+                && position.present
+                && position.root == control.root)
+                .then(|| (entry.id, model.has_explicit_target()))
+        });
+        if control.generated_reference {
+            let Some((first, _)) = labels.next() else {
+                return Vec::new();
+            };
+            // Base UI checks the explicit Label immediately after the generated input
+            // before reading input.labels[0]. Only naming selection uses this priority.
+            let selected = control
+                .source_next
+                .filter(|&next| {
+                    next == first || labels.any(|(id, explicit)| explicit && id == next)
+                })
+                .unwrap_or(first);
+            vec![selected]
+        } else {
+            labels.map(|(id, _)| id).collect()
+        }
     }
     fn models(&self, id: ElementId) -> Vec<(Rc<Model>, bool)> {
         self.controls
@@ -178,22 +269,42 @@ impl Index {
         self.changed();
     }
 }
+pub(super) fn use_generated_reference(
+    ctx: &mut BuildContext,
+    owner: &mut impl Widget,
+    generated: bool,
+) -> anyhow::Result<()> {
+    let index = Index::shared(ctx, owner);
+    let shared = index
+        .upgrade()
+        .expect("window owns native label relationships");
+    let id = owner.id();
+    if !generated && !shared.controls.borrow().contains_key(&id) {
+        return Ok(());
+    }
+    shared.register_control(ctx, id)?;
+    let mut controls = shared.controls.borrow_mut();
+    let control = controls.get_mut(&id).unwrap();
+    if control.generated_reference != generated {
+        control.generated_reference = generated;
+        shared.changed();
+    }
+    drop(controls);
+    if generated {
+        owner
+            .semantics_handle()
+            .set_associated_labels(Index::targets(&index, id));
+    }
+    Ok(())
+}
+
 pub(super) struct Relation {
     entry: Rc<Entry>,
     index: Weak<Index>,
 }
 impl Relation {
     pub(super) fn new(ctx: &mut BuildContext, root: &impl Widget, model: &Rc<Model>) -> Self {
-        let source = data::Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
-        let scope = ctx.tree.scope().clone();
-        let index = ctx.window_shared(|| Index {
-            scope,
-            entries: RefCell::default(),
-            controls: RefCell::default(),
-            revision: Cell::new(0),
-            prepared: Cell::new(None),
-            source,
-        });
+        let index = Index::shared(ctx, root);
         let entry = Rc::new(Entry {
             id: root.id(),
             model: Rc::downgrade(model),
@@ -219,19 +330,11 @@ impl Relation {
             .index
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?;
-        if !index.controls.borrow().contains_key(&id) {
-            let index = self.index.clone();
-            ctx.on_unmount(id, move |_| {
-                if let Some(index) = index.upgrade() {
-                    index.remove_control(id);
-                }
-                Ok(())
-            })?;
-        }
+        index.register_control(ctx, id)?;
         let entry = Rc::downgrade(&self.entry);
         {
             let mut controls = index.controls.borrow_mut();
-            let control = controls.entry(id).or_default();
+            let control = controls.get_mut(&id).unwrap();
             if let Some(connection) = control
                 .labels
                 .iter_mut()
@@ -270,12 +373,7 @@ impl Relation {
                 })?;
             }
         }
-        let index = self.index.clone();
-        Ok(SemanticTargets::computed(move || {
-            index
-                .upgrade()
-                .map_or_else(Vec::new, |index| index.labels(id))
-        }))
+        Ok(Index::targets(&self.index, id))
     }
     pub(super) fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.index

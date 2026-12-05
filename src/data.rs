@@ -182,14 +182,19 @@ impl Entry {
         self.publish();
     }
     fn retire(&self) {
-        if !self.alive.replace(false) {
+        if !self.alive.get() {
             return;
         }
+        let index = self.index.upgrade();
+        let was_host = index
+            .as_ref()
+            .is_some_and(|index| index.is_assembly_host(self.id));
+        self.alive.set(false);
         self.generation.set(self.generation.get().wrapping_add(1));
         self.bindings.clear();
         self.source.borrow_mut().take();
         let had_slot = self.values.take().0.contains_key("slot");
-        if let Some(index) = self.index.upgrade() {
+        if let Some(index) = index {
             if had_slot {
                 index.slot_changed();
             }
@@ -201,7 +206,10 @@ impl Entry {
                 }
             }
             drop(entries);
-            if self.present.get().is_some() || self.boundary.get() != source::Boundary::None {
+            if self.present.get().is_some()
+                || self.boundary.get() != source::Boundary::None
+                || was_host != index.is_assembly_host(self.id)
+            {
                 index.presence_changed();
             } else {
                 index.changed();
@@ -255,13 +263,18 @@ impl Provider {
             drop(lease);
             Ok(())
         })?;
+        let was_host = index.is_assembly_host(root.id());
         index
             .entries
             .borrow_mut()
             .entry(root.id())
             .or_default()
             .insert(token, Rc::downgrade(&entry));
-        index.changed();
+        if was_host {
+            index.presence_changed();
+        } else {
+            index.changed();
+        }
         Ok(Self(entry))
     }
     /// Native assembly hosts have no Source element. Authored/component providers on the
@@ -272,8 +285,10 @@ impl Provider {
     ) -> anyhow::Result<Self> {
         let provider = Self::new(ctx, root)?;
         provider.0.children_host.set(true);
-        if let Some(index) = provider.0.index.upgrade() {
-            index.changed();
+        if let Some(index) = provider.0.index.upgrade()
+            && index.is_assembly_host(root.id())
+        {
+            index.presence_changed();
         }
         Ok(provider)
     }

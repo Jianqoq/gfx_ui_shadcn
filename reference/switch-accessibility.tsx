@@ -14,10 +14,12 @@ function Scene() {
     <div>
       <Label htmlFor="sibling">Auto sync</Label>
       <Switch id="sibling" data-fixture="sibling" aria-label={updated ? undefined : "Sync controls"} nativeButton render={<button />} />
+      <Label htmlFor="sibling">Backup sync</Label>
     </div>
     <Switch id="wrapped" data-fixture="wrapped" nativeButton render={props => <Label>
       {updated ? "Saved archive" : "Data archive"}<button {...props}>{props.children}<span>Cloud</span></button>
     </Label>} />
+    <Label id="extra-implicit-label" htmlFor="implicit">Earlier external label</Label>
     <Label id="implicit-label">
       Local storage<Switch id="implicit" data-fixture="implicit" aria-label={updated ? "Device backup" : "Hidden input fallback"} />privacy
     </Label>
@@ -25,8 +27,14 @@ function Scene() {
       Visible notification label<Switch id="named" data-fixture="named" aria-label="Ignored child name" />
     </Label>
     <div>
-      <Label htmlFor="adjacent">Adjacent label</Label>
+      <Label id="earlier-adjacent-label" htmlFor="adjacent">Earlier alternative</Label>
       <Switch id="adjacent" data-fixture="adjacent" aria-label="Ignored explicit name" />
+      <Label id="adjacent-label" htmlFor="adjacent">Adjacent label</Label>
+    </div>
+    <div>
+      <Label id="first-ordered-label" htmlFor="ordered">First ordered label</Label>
+      <Label id="second-ordered-label" htmlFor="ordered">Second ordered label</Label>
+      <Switch id="ordered" data-fixture="ordered" aria-label="Ignored ordered name" />
     </div>
     <Switch id="read-only" data-fixture="read-only" aria-label="Send receipts" readOnly defaultChecked />
     <Switch id="disabled" data-fixture="disabled" aria-label="Delivery tracking" nativeButton render={<button />} disabled defaultChecked />

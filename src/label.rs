@@ -1,7 +1,7 @@
 //! Native HTML-style label skin with shared, deferred control association.
 mod link;
 mod typography;
-use crate::{bindings::Bindings, theme::Theme};
+use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -53,6 +53,8 @@ pub struct Label {
     bindings: Bindings,
     #[default(None)]
     typography: Option<Typography>,
+    #[default(None)]
+    source_hosts: Option<[Provider; 3]>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(StateCell::new(false))]
@@ -63,6 +65,11 @@ pub struct Label {
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.root.as_ref())?;
+        self.source_hosts = Some([
+            Provider::children_host(ctx, self.surface.as_ref())?,
+            Provider::children_host(ctx, self.text.as_ref())?,
+            Provider::children_host(ctx, self.content.as_ref())?,
+        ]);
         self.typography = Some(Typography::new(ctx, self.id())?);
         self.bindings.attach(ctx, self.id())
     }

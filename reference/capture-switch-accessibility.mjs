@@ -13,18 +13,18 @@ const repo = path.resolve(root, "..")
 const output = path.resolve(process.argv[2] ?? path.join(repo, "artifacts/switch-accessibility"))
 const exe = process.argv[3] && path.resolve(process.argv[3])
 const port = 4394
-const ids = ["direct", "sibling", "wrapped", "implicit", "named", "adjacent", "read-only", "disabled"]
+const ids = ["direct", "sibling", "wrapped", "implicit", "named", "adjacent", "ordered", "read-only", "disabled"]
 const names = {
   direct: "Notifications", sibling: "Sync controls", wrapped: "Data archive",
   implicit: "Local storage Hidden input fallback privacy",
-  named: "Notification policy", adjacent: "Adjacent label",
+  named: "Notification policy", adjacent: "Adjacent label", ordered: "First ordered label",
   "read-only": "Send receipts", disabled: "Delivery tracking",
 }
 const phases = ["initial", "toggled", "updated", "blocked"]
-const updatedNames = { sibling: "Auto sync", wrapped: "Saved archive", implicit: "Local storage Device backup privacy" }
+const updatedNames = { sibling: "Auto sync Backup sync", wrapped: "Saved archive", implicit: "Local storage Device backup privacy" }
 const expectedActions = {
   direct: "accepted", sibling: "accepted", wrapped: "accepted", implicit: "accepted",
-  named: "accepted", adjacent: "accepted", "read-only": "accepted", disabled: "disabled", updated: "disabled",
+  named: "accepted", adjacent: "accepted", ordered: "accepted", "read-only": "accepted", disabled: "disabled", updated: "disabled",
 }
 const sources = [
   "upstream/manifest.json", "upstream/base/switch.tsx", "upstream/base/label.tsx",
@@ -93,7 +93,15 @@ async function browserStates(page) {
   for (const id of ids) assert.equal(snapshots.initial[id].checked, ["read-only", "disabled"].includes(id), id)
   for (const phase of phases.slice(1)) assert.ok(ids.every(id => snapshots[phase][id].checked))
   assert.ok(snapshots.initial.direct.enabled && !snapshots.updated.direct.enabled)
-  return snapshots
+  const labelActivation = []
+  for (const [id, checked] of [["earlier-adjacent-label", false], ["adjacent-label", true]]) {
+    await page.locator("#" + id).click()
+    const toggle = page.getByRole("switch", { name: names.adjacent, exact: true })
+    const observed = await toggle.getAttribute("aria-checked")
+    assert.equal(observed, String(checked), id)
+    labelActivation.push({ id, checked, name: names.adjacent })
+  }
+  return { snapshots, labelActivation }
 }
 
 let browser
@@ -102,9 +110,9 @@ try {
   await fs.mkdir(output, { recursive: true })
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" })
   const page = await browser.newPage()
-  const snapshots = await browserStates(page)
+  const { snapshots, labelActivation } = await browserStates(page)
   const { commit: upstream } = JSON.parse(await fs.readFile(path.join(repo, "upstream/manifest.json"), "utf8"))
-  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots }
+  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots, labelActivation }
   await fs.writeFile(path.join(output, "browser.json"), JSON.stringify(report, null, 2) + "\n")
   if (exe) {
     const { [exe]: nativeExecutable } = await hashes([exe])
@@ -114,8 +122,9 @@ try {
     const native = JSON.parse(stdout)
     assert.equal((await hashes([exe]))[exe], nativeExecutable)
     const nativeSources = await hashes(["Cargo.lock", "src/switch.rs", "src/checkable.rs",
-      "src/label.rs", "src/label/link.rs", "examples/switch_accessibility.rs", "tools/capture_switch_uia.ps1",
-      "tools/windows_uia_properties.cs"])
+      "src/data.rs", "src/field/label.rs", "src/label.rs", "src/label/link.rs",
+      "src/label/link/model.rs", "src/label/link/relations.rs", "examples/switch_accessibility.rs",
+      "tools/capture_switch_uia.ps1", "tools/windows_uia_properties.cs"])
     const mismatches = []
 
     for (const phase of phases) for (const id of ids) {
@@ -131,6 +140,7 @@ try {
       assert.equal(observed.identity, native.phases.initial[id].identity, phase + "/" + id)
     }
     assert.deepEqual(native.actions, expectedActions)
+    assert.deepEqual(native.labelActivation, labelActivation)
     await fs.writeFile(path.join(output, "comparison.json"), JSON.stringify({
       ...report, native, nativeExecutable, nativeSources, mismatches,
     }, null, 2) + "\n")

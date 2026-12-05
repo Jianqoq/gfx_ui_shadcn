@@ -22,6 +22,9 @@ impl Model {
         self.implicit_allowed.set(implicit_control);
         self.refresh_target();
     }
+    pub(super) fn has_explicit_target(&self) -> bool {
+        self.explicit_target.get_val()
+    }
     pub fn refresh_target(&self) {
         let target = if !self.active.get_val() {
             None

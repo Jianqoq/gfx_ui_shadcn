@@ -8,7 +8,7 @@ $element = [System.Windows.Automation.AutomationElement]
 $toggle = [System.Windows.Automation.TogglePattern]
 $invoke = [System.Windows.Automation.InvokePattern]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
-$ids = @('direct', 'sibling', 'wrapped', 'implicit', 'named', 'adjacent', 'read-only', 'disabled')
+$ids = @('direct', 'sibling', 'wrapped', 'implicit', 'named', 'adjacent', 'ordered', 'read-only', 'disabled')
 $taskInfo = [System.Diagnostics.ProcessStartInfo]::new()
 $taskInfo.FileName = (Resolve-Path -LiteralPath $Executable).Path
 $taskInfo.WorkingDirectory = Split-Path -Parent $PSScriptRoot
@@ -98,17 +98,23 @@ try {
     $phases.toggled = WaitForSnapshot $window {
         param($nodes)
         $nodes.direct.checked -and $nodes.sibling.checked -and $nodes.wrapped.checked -and
-            $nodes.implicit.checked -and $nodes.named.checked -and $nodes.adjacent.checked
+            $nodes.implicit.checked -and $nodes.named.checked -and $nodes.adjacent.checked -and $nodes.ordered.checked
     }
     (FindFixtureElement $window 'update').GetCurrentPattern($invoke::Pattern).Invoke()
     $phases.updated = WaitForSnapshot $window {
         param($nodes)
-        !$nodes.direct.enabled -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync' -and
+        !$nodes.direct.enabled -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync Backup sync' -and
             $nodes.implicit.name -eq 'Local storage Device backup privacy'
     }
     $actions.updated = Toggle $window 'direct'
     $phases.blocked = Snapshot $window
-    [ordered]@{phases=$phases;actions=$actions} | ConvertTo-Json -Depth 10
+    $labelActivation = @(foreach ($id in @('earlier-adjacent-label', 'adjacent-label')) {
+        $previous = (Snapshot $window).adjacent.checked
+        (FindFixtureElement $window $id).GetCurrentPattern($invoke::Pattern).Invoke()
+        $state = (WaitForSnapshot $window { param($nodes) $nodes.adjacent.checked -ne $previous }).adjacent
+        [ordered]@{id=$id; checked=$state.checked; name=$state.name}
+    })
+    [ordered]@{phases=$phases;actions=$actions;labelActivation=$labelActivation} | ConvertTo-Json -Depth 10
 } finally {
     if(!$taskProcess.HasExited) {
         $taskProcess.CloseMainWindow() | Out-Null

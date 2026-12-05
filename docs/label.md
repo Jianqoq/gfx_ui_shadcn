@@ -146,6 +146,15 @@ There is no extra layout pass or independent animation clock. Removing the Label
 retires the link; a retired or foreign-window link rejects new connections before
 replacing an existing control's accessible relationship.
 
+A nonnative Switch chooses one naming Label through its generated input
+reference. The association registry uses the direct source parent and next
+source element, folding only the native layout hosts registered by Label and
+FieldLabel. Other associations remain available for activation. The registry
+visits each relevant source sibling list once after a topology change. Changing
+a provider's assembly status invalidates the same projection as source
+presence. This fixes the aggregate native name concatenating every connected
+Label where Base UI chooses one.
+
 [Order regressions](../tests/label_association_order.rs) cover retained reordering
 and identity, insertion/removal, pre-configuration registration, a disabled first
 control, reparenting out/back, and FieldLabel's shared path. Three additional

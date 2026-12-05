@@ -42,8 +42,8 @@ component's documentation.
 
 The [Switch Windows accessibility comparison](switch.md#windows-accessibility)
 checks UIA names, Toggle actions, enabled and focusable state. The expanded
-capture covers a wrapping Label's child name, text order, live renaming and
-native-button subtree exclusion.
+capture covers a wrapping Label's child name, text order, live renaming,
+native-button subtree exclusion and multiple-label selection.
 
 ![Native control states](screenshots/native-controls.png)
 

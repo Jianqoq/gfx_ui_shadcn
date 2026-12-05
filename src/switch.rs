@@ -5,6 +5,7 @@ use crate::{
     data::{Attributes, Provider},
     form::{ButtonFormProps, ButtonType, FormButton},
     interaction::{ButtonAvailability, Control},
+    label::LabelLink,
     layout_direction::{
         LayoutDirection, LayoutDirectionReading, use_layout_direction, use_rtl_variant,
     },
@@ -273,6 +274,7 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         // Base UI's generated label reference, which takes priority over its explicit name.
         root.semantics_handle()
             .set_associated_labels_fallback(native_button);
+        LabelLink::use_generated_reference(ctx, root, !native_button)?;
         if let Some(link) = props.link {
             root.semantic_url(link.href);
             let semantics = root.semantics_handle();
