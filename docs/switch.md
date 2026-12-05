@@ -210,10 +210,12 @@ labels. The semantic regressions also reorder retained siblings, remove a
 blocking source element, toggle native-button mode and add an authored wrapper
 over a native layout host.
 
-Switch remains in progress for a CSS-hidden selected label. Chromium still
-includes that label's text through the generated reference. Native semantic
-publication currently omits the hidden target. Source render-null removal is
-already covered by the selection regressions.
+The same platform receipt covers hiding and restoring a selected Label. An
+explicit reference to the hidden Label reads its text and its hidden child's
+text without exposing the Label as a UI Automation node. Showing the Label
+restores the name from visible content. The native button's HTML-style Label
+fallback includes only visible associated Labels. The visibility changes
+preserve the Switch value and runtime identity.
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_accessibility

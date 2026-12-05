@@ -21,7 +21,9 @@ function FindFixtureElement($window, [string]$id) {
     $result = $window.FindAll($scope, $condition)
     if($result.Count -gt 1) { throw "Duplicate fixture ID $id" }
     if($result.Count -eq 0) { return $null }
-    if($result[0].Current.ProcessId -ne $taskProcess.Id) { throw 'Element belongs to another process' }
+    $ownerPid = $result[0].Current.ProcessId
+    if($ownerPid -eq 0) { return $null }
+    if($ownerPid -ne $taskProcess.Id) { throw "Element $id belongs to process $ownerPid" }
     return $result[0]
 }
 
@@ -114,7 +116,23 @@ try {
         $state = (WaitForSnapshot $window { param($nodes) $nodes.adjacent.checked -ne $previous }).adjacent
         [ordered]@{id=$id; checked=$state.checked; name=$state.name}
     })
-    [ordered]@{phases=$phases;actions=$actions;labelActivation=$labelActivation} | ConvertTo-Json -Depth 10
+    $labelVisibility = @(foreach ($expected in @($false, $true)) {
+        (FindFixtureElement $window 'toggle-label-display').GetCurrentPattern($invoke::Pattern).Invoke()
+        $deadline = [DateTime]::UtcNow.AddSeconds(4)
+        do {
+            $visible = [bool](FindFixtureElement $window 'adjacent-label')
+            if ($visible -eq $expected) { break }
+            Start-Sleep -Milliseconds 25
+        } while ([DateTime]::UtcNow -lt $deadline)
+        if ($visible -ne $expected) { throw 'Expected Label visibility was not published' }
+        $snapshot = Snapshot $window
+        $state = $snapshot.adjacent
+        if ($state.identity -ne $phases.initial.adjacent.identity) { throw 'Label visibility replaced the Switch' }
+        [ordered]@{visible=$visible;name=$state.name;checked=$state.checked;hostName=$snapshot.sibling.name}
+    })
+    [ordered]@{
+        phases=$phases;actions=$actions;labelActivation=$labelActivation;labelVisibility=$labelVisibility
+    } | ConvertTo-Json -Depth 10
 } finally {
     if(!$taskProcess.HasExited) {
         $taskProcess.CloseMainWindow() | Out-Null

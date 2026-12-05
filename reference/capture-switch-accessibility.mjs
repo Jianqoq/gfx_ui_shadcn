@@ -101,7 +101,22 @@ async function browserStates(page) {
     assert.equal(observed, String(checked), id)
     labelActivation.push({ id, checked, name: names.adjacent })
   }
-  return { snapshots, labelActivation }
+  const labelVisibility = []
+  for (const visible of [false, true]) {
+    await page.locator("#toggle-label-display").click()
+    const expected = visible ? names.adjacent : names.adjacent + " Extra detail"
+    const toggle = page.getByRole("switch", { name: expected, exact: true })
+    await toggle.waitFor({ timeout: 5000 })
+    assert.equal(await page.locator("#adjacent-label").isVisible(), visible)
+    assert.equal(await toggle.getAttribute("aria-checked"), "true")
+    const hostName = visible ? updatedNames.sibling : "Auto sync"
+    assert.equal(await page.getByText("Backup sync", { exact: true }).isVisible(), visible)
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: document.nodeId, selector: selector("sibling") })
+    const { nodes: [host] } = await cdp.send("Accessibility.getPartialAXTree", { nodeId, fetchRelatives: false })
+    assert.equal(host.name.value, hostName, "actual Chromium name of the native button")
+    labelVisibility.push({ visible, name: expected, checked: true, hostName })
+  }
+  return { snapshots, labelActivation, labelVisibility }
 }
 
 let browser
@@ -110,9 +125,9 @@ try {
   await fs.mkdir(output, { recursive: true })
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" })
   const page = await browser.newPage()
-  const { snapshots, labelActivation } = await browserStates(page)
+  const { snapshots, labelActivation, labelVisibility } = await browserStates(page)
   const { commit: upstream } = JSON.parse(await fs.readFile(path.join(repo, "upstream/manifest.json"), "utf8"))
-  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots, labelActivation }
+  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots, labelActivation, labelVisibility }
   await fs.writeFile(path.join(output, "browser.json"), JSON.stringify(report, null, 2) + "\n")
   if (exe) {
     const { [exe]: nativeExecutable } = await hashes([exe])
@@ -145,6 +160,7 @@ try {
       ...report, native, nativeExecutable, nativeSources, mismatches,
     }, null, 2) + "\n")
     assert.deepEqual(mismatches, [])
+    assert.deepEqual(native.labelVisibility, labelVisibility)
     console.log(`${phases.length * ids.length} Windows UIA and Chromium AX state pairs match`)
   } else {
     console.log(`${phases.length * ids.length} Chromium AX states captured`)

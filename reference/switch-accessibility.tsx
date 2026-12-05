@@ -9,12 +9,13 @@ installDocumentTheme("nova", "light")
 
 function Scene() {
   const [updated, update] = useState(false)
+  const [labelVisible, setLabelVisible] = useState(true)
   return <main className="flex flex-col items-start gap-3 p-4">
     <Switch id="direct" data-fixture="direct" aria-label="Notifications" disabled={updated} />
     <div>
       <Label htmlFor="sibling">Auto sync</Label>
       <Switch id="sibling" data-fixture="sibling" aria-label={updated ? undefined : "Sync controls"} nativeButton render={<button />} />
-      <Label htmlFor="sibling">Backup sync</Label>
+      <Label htmlFor="sibling" style={{ display: labelVisible ? undefined : "none" }}>Backup sync</Label>
     </div>
     <Switch id="wrapped" data-fixture="wrapped" nativeButton render={props => <Label>
       {updated ? "Saved archive" : "Data archive"}<button {...props}>{props.children}<span>Cloud</span></button>
@@ -29,7 +30,9 @@ function Scene() {
     <div>
       <Label id="earlier-adjacent-label" htmlFor="adjacent">Earlier alternative</Label>
       <Switch id="adjacent" data-fixture="adjacent" aria-label="Ignored explicit name" />
-      <Label id="adjacent-label" htmlFor="adjacent">Adjacent label</Label>
+      <Label id="adjacent-label" htmlFor="adjacent" style={{ display: labelVisible ? undefined : "none" }}>
+        Adjacent label<span style={{ display: "none" }}>Extra detail</span>
+      </Label>
     </div>
     <div>
       <Label id="first-ordered-label" htmlFor="ordered">First ordered label</Label>
@@ -39,6 +42,7 @@ function Scene() {
     <Switch id="read-only" data-fixture="read-only" aria-label="Send receipts" readOnly defaultChecked />
     <Switch id="disabled" data-fixture="disabled" aria-label="Delivery tracking" nativeButton render={<button />} disabled defaultChecked />
     <button id="update" onClick={() => update(true)}>Update settings</button>
+    <button id="toggle-label-display" onClick={() => setLabelVisible(!labelVisible)}>Toggle label display</button>
   </main>
 }
 

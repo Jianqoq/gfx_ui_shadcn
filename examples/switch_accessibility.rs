@@ -10,7 +10,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::SemanticRole,
-        var::State,
+        var::{State, StateCell},
     },
     label::{Label, LabelProps},
     style::Style,
@@ -21,8 +21,8 @@ use gfx_ui_shadcn::{
 #[component(hierarchy:root {
     direct sibling_label sibling native_extra wrapped_label { wrapped { native_button_content } }
     outer_fallback implicit_label { implicit inline_tail }
-    named_label { named } adjacent_early adjacent adjacent_label ordered_first ordered_second ordered
-    read_only disabled update
+    named_label { named } adjacent_early adjacent adjacent_label { hidden_label_detail } ordered_first ordered_second ordered
+    read_only disabled update toggle_label_display
 })]
 struct Scene {
     #[child]
@@ -58,6 +58,8 @@ struct Scene {
     #[child]
     adjacent_label: Label,
     #[child]
+    hidden_label_detail: Text,
+    #[child]
     adjacent: Switch,
     #[child]
     ordered_first: Label,
@@ -71,6 +73,8 @@ struct Scene {
     disabled: Switch,
     #[child]
     update: Button,
+    #[child]
+    toggle_label_display: Button,
 }
 
 fn position(widget: &mut impl StyleExt, x: f32, y: f32) {
@@ -306,6 +310,29 @@ impl WidgetInit for Scene {
             .connect(ctx, self.implicit.as_mut())?;
         self.adjacent_early.automation_id("earlier-adjacent-label");
         self.adjacent_label.automation_id("adjacent-label");
+        let label_visible = StateCell::new(true);
+        self.adjacent_label.visible(&label_visible);
+        self.native_extra.visible(&label_visible);
+        self.hidden_label_detail
+            .text("Extra detail".to_owned())
+            .semantic_role(SemanticRole::Label)
+            .accessible_name("Extra detail")
+            .visible(false);
+        self.toggle_label_display.configure(
+            ctx,
+            &theme,
+            ButtonProps {
+                label: "Toggle label display",
+                ..Default::default()
+            },
+            ButtonEvents::new(move |_| {
+                label_visible.set(!label_visible.get_val());
+                Ok(())
+            }),
+        )?;
+        position(self.toggle_label_display.as_mut(), 190., 304.);
+        self.toggle_label_display
+            .automation_id("toggle-label-display");
         self.adjacent_early
             .link()
             .connect(ctx, self.adjacent.as_mut())?;
