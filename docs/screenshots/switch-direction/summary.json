@@ -1,0 +1,69 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "rtlTransformerBlob": "cf2548ec65554a8c89fc6d740cca5b58f6cc3d0f",
+  "browserSources": {
+    "reference/switch-direction.html": "f8001fa7746caea3c31c3cc280c9f90fc82fcbe4a2e6441c548ddd911b4728a4",
+    "reference/switch-direction.tsx": "8c30ce84583fc1ac8f7584b588a71a00a71161f73c69127feb9b6681cf302771",
+    "reference/capture-switch-direction.mjs": "da67546b9f6732f015972c0d7296f16e21e966b1be6bfc85d86c6e0b1e8277ce",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/direction.tsx": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "scenes": 4,
+  "states": 28,
+  "framePairs": 28,
+  "maxGeometryDelta": 0.012500762939453125,
+  "pixelSamples": 70392,
+  "maxRegionMeanRgbDelta": 1.0057692307692307,
+  "maxRgbDelta": 23,
+  "browserMotionSamples": {
+    "primary": {
+      "samples": {
+        "0": 29,
+        "75": 7.2842864990234375,
+        "150": 1
+      },
+      "duration": 150,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "small": {
+      "samples": {
+        "0": 11,
+        "75": -4.51123046875,
+        "150": -9
+      },
+      "duration": 150,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "disabled": {
+      "samples": {
+        "0": 21,
+        "75": 5.488777160644531,
+        "150": 1
+      },
+      "duration": 150,
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "nativeBinarySha256": "a8bf4f700e51d67c29cdac27415e81906ce36b4010daef7264021fb9e46d0863",
+  "nativeSources": {
+    "Cargo.lock": "50c3a2c65a00f1ed2b6d158ff0d479de42d646d9dd8227bcc4cbf835bea05f53",
+    "src/switch.rs": "b2d78938774bdde9468aa2c124e58613ea2378f987726d7aa72a0a1f250552d9",
+    "src/layout_direction.rs": "4fe3507f532f2debb59c486eb2f851684b6670fb53b5654a45aec5ca64379e9b",
+    "src/scoped.rs": "81eb1c9ebd4401f6f20dbeed497dfe82844b1b7b1c8c36c9bb0546ea784650c9",
+    "examples/switch_direction.rs": "71a672c206ea5820ebcc6e72670dec79a368506e96629076efe1565c7ac647f0",
+    "tests/switch_direction.rs": "5fc301d1613baec8d6e9748097a603d7f67e426ae5af1a8bd3b0548e598fd750",
+    "tools/capture_switch_direction.py": "e21974bddbedac91a7f8ffa574c41d1018e996fa53e9a608a85618d0a55d2fe2"
+  },
+  "reviewCaptureSha256": {
+    "browser-nova-light-layout-rtl.png": "fd18cc0d523e8ab05913e4cc3ccc4ca6074c95ea04c0627a7a7573774a70831c",
+    "browser-vega-dark-rtl-space.png": "f0fff37898e70595289b9578c2ac1d44ef842814ce2f1f798e5cbefb9ebd8efc",
+    "native-nova-light-layout-rtl.png": "cfe6cc146a42ff5d3ab485225a3e4073cc5c94d67aad5e266f987f1581a09a4f",
+    "native-vega-dark-rtl-space.png": "b55509de5a00442fc41b92c88c7d1eeb1170d8dad047ba0bbec2069c1d64e2a7"
+  }
+}

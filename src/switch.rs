@@ -3,6 +3,9 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState},
     interaction::Control,
+    layout_direction::{
+        LayoutDirection, LayoutDirectionReading, use_layout_direction, use_rtl_variant,
+    },
     motion,
     native_alias::native_alias,
     style::{ControlColors, Interaction, Style},
@@ -63,6 +66,10 @@ pub struct Switch {
     control: Control,
     #[default(None)]
     model: Option<checkable::Model>,
+    #[default(None)]
+    inline_direction: Option<LayoutDirectionReading>,
+    #[default(None)]
+    rtl_variant: Option<LayoutDirectionReading>,
 }
 // The CSS pseudo-element uses a half-open border box. Rect's shape hit includes its
 // trailing edge, so first apply the renderer's transform-aware layout-box test.
@@ -157,6 +164,8 @@ impl Switch {
             .inset_bottom(px(-7.0));
         self.root.interaction_handle().set_hover_when_disabled(true);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
+        self.inline_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        self.rtl_variant = Some(use_rtl_variant(ctx, self.thumb.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -165,6 +174,8 @@ impl Switch {
         } else {
             self.hit_target.clear_cursor_icon();
         }
+        self.inline_direction.as_ref().unwrap().prepare(ctx)?;
+        self.rtl_variant.as_ref().unwrap().prepare(ctx)?;
         self.model.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> checkable::CheckableContext {
@@ -205,7 +216,12 @@ impl Switch {
             .flex_direction(flex_row())
             .align_items(align_center())
             .border_radius(BorderRadius::all(height / 2.0));
+        let direction = self.inline_direction.as_ref().unwrap().source();
+        let flow = self.bindings.cell([direction.dependency()], move || {
+            direction.get_val().unwrap_or_default()
+        });
         self.surface
+            .layout_direction(&flow)
             .position(absolute())
             .inset_left(px(0.0))
             .inset_top(px(0.0))
@@ -270,9 +286,18 @@ impl Switch {
                 Brush::Solid(palette.get_val().foreground)
             }));
         let checked = state.checked.clone();
-        let offset = self.bindings.cell([checked.dependency()], move || {
-            if checked.get_val() { thumb - 2.0 } else { 0.0 }
-        });
+        let rtl = self.rtl_variant.as_ref().unwrap().source();
+        let offset = self
+            .bindings
+            .cell([checked.dependency(), rtl.dependency()], move || {
+                // The flex row's inline start is inherited. The installed rtl: rule
+                // separately switches the sign of the checked physical translation.
+                match (checked.get_val(), rtl.get_val()) {
+                    (false, _) => 0.0,
+                    (true, Some(LayoutDirection::Rtl)) => 2.0 - thumb,
+                    (true, _) => thumb - 2.0,
+                }
+            });
         let displacement = motion::bind(
             ctx,
             self.id(),
