@@ -24,7 +24,7 @@ fn change(state: &StateCell<Interaction>, edit: impl FnOnce(&mut Interaction)) {
     state.set_if_changed(value);
 }
 impl Control {
-    fn focus_changed(&self, focus_visible: bool) {
+    pub(crate) fn focus_changed(&self, focus_visible: bool) {
         self.focus_visible.set_if_changed(focus_visible);
         change(&self.state, |s| s.focused = focus_visible && !s.disabled);
     }

@@ -4,8 +4,9 @@ use super::{
     style::{self, ToggleSize, ToggleVariant, ToggleVisualState},
 };
 use crate::{
+    bindings::Bindings,
     style::Style,
-    theme::{FONT_FAMILY, Theme},
+    theme::{FONT_FAMILY, Theme, Tokens},
 };
 use gfx_ui::{
     Brush, Color,
@@ -13,13 +14,47 @@ use gfx_ui::{
     elements::SvgDocument,
     layout::StyleExt,
     lib::taffy::{Dimension, LengthPercentage},
+    motion::MotionPolicy,
     prelude::*,
     props::BorderWidths,
     semantics::SemanticRole,
     text::{TextStyle, TextWeight, TextWrap},
+    var::StateCell,
 };
+
+#[derive(Clone, Copy, PartialEq)]
+struct Recipe {
+    variant: ToggleVariant,
+    size: ToggleSize,
+    icon_marker: Option<ToggleIconPosition>,
+    custom: bool,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub(super) struct Inputs {
+    tokens: Tokens,
+    style: Style,
+    motion: MotionPolicy,
+    pressed: bool,
+    disabled: bool,
+    invalid: bool,
+    recipe: Recipe,
+}
+
+fn project<T: Copy + PartialEq + 'static>(
+    bindings: &Bindings,
+    inputs: &StateCell<Inputs>,
+    select: fn(Inputs) -> T,
+) -> StateCell<T> {
+    let current = inputs.clone();
+    bindings
+        .cell([inputs.dependency()], move || select(current.get_val()))
+        .as_state()
+        .clone()
+}
+
 impl Toggle {
-    pub(super) fn apply_skin(
+    pub(super) fn configure_skin(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
@@ -27,25 +62,98 @@ impl Toggle {
         props: ToggleProps<'_>,
         document: Option<SvgDocument>,
     ) -> gfx_ui::errors::Result<()> {
+        let recipe = Recipe {
+            variant: props.variant,
+            size: props.size,
+            icon_marker: document.as_ref().map(|_| props.icon_position),
+            custom: props.custom,
+        };
+        let theme = theme.clone();
+        let state = state.clone();
+        // One input publication keeps theme, policy, props, and effective state coherent.
+        let inputs = self.bindings.cell(
+            [
+                theme.tokens.dependency(),
+                theme.style.dependency(),
+                theme.motion.dependency(),
+                state.pressed.dependency(),
+                state.disabled.dependency(),
+                state.invalid.dependency(),
+            ],
+            move || Inputs {
+                tokens: theme.tokens.get_val(),
+                style: theme.style.get_val(),
+                motion: theme.motion.get_val(),
+                pressed: state.pressed.get_val(),
+                disabled: state.disabled.get_val(),
+                invalid: state.invalid.get_val(),
+                recipe,
+            },
+        );
+        let current = if let Some(current) = &self.skin_inputs {
+            current.clone()
+        } else {
+            let current = StateCell::new(inputs.get_val());
+            self.install_skin(ctx, &current)?;
+            self.skin_inputs = Some(current.clone());
+            current
+        };
+        // Rebind inputs into existing tracks so unchanged CSS targets keep their playheads.
+        self.bindings.watch(inputs.as_state(), move |inputs| {
+            current.set_if_changed(inputs)
+        });
+        self.apply_content(props, document);
+        Ok(())
+    }
+
+    fn apply_content(&mut self, props: ToggleProps<'_>, document: Option<SvgDocument>) {
+        self.label
+            .text(props.label.to_owned())
+            .visible(!props.label.is_empty());
+        self.content.visible(props.custom);
+        let end = props.icon_position == ToggleIconPosition::InlineEnd;
+        for (trailing, icon) in [(false, &mut self.leading), (true, &mut self.trailing)] {
+            icon.visible(document.is_some() && trailing == end);
+            if trailing == end
+                && let Some(document) = &document
+            {
+                icon.document(document.clone());
+            }
+        }
+    }
+
+    fn install_skin(
+        &mut self,
+        ctx: &mut BuildContext,
+        inputs: &StateCell<Inputs>,
+    ) -> gfx_ui::errors::Result<()> {
+        let bindings = self.skin_bindings.clone();
+        let theme = Theme {
+            tokens: project(&bindings, inputs, |inputs| inputs.tokens),
+            style: project(&bindings, inputs, |inputs| inputs.style),
+            motion: project(&bindings, inputs, |inputs| inputs.motion),
+        };
+        let pressed = project(&bindings, inputs, |inputs| inputs.pressed);
+        let invalid = project(&bindings, inputs, |inputs| inputs.invalid);
+        let disabled = project(&bindings, inputs, |inputs| inputs.disabled);
+        let recipe = project(&bindings, inputs, |inputs| inputs.recipe);
         let inherited = self.content_style.as_ref().unwrap().inherited.source();
         let ambient = inherited.clone();
         let tokens = theme.tokens.clone();
         let interaction = self.control.state.clone();
-        let pressed = state.pressed.clone();
-        let invalid = state.invalid.clone();
         let group = self.group.as_ref().map(|g| g.config()).unwrap_or_default();
-        let group_config = group.clone();
-        let own_variant = props.variant;
-        let variant = self.bindings.cell([group.dependency()], move || {
-            group_config.get_val().variant.unwrap_or(own_variant)
+        let variant = bindings.cell([group.dependency(), recipe.dependency()], {
+            let group = group.clone();
+            let recipe = recipe.clone();
+            move || group.get_val().variant.unwrap_or(recipe.get_val().variant)
         });
-        let group_config = group.clone();
-        let own_size = props.size;
-        let size = self.bindings.cell([group.dependency()], move || {
-            group_config.get_val().size.unwrap_or(own_size)
+        let size = bindings.cell([group.dependency(), recipe.dependency()], {
+            let group = group.clone();
+            let recipe = recipe.clone();
+            move || group.get_val().size.unwrap_or(recipe.get_val().size)
         });
         let palette_variant = variant.clone();
-        let target = self.bindings.cell(
+        let target = bindings.cell(
             [
                 tokens.dependency(),
                 interaction.dependency(),
@@ -79,7 +187,7 @@ impl Toggle {
         let shadow_variant = variant.clone();
         let shadow_group = group.clone();
         let grouped = self.group.is_some();
-        let subtle_outline_shadow = self.bindings.cell(
+        let subtle_outline_shadow = bindings.cell(
             [
                 style.dependency(),
                 shadow_variant.dependency(),
@@ -94,9 +202,9 @@ impl Toggle {
         );
         self.bind_paint(
             ctx,
-            theme,
+            &theme,
             target.as_state(),
-            &state.disabled,
+            &disabled,
             subtle_outline_shadow.as_state(),
         );
         let direction = self.layout_direction.as_ref().unwrap().source();
@@ -105,7 +213,7 @@ impl Toggle {
             .as_ref()
             .map(|member| member.layout_direction())
             .unwrap_or_default();
-        let flow = self.bindings.cell(
+        let flow = bindings.cell(
             [direction.dependency(), group_direction.dependency()],
             move || {
                 direction
@@ -121,28 +229,20 @@ impl Toggle {
             .align_items(align_center())
             .justify_content(justify_center())
             .flex_shrink(if self.group.is_some() { 0.0 } else { 1.0 });
-        let layout_motion = GeometryMotion::new(
-            &self.bindings,
-            self.id(),
-            theme,
-            &self.layout_mounted,
-            grouped,
-        );
-        let border_target = self
-            .bindings
-            .cell([variant.dependency(), group.dependency()], {
-                let variant = variant.clone();
-                let group = group.clone();
-                move || {
-                    group
-                        .get_val()
-                        .borders(if variant.get_val() == ToggleVariant::Outline {
-                            1.0
-                        } else {
-                            0.0
-                        })
-                }
-            });
+        let layout_motion = GeometryMotion::new(&bindings, self.id(), &theme, &self.layout_mounted);
+        let border_target = bindings.cell([variant.dependency(), group.dependency()], {
+            let variant = variant.clone();
+            let group = group.clone();
+            move || {
+                group
+                    .get_val()
+                    .borders(if variant.get_val() == ToggleVariant::Outline {
+                        1.0
+                    } else {
+                        0.0
+                    })
+            }
+        });
         let border_widths = layout_motion.borders(ctx, border_target.as_state());
         self.surface
             .layout_direction(&flow)
@@ -158,7 +258,7 @@ impl Toggle {
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
         let metric_size = size.clone();
-        let metrics = self.bindings.cell(
+        let metrics = bindings.cell(
             [tokens.dependency(), style.dependency(), size.dependency()],
             move || {
                 style::metrics(
@@ -171,15 +271,13 @@ impl Toggle {
         self.content_style.as_mut().unwrap().metrics = Some(metrics.as_state().clone());
         let foreground = self.foreground.clone();
         let m = metrics.clone();
-        let font_target = self
-            .bindings
-            .cell([m.dependency()], move || m.get_val().font);
+        let font_target = bindings.cell([m.dependency()], move || m.get_val().font);
         let content_font = layout_motion.length(ctx, font_target.as_state());
         // The component recipe supplies text defaults through the render root. Nested authored
         // declarations can override individual fields without reconfiguring the Toggle.
         ctx.provide_default_text_style(
             self.root.id(),
-            self.bindings.value(
+            bindings.value(
                 [
                     inherited.dependency(),
                     foreground.dependency(),
@@ -204,19 +302,17 @@ impl Toggle {
             ),
         )?;
         let m = metrics.clone();
-        let height_target = self
-            .bindings
-            .cell([m.dependency()], move || m.get_val().height);
+        let height_target = bindings.cell([m.dependency()], move || m.get_val().height);
         let height = layout_motion.length(ctx, height_target.as_state());
         self.root
-            .height(&self.bindings.cell([height.dependency()], {
+            .height(&bindings.cell([height.dependency()], {
                 let height = height.clone();
                 move || Dimension::length(height.get_val())
             }))
-            .min_width(&self.bindings.cell([height.dependency()], move || {
+            .min_width(&bindings.cell([height.dependency()], move || {
                 gfx_ui::lib::taffy::LengthPercentageAuto::length(height.get_val())
             }))
-            .width(&self.bindings.cell([group.dependency()], {
+            .width(&bindings.cell([group.dependency()], {
                 let group = group.clone();
                 let grouped = self.group.is_some();
                 move || {
@@ -233,7 +329,7 @@ impl Toggle {
         let group_config = group.clone();
         let outer = theme.tokens.clone();
         let style = theme.style.clone();
-        let radius = self.bindings.cell(
+        let radius = bindings.cell(
             [
                 m.dependency(),
                 group.dependency(),
@@ -258,28 +354,27 @@ impl Toggle {
         // The authored pl/pr markers are physical sides even when flex-inline order reverses.
         let authored = self.content_style.as_ref().unwrap().markers();
         for leading in [true, false] {
-            let builtin = props.icon.is_some()
-                && props.icon_position
-                    == if leading {
-                        ToggleIconPosition::InlineStart
-                    } else {
-                        ToggleIconPosition::InlineEnd
-                    };
+            let edge = if leading {
+                ToggleIconPosition::InlineStart
+            } else {
+                ToggleIconPosition::InlineEnd
+            };
             let config = group.clone();
             let size = size.clone();
-            let grouped = self.group.is_some();
             let authored = authored.clone();
-            let custom = props.custom;
-            let padding = self.bindings.cell(
+            let recipe = recipe.clone();
+            let padding = bindings.cell(
                 [
                     config.dependency(),
                     size.dependency(),
                     authored.dependency(),
+                    recipe.dependency(),
                 ],
                 move || {
                     let authored = authored.get_val();
-                    let marker = builtin
-                        || custom
+                    let recipe = recipe.get_val();
+                    let marker = recipe.icon_marker == Some(edge)
+                        || recipe.custom
                             && if leading {
                                 authored.start
                             } else {
@@ -300,7 +395,7 @@ impl Toggle {
                 },
             );
             let length = layout_motion.length(ctx, padding.as_state());
-            let padding = self.bindings.cell([length.dependency()], move || {
+            let padding = bindings.cell([length.dependency()], move || {
                 LengthPercentage::length(length.get_val())
             });
             if leading {
@@ -309,31 +404,17 @@ impl Toggle {
                 self.surface.pad_right(&padding);
             }
         }
-        self.label
-            .text(props.label.to_owned())
-            .visible(!props.label.is_empty())
-            .flex_shrink(0.0);
+        self.label.flex_shrink(0.0);
         self.content
             .layout_direction(&flow)
-            .visible(props.custom)
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(4.0));
-        let end = props.icon_position == ToggleIconPosition::InlineEnd;
-        for (trailing, icon) in [(false, &mut self.leading), (true, &mut self.trailing)] {
-            let m = metrics.clone();
-            let size = self.bindings.cell([m.dependency()], move || {
-                Dimension::length(m.get_val().icon)
-            });
-            icon.width(&size)
-                .height(&size)
-                .flex_shrink(0.0)
-                .visible(document.is_some() && trailing == end);
-            if trailing == end
-                && let Some(document) = &document
-            {
-                icon.document(document.clone());
-            }
+        let icon_size = bindings.cell([metrics.dependency()], move || {
+            Dimension::length(metrics.get_val().icon)
+        });
+        for icon in [&mut self.leading, &mut self.trailing] {
+            icon.width(&icon_size).height(&icon_size).flex_shrink(0.0);
         }
         Ok(())
     }

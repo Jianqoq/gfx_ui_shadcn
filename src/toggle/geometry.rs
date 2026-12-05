@@ -1,4 +1,4 @@
-//! Authored ToggleItem geometry sampled by the shared Motion queue.
+//! Authored Toggle geometry sampled by the shared Motion queue.
 use crate::{bindings::Bindings, motion, style::Style, theme::Theme};
 use gfx_ui::{
     build::BuildContext,
@@ -11,7 +11,7 @@ use gfx_ui::{
 pub(super) struct GeometryMotion<'a> {
     bindings: &'a Bindings,
     owner: ElementId,
-    policy: Option<StateCell<MotionPolicy>>,
+    policy: StateCell<MotionPolicy>,
 }
 
 impl<'a> GeometryMotion<'a> {
@@ -20,30 +20,27 @@ impl<'a> GeometryMotion<'a> {
         owner: ElementId,
         theme: &Theme,
         mounted: &StateCell<bool>,
-        grouped: bool,
     ) -> Self {
-        let policy = grouped.then(|| {
-            let style = theme.style.clone();
-            let motion = theme.motion.clone();
-            let mounted = mounted.clone();
-            bindings
-                .cell(
-                    [
-                        style.dependency(),
-                        motion.dependency(),
-                        mounted.dependency(),
-                    ],
-                    move || {
-                        if mounted.get_val() && style.get_val() == Style::Nova {
-                            motion.get_val()
-                        } else {
-                            MotionPolicy::Instant
-                        }
-                    },
-                )
-                .as_state()
-                .clone()
-        });
+        let style = theme.style.clone();
+        let motion = theme.motion.clone();
+        let mounted = mounted.clone();
+        let policy = bindings
+            .cell(
+                [
+                    style.dependency(),
+                    motion.dependency(),
+                    mounted.dependency(),
+                ],
+                move || {
+                    if mounted.get_val() && style.get_val() == Style::Nova {
+                        motion.get_val()
+                    } else {
+                        MotionPolicy::Instant
+                    }
+                },
+            )
+            .as_state()
+            .clone();
         Self {
             bindings,
             owner,
@@ -52,10 +49,7 @@ impl<'a> GeometryMotion<'a> {
     }
 
     pub(super) fn length(&self, ctx: &mut BuildContext, target: &StateCell<f32>) -> StateCell<f32> {
-        self.policy.as_ref().map_or_else(
-            || target.clone(),
-            |policy| motion::bind(ctx, self.owner, self.bindings, target, policy),
-        )
+        motion::bind(ctx, self.owner, self.bindings, target, &self.policy)
     }
 
     pub(super) fn corners(
@@ -113,9 +107,6 @@ impl<'a> GeometryMotion<'a> {
         lengths: impl Fn(T) -> [f32; 4] + Copy + 'static,
         combine: impl Fn([f32; 4]) -> T + 'static,
     ) -> StateCell<T> {
-        if self.policy.is_none() {
-            return target.clone();
-        }
         // Each physical CSS side reverses and retargets independently. Only recombine
         // sampled values for the primitive's native geometry setter.
         let sides = [0, 1, 2, 3].map(|index| {

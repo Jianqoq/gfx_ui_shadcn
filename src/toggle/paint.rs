@@ -88,7 +88,7 @@ impl Toggle {
         subtle_outline_shadow: &StateCell<bool>,
     ) {
         let owner = self.id();
-        let bindings = &self.bindings;
+        let bindings = &self.skin_bindings;
         let style = theme.style.clone();
         let policy = theme.motion.clone();
         // Nova transitions all these paint channels; Vega limits transitions to color and shadow.

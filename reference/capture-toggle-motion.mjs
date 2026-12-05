@@ -122,8 +122,40 @@ try {
         }
       })
       assert.ok(reverse.length > 35 && reverse.length < 36, JSON.stringify(reverse))
+
+      // Retain the same focused React Toggle and enlarge it while the shadow is paused.
+      let sizeChange
+      if (variant !== "joined") {
+        await page.keyboard.press("Tab")
+        sizeChange = await id("subject").evaluate(node => {
+          const css = getComputedStyle(node)
+          const shadow = node.getAnimations().find(animation => animation.transitionProperty === "box-shadow")
+          shadow.pause()
+          shadow.currentTime = 37.5
+          const initial = { height: parseFloat(css.height), shadow: css.boxShadow }
+          document.querySelector('[data-testid="reconfigure"]').click()
+          const height = parseFloat(css.height)
+          const transitions = node.getAnimations()
+          const geometry = transitions.filter(animation => animation !== shadow)
+          for (const animation of geometry) animation.pause()
+          const samples = [0, 37.5, 75, 150].map(time => {
+            for (const animation of geometry) animation.currentTime = time
+            return { time, height: parseFloat(css.height), shadow: css.boxShadow }
+          })
+          return {
+            initial, height, samples, retained: transitions.includes(shadow),
+            focused: node.matches(":focus-visible"),
+            heightTransition: geometry.some(animation => animation.transitionProperty === "height"),
+            shadowTime: Number(shadow.currentTime),
+          }
+        })
+        assert.ok(sizeChange.retained && sizeChange.focused)
+        assert.equal(sizeChange.shadowTime, 37.5)
+        assert.equal(sizeChange.heightTransition, style === "nova")
+        assert.ok(sizeChange.samples.every(sample => sample.shadow === sizeChange.initial.shadow))
+      }
       assert.deepEqual(errors, [])
-      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, reverse })
+      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, reverse, sizeChange })
       await page.close()
     }
   }
@@ -143,7 +175,7 @@ try {
     browser: await browser.version(), sources, cases,
   }, null, 2) + "\n")
   console.log(cases.length + " Toggle motion scenes / " + cases.reduce((n, test) =>
-    n + test.forward.samples.length + 2 + test.reverse.samples.length, 0) + " states")
+    n + test.forward.samples.length + 2 + test.reverse.samples.length + (test.sizeChange?.samples.length ?? 0), 0) + " states")
 } finally {
   await browser?.close()
   await server.close()

@@ -18,7 +18,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Svg, SvgDocument, Text},
     macros::component,
-    var::StateCell,
+    var::{StateCell, batch},
 };
 pub use state::{ToggleEvents, ToggleState};
 pub use style::{ToggleMetrics, ToggleSize, ToggleVariant, ToggleVisualState};
@@ -61,6 +61,10 @@ pub struct Toggle {
     pub(crate) group: Option<crate::toggle_group::Member>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(Bindings::default())]
+    skin_bindings: Bindings,
+    #[default(None)]
+    skin_inputs: Option<StateCell<skin::Inputs>>,
     #[default(Control::default())]
     control: Control,
     #[default(StateCell::default())]
@@ -86,7 +90,8 @@ impl Toggle {
             self.content.as_ref(),
         )?);
         self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        self.skin_bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability.as_ref().unwrap().prepare(ctx)?;
@@ -118,43 +123,44 @@ impl Toggle {
             .map(|icon| SvgDocument::parse(icon, theme.tokens.get_val().foreground))
             .transpose()?;
         self.availability.as_ref().unwrap().validate(ctx)?;
-        // Rebinding owns only this control's root handlers/timelines. Recursive teardown
-        // retired caller-owned dynamic content even though those nodes remained mounted.
+        // Replace root event handlers and input subscriptions. Retained descendants and
+        // CSS property tracks belong to the widget lifetime.
         self.root.drop_events(ctx)?;
         self.bindings.clear();
-        self.root.drop_animations(ctx)?;
-        let state = match self.group.clone() {
-            Some(member) => {
-                let scope = self.bindings.clone();
-                member.bind(&scope, self, ctx, state)?
-            }
-            None => state.clone(),
-        };
-        // Resolve the actual native button after group binding without mutating either
-        // authored source. This also drives the wrapper's :disabled opacity and focus.
-        let state = ToggleState {
-            disabled: self
-                .availability
-                .as_ref()
-                .unwrap()
-                .bind_disabled(&self.bindings, &state.disabled),
-            ..state
-        };
-        self.control
-            .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
-        self.root
-            .interaction_handle()
-            .set_descendant_click_activation(props.custom);
-        self.apply_skin(ctx, theme, &state, props, document)?;
-        state::install(
-            self.root.as_mut(),
-            ctx,
-            &self.bindings,
-            &state,
-            self.group.clone(),
-            props.accessible_name.unwrap_or(props.label),
-            events,
-        );
-        Ok(())
+        batch(|| {
+            let state = match self.group.clone() {
+                Some(member) => {
+                    let scope = self.bindings.clone();
+                    member.bind(&scope, self, ctx, state)?
+                }
+                None => state.clone(),
+            };
+            // Resolve the native availability after group binding without mutating either
+            // authored source. It also drives wrapper opacity and keyboard focus styling.
+            let state = ToggleState {
+                disabled: self
+                    .availability
+                    .as_ref()
+                    .unwrap()
+                    .bind_disabled(&self.bindings, &state.disabled),
+                ..state
+            };
+            self.control
+                .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
+            self.root
+                .interaction_handle()
+                .set_descendant_click_activation(props.custom);
+            self.configure_skin(ctx, theme, &state, props, document)?;
+            state::install(
+                self.root.as_mut(),
+                ctx,
+                &self.bindings,
+                &state,
+                self.group.clone(),
+                props.accessible_name.unwrap_or(props.label),
+                events,
+            );
+            Ok(())
+        })
     }
 }

@@ -258,3 +258,105 @@ fn same_frame_availability_changes_keep_the_in_flight_toggle_focus_shadow() {
         });
     }
 }
+
+#[test]
+fn reconfiguring_standalone_toggle_retains_its_focus_playhead_and_animates_nova_size() {
+    let browser: serde_json::Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/toggle-motion-browser.json"
+    ))
+    .unwrap();
+    for case in browser["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|case| case["variant"] != "joined")
+    {
+        with_build_context(|ctx| {
+            let style = if case["style"] == "nova" {
+                Style::Nova
+            } else {
+                Style::Vega
+            };
+            let mode = if case["mode"] == "light" {
+                crate::theme::Mode::Light
+            } else {
+                crate::theme::Mode::Dark
+            };
+            let theme = Theme::new(mode, style);
+            let state = ToggleState::default();
+            let props = ToggleProps {
+                label: "Toggle",
+                variant: if case["variant"] == "outline" {
+                    ToggleVariant::Outline
+                } else {
+                    ToggleVariant::Default
+                },
+                ..Default::default()
+            };
+            let mut toggle = Toggle::build(ctx).unwrap();
+            toggle
+                .configure(ctx, &theme, &state, props, ToggleEvents::default())
+                .unwrap();
+            let viewport = (160.0, 64.0);
+            settled_semantic_snapshot(toggle.as_mut(), ctx, viewport).unwrap();
+            toggle.control.focus_changed(true);
+            state.pressed.set(true);
+            ctx.motion_manager.update_animations().unwrap();
+            seek_paint(&toggle, ctx, 37.5);
+            let ring = toggle.surface.get_shadows();
+            let owner = toggle.id();
+            let playing: Vec<_> = ctx
+                .motion_manager
+                .get_component_animations(&owner)
+                .into_iter()
+                .filter(|id| ctx.motion_manager.get(*id).unwrap().duration == millis(150.0))
+                .collect();
+            assert!(!playing.is_empty());
+            let enlarged = ToggleProps {
+                size: ToggleSize::Lg,
+                ..props
+            };
+            let replacement = Theme::new(mode, style);
+            toggle
+                .configure(ctx, &replacement, &state, enlarged, ToggleEvents::default())
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            assert_eq!(toggle.id(), owner);
+            assert_eq!(
+                toggle.surface.get_shadows(),
+                ring,
+                "{style:?} focus ring changed on configure"
+            );
+            for id in &playing {
+                assert_eq!(ctx.motion_manager.get(*id).unwrap().duration, millis(150.0));
+            }
+            let reference = &case["sizeChange"];
+            let samples = reference["samples"].as_array().unwrap();
+            assert_eq!(samples.len(), 4);
+            for sample in samples {
+                for id in ctx.motion_manager.get_component_animations(&owner) {
+                    if playing.contains(&id)
+                        || ctx.motion_manager.get(id).unwrap().duration.is_zero()
+                    {
+                        continue;
+                    }
+                    ctx.motion_manager.pause_animation(id);
+                    ctx.motion_manager
+                        .get_mut(id)
+                        .unwrap()
+                        .seek(millis(sample["time"].as_f64().unwrap()));
+                }
+                ctx.motion_manager.update_animations().unwrap();
+                settled_semantic_snapshot(toggle.as_mut(), ctx, viewport).unwrap();
+                let height = ctx.tree.node(owner).unwrap().size().1;
+                let expected = sample["height"].as_f64().unwrap();
+                assert!(
+                    (f64::from(height) - expected).abs() < 0.025,
+                    "{style:?} height at {} ms native {height} Chromium {expected}",
+                    sample["time"]
+                );
+                assert_shadow_frame(&toggle, sample);
+            }
+        });
+    }
+}

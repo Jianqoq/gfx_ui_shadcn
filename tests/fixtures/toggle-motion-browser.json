@@ -9,8 +9,8 @@
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-motion.html": "737db7c3163f5d3c8dd7fa5a748370ca79c1d741e1aa22ea68a229f1bf94240a",
-    "reference/toggle-motion.tsx": "5af9aadf96680d27acd1b6f91386ec81f527d639fc384f3208c790d4a3a2f40e",
-    "reference/capture-toggle-motion.mjs": "9d0e00ca32d944c9f3c33bb3c9ed1b72f23f6c9a102b30d5d6a40220197f7396",
+    "reference/toggle-motion.tsx": "932242458513ddbd1507df7e471a9a617cc0922be5c22ab4f715ef461b1a7915",
+    "reference/capture-toggle-motion.mjs": "37316ba1b8ab4761244a063eb58e371748a52c6a16533e803c978cf7cd78d12a",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
@@ -86,6 +86,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 32,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 32,
+        "samples": [
+          {
+            "time": 0,
+            "height": 32,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 32.9375,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 35.0938,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 36,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": true,
+        "shadowTime": 37.5
       }
     },
     {
@@ -159,6 +192,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 32,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 32,
+        "samples": [
+          {
+            "time": 0,
+            "height": 32,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 32.9375,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 35.0938,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 36,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": true,
+        "shadowTime": 37.5
       }
     },
     {
@@ -305,6 +371,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 32,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 32,
+        "samples": [
+          {
+            "time": 0,
+            "height": 32,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 32.9375,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 35.0938,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 36,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": true,
+        "shadowTime": 37.5
       }
     },
     {
@@ -378,6 +477,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 32,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 32,
+        "samples": [
+          {
+            "time": 0,
+            "height": 32,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 32.9375,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 35.0938,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 36,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": true,
+        "shadowTime": 37.5
       }
     },
     {
@@ -524,6 +656,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 36,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 40,
+        "samples": [
+          {
+            "time": 0,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": false,
+        "shadowTime": 37.5
       }
     },
     {
@@ -597,6 +762,39 @@
             "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 36,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+        },
+        "height": 40,
+        "samples": [
+          {
+            "time": 0,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 75,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 150,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": false,
+        "shadowTime": 37.5
       }
     },
     {
@@ -743,6 +941,39 @@
             "shadow": "none"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 36,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        "height": 40,
+        "samples": [
+          {
+            "time": 0,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 75,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          },
+          {
+            "time": 150,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": false,
+        "shadowTime": 37.5
       }
     },
     {
@@ -816,6 +1047,39 @@
             "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
           }
         ]
+      },
+      "sizeChange": {
+        "initial": {
+          "height": 36,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+        },
+        "height": 40,
+        "samples": [
+          {
+            "time": 0,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 37.5,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 75,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          },
+          {
+            "time": 150,
+            "height": 40,
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        ],
+        "retained": true,
+        "focused": true,
+        "heightTransition": false,
+        "shadowTime": 37.5
       }
     },
     {

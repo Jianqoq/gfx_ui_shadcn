@@ -778,6 +778,13 @@ same-frame disable/enable writes and Space leave its painted pixels unchanged, a
 check that blur removes the ring. Chromium retains both the animation identity and its
 37.5 ms playhead across the availability batch.
 
+A retained Toggle keeps its property motion tracks when `configure` replaces its theme,
+state, handlers, or recipe. The former rebind recreated every track at its final value,
+causing an in-flight focus shadow and Nova geometry to jump. The widget now reacts to one
+configuration snapshot through its existing tracks. Nova animates changed geometry and
+Vega applies it immediately. The browser oracle samples 32 size-change frames across both
+styles, modes and standalone variants, with the same shadow playhead held throughout.
+
 [Native Nova outline at 37.5 ms](screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png)
 and [the Chromium capture](screenshots/toggle-motion/browser-toggle-motion-nova-light-outline-quarter.png).
 

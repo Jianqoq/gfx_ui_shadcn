@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import { Button } from "./generated/components/button"
 import { Toggle } from "./generated/components/toggle"
@@ -13,6 +15,7 @@ const tokens = THEMES.find(theme => theme.name === "neutral")!.cssVars![mode]
 const theme = Object.fromEntries(Object.entries(tokens).map(([key, value]) => ["--" + key, value]))
 
 function Scene() {
+  const [size, setSize] = useState<"default" | "lg">("default")
   return (
     <main className={mode === "dark" ? "dark" : ""} style={{
       ...theme, background: "var(--background)", color: "var(--foreground)",
@@ -24,7 +27,10 @@ function Scene() {
             <ToggleGroupItem value="first" data-testid="subject">Toggle</ToggleGroupItem>
             <ToggleGroupItem value="second" data-testid="next">Next</ToggleGroupItem>
           </ToggleGroup>
-        : <Toggle data-testid="subject" variant={variant}>Toggle</Toggle>}
+        : <Toggle data-testid="subject" variant={variant} size={size}>Toggle</Toggle>}
+      <button hidden data-testid="reconfigure" onClick={() => flushSync(() => setSize("lg"))}>
+        Enlarge Toggle
+      </button>
       <Button data-testid="after" variant="outline">After</Button>
     </main>
   )

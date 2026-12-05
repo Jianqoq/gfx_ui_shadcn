@@ -61,6 +61,10 @@ in four Nova/Vega Light/Dark scenes. Run the native `toggle_bidi` example with t
 `SHADCN_VEGA` and `SHADCN_DARK` switches to compare live DX12 geometry and capture window images.
 The native integration test also compares visual cluster order and left/right edges.
 
+Run `node reference/capture-toggle-motion.mjs` to collect the pinned Toggle focus shadow
+and standalone size reconfiguration frames. The Release unit tests compare the retained
+native Motion tracks with those browser samples.
+
 Run `node reference/capture-toggle-group-layout.mjs` to capture live ToggleGroup spacing and
 size changes across Nova/Vega, light/dark and both orientations. Native geometry and reversal
 are exercised by the `toggle_group_layout` integration test and its DX12 example.
