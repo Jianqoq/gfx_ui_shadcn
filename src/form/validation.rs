@@ -45,3 +45,126 @@ impl Registration {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        checkable::CheckableState,
+        checkbox::{
+            Checkbox, CheckboxGroup, CheckboxGroupAsyncValidator, CheckboxGroupFieldOptions,
+            CheckboxGroupFieldState, CheckboxGroupMember, CheckboxGroupState,
+            CheckboxGroupValidationCompletion, CheckboxGroupValidationPolicy,
+        },
+        form::{FieldProps, Form},
+        theme::Theme,
+    };
+    use gfx_ui::{
+        build::Widget,
+        lib::tokio,
+        macros::component,
+        testing::{with_build_context, with_message_bus},
+        utils::async_executor::AsyncExecutor,
+    };
+    use std::future::pending;
+
+    #[component(hierarchy:form {group {member} outside})]
+    struct Scene {
+        #[child]
+        form: Form,
+        #[child]
+        group: CheckboxGroup,
+        #[child]
+        member: Checkbox,
+        #[child]
+        outside: Checkbox,
+    }
+
+    #[test]
+    fn pending_logical_validation_owns_submission_only_for_its_registered_inputs() {
+        with_message_bus::<CheckboxGroupValidationCompletion, _>(|sender, _| {
+            let runtime = tokio::runtime::Runtime::new().unwrap();
+            let executor = AsyncExecutor::new(runtime.handle().clone(), sender.clone());
+            with_build_context(|ctx| {
+                let mut scene = Scene::build(ctx).unwrap();
+                let form = scene.form.context();
+                let latest = Rc::new(std::cell::RefCell::new(None));
+                let token = latest.clone();
+                let validator = CheckboxGroupAsyncValidator::new(&executor, move |_, _, cancel| {
+                    token.replace(Some(cancel));
+                    pending()
+                });
+                scene
+                    .group
+                    .configure_validated(
+                        ctx,
+                        &CheckboxGroupState::default(),
+                        "Alerts",
+                        Default::default(),
+                        CheckboxGroupFieldOptions {
+                            form: &form,
+                            name: "alerts",
+                            state: &CheckboxGroupFieldState::default(),
+                            mode: ValidationMode::OnSubmit,
+                            validate: None,
+                        }
+                        .with_validation(CheckboxGroupValidationPolicy {
+                            asynchronous: Some(validator),
+                            ..Default::default()
+                        }),
+                    )
+                    .unwrap();
+                let group = scene.group.context();
+                let grouped = CheckableState::default();
+                grouped.value.set("enabled".into());
+                grouped.required.set(true);
+                let theme = Theme::default();
+                scene
+                    .member
+                    .configure_grouped(
+                        ctx,
+                        &theme,
+                        &grouped,
+                        Default::default(),
+                        CheckboxGroupMember::Item(&group),
+                        Default::default(),
+                    )
+                    .unwrap();
+                form.bind(ctx, scene.member.as_ref(), FieldProps::default())
+                    .unwrap();
+
+                assert!(
+                    !form.check_validity(ctx).unwrap(),
+                    "raw validity still sees the required input"
+                );
+                assert_eq!(form.submit_in(ctx).unwrap(), (true, None));
+
+                let outside = CheckableState::default();
+                outside.required.set(true);
+                scene
+                    .outside
+                    .configure(
+                        ctx,
+                        &theme,
+                        &outside,
+                        Default::default(),
+                        Default::default(),
+                    )
+                    .unwrap();
+                form.bind(ctx, scene.outside.as_ref(), FieldProps::default())
+                    .unwrap();
+                assert_eq!(
+                    form.submit_in(ctx).unwrap(),
+                    (false, Some(scene.outside.id()))
+                );
+                let token = latest.borrow().clone().unwrap();
+                assert!(!token.is_cancelled());
+                ctx.remove(scene.group.id()).unwrap();
+                assert!(
+                    token.is_cancelled(),
+                    "removing the native view cancels its current validation"
+                );
+            });
+        });
+    }
+}

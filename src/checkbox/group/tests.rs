@@ -273,3 +273,84 @@ fn checkbox_field_validates_all_enabled_inputs_and_focuses_the_registered_group_
         assert!(form.data(ctx).unwrap().entries.is_empty());
     });
 }
+
+#[test]
+fn checkbox_synchronous_validation_uses_the_same_debounced_change_deadline() {
+    use crate::{
+        checkable::CheckableState,
+        checkbox::{Checkbox, CheckboxGroupValidationPolicy},
+        form::{Form, ValidationMode},
+        theme::Theme,
+    };
+    use gfx_ui::testing::with_build_context;
+    use std::{cell::Cell, time::Duration};
+
+    #[component(hierarchy:form {group {item}})]
+    struct Scene {
+        #[child]
+        form: Form,
+        #[child]
+        group: CheckboxGroup,
+        #[child]
+        item: Checkbox,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let form = scene.form.context();
+        let group_state = CheckboxGroupState::default();
+        let calls = Rc::new(Cell::new(0));
+        let received = calls.clone();
+        scene
+            .group
+            .configure_validated(
+                ctx,
+                &group_state,
+                "Alerts",
+                Default::default(),
+                CheckboxGroupFieldOptions {
+                    form: &form,
+                    name: "alerts",
+                    state: &CheckboxGroupFieldState::default(),
+                    mode: ValidationMode::OnChange,
+                    validate: Some(Rc::new(move |values, _| {
+                        assert_eq!(values, ["last"]);
+                        received.set(received.get() + 1);
+                        None
+                    })),
+                }
+                .with_validation(CheckboxGroupValidationPolicy {
+                    debounce: Duration::from_millis(100),
+                    ..Default::default()
+                }),
+            )
+            .unwrap();
+        let group = scene.group.context();
+        scene
+            .item
+            .configure_grouped(
+                ctx,
+                &Theme::default(),
+                &CheckableState::default(),
+                Default::default(),
+                CheckboxGroupMember::Item(&group),
+                Default::default(),
+            )
+            .unwrap();
+        let model = group.model().unwrap();
+        let field = model.field();
+        group_state.values.set(values(&["first"]));
+        field.prepare(&model, ctx).unwrap();
+        group_state.values.set(values(&["last"]));
+        field.prepare(&model, ctx).unwrap();
+        assert_eq!(calls.get(), 0);
+        field.deadline_reached();
+        field.prepare(&model, ctx).unwrap();
+        field.prepare(&model, ctx).unwrap();
+        assert_eq!(calls.get(), 1);
+        assert_eq!(
+            scene.group.field_context().status.get_val().valid,
+            Some(true)
+        );
+    });
+}

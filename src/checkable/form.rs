@@ -10,6 +10,7 @@ impl Model {
         self.context().state()?;
         let context = self.context();
         let reset = context.clone();
+        let validation = context.clone();
         let target = self.owner();
         Ok(Control::new(ctx, move |name| {
             let input = context.form_snapshot(name)?;
@@ -27,6 +28,7 @@ impl Model {
                 focus_target: Some(target),
             })
         })
-        .with_reset(move || reset.reset_input()))
+        .with_reset(move || reset.reset_input())
+        .with_logical_validation_owner(move || validation.logical_validation_owner()))
     }
 }

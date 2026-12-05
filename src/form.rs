@@ -82,6 +82,7 @@ pub struct Control {
     explicit_editor_owner: bool,
     read: Read,
     validation: Option<validation::Registration>,
+    logical_owner: Option<Rc<dyn Fn() -> Option<ElementId>>>,
     reset: Option<Rc<dyn Fn() -> anyhow::Result<()>>>,
 }
 impl Control {
@@ -95,6 +96,7 @@ impl Control {
             explicit_editor_owner: false,
             read: Rc::new(read),
             validation: None,
+            logical_owner: None,
             reset: None,
         }
     }
@@ -104,6 +106,14 @@ impl Control {
     }
     pub(crate) fn with_explicit_editor_owner(mut self) -> Self {
         self.explicit_editor_owner = true;
+        self
+    }
+
+    pub(crate) fn with_logical_validation_owner(
+        mut self,
+        owner: impl Fn() -> Option<ElementId> + 'static,
+    ) -> Self {
+        self.logical_owner = Some(Rc::new(owner));
         self
     }
 

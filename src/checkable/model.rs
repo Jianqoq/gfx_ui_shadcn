@@ -40,8 +40,11 @@ pub struct CheckableFormSnapshot {
 #[derive(Clone)]
 pub(crate) enum FormName {
     Author,
-    Parent,
-    Field(State<Option<String>>),
+    Group {
+        owner: ElementId,
+        name: State<Option<String>>,
+        parent: bool,
+    },
 }
 
 #[derive(Clone)]
@@ -137,6 +140,22 @@ impl CheckableContext {
     pub fn form_snapshot(&self, name: Option<&str>) -> anyhow::Result<CheckableFormSnapshot> {
         self.model()?.form_snapshot(name)
     }
+    pub(crate) fn logical_validation_owner(&self) -> Option<ElementId> {
+        let configuration = self.model().ok()?.configuration().ok()?;
+        match configuration.name {
+            FormName::Group { owner, name, .. }
+                if name.get_ref().as_ref().is_some_and(|name| !name.is_empty()) =>
+            {
+                Some(owner)
+            }
+            _ => None,
+        }
+    }
+
+    pub(crate) fn configuration_revision(&self) -> anyhow::Result<u64> {
+        Ok(self.model()?.0.generation.get())
+    }
+
     /// Set the retained input's custom constraint independently of its checked state and entries.
     /// An empty message clears the constraint, including on a currently disabled input.
     pub fn set_custom_validity(&self, message: &str) -> anyhow::Result<()> {
@@ -319,11 +338,11 @@ impl Model {
         let custom_validity = self.0.custom_validity.borrow().clone();
         let mut entries = Vec::new();
         let field_name = match &c.name {
-            FormName::Field(source) => Some(source.get_ref()),
+            FormName::Group { name, .. } => Some(name.get_ref()),
             _ => None,
         };
         let name = match &c.name {
-            FormName::Parent => None,
+            FormName::Group { parent: true, .. } => None,
             _ => field_name.as_deref().and_then(Option::as_deref).or(name),
         };
         if let Some(name) = name.filter(|n| !n.is_empty() && !input_disabled) {

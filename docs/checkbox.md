@@ -245,11 +245,63 @@ edges in these captures use grayscale coverage.
 - [Chromium multi-message error](screenshots/checkbox-field-validation/browser-custom.png)
 - [DX12 multi-message error](screenshots/checkbox-field-validation/native-custom.png)
 
-Async validators, debounce and general Base Field registration for other control
+General Base Field registration for other control
 families remain open.
 
 ```powershell
 cargo build --release --locked --features dx12 --example checkbox_field_validation
 node reference/capture-checkbox-field-validation.mjs artifacts/checkbox-field-validation target/release/examples/checkbox_field_validation.exe
 python tools/compare_checkbox_field_validation.py artifacts/checkbox-field-validation
+```
+
+## Asynchronous group validation
+
+Use `CheckboxGroupFieldOptions::with_validation` to set a trailing change
+debounce, an asynchronous validator, or both. The default options still
+commit synchronous validation immediately. The debounce uses the existing
+owner-scoped native frame deadline. Explicit validation and submission consume
+a queued change deadline and commit immediately. In blur mode, a blur also
+commits directly.
+
+`CheckboxGroupAsyncValidator::new` runs its factory on the UI thread so it
+can read the current selection and logical `FormFieldValues`. Return a
+`Send` future with any required data copied into it. The future returns
+`Ok(None)` when valid or `Ok(Some(messages))` when invalid. The renderer's
+`AsyncResource` handles the worker task and passes a cancellation token to
+the factory. The app registers `CheckboxGroupValidationCompletion` once
+with `AppRunner::on_message`. Route each message to the live context for
+which `owns_validation` returns true and call `apply_validation`.
+The [native example](../examples/checkbox_async_validation.rs) uses that
+message path and the ordinary Form submit button.
+
+A new edit invalidates an older request before its replacement starts,
+even while the new debounce is pending. Replacement and owner retirement
+cancel the resource. Delivery rechecks both the latest request and the
+representative input's configuration before changing native custom
+validity, group feedback or accessibility relations.
+
+A submit starts validation and reads the last settled logical field
+validity. A pending result does not delay the submit. An earlier invalid
+result still blocks and focuses the group. FormData continues to use the
+successful physical inputs. Those inputs retain their individual validity
+for native checks, while only the group drives submission for inputs
+owned by the registered logical field in that same form.
+
+The [asynchronous comparison](screenshots/checkbox-async-validation/summary.json)
+runs the actual browser Promise and the native resource around the same
+burst, stale completion, immediate submit and error recovery sequence.
+It matches 64 states across Nova and Vega in light and dark mode, including
+native validity, form entries, submission history, focus, accessible error
+relations and control bounds. A cancelled debounce issues no duplicate request.
+The 84 solid paint points differ by at most one 8-bit channel value. The 24
+checkbox crops differ by up to 42 at raster edges. The screenshots use
+the same resting paint condition with transitions disabled in both fixtures.
+
+- [Chromium settled error](screenshots/checkbox-async-validation/browser-settled.png)
+- [DX12 settled error](screenshots/checkbox-async-validation/native-settled.png)
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_async_validation
+node reference/capture-checkbox-async-validation.mjs artifacts/checkbox-async-validation target/release/examples/checkbox_async_validation.exe
+python tools/compare_checkbox_async_validation.py artifacts/checkbox-async-validation
 ```

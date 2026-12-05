@@ -5,8 +5,9 @@ mod model;
 mod selection;
 
 pub use field::{
-    CheckboxGroupFieldContext, CheckboxGroupFieldOptions, CheckboxGroupFieldState,
-    CheckboxGroupFieldStatus, CheckboxGroupValidator,
+    CheckboxGroupAsyncValidator, CheckboxGroupFieldConfiguration, CheckboxGroupFieldContext,
+    CheckboxGroupFieldOptions, CheckboxGroupFieldState, CheckboxGroupFieldStatus,
+    CheckboxGroupValidationCompletion, CheckboxGroupValidationPolicy, CheckboxGroupValidator,
 };
 pub use member::CheckboxGroupMember;
 pub use model::CheckboxGroupContext;
@@ -111,18 +112,24 @@ impl CheckboxGroup {
     }
 
     /// Attach the selection as one logical Base field over each member's native input.
-    pub fn configure_validated(
+    pub fn configure_validated<'a>(
         &mut self,
         ctx: &mut BuildContext,
         state: &CheckboxGroupState,
         accessible_name: &str,
         events: CheckboxGroupEvents,
-        field: CheckboxGroupFieldOptions<'_>,
+        field: impl Into<CheckboxGroupFieldConfiguration<'a>>,
     ) -> Result<()> {
         let model = self.model.as_ref().unwrap();
         model.validate(ctx)?;
+        ctx.validate_owner(self.id())?;
+        let field = field.into();
+        model
+            .field()
+            .prepare_configuration(ctx, self.id(), model, &field.policy)?;
         let control = model.field().control(ctx, model.context());
         field
+            .field
             .form
             .bind_control(ctx, self, Default::default(), control)?;
         self.configure_inner(ctx, state, accessible_name, events, Some(field))
@@ -139,14 +146,14 @@ impl CheckboxGroup {
         state: &CheckboxGroupState,
         accessible_name: &str,
         events: CheckboxGroupEvents,
-        field: Option<CheckboxGroupFieldOptions<'_>>,
+        field: Option<CheckboxGroupFieldConfiguration<'_>>,
     ) -> Result<()> {
         let model = self.model.as_ref().unwrap();
         model.validate(ctx)?;
         ctx.validate_owner(self.id())?;
         let field_disabled = field
             .as_ref()
-            .map(|field| field.state.disabled.clone())
+            .map(|field| field.field.state.disabled.clone())
             .unwrap_or_default();
 
         let values = state.values.get_ref().clone();

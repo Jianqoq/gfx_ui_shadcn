@@ -310,7 +310,11 @@ fn checkbox_group_parent_is_unnamed_but_still_a_native_constraint() {
                 &state,
                 StateCell::default(),
                 Default::default(),
-                FormName::Parent,
+                FormName::Group {
+                    owner: root.id(),
+                    name: State::default(),
+                    parent: true,
+                },
             )
             .unwrap();
         let initial = model.form_snapshot(Some("master")).unwrap();

@@ -1,4 +1,5 @@
 //! Base Field validity for CheckboxGroup. Successful entries remain owned by the individual inputs.
+mod task;
 use super::{CheckboxGroupContext, model::Model};
 use crate::{
     bindings::Bindings,
@@ -14,6 +15,10 @@ use gfx_ui::{
     var::{State, StateCell, batch},
 };
 use std::{cell::RefCell, rc::Rc};
+pub use task::{
+    CheckboxGroupAsyncValidator, CheckboxGroupValidationCompletion, CheckboxGroupValidationPolicy,
+};
+use task::{Commit, Task};
 
 #[derive(Clone, Default)]
 pub struct CheckboxGroupFieldState {
@@ -31,6 +36,29 @@ pub struct CheckboxGroupFieldOptions<'a> {
     pub state: &'a CheckboxGroupFieldState,
     pub mode: ValidationMode,
     pub validate: Option<CheckboxGroupValidator>,
+}
+
+pub struct CheckboxGroupFieldConfiguration<'a> {
+    pub(super) field: CheckboxGroupFieldOptions<'a>,
+    pub(super) policy: CheckboxGroupValidationPolicy,
+}
+
+impl<'a> CheckboxGroupFieldOptions<'a> {
+    pub fn with_validation(
+        self,
+        policy: CheckboxGroupValidationPolicy,
+    ) -> CheckboxGroupFieldConfiguration<'a> {
+        CheckboxGroupFieldConfiguration {
+            field: self,
+            policy,
+        }
+    }
+}
+
+impl<'a> From<CheckboxGroupFieldOptions<'a>> for CheckboxGroupFieldConfiguration<'a> {
+    fn from(field: CheckboxGroupFieldOptions<'a>) -> Self {
+        field.with_validation(Default::default())
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -105,6 +133,26 @@ impl CheckboxGroupFieldContext {
         Ok(())
     }
 
+    /// Identify the owning field when routing application messages among several groups.
+    pub fn owns_validation(&self, completion: &CheckboxGroupValidationCompletion) -> bool {
+        self.group
+            .model()
+            .is_some_and(|model| model.field().task.owns(completion))
+    }
+
+    /// Accept a current result from AppRunner::on_message. Publication happens during the
+    /// next native preparation, after changes to selection or membership are reconciled.
+    pub fn apply_validation(&self, completion: CheckboxGroupValidationCompletion) -> bool {
+        self.group.model().is_some_and(|model| {
+            if model.field().task.apply(completion) {
+                model.redraw();
+                true
+            } else {
+                false
+            }
+        })
+    }
+
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         let model = self
             .group
@@ -121,6 +169,14 @@ struct Configuration {
     state: CheckboxGroupFieldState,
     mode: ValidationMode,
     validate: Option<CheckboxGroupValidator>,
+    policy: CheckboxGroupValidationPolicy,
+}
+
+impl Configuration {
+    fn validate_on_change(&self) -> bool {
+        self.mode == ValidationMode::OnChange
+            || self.mode == ValidationMode::OnSubmit && self.form.submit_attempted()
+    }
 }
 
 #[derive(Default)]
@@ -141,6 +197,7 @@ struct Lifecycle {
 pub(in crate::checkbox) struct Field {
     configuration: RefCell<Option<Rc<Configuration>>>,
     lifecycle: RefCell<Lifecycle>,
+    task: Task,
     name: State<Option<String>>,
     bindings: Bindings,
     invalid: StateCell<bool>,
@@ -161,16 +218,21 @@ impl Field {
         &self,
         model: &Model,
         values: &[String],
-        options: Option<CheckboxGroupFieldOptions<'_>>,
+        options: Option<CheckboxGroupFieldConfiguration<'_>>,
     ) {
+        self.task.cancel();
         self.bindings.clear();
-        let name = options.as_ref().map(|options| options.name.to_owned());
+        let name = options
+            .as_ref()
+            .map(|options| options.field.name.to_owned());
         let config = options.map(|options| {
+            let CheckboxGroupFieldConfiguration { field, policy } = options;
             Rc::new(Configuration {
-                form: options.form.clone(),
-                state: options.state.clone(),
-                mode: options.mode,
-                validate: options.validate,
+                form: field.form.clone(),
+                state: field.state.clone(),
+                mode: field.mode,
+                validate: field.validate,
+                policy,
             })
         });
         self.configuration.replace(config.clone());
@@ -211,8 +273,27 @@ impl Field {
     }
 
     pub fn retire(&self) {
+        self.task.cancel();
         self.bindings.clear();
         self.configuration.take();
+    }
+
+    pub(super) fn prepare_configuration(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        model: &Model,
+        policy: &CheckboxGroupValidationPolicy,
+    ) -> anyhow::Result<()> {
+        policy.check()?;
+        if !policy.debounce.is_zero() {
+            self.task.install_timer(ctx, owner, model.context())?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn deadline_reached(&self) {
+        self.task.deadline_reached();
     }
 
     pub fn invalid(&self) -> &StateCell<bool> {
@@ -303,9 +384,28 @@ impl Field {
                 true
             }
         };
-        if changed {
+        if changed && config.validate_on_change() && !config.policy.debounce.is_zero() {
+            self.task.defer(config.policy.debounce)?;
+            self.publish(model);
+        } else if changed || self.task.due() {
             let values = config.form.field_values(ctx)?;
             self.commit(model, ctx, &values, false, true)?;
+        } else if let Some((commit, outcome)) = self.task.take_result()? {
+            let inputs = model.field_inputs(ctx)?;
+            if let Some(input) = inputs.iter().find(|input| input.owner == commit.target)
+                && input.context.configuration_revision()? == commit.revision
+            {
+                self.resolve(
+                    model,
+                    &inputs,
+                    input,
+                    commit.valid,
+                    commit.on_change,
+                    outcome.0.as_deref(),
+                )?;
+            } else {
+                self.publish(model);
+            }
         } else {
             self.publish(model);
         }
@@ -357,13 +457,13 @@ impl Field {
         let Some(config) = self.configuration.borrow().clone() else {
             return Ok(());
         };
+        self.task.cancel();
         let inputs = model.field_inputs(ctx)?;
         let Some(input) = representative(&inputs) else {
             self.publish(model);
             return Ok(());
         };
-        let on_change = config.mode == ValidationMode::OnChange
-            || config.mode == ValidationMode::OnSubmit && config.form.submit_attempted();
+        let on_change = config.validate_on_change();
         let (marked_dirty, was_invalid) = {
             let mut lifecycle = self.lifecycle.borrow_mut();
             lifecycle.marked_dirty |= force;
@@ -389,35 +489,64 @@ impl Field {
             }
         }
 
-        let mut valid =
-            current.custom_validity.is_none() && (!current.value_missing || !marked_dirty);
-        let mut messages = native_message(current).into_iter().collect::<Vec<_>>();
-        if messages.is_empty() || on_change {
-            let selection = model.snapshot().get_ref().values.clone();
-            let result = config
-                .validate
-                .as_ref()
-                .and_then(|validate| validate(&selection, values));
-            // A callback may replace the group field while a commit is in progress.
-            if !self
-                .configuration
-                .borrow()
-                .as_ref()
-                .is_some_and(|active| Rc::ptr_eq(active, &config))
-            {
-                return Ok(());
-            }
-            if let Some(errors) = result {
-                valid = false;
-                input.context.set_custom_validity(&errors.join("\n"))?;
-                messages = errors;
-            } else if on_change {
-                clear_custom(&inputs)?;
-                let current = input.context.form_snapshot(None)?;
-                messages = native_message(&current).into_iter().collect();
-                valid |= current.valid;
-            }
+        let valid = current.custom_validity.is_none() && (!current.value_missing || !marked_dirty);
+        let message = native_message(current);
+        if message.is_some() && !on_change {
+            self.finish(model, valid, message.into_iter().collect());
+            return Ok(());
         }
+
+        let selection = model.snapshot().get_ref().values.clone();
+        if let Some(validator) = &config.policy.asynchronous {
+            let commit = Commit {
+                target: input.owner,
+                revision: input.context.configuration_revision()?,
+                valid,
+                on_change,
+            };
+            self.task
+                .start(validator, selection, values.clone(), commit)?;
+            self.publish(model);
+            return Ok(());
+        }
+
+        let result = config
+            .validate
+            .as_ref()
+            .and_then(|validate| validate(&selection, values));
+        // A validator may replace the field while preparing the result.
+        if self
+            .configuration
+            .borrow()
+            .as_ref()
+            .is_some_and(|active| Rc::ptr_eq(active, &config))
+        {
+            self.resolve(model, &inputs, input, valid, on_change, result.as_deref())?;
+        }
+        Ok(())
+    }
+
+    fn resolve(
+        &self,
+        model: &Model,
+        inputs: &[Input],
+        input: &Input,
+        mut valid: bool,
+        on_change: bool,
+        result: Option<&[String]>,
+    ) -> anyhow::Result<()> {
+        let messages = if let Some(errors) = result {
+            valid = false;
+            input.context.set_custom_validity(&errors.join("\n"))?;
+            errors.to_vec()
+        } else if on_change {
+            clear_custom(inputs)?;
+            let current = input.context.form_snapshot(None)?;
+            valid |= current.valid;
+            native_message(&current).into_iter().collect()
+        } else {
+            Vec::new()
+        };
         self.finish(model, valid, messages);
         Ok(())
     }

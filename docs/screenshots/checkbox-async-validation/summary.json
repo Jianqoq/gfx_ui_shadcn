@@ -1,0 +1,3916 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "browserSources": {
+    "reference/checkbox-async-validation.html": "aaee3a0c69465ec38c24bc3e2a60cfd0927d355b99eddf5b42c11d8dd0b73e42",
+    "reference/checkbox-async-validation.tsx": "6e90b52974b3b369ebc76d215ad31f7eddc109d9171bae2017c055c446fefb4a",
+    "reference/capture-checkbox-async-validation.mjs": "9359dd8cbe411a1b6b43a1223b760e143414199f804f729324f5d12ff1100c2c",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "tests/fixtures/checkbox-async-validation.json": "b4db85fea814e9eaa9636abeff9743f0ca99f09c8eb1df3a9feaea79630bec2a"
+  },
+  "nativeSources": {
+    "Cargo.lock": "44ccefd4a13f19981a3fb00e791723a5e448c8f657522abd1ef5e85c6cb857d2",
+    "examples/checkbox_async_validation.rs": "03694c77007b361455b1b4d3e129b3d814ac34614f9a09f363fa942f6b32eb20",
+    "src/checkbox.rs": "8c3da5cfbdd3ae0b528b813b56b48d635097763d431b9dde2304f90986a320ba",
+    "src/checkbox/group.rs": "a554db73ae6b78de8649d33cad47c9494e6880914c50427082681582e81d7b13",
+    "src/checkbox/group/field.rs": "3ce49abc7c0af7396854c94ea4051330e390ad45b2d2bb599fab8053a06cea48",
+    "src/checkbox/group/field/task.rs": "c3ed105a6eeeb09855c92b66a63d98dcbd0e7782f90e029bae0d79d8508a3048",
+    "src/checkbox/group/model.rs": "680bd1171cbc7413fa97aeb07fb92190bbe0d2a7e75a3c86a1893b96eef4dac3",
+    "src/checkbox/root.rs": "6271da9005d31df4e1ad48b62f488eda90a4356a2542232bae522c0826059457",
+    "src/checkable/model.rs": "c1786b159ad732acef52b26f922118239c1ff2de4cb49b783935833acdf3db90",
+    "src/checkable/form.rs": "7fe0a2d0fc1fab2b5fb3823884ce213f53c761842c550df2e1fd7071dc6c3f43",
+    "src/form.rs": "faa2499fac20075a61aed8c9bf9d0278384d1f9713d3cfe33b58a62fbb587841",
+    "src/form/model.rs": "1890f1042ca05c4633f52940732cdb4839988df4f82c3f54f55eafd8c4877771",
+    "src/form/model/button.rs": "57355f99d3f4324cfd0b37c0f96427bd0e4b96721cedad7e91acce5419e66c71",
+    "src/form/validation.rs": "c38fd7d7433b69acc3c067f5b75439c5f2c0ed96cd3628a401a6bff6ae0712c7",
+    "src/checkbox/group/field/task/tests.rs": "6b3f1a645648c58a2564fdf53ee16661883af913db32674dea9e131a4592ecaa",
+    "tools/compare_checkbox_async_validation.py": "80567326f337f66b46699bb549c3fd21b65a554b7fb41db8b38000745033c747",
+    "tools/compare_checkbox_paint.py": "2854247feb4f88e0b7f103af17920e6c29dabbdcb5088ced94b95bb25f5610ba",
+    "tools/png_pixels.py": "810cfdd812c96ec4d3f162aadb62612057a6d80cc2c6e63953b66332c7edbc4f"
+  },
+  "nativeExecutable": "daeaf693a0f37b6dda53d527db21f0a73714b811573b3bcd9ad984df19ee9fc0",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "calls": [],
+          "submissions": [],
+          "focus": null,
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-missing-while-pending",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "settle-missing",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "first-change-debounced",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "second-change-restarts-delay",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "only-latest-burst-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replace-in-flight-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-old-result-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replacement-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "queue-another-change",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-flushes-delay-with-previous-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "newest-success-clears-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-out-of-order-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-with-valid-prior-result",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "cancelled-timeout-does-not-run",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "finish-latest-submit",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "7316dbe141de737b2a0ebf8f56b3d1285d93f6188d2e358aee7dda025ee139b6"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "calls": [],
+          "submissions": [],
+          "focus": null,
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-missing-while-pending",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "settle-missing",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "first-change-debounced",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "second-change-restarts-delay",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "only-latest-burst-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replace-in-flight-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-old-result-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replacement-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "queue-another-change",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-flushes-delay-with-previous-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "newest-success-clears-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-out-of-order-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-with-valid-prior-result",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "cancelled-timeout-does-not-run",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "finish-latest-submit",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "7316dbe141de737b2a0ebf8f56b3d1285d93f6188d2e358aee7dda025ee139b6"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "calls": [],
+          "submissions": [],
+          "focus": null,
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-missing-while-pending",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "settle-missing",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "first-change-debounced",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "second-change-restarts-delay",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "only-latest-burst-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replace-in-flight-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-old-result-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replacement-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "queue-another-change",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-flushes-delay-with-previous-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "newest-success-clears-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-out-of-order-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-with-valid-prior-result",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "cancelled-timeout-does-not-run",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "finish-latest-submit",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "7316dbe141de737b2a0ebf8f56b3d1285d93f6188d2e358aee7dda025ee139b6"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "calls": [],
+          "submissions": [],
+          "focus": null,
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-missing-while-pending",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": false,
+          "error": null,
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": true,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "settle-missing",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "submit",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "first-change-debounced",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "second-change-restarts-delay",
+          "calls": [
+            []
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "only-latest-burst-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "b",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replace-in-flight-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-old-result-during-delay",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "replacement-starts",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "false",
+              "invalid": true,
+              "describes": true,
+              "missing": true,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "queue-another-change",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-flushes-delay-with-previous-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": true,
+          "valid": false,
+          "error": "Select A",
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": true
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": true,
+              "describes": true,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "newest-success-clears-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "ignore-out-of-order-error",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            }
+          ],
+          "focus": "a",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "submit-with-valid-prior-result",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "cancelled-timeout-does-not-run",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        },
+        {
+          "phase": "finish-latest-submit",
+          "calls": [
+            [],
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "submissions": [
+            {
+              "alerts": []
+            },
+            {
+              "alerts": [
+                "b",
+                "a"
+              ]
+            }
+          ],
+          "focus": "submit",
+          "invalid": false,
+          "valid": true,
+          "error": null,
+          "entries": [
+            [
+              "alerts",
+              "a"
+            ],
+            [
+              "alerts",
+              "b"
+            ]
+          ],
+          "items": [
+            {
+              "id": "a",
+              "bounds": [
+                28,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            },
+            {
+              "id": "b",
+              "bounds": [
+                64,
+                20,
+                16,
+                16
+              ],
+              "checked": "true",
+              "invalid": false,
+              "describes": false,
+              "missing": false,
+              "customError": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "7316dbe141de737b2a0ebf8f56b3d1285d93f6188d2e358aee7dda025ee139b6"
+    }
+  ],
+  "total": 64,
+  "mismatches": [],
+  "frameHashes": {
+    "nova-light/browser-settle-missing.png": "da3f494570425061a544c45e291aa9c0742f2f54d2daee6e7bbe061b40585c81",
+    "nova-light/native-settle-missing.png": "b268977c453ae6e31d97b9f399954d837bc88d9faa9d4cd4f434802a1b405cfd",
+    "nova-light/browser-ignore-old-result-during-delay.png": "010f5d5834e56ece1c77de594365023583dc8beb3f5697c687e2b9833b1c78c4",
+    "nova-light/native-ignore-old-result-during-delay.png": "2ad0e4e3a24209b9b1fcd66b57431421dea0519b4eebeec9359b02cb4db2f80c",
+    "nova-light/browser-newest-success-clears-error.png": "d2eaea0e106fd40a88197e12612589be256b66776c67ce231455a7eede4adcbb",
+    "nova-light/native-newest-success-clears-error.png": "b97075d0ee14a7b85651e5dddeb3fd5de2570804ecbaf4412a876953acb97ca4",
+    "nova-dark/browser-settle-missing.png": "fcd8de877cc4fd5a1d0246e6aa00719c48141be29a4d9f4f6256fa3865c72eb7",
+    "nova-dark/native-settle-missing.png": "1eb8049f2cb923dffcf331840decc7d8a7a4baa6addd677b86e3775dd8f8a86c",
+    "nova-dark/browser-ignore-old-result-during-delay.png": "664c0958cc30b549c32039458b1254726bc5f7d1900f09e6e63d390e8c0e09f6",
+    "nova-dark/native-ignore-old-result-during-delay.png": "23e42100c820c8c8310673dee7ffb8710b186635a5fc2fb0a49eac26e439e8c0",
+    "nova-dark/browser-newest-success-clears-error.png": "e48b9ac3619b59a2dbd39f9c02d2eb861910f21566469794297d429119ef60c5",
+    "nova-dark/native-newest-success-clears-error.png": "c95e04b93002b47eef8f28630deb229df580584c9bf5330f3af01bc4ab965d50",
+    "vega-light/browser-settle-missing.png": "1d48b8f052edf9b63d4fbcd265f6f7595ac61cf7b4a97503e7bc234af3ce3d8a",
+    "vega-light/native-settle-missing.png": "b2239f18ba181f2240e576bb2eba5d3a49b7dc82d90daeb2588d63be5629025b",
+    "vega-light/browser-ignore-old-result-during-delay.png": "d9b0a669b3999110fc8c332c4ebc19efcbc364a9fa6b22e02bd7c5165f77dabd",
+    "vega-light/native-ignore-old-result-during-delay.png": "71e933fe6c6308a89035d61502e0f73d98c62b30566c69b5279bde856f613cea",
+    "vega-light/browser-newest-success-clears-error.png": "997117934f16edbf9231e63baf7cdf6716c9ce10e763e49e52c80fe13339cffe",
+    "vega-light/native-newest-success-clears-error.png": "f2fd384c1da1165a9dd1e9c0567bb1af1ee5274cb1db3e0e436eac8c8f18b358",
+    "vega-dark/browser-settle-missing.png": "b7730e267b3153c0b7d6e2345ddb5feb9559fb94cd9002e49c75fe0f083ea7d5",
+    "vega-dark/native-settle-missing.png": "9858faee2ba388edc8348ce6354b3505f6e1f4fc2b6a532c1c30bc82448d7ad8",
+    "vega-dark/browser-ignore-old-result-during-delay.png": "407f128cf175cac492a224bb48f41f674596afb44e0135143789092df2859ef0",
+    "vega-dark/native-ignore-old-result-during-delay.png": "b9f33d0479517ec67b7dd61ec37bfbe78c1306eaa8456fe662179f8dc2f9b151",
+    "vega-dark/browser-newest-success-clears-error.png": "32cfd785bd99fb304aaadc854d57c3109c9041f90d63069ecf7baa624e2216e7",
+    "vega-dark/native-newest-success-clears-error.png": "4a7f095134c507d76edbab568016bb32c40d2a7fdab0774d6729b47075beb255"
+  },
+  "paint": {
+    "solidSamples": 84,
+    "maxSolidDelta": 1,
+    "checkboxCrops": 24,
+    "maxCheckboxDelta": 42
+  }
+}

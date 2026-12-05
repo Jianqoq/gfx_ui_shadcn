@@ -278,13 +278,22 @@ impl Model {
     }
 
     pub fn collect(&self, ctx: &BuildContext) -> anyhow::Result<(FormData, Option<InvalidField>)> {
-        self.collect_with(ctx, None)
+        self.collect_constraints(ctx, None, false)
     }
 
     pub(super) fn collect_with(
         &self,
         ctx: &BuildContext,
         submitter: Option<&button::Submitter>,
+    ) -> anyhow::Result<(FormData, Option<InvalidField>)> {
+        self.collect_constraints(ctx, submitter, true)
+    }
+
+    fn collect_constraints(
+        &self,
+        ctx: &BuildContext,
+        submitter: Option<&button::Submitter>,
+        submitting: bool,
     ) -> anyhow::Result<(FormData, Option<InvalidField>)> {
         let extra =
             submitter.and_then(|button| button.entry.as_ref().map(|entry| (button.id, entry)));
@@ -327,7 +336,13 @@ impl Model {
                 if revision != self.revision.get() {
                     break;
                 }
-                if snapshot.error.is_some() && invalid.is_none() {
+                // Base Form consults its last logical field validity during submit. While
+                // a Promise is pending, raw checkbox constraints still exist but must not
+                // independently block the logical field. Physical checks still see them.
+                if snapshot.error.is_some()
+                    && invalid.is_none()
+                    && !(submitting && self.owns_logical_validation(&control))
+                {
                     invalid = Some(InvalidField {
                         focus: snapshot.focus_target,
                         logical: control.validation.is_some(),
@@ -344,6 +359,20 @@ impl Model {
         }
         anyhow::bail!("Form controls did not stabilize")
     }
+    fn owns_logical_validation(&self, control: &Control) -> bool {
+        let Some(owner) = control.logical_owner.as_ref().and_then(|get| get()) else {
+            return false;
+        };
+        self.fields.borrow().get(&owner).is_some_and(|field| {
+            field.alive.get()
+                && field
+                    .control
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|control| control.validation.is_some())
+        })
+    }
+
     pub fn default_submitter(&self, ctx: &BuildContext) -> anyhow::Result<Implicit> {
         let configuration = self.configuration();
         if let Some(id) = configuration.0.default_submitter

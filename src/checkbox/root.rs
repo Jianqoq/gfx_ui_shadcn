@@ -118,8 +118,11 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             (state.clone(), state.checked.clone(), mixed, events)
         };
         let name = match &group {
-            Some((_, true)) => FormName::Parent,
-            Some((group, false)) => FormName::Field(group.field_name().clone()),
+            Some((group, parent)) => FormName::Group {
+                owner: group.owner(),
+                name: group.field_name().clone(),
+                parent: *parent,
+            },
             None => FormName::Author,
         };
         model.configure_with_form_name(ctx, &state, mixed.clone(), events, name)?;

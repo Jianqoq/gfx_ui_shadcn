@@ -1,0 +1,18 @@
+[
+  { "phase": "initial" },
+  { "phase": "submit-missing-while-pending", "click": "submit", "requests": 1 },
+  { "phase": "settle-missing", "resolve": [1, "Select A"] },
+  { "phase": "first-change-debounced", "click": "a" },
+  { "phase": "second-change-restarts-delay", "click": "b" },
+  { "phase": "only-latest-burst-starts", "requests": 2 },
+  { "phase": "replace-in-flight-during-delay", "click": "a" },
+  { "phase": "ignore-old-result-during-delay", "resolve": [2, "Obsolete burst"] },
+  { "phase": "replacement-starts", "requests": 3 },
+  { "phase": "queue-another-change", "click": "a" },
+  { "phase": "submit-flushes-delay-with-previous-error", "click": "submit", "requests": 4 },
+  { "phase": "newest-success-clears-error", "resolve": [4, null] },
+  { "phase": "ignore-out-of-order-error", "resolve": [3, "Obsolete replacement"] },
+  { "phase": "submit-with-valid-prior-result", "click": "submit", "requests": 5 },
+  { "phase": "cancelled-timeout-does-not-run", "settleDelay": true },
+  { "phase": "finish-latest-submit", "resolve": [5, null] }
+]

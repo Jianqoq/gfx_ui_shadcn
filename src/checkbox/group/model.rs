@@ -226,6 +226,10 @@ impl Model {
         &self.0.field
     }
 
+    pub fn owner(&self) -> ElementId {
+        self.0.owner
+    }
+
     pub fn field_name(&self) -> &State<Option<String>> {
         self.0.field.name()
     }
