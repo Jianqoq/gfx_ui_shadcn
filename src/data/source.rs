@@ -16,11 +16,13 @@ pub(super) enum Boundary {
 /// Source element identity used by tag selectors independently of data attributes and ARIA roles.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum SourceElement {
-    /// A different source tag. Replaces a wrapped root's button declaration.
+    /// A generic element. Overrides any wrapped root's source tag.
     Other,
     Button,
     /// An anchor, including an anchor placeholder without a destination.
     Link,
+    /// An authored image element, independent of its accessible role or brush.
+    Image,
 }
 
 /// A source styling group keeps its identity when a caller changes data-slot.

@@ -28,9 +28,10 @@ override its spacing property independently. Standalone parts have zero spacing 
 the custom property is absent. Nova removes bottom padding for any mounted descendant
 with the card-footer slot, including hidden and nested descendants. Vega preserves its
 bottom padding. A direct first image removes top padding.
-`CardImage` is an additional native image-surface helper for those direct first/last-image selectors;
-it owns one real image-painted Rect. The application supplies its Brush, size and image semantics.
-It is not an additional official Card export or a new downloader/image-cache layer.
+`CardImage` applies the direct image corner recipe to a Rect. Use `CardImageRender<W>`
+to apply it to an authored native image surface. Both publish the source image tag and
+let the application supply its brush, size and image semantics. See
+[authored images and first/last selectors](card-authored-images.md).
 
 ## Native API and ownership
 

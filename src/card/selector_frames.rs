@@ -274,3 +274,65 @@ fn late_card_attributes_settle_already_prepared_grid_padding_and_title() {
         });
     }
 }
+
+#[component(hierarchy:card {image})]
+struct CardWithAuthoredImage {
+    #[child]
+    card: Card,
+    #[child]
+    image: DataAttributes<CardImage>,
+}
+
+#[test]
+fn authored_card_image_source_controls_padding_and_edge_radii() {
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            let theme = Theme::new(Mode::Light, style);
+            let mut scene = CardWithAuthoredImage::build(ctx).unwrap();
+            scene
+                .card
+                .configure(ctx, &theme, CardProps::default())
+                .unwrap();
+            scene.card.width(px(144.0));
+            scene.image.root.configure(ctx, &theme).unwrap();
+            scene
+                .image
+                .width(px(80.0))
+                .height(px(28.0))
+                .margin_left(px(24.0));
+            scene.image.automation_id("image");
+            let image_id = scene.image.id();
+            let frame = |scene: &mut CardWithAuthoredImage, ctx: &mut BuildContext| {
+                let snapshot = settled_semantic_snapshot(scene, ctx, (144.0, 180.0)).unwrap();
+                let image = snapshot.unique_node_by_automation_id("image").unwrap();
+                (
+                    image.bounds.y,
+                    scene.image.root.root.resolved_border_radius().unwrap(),
+                )
+            };
+            let radius = theme.tokens.get_val().radius * 1.4;
+
+            assert_eq!(
+                frame(&mut scene, ctx),
+                (0.0, gfx_ui::props::BorderRadius::all(radius))
+            );
+            scene
+                .image
+                .set_source_element(ctx, Some(crate::data::SourceElement::Other))
+                .unwrap();
+            assert_eq!(
+                frame(&mut scene, ctx),
+                (
+                    style.card_spacing(false),
+                    gfx_ui::props::BorderRadius::all(0.0)
+                ),
+            );
+            scene.image.set_source_element(ctx, None).unwrap();
+            assert_eq!(
+                frame(&mut scene, ctx),
+                (0.0, gfx_ui::props::BorderRadius::all(radius))
+            );
+            assert_eq!(scene.image.id(), image_id);
+        });
+    }
+}

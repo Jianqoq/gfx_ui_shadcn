@@ -1,7 +1,7 @@
 //! Card selectors follow physical source ancestry; logical ownership can cross Portals.
 use super::{CardProps, CardSize, CardSpacing, container::HeaderContainer};
 use crate::{
-    data::{Attributes, Provider, Reading},
+    data::{Attributes, Provider, Reading, SourceElement},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     part_index::{Entries, Family as PartFamily},
     theme::Theme,
@@ -95,9 +95,8 @@ impl PartFamily for Family {
             })
             .collect();
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Structure::default())).collect();
-        let mut image_cards = HashSet::new();
 
-        for (&id, entry) in live {
+        for &id in live.keys() {
             let mut nearest = None;
             let mut small = false;
             for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
@@ -112,12 +111,6 @@ impl PartFamily for Family {
                 .map_or(nearest, |&(spacing, _)| spacing)
                 .unwrap_or(0.0);
             f.small = small;
-            if entry.kind == Kind::Image
-                && let Some(parent) = data.source_parent(ctx, id)?
-                && cards.contains_key(&parent)
-            {
-                image_cards.insert(parent);
-            }
         }
 
         // The upstream :has selectors match effective attributes on any real descendant,
@@ -138,24 +131,30 @@ impl PartFamily for Family {
             }
         }
 
-        // The stylesheet selects element edges. Literal text still participates in flex
-        // layout, and a native-only assembly host exposes its source children in order.
+        // >img:first-child matches the effective source tag, including a custom image
+        // or an outer alias overriding CardImage. Only direct image owners need an edge scan.
+        let mut image_cards = HashSet::new();
+        for id in data.elements(ctx, SourceElement::Image) {
+            if let Some(parent) = data.source_parent(ctx, id)?
+                && cards.contains_key(&parent)
+            {
+                image_cards.insert(parent);
+            }
+        }
         for parent in image_cards {
             let Some((first, last)) = data.source_child_edges(ctx, parent)? else {
                 continue;
             };
-            if live
-                .get(&first)
-                .is_some_and(|entry| entry.kind == Kind::Image)
-            {
-                facts.get_mut(&first).unwrap().image_first = true;
+            if data.element(ctx, first) == Some(SourceElement::Image) {
                 facts.get_mut(&parent).unwrap().leading_image = true;
+                if let Some(image) = facts.get_mut(&first) {
+                    image.image_first = true;
+                }
             }
-            if live
-                .get(&last)
-                .is_some_and(|entry| entry.kind == Kind::Image)
+            if data.element(ctx, last) == Some(SourceElement::Image)
+                && let Some(image) = facts.get_mut(&last)
             {
-                facts.get_mut(&last).unwrap().image_last = true;
+                image.image_last = true;
             }
         }
 

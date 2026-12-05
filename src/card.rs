@@ -25,7 +25,7 @@ use gfx_ui::{
     macros::component,
     var::{DerivedCell, StateCell},
 };
-pub use media::CardImage;
+pub use media::{CardImage, CardImageRender, CardImageSurface};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CardSize {

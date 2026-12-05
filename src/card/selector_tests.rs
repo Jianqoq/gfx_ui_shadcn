@@ -218,3 +218,48 @@ fn absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does() {
         assert!(facts.get_val().leading_image);
     });
 }
+
+#[test]
+fn an_authored_image_tag_matches_even_without_the_card_image_helper() {
+    use crate::data::SourceElement;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut card = Card::build(ctx).unwrap();
+        let mut custom = DataAttributes::<Rect>::build(ctx).unwrap();
+        let wrapper = Rect::build(ctx).unwrap();
+        card.configure(ctx, &theme, CardProps::default()).unwrap();
+        custom.visible(false);
+        custom
+            .set_source_element(ctx, Some(SourceElement::Image))
+            .unwrap();
+        let facts = card.part.as_ref().unwrap().part.facts();
+
+        ctx.tree
+            .set_children(card.id(), &[custom.id(), wrapper.id()])
+            .unwrap();
+        card.prepare(ctx).unwrap();
+        assert!(
+            facts.get_val().leading_image,
+            "a hidden source image still matches"
+        );
+
+        ctx.tree.set_children(card.id(), &[wrapper.id()]).unwrap();
+        ctx.tree.set_children(wrapper.id(), &[custom.id()]).unwrap();
+        card.prepare(ctx).unwrap();
+        assert!(
+            !facts.get_val().leading_image,
+            "a nested source image is not direct"
+        );
+
+        ctx.tree.set_children(wrapper.id(), &[]).unwrap();
+        ctx.tree
+            .set_children(card.id(), &[wrapper.id(), custom.id()])
+            .unwrap();
+        card.prepare(ctx).unwrap();
+        assert!(
+            !facts.get_val().leading_image,
+            "a trailing image keeps the normal top padding"
+        );
+    });
+}

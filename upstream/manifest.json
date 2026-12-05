@@ -937,7 +937,8 @@
         "tests/card_portal_css_scope.rs",
         "tests/portal_css_boundaries.rs",
         "src/card/container/tests.rs",
-        "src/data/source/tests.rs"
+        "src/data/source/tests.rs",
+        "examples/card_authored_image.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -1224,7 +1225,12 @@
         "docs/screenshots/native-text-style-nova-light.json",
         "docs/screenshots/native-text-style-vega-dark.json",
         "docs/screenshots/native-text-style-vega-light.json",
-        "docs/text-style-comparison.json"
+        "docs/text-style-comparison.json",
+        "docs/screenshots/card-authored-image/browser-vega-dark-small-image.png",
+        "docs/screenshots/card-authored-image/browser-vega-dark-small-other.png",
+        "docs/screenshots/card-authored-image/native-vega-dark-small-image.png",
+        "docs/screenshots/card-authored-image/native-vega-dark-small-other.png",
+        "docs/screenshots/card-authored-image/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -181,7 +181,7 @@ impl Scene {
                         &button,
                     );
                 }
-                SourceElement::Other => {}
+                SourceElement::Other | SourceElement::Image => {}
             }
             part.configure_render(
                 ctx,

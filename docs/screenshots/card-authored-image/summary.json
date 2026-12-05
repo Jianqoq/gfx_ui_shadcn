@@ -1,0 +1,39 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browserSources": {
+    "reference/card-authored-image.html": "a84adb689d3aef9f25db096ab471c6cfdcf4c7c03f50fc10b15630a78695c848",
+    "reference/card-authored-image.tsx": "94d1ae88670dbf711e25d90dd1d0c0713ab7458aceb17e4306a1049d86b864db",
+    "reference/capture-card-authored-image.mjs": "3ce9fe6a0fd47a89edb9fe8b288267fb5faf83ffb3bf50d4fa562a3cd4d94c92",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "upstream/base/card.tsx": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0"
+  },
+  "scenes": 4,
+  "states": 20,
+  "boxes": 220,
+  "maxGeometryDelta": 0.0146484375,
+  "pixelSamples": 200,
+  "maxRgbDelta": 0,
+  "nativeActivations": 8,
+  "nativeBinarySha256": "a4233e941ac19d9a1fe862fabaa1823252816930edbdf44a89ef9b88d47d8849",
+  "nativeSources": {
+    "Cargo.lock": "fed964b18b3be2443d0169a5455c320a3c1ef23d22a02f4ac84a0b7e70babcbb",
+    "examples/card_authored_image.rs": "2ce68a4d48587697683529e86499ba3eaae09cf0d64d5580161caa6b17a3d083",
+    "src/card.rs": "853686ca1ca1babae0174fb583e16313e6cf02e8ac887e2c907f5ce69674efc4",
+    "src/card/media.rs": "39cae34769278749dbabc4ab68a96660002e41762fa0247352bded4e7d17d0da",
+    "src/card/context.rs": "fc86e162b5727a2934ab5ce25e56c8c75ef8f83a59d8efcadeab25a4b681f77e",
+    "src/data/source.rs": "362266d9f3becd8f421178685386fe1059d3a13c046139d41c7d5f119f3fdbfa"
+  },
+  "reviewCaptureSha256": {
+    "browser-vega-dark-small-image.png": "d79e3a2cb544895523041ed25be71b95d4adc46537ecffce583325baa0d32ff1",
+    "browser-vega-dark-small-other.png": "ab17ea43f7793711a5c91bc72313cf32eb4ec65ccef245141989824cd6521b60",
+    "native-vega-dark-small-image.png": "d1e041075a3fdc353fa8692159c56075e0a6952c5418c8ea9c9789b76dc89c4b",
+    "native-vega-dark-small-other.png": "f6cdecba3127d3bf58db29c45c4e17f5178c69af4addf9b3a947e542d449a574"
+  }
+}
