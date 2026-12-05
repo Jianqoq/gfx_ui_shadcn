@@ -159,7 +159,11 @@ impl Model {
         let disabled = state.disabled.get_val();
         let highlighted = self.0.highlighted.get();
         let config = self.member_config(&state);
-        let count = items.len();
+        // CSS endpoint selectors count all committed direct children.
+        let (first, last) = {
+            let order = self.0.order.borrow();
+            (order.first().copied(), order.last().copied())
+        };
         let foreground = self.0.foreground.get_val();
         if !items
             .iter()
@@ -168,11 +172,11 @@ impl Model {
             self.0.foreground.set_if_changed(None)
         }
         batch(|| {
-            for (index, (_, item)) in items.into_iter().enumerate() {
+            for (index, (id, item)) in items.into_iter().enumerate() {
                 item.publish(
                     MemberConfig {
-                        first: index == 0,
-                        last: index + 1 == count,
+                        first: first == Some(id),
+                        last: last == Some(id),
                         ..config
                     },
                     values.iter().any(|v| v == item.value()),

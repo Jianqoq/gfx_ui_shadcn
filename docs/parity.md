@@ -853,6 +853,12 @@ joined items share one border, and endpoint caps use 10px Nova / 8px Vega roundi
 row/square/all-borders conclusion came from missing global styles in the reference, not upstream
 behavior. Native code and failed-first regressions now follow the corrected reference.
 
+Joined corner caps and the first outline border follow the committed direct child order,
+matching the browser's `:first-child` and `:last-child` selectors. Plain children at either
+end take that position. The old native layout used the filtered toggle membership for the
+selectors and rounded interior items. Insert, move, and removal recompute the caps while
+roving focus and selection continue to use the toggle members.
+
 
 The pinned Toggle passes omitted and empty item values through Base UI's generated-identity
 path. The native queue resolves `ToggleGroupItemValue::Automatic` and empty strings once per

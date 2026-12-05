@@ -377,3 +377,108 @@ fn retained_group_geometry_matches_react_spacing_size_and_midflight_reversal() {
         });
     }
 }
+
+#[test]
+fn joined_caps_follow_committed_plain_siblings_and_keep_item_selection() {
+    use gfx_ui_shadcn::gfx_ui::{elements::Rect, layout::StyleExt, prelude::px};
+
+    for style in [Style::Nova, Style::Vega] {
+        for orientation in [Orientation::Horizontal, Orientation::Vertical] {
+            with_build_context(|ctx| {
+                let theme = Theme::new(Mode::Light, style);
+                theme.motion.set(MotionPolicy::Instant);
+                let state = ToggleGroupState::default();
+                state.orientation.set(orientation);
+                state.value.set(vec!["second".into()]);
+                let mut group = ToggleGroup::build(ctx).unwrap();
+                group
+                    .configure(
+                        &theme,
+                        &state,
+                        ToggleGroupProps {
+                            spacing: 0.0,
+                            variant: Some(ToggleVariant::Outline),
+                            ..Default::default()
+                        },
+                        ToggleGroupEvents::default(),
+                    )
+                    .unwrap();
+                let handle = group.handle();
+                let plain = |rect: &mut Box<Rect>, _: &mut BuildContext<'_>| {
+                    rect.width(px(8.0)).height(px(16.0));
+                    Ok(())
+                };
+                let (leading, _) = handle.push_plain_with::<Rect, _>(plain).unwrap();
+                let items = add_items(&group, &theme);
+                let (trailing, _) = handle.push_plain_with::<Rect, _>(plain).unwrap();
+                let radius = if style == Style::Nova { 10.0 } else { 8.0 };
+                let (outer_start, outer_end, joined) = match orientation {
+                    Orientation::Horizontal => (
+                        [radius, 0.0, 0.0, radius],
+                        [0.0, radius, radius, 0.0],
+                        [1.0, 1.0, 1.0, 0.0],
+                    ),
+                    Orientation::Vertical => (
+                        [radius, radius, 0.0, 0.0],
+                        [0.0, 0.0, radius, radius],
+                        [0.0, 1.0, 1.0, 1.0],
+                    ),
+                };
+                let mut check = |group: &mut ToggleGroup, phase, caps: [bool; 2]| {
+                    let snapshot = settled_semantic_snapshot(group, ctx, VIEWPORT).unwrap();
+                    let traces = group.collect_widget_trace();
+                    for (index, item) in items.borrow().iter().enumerate() {
+                        let node = snapshot.unique_node_by_automation_id(item.name).unwrap();
+                        assert_eq!(node.pressed, Some(index == 1), "{phase}, {}", item.name);
+                        let trace = traces.iter().find(|row| row.id == item.surface).unwrap();
+                        let corners = [
+                            DevtoolsStyleProperty::RectRadiusTopLeft,
+                            DevtoolsStyleProperty::RectRadiusTopRight,
+                            DevtoolsStyleProperty::RectRadiusBottomRight,
+                            DevtoolsStyleProperty::RectRadiusBottomLeft,
+                        ]
+                        .map(|property| trace.style.value(property).unwrap());
+                        let expected = if !caps[index] {
+                            [0.0; 4]
+                        } else if index == 0 {
+                            outer_start
+                        } else {
+                            outer_end
+                        };
+                        assert_eq!(
+                            corners, expected,
+                            "{style:?} {orientation:?} {phase}, {} corners",
+                            item.name
+                        );
+                        let border = ctx.tree.layout(item.surface).unwrap().border;
+                        let expected = if index == 0 && caps[0] {
+                            [1.0; 4]
+                        } else {
+                            joined
+                        };
+                        assert_eq!(
+                            [border.top, border.right, border.bottom, border.left],
+                            expected,
+                            "{style:?} {orientation:?} {phase}, {} borders",
+                            item.name,
+                        );
+                    }
+                };
+                check(group.as_mut(), "both plain siblings", [false, false]);
+                handle.remove(leading).unwrap();
+                check(group.as_mut(), "only trailing sibling", [true, false]);
+                handle.remove(trailing).unwrap();
+                check(group.as_mut(), "only toggle items", [true, true]);
+                let (plain, _) = handle.push_plain_with::<Rect, _>(plain).unwrap();
+                check(group.as_mut(), "reinsert trailing sibling", [true, false]);
+                handle.move_child(plain, 0).unwrap();
+                check(
+                    group.as_mut(),
+                    "move sibling to leading position",
+                    [false, true],
+                );
+                assert_eq!(state.value.get_ref().as_slice(), ["second"]);
+            });
+        }
+    }
+}
