@@ -42,9 +42,27 @@ The actual popup now has zero colored title pixels, matching the browser's neutr
 
 The portable source font's optical-sizing and wrapped-text intrinsic-width gaps remain separate
 from this clarity fix; they are still tracked in the full component parity work.
-Reproduce with examples/text_clarity.rs, node reference/capture-text-clarity.mjs and
-python tools/compare_text_clarity.py docs/screenshots. Chromium serves the primitive
-scene at its own intercepted URL so a Vite hot reload cannot replace it mid-capture.
-The capture checks all eight expected labels before writing the screenshot.
-The Core regression runs in the actual
-windows_backend_frame_acceptance test, including raw GPU readback rather than only layout metadata.
+## Horizontal glyph positioning
+
+The later renderer fix passes the horizontal device-pixel phase to the glyph
+mask while retaining the fitted baseline. In the primitive fixture the
+half-pixel move shifts native ink by 0.494–0.495 px and Chromium ink by
+0.500–0.505 px. Neutral edges and stable weight are still required. The
+comparator now checks sharpness and actual horizontal movement. See the
+[Button comparison](button-font-raster.md#horizontal-placement) for the wider
+matrix.
+
+Run the primitive comparison from the repository root.
+
+```powershell
+cargo build --release --locked --features dx12 --example text_clarity
+node reference/capture-text-clarity.mjs
+$env:SHADCN_CAPTURE = '1'
+target/release/examples/text_clarity.exe
+python tools/compare_text_clarity.py
+```
+
+Chromium serves the primitive scene at its own intercepted URL so a Vite hot
+reload cannot replace it mid-capture. The capture checks all eight expected
+labels. The renderer's Windows backend acceptance test compares the actual
+GPU pixels of cached text with a directly positioned glyph run.

@@ -123,8 +123,10 @@ The [native scene](../examples/button_render_root.rs) compares the four Nova/Veg
 combinations against the pinned [Chromium capture](../tests/fixtures/button-render-root-browser.json).
 The [Button font raster matrix](button-font-raster.md) measures 192 labels across
 default and grayscale Chromium and three native DX12 profiles. Root and label
-geometry agree within 0.012 logical px. Dark Link ink remains about 8–11% lighter
-in native grayscale. Button remains `in_progress`.
+geometry agree within 0.012 logical px. The renderer now keeps the horizontal
+glyph phase, reducing median grayscale ink-centroid movement error from 0.499px
+to 0.037px. Dark Link ink remains about 8–11% lighter in native grayscale.
+Button remains `in_progress`.
 
 ![Native button states](screenshots/native-buttons.png)
 

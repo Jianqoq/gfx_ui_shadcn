@@ -4,6 +4,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
+from statistics import median
 
 from png_pixels import read_png
 
@@ -122,6 +123,25 @@ def ratio_range(rows, numerator, denominator, metric="ink"):
     return [round(min(values), 6), round(max(values), 6)]
 
 
+def horizontal_phase_differences(rows):
+    by_case = {(row["style"], row["mode"], row["case"]): row["paint"] for row in rows}
+    pairs = [
+        (by_case[style, mode, "integral-" + case.removeprefix("fractional-")], paint)
+        for (style, mode, case), paint in by_case.items()
+        if case.startswith("fractional-")
+    ]
+    results = {"pairedSamples": len(pairs)}
+    for native, browser in (("native-gray", "browser-gray"), ("native-rgb", "browser-default"),
+                            ("native-raw", "browser-gray")):
+        errors = []
+        for integral, fractional in pairs:
+            native_shift = fractional[native]["centroid"][0] - integral[native]["centroid"][0]
+            browser_shift = fractional[browser]["centroid"][0] - integral[browser]["centroid"][0]
+            errors.append(abs(native_shift - browser_shift))
+        results[native] = {"median": round(median(errors), 6), "maximum": round(max(errors), 6)}
+    return results
+
+
 def summarize(rows):
     neutral = [row for row in rows if row["paint"]["native-gray"]["colorEdges"] is not None]
     colored = {profile: sum(row["paint"][profile]["colorEdges"] for row in neutral)
@@ -144,12 +164,18 @@ def summarize(rows):
     pixel_error = max(row["grayModelMaximumAbsoluteError"] for row in rows)
     # Allow rounding in the 8-bit captures and the projection onto the paint color.
     assert mean_error < 0.001 and pixel_error < 0.01, (mean_error, pixel_error)
+    phase = horizontal_phase_differences(rows)
+    edges = ratio_range(rows, "native-gray", "browser-gray", "edge")
+    # The fitted raster must keep the fractional motion without the softening of a translated mask.
+    assert phase["native-gray"]["median"] < 0.1 and phase["native-rgb"]["maximum"] < 0.1, phase
+    assert phase["native-raw"]["maximum"] < 0.3 and edges[1] < 1.1, (phase, edges)
     return {
         "samples": len(rows), "neutralSamples": len(neutral), "coloredNeutralPixels": colored,
         "maximumGeometryDifference": max(max(row["geometryDelta"].values()) for row in rows),
         "maximumGrayModelMeanError": mean_error,
         "maximumGrayModelPixelError": pixel_error,
-        "nativeGrayToBrowserGrayEdge": ratio_range(rows, "native-gray", "browser-gray", "edge"),
+        "nativeGrayToBrowserGrayEdge": edges,
+        "horizontalInkMovementDifference": phase,
         "variants": groups,
     }
 

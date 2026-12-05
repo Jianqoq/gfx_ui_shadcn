@@ -11,30 +11,54 @@ difference is 0.012 logical px.
 | Chromium default | Browser-selected LCD output | 74,816 |
 | Chromium grayscale | `--disable-lcd-text` | 0 |
 | gfx_ui grayscale | Normal Windows UI configuration | 0 |
-| gfx_ui RGB | Explicitly requested LCD output | 76,852 |
+| gfx_ui RGB | Explicitly requested LCD output | 76,886 |
 | gfx_ui raw | Grayscale with direct sRGB coverage | 0 |
 
 Chromium's default screenshot contains colored LCD edges on this machine.
-Matching LCD modes puts dark Destructive ink within 1.6% of Chromium across the
+Matching LCD modes puts dark Destructive ink within 1.1% of Chromium across the
 matrix. Matching grayscale modes puts it within 4.0%. The dark Link remains
-8.1–10.6% lighter in gfx_ui under matched grayscale. The native grayscale edges
+8.1–10.5% lighter in gfx_ui under matched grayscale. The native grayscale edges
 have a lower normalized fraction of partial coverage for these cases. The ink
 and edge measurements describe this fixture and measure different properties.
 
 The raw native capture isolates composition. Applying the pinned shader's
-single coverage transfer predicts the rendered grayscale samples within 0.00042
+single coverage transfer predicts the rendered grayscale samples within 0.00046
 mean and 0.00625 maximum coverage error. This bounds any extra transfer in this
 scene. The remaining grayscale difference can involve both the glyph mask and
 each renderer's foreground-dependent coverage. Button remains in progress while
 that difference is investigated.
 
-An offline calculation fed the native raw masks through the same transfer with
+Before the phase change, an offline calculation fed native raw masks through
+the same transfer with
 luminance computed in linear light, encoded as sRGB and quantized into eight
-bins, following the structure of Skia's grayscale correction. It reduced the dark Link gap to 4.9–7.6% and
+bins based on Skia's grayscale correction. It reduced the dark Link gap to
+4.9–7.6% and
 increased the light Destructive gap from about 1.7–2.5% to 7.1–8.6%. Dark Link,
 Ghost, Outline and Secondary still had about 5–8% less ink with the same
-predicted transfer. The comparison leaves the renderer's current policy in
-place. [Skia mask correction source](https://skia.googlesource.com/skia/+/4135cf0b57c2ef71b60ecf973d93eab37032f4f7/src/core/SkMaskGamma.h)
+predicted transfer. [Skia mask correction source](https://skia.googlesource.com/skia/+/4135cf0b57c2ef71b60ecf973d93eab37032f4f7/src/core/SkMaskGamma.h)
+
+## Horizontal placement
+
+The renderer now preserves the nearest quarter-device-pixel horizontal origin
+in the glyph mask. The outer scene uses a physical-pixel translation and keeps
+the fitted vertical baseline. This fixes the loss of the horizontal offset in
+cached Text. Shadcn Button inherits the rule from Text.
+
+The matrix pairs 96 labels at the two origins. It compares the change in ink
+centroid with Chromium under the corresponding output mode.
+
+| Pair | Previous median error | Current median error | Current maximum error |
+|---|---:|---:|---:|
+| gfx_ui grayscale / Chromium grayscale | 0.499 px | 0.037 px | 0.519 px |
+| gfx_ui RGB / Chromium default | 0.501 px | 0.007 px | 0.038 px |
+| gfx_ui raw / Chromium grayscale | 0.499 px | 0.034 px | 0.235 px |
+
+Disabling fitting in the same layout reduced the grayscale median placement
+error to 0.023 px. Its fractional samples had a median 1.69× the browser edge
+uncertainty. Direct glyph-phase positioning keeps the matrix's native
+grayscale edge uncertainty within 0.762–0.924× the corresponding browser
+samples. The grayscale maximum centroid error still reflects differences in
+how the masks and paint distribute ink across a few labels.
 
 ## Nova dark captures
 

@@ -33,160 +33,175 @@
       "browser-default": 74816,
       "browser-gray": 0,
       "native-gray": 0,
-      "native-rgb": 76852,
+      "native-rgb": 76886,
       "native-raw": 0
     },
     "maximumGeometryDifference": 0.01171875,
-    "maximumGrayModelMeanError": 0.00041953261073895205,
+    "maximumGrayModelMeanError": 0.00045622139195378213,
     "maximumGrayModelPixelError": 0.00624524836729784,
     "nativeGrayToBrowserGrayEdge": [
-      0.757382,
-      0.867072
+      0.76167,
+      0.923464
     ],
+    "horizontalInkMovementDifference": {
+      "pairedSamples": 96,
+      "native-gray": {
+        "median": 0.03719,
+        "maximum": 0.519204
+      },
+      "native-rgb": {
+        "median": 0.007015,
+        "maximum": 0.038221
+      },
+      "native-raw": {
+        "median": 0.033527,
+        "maximum": 0.234505
+      }
+    },
     "variants": {
       "light/default": {
         "nativeGrayToBrowserGrayInk": [
-          0.919746,
+          0.923524,
           0.945449
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.976872,
+          0.978673,
           0.997592
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.984709,
-          0.989845
+          0.987797,
+          0.99003
         ]
       },
       "light/outline": {
         "nativeGrayToBrowserGrayInk": [
-          0.998687,
+          0.996684,
           1.00598
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.991828,
-          1.000475
+          0.987195,
+          1.001008
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.989446,
-          0.993503
+          0.993429
         ]
       },
       "light/secondary": {
         "nativeGrayToBrowserGrayInk": [
-          0.997011,
+          0.99481,
           1.003899
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.990289,
-          0.99857
+          0.984858,
+          0.999269
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.98735,
-          0.991699
+          0.99154
         ]
       },
       "light/ghost": {
         "nativeGrayToBrowserGrayInk": [
-          0.998687,
+          0.996684,
           1.00598
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.991828,
-          1.000475
+          0.987195,
+          1.001008
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.989446,
-          0.993503
+          0.993429
         ]
       },
       "light/destructive": {
         "nativeGrayToBrowserGrayInk": [
-          1.016696,
+          1.014756,
           1.025033
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.995538,
-          1.004974
+          0.994513,
+          1.005321
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.993595,
-          0.997601
+          0.997235
         ]
       },
       "light/link": {
         "nativeGrayToBrowserGrayInk": [
-          0.997525,
+          0.99516,
           1.004479
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.991003,
-          0.999589
+          0.985775,
+          1.000076
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.987947,
-          0.992256
+          0.992025
         ]
       },
       "dark/default": {
         "nativeGrayToBrowserGrayInk": [
-          0.996717,
+          0.994342,
           1.003323
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.990172,
-          0.99884
+          0.984763,
+          0.999646
         ],
         "nativeRgbToBrowserDefaultInk": [
           0.988228,
-          0.992774
+          0.992583
         ]
       },
       "dark/outline": {
         "nativeGrayToBrowserGrayInk": [
-          0.920284,
+          0.924103,
           0.946147
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.977439,
+          0.979272,
           0.998472
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.985858,
-          0.990893
+          0.988956,
+          0.991123
         ]
       },
       "dark/secondary": {
         "nativeGrayToBrowserGrayInk": [
-          0.919385,
+          0.923181,
           0.945464
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.976644,
+          0.978504,
           0.997439
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.98516,
-          0.990071
+          0.988294,
+          0.990446
         ]
       },
       "dark/ghost": {
         "nativeGrayToBrowserGrayInk": [
-          0.920147,
+          0.924033,
           0.946302
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.977246,
+          0.978906,
           0.998411
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.985274,
+          0.988352,
           0.990276
         ]
       },
       "dark/destructive": {
         "nativeGrayToBrowserGrayInk": [
-          0.960293,
+          0.960718,
           0.973809
         ],
         "nativeGrayToBrowserDefaultInk": [
@@ -194,29 +209,29 @@
           0.877957
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.984724,
-          0.994696
+          0.989942,
+          0.993115
         ]
       },
       "dark/link": {
         "nativeGrayToBrowserGrayInk": [
-          0.893607,
+          0.895336,
           0.918627
         ],
         "nativeGrayToBrowserDefaultInk": [
-          0.949504,
+          0.951235,
           0.96936
         ],
         "nativeRgbToBrowserDefaultInk": [
-          0.953004,
-          0.959638
+          0.955058,
+          0.959684
         ]
       }
     }
   },
-  "nativeBinarySha256": "697c8c8ab30e4a0abc33b7f65229210254901d7138cee790cdee01f5573292bb",
+  "nativeBinarySha256": "ba6916ca99eb8bceb009df89c5c78453330d32a43214f6540ea308586d58daf8",
   "nativeSources": {
-    "Cargo.lock": "484a5f11908a2228025edbb065e92697659a9a2de14c398e0b63a9422c53b843",
+    "Cargo.lock": "fed964b18b3be2443d0169a5455c320a3c1ef23d22a02f4ac84a0b7e70babcbb",
     "examples/button_font_raster.rs": "c299cbfef69af008a1afb99e5a97579694fc5d19e0c6c0bcab485225bdcb75d6",
     "src/button.rs": "e656b5cfa1e76c18f40db821c25a24d9a7c45bad4e6afb62a501b69fed457f30",
     "src/button/skin.rs": "2ee9fb06477117defd0dbfe29a2916437fde2862070ba58a2c4eda77f5359d18",
@@ -224,10 +239,11 @@
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
     "assets/Shadcn-Optical.ttc": "f2f3e7b49dc77b67779d16e386c31f71fa17bb39492b0330d2c52e5400508be8"
   },
+  "rendererRevision": "cd631fbd0fbb5af505aa1dc0a624c3e1c0fd5132",
   "reviewCaptureSha256": {
     "browser-default-nova-dark.png": "d7ba8b876a8c23882c487702619238add41dc4eacae4ddff79091e99de23217b",
     "browser-gray-nova-dark.png": "a1c8dff20ff770ef47285a05956e84f6ea85c1029316937bd85b1c5d93e1b61e",
-    "native-gray-nova-dark.png": "d51c90bd5fffede25372cddd522c7db9e6bc46d2c9a2a2b28d3dcc384ad48f32",
-    "native-rgb-nova-dark.png": "08b7f5260bbbdbece57a46dd6f6db24f65d898ced879ba3fbfb5df46ba19ed9a"
+    "native-gray-nova-dark.png": "bab3e6a3bd538c4050a3e1249991be942532d256f5cc9d46161390a29cb69606",
+    "native-rgb-nova-dark.png": "315d9df9638570b35876c52f4afa1da694d0022098ef34d23c1d9fc6f4dee7be"
   }
 }
