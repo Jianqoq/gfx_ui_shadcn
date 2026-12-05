@@ -18,7 +18,7 @@ pub enum ButtonType {
     Reset,
 }
 
-/// Native form behavior for Button and ButtonContent.
+/// Native form behavior of a button, including an authored button root.
 #[derive(Clone, Copy, Default)]
 pub struct ButtonFormProps<'a> {
     pub button_type: ButtonType,

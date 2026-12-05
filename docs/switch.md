@@ -84,12 +84,12 @@ A disabled ancestor FieldSet gates the native button and hidden input. A
 nonnative root in that FieldSet still toggles through Base's synthetic input
 click and contributes no successful form entries until the FieldSet is enabled.
 
-The prior Switch always built a Rect and replaced all widget handlers during
-configuration. The recipe now installs a scoped native default on the actual
-root. Authored handlers can cancel it with `event.prevent_default()` and survive
-recipe reconfiguration. Use the activation source to distinguish a physical
-click from nonnative keyboard activation when modeling an authored click
-listener. The expanded hit area continues to participate in normal paint and
+The former convenience Switch always built a Rect and replaced its widget
+handlers during configuration. The retained root keeps its authored handlers
+and owns a separately scoped component action. Pointer activation runs the
+authored click before the Switch change. Enter/Space on a native button and
+Enter on an anchor use that same click route. The custom-root keyboard
+fallback and anchor Space run the component action directly. The expanded hit area continues to participate in normal paint and
 hit order, so a higher painted child can receive the pointer and bubble its
 click to the root. Live recipe data attributes are available to structural
 selectors and can be overridden through `SwitchRenderProps.attributes`.
@@ -109,9 +109,43 @@ states, retained identity, and actual form entries.
 - [Nova light browser](screenshots/switch-render-root/browser-nova-light-native-enter.png) · [Nova light native](screenshots/switch-render-root/native-nova-light-native-enter.png)
 - [Vega dark browser](screenshots/switch-render-root/browser-vega-dark-disabled-custom.png) · [Vega dark native](screenshots/switch-render-root/native-vega-dark-disabled-custom.png)
 
-Switch remains in progress. The authored anchor's destination behavior,
-alternate HTML button form types, and root-wide opacity on caller-supplied
-paint still need source parity validation.
+## Authored default actions
+
+Supply a `SwitchRenderLink::new(href, navigate)` through `SwitchRenderProps.link`
+to describe an authored anchor. The widget keeps its Switch role and exposes
+the anchor's URL. The destination callback represents the anchor's native
+default. Use `SwitchRenderProps.form` on a native button root to choose submit
+or reset, an explicit form owner, submitter name/value, and validation policy.
+The regular native button has an inert default.
+
+A writable Switch consumes the native default before making its change
+proposal. Read-only Switches leave that default available. Cancelling a checked
+proposal never resumes the default. An authored activation callback can call
+`event.prevent_component_action()` to skip the Switch action or
+`event.prevent_default()` to skip navigation/submission/reset. Both flags can be
+set on the same activation. This fixes the original conflation of the two
+actions when the Switch change was installed as the native default. A native
+disabled button suppresses the click entirely. An aria-disabled anchor can
+still deliver an authored click and its Base handler cancels navigation.
+
+The [default-action comparison](screenshots/switch-authored-defaults/summary.json)
+compares 96 real Chrome/DX12 states across Nova and Vega in both modes.
+It verifies event order, cancellation, navigation, explicit and implicit
+submission, disabled FieldSet behavior, reset, and native FormData. The native
+fixture registers its authored listener after Switch configuration to verify
+its precedence. A regression also checks that rejection of a foreign form
+owner leaves a previously committed anchor intact.
+
+- [Nova light browser](screenshots/switch-authored-defaults/browser-nova-light-anchor-enter.png) · [Nova light native](screenshots/switch-authored-defaults/native-nova-light-anchor-enter.png)
+- [Vega dark browser](screenshots/switch-authored-defaults/browser-vega-dark-readonly-submit.png) · [Vega dark native](screenshots/switch-authored-defaults/native-vega-dark-readonly-submit.png)
+
+Switch remains in progress. Root-wide opacity on caller-supplied paint and
+the remaining native-label composition cases still need parity validation.
+
+```powershell
+cargo build --release --locked --features dx12 --example switch_authored_defaults
+python tools/capture_switch_authored_defaults.py --exe target/release/examples/switch_authored_defaults.exe
+```
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_render_root

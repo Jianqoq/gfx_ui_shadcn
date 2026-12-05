@@ -3,6 +3,7 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState},
     data::{Attributes, Provider},
+    form::{ButtonFormProps, ButtonType, FormButton},
     interaction::{ButtonAvailability, Control},
     layout_direction::{
         LayoutDirection, LayoutDirectionReading, use_layout_direction, use_rtl_variant,
@@ -12,7 +13,10 @@ use crate::{
     style::{ControlColors, Interaction, Style},
     theme::{Mode, Theme, Tokens, alpha},
 };
+mod activation;
 mod attributes;
+
+pub use crate::authored_link::AuthoredLink as SwitchRenderLink;
 
 use gfx_ui::{
     Brush, Color,
@@ -59,6 +63,10 @@ pub struct SwitchRenderProps<'a> {
     pub native_button: bool,
     /// The author's data attributes take precedence over the recipe attributes.
     pub attributes: Option<&'a State<Attributes>>,
+    /// Native default for an authored button. The default kind is inert.
+    pub form: ButtonFormProps<'a>,
+    /// Replaces the root with anchor behavior and supplies its native navigation default.
+    pub link: Option<&'a SwitchRenderLink<'a>>,
 }
 
 /// The authored widget owns the semantics, interaction and layout of the Switch.
@@ -87,6 +95,8 @@ pub struct SwitchRender<W: Widget + StyleExt + 'static = DynChildren> {
     attributes: Option<Provider>,
     #[default(StateCell::default())]
     disabled: StateCell<bool>,
+    #[default(false)]
+    anchor: bool,
     #[default(None)]
     model: Option<checkable::Model>,
     #[default(None)]
@@ -223,6 +233,8 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         if self.disabled.get_val() {
             self.hit_target.cursor_icon(CursorIcon::NotAllowed);
+        } else if self.anchor {
+            self.hit_target.cursor_icon(CursorIcon::Pointer);
         } else {
             self.hit_target.clear_cursor_icon();
         }
@@ -244,34 +256,65 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         let model = self.model.as_ref().unwrap();
         let attributes = self.attributes.as_ref().unwrap();
         attributes.validate(ctx)?;
+        let anchor = props.link.is_some();
+        let native_button = props.native_button && !anchor;
+        let form =
+            (native_button && props.form.button_type != ButtonType::Button).then_some(props.form);
+        if let Some(form) = form {
+            form.validate(ctx)?;
+        }
         model.configure(ctx, state, StateCell::new(false), events)?;
         self.bindings.clear();
         self.disabled = state.disabled.clone();
+        self.anchor = anchor;
         let availability = ButtonAvailability::new(
             &self.bindings,
             model.fieldset(),
             &state.disabled,
-            props.native_button,
+            native_button,
             false,
         );
+        let form =
+            form.map(|props| FormButton::new(ctx, self.id(), props, availability.disabled.clone()));
         let root = self.root.as_mut();
         checkable::install_semantics(root, state, props.switch.accessible_name);
         root.semantic_role(SemanticRole::Switch);
-        // The caller's event registrations survive a recipe rebind. Their activation handlers
-        // run before the recipe default and may cancel it.
+        if let Some(link) = props.link {
+            root.semantic_url(link.href);
+            let semantics = root.semantics_handle();
+            self.bindings.on_retire(move || semantics.clear_url());
+        }
+        let keys = match (native_button, anchor) {
+            (true, _) => ActivationKeys::EnterAndSpace,
+            (false, true) => ActivationKeys::Enter,
+            (false, false) => ActivationKeys::None,
+        };
         let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
         self.control.install_button(
             root,
             &mut writer,
             &self.bindings,
             &availability,
-            ActivationKeys::EnterAndSpace,
+            keys,
             false,
         );
-        let context = model.context();
-        writer.set_activation_default(move |event| context.activate(event));
+        root.interaction_handle()
+            .set_enter_activation_repeats(native_button || anchor);
+        activation::Click {
+            context: model.context(),
+            disabled: availability.disabled.clone(),
+            read_only: state.read_only.clone(),
+        }
+        .install(root, &mut writer, keys);
+        if let Some(link) = props.link {
+            let href = link.href.to_owned();
+            let navigate = link.navigate.clone();
+            writer.set_activation_default(move |event| navigate(&href, event));
+        } else if let Some(button) = form {
+            writer.set_activation_default(move |event| button.activate(event));
+        }
         drop(writer);
-        availability.install(root, &self.bindings);
+        availability.install_with_disabled_clicks(root, &self.bindings, !native_button);
         root.interaction_handle()
             .set_descendant_click_activation(true);
         attributes::bind(ctx, attributes, &self.bindings, props, state)?;

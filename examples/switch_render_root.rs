@@ -111,6 +111,7 @@ fn append_switches(
                     },
                     native_button,
                     attributes: Some(&attrs),
+                    ..Default::default()
                 };
                 // Reconfigure real retained roots after installing a caller-owned handler.
                 render.configure_render(ctx, &theme, &state, props, Default::default())?;
@@ -121,7 +122,7 @@ fn append_switches(
                     if native_button || event.event.source != ActivationSource::Keyboard {
                         actions.borrow_mut().push(format!("{id}:click"));
                         if options.cancel.get_val() {
-                            event.prevent_default();
+                            event.prevent_component_action();
                         }
                     }
                     Ok(())

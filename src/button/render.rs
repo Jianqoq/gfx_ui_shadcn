@@ -1,7 +1,7 @@
 //! The caller's widget is the logical, semantic and painted Button root.
 use super::{
-    Appearance, ButtonContentSurface, ButtonEvents, ButtonFormProps, ButtonProps, ButtonStyle,
-    content::Authored, skin,
+    Appearance, ButtonContentSurface, ButtonEvents, ButtonFormProps, ButtonProps, ButtonRenderLink,
+    ButtonStyle, content::Authored, skin,
 };
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
@@ -11,32 +11,10 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect},
-    interaction::component_event::Activated,
     macros::component,
-    scene::event_ctx::EventCtx,
     var::State,
 };
 use std::rc::Rc;
-
-type Navigate = dyn Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()>;
-
-/// Destination and native default action for an authored anchor root.
-pub struct ButtonRenderLink<'a> {
-    pub(super) href: &'a str,
-    pub(super) navigate: Rc<Navigate>,
-}
-
-impl<'a> ButtonRenderLink<'a> {
-    pub fn new(
-        href: &'a str,
-        navigate: impl Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()> + 'static,
-    ) -> Self {
-        Self {
-            href,
-            navigate: Rc::new(navigate),
-        }
-    }
-}
 
 #[derive(Clone, Copy, Default)]
 pub struct ButtonRenderProps<'a> {

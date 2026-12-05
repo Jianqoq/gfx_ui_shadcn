@@ -55,11 +55,21 @@ impl ButtonAvailability {
 
     /// Apply semantic availability after registering the control's activation handler.
     pub fn install(&self, widget: &mut impl Widget, scope: &Bindings) {
+        self.install_with_disabled_clicks(widget, scope, false);
+    }
+
+    /// A nonnative root may still dispatch its authored click handler while aria-disabled.
+    pub(crate) fn install_with_disabled_clicks(
+        &self,
+        widget: &mut impl Widget,
+        scope: &Bindings,
+        deliver_disabled_clicks: bool,
+    ) {
         widget.semantic_disabled(&self.disabled);
         let handle = widget.interaction_handle();
         let disabled_focus = self.disabled_focus;
         scope.watch(&self.disabled, move |disabled| {
-            handle.set_activation_target(!disabled);
+            handle.set_activation_target(!disabled || deliver_disabled_clicks);
             handle.set_focus_policy(if disabled {
                 disabled_focus
             } else {

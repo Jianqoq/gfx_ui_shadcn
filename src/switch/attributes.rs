@@ -14,7 +14,9 @@ pub(super) fn bind(
     props: SwitchRenderProps<'_>,
     state: &CheckableState,
 ) -> anyhow::Result<()> {
-    attributes.set_source_element(Some(if props.native_button {
+    attributes.set_source_element(Some(if props.link.is_some() {
+        SourceElement::Link
+    } else if props.native_button {
         SourceElement::Button
     } else {
         SourceElement::Other

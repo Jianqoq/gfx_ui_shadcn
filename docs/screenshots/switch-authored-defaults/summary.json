@@ -1,0 +1,41 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browserSources": {
+    "reference/switch-authored-defaults.html": "2f3a78af4543420b3f5251040c2f5f0cf576ffbd7bcc44bdd8e50d5960a21bd3",
+    "reference/switch-authored-defaults.tsx": "f5cb9e52d4969801d7a222acfd503df22e512d8e928ffb7b00d9ba3d1dcecc0a",
+    "reference/capture-switch-authored-defaults.mjs": "321ca268a0ebe2b6bbfd3b0ed7c1cc489f8e30d41b6e659b87276c9a31a7d8cf",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "scenes": 4,
+  "states": 96,
+  "framePairs": 16,
+  "maxGeometryDelta": 0.012500762939453125,
+  "pixelSamples": 66560,
+  "maxRegionMeanRgbDelta": 0.4846153846153846,
+  "maxRgbDelta": 7,
+  "nativeBinarySha256": "ffe6f747639b3ea83d8b462d4742874fe598197f91d4a11b3debe3651cc4caf4",
+  "nativeSources": {
+    "Cargo.lock": "26224dedf49538d23d2b530656e841ce45ef7637d9a8e17be84792657874b3de",
+    "src/authored_link.rs": "29e0fb2c6dc198a8287c462fb6444a0643a05df485ef3ad7b451e1eaa73e8316",
+    "src/form/model/button.rs": "eb6e14832403c70a124bd327fb2361a8c7ba88bf6c179d177a57580f86fd2ade",
+    "src/interaction.rs": "ac023ad7914394b7f9dd2fd0bd35e165bbe5377e5abc31091069642cdf667dd7",
+    "src/switch.rs": "c821fcbb1977d0fcbb2a035266b8a9952bd9ce53104bc461d1ad23489c880727",
+    "src/switch/activation.rs": "040cfed726d5ec8fce24ceded22be5cc9160d613fb711fed8ffeb83a3d9688d5",
+    "src/switch/attributes.rs": "a110edc3ed023c5bc2107fc247512ba0c69bfa54f1c6841be73e7dd2b43498c9",
+    "src/switch/tests.rs": "80ba7d83e7b4db63ff50a86a06a7020c491e15b461ef9267bba4848a0edb0cd2",
+    "examples/switch_authored_defaults.rs": "714c68a6f0db7240985fdbd85f7e4bf56045d0f86523a2582f46e8c6928ad3be",
+    "tools/capture_switch_authored_defaults.py": "9a52d8872655373516671bf66a14e176e794372d06bca26ef58c2af6aeaa7380"
+  },
+  "frameSha256": {
+    "browser-nova-light-anchor-enter.png": "05bd4769d0773e7aaf27225a86693ffbd4327ab23bf3606c8575bcc32dcfad1b",
+    "native-nova-light-anchor-enter.png": "cb70a55fa93ac80d1366a9790f2954b8845a7f4a7346ee39a5888101d56805bc",
+    "browser-vega-dark-readonly-submit.png": "529b656af6e9e221036b503cfc763fc76531112eb17998c4e69d48fdc78110f1",
+    "native-vega-dark-readonly-submit.png": "3ba84b470faf17965189281be6a6fbd342744d4555e0570b05f03ba9e7c0402b"
+  }
+}

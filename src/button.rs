@@ -4,6 +4,7 @@ mod content;
 mod render;
 mod shadow;
 mod skin;
+pub use crate::authored_link::AuthoredLink as ButtonRenderLink;
 pub use crate::form::{ButtonFormProps, ButtonType};
 pub use crate::style::{ControlColors, Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
@@ -26,7 +27,7 @@ use gfx_ui::{
     text::{TextAlign, TextWeight, TextWrap},
     var::StateCell,
 };
-pub use render::{ButtonRender, ButtonRenderLink, ButtonRenderProps};
+pub use render::{ButtonRender, ButtonRenderProps};
 use std::rc::Rc;
 
 #[derive(Clone, Copy)]

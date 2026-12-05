@@ -33,7 +33,9 @@ The [Switch direction comparison](switch.md#inline-direction) covers live LTR an
 changes, keyboard and pointer input, and retained thumb animation.
 The [authored Switch root comparison](switch.md#authored-roots) covers native-button and
 nonnative availability, scoped event cancellation, retained composition and successful form
-entries in Nova and Vega. The remaining gates are tracked in each component's documentation.
+entries in Nova and Vega. The [Switch default-action comparison](switch.md#authored-default-actions)
+covers anchor navigation, native submit/reset, implicit Enter and independent cancellation in
+96 Chromium/DX12 state pairs. The remaining gates are tracked in each component's documentation.
 
 ![Native control states](screenshots/native-controls.png)
 
@@ -458,7 +460,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 15 | 21 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 12 | 53 |
+| switch | in_progress | src/switch.rs | 14 | 58 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
