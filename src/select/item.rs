@@ -10,7 +10,7 @@ use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Svg, SvgDescendantDefaults, SvgDescendantStyle, Text},
-    input::{ElementState, Key, MouseButton, NamedKey},
+    input::{ElementState, Key, NamedKey},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -140,32 +140,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         self.indicator
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let n = node.clone();
-        self.root.on_mouse_down(ctx, MouseButton::Left, move |e| {
-            if let Ok(m) = n.model() {
-                m.begin_pointer(n.id(), false, e.event.y)?;
-            }
-            Ok(())
-        });
-        let n = node.clone();
-        self.root.on_mouse_up(ctx, MouseButton::Left, move |e| {
-            if let Ok(m) = n.model() {
-                m.release_pointer(e.pointer(), e.event)?;
-            }
-            Ok(())
-        });
-        let n = node.clone();
         self.root.on_activated(ctx, move |e| {
             if let Ok(m) = n.model() {
                 if matches!(
                     e.event.source,
                     gfx_ui::interaction::component_event::ActivationSource::Pointer { .. }
-                ) {
-                    let captured = m.take_item_click(n.id());
-                    // For authored content the renderer can route a matched click from the
-                    // real child endpoints. The child can also stop the option's activation.
-                    if !captured && !content.authored {
-                        return Ok(());
-                    }
+                ) && !m.take_item_click(&n)
+                {
+                    return Ok(());
                 }
                 m.choose(&n, SelectChangeReason::ItemPress, Some(e.event.source))?;
             }

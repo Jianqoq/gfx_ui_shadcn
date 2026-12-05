@@ -412,7 +412,7 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
         m.begin_pointer(id, false, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert!(!observer.is_enabled());
-        assert!(!m.take_item_click(id));
+        assert!(m.0.item_press.borrow().is_none());
         m.begin_pointer(id, false, 0.).unwrap();
         assert_eq!(
             m.0.gesture
@@ -421,7 +421,7 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
             super::super::gesture::Release::None
         );
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
-        assert!(!m.take_item_click(id));
+        assert!(m.0.item_press.borrow().is_none());
         m.begin_pointer(id, false, 0.).unwrap();
         m.retire();
         assert!(!observer.is_enabled());

@@ -336,6 +336,26 @@ async fn click_label(ui: &UiAutomation) -> anyhow::Result<()> {
     Ok(())
 }
 
+async fn drag_over_other_row(ui: &UiAutomation) -> anyhow::Result<(f32, f32)> {
+    let layout = snapshot(ui).await?;
+    let center = |id| {
+        let bounds = node(&layout, id).bounds;
+        (bounds.x + bounds.width / 2., bounds.y + bounds.height / 2.)
+    };
+    let from = center("green-label");
+    let to = center("banana");
+    ui.mouse_down_at(from, MouseButton::Left).await?;
+    for step in 1..=8 {
+        let fraction = step as f32 / 8.;
+        ui.move_mouse((
+            from.0 + (to.0 - from.0) * fraction,
+            from.1 + (to.1 - from.1) * fraction,
+        ))
+        .await?;
+    }
+    Ok(to)
+}
+
 async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let profile = Profile::read();
     let fixture: Value = serde_json::from_str(include_str!(
@@ -410,6 +430,17 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let mut expected = reference["picked"].clone();
     expected["open"] = Value::Bool(true);
     compare_state(&snapshot(&ui).await?, &expected);
+
+    ui.invoke_command("disable").await?;
+    drag_over_other_row(&ui).await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
+    ui.reset_input().await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
+    let destination = drag_over_other_row(&ui).await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
+    ui.mouse_up_at(destination, MouseButton::Left).await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragReleased"]);
+
     println!("Rich Select item verified for {}", profile.name());
     Ok(())
 }

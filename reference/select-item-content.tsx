@@ -49,7 +49,7 @@ function Scene() {
       </SelectContent>
     </Select>
     <button hidden data-testid="stop" onClick={() => flushSync(() => setStopped(value => !value))}>Toggle stop</button>
-    <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(true))}>Disable</button>
+    <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(value => !value))}>Toggle disabled</button>
     <output hidden data-testid="counts">{changes},{hits}</output>
   </main>
 }

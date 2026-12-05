@@ -13,7 +13,6 @@ pub(super) struct Gesture {
     previous_y: f32,
     drag_y: f32,
     unselected: bool,
-    click: Option<ElementId>,
 }
 #[derive(Debug, PartialEq)]
 pub(super) enum Release {
@@ -38,8 +37,10 @@ impl Gesture {
     }
     pub fn cancel(&mut self) {
         self.press = None;
-        self.click = None;
         self.drag_y = 0.;
+    }
+    pub fn needs_movement(&self) -> bool {
+        self.press.is_some() && !self.unselected
     }
     pub fn moving(&mut self, y: f32, over_item: bool) {
         if self.press.is_none() {
@@ -73,7 +74,7 @@ impl Gesture {
         }
         if let Some((id, selected)) = item {
             if !press.opening && id == press.owner {
-                self.click = Some(id);
+                // The matched renderer click owns this same-row activation.
                 return Release::None;
             }
             let elapsed = now.saturating_duration_since(opened) >= Duration::from_millis(400);
@@ -86,9 +87,6 @@ impl Gesture {
         } else {
             Release::None
         }
-    }
-    pub fn take_click(&mut self, id: ElementId) -> bool {
-        self.click.take() == Some(id)
     }
 }
 pub(super) fn near_trigger(

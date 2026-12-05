@@ -510,15 +510,29 @@ geometry and interaction with the pinned browser. The sixteen windows compare
 the ItemText and its child boxes within 0.21px, selected-content alignment within
 0.25px, Space down/up, click propagation and live disabled focus. The sixteen
 focused icon interior samples have the same pixel coordinates and RGB values
-as the browser captures. A release over a different row after pressing on a
-clickable child remains a separate interaction case to validate.
+as the browser captures.
+
+A clickable ItemText child can own the renderer's raw mouse capture. The old
+row-local press handlers missed that press, so a release over another row left
+the popup open with the old value. Select now observes option button transitions
+at the root while its popup is open and available. Movement uses the shared
+selection gesture and its existing threshold. The trigger keeps the same
+opening capture. The pressed row is checked by registration identity, so a
+retired row or a replacement at the same native ID cannot consume its press.
+
+A matched click still follows normal child propagation. Releasing over a
+different row uses the current hit and commits only at release; capture
+cancellation discards the press. The browser captures and the sixteen DX12
+scenes exercise cross-row release from a clickable label while also retaining
+same-row propagation, cancellation, and disabled keyboard checks.
 
 ## Remaining required gates
 
 - Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
   live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
-  delay/drag/release, static long-list scrolling and the live idle/hover/keyboard mutation matrix
-  have separate source/native evidence; this does not prove the remaining modalities.
+  delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
+  idle/hover/keyboard mutation matrix have separate source/native evidence; this does not prove the
+  remaining modalities.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested

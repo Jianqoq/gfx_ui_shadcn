@@ -62,7 +62,9 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
             false,
             now + Duration::from_millis(case["hold"].as_u64().unwrap() + 16),
         );
-        if g.take_click(origin) {
+        // A matching click from the renderer commits a same-row press separately.
+        if case["origin"].is_string() && item(hit).is_some_and(|(id, _)| id == origin) {
+            assert_eq!(result, Release::None);
             result = Release::Choose(origin);
         }
         let expected = if case["result"]["open"] == true {
@@ -81,7 +83,7 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
     }
 }
 #[test]
-fn regular_item_click_is_immediate_once_and_cancellation_never_commits() {
+fn release_on_the_pressed_item_is_left_to_the_click_dispatch() {
     let now = Instant::now();
     for cancelled in [false, true] {
         let mut g = Gesture::default();
@@ -91,8 +93,6 @@ fn regular_item_click_is_immediate_once_and_cancellation_never_commits() {
             g.release(id(2), Some((id(2), true)), false, cancelled, now),
             Release::None
         );
-        assert_eq!(g.take_click(id(2)), !cancelled);
-        assert!(!g.take_click(id(2)));
         assert_eq!(
             g.release(
                 id(2),

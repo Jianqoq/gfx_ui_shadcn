@@ -43,10 +43,13 @@ async fn run(ui: UiAutomation, style: &'static str) -> anyhow::Result<()> {
             .focus()
             .await?;
         ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
         ui.wait_for_id("light-selected-content").visible().await?;
     }
     ui.mouse_down_at(point(&spec["start"]), MouseButton::Left)
         .await?;
+    // Measure the lazy popup before testing the held press against its hit geometry.
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
     ui.wait_for_id("light-selected-content").visible().await?;
     std::thread::sleep(Duration::from_millis(spec["hold"].as_u64().unwrap()));
     let mut end = point(&spec["start"]);

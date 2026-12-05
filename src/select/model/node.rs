@@ -152,6 +152,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
                 .get(&self.id())
                 .is_some_and(|n| n.ptr_eq(&key));
             if current {
+                model.cancel_item_pointer(self);
                 model.0.nodes.borrow_mut().remove(&self.id());
                 model
                     .0

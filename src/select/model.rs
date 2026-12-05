@@ -82,6 +82,8 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     typing: RefCell<typing::Typeahead>,
     gesture: RefCell<super::gesture::Gesture>,
     pointer_observer: RefCell<Option<(ElementId, gfx_ui::interaction::PointerObserver)>>,
+    item_buttons: RefCell<Option<gfx_ui::interaction::PointerButtonObserver>>,
+    item_press: RefCell<Option<Weak<node::Entry<T>>>>,
     popup: Cell<Option<ElementId>>,
     list: Cell<Option<ElementId>>,
     popup_aligned: Cell<bool>,
@@ -172,10 +174,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             typing: RefCell::default(),
             gesture: RefCell::default(),
             pointer_observer: RefCell::default(),
+            item_buttons: RefCell::default(),
+            item_press: RefCell::default(),
             popup: Cell::new(None),
             list: Cell::new(None),
             popup_aligned: Cell::new(false),
         }));
+        model.register_item_buttons(ctx)?;
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {
             drop(lease);
@@ -278,7 +283,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .gesture
             .borrow_mut()
             .sync_open(open, std::time::Instant::now());
+        self.observe_item_buttons(open && self.state().is_ok_and(|state| state.available()));
         if !open {
+            self.0.item_press.take();
             self.0.reveal.set(None);
             self.0.focus_request.set(None);
             self.observe_pointer(false);
@@ -316,6 +323,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.0.bindings.clear();
         self.cancel_pointer();
+        self.observe_item_buttons(false);
         // Parts may be retained outside the zero-footprint owner. Retiring the root must
         // withdraw their interaction and visible state as well as releasing callbacks.
         self.0.view.disabled.set(true);

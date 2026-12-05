@@ -8,8 +8,8 @@
     "reference/node_modules/@base-ui/react/select/item-text/SelectItemText.mjs": "2665186ef3e80a0f508a1ce48f663f5af97350acf559cd410fab8e907280c331",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
     "reference/select-item-content.html": "637295c7808ec316b86d9ce13254af5a469a9a8b78249e177e4a31625576e388",
-    "reference/select-item-content.tsx": "eb6dc3a90465ba607d9618c207c3effb5a51b1649a9de72ba985975e2e512529",
-    "reference/capture-select-item-content.mjs": "da7ad5a0a8197e6774e992f8e8876544ec624377385a5382e8802ce09a4ea389"
+    "reference/select-item-content.tsx": "ac360538af2aeb1393aba6b7de91c909b4f2df48ee4720783186a6a0de90b06e",
+    "reference/capture-select-item-content.mjs": "9c9e572ce024f27f12156e21337d6dede4755f19aa5c127428218c1c1584462c"
   },
   "reports": [
     {
@@ -135,6 +135,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -258,6 +274,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -385,6 +417,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -508,6 +556,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -635,6 +699,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -758,6 +838,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -885,6 +981,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -1010,6 +1122,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -1133,6 +1261,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -1260,6 +1404,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -1385,6 +1545,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -1508,6 +1684,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -1635,6 +1827,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -1758,6 +1966,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
@@ -1885,6 +2109,22 @@
           3,
           2
         ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
+          2
+        ]
       }
     },
     {
@@ -2008,6 +2248,22 @@
         "open": false,
         "counts": [
           3,
+          2
+        ]
+      },
+      "dragHeld": {
+        "value": "Green Apple",
+        "open": true,
+        "counts": [
+          3,
+          2
+        ]
+      },
+      "dragReleased": {
+        "value": "Banana",
+        "open": false,
+        "counts": [
+          4,
           2
         ]
       }
