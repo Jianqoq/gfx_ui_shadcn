@@ -8,6 +8,7 @@ pub(super) struct Model {
     pub target: StateCell<Option<ElementId>>,
     explicit_target: StateCell<bool>,
     requested_target: StateCell<Option<ElementId>>,
+    scope_target: StateCell<Option<(ElementId, bool)>>,
     implicit_allowed: StateCell<bool>,
     pub order: RefCell<Order>,
     focused_control: StateCell<Option<(ElementId, bool)>>,
@@ -22,6 +23,10 @@ impl Model {
         self.implicit_allowed.set(implicit_control);
         self.refresh_target();
     }
+    pub fn set_scope_target(&self, target: Option<(ElementId, bool)>) {
+        self.scope_target.set_if_changed(target);
+        self.refresh_target();
+    }
     pub(super) fn has_explicit_target(&self) -> bool {
         self.explicit_target.get_val()
     }
@@ -30,6 +35,8 @@ impl Model {
             None
         } else if self.explicit_target.get_val() {
             self.requested_target.get_val()
+        } else if let Some((target, disabled)) = self.scope_target.get_val() {
+            (!disabled).then_some(target)
         } else if self.implicit_allowed.get_val() {
             self.order.borrow().descendants.first().copied()
         } else {
@@ -77,5 +84,32 @@ impl Model {
         self.target.set(None);
         self.focused_control.set(None);
         self.focus_visible.set(false);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+
+    #[test]
+    fn a_native_label_keeps_its_explicit_target_when_the_field_context_changes() {
+        with_build_context(|ctx| {
+            let explicit = Rect::build(ctx).unwrap();
+            let scoped = Rect::build(ctx).unwrap();
+            let model = Model::default();
+            model.rebind(Some(explicit.id()), false);
+            model.set_scope_target(Some((scoped.id(), false)));
+            assert_eq!(model.target.get_val(), Some(explicit.id()));
+            model.rebind(None, false);
+            assert_eq!(model.target.get_val(), Some(scoped.id()));
+            model.order.borrow_mut().descendants.push(explicit.id());
+            model.rebind(None, true);
+            model.set_scope_target(Some((scoped.id(), true)));
+            assert_eq!(model.target.get_val(), None);
+            model.order.borrow_mut().descendants.clear();
+            model.set_scope_target(None);
+            assert_eq!(model.target.get_val(), None);
+        });
     }
 }

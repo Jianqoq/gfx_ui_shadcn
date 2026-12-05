@@ -5,6 +5,7 @@ use super::{
 use crate::{
     checkable::{self, CheckableEvents, CheckableState, FormName},
     data::{Attributes, FieldOpacity, Provider, SourceElement},
+    field::labelable,
     form::{self, ButtonType, FormButton},
     interaction::ButtonAvailability,
     label::LabelLink,
@@ -19,7 +20,7 @@ use gfx_ui::{
     layout::StyleExt,
     prelude::*,
     scene::event_ctx::EventCtx,
-    semantics::{AssociatedLabelPolicy, SemanticRole, SemanticTargets},
+    semantics::{AssociatedLabelPolicy, SemanticRole},
     text::TextColorScope,
     var::StateCell,
 };
@@ -47,6 +48,12 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         self.field_slot = Some(slot);
         self.field_opacity = Some(FieldOpacity::new(ctx, root));
         self.field_item = Some(scoped::Reading::new(ctx, root)?);
+        self.labelable = Some(labelable::Member::attach(
+            ctx,
+            root,
+            labelable::Role::Control,
+            true,
+        )?);
         self.inherited_color = Some(ctx.text_color_reader(root.id(), TextColorScope::Ancestors)?);
         self.bindings.attach(ctx, self.id())
     }
@@ -253,13 +260,20 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             .flex_direction(flex_row())
             .align_items(align_center())
             .justify_content(justify_center());
-        root.semantics_handle()
-            .set_associated_label_policy(if native_button {
+        let labelable = self.labelable.as_ref().unwrap();
+        let input_disabled = model
+            .fieldset()
+            .bind_disabled(&self.bindings, &state.disabled);
+        labelable.bind_control_disabled(&self.bindings, &input_disabled);
+        let semantics = root.semantics_handle();
+        self.bindings.watch(labelable.label(), move |label| {
+            semantics.set_associated_label_policy(if native_button && label.is_none() {
                 AssociatedLabelPolicy::NativeFallback
             } else {
                 AssociatedLabelPolicy::GeneratedReference
             });
-        LabelLink::use_generated_reference(ctx, root, !native_button)?;
+        });
+        LabelLink::use_field_reference(ctx, root, !native_button, labelable.label().clone())?;
         let native = self.native_disabled.clone();
         let field = self.field_opacity.as_ref().unwrap().opacity().clone();
         let opacity = self
@@ -365,33 +379,22 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             });
         }
         drop(writer);
-        if let Some((group, _)) = &group
-            && group.field_name().get_ref().is_some()
-        {
+        let error: Option<std::rc::Rc<dyn Fn() -> Option<_>>> = if let Some((group, _)) = &group {
             let context = group.context();
-            root.semantic_described_by(SemanticTargets::computed(move || {
+            Some(std::rc::Rc::new(move || {
                 context
                     .model()
                     .and_then(|group| group.field().description())
-                    .into_iter()
-                    .collect()
-            }));
-            let semantics = root.semantics_handle();
-            self.bindings
-                .on_retire(move || semantics.clear_described_by());
+            }))
         } else if let Some(field) = &self.standalone {
             let field = std::rc::Rc::downgrade(field);
-            root.semantic_described_by(SemanticTargets::computed(move || {
-                field
-                    .upgrade()
-                    .and_then(|field| field.field.description())
-                    .into_iter()
-                    .collect()
-            }));
-            let semantics = root.semantics_handle();
-            self.bindings
-                .on_retire(move || semantics.clear_described_by());
-        }
+            Some(std::rc::Rc::new(move || {
+                field.upgrade().and_then(|field| field.field.description())
+            }))
+        } else {
+            None
+        };
+        labelable.descriptions(&self.bindings, root.semantics_handle(), error);
         availability.install_with_disabled_clicks(root, &self.bindings, !native_button);
         let interaction = root.interaction_handle();
         if native_button {

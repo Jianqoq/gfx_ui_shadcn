@@ -63,7 +63,27 @@ impl LabelLink {
         owner: &mut impl Widget,
         generated: bool,
     ) -> gfx_ui::errors::Result<()> {
-        Ok(relations::use_generated_reference(ctx, owner, generated)?)
+        Ok(relations::use_generated_reference(
+            ctx, owner, generated, None,
+        )?)
+    }
+
+    pub(crate) fn use_field_reference(
+        ctx: &mut BuildContext,
+        owner: &mut impl Widget,
+        generated: bool,
+        label: StateCell<Option<ElementId>>,
+    ) -> gfx_ui::errors::Result<()> {
+        Ok(relations::use_generated_reference(
+            ctx,
+            owner,
+            generated,
+            Some(label),
+        )?)
+    }
+
+    pub(crate) fn set_scope_target(&self, target: Option<(ElementId, bool)>) {
+        self.model.set_scope_target(target);
     }
 
     pub(crate) fn rebind(&self, target: Option<ElementId>, implicit_control: bool) {

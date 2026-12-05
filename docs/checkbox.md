@@ -226,7 +226,7 @@ reapplies the authored value.
 `FieldItem::configure(ctx, &disabled)` binds the local flag.
 `FieldItem::handle()` accepts dynamic native children.
 See [standalone field validation](#standalone-checkbox-in-base-fieldroot) for the field lifecycle.
-Automatic item label and description association remains open.
+See [automatic labels and descriptions](#automatic-checkbox-labels-and-descriptions) for item association.
 
 ## Checkbox group Field validation
 
@@ -369,7 +369,7 @@ light and dark mode. Error-driven focus keeps the committed focus visibility.
 The comparison measures pointer and keyboard submissions, 216 solid samples
 with a maximum channel delta of 1, and 60 complete checkbox crops with a
 maximum edge delta of 42. The scenario uses a horizontal visual Field. The direct-child width rule of the
-vertical web Field and automatic Field label lookup remain open. The recorded
+vertical web Field remains open. See [automatic labels and descriptions](#automatic-checkbox-labels-and-descriptions) for label lookup. The recorded
 difference between React whole-form rerenders after reset and native local
 state updates also remains open.
 
@@ -377,4 +377,48 @@ state updates also remains open.
 cargo build --release --locked --features dx12 --example checkbox_standalone_field
 node reference/capture-checkbox-standalone-field.mjs artifacts/checkbox-standalone-field/final target/release/examples/checkbox_standalone_field.exe
 python tools/compare_checkbox_field_validation.py artifacts/checkbox-standalone-field/final --controls 1
+```
+
+## Automatic Checkbox labels and descriptions
+
+Place native controls within `FieldRoot` to share a Base labelable scope.
+`FieldItem` establishes a local scope for each group entry. Configure the
+label and description with `FieldLabel::configure_base` and
+`FieldDescription::configure_base`. The CheckboxGroup receives the outer
+name and description, while each Checkbox can have its own label and a
+description that includes the enclosing scope's messages. The ordinary
+FieldLabel and FieldDescription configuration methods remain available
+for authored visual composition.
+
+The native label activates the registered checkbox. An explicit activation
+target can still be supplied with `FieldLabelProps::target`. A disabled
+checkbox keeps its label and accessible name, and its scoped native label
+does not activate or focus it. An authored `semantic_labelled_by` reference
+takes precedence over the scoped label. Use
+`set_field_description_targets` on the Checkbox or CheckboxGroup to declare
+description IDs that precede inherited descriptions. The same target is
+published only once. Visible validation messages participate in their
+own scope and keep the existing explicit FieldError connection.
+
+The previous item scope supplied availability only. The labelable
+projection resolves live membership at the renderer's committed layout
+boundary. It caches the tree, registration and source-presence revisions.
+Unmounted participants and old associations are retired, and a replacement
+label can activate the retained control without reconnecting it manually.
+Form and Checkbox validation continue through their respective configure APIs.
+
+The [Field associations comparison](screenshots/checkbox-field-labels/summary.json)
+matches 52 stand-alone and grouped states across Nova and Vega in light and
+dark mode. Chromium accessibility and Windows UI Automation agree on the
+effective names and descriptions. The comparison also covers local label
+activation, authored references, nested descriptions, removal and remount,
+and a disabled item. The 120 solid checkbox color samples match exactly.
+The 36 full checkbox crops retain a maximum channel delta of 42.
+The non-native Base Field.Label rendering mode and the vertical visual Field's
+direct-child width rule remain open.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_field_labels
+node reference/capture-checkbox-field-labels.mjs artifacts/checkbox-field-labels/final target/release/examples/checkbox_field_labels.exe
+python tools/compare_checkbox_field_labels.py artifacts/checkbox-field-labels/final
 ```

@@ -144,11 +144,19 @@ pub struct FieldError {
     /// Retained caller-owned content, shown when `has_custom_content` is true.
     #[child]
     pub custom: DynSlot,
+    #[default(None)]
+    labelable: Option<super::labelable::Member>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl FieldError {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.labelable = Some(super::labelable::Member::attach(
+            ctx,
+            self.root.as_ref(),
+            super::labelable::Role::Message,
+            false,
+        )?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(
@@ -200,6 +208,12 @@ impl FieldError {
         let visible = self.bindings.cell([source.dependency()], move || {
             !matches!(&*source.get_ref(), Content::Hidden)
         });
+        let labelable = self.labelable.as_ref().unwrap();
+        if list == ListPresentation::Authored {
+            labelable.bind_active(&self.bindings, visible.as_state());
+        } else {
+            labelable.set_active(false);
+        }
         self.root
             .color(Color::TRANSPARENT)
             .width(pct(100.0))

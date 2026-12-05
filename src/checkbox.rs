@@ -9,7 +9,7 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState, HitArea},
     data::{Attributes, FieldOpacity, Provider},
-    field::ItemDisabled,
+    field::{ItemDisabled, labelable},
     form::ButtonFormProps,
     interaction::Control,
     scoped,
@@ -78,6 +78,8 @@ pub struct CheckboxRender<W: Widget + StyleExt + 'static = DynChildren> {
     #[default(None)]
     field_item: Option<scoped::Reading<ItemDisabled>>,
     #[default(None)]
+    labelable: Option<labelable::Member>,
+    #[default(None)]
     inherited_color: Option<TextColorReading>,
     #[default(None)]
     data: Option<Provider>,
@@ -124,6 +126,17 @@ impl Checkbox {
 impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
     pub fn context(&self) -> checkable::CheckableContext {
         self.model.as_ref().unwrap().context()
+    }
+
+    /// Declared description IDs precede descriptions inherited from Base Field scopes.
+    pub fn set_field_description_targets(
+        &self,
+        targets: impl IntoIterator<Item = gfx_ui::ids::ElementId>,
+    ) {
+        self.labelable
+            .as_ref()
+            .unwrap()
+            .set_authored_descriptions(targets);
     }
 
     pub fn field_context(&self) -> Option<CheckboxFieldContext> {

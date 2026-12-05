@@ -1,5 +1,8 @@
 //! Native associated labels reuse the target's focus and activation transactions.
-use super::FieldContext;
+use super::{
+    FieldContext,
+    labelable::{Member, Role},
+};
 use crate::label::{LabelLink, Typography, set_label_name};
 use crate::{
     bindings::Bindings,
@@ -60,12 +63,15 @@ pub struct FieldLabel {
     source_hosts: Option<[data::Provider; 4]>,
     #[default(LabelLink::default())]
     link: LabelLink,
+    #[default(None)]
+    labelable: Option<Member>,
     #[default(StateCell::default())]
     descendant_focus: StateCell<bool>,
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.root.as_ref())?;
+        self.labelable = Some(Member::attach(ctx, self.root.as_ref(), Role::Label, false)?);
         self.source_hosts = Some([
             data::Provider::children_host(ctx, self.surface.as_ref())?,
             data::Provider::children_host(ctx, self.text.as_ref())?,
@@ -113,6 +119,26 @@ impl FieldLabel {
     pub fn link(&self) -> LabelLink {
         self.link.clone()
     }
+    /// Render Base Field.Label and associate it with the nearest Field scope.
+    pub fn configure_base(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        field: &FieldContext,
+        props: FieldLabelProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure(ctx, theme, field, props)?;
+        let member = self.labelable.as_ref().unwrap();
+        member.set_active(true);
+        let link = self.link.clone();
+        self.bindings.watch(member.control(), move |control| {
+            link.set_scope_target(control)
+        });
+        let link = self.link.clone();
+        self.bindings.on_retire(move || link.set_scope_target(None));
+        Ok(())
+    }
+
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
@@ -127,6 +153,7 @@ impl FieldLabel {
         // Rebinding owns this label's events, not the caller's retained custom controls.
         self.root.drop_events(ctx)?;
         self.bindings.clear();
+        self.labelable.as_ref().unwrap().set_active(false);
         // Field's leading-snug overrides standalone Label's leading-none on the same host.
         self.typography.as_ref().unwrap().configure(
             ctx,

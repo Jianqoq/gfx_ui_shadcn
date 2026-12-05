@@ -1,0 +1,4919 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "browserSources": {
+    "reference/checkbox-field-labels.html": "716a725089bbe8a7e4bbb80b1efdfac1c9ef9b148c046a70f095c05c0c394cea",
+    "reference/checkbox-field-labels.tsx": "41a5d1638181b690c6ed40c07f4b9bb672354708a5da0c86c0f5746cf2b33f10",
+    "reference/capture-checkbox-field-labels.mjs": "75786e6b9aed4d51b5021efacdd5ff59501a85de2a4ab657e204c9673210e9d8",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "tests/fixtures/checkbox-field-labels.json": "c9d6e27ba13588b280dfff69711e4b3eec4dbe3f4ff3ce662af5693a33189c18",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+  },
+  "nativeSources": {
+    "Cargo.lock": "44ccefd4a13f19981a3fb00e791723a5e448c8f657522abd1ef5e85c6cb857d2",
+    "src/checkbox.rs": "214b7bae604e53371facb950820e841a0b92271aeb83cbb6303d288c5b9dc939",
+    "src/checkbox/root.rs": "1dcf4395b0fabac2f10627f0186072748ce5f9c8b2098d6fd0851ef8ef771d13",
+    "src/checkbox/group.rs": "f003b6900733ae45e8f916ca5df48a7a16e3fe9d8a1849fdc8609fa1ff493717",
+    "src/field.rs": "9630b4c6897d174e59770f4fd9bc545fe5bbf7872e64f9bca868226dda016c8d",
+    "src/field/root.rs": "e788583dbf1c8d26d1807465867d589e87090e1810c18facef90172d89e1597b",
+    "src/field/labelable.rs": "c74ca2133e7fb3fd398e8ad83a076e7c19917d73a9587eff46c1528224140a57",
+    "src/field/item.rs": "6d277b3204eb8e51fe344a0cd396692d5516f5d3c4628f86ac8d16e6fd9f5bcb",
+    "src/field/label.rs": "aacaae4e32ad190b5919aaad3689b1d74894b371816b4462ab2088de2a5ce018",
+    "src/field/text.rs": "74b79e0baabaa82180f2006d6a60d9d73bf6c39ccae3981e9f6d45845d730ee8",
+    "src/field/error.rs": "dd6750a7c7ffd54cc4fa9cc261e66a413710235fabb72fd97f7bfe7813ae1f14",
+    "src/label/link.rs": "0b6e3d0170028d7dcea8c99134b490013da1cc4e9916675c52d26954d2b72711",
+    "src/label/link/model.rs": "75fc0e890fb13f784ff5af5fdd1baf8752c0b1701daec8ef3e6fb048f7fd7c02",
+    "src/label/link/relations.rs": "6a47e4a1d00861ad6e1fc6974cb012496914d5342b115b5fdef11c8048ab35a8",
+    "examples/checkbox_field_labels.rs": "72720cebc8b2b551fb2e97ce5d7f8e9474f80edd2de1f28fe660bef59d4b9ccc",
+    "tools/capture_checkbox_field_uia.ps1": "17382d86b171cf929c1262923aed917dd4962c98ac812df28cd822d2f908e225",
+    "tools/windows_uia_properties.cs": "d90da4c3db000d1777b3266e97138bffe9855e50da333443e8b0dbe31ade9d6a",
+    "tools/compare_checkbox_field_labels.py": "3ccd8fd4ba8f0b3ecf2a562c841e76747ada1619622beefd1464fdc03fe2f0ec",
+    "tests/fixtures/checkbox-field-labels.json": "c9d6e27ba13588b280dfff69711e4b3eec4dbe3f4ff3ce662af5693a33189c18"
+  },
+  "nativeExecutable": "eb658c39c24cd7886f4d5d8b8c96e51dfcefb7da98ea8184a692aa4770256193",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "first-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "second-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "group-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-local-description",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information",
+              "labelledBy": [],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restore-local-parts",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-replacement",
+          "values": [
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "direct-checkbox",
+          "values": [
+            "b",
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "disable-first-item",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-disabled-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "enable-first-item",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "standalone-label",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "220061d6263263ef1655cbd0e2eca4128c1fade83848d4dad9e706667f73a3e9",
+      "frames": {
+        "browser-initial.png": "3d9e655f3b1bac76ea9a0d48791870d81c283bbf610a450d75c78dafa2787080",
+        "native-initial.png": "ecbd241b9fd2ed1891ed5b9e3c89322fff9e974f3c3d60d6d4357eaf6430409f",
+        "browser-first-label.png": "3e8da217adc123d76a50d45cdcfa2e96a780453fc1abf9852a9080de57d15c73",
+        "native-first-label.png": "2f86f89195c59d5f7c8ee6820374d47e141ee98727efdf02ee20d3ad8225d4af",
+        "browser-restore-local-parts.png": "4c6e18d26023fcf19ad0ce838f7e182be8829df72920fd06966505e92b25248d",
+        "native-restore-local-parts.png": "195ef28e95cbe5b1538b8b71cf5d144ee37210540d4d0b14cbfb244e74931a8e"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "first-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "second-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "group-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-local-description",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information",
+              "labelledBy": [],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restore-local-parts",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-replacement",
+          "values": [
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "direct-checkbox",
+          "values": [
+            "b",
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "disable-first-item",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-disabled-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "enable-first-item",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "standalone-label",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "220061d6263263ef1655cbd0e2eca4128c1fade83848d4dad9e706667f73a3e9",
+      "frames": {
+        "browser-initial.png": "cf41d9b06e45d31381eb409cb2d2ce01fd157676c944b3ff2a29e13e30535f56",
+        "native-initial.png": "8911fea876d62ae0b457ffe7f3e338fd0218607a75e6b7218492da5effcd84fb",
+        "browser-first-label.png": "2af12f88bd52e0a4d353197b93f9bfd78b2baa7d4b3bcfeedc91e1bd376b612a",
+        "native-first-label.png": "7e69d65e4d4f1b63371b61fc8c2f6ea376d932426aacda80610c84d8e33e0b95",
+        "browser-restore-local-parts.png": "754ce22c6bcd5b1eb86a70333ecffdeab19d7acb04b85009e2f6f7d29ead2437",
+        "native-restore-local-parts.png": "62cb8062d278a7706dbfe9b77ef92f7c944245544ed5d442f4f7fcceca100ee3"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "first-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "second-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "group-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-local-description",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information",
+              "labelledBy": [],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restore-local-parts",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-replacement",
+          "values": [
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "direct-checkbox",
+          "values": [
+            "b",
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "disable-first-item",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-disabled-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "enable-first-item",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "standalone-label",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "220061d6263263ef1655cbd0e2eca4128c1fade83848d4dad9e706667f73a3e9",
+      "frames": {
+        "browser-initial.png": "fbca618e389be61c3c88f371a75766b4f2c758a35e7b7aca4f55f61433c4c4e1",
+        "native-initial.png": "0941a671c1154804b0e6ec6afe8652cb9700f8160b6f580ce5097d474241e6e3",
+        "browser-first-label.png": "52f7ed5f8fbdbb5285ca7aa1bcdc5268c89320fb4cf4900256fc4ecb0625cc48",
+        "native-first-label.png": "46a92cbee03a183c52181e89a63882cd272c23e154a76538e57561f159b68f59",
+        "browser-restore-local-parts.png": "eca02d4fc0a5b3d061a69119d562a05c503287a763fefb81a48fa86f51252326",
+        "native-restore-local-parts.png": "7cf31326d9638feef1d3e373066422e1a3aed040db66669798a293a60fc09651"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "first-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "second-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "group-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-label",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "remove-local-description",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First fallback",
+              "description": "Shared delivery information",
+              "labelledBy": [],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restore-local-parts",
+          "values": [
+            "a",
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-replacement",
+          "values": [
+            "b"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "direct-checkbox",
+          "values": [
+            "b",
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "disable-first-item",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "click-disabled-label",
+          "values": [
+            "a"
+          ],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": true,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "enable-first-item",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": true,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "standalone-label",
+          "values": [],
+          "controls": [
+            {
+              "id": "group",
+              "name": "Delivery options",
+              "description": "Shared delivery information",
+              "labelledBy": [
+                "group-label"
+              ],
+              "describedBy": [
+                "shared"
+              ],
+              "focused": false,
+              "checked": null,
+              "bounds": [
+                20,
+                82,
+                330,
+                66
+              ]
+            },
+            {
+              "id": "a",
+              "name": "First channel",
+              "description": "Shared delivery information First hint",
+              "labelledBy": [
+                "label-a"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-a"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "b",
+              "name": "Authored reference",
+              "description": "Authored reference Shared delivery information Second hint",
+              "labelledBy": [
+                "authored"
+              ],
+              "describedBy": [
+                "authored",
+                "shared",
+                "hint-b"
+              ],
+              "focused": false,
+              "checked": false,
+              "bounds": [
+                180,
+                82,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "solo",
+              "name": "Standalone",
+              "description": "Shared delivery information Standalone hint",
+              "labelledBy": [
+                "label-solo"
+              ],
+              "describedBy": [
+                "shared",
+                "hint-solo"
+              ],
+              "focused": true,
+              "checked": true,
+              "bounds": [
+                188,
+                143,
+                16,
+                16
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "220061d6263263ef1655cbd0e2eca4128c1fade83848d4dad9e706667f73a3e9",
+      "frames": {
+        "browser-initial.png": "cf41d9b06e45d31381eb409cb2d2ce01fd157676c944b3ff2a29e13e30535f56",
+        "native-initial.png": "8911fea876d62ae0b457ffe7f3e338fd0218607a75e6b7218492da5effcd84fb",
+        "browser-first-label.png": "78aac918de440bfcd98fd14ab5f04cbf3f22391bcc9d33df8b728501f897b087",
+        "native-first-label.png": "7e69d65e4d4f1b63371b61fc8c2f6ea376d932426aacda80610c84d8e33e0b95",
+        "browser-restore-local-parts.png": "0d49b6dc393de766150c6b551ffc09725aa068f8a9c385c3b4cfafe400ab77b5",
+        "native-restore-local-parts.png": "62cb8062d278a7706dbfe9b77ef92f7c944245544ed5d442f4f7fcceca100ee3"
+      }
+    }
+  ],
+  "total": 52,
+  "mismatches": [],
+  "solidSamples": 120,
+  "maxSolidDelta": 0,
+  "checkboxCrops": [
+    {
+      "profile": "nova-light",
+      "phase": "initial",
+      "id": "a",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "initial",
+      "id": "b",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "initial",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "first-label",
+      "id": "a",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "first-label",
+      "id": "b",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "first-label",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "restore-local-parts",
+      "id": "a",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "restore-local-parts",
+      "id": "b",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "restore-local-parts",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "initial",
+      "id": "a",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "initial",
+      "id": "b",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "initial",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "first-label",
+      "id": "a",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "first-label",
+      "id": "b",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "first-label",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "restore-local-parts",
+      "id": "a",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "restore-local-parts",
+      "id": "b",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "restore-local-parts",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-light",
+      "phase": "initial",
+      "id": "a",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "initial",
+      "id": "b",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "initial",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "first-label",
+      "id": "a",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "first-label",
+      "id": "b",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "first-label",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "restore-local-parts",
+      "id": "a",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "restore-local-parts",
+      "id": "b",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "restore-local-parts",
+      "id": "solo",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "initial",
+      "id": "a",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "initial",
+      "id": "b",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "initial",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "first-label",
+      "id": "a",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "first-label",
+      "id": "b",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "first-label",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "restore-local-parts",
+      "id": "a",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "restore-local-parts",
+      "id": "b",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "restore-local-parts",
+      "id": "solo",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    }
+  ],
+  "maxCheckboxDelta": 42,
+  "paintMismatches": []
+}

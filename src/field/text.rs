@@ -162,6 +162,8 @@ impl FieldTitle {
 }
 #[component(hierarchy:root {text content},initialize:initialize)]
 pub struct FieldDescription {
+    #[default(None)]
+    labelable: Option<super::labelable::Member>,
     #[child]
     pub root: Rect,
     #[child]
@@ -173,7 +175,24 @@ pub struct FieldDescription {
 }
 impl FieldDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.labelable = Some(super::labelable::Member::attach(
+            ctx,
+            self.root.as_ref(),
+            super::labelable::Role::Message,
+            false,
+        )?);
         self.bindings.attach(ctx, self.id())
+    }
+
+    /// Render Base Field.Description and publish it to the nearest Field scope.
+    pub fn configure_base<'a>(
+        &mut self,
+        theme: &Theme,
+        props: impl Into<FieldTextProps<'a>>,
+        position: DescriptionPosition,
+    ) {
+        self.configure(theme, props, position);
+        self.labelable.as_ref().unwrap().set_active(true);
     }
     pub fn configure<'a>(
         &mut self,
@@ -182,6 +201,7 @@ impl FieldDescription {
         position: DescriptionPosition,
     ) {
         let props = props.into();
+        self.labelable.as_ref().unwrap().set_active(false);
         let text = props.text;
         self.content.visible(props.custom);
         self.bindings.clear();

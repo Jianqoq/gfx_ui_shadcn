@@ -6,6 +6,7 @@ use gfx_ui::{
     ids::ElementId,
     layout::LayoutTreeScope,
     semantics::SemanticTargets,
+    var::StateCell,
 };
 use std::{
     cell::{Cell, RefCell},
@@ -59,6 +60,7 @@ struct Connection {
 struct Control {
     root: Option<ElementId>,
     generated_reference: bool,
+    field_label: Option<StateCell<Option<ElementId>>>,
     source_parent: Option<ElementId>,
     source_next: Option<ElementId>,
     labels: Vec<Connection>,
@@ -183,6 +185,9 @@ impl Index {
         let Some(control) = controls.get(&id).filter(|control| control.root.is_some()) else {
             return Vec::new();
         };
+        if let Some(label) = control.field_label.as_ref().and_then(StateCell::get_val) {
+            return vec![label];
+        }
         if control.generated_reference
             && let Some(parent) = control.source_parent
             && let Some(entry) = self.entries.borrow().get(&parent).and_then(Weak::upgrade)
@@ -273,13 +278,14 @@ pub(super) fn use_generated_reference(
     ctx: &mut BuildContext,
     owner: &mut impl Widget,
     generated: bool,
+    field_label: Option<StateCell<Option<ElementId>>>,
 ) -> anyhow::Result<()> {
     let index = Index::shared(ctx, owner);
     let shared = index
         .upgrade()
         .expect("window owns native label relationships");
     let id = owner.id();
-    if !generated && !shared.controls.borrow().contains_key(&id) {
+    if !generated && field_label.is_none() && !shared.controls.borrow().contains_key(&id) {
         return Ok(());
     }
     shared.register_control(ctx, id)?;
@@ -289,8 +295,10 @@ pub(super) fn use_generated_reference(
         control.generated_reference = generated;
         shared.changed();
     }
+    let associated = generated || field_label.is_some();
+    control.field_label = field_label;
     drop(controls);
-    if generated {
+    if associated {
         owner
             .semantics_handle()
             .set_associated_labels(Index::targets(&index, id));

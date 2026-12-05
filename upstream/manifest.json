@@ -1311,6 +1311,10 @@
       ],
       "native_module": "src/checkbox.rs",
       "semantic_tests": [
+        "examples/checkbox_field_labels.rs",
+        "src/field/labelable.rs",
+        "src/label/link/model.rs",
+        "tools/capture_checkbox_field_uia.ps1",
         "src/form/validation/checkbox_field_tests.rs",
         "examples/checkbox_standalone_field.rs",
         "src/field/item.rs",
@@ -1341,6 +1345,7 @@
         "src/form/validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/checkbox-field-labels/summary.json",
         "docs/screenshots/checkbox-standalone-field/summary.json",
         "docs/screenshots/native-controls.png",
         "docs/screenshots/native-controls-interaction.png",
@@ -1985,6 +1990,10 @@
       ],
       "native_module": "src/field.rs",
       "semantic_tests": [
+        "examples/checkbox_field_labels.rs",
+        "src/field/labelable.rs",
+        "src/label/link/model.rs",
+        "tools/capture_checkbox_field_uia.ps1",
         "src/form/validation/checkbox_field_tests.rs",
         "examples/checkbox_standalone_field.rs",
         "src/field/item.rs",
@@ -2006,6 +2015,7 @@
         "examples/checkbox_async_validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/checkbox-field-labels/summary.json",
         "docs/screenshots/checkbox-standalone-field/summary.json",
         "docs/screenshots/native-field-feedback.png",
         "docs/screenshots/native-field-feedback-cleared.png",

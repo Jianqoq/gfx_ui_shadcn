@@ -3,6 +3,8 @@ mod container;
 mod error;
 mod item;
 mod label;
+pub(crate) mod labelable;
+mod root;
 mod separator;
 mod text;
 use crate::{checkable::CheckableState, text_field::TextFieldState};
@@ -12,6 +14,7 @@ use gfx_ui::{Color, var::StateCell};
 pub use item::FieldItem;
 pub(crate) use item::ItemDisabled;
 pub use label::{FieldLabel, FieldLabelProps, LabelPlacement};
+pub use root::FieldRoot;
 pub use separator::FieldSeparator;
 pub use text::{DescriptionPosition, FieldDescription, FieldLegend, FieldTitle, LegendVariant};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "initial"
+  },
+  {
+    "phase": "first-label",
+    "click": "label-a"
+  },
+  {
+    "phase": "second-label",
+    "click": "label-b"
+  },
+  {
+    "phase": "group-label",
+    "click": "group-label"
+  },
+  {
+    "phase": "remove-label",
+    "patch": {
+      "label": false
+    }
+  },
+  {
+    "phase": "remove-local-description",
+    "patch": {
+      "hint": false
+    }
+  },
+  {
+    "phase": "restore-local-parts",
+    "patch": {
+      "label": true,
+      "hint": true
+    }
+  },
+  {
+    "phase": "click-replacement",
+    "click": "label-a"
+  },
+  {
+    "phase": "direct-checkbox",
+    "click": "a"
+  },
+  {
+    "phase": "disable-first-item",
+    "patch": { "disabled": true },
+    "click": "b"
+  },
+  {
+    "phase": "click-disabled-label",
+    "click": "label-a"
+  },
+  {
+    "phase": "enable-first-item",
+    "patch": { "disabled": false },
+    "click": "label-a"
+  },
+  {
+    "phase": "standalone-label",
+    "click": "label-solo"
+  }
+]

@@ -1,4 +1,5 @@
 //! Base Field.Item publishes local availability to the nearest Checkbox item.
+use super::labelable::{Member, Role};
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider, SourceElement},
@@ -23,6 +24,8 @@ pub struct FieldItem {
     #[default(None)]
     scope: Option<scoped::Provider<ItemDisabled>>,
     #[default(None)]
+    labelable: Option<Member>,
+    #[default(None)]
     data: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
@@ -32,6 +35,7 @@ impl FieldItem {
     fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
         let root = self.root.as_ref();
         self.scope = Some(scoped::Provider::new(ctx, root)?);
+        self.labelable = Some(Member::attach(ctx, root, Role::Scope, true)?);
         let data = Provider::new(ctx, root)?;
         data.set_source_element(Some(SourceElement::Other));
         self.data = Some(data);
