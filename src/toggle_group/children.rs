@@ -5,6 +5,40 @@ use gfx_ui::{
         DynChildId, DynChildrenHandle, DynMutationError, DynMutationOutcome, DynMutationTicket,
     },
 };
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static NEXT_ITEM_VALUE: AtomicU64 = AtomicU64::new(1);
+
+/// Selection value for one ToggleGroupItem. An empty string follows the same policy as Automatic.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum ToggleGroupItemValue {
+    /// Generate an opaque value for this retained item.
+    #[default]
+    Automatic,
+    /// Use the supplied value when it is nonempty.
+    Explicit(String),
+}
+
+impl<T: Into<String>> From<T> for ToggleGroupItemValue {
+    fn from(value: T) -> Self {
+        Self::Explicit(value.into())
+    }
+}
+
+impl ToggleGroupItemValue {
+    fn resolve(self) -> String {
+        if let Self::Explicit(value) = self
+            && !value.is_empty()
+        {
+            return value;
+        }
+        let id = NEXT_ITEM_VALUE
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+            .expect("ToggleGroup item identity space exhausted");
+        format!("base-ui-native-{id}")
+    }
+}
+
 #[derive(Clone)]
 pub struct ToggleGroupHandle {
     pub(super) host: DynChildrenHandle,
@@ -19,9 +53,10 @@ impl ToggleGroupHandle {
     pub fn child_ids(&self) -> Vec<DynChildId> {
         self.model.order()
     }
+    /// Add an item with an explicit or automatically generated selection value.
     pub fn push_with<F>(
         &self,
-        value: impl Into<String>,
+        value: impl Into<ToggleGroupItemValue>,
         setup: F,
     ) -> Result<(DynChildId, DynMutationTicket), DynMutationError>
     where
@@ -33,10 +68,11 @@ impl ToggleGroupHandle {
     {
         self.queue(Place::End, value.into(), setup)
     }
+    /// Insert an item with an explicit or automatically generated selection value.
     pub fn insert_with<F>(
         &self,
         index: usize,
-        value: impl Into<String>,
+        value: impl Into<ToggleGroupItemValue>,
         setup: F,
     ) -> Result<(DynChildId, DynMutationTicket), DynMutationError>
     where
@@ -48,10 +84,11 @@ impl ToggleGroupHandle {
     {
         self.queue(Place::At(index), value.into(), setup)
     }
+    /// Replace an item, allocating a fresh value if the replacement uses an automatic value.
     pub fn replace_with<F>(
         &self,
         id: DynChildId,
-        value: impl Into<String>,
+        value: impl Into<ToggleGroupItemValue>,
         setup: F,
     ) -> Result<(DynChildId, DynMutationTicket), DynMutationError>
     where
@@ -66,7 +103,7 @@ impl ToggleGroupHandle {
     fn queue<F>(
         &self,
         place: Place,
-        value: String,
+        value: ToggleGroupItemValue,
         setup: F,
     ) -> Result<(DynChildId, DynMutationTicket), DynMutationError>
     where
@@ -76,7 +113,8 @@ impl ToggleGroupHandle {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
-        let item = Member::new(&self.model, value);
+        // Resolve at reservation. Reconfiguration and reordering retain the same Member.
+        let item = Member::new(&self.model, value.resolve());
         let member = item.clone();
         let factory = move |toggle: &mut Box<ToggleGroupItem>, ctx: &mut BuildContext<'_>| {
             toggle.group = Some(member.clone());

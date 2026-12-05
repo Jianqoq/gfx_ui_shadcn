@@ -1028,3 +1028,17 @@ Renderer Release passed 2,294 tests with four existing ignores. The component wo
 1,556 Release and documentation tests with seven existing ignores, including independent source
 installation. Formatting and strict all-target Release Clippy passed in both repositories.
 The 113 Python evidence tests and eight pinned source checks passed. See [Toggle parity](parity.md#native-toggle).
+
+## ToggleGroup automatic item values candidate
+
+With renderer c1cc2cf5557804ae58a900c8213feb0fbad6e4da, the ToggleGroup queue resolves
+absent and empty member values once per reservation. `ToggleGroupItemValue::Automatic`
+expresses an omitted value for push, insert, and replacement. Existing string arguments
+supply the authored value when nonempty. Reordering and reconfiguration preserve retained
+item values, and an automatic replacement receives its own identity.
+
+The component workspace passed 1,557 Release and documentation tests with seven existing
+ignores, including the installed-source consumer. Formatting, strict all-target Release
+Clippy, 113 Python evidence tests and eight pinned source checks passed. Four DX12 windows
+matched 52 Chromium states. Four established Toggle and ToggleGroup window regressions
+passed again. See [ToggleGroup value parity](parity.md#native-togglegroup).

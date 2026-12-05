@@ -434,7 +434,7 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 3 | 16 |
+| toggle-group | in_progress | src/toggle_group.rs | 4 | 20 |
 | toggle | in_progress | src/toggle.rs | 3 | 14 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
@@ -766,7 +766,7 @@ focus, RTL, loop policy, Home/End, hidden/disabled skipping and painter promotio
 children. Item callbacks precede group callbacks; either can veto or fail, and explicit controlled
 publications win over an in-flight proposal. Rebind/unmount/failed-candidate lifetimes retire ownership.
 
-Twelve release tests cover actual bounds and installed Inter widths in both styles, source replacement,
+Thirteen release tests cover actual bounds and installed Inter widths in both styles, source replacement,
 invalid spacing atomicity, shared pressed/disabled semantics, live Tab policy, committed reorder,
 failed factory rollback, transaction ordering/cancellation/errors/controlled updates/retirement,
 and navigation edge cases. Real native and official installed windows run matching pointer, Space,
@@ -781,8 +781,26 @@ row/square/all-borders conclusion came from missing global styles in the referen
 behavior. Native code and failed-first regressions now follow the corrected reference.
 
 
-ToggleGroup remains in_progress: implicit missing/empty generated values, nested toolbar composition,
-arbitrary custom-child style/event inheritance, full transition timing, remaining accessibility edge
+The pinned Toggle passes omitted and empty item values through Base UI's generated-identity
+path. The native queue resolves `ToggleGroupItemValue::Automatic` and empty strings once per
+reservation. A retained item keeps that value across reconfiguration and reorder. Replacing an
+item creates a fresh value, while the selected value associated with the removed item stays in
+the group's value array until a selection change updates it. The former native queue used the
+empty string itself, aliasing every empty-valued item's selection.
+
+[The ToggleGroup value oracle](../tests/fixtures/toggle-group-values-browser.json) captures
+52 states across Nova and Vega, in both modes. It compares generated value identity and order,
+pressed state, retained nodes during reorder, fresh identity on replacement, and the switch
+from multiple to single selection. Explicit values are checked verbatim.
+
+[Native Nova value lifecycle](screenshots/toggle-group-values/native-toggle-group-values-nova-light.png)
+and [the Chromium capture](screenshots/toggle-group-values/browser-toggle-group-values-nova-light.png).
+
+[Native Vega value lifecycle](screenshots/toggle-group-values/native-toggle-group-values-vega-dark.png)
+and [the Chromium capture](screenshots/toggle-group-values/browser-toggle-group-values-vega-dark.png).
+
+ToggleGroup remains in_progress: nested toolbar composition, arbitrary custom-child
+style/event inheritance, full transition timing, remaining accessibility edge
 cases (including empty/all-disabled composites) and broader RTL/raster fidelity still need review.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.

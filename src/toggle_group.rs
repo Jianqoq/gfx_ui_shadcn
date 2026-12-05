@@ -11,7 +11,7 @@ use crate::{
     theme::{Theme, alpha},
     toggle::{ToggleSize, ToggleVariant},
 };
-pub use children::ToggleGroupHandle;
+pub use children::{ToggleGroupHandle, ToggleGroupItemValue};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},

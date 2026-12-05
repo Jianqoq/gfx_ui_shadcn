@@ -9,6 +9,7 @@ use gfx_ui::{
 use std::rc::Rc;
 #[derive(Clone)]
 pub struct ToggleGroupState {
+    /// Current selected values, including any generated item values published by this group.
     pub value: State<Vec<String>>,
     pub disabled: StateCell<bool>,
     pub multiple: StateCell<bool>,

@@ -1,0 +1,1801 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/toggle-group-values.html": "65868c87e33ec18c8a5112894aad584231c7ed3de5ef952c4e621581d0ce0e42",
+    "reference/toggle-group-values.tsx": "7b7bd99a92d2f3bdf724048a628676dc80cf46d7b1d87566be6125966c749834",
+    "reference/capture-toggle-group-values.mjs": "208ef45b4ebacdd3032bd331668b4669d7bbc1d5a99ca0ee66a3351ca0dde0a0",
+    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
+    "reference/node_modules/@base-ui/react/internals/useBaseUiId.mjs": "aa4cf08c9eb323fae5b83d7d8a0f97701927145889b6430208a1c598d5014a95",
+    "reference/node_modules/@base-ui/utils/useId.mjs": "733ecdac5f43c3565d29b4d1037bd2fe95a05ec57010d29bd462ad305433ab60"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "action": null,
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "implicit",
+          "values": [
+            "base-ui-_r_0_"
+          ],
+          "selection": [
+            "implicit"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-b",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "named",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replace",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replacement",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "single",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "action": null,
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "implicit",
+          "values": [
+            "base-ui-_r_0_"
+          ],
+          "selection": [
+            "implicit"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-b",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "named",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replace",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replacement",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "single",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "action": null,
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "implicit",
+          "values": [
+            "base-ui-_r_0_"
+          ],
+          "selection": [
+            "implicit"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-b",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "named",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replace",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replacement",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "single",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "action": null,
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "implicit",
+          "values": [
+            "base-ui-_r_0_"
+          ],
+          "selection": [
+            "implicit"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": false,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-b",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "named",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_1_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-a",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "empty-b",
+              "pressed": true,
+              "identity": 2
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replace",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "replacement",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            }
+          ]
+        },
+        {
+          "action": "reorder",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "single",
+          "values": [
+            "base-ui-_r_0_",
+            "base-ui-_r_2_",
+            "fixed",
+            "base-ui-_r_4_"
+          ],
+          "selection": [
+            "implicit",
+            "empty-b",
+            "named",
+            "replacement"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": true,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": true,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": true,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [
+            "base-ui-_r_1_"
+          ],
+          "selection": [
+            "empty-a"
+          ],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": true,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        },
+        {
+          "action": "empty-a",
+          "values": [],
+          "selection": [],
+          "items": [
+            {
+              "id": "implicit",
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "empty-a",
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "replacement",
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "named",
+              "pressed": false,
+              "identity": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

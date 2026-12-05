@@ -288,3 +288,81 @@ fn retired_group_releases_change_handler_captures_even_if_the_group_is_retained(
     model.retire();
     assert!(weak.upgrade().is_none());
 }
+
+#[test]
+fn empty_values_resolve_to_distinct_member_values_and_deselect_independently() {
+    use crate::theme::Theme;
+    use crate::toggle::ToggleProps;
+    use gfx_ui::{build::Widget, testing::semantic_snapshot};
+    gfx_ui::testing::with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut group = super::super::ToggleGroup::build(ctx).unwrap();
+        let state = ToggleGroupState::default();
+        state.multiple.set(true);
+        state.value.set(vec![String::new()]);
+        group
+            .configure(
+                &theme,
+                &state,
+                ToggleGroupProps::default(),
+                ToggleGroupEvents::default(),
+            )
+            .unwrap();
+        let own = ToggleState::default();
+        let handle = group.handle();
+        for name in ["First", "Second"] {
+            let theme = theme.clone();
+            let own = own.clone();
+            handle
+                .push_with("", move |item, c| {
+                    item.configure(
+                        c,
+                        &theme,
+                        &own,
+                        ToggleProps {
+                            label: name,
+                            ..Default::default()
+                        },
+                        ToggleEvents::default(),
+                    )
+                })
+                .unwrap();
+        }
+        semantic_snapshot(group.as_mut(), ctx, (400.0, 200.0)).unwrap();
+        let [(first_id, first), (_, second)] = group.model.items().try_into().ok().unwrap();
+        assert!(!first.value().is_empty());
+        assert!(!second.value().is_empty());
+        assert_ne!(first.value(), second.value());
+        assert!(!first.pressed() && !second.pressed());
+        state.value.set(Vec::new());
+
+        assert!(
+            group
+                .model
+                .propose(&first, &own, || true, |_| Ok(ChangeDecision::Accept))
+                .unwrap()
+        );
+        assert!(first.pressed());
+        assert!(!second.pressed());
+        assert!(
+            group
+                .model
+                .propose(&second, &own, || true, |_| Ok(ChangeDecision::Accept))
+                .unwrap()
+        );
+        assert_eq!(*state.value.get_ref(), [first.value(), second.value()]);
+
+        handle.move_child(first_id, 1).unwrap();
+        semantic_snapshot(group.as_mut(), ctx, (400.0, 200.0)).unwrap();
+        assert_eq!(*state.value.get_ref(), [first.value(), second.value()]);
+        assert!(
+            group
+                .model
+                .propose(&first, &own, || true, |_| Ok(ChangeDecision::Accept))
+                .unwrap()
+        );
+        assert_eq!(*state.value.get_ref(), [second.value()]);
+        assert!(!first.pressed());
+        assert!(second.pressed());
+    });
+}
