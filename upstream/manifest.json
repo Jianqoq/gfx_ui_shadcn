@@ -4348,7 +4348,8 @@
         "examples/switch_render_root.rs",
         "invalid_form_owner_preserves_the_live_anchor_until_successful_reconfiguration",
         "examples/switch_authored_defaults.rs",
-        "examples/switch_opacity.rs"
+        "examples/switch_opacity.rs",
+        "examples/switch_accessibility.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -4413,7 +4414,8 @@
         "docs/screenshots/switch-opacity/native-nova-light-disabled.png",
         "docs/screenshots/switch-opacity/browser-vega-dark-disabled.png",
         "docs/screenshots/switch-opacity/native-vega-dark-disabled.png",
-        "docs/screenshots/switch-opacity/summary.json"
+        "docs/screenshots/switch-opacity/summary.json",
+        "docs/screenshots/switch-accessibility/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

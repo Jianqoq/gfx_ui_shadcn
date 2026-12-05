@@ -269,6 +269,10 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         let root = self.root.as_mut();
         checkable::install_semantics(root, state, props.switch.accessible_name);
         root.semantic_role(SemanticRole::Switch);
+        // The native button's host-language label is a fallback. A nonnative Switch uses
+        // Base UI's generated label reference, which takes priority over its explicit name.
+        root.semantics_handle()
+            .set_associated_labels_fallback(native_button);
         if let Some(link) = props.link {
             root.semantic_url(link.href);
             let semantics = root.semantics_handle();

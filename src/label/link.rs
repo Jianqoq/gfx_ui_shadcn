@@ -120,7 +120,7 @@ impl LabelLink {
             .unwrap()
             .connect(ctx, id, text_input)?;
         self.model.order.borrow_mut().register(id);
-        control.semantic_labelled_by(targets);
+        control.semantics_handle().set_associated_labels(targets);
         Ok(())
     }
 }

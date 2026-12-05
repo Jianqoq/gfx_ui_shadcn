@@ -40,6 +40,10 @@ covers collective alpha over authored overflow, native button label forwarding, 
 painted sibling in 36 state pairs and 20 frame pairs. The remaining gates are tracked in each
 component's documentation.
 
+The [Switch Windows accessibility comparison](switch.md#windows-accessibility)
+checks real UIA names, Toggle actions, enabled and focusable state. It records
+the remaining name-from-content difference for a wrapping nonnative Label.
+
 ![Native control states](screenshots/native-controls.png)
 
 ## Carousel
@@ -463,7 +467,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 15 | 21 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 15 | 63 |
+| switch | in_progress | src/switch.rs | 16 | 64 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |

@@ -1,6 +1,6 @@
 
-// Public Windows UIA COM prefixes expose FullDescription (30159), which the older
-// managed AutomationElement API does not register. Unused prefix slots preserve
+// Public Windows UIA COM prefixes expose properties the older managed API does not
+// register, including FullDescription and AriaRole. Unused prefix slots preserve
 // the official vtable order; only the declared typed methods below are invoked.
 using System;
 using System.Collections.Generic;
@@ -61,6 +61,7 @@ namespace ShadcnPlatformUia {
                     ["control_type"] = (int)node.GetCurrentPropertyValue(30003),
                     ["name"] = Text(node, 30005),
                     ["help"] = Text(node, 30013),
+                    ["aria_role"] = Text(node, 30101),
                     ["full_description"] = Text(node, 30159)
                 });
             }

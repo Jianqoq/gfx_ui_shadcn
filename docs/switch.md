@@ -171,8 +171,38 @@ leave their switches unchanged.
 - [Nova light browser](screenshots/switch-opacity/browser-nova-light-disabled.png) · [Nova light native](screenshots/switch-opacity/native-nova-light-disabled.png)
 - [Vega dark browser](screenshots/switch-opacity/browser-vega-dark-disabled.png) · [Vega dark native](screenshots/switch-opacity/native-vega-dark-disabled.png)
 
-Switch still requires complete source and accessibility acceptance, including
-native platform-computed accessible names. The registry retains in-progress status.
+## Windows accessibility
+
+An HTML button's associated Label provides a fallback after its authored name and
+explicit label references. The same Label on a nonnative Switch is exposed through
+Base UI's generated label reference. Previously both forms wrote the same native
+relationship and the visible label replaced the native button's explicit name.
+Publish component-managed associations separately from authored references. The
+Switch sets fallback priority for its native-button root. Removing the explicit
+name restores the linked Label without replacing the Switch or its activation route.
+See the [HTML accessible-name rules for buttons](https://www.w3.org/TR/html-aam-1.0/#button-element-accessible-name-computation).
+
+The [platform receipt](screenshots/switch-accessibility/summary.json) compares the
+actual Windows UI Automation provider with the Chromium accessibility tree.
+It exercises an explicit name, a sibling Label before and after removal of the
+explicit name, a wrapping native-button Label before and after renaming, and
+readonly and disabled switches. Real UIA Toggle operates on the writable
+controls. A readonly Switch retains its value and separate enabled state, while
+UIA rejects a disabled Switch's Toggle call. Runtime IDs remain stable within
+each native window. This is property and action coverage. Narrator speech is
+outside this capture.
+
+The receipt also records an unresolved case. When a nonnative Switch has an
+explicit name and is wrapped by its Label, Chromium can include that child name
+in the generated reference text, for example `Local storage Hidden input fallback`.
+Native publication currently exposes `Local storage`. Since this requires
+name-from-content handling for a referenced Label, overall Switch acceptance
+remains in progress.
+
+```powershell
+cargo build --release --locked --features dx12 --example switch_accessibility
+node reference/capture-switch-accessibility.mjs artifacts/switch-accessibility target/release/examples/switch_accessibility.exe
+```
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_opacity

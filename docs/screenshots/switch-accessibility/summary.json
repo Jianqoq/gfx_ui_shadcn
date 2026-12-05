@@ -1,0 +1,519 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "browserSources": {
+    "upstream/manifest.json": "9e0bc81d32eea000089038986d69ad3d7f83e6aaaf74a0e2880b98884dd0bf25",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "reference/switch-accessibility.html": "065f4dfa6c45023f3b2324d90c91c1724454aa67ba0f1685fb40688d26ead4f2",
+    "reference/switch-accessibility.tsx": "2426b26d6dce8b2d7282a5295f6fc980c92d55cf8346f376d8b869d13db3b710",
+    "reference/capture-switch-accessibility.mjs": "1df31940a39b2430d6a79d514aacc817366229cb51347fd29c0d7fd756a1a07c",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+  },
+  "browser": {
+    "initial": {
+      "direct": {
+        "name": "Notifications",
+        "role": "switch",
+        "enabled": true,
+        "checked": false,
+        "focusable": true,
+        "identity": "10"
+      },
+      "sibling": {
+        "name": "Sync controls",
+        "role": "switch",
+        "enabled": true,
+        "checked": false,
+        "focusable": true,
+        "identity": "28"
+      },
+      "wrapped": {
+        "name": "Data archive",
+        "role": "switch",
+        "enabled": true,
+        "checked": false,
+        "focusable": true,
+        "identity": "29"
+      },
+      "implicit": {
+        "name": "Local storage Hidden input fallback",
+        "role": "switch",
+        "enabled": true,
+        "checked": false,
+        "focusable": true,
+        "identity": "30"
+      },
+      "read-only": {
+        "name": "Send receipts",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "18"
+      },
+      "disabled": {
+        "name": "Delivery tracking",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": false,
+        "identity": "22"
+      }
+    },
+    "toggled": {
+      "direct": {
+        "name": "Notifications",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "10"
+      },
+      "sibling": {
+        "name": "Sync controls",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "28"
+      },
+      "wrapped": {
+        "name": "Data archive",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "29"
+      },
+      "implicit": {
+        "name": "Local storage Hidden input fallback",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "30"
+      },
+      "read-only": {
+        "name": "Send receipts",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "18"
+      },
+      "disabled": {
+        "name": "Delivery tracking",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": false,
+        "identity": "22"
+      }
+    },
+    "updated": {
+      "direct": {
+        "name": "Notifications",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": true,
+        "identity": "10"
+      },
+      "sibling": {
+        "name": "Auto sync",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "28"
+      },
+      "wrapped": {
+        "name": "Saved archive",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "29"
+      },
+      "implicit": {
+        "name": "Local storage Hidden input fallback",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "30"
+      },
+      "read-only": {
+        "name": "Send receipts",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "18"
+      },
+      "disabled": {
+        "name": "Delivery tracking",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": false,
+        "identity": "22"
+      }
+    },
+    "blocked": {
+      "direct": {
+        "name": "Notifications",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": true,
+        "identity": "10"
+      },
+      "sibling": {
+        "name": "Auto sync",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "28"
+      },
+      "wrapped": {
+        "name": "Saved archive",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "29"
+      },
+      "implicit": {
+        "name": "Local storage Hidden input fallback",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "30"
+      },
+      "read-only": {
+        "name": "Send receipts",
+        "role": "switch",
+        "enabled": true,
+        "checked": true,
+        "focusable": true,
+        "identity": "18"
+      },
+      "disabled": {
+        "name": "Delivery tracking",
+        "role": "switch",
+        "enabled": false,
+        "checked": true,
+        "focusable": false,
+        "identity": "22"
+      }
+    }
+  },
+  "native": {
+    "phases": {
+      "initial": {
+        "direct": {
+          "name": "Notifications",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": false,
+          "identity": "42.1247700.4.1.2.0.0"
+        },
+        "sibling": {
+          "name": "Sync controls",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": false,
+          "identity": "42.1247700.4.1.10.0.0"
+        },
+        "wrapped": {
+          "name": "Data archive",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": false,
+          "identity": "42.1247700.4.1.18.0.0"
+        },
+        "implicit": {
+          "name": "Local storage",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": false,
+          "identity": "42.1247700.4.1.26.0.0"
+        },
+        "read-only": {
+          "name": "Send receipts",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.30.0.0"
+        },
+        "disabled": {
+          "name": "Delivery tracking",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": false,
+          "checked": true,
+          "identity": "42.1247700.4.1.34.0.0"
+        }
+      },
+      "toggled": {
+        "direct": {
+          "name": "Notifications",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.2.0.0"
+        },
+        "sibling": {
+          "name": "Sync controls",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.10.0.0"
+        },
+        "wrapped": {
+          "name": "Data archive",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.18.0.0"
+        },
+        "implicit": {
+          "name": "Local storage",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.26.0.0"
+        },
+        "read-only": {
+          "name": "Send receipts",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.30.0.0"
+        },
+        "disabled": {
+          "name": "Delivery tracking",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": false,
+          "checked": true,
+          "identity": "42.1247700.4.1.34.0.0"
+        }
+      },
+      "updated": {
+        "direct": {
+          "name": "Notifications",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.2.0.0"
+        },
+        "sibling": {
+          "name": "Auto sync",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.10.0.0"
+        },
+        "wrapped": {
+          "name": "Saved archive",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.18.0.0"
+        },
+        "implicit": {
+          "name": "Local storage",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.26.0.0"
+        },
+        "read-only": {
+          "name": "Send receipts",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.30.0.0"
+        },
+        "disabled": {
+          "name": "Delivery tracking",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": false,
+          "checked": true,
+          "identity": "42.1247700.4.1.34.0.0"
+        }
+      },
+      "blocked": {
+        "direct": {
+          "name": "Notifications",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.2.0.0"
+        },
+        "sibling": {
+          "name": "Auto sync",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.10.0.0"
+        },
+        "wrapped": {
+          "name": "Saved archive",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.18.0.0"
+        },
+        "implicit": {
+          "name": "Local storage",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.26.0.0"
+        },
+        "read-only": {
+          "name": "Send receipts",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": true,
+          "focusable": true,
+          "checked": true,
+          "identity": "42.1247700.4.1.30.0.0"
+        },
+        "disabled": {
+          "name": "Delivery tracking",
+          "role": "ControlType.Button",
+          "localizedRole": "button",
+          "ariaRole": "switch",
+          "enabled": false,
+          "focusable": false,
+          "checked": true,
+          "identity": "42.1247700.4.1.34.0.0"
+        }
+      }
+    },
+    "actions": {
+      "direct": "accepted",
+      "sibling": "accepted",
+      "wrapped": "accepted",
+      "implicit": "accepted",
+      "read-only": "accepted",
+      "disabled": "disabled",
+      "updated": "disabled"
+    }
+  },
+  "nativeExecutable": "938235fece1b101e4055dab14ec40252f2127fd08c751fb70efd4d23465f440e",
+  "nativeSources": {
+    "Cargo.lock": "7fac644fcb8c8e189086378d4ae291a414fef2e2c94d7e0f39320f73df64d458",
+    "src/switch.rs": "ab9da86ed622237fbf6cfe7e2af827d8b827591918c6e7a39c7b1ab774a78263",
+    "src/checkable.rs": "8d47e71c55c10b3c052713fa151d58b1ec8a577e618952b4f2120d3b61f475fb",
+    "src/label/link.rs": "3242be0fb641f5244696d1f30fc3960b579bab79c1efb19db5f6a03298be81fe",
+    "examples/switch_accessibility.rs": "f0b21227903699f9ec13deb955ad547193dc231234fb1187d309560c4833c075",
+    "tools/capture_switch_uia.ps1": "7977288692f600721e5c067e59da5a2ca4381abb3e08b2dbb638bb2a83b4268e",
+    "tools/windows_uia_properties.cs": "d90da4c3db000d1777b3266e97138bffe9855e50da333443e8b0dbe31ade9d6a"
+  },
+  "mismatches": [],
+  "knownDifferences": [
+    {
+      "phase": "initial",
+      "id": "implicit",
+      "property": "name",
+      "native": "Local storage",
+      "browser": "Local storage Hidden input fallback"
+    },
+    {
+      "phase": "toggled",
+      "id": "implicit",
+      "property": "name",
+      "native": "Local storage",
+      "browser": "Local storage Hidden input fallback"
+    },
+    {
+      "phase": "updated",
+      "id": "implicit",
+      "property": "name",
+      "native": "Local storage",
+      "browser": "Local storage Hidden input fallback"
+    },
+    {
+      "phase": "blocked",
+      "id": "implicit",
+      "property": "name",
+      "native": "Local storage",
+      "browser": "Local storage Hidden input fallback"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ use gfx_ui_shadcn::{
         prelude::*,
     },
     label::{Label, LabelProps},
-    switch::{Switch, SwitchProps},
+    switch::{Switch, SwitchProps, SwitchRenderProps},
     theme::Theme,
 };
 #[component(hierarchy:root {check_label check switch_label toggle})]
@@ -204,6 +204,74 @@ fn removing_checkable_names_clears_retired_declarations_and_keeps_label_relation
                 assert_eq!(node.checked, Some(true));
             }
             assert_eq!((scene.check.id(), scene.toggle.id()), original);
+        }
+    });
+}
+
+#[test]
+fn native_button_restores_its_linked_label_when_the_explicit_name_is_removed() {
+    with_build_context(|ctx| {
+        let mut scene = scene(ctx);
+        let theme = Theme::default();
+        let state = CheckableState::default();
+        let original = scene.toggle.id();
+        scene
+            .switch_label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Notifications",
+                    target: Some(original),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene
+            .switch_label
+            .link()
+            .connect(ctx, scene.toggle.as_mut())
+            .unwrap();
+
+        for (name, native_button, from_label) in [
+            ("Enable email", true, false),
+            (" ", true, true),
+            ("Enable email", false, true),
+            ("Enable email", true, false),
+        ] {
+            scene
+                .toggle
+                .configure_render(
+                    ctx,
+                    &theme,
+                    &state,
+                    SwitchRenderProps {
+                        switch: SwitchProps {
+                            accessible_name: name,
+                            ..Default::default()
+                        },
+                        native_button,
+                        ..Default::default()
+                    },
+                    CheckableEvents::default(),
+                )
+                .unwrap();
+            let snapshot = frames::idle(scene.as_mut(), ctx, (360., 240.)).unwrap();
+            let label = snapshot
+                .unique_node_by_automation_id("switch-label")
+                .unwrap();
+            let control = snapshot.unique_node_by_automation_id("toggle").unwrap();
+            let targets = if from_label {
+                std::slice::from_ref(&label.id)
+            } else {
+                &[]
+            };
+            assert_eq!(control.labelled_by, targets);
+            assert_eq!(
+                control.name.as_deref(),
+                (!name.trim().is_empty()).then_some(name)
+            );
+            assert_eq!(scene.toggle.id(), original);
         }
     });
 }
