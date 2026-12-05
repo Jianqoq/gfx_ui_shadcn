@@ -3,6 +3,7 @@ use super::FieldContext;
 use crate::label::{LabelLink, Typography};
 use crate::{
     bindings::Bindings,
+    data,
     style::Style,
     theme::{Mode, Theme, alpha},
 };
@@ -12,13 +13,15 @@ use gfx_ui::{
     elements::{DynChildren, Rect, Text},
     ids::ElementId,
     layout::StyleExt,
-    lib::taffy::Dimension,
+    lib::taffy::{Dimension, Display, Position},
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
     var::StateCell,
 };
+use std::{cell::Cell, rc::Rc};
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LabelPlacement {
     #[default]
@@ -55,6 +58,8 @@ pub struct FieldLabel {
     typography: Option<Typography>,
     #[default(LabelLink::default())]
     link: LabelLink,
+    #[default(StateCell::default())]
+    descendant_focus: StateCell<bool>,
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -62,6 +67,36 @@ impl FieldLabel {
         self.typography = Some(Typography::new(ctx, self.id())?);
         // A painted focus ring is decoration, never a hit layer above the wrapped native control.
         self.ring.set_enabled(false);
+        let id = self.id();
+        let source = data::Reading::new(
+            ctx,
+            Rc::downgrade(&self.root.get_base().get_redraw_signal()),
+        );
+        let descendant_focus = self.descendant_focus.clone();
+        let previous = Cell::new(None);
+        ctx.on_layout_inputs_prepared(id, move |ctx| {
+            let focused = ctx.focus_visible_element();
+            let key = (
+                focused,
+                ctx.tree.structure_generation(),
+                source.presence_revision(),
+            );
+            if previous.get() != Some(key) {
+                // :has(:focus-visible) uses the committed source subtree, independently
+                // of LabelLink and its activation target. Detached portal roots end the walk.
+                let within = if let Some(target) = focused.filter(|id| ctx.tree.has_node(*id)) {
+                    source
+                        .source_ancestors(ctx, target)?
+                        .skip(1)
+                        .any(|ancestor| ancestor == id)
+                } else {
+                    false
+                };
+                previous.set(Some(key));
+                descendant_focus.set_if_changed(within);
+            }
+            Ok(false)
+        })?;
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -99,7 +134,7 @@ impl FieldLabel {
         self.root
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
-            .align_items(align_center())
+            .align_items(align_stretch())
             .semantic_role(SemanticRole::Label)
             .accessible_name(props.accessible_name.unwrap_or(props.text))
             .width(&self.bindings.cell([horizontal.dependency()], move || {
@@ -114,7 +149,10 @@ impl FieldLabel {
             .flex_grow(&self.bindings.cell([h.dependency()], move || {
                 if direct && h.get_val() { 1.0 } else { 0.0 }
             }));
+        // Source paint is on the Label itself. Stretch its opacity surface over the
+        // authored height, and keep native implementation hosts out of positioning ancestry.
         self.surface
+            .position(Position::Static)
             .width(pct(100.0))
             .flex_grow(1.0)
             .flex_direction(if wrapped { flex_column() } else { flex_row() })
@@ -122,11 +160,23 @@ impl FieldLabel {
             .gap(px(8.0));
         self.surface
             .border_widths(BorderWidths::all(if wrapped { 1.0 } else { 0.0 }));
+        // Hidden placeholders must also leave the flex layout, as omitted source children do.
         self.text
             .text(props.text.to_owned())
-            .visible(!props.text.is_empty());
+            .visible(!props.text.is_empty())
+            .display(if props.text.is_empty() {
+                Display::None
+            } else {
+                Display::Flex
+            });
         self.content
+            .position(Position::Static)
             .visible(props.has_custom_content)
+            .display(if props.has_custom_content {
+                Display::Flex
+            } else {
+                Display::None
+            })
             .width(if wrapped {
                 Dimension::percent(1.0)
             } else {
@@ -176,7 +226,9 @@ impl FieldLabel {
         self.surface.border_radius(&radius);
         let checked = props.checked.cloned().unwrap_or_default();
         let t = theme.tokens.clone();
-        let focus = self.link.focus_visible().clone();
+        let focus = self.descendant_focus.clone();
+        // Associated editors keep the browser's text-entry focus policy for pointer focus.
+        let linked_focus = self.link.focus_visible().clone();
         let hover = hovered.clone();
         let off = disabled.clone();
         let palette = self.bindings.cell(
@@ -184,6 +236,7 @@ impl FieldLabel {
                 t.dependency(),
                 checked.dependency(),
                 focus.dependency(),
+                linked_focus.dependency(),
                 hover.dependency(),
                 off.dependency(),
             ],
@@ -192,7 +245,7 @@ impl FieldLabel {
                 let dark = tokens.mode == Mode::Dark;
                 // The source's has-[:focus-visible] rule is independent of Field metadata.
                 // An enabled descendant still owns its focus border/ring in a faded field.
-                let focused = focus.get_val();
+                let focused = focus.get_val() || linked_focus.get_val();
                 let background = if !wrapped {
                     Color::TRANSPARENT
                 } else if hover.get_val() && !off.get_val() {

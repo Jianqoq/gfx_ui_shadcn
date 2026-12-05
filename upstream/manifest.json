@@ -1963,7 +1963,8 @@
         "examples/label_typography.rs",
         "tests/label_association_order.rs",
         "src/label/link/tests.rs",
-        "tests/label_multiple.rs"
+        "tests/label_multiple.rs",
+        "examples/switch_field_label.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
@@ -2032,7 +2033,12 @@
         "docs/screenshots/browser-label-typography-vega-dark-append-no-optical.png",
         "docs/screenshots/native-label-typography-vega-dark-resize.png",
         "docs/screenshots/browser-label-typography-vega-dark-resize.png",
-        "docs/screenshots/browser-label-typography-vega-dark-resize-no-optical.png"
+        "docs/screenshots/browser-label-typography-vega-dark-resize-no-optical.png",
+        "docs/screenshots/switch-field-label/browser-nova-light-peer.png",
+        "docs/screenshots/switch-field-label/browser-vega-dark-checked.png",
+        "docs/screenshots/switch-field-label/native-nova-light-peer.png",
+        "docs/screenshots/switch-field-label/native-vega-dark-checked.png",
+        "docs/screenshots/switch-field-label/summary.json"
       ],
       "status": "in_progress",
       "implemented_exports": [
@@ -4334,7 +4340,8 @@
         "tests/checkable_label_names.rs",
         "examples/card_form.rs",
         "tests/switch_surface.rs",
-        "examples/switch_surface.rs"
+        "examples/switch_surface.rs",
+        "examples/switch_field_label.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -4374,7 +4381,12 @@
         "docs/screenshots/switch-surface/browser-vega-light-focus.png",
         "docs/screenshots/switch-surface/native-vega-dark-focus.png",
         "docs/screenshots/switch-surface/native-vega-light-focus.png",
-        "docs/screenshots/switch-surface/summary.json"
+        "docs/screenshots/switch-surface/summary.json",
+        "docs/screenshots/switch-field-label/browser-nova-light-peer.png",
+        "docs/screenshots/switch-field-label/browser-vega-dark-checked.png",
+        "docs/screenshots/switch-field-label/native-nova-light-peer.png",
+        "docs/screenshots/switch-field-label/native-vega-dark-checked.png",
+        "docs/screenshots/switch-field-label/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

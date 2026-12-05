@@ -110,3 +110,37 @@ fn reconfiguring_a_wrapped_label_preserves_custom_control_handlers() {
         );
     });
 }
+
+#[test]
+fn field_label_replaces_empty_slots_with_real_children_when_reconfigured() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut label = FieldLabel::build(ctx).unwrap();
+        let theme = Theme::default();
+        let field = FieldContext::default();
+        let ids = [label.text.id(), label.content.id()];
+        for (text, has_custom_content, expected) in [
+            ("", true, [Display::None, Display::Flex]),
+            ("Notifications", false, [Display::Flex, Display::None]),
+            ("", true, [Display::None, Display::Flex]),
+        ] {
+            label
+                .configure(
+                    ctx,
+                    &theme,
+                    &field,
+                    FieldLabelProps {
+                        text,
+                        has_custom_content,
+                        placement: LabelPlacement::WrappedField,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            gfx_ui::testing::settled_semantic_snapshot(label.as_mut(), ctx, (160., 60.)).unwrap();
+            assert_eq!(
+                ids.map(|id| ctx.tree.node(id).unwrap().style().display),
+                expected
+            );
+        }
+    });
+}

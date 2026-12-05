@@ -34,8 +34,14 @@ is 25 at the antialiased edges. Maximum measured geometry difference is
 - [Vega light browser](screenshots/switch-surface/browser-vega-light-focus.png) · [Vega light native](screenshots/switch-surface/native-vega-light-focus.png)
 - [Vega dark browser](screenshots/switch-surface/browser-vega-dark-focus.png) · [Vega dark native](screenshots/switch-surface/native-vega-dark-focus.png)
 
-Switch remains in progress. Authored root replacement, focus within
-FieldLabel and the installed RTL recipe still need parity work.
+The [FieldLabel comparison](field-label.md#descendant-focus-and-layout)
+verifies the pinned focus cascade with a wrapped Field, a bare Label and an
+unrelated native button. Both the wrapped label and a keyboard-focused
+Switch draw their own rings. Invalid Switches retain their destructive
+ring throughout the sequence.
+
+Switch remains in progress. Authored root replacement and the installed
+RTL recipe still need parity work.
 
 ```powershell
 cargo test --release --locked --features dx12 --test switch_surface

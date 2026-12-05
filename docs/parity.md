@@ -27,6 +27,8 @@ semantic/edge tests and a real light/dark window acceptance scene. These entries
 read-only state, mixed semantics, progress independence, group opacity and the uncropped outer
 validation ring. The standalone [Switch comparison](switch.md) covers the extended pointer surface,
 native Motion, Vega shadow and actual Form reset in Nova and Vega across light and dark modes.
+The [FieldLabel comparison](field-label.md#descendant-focus-and-layout) covers keyboard focus across
+wrapped and bare labels, unassociated descendants, and the Switch validation ring.
 The remaining Switch and Checkbox composition gates are tracked in their component documentation.
 
 ![Native control states](screenshots/native-controls.png)
@@ -423,7 +425,7 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
-| field | in_progress | src/field.rs | 13 | 67 |
+| field | in_progress | src/field.rs | 14 | 72 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
@@ -452,7 +454,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 15 | 21 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 7 | 38 |
+| switch | in_progress | src/switch.rs | 8 | 43 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |

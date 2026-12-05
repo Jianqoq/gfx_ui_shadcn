@@ -1,0 +1,49 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browserSources": {
+    "reference/switch-field-label.html": "09c476c55413e98209f78ee272ffe1fe4843fb8b4f8321f5e9fe4737de1a007a",
+    "reference/switch-field-label.tsx": "64bd8c2bde962b82d3f8b9967ae16f5120f46bdb2a7c0af18df473561553c19a",
+    "reference/capture-switch-field-label.mjs": "442fad6490dcb2965f6bb9e844b026601a5758398bd341e4c1dbf0c8e2499017",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0"
+  },
+  "scenes": 4,
+  "states": 32,
+  "framePairs": 32,
+  "maxGeometryDelta": 0.009374618530273438,
+  "pixelSamples": 127872,
+  "maxRegionMeanRgbDelta": 1.0055555555555555,
+  "maxRgbDelta": 25,
+  "nativeBinarySha256": "ddbe9991bb37c07cf8891a0766c9cd471bdb4ecc429bb27e733bc143ec923344",
+  "nativeSources": {
+    "Cargo.lock": "50c3a2c65a00f1ed2b6d158ff0d479de42d646d9dd8227bcc4cbf835bea05f53",
+    "src/field/label.rs": "835651d78ffb1781a8aeef1d160ca0549a0bc2f4e534b7fdb3bb4353aa29cc4d",
+    "src/field/label/tests.rs": "8b806981a4da5fd136d2427ffd5350e1486b3f382a33fb475d52b9305dd4a7d6",
+    "src/switch.rs": "5f40fba3d386ce1c841ab2ec2a9bafa4f5afe27dcf6e8d96141d7cb4795f485f",
+    "src/data/source.rs": "362266d9f3becd8f421178685386fe1059d3a13c046139d41c7d5f119f3fdbfa",
+    "src/label/link.rs": "7b171ef402488d2a584e58a65ccfa6c6778d6c3d29cf3702c408608bd613dc84",
+    "examples/switch_field_label.rs": "f4b17c5f0f63cae2994a7bcc4f8511a778df811b8c2d2f83b3e37ada864834de",
+    "tools/capture_switch_field_label.py": "6f631577b29bdb49ce57060d0a984b58b6da91bfe570ecba0a248d97c82ec1f4"
+  },
+  "rendererRevision": "940e0c2a4caf735c9cf2a412b98422f10a4d3e51",
+  "existingFieldLabelMatrix": {
+    "windows": 12,
+    "states": 108,
+    "focusPaintSamples": 8,
+    "maxRgbDelta": 0,
+    "freshBrowser": "158.0.8127.108",
+    "recordedBrowser": "156.0.8078.82"
+  },
+  "reviewCaptureSha256": {
+    "browser-nova-light-peer.png": "e174b7f20873a4639d1e1d4b7146c1225d95dbb61f0b5d19af4a65bc169933d5",
+    "browser-vega-dark-checked.png": "647b0f30173874b8c133feb9c86919560e9adfe0acf2d55957a10e0e054e2a92",
+    "native-nova-light-peer.png": "60739e749ad586d63eb49aa061e348423598f74205075780d8ee8c4b28248a37",
+    "native-vega-dark-checked.png": "93479326f9a1970eb024d020bc67760eb52484df189cc40886290083229b3b5f"
+  }
+}
