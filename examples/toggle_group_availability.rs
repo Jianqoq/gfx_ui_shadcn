@@ -231,12 +231,16 @@ impl WidgetInit for Scene {
                 })?;
             }
         }
-        ctx.register_command(
-            self.id(),
-            &Command::new("enable-b", "Enable B without moving focus", move |_| {
-                members.act("enable-b")
-            }),
-        )?;
+        for (id, label) in [
+            ("enable-b", "Enable B without moving focus"),
+            ("disable-b", "Disable B without moving focus"),
+        ] {
+            let members = members.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(id, label, move |_| members.act(id)),
+            )?;
+        }
         self.selection
             .semantic_role(SemanticRole::Label)
             .semantic_value(&selection)
@@ -389,6 +393,8 @@ fn main() -> anyhow::Result<()> {
                         phase,
                         "skip-disabled"
                             | "restore-entry"
+                            | "resume-tab-forward"
+                            | "resume-tab-reverse"
                             | "enter-enabled"
                             | "skip-empty"
                             | "retained-index-entry"

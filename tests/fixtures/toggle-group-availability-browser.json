@@ -10,7 +10,7 @@
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-group-availability.html": "9f5920fac716f6d5dcf3689ecf7b10d1a2047b012887b88f8ccfe4efdcf4545e",
     "reference/toggle-group-availability.tsx": "047f6b1d876eb89e77e55f774ff942ca9b425ad62d48cc49a0ee2c9196b743ae",
-    "reference/capture-toggle-group-availability.mjs": "075fd47089f5bf028d8ebec42f3808cd1e1fc26891a0f73371c374b214836f4e",
+    "reference/capture-toggle-group-availability.mjs": "1036572c367dc08bebbbe106b7d67ea090f672a10bfcb4d917789211fb53cccb",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
     "reference/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs": "42c4441586b1a5b3db8b04725a6233f128587b0fc1b49a8d1091d66dac7dfc9e",
@@ -1099,6 +1099,416 @@
               "identity": 2
             }
           ]
+        },
+        {
+          "phase": "resume-tab-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reverse",
+          "actions": [
+            "focus:b",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reenable",
+          "actions": [
+            "focus:c",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "reenable-before-tab",
+          "actions": [
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-after-reenable",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
         }
       ]
     },
@@ -3402,6 +3812,416 @@
             {
               "id": "c",
               "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reverse",
+          "actions": [
+            "focus:b",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reenable",
+          "actions": [
+            "focus:c",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "reenable-before-tab",
+          "actions": [
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-after-reenable",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
               "tab": true,
               "pressed": true,
               "identity": 2
@@ -5710,6 +6530,416 @@
             {
               "id": "c",
               "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reverse",
+          "actions": [
+            "focus:b",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reenable",
+          "actions": [
+            "focus:c",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "reenable-before-tab",
+          "actions": [
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-after-reenable",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
               "tab": true,
               "pressed": true,
               "identity": 2
@@ -8018,6 +9248,416 @@
             {
               "id": "c",
               "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reverse",
+          "actions": [
+            "focus:b",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "disable-before-reenable",
+          "actions": [
+            "focus:c",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "reenable-before-tab",
+          "actions": [
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": true,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "resume-tab-after-reenable",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [
+            "c"
+          ],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
               "tab": true,
               "pressed": true,
               "identity": 2

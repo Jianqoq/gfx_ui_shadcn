@@ -20,6 +20,12 @@ const scenarios = {
     ["disable-group", "click:toggle-group"], ["skip-disabled-group", "focus:before", "key:Tab"],
     ["restore-group", "click:toggle-group"], ["restore-entry", "focus:before", "key:Tab"],
     ["disable-highlight-in-focus", "key:Home", "key:ArrowRight", "script:enable-b"],
+    ["resume-tab-forward", "key:Tab"],
+    ["disable-before-reverse", "focus:b", "script:disable-b"],
+    ["resume-tab-reverse", "key:Shift+Tab"],
+    ["disable-before-reenable", "focus:c", "script:enable-b"],
+    ["reenable-before-tab", "script:disable-b"],
+    ["resume-tab-after-reenable", "key:Tab"],
   ],
   blocked: [
     ["initial"], ["skip-initially-blocked", "focus:before", "key:Tab"],
@@ -36,7 +42,17 @@ const scenarios = {
     ["remove-highlighted", "click:remove-c"], ["skip-out-of-range", "focus:before", "key:Tab"],
   ],
 }
-const screenshots = { live: ["skip-disabled", "restore-entry"], blocked: ["enter-enabled"], empty: ["skip-empty", "retained-index-entry"] }
+const screenshots = {
+  live: ["skip-disabled", "restore-entry", "resume-tab-forward", "resume-tab-reverse"],
+  blocked: ["enter-enabled"],
+  empty: ["skip-empty", "retained-index-entry"],
+}
+const blurPhases = new Set(["disable-highlight-in-focus", "disable-before-reverse", "disable-before-reenable"])
+const resumedFocus = {
+  "resume-tab-forward": "after",
+  "resume-tab-reverse": "before",
+  "resume-tab-after-reenable": "after",
+}
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
   optimizeDeps: { entries: ["toggle-group-availability.html"] },
@@ -75,7 +91,7 @@ try {
         }
         // Registration and focus restoration can land in MutationObserver/microtask queues.
         await page.evaluate(() => new Promise(requestAnimationFrame))
-        if (phase === "disable-highlight-in-focus") {
+        if (blurPhases.has(phase)) {
           await page.waitForFunction(() => document.activeElement === document.body)
         }
         const state = await page.evaluate(() => {
@@ -105,6 +121,7 @@ try {
         })
         assert.equal(state.role, "group")
         assert.equal(state.name, "Availability")
+        if (phase in resumedFocus) assert.equal(state.focus, resumedFocus[phase], phase)
         phases.push({ phase, actions, ...state })
         if (screenshots[scenario].includes(phase)) {
           await page.screenshot({ path: path.join(artifacts, `browser-toggle-group-availability-${style}-${mode}-${phase}.png`), animations: "disabled" })

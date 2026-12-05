@@ -1103,3 +1103,27 @@ The component workspace passed 1,562 Release and documentation tests with seven 
 ignores, including the independent source-install consumer. Formatting, strict all-target
 Release Clippy, 113 Python evidence tests and eight pinned-source checks passed. Chromium
 reproduced all 148 recorded states and both published browser captures.
+
+## Sequential Tab origin candidate
+
+Renderer f2a74736550afcdbba7564f352b2b2d2c8217c6f on `codex/retain-sequential-focus-origin` retains the attached
+owner's Tab starting position when availability ends actual focus. Raw keys, IME, Space
+activation, and accessibility use committed focus ownership. A pruned ancestor stands for
+the location of its subtree. Native traversal projects the position through the active portal
+and scope order. Refocusing, explicit clear, and removal retire the position. Chromium's
+position after moving or removing the former owner remains a separate fidelity case.
+
+The renderer passed 2,324 Release and documentation tests with four existing ignores,
+formatting, and strict all-target Release Clippy. Twelve shadcn DX12 comparison windows
+matched 172 Chromium states, including 24 additional states around forward Tab, reverse
+Tab, and re-enabling before traversal. The 148 earlier browser states reproduced exactly.
+Twelve further DX12 windows passed established Toggle and ToggleGroup regressions.
+See [ToggleGroup parity](parity.md#native-togglegroup) for the matched captures.
+
+The previously accepted App minimize/restore renderer revision
+e6d803390a64f7b0b2df900260e5d3541c2bb948 comes from a separate lineage. Record this as a
+standalone candidate for App-side integration and minimize/restore verification.
+
+The component workspace passed 1,562 Release and documentation tests with seven existing
+ignores. Formatting, strict all-target Release Clippy, the independent source-install consumer,
+113 Python evidence tests, and eight pinned-source checks passed.
