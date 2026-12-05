@@ -1,7 +1,9 @@
 //! The pinned Base Checkbox on its built-in or caller-owned native root.
+mod field;
 mod group;
 mod paint;
 mod root;
+mod standalone;
 
 use crate::{
     bindings::Bindings,
@@ -21,14 +23,20 @@ use gfx_ui::{
     text::TextColorReading,
     var::{State, StateCell},
 };
+use std::rc::Rc;
 
 pub use crate::authored_link::AuthoredLink as CheckboxRenderLink;
+pub use field::{CheckboxFieldState, CheckboxFieldStatus, CheckboxValidationCompletion};
 pub use group::{
     CheckboxGroup, CheckboxGroupAsyncValidator, CheckboxGroupContext, CheckboxGroupEvents,
     CheckboxGroupFieldConfiguration, CheckboxGroupFieldContext, CheckboxGroupFieldOptions,
     CheckboxGroupFieldState, CheckboxGroupFieldStatus, CheckboxGroupHandler, CheckboxGroupMember,
     CheckboxGroupState, CheckboxGroupValidationCompletion, CheckboxGroupValidationPolicy,
     CheckboxGroupValidator,
+};
+pub use standalone::{
+    CheckboxAsyncValidator, CheckboxFieldConfiguration, CheckboxFieldContext, CheckboxFieldOptions,
+    CheckboxFieldValidator, CheckboxValidationPolicy,
 };
 
 #[derive(Clone, Copy, Default)]
@@ -85,6 +93,10 @@ pub struct CheckboxRender<W: Widget + StyleExt + 'static = DynChildren> {
     anchor: bool,
     #[default(None)]
     model: Option<checkable::Model>,
+    #[default(None)]
+    field_slot: Option<Rc<standalone::Slot>>,
+    #[default(None)]
+    standalone: Option<Rc<standalone::Standalone>>,
 }
 
 impl Checkbox {
@@ -113,11 +125,18 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
     pub fn context(&self) -> checkable::CheckableContext {
         self.model.as_ref().unwrap().context()
     }
+
+    pub fn field_context(&self) -> Option<CheckboxFieldContext> {
+        self.standalone.as_ref().map(|field| field.context())
+    }
 }
 
 impl<W: Widget + StyleExt + 'static> Drop for CheckboxRender<W> {
     fn drop(&mut self) {
         self.bindings.clear();
+        if let Some(slot) = &self.field_slot {
+            slot.clear();
+        }
         if let Some(model) = &self.model {
             model.retire();
         }
@@ -126,7 +145,8 @@ impl<W: Widget + StyleExt + 'static> Drop for CheckboxRender<W> {
 
 impl<W: Widget + StyleExt + 'static> crate::form::FormControl for CheckboxRender<W> {
     fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<crate::form::Control> {
-        self.model.as_ref().unwrap().form_control(ctx)
+        let control = self.model.as_ref().unwrap().form_control(ctx)?;
+        Ok(self.field_slot.as_ref().unwrap().form_control(control))
     }
 }
 

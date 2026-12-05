@@ -17,12 +17,12 @@ fn commit() -> Commit {
 
 #[test]
 fn checkbox_async_validation_factory_can_retire_its_own_request() {
-    with_message_bus::<CheckboxGroupValidationCompletion, _>(|sender, _| {
+    with_message_bus::<CheckboxValidationCompletion, _>(|sender, _| {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         let executor = AsyncExecutor::new(runtime.handle().clone(), sender.clone());
         let task = Rc::new(Task::default());
         let weak = Rc::downgrade(&task);
-        let validator = CheckboxGroupAsyncValidator::new(&executor, move |_, _, _| {
+        let validator = CheckboxFieldAsyncValidator::<[String]>::new(&executor, move |_, _, _| {
             weak.upgrade().unwrap().cancel();
             async { Ok(None) }
         });
@@ -37,11 +37,11 @@ fn checkbox_async_validation_factory_can_retire_its_own_request() {
 
 #[test]
 fn checkbox_async_validation_cancellation_rejects_an_already_queued_result() {
-    with_message_bus::<CheckboxGroupValidationCompletion, _>(|sender, receiver| {
+    with_message_bus::<CheckboxValidationCompletion, _>(|sender, receiver| {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         let executor = AsyncExecutor::new(runtime.handle().clone(), sender.clone());
         let task = Task::default();
-        let validator = CheckboxGroupAsyncValidator::new(&executor, |_, _, _| async {
+        let validator = CheckboxFieldAsyncValidator::<[String]>::new(&executor, |_, _, _| async {
             Ok(Some(vec!["older error".into()]))
         });
         task.start(&validator, Vec::new(), Default::default(), commit())
@@ -49,7 +49,7 @@ fn checkbox_async_validation_cancellation_rejects_an_already_queued_result() {
         let result = runtime.block_on(async {
             tokio::time::timeout(Duration::from_secs(2), async {
                 loop {
-                    if let Ok(result) = receiver.try_recv::<CheckboxGroupValidationCompletion>() {
+                    if let Ok(result) = receiver.try_recv::<CheckboxValidationCompletion>() {
                         break result;
                     }
                     tokio::time::sleep(Duration::from_millis(1)).await;

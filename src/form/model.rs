@@ -256,8 +256,10 @@ impl Model {
 
     pub fn field_values(&self, ctx: &BuildContext) -> anyhow::Result<FormFieldValues> {
         let mut values = FormFieldValues::default();
-        for (_, registration) in self.validators(ctx)? {
-            if let Some((name, value)) = (registration.value)() {
+        for (field, registration) in self.validators(ctx)? {
+            if let Some((Some(name), value)) = (registration.value)(field.name.as_deref())
+                && !name.is_empty()
+            {
                 values.insert(name, value);
             }
         }
@@ -269,7 +271,7 @@ impl Model {
         let registrations = self.validators(ctx)?;
         let values = self.field_values(ctx)?;
         for (owner, registration) in registrations {
-            if owner.alive.get() && (registration.value)().is_some() {
+            if owner.alive.get() && (registration.value)(owner.name.as_deref()).is_some() {
                 (registration.commit)(ctx, &values)?;
             }
             anyhow::ensure!(self.alive(), "Form retired while validating fields");
@@ -339,14 +341,31 @@ impl Model {
                 // Base Form consults its last logical field validity during submit. While
                 // a Promise is pending, raw checkbox constraints still exist but must not
                 // independently block the logical field. Physical checks still see them.
-                if snapshot.error.is_some()
-                    && invalid.is_none()
-                    && !(submitting && self.owns_logical_validation(&control))
-                {
-                    invalid = Some(InvalidField {
-                        focus: snapshot.focus_target,
-                        logical: control.validation.is_some(),
-                    });
+                if invalid.is_none() {
+                    let submission = control
+                        .validation
+                        .as_ref()
+                        .and_then(|v| v.submission.as_ref());
+                    let settled = if submitting {
+                        submission.and_then(|read| read())
+                    } else {
+                        None
+                    };
+                    let (failed, logical) = if let Some(error) = settled {
+                        (error.is_some(), true)
+                    } else {
+                        (
+                            snapshot.error.is_some()
+                                && !(submitting && self.owns_logical_validation(&control)),
+                            control.validation.is_some() && submission.is_none(),
+                        )
+                    };
+                    if failed {
+                        invalid = Some(InvalidField {
+                            focus: snapshot.focus_target,
+                            logical,
+                        });
+                    }
                 }
                 entries.extend(snapshot.entries);
             }
@@ -456,7 +475,7 @@ impl ControlOwner {
         }
     }
 
-    fn form(&self) -> Option<FormContext> {
+    pub(crate) fn form(&self) -> Option<FormContext> {
         let entry = self.registry.upgrade()?.control(self.id)?;
         Some(FormContext(entry.form.clone()))
     }

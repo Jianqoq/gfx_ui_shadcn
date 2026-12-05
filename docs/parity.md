@@ -445,7 +445,7 @@ component to verified parity.
 | card | in_progress | src/card.rs | 38 | 290 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 26 | 45 |
+| checkbox | in_progress | src/checkbox.rs | 28 | 46 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 19 | 72 |
@@ -456,7 +456,7 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
-| field | in_progress | src/field.rs | 17 | 78 |
+| field | in_progress | src/field.rs | 19 | 79 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |

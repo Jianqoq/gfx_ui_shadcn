@@ -100,10 +100,10 @@ try {
   const nativeExecutable = exe && createHash("sha256").update(await fs.readFile(exe)).digest("hex")
   const nativeSources = exe ? await hashFiles([
     "Cargo.lock", "examples/checkbox_async_validation.rs", "src/checkbox.rs", "src/checkbox/group.rs",
-    "src/checkbox/group/field.rs", "src/checkbox/group/field/task.rs", "src/checkbox/group/model.rs",
+    "src/checkbox/group/field.rs", "src/checkbox/field.rs", "src/checkbox/field/task.rs", "src/checkbox/group/model.rs",
     "src/checkbox/root.rs", "src/checkable/model.rs", "src/checkable/form.rs", "src/form.rs",
     "src/form/model.rs", "src/form/model/button.rs", "src/form/validation.rs",
-    "src/checkbox/group/field/task/tests.rs", "tools/compare_checkbox_async_validation.py",
+    "src/checkbox/field/task/tests.rs", "tools/compare_checkbox_async_validation.py",
     "tools/compare_checkbox_paint.py", "tools/png_pixels.py",
   ]) : {}
   const profiles = [], mismatches = []

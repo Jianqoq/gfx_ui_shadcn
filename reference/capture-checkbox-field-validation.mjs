@@ -98,7 +98,7 @@ try {
   const nativeExecutable = exe && createHash("sha256").update(await fs.readFile(exe)).digest("hex")
   const nativeSources = !exe ? {} : Object.fromEntries(await Promise.all([
     "Cargo.lock", "src/checkbox.rs", "src/checkbox/root.rs", "src/checkbox/group.rs",
-    "src/checkbox/group/field.rs", "src/checkbox/group/model.rs", "src/checkbox/group/member.rs",
+    "src/checkbox/group/field.rs", "src/checkbox/field.rs", "src/checkbox/field/task.rs", "src/checkbox/group/model.rs", "src/checkbox/group/member.rs",
     "src/checkable.rs", "src/checkable/model.rs", "src/checkable/form.rs", "src/form.rs",
     "src/form/model.rs", "src/form/model/button.rs", "src/form/validation.rs", "src/field/error.rs",
     "examples/checkbox_field_validation.rs", "tools/compare_checkbox_field_validation.py",

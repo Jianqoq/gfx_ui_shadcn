@@ -1,4 +1,5 @@
 //! Logical field values and validation use one registration per field, independently of FormData.
+use super::ValidationError;
 use gfx_ui::build::BuildContext;
 use std::{any::Any, collections::BTreeMap, rc::Rc};
 
@@ -11,7 +12,7 @@ pub enum ValidationMode {
     OnChange,
 }
 
-/// Named logical values. Checkbox groups expose one ordered Vec<String> through this view.
+/// Named logical values such as a standalone checkbox bool or an ordered group selection.
 #[derive(Clone, Default)]
 pub struct FormFieldValues(BTreeMap<String, Rc<dyn Any>>);
 
@@ -25,23 +26,29 @@ impl FormFieldValues {
     }
 }
 
-type Read = Rc<dyn Fn() -> Option<(String, Rc<dyn Any>)>>;
+pub(super) type Value = Option<(Option<String>, Rc<dyn Any>)>;
+type Read = Rc<dyn Fn(Option<&str>) -> Value>;
+/// Outer absence delegates to native input constraints. Inner absence is a valid logical field.
+pub(super) type SubmitValidity = Rc<dyn Fn() -> Option<Option<ValidationError>>>;
 type Commit = Rc<dyn Fn(&BuildContext, &FormFieldValues) -> anyhow::Result<()>>;
 
 #[derive(Clone)]
 pub(super) struct Registration {
     pub(super) value: Read,
     pub(super) commit: Commit,
+    pub(super) submission: Option<SubmitValidity>,
 }
 
 impl Registration {
     pub fn new(
-        value: impl Fn() -> Option<(String, Rc<dyn Any>)> + 'static,
+        value: impl Fn(Option<&str>) -> Value + 'static,
         commit: impl Fn(&BuildContext, &FormFieldValues) -> anyhow::Result<()> + 'static,
+        submission: Option<SubmitValidity>,
     ) -> Self {
         Self {
             value: Rc::new(value),
             commit: Rc::new(commit),
+            submission,
         }
     }
 }
@@ -168,3 +175,6 @@ mod tests {
         });
     }
 }
+
+#[cfg(test)]
+mod checkbox_field_tests;

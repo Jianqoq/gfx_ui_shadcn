@@ -225,8 +225,8 @@ reapplies the authored value.
 
 `FieldItem::configure(ctx, &disabled)` binds the local flag.
 `FieldItem::handle()` accepts dynamic native children.
-Standalone Base Field validation and automatic item label/description
-association still require separate fidelity checks.
+See [standalone field validation](#standalone-checkbox-in-base-fieldroot) for the field lifecycle.
+Automatic item label and description association remains open.
 
 ## Checkbox group Field validation
 
@@ -331,4 +331,50 @@ the same resting paint condition with transitions disabled in both fixtures.
 cargo build --release --locked --features dx12 --example checkbox_async_validation
 node reference/capture-checkbox-async-validation.mjs artifacts/checkbox-async-validation target/release/examples/checkbox_async_validation.exe
 python tools/compare_checkbox_async_validation.py artifacts/checkbox-async-validation
+```
+
+## Standalone Checkbox in Base Field.Root
+
+Use `CheckboxRender::configure_validated` with `CheckboxFieldOptions` for a
+standalone checkbox with field validation. The option `name` supplies the Field
+name, with the control name from `FormContext::bind` as its fallback. Existing
+form bindings see subsequent Field configuration. The visible Field wrapper
+supplies layout independently.
+
+`FormEvent::field_values().get::<bool>(name)` reads the rendered checked state.
+Native FormData keeps the checkbox input's successful value and the optional
+unchecked entry. A reset can change the input's checked state independently.
+Blur validates the input's current checkedness, while explicit validation and
+submission use the field's boolean value. A disabled checkbox is excluded from
+the logical registration and successful native entries. An unnamed enabled
+checkbox can still block submit through its Field validation.
+
+The standalone and grouped controls share validation timing, native constraint
+projection, dirty and touched state, external errors, and async cancellation.
+For a missing checkbox with native custom validity, the pinned Base Field uses
+the single native validation message on a non-onChange pass. The synchronous
+and asynchronous validators read the same logical form values. A pending result
+keeps the last settled logical validity for submission. Native input checks
+continue to reflect required and custom validity.
+
+Use `CheckboxFieldContext::configure_error` to attach a FieldError to the
+control's accessibility description. The context can also apply server errors,
+validate imperatively, and route `CheckboxValidationCompletion` from the
+application message bus. The existing group completion alias uses the same
+message type. Use `owns_validation` to route messages if an app uses both.
+
+The [standalone comparison](screenshots/checkbox-standalone-field/summary.json)
+matches 300 states across all three validation modes with Nova and Vega in
+light and dark mode. Error-driven focus keeps the committed focus visibility.
+The comparison measures pointer and keyboard submissions, 216 solid samples
+with a maximum channel delta of 1, and 60 complete checkbox crops with a
+maximum edge delta of 42. The scenario uses a horizontal visual Field. The direct-child width rule of the
+vertical web Field and automatic Field label lookup remain open. The recorded
+difference between React whole-form rerenders after reset and native local
+state updates also remains open.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_standalone_field
+node reference/capture-checkbox-standalone-field.mjs artifacts/checkbox-standalone-field/final target/release/examples/checkbox_standalone_field.exe
+python tools/compare_checkbox_field_validation.py artifacts/checkbox-standalone-field/final --controls 1
 ```

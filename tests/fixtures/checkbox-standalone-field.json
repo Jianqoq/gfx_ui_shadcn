@@ -1,0 +1,130 @@
+[
+  {
+    "phase": "initial"
+  },
+  {
+    "phase": "select-before-submit",
+    "click": "agreement"
+  },
+  {
+    "phase": "blur-selected",
+    "click": "outside"
+  },
+  {
+    "phase": "clear-pristine",
+    "click": "agreement"
+  },
+  {
+    "phase": "submit-empty",
+    "click": "submit"
+  },
+  {
+    "phase": "select-after-submit",
+    "click": "agreement"
+  },
+  {
+    "phase": "submit-valid",
+    "click": "submit"
+  },
+  {
+    "phase": "server-errors",
+    "patch": {
+      "errors": {
+        "alerts": [
+          "Server rejected agreement",
+          "Try again"
+        ]
+      }
+    }
+  },
+  {
+    "phase": "clear-external-error",
+    "click": "agreement"
+  },
+  {
+    "phase": "select-again",
+    "click": "agreement"
+  },
+  {
+    "phase": "repeat-server-errors",
+    "patch": {
+      "errors": {
+        "alerts": [
+          "Server rejected agreement",
+          "Try again"
+        ]
+      }
+    }
+  },
+  {
+    "phase": "prepare-custom",
+    "patch": {
+      "errors": {},
+      "blocked": true
+    }
+  },
+  {
+    "phase": "custom-validity",
+    "validate": true
+  },
+  {
+    "phase": "disable-invalid-field",
+    "patch": {
+      "disabled": true
+    }
+  },
+  {
+    "phase": "submit-disabled",
+    "click": "submit"
+  },
+  {
+    "phase": "restore-readonly",
+    "patch": {
+      "disabled": false,
+      "readonly": true
+    }
+  },
+  {
+    "phase": "click-readonly",
+    "click": "agreement"
+  },
+  {
+    "phase": "enable-editing",
+    "patch": {
+      "readonly": false,
+      "blocked": false
+    }
+  },
+  {
+    "phase": "clear-required",
+    "click": "agreement"
+  },
+  {
+    "phase": "restore-valid",
+    "click": "agreement"
+  },
+  {
+    "phase": "submit-recovered",
+    "click": "submit"
+  },
+  {
+    "phase": "keyboard-focus",
+    "key": "Shift+Tab"
+  },
+  {
+    "phase": "keyboard-submit",
+    "key": "Enter"
+  },
+  {
+    "phase": "keyboard-server-error",
+    "patch": {
+      "errors": {
+        "alerts": ["Keyboard validation error"]
+      }
+    }
+  },
+  {
+    "phase": "keyboard-disable-field",
+    "patch": { "disabled": true }
+  }
+]

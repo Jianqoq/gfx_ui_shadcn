@@ -1,6 +1,6 @@
 use super::{
     CheckboxGroupEvents, CheckboxGroupState,
-    field::{self, Field},
+    field::Field,
     selection::{ChildEdit, Cycle},
 };
 use crate::{
@@ -234,25 +234,28 @@ impl Model {
         self.0.field.name()
     }
 
-    pub(super) fn field_inputs(&self, ctx: &BuildContext) -> anyhow::Result<Vec<field::Input>> {
+    pub(super) fn field_inputs(
+        &self,
+        ctx: &BuildContext,
+    ) -> anyhow::Result<Vec<crate::checkbox::field::Input>> {
         let mut inputs = Vec::new();
+        let mut focus = None;
         self.each_attached(ctx, |member| {
             if let Some(context) = member.input.borrow().clone() {
-                inputs.push(context.form_snapshot(None).map(|snapshot| field::Input {
-                    owner: member.owner,
-                    parent: member.parent,
-                    context,
-                    snapshot,
+                if !member.parent && focus.is_none() {
+                    focus = Some(member.owner);
+                }
+                inputs.push(context.form_snapshot(None).map(|snapshot| {
+                    crate::checkbox::field::Input {
+                        owner: member.owner,
+                        context,
+                        snapshot,
+                    }
                 }));
             }
         });
-        let inputs: Vec<_> = inputs.into_iter().collect::<anyhow::Result<_>>()?;
-        self.0.field_focus.set(
-            inputs
-                .iter()
-                .find(|input| !input.parent)
-                .map(|input| input.owner),
-        );
+        let inputs = inputs.into_iter().collect::<anyhow::Result<_>>()?;
+        self.0.field_focus.set(focus);
         Ok(inputs)
     }
 

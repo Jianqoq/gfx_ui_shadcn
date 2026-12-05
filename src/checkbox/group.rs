@@ -124,9 +124,14 @@ impl CheckboxGroup {
         model.validate(ctx)?;
         ctx.validate_owner(self.id())?;
         let field = field.into();
+        let group = model.context();
         model
             .field()
-            .prepare_configuration(ctx, self.id(), model, &field.policy)?;
+            .prepare_configuration(ctx, self.id(), &field.policy, move || {
+                if let Some(model) = group.model() {
+                    model.field().deadline_reached();
+                }
+            })?;
         let control = model.field().control(ctx, model.context());
         field
             .field
@@ -157,7 +162,7 @@ impl CheckboxGroup {
             .unwrap_or_default();
 
         let values = state.values.get_ref().clone();
-        model.field().configure(model, &values, field);
+        model.field().configure_group(model, values, field);
         self.root
             .accessible_name(accessible_name)
             .semantic_disabled(model.disabled())

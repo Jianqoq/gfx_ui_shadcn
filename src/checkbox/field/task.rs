@@ -1,5 +1,4 @@
 //! Owner-scoped debounce and validation tasks use the renderer's deadline and resource facilities.
-use super::super::CheckboxGroupContext;
 use crate::form::FormFieldValues;
 use gfx_ui::{
     build::{BuildContext, FrameCallbackTrigger},
@@ -8,6 +7,7 @@ use gfx_ui::{
     utils::async_executor::AsyncExecutor,
 };
 use std::{
+    borrow::Borrow,
     cell::{Cell, RefCell},
     future::Future,
     pin::Pin,
@@ -17,26 +17,34 @@ use std::{
 
 type Outcome = Option<Vec<String>>;
 type ValidationFuture = Pin<Box<dyn Future<Output = anyhow::Result<Outcome>> + Send>>;
-type Validator = Rc<dyn Fn(&[String], &FormFieldValues, CancellationToken) -> ValidationFuture>;
+type Validator<T> = Rc<dyn Fn(&T, &FormFieldValues, CancellationToken) -> ValidationFuture>;
 
-/// Payload of the group-specific validation completion on the native application bus.
-pub struct CheckboxGroupValidationOutcome(pub(super) Outcome);
+/// Payload of checkbox field validation on the native application bus.
+pub struct CheckboxValidationOutcome(pub(super) Outcome);
 
 /// Route this typed application message to the matching live checkbox field context.
-pub type CheckboxGroupValidationCompletion = ResourceCompletion<CheckboxGroupValidationOutcome>;
+pub type CheckboxValidationCompletion = ResourceCompletion<CheckboxValidationOutcome>;
 
 /// Starts a validation future from UI-owned data. Copy any values the future needs
-/// before returning it. Replacing the validation or retiring the group cancels the token.
-#[derive(Clone)]
-pub struct CheckboxGroupAsyncValidator {
+/// before returning it. Replacing the validation or retiring the field cancels the token.
+pub struct CheckboxFieldAsyncValidator<T: ?Sized> {
     executor: AsyncExecutor,
-    validate: Validator,
+    validate: Validator<T>,
 }
 
-impl CheckboxGroupAsyncValidator {
+impl<T: ?Sized> Clone for CheckboxFieldAsyncValidator<T> {
+    fn clone(&self) -> Self {
+        Self {
+            executor: self.executor.clone(),
+            validate: self.validate.clone(),
+        }
+    }
+}
+
+impl<T: ?Sized> CheckboxFieldAsyncValidator<T> {
     pub fn new<F>(
         executor: &AsyncExecutor,
-        validate: impl Fn(&[String], &FormFieldValues, CancellationToken) -> F + 'static,
+        validate: impl Fn(&T, &FormFieldValues, CancellationToken) -> F + 'static,
     ) -> Self
     where
         F: Future<Output = anyhow::Result<Outcome>> + Send + 'static,
@@ -53,30 +61,47 @@ impl CheckboxGroupAsyncValidator {
         anyhow::ensure!(
             self.executor
                 .sender()
-                .has_type::<CheckboxGroupValidationCompletion>(),
-            "Register CheckboxGroupValidationCompletion with AppRunner::on_message"
+                .has_type::<CheckboxValidationCompletion>(),
+            "Register CheckboxValidationCompletion with AppRunner::on_message"
         );
         anyhow::ensure!(
             !self.executor.global_cancel_token().is_cancelled(),
-            "CheckboxGroup validation executor has retired"
+            "Checkbox field validation executor has retired"
         );
         Ok(())
     }
 }
 
-#[derive(Clone, Default)]
-pub struct CheckboxGroupValidationPolicy {
+pub struct CheckboxFieldValidationPolicy<T: ?Sized> {
     /// Trailing delay for change validation. Explicit validation, blur and submit commit directly.
     pub debounce: Duration,
     /// Validate asynchronously using the application message bus.
-    pub asynchronous: Option<CheckboxGroupAsyncValidator>,
+    pub asynchronous: Option<CheckboxFieldAsyncValidator<T>>,
 }
 
-impl CheckboxGroupValidationPolicy {
+impl<T: ?Sized> Clone for CheckboxFieldValidationPolicy<T> {
+    fn clone(&self) -> Self {
+        Self {
+            debounce: self.debounce,
+            asynchronous: self.asynchronous.clone(),
+        }
+    }
+}
+
+impl<T: ?Sized> Default for CheckboxFieldValidationPolicy<T> {
+    fn default() -> Self {
+        Self {
+            debounce: Duration::ZERO,
+            asynchronous: None,
+        }
+    }
+}
+
+impl<T: ?Sized> CheckboxFieldValidationPolicy<T> {
     pub(super) fn check(&self) -> anyhow::Result<()> {
         anyhow::ensure!(
             Instant::now().checked_add(self.debounce).is_some(),
-            "CheckboxGroup validation delay exceeds the native clock range"
+            "Checkbox field validation delay exceeds the native clock range"
         );
         if let Some(validator) = &self.asynchronous {
             validator.check()?;
@@ -106,7 +131,7 @@ pub(super) struct Task {
     timer: RefCell<Option<FrameCallbackTrigger>>,
     deadline: Cell<Deadline>,
     active: Cell<Option<Commit>>,
-    resource: AsyncResource<CheckboxGroupValidationOutcome>,
+    resource: AsyncResource<CheckboxValidationOutcome>,
 }
 
 impl Task {
@@ -114,13 +139,11 @@ impl Task {
         &self,
         ctx: &mut BuildContext,
         owner: ElementId,
-        group: CheckboxGroupContext,
+        on_deadline: impl Fn() + 'static,
     ) -> anyhow::Result<()> {
         if self.timer.borrow().is_none() {
             let timer = ctx.frame_callback(owner, move || {
-                if let Some(model) = group.model() {
-                    model.field().deadline_reached();
-                }
+                on_deadline();
                 Ok(())
             })?;
             self.timer.replace(Some(timer));
@@ -139,7 +162,7 @@ impl Task {
             .is_some_and(|timer| timer.request_after(duration));
         anyhow::ensure!(
             armed,
-            "CheckboxGroup validation deadline could not be scheduled"
+            "Checkbox field validation deadline could not be scheduled"
         );
         self.deadline.set(Deadline::Waiting);
         Ok(())
@@ -155,10 +178,10 @@ impl Task {
         self.deadline.get() == Deadline::Due
     }
 
-    pub fn start(
+    pub fn start<V: Borrow<T> + 'static, T: ?Sized + 'static>(
         &self,
-        validator: &CheckboxGroupAsyncValidator,
-        selection: Vec<String>,
+        validator: &CheckboxFieldAsyncValidator<T>,
+        selection: V,
         fields: FormFieldValues,
         commit: Commit,
     ) -> anyhow::Result<()> {
@@ -167,8 +190,8 @@ impl Task {
         // its ownership before AsyncResource invokes it so that reentrant cancellation wins.
         self.active.set(Some(commit));
         let result = self.resource.load(&validator.executor, move |cancel| {
-            let result = callback(&selection, &fields, cancel);
-            async move { result.await.map(CheckboxGroupValidationOutcome) }
+            let result = callback(selection.borrow(), &fields, cancel);
+            async move { result.await.map(CheckboxValidationOutcome) }
         });
         if result.is_err() {
             self.cancel();
@@ -176,17 +199,15 @@ impl Task {
         result
     }
 
-    pub fn owns(&self, completion: &CheckboxGroupValidationCompletion) -> bool {
+    pub fn owns(&self, completion: &CheckboxValidationCompletion) -> bool {
         completion.belongs_to(&self.resource)
     }
 
-    pub fn apply(&self, completion: CheckboxGroupValidationCompletion) -> bool {
+    pub fn apply(&self, completion: CheckboxValidationCompletion) -> bool {
         self.resource.apply(completion)
     }
 
-    pub fn take_result(
-        &self,
-    ) -> anyhow::Result<Option<(Commit, Rc<CheckboxGroupValidationOutcome>)>> {
+    pub fn take_result(&self) -> anyhow::Result<Option<(Commit, Rc<CheckboxValidationOutcome>)>> {
         if self.active.get().is_none() {
             return Ok(None);
         }
@@ -199,7 +220,7 @@ impl Task {
         match state {
             ResourceState::Ready(value) => Ok(active.map(|active| (active, value))),
             ResourceState::Failed { error, .. } => Err(anyhow::anyhow!(
-                "CheckboxGroup validation failed: {error:#}"
+                "Checkbox field validation failed: {error:#}"
             )),
             ResourceState::Idle | ResourceState::Loading { .. } => Ok(None),
         }

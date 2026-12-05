@@ -119,10 +119,11 @@ impl Control {
 
     pub(crate) fn with_validation(
         mut self,
-        value: impl Fn() -> Option<(String, Rc<dyn std::any::Any>)> + 'static,
+        value: impl Fn(Option<&str>) -> validation::Value + 'static,
         commit: impl Fn(&BuildContext, &FormFieldValues) -> anyhow::Result<()> + 'static,
+        submission: Option<validation::SubmitValidity>,
     ) -> Self {
-        self.validation = Some(validation::Registration::new(value, commit));
+        self.validation = Some(validation::Registration::new(value, commit, submission));
         self
     }
 
@@ -211,10 +212,18 @@ impl FormContext {
     pub(crate) fn field_error_focus(
         &self,
         ctx: &BuildContext,
-    ) -> anyhow::Result<Option<ElementId>> {
+    ) -> anyhow::Result<Option<(ElementId, bool)>> {
         let model = self.model()?;
         if model.submitted.replace(false) {
-            Ok(model.collect(ctx)?.1.and_then(|invalid| invalid.focus))
+            Ok(model.collect_with(ctx, None)?.1.and_then(|invalid| {
+                // Logical controls inherit the current modality when an error moves focus.
+                invalid.focus.map(|target| {
+                    (
+                        target,
+                        !invalid.logical || ctx.focus_visible_element().is_some(),
+                    )
+                })
+            }))
         } else {
             Ok(None)
         }

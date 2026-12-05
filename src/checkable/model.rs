@@ -40,6 +40,7 @@ pub struct CheckableFormSnapshot {
 #[derive(Clone)]
 pub(crate) enum FormName {
     Author,
+    Field(State<Option<String>>),
     Group {
         owner: ElementId,
         name: State<Option<String>>,
@@ -338,7 +339,7 @@ impl Model {
         let custom_validity = self.0.custom_validity.borrow().clone();
         let mut entries = Vec::new();
         let field_name = match &c.name {
-            FormName::Group { name, .. } => Some(name.get_ref()),
+            FormName::Field(name) | FormName::Group { name, .. } => Some(name.get_ref()),
             _ => None,
         };
         let name = match &c.name {

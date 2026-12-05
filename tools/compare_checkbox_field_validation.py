@@ -9,7 +9,7 @@ from compare_checkbox_paint import delta, samples
 from png_pixels import read_png
 
 
-def measure(directory):
+def measure(directory, controls=4):
     receipt = directory / "browser.json"
     report = json.loads(receipt.read_text(encoding="utf-8"))
     assert report["nativeExecutable"] and report["total"] and not report["mismatches"]
@@ -52,7 +52,7 @@ def measure(directory):
                 ]
                 errors.append(dict(profile=profile, phase=phase, maxDelta=max(region),
                                    meanDelta=round(sum(region) / len(region), 4)))
-    assert len(frames) == 120 and len(crops) == 240
+    assert len(frames) == 120 and len(crops) == 60 * controls
     mismatches = [sample for sample in solid if sample["delta"] > 2]
     report.update(frameHashes=frames, solidSamples=len(solid),
                   maxSolidDelta=max(sample["delta"] for sample in solid),
@@ -73,4 +73,6 @@ def measure(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    raise SystemExit(measure(parser.parse_args().directory))
+    parser.add_argument("--controls", default=4, type=int)
+    args = parser.parse_args()
+    raise SystemExit(measure(args.directory, args.controls))

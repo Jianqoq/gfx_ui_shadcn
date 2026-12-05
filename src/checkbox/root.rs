@@ -1,4 +1,7 @@
-use super::{CheckboxGroupMember, CheckboxRender, CheckboxRenderProps, group::Projection};
+use super::{
+    CheckboxFieldConfiguration, CheckboxGroupMember, CheckboxRender, CheckboxRenderProps,
+    group::Projection, standalone::Slot,
+};
 use crate::{
     checkable::{self, CheckableEvents, CheckableState, FormName},
     data::{Attributes, FieldOpacity, Provider, SourceElement},
@@ -21,6 +24,12 @@ use gfx_ui::{
     var::StateCell,
 };
 
+enum Composition<'a> {
+    Standalone(CheckboxFieldConfiguration<'a>),
+    Group(CheckboxGroupMember<'a>),
+    Plain,
+}
+
 impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
     pub(super) fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
         self.surface
@@ -31,7 +40,11 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             .set_descendant_click_activation(true);
         root.interaction_handle().set_hover_when_disabled(true);
         self.data = Some(Provider::new(ctx, root)?);
-        self.model = Some(checkable::Model::new(ctx, root)?);
+        let model = checkable::Model::new(ctx, root)?;
+        let slot = Slot::new(ctx, root, model.context());
+        slot.attach(ctx)?;
+        self.model = Some(model);
+        self.field_slot = Some(slot);
         self.field_opacity = Some(FieldOpacity::new(ctx, root));
         self.field_item = Some(scoped::Reading::new(ctx, root)?);
         self.inherited_color = Some(ctx.text_color_reader(root.id(), TextColorScope::Ancestors)?);
@@ -43,6 +56,9 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         // Resolve the item's native input disability before sampling the Field's descendants.
         self.field_item.as_ref().unwrap().prepare(ctx)?;
         self.field_opacity.as_ref().unwrap().prepare(ctx)?;
+        if let Some(field) = &self.standalone {
+            field.field.prepare(&**field, ctx)?;
+        }
         self.inherited_color.as_ref().unwrap().prepare(ctx)?;
         if self.native_disabled.get_val() {
             self.hit_target.cursor_icon(CursorIcon::NotAllowed);
@@ -62,7 +78,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         props: CheckboxRenderProps<'_>,
         events: CheckableEvents,
     ) -> Result<()> {
-        self.configure_root(ctx, theme, state, props, events, None)
+        self.configure_root(ctx, theme, state, props, events, Composition::Plain)
     }
 
     pub fn configure_grouped(
@@ -74,7 +90,27 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         member: CheckboxGroupMember<'_>,
         events: CheckableEvents,
     ) -> Result<()> {
-        self.configure_root(ctx, theme, state, props, events, Some(member))
+        self.configure_root(ctx, theme, state, props, events, Composition::Group(member))
+    }
+
+    /// Configure a standalone Base Field for this checkbox. Use Form::bind for form ownership.
+    pub fn configure_validated<'a>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CheckableState,
+        props: CheckboxRenderProps<'_>,
+        field: impl Into<CheckboxFieldConfiguration<'a>>,
+        events: CheckableEvents,
+    ) -> Result<()> {
+        self.configure_root(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            Composition::Standalone(field.into()),
+        )
     }
 
     fn configure_root(
@@ -84,7 +120,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         state: &CheckableState,
         props: CheckboxRenderProps<'_>,
         events: CheckableEvents,
-        member: Option<CheckboxGroupMember<'_>>,
+        composition: Composition<'_>,
     ) -> Result<()> {
         let data = self.data.as_ref().unwrap();
         let model = self.model.as_ref().unwrap();
@@ -98,7 +134,14 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         if let Some(button) = button {
             button.validate(ctx)?;
         }
-        let group = member.map(|member| member.resolve(ctx)).transpose()?;
+        let slot = self.field_slot.as_ref().unwrap();
+        let (group, standalone) = match composition {
+            Composition::Group(member) => (Some(member.resolve(ctx)?), None),
+            Composition::Standalone(config) => {
+                (None, Some((slot.candidate(ctx, &config)?, config)))
+            }
+            Composition::Plain => (None, None),
+        };
         let item = self.field_item.as_ref().unwrap().read_source(ctx)?;
         self.bindings.clear();
         let mut state = state.clone();
@@ -114,7 +157,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             .clone();
         let mixed = props.checkbox.indeterminate.cloned().unwrap_or_default();
         let parent = group.as_ref().is_some_and(|(_, parent)| *parent);
-        let (state, display_checked, mixed, events) = if let Some((group, parent)) = &group {
+        let (mut state, display_checked, mixed, events) = if let Some((group, parent)) = &group {
             let projected = Projection::new(
                 group,
                 *parent,
@@ -134,13 +177,50 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             let checked = state.checked.clone();
             (state, checked, mixed, events)
         };
+        self.standalone = if let Some((field, config)) = standalone {
+            let field_disabled = model
+                .fieldset()
+                .bind_disabled(&self.bindings, &config.options.state.disabled);
+            let disabled = state.disabled.clone();
+            let inherited = field_disabled.clone();
+            state.disabled = self
+                .bindings
+                .cell([disabled.dependency(), inherited.dependency()], move || {
+                    disabled.get_val() || inherited.get_val()
+                })
+                .as_state()
+                .clone();
+            let authored = state.invalid.clone();
+            let invalid = field.field.invalid().clone();
+            let disabled = state.disabled.clone();
+            state.invalid = self
+                .bindings
+                .cell(
+                    [
+                        authored.dependency(),
+                        invalid.dependency(),
+                        disabled.dependency(),
+                    ],
+                    move || authored.get_val() || invalid.get_val() && !disabled.get_val(),
+                )
+                .as_state()
+                .clone();
+            field.configure(config, &display_checked, field_disabled, &state.disabled);
+            slot.install(&field);
+            Some(field)
+        } else {
+            slot.clear();
+            None
+        };
         let name = match &group {
             Some((group, parent)) => FormName::Group {
                 owner: group.owner(),
                 name: group.field_name().clone(),
                 parent: *parent,
             },
-            None => FormName::Author,
+            None => self.standalone.as_ref().map_or(FormName::Author, |field| {
+                FormName::Field(field.name().clone())
+            }),
         };
         model.configure_with_form_name(ctx, &state, mixed.clone(), events, name)?;
         let state = CheckableState {
@@ -265,6 +345,24 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 }
                 Ok(())
             });
+        } else if let Some(field) = &self.standalone {
+            let focus = std::rc::Rc::downgrade(field);
+            let blur = focus.clone();
+            let disabled = state.disabled.clone();
+            root.on_focused(&mut writer, move |_| {
+                if let Some(field) = focus.upgrade()
+                    && !disabled.get_val()
+                {
+                    field.field.focus(&*field, owner);
+                }
+                Ok(())
+            });
+            root.on_blurred(&mut writer, move |event| {
+                if let Some(field) = blur.upgrade() {
+                    field.field.blur(&*field, &event.build_context()?, owner)?;
+                }
+                Ok(())
+            });
         }
         drop(writer);
         if let Some((group, _)) = &group
@@ -275,6 +373,18 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 context
                     .model()
                     .and_then(|group| group.field().description())
+                    .into_iter()
+                    .collect()
+            }));
+            let semantics = root.semantics_handle();
+            self.bindings
+                .on_retire(move || semantics.clear_described_by());
+        } else if let Some(field) = &self.standalone {
+            let field = std::rc::Rc::downgrade(field);
+            root.semantic_described_by(SemanticTargets::computed(move || {
+                field
+                    .upgrade()
+                    .and_then(|field| field.field.description())
                     .into_iter()
                     .collect()
             }));
@@ -328,6 +438,10 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         let authored = props.attributes.cloned().unwrap_or_default();
         let state = state.clone();
         let mixed = mixed.clone();
+        let field = self
+            .standalone
+            .as_ref()
+            .map(|field| field.field.status.clone());
         let values = self.bindings.value(
             [
                 authored.dependency(),
@@ -337,7 +451,9 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 state.read_only.dependency(),
                 state.required.dependency(),
                 state.invalid.dependency(),
-            ],
+            ]
+            .into_iter()
+            .chain(field.as_ref().map(StateCell::dependency)),
             move || {
                 let selection = if mixed.get_val() {
                     "indeterminate"
@@ -360,6 +476,21 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 ] {
                     if value.get_val() {
                         data = data.with(name, "");
+                    }
+                }
+                if let Some(field) = &field {
+                    let field = field.get_val();
+                    for (attribute, shown) in [
+                        ("valid", field.valid == Some(true)),
+                        ("invalid", field.valid == Some(false)),
+                        ("touched", field.touched),
+                        ("dirty", field.dirty),
+                        ("filled", field.filled),
+                        ("focused", field.focused),
+                    ] {
+                        if shown {
+                            data = data.with(attribute, "");
+                        }
                     }
                 }
                 data.overlay(&authored.get_ref());
