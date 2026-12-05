@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from native_capture import ARTIFACTS, ROOT, binary_hash
 from png_pixels import read_png
+from switch_paint import require_matching_switch_paint
 
 STYLES = ("nova", "vega")
 MODES = ("light", "dark")
@@ -68,11 +69,10 @@ def compare(directory):
                         for j in range(round(y - 4), round(y + height + 4))
                     ]
                     mean, peak = sum(deltas) / len(deltas), max(deltas)
-                    # A programmatically focused disabled Switch blends its exterior
-                    # ring separately from its faded track on native. Its antialiased
-                    # join differs slightly from the browser's single opacity group.
-                    mean_limit = 1.35 if phase == "disabled-custom" and id == "custom" else 1.25
-                    assert mean <= mean_limit and peak <= 32, (identity, id, mean, peak)
+                    require_matching_switch_paint(
+                        mean, peak, source_pixels, native_pixels, expected_control["box"],
+                        (identity, id), focused=expected["focus"] == id and expected["focusVisible"],
+                    )
                     peak_mean, maximum = max(peak_mean, mean), max(maximum, peak)
                     pixels += len(deltas)
             states += 1
@@ -108,7 +108,7 @@ def run(executable, directory):
     report["nativeSources"] = {
         name: sha256((ROOT / name).read_bytes()).hexdigest()
         for name in ("Cargo.lock", "src/checkable.rs", "src/checkable/model.rs", "src/switch.rs",
-                     "src/switch/tests.rs", "src/switch/attributes.rs", "examples/switch_render_root.rs", "tools/capture_switch_render_root.py")
+                     "src/switch/tests.rs", "src/switch/attributes.rs", "examples/switch_render_root.rs", "tools/capture_switch_render_root.py", "tools/switch_paint.py")
     }
     (directory / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Switch authored root comparison passed in {directory}")

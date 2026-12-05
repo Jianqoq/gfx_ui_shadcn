@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from native_capture import ARTIFACTS, ROOT, binary_hash
 from png_pixels import read_png
+from switch_paint import require_matching_switch_paint
 
 STYLES = ("nova", "vega")
 MODES = ("light", "dark")
@@ -22,7 +23,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def compare_paint(directory, stem):
+def compare_paint(directory, stem, focused_phases):
     reports = []
     for phase in FRAMES:
         name = f"{stem}-{phase}.png"
@@ -36,7 +37,10 @@ def compare_paint(directory, stem):
                 for i in range(x - 4, x + width + 4)
             ]
             mean, peak = sum(deltas) / len(deltas), max(deltas)
-            assert mean <= 1.25 and peak <= 32, (name, (x, y), mean, peak)
+            require_matching_switch_paint(
+                mean, peak, browser, native, (x, y, width, height),
+                (name, x, y), focused=phase in focused_phases and (x, y) == BOXES[0][:2],
+            )
             reports.append((len(deltas), mean, peak))
     return reports
 
@@ -73,7 +77,8 @@ def compare(directory):
             expected = {key: value for key, value in expected.items() if key != "focusVisible"}
             assert actual == expected, (style, mode, expected, actual)
             checked_states += 1
-        pixels.extend(compare_paint(directory, f"{style}-{mode}"))
+        focused = {state["phase"] for state in browser["states"] if state["focusVisible"]}
+        pixels.extend(compare_paint(directory, f"{style}-{mode}", focused))
     return {
         "upstream": reference["commit"], "browser": reference["browser"],
         "browserSources": reference["sources"], "scenes": len(scenes), "states": checked_states,
@@ -113,7 +118,7 @@ def run(executable, directory):
         name: sha256((ROOT / name).read_bytes()).hexdigest()
         for name in ("Cargo.lock", "src/switch.rs", "src/checkable.rs", "src/checkable/model.rs",
                      "src/motion.rs", "examples/switch_surface.rs", "tests/switch_surface.rs",
-                     "tools/capture_switch_surface.py")
+                     "tools/capture_switch_surface.py", "tools/switch_paint.py")
     }
     (directory / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Switch comparison passed in {directory}")

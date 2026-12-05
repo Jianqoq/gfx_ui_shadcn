@@ -70,19 +70,14 @@ pub struct SwitchRenderProps<'a> {
 }
 
 /// The authored widget owns the semantics, interaction and layout of the Switch.
-#[component(hierarchy:root {surface {thumb} ring hit_target},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {thumb} hit_target},initialize:initialize,prepare:prepare)]
 pub struct SwitchRender<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
-    // Keep the focus ring at root level so its overflow remains visible at partial opacity.
     #[child]
-    #[opacity]
     pub surface: Rect,
     #[child]
     pub thumb: Rect,
-    #[child]
-    #[overlay]
-    ring: Rect,
     #[child]
     hit_target: HitArea,
     #[default(Bindings::default())]
@@ -148,15 +143,8 @@ impl HitArea {
     }
 }
 
-fn colors(
-    t: Tokens,
-    interaction: Interaction,
-    checked: bool,
-    invalid: bool,
-    disabled: bool,
-) -> ControlColors {
+fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> ControlColors {
     let dark = t.mode == Mode::Dark;
-    let opacity = if disabled { 0.5 } else { 1.0 };
     ControlColors {
         background: if checked {
             t.primary
@@ -178,9 +166,9 @@ fn colors(
             Color::TRANSPARENT
         },
         ring: if invalid {
-            alpha(t.destructive, (if dark { 0.4 } else { 0.2 }) * opacity)
+            alpha(t.destructive, if dark { 0.4 } else { 0.2 })
         } else if interaction.focused && !interaction.disabled {
-            alpha(t.ring, 0.5 * opacity)
+            alpha(t.ring, 0.5)
         } else {
             Color::TRANSPARENT
         },
@@ -210,8 +198,10 @@ impl Switch {
 
 impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.surface.set_pointer_events(PointerEvents::None);
-        self.ring.set_pointer_events(PointerEvents::None);
+        // Render the track and its exterior shadow as root decoration below caller content.
+        self.surface
+            .paint_layer(-1)
+            .set_pointer_events(PointerEvents::None);
         // The artwork occupies the border box. The authored ::after starts at the inside
         // of that one-pixel border and extends 12/8px without enlarging the semantic root.
         self.hit_target
@@ -354,14 +344,12 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         let interaction = self.control.state.clone();
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
-        let authored_disabled = state.disabled.clone();
         let palette = self.bindings.cell(
             [
                 tokens.dependency(),
                 interaction.dependency(),
                 checked.dependency(),
                 invalid.dependency(),
-                authored_disabled.dependency(),
             ],
             move || {
                 colors(
@@ -369,7 +357,6 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
                     interaction.get_val(),
                     checked.get_val(),
                     invalid.get_val(),
-                    authored_disabled.get_val(),
                 )
             },
         );
@@ -385,9 +372,20 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             self.bindings
                 .value([p.dependency()], move || Brush::Solid(pick(p.get_val())))
         };
+        let ring_width = self.bindings.cell([track.dependency()], {
+            let track = track.clone();
+            move || {
+                if track.get_val().ring.a == 0 {
+                    0.0
+                } else {
+                    3.0
+                }
+            }
+        });
         self.surface
             .color(paint(|p| p.background))
-            .border_color(paint(|p| p.border));
+            .border_color(paint(|p| p.border))
+            .ring(&ring_width, paint(|p| p.ring));
         self.thumb
             .width(px(thumb))
             .height(px(thumb))
@@ -423,27 +421,20 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
                     0.0,
                 ))
             }));
-        self.ring
-            .color(Color::TRANSPARENT)
-            .position(absolute())
-            .inset_left(px(-3.0))
-            .inset_right(px(-3.0))
-            .inset_top(px(-3.0))
-            .inset_bottom(px(-3.0))
-            .border_widths(BorderWidths::all(3.0))
-            .border_radius(BorderRadius::all(height / 2.0 + 3.0))
-            .border_color(paint(|p| p.ring));
         let disabled = state.disabled.clone();
         let opacity = self.bindings.cell([disabled.dependency()], move || {
             if disabled.get_val() { 0.5 } else { 1.0 }
         });
-        self.surface.opacity(&motion::bind(
+        let presented_opacity = motion::bind(
             ctx,
             self.id(),
             &self.bindings,
             opacity.as_state(),
             &theme.motion,
-        ));
+        );
+        // CSS fades the root as one paint group, including the track, exterior ring and
+        // caller-owned content. Keep the original transition as the group's scalar source.
+        self.root.bind_subtree_opacity(Some(&presented_opacity))?;
         Ok(())
     }
 }

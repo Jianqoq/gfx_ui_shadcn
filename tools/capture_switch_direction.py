@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from native_capture import ARTIFACTS, ROOT, binary_hash
 from png_pixels import read_png
+from switch_paint import require_matching_switch_paint
 
 STYLES = ("nova", "vega")
 MODES = ("light", "dark")
@@ -67,7 +68,10 @@ def compare(directory):
                     for x in range(left, right) for y in range(top, bottom)
                 ]
                 mean, maximum = sum(deltas) / len(deltas), max(deltas)
-                assert mean <= 1.25 and maximum <= 32, (identity, part, mean, maximum)
+                require_matching_switch_paint(
+                    mean, maximum, source, native_pixels, reference["trackBox"],
+                    (identity, part), focused=expected["focus"] == part and expected["focusVisible"],
+                )
                 peak_mean, peak = max(peak_mean, mean), max(peak, maximum)
                 pixels += len(deltas)
             cases += 1
@@ -106,7 +110,7 @@ def run(executable, directory):
         name: sha256((ROOT / name).read_bytes()).hexdigest()
         for name in ("Cargo.lock", "src/switch.rs", "src/layout_direction.rs", "src/scoped.rs",
                      "examples/switch_direction.rs", "tests/switch_direction.rs",
-                     "tools/capture_switch_direction.py")
+                     "tools/capture_switch_direction.py", "tools/switch_paint.py")
     }
     (directory / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Switch direction comparison passed in {directory}")

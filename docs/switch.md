@@ -94,11 +94,10 @@ hit order, so a higher painted child can receive the pointer and bubble its
 click to the root. Live recipe data attributes are available to structural
 selectors and can be overridden through `SwitchRenderProps.attributes`.
 
-A disabled nonnative root displays its focus ring when focused by code.
-The ring stays outside the fading track layer to keep its overflow visible.
-Native applies the same disabled alpha to the ring separately. Its
-antialiased join therefore differs slightly from the browser's whole-root
-opacity, which the comparison measures separately.
+A disabled nonnative root can retain focus and its focus ring. The Switch's
+opacity transition now fades the whole retained root as one paint group.
+The group includes the track, thumb, exterior ring, and caller-owned
+children that paint outside the layout box.
 
 The [authored root comparison](screenshots/switch-render-root/summary.json)
 checks both root policies in Chrome and DX12 for Nova and Vega in both modes.
@@ -139,8 +138,46 @@ owner leaves a previously committed anchor intact.
 - [Nova light browser](screenshots/switch-authored-defaults/browser-nova-light-anchor-enter.png) · [Nova light native](screenshots/switch-authored-defaults/native-nova-light-anchor-enter.png)
 - [Vega dark browser](screenshots/switch-authored-defaults/browser-vega-dark-readonly-submit.png) · [Vega dark native](screenshots/switch-authored-defaults/native-vega-dark-readonly-submit.png)
 
-Switch remains in progress. Root-wide opacity on caller-supplied paint and
-the remaining native-label composition cases still need parity validation.
+## Whole-root opacity and native labels
+
+The former Switch faded its track separately and emulated the ring opacity
+by reducing the ring color's alpha. Authored overflow stayed opaque and
+the antialiased track/ring overlap blended twice. Bind the existing native
+Motion output to the real widget's `bind_subtree_opacity` scope. The one
+composite includes authored native children, the track and the exterior
+ring. The exterior ring now uses the track's native outside-only paint,
+sharing its rounded geometry and retained paint bounds. The surface paints
+below ordinary authored foreground content.
+The group stays inside explicit ancestor clips, preserves the layout and hit
+bounds, and leaves siblings and portals in their own paint scopes. Re-enabling
+the root retires the retained layer when the opacity reaches one.
+
+The [opacity and label comparison](screenshots/switch-opacity/summary.json)
+exercises both themes in Nova and Vega. It samples two opaque authored
+children that overlap outside the Switch box. The authored-root comparison
+checks the four solid sides of each focus ring within one RGB step. Rounded
+edge pixels can differ by up to 33 steps from Chromium's coverage. The original native frame
+leaves them undimmed. The new frame applies half opacity to the final
+overlap, and a separate sibling remains fully opaque. Twenty frame pairs
+capture the unfocused, focused, disabled, and re-enabled cases.
+
+The same matrix exercises an adjacent label for a native button root and a
+label wrapping the actual authored button. It compares checked state, disabled
+state, and the label target. Browser role queries check both names. Native
+snapshots verify labelled-by relations to the real Label nodes. Direct
+activation of the wrapped Switch changes the value once, and disabled labels
+leave their switches unchanged.
+
+- [Nova light browser](screenshots/switch-opacity/browser-nova-light-disabled.png) · [Nova light native](screenshots/switch-opacity/native-nova-light-disabled.png)
+- [Vega dark browser](screenshots/switch-opacity/browser-vega-dark-disabled.png) · [Vega dark native](screenshots/switch-opacity/native-vega-dark-disabled.png)
+
+Switch still requires complete source and accessibility acceptance, including
+native platform-computed accessible names. The registry retains in-progress status.
+
+```powershell
+cargo build --release --locked --features dx12 --example switch_opacity
+python tools/capture_switch_opacity.py --exe target/release/examples/switch_opacity.exe
+```
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_authored_defaults

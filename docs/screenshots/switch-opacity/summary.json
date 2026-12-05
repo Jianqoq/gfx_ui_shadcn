@@ -1,0 +1,38 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browserSources": {
+    "reference/switch-opacity.html": "a27ae5aa1b69961dc79940d05b5355390f2b003db4f8fb3e5b91e8fb59d821af",
+    "reference/switch-opacity.tsx": "922e495c60b7ac6e223027bd78c79390b034fa5ca2efe56921718044f756f36e",
+    "reference/capture-switch-opacity.mjs": "ea840d859358a1dc4c4a5d3c6b4fd5518b3b55552c850cec19831f1c63dfcb9b",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704"
+  },
+  "scenes": 4,
+  "states": 36,
+  "framePairs": 20,
+  "maxGeometryDelta": 0.0,
+  "pixelSamples": 37800,
+  "maxRegionMeanRgbDelta": 0.3671957671957672,
+  "maxRgbDelta": 13,
+  "maxAuthoredSampleRgbDelta": 1,
+  "nativeBinarySha256": "a193df181f5cee48f07ceb83905d881e7e8c1998d3a1670303ce5f4493619c37",
+  "nativeSources": {
+    "Cargo.lock": "8e415050c71d3644d8a5b028fb3ddbd12505728bd10d4cc40af13e8b59fdfe5f",
+    "src/switch.rs": "f7ef45ee27c3f34960e132e532147a65d1c6a057a32a695a330f269ac7739482",
+    "src/motion.rs": "c7f53f36545036e9b2b9efdb545f383327c01ae70e66e7593be461ae3ab01ce1",
+    "examples/switch_opacity.rs": "545982de8118e9e7690728729c38c6e2c29048d0f0bf2dd9f01cfd60f036b99e",
+    "tools/capture_switch_opacity.py": "5455d696e2cf19719923653abb0393a03ae5f36ddeb05023d6a40b0a2eb95f7f"
+  },
+  "frameSha256": {
+    "browser-nova-light-disabled.png": "67f2857e8a94cd236ca7f0f2dd3d4dc4dc754675cf1934a3ce14213458c75e14",
+    "native-nova-light-disabled.png": "ce1f6fd90304e498df1875173bfd302efc7eb73d0edc388823f25823260b76bc",
+    "browser-vega-dark-disabled.png": "f7d68a81bf219f76ab95f82245db3c9510c5471a03568b7e697d89d4d20b5d0b",
+    "native-vega-dark-disabled.png": "aa744dc3a5ec7e68de20953268aa212dc8d979808b798c0d88cd6d9f39a536f0"
+  }
+}
