@@ -1,5 +1,5 @@
 //! Direct authored children on the Button's painted flex surface.
-use super::{Appearance, ButtonEvents, ButtonProps, ButtonStyle, skin};
+use super::{Appearance, ButtonEvents, ButtonProps, ButtonSize, ButtonStyle, ButtonVariant, skin};
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
     data,
@@ -12,9 +12,10 @@ use gfx_ui::{
     build::{BuildContext, Opacitable, Widget},
     elements::{DynChildren, Rect, SvgDescendantDefaults, SvgDescendantStyle},
     ids::ElementId,
-    interaction::PointerEvents,
+    interaction::{PointerEvents, component_event::Activated},
     layout::StyleExt,
     macros::component,
+    scene::event_ctx::EventCtx,
     text::{TextStyle, TextStyleReading, TextStyleScope, TextUnderlinePaint, TextWeight, TextWrap},
     var::StateCell,
 };
@@ -33,6 +34,17 @@ impl ButtonContentSurface for Rect {
     fn button_surface_mut(&mut self) -> &mut Rect {
         self
     }
+}
+
+/// Appearance and destination of a native link styled by the buttonVariants recipe.
+#[derive(Clone, Copy, Default)]
+pub struct ButtonLinkProps<'a> {
+    pub href: &'a str,
+    pub label: &'a str,
+    pub accessible_name: Option<&'a str>,
+    pub variant: ButtonVariant,
+    pub variant_source: Option<&'a StateCell<ButtonVariant>>,
+    pub size: ButtonSize,
 }
 
 /// A Button whose painted surface contains caller-authored native children.
@@ -85,7 +97,13 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         props: ButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(ctx, theme, props, events, Appearance::Recipe)
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            skin::Action::Button(events),
+            Appearance::Recipe,
+        )
     }
 
     pub fn configure_with_style(
@@ -100,8 +118,38 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
             ctx,
             theme,
             props,
-            events,
+            skin::Action::Button(events),
             Appearance::Custom(Rc::new(style)),
+        )
+    }
+
+    /// Style a real native link with the buttonVariants recipe. The navigation
+    /// callback receives the authored destination on Enter and completed clicks.
+    pub fn configure_link(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonLinkProps<'_>,
+        navigate: impl Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()> + 'static,
+    ) -> gfx_ui::errors::Result<()> {
+        let destination = props.href.to_owned();
+        self.configure_appearance(
+            ctx,
+            theme,
+            ButtonProps {
+                label: props.label,
+                accessible_name: props.accessible_name,
+                variant: props.variant,
+                variant_source: props.variant_source,
+                size: props.size,
+                native_button: false,
+                ..Default::default()
+            },
+            skin::Action::Link {
+                href: props.href,
+                events: ButtonEvents::new(move |event| navigate(&destination, event)),
+            },
+            Appearance::Recipe,
         )
     }
 
@@ -110,12 +158,16 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         ctx: &mut BuildContext,
         theme: &Theme,
         props: ButtonProps<'_>,
-        events: ButtonEvents,
+        action: skin::Action<'_>,
         appearance: Appearance,
     ) -> gfx_ui::errors::Result<()> {
         if props.leading_icon.is_some() || props.trailing_icon.is_some() {
             return Err(anyhow::anyhow!("ButtonContent takes icons as native children").into());
         }
+        let group = match &action {
+            skin::Action::Button(_) => self.group.as_ref(),
+            skin::Action::Link { .. } => None,
+        };
         let skin = self.skin.as_mut().unwrap();
         let authored = self.authored.as_mut().unwrap();
         let applied = skin.configure(
@@ -129,10 +181,10 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
             skin::Setup {
                 props,
                 appearance,
-                group: self.group.as_ref(),
+                group,
                 authored: Some(authored.icons.facts()),
             },
-            events,
+            action,
         )?;
         self.root
             .interaction_handle()

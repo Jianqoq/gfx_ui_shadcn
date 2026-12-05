@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import { Button } from "./generated/components/button"
+import { Button, buttonVariants } from "./generated/components/button"
 import { THEMES } from "../upstream/themes"
 import "./generated/reference.css"
 
@@ -23,6 +23,7 @@ function Scene() {
   const [count, setCount] = useState(0)
   const [childClicks, setChildClicks] = useState(0)
   const [stopClick, setStopClick] = useState(false)
+  const [linkClicks, setLinkClicks] = useState(0)
   const label = <span data-testid="label">New message</span>
   const clickableLabel = <span data-testid="label" onClick={event => {
     setChildClicks(count => count + 1)
@@ -51,6 +52,11 @@ function Scene() {
       } : {})}>
       {body}
     </Button>)}
+    <a data-testid="link" href="#destination" className={buttonVariants({ variant: "outline" })}
+      onClick={() => setLinkClicks(count => count + 1)}>
+      {label}
+    </a>
+    <output hidden data-testid="link-clicks">{linkClicks}</output>
     <button hidden data-testid="start" onClick={() => flushSync(() => setEdge("inline-start"))}>Start</button>
     <button hidden data-testid="end" onClick={() => flushSync(() => setEdge("inline-end"))}>End</button>
     <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(true))}>Disable</button>

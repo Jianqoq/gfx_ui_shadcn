@@ -180,6 +180,55 @@ root preserves the held paint and blocks activation. The four DX12 scenes
 compare the one-pixel offset, outside release, focus transfer, and stopped
 child clicks against Chromium. They also exercise native capture cancellation.
 
+## Styling a native link
+
+The official buttonVariants helper applies the Button recipe to an anchor. Using
+Button itself would give that same element the button role and Space behavior.
+`ButtonContent::configure_link` applies the size, variant, focus ring and pointer
+feedback to caller-authored children while preserving the native Link role.
+
+```rust
+use gfx_ui_shadcn::button::{ButtonLinkProps, ButtonVariant};
+
+action.configure_link(
+    ctx,
+    &theme,
+    ButtonLinkProps {
+        label: "New message",
+        href: "#destination",
+        variant: ButtonVariant::Outline,
+        ..Default::default()
+    },
+    move |destination, _| navigate(destination),
+)?;
+```
+
+The application owns navigation. The callback receives the destination on Enter
+or completed clicks. Space does not invoke it. An empty href remains a valid
+destination, and reconfiguring the same owner as a Button clears the semantic
+URL. Reconfiguration validates the accessible name before retiring the previous
+link. Link roots publish their source anchor identity without the data-slot
+declaration added by Button. Input Group add-ons use that source tag for their
+direct-child selector, so an anchor does not receive a button's negative margin.
+
+The Chromium reference applies the pinned buttonVariants helper to a literal
+anchor. The DX12 example checks its layout, Tab order, link role, URL, Enter,
+Space, pointer translation and callback dispatch in both styles and modes. The
+link preserves the held pointer offset when focus moves to another control.
+Pixel checks also cover the raw light Outline recipe. It keeps the transparent
+border class that Button drops during class merging. In both Button and the
+link recipe, dark Outline keeps its input-colored border during keyboard focus
+and still paints the focus ring. The invalid border takes precedence.
+
+The border-color oracle isolates the stroke from the shadow. The fixture also
+records the Chromium painted border and checks a pixel outside it for the outer
+shadow. In Vega light, Chromium's shadow reaches through the transparent border
+while gfx_ui cuts its Gaussian shadow off at the border box. The center of the
+top edge at 1× measures RGB 251 in Chromium and RGB 255 in gfx_ui. This renderer
+difference remains open.
+
+[Official Button as Link](https://ui.shadcn.com/docs/components/base/button#as-link)
+
 ## Button styles in popup triggers
 
 `DialogTrigger<Button, P>::configure_with_style` and

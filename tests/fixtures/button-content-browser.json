@@ -5,9 +5,9 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/capture-button-content.mjs": "f88f1b6bf89c9356c2af5c1dfa51836ec29620908d0a128fa3e09a171afe79b9",
+    "reference/capture-button-content.mjs": "659b57b607cff70bf5cc7cec36b9fbd6ccabb7f64af82faad697478ab32a343d",
     "reference/button-content.html": "15a738c40fb4bc3f0ca98540bffbe6ad7dc8b7e11192e3cfeddc5a59c069c2fa",
-    "reference/button-content.tsx": "551b128a38359d3de2ad899ea61d13100019f0be81a0e70ded5640cbf4a88f45"
+    "reference/button-content.tsx": "3301fe506c3ac15b89a303bae81aed3f079626e712dd013a8916fa532c506414"
   },
   "reports": [
     {
@@ -335,6 +335,34 @@
           "iconPointerEvents": null,
           "iconFill": null,
           "tag": "SPAN"
+        },
+        "link": {
+          "root": [
+            24,
+            402,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            408,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "A"
         }
       },
       "live": [
@@ -434,6 +462,152 @@
       "stopped": {
         "child": 1,
         "parent": 0
+      },
+      "link": {
+        "tab": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "enterDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "enterUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "pointerDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 1,
+          "translate": "0px 1px"
+        },
+        "pointerUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "blur": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "outside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "releasedOutside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "idleBorder": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "focusedBorder": [
+          161,
+          161,
+          161,
+          255
+        ],
+        "idlePaintedBorder": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "idleOuterShadow": [
+          255,
+          255,
+          255,
+          255
+        ]
       },
       "keys": {
         "click": 1,
@@ -769,6 +943,34 @@
           "iconPointerEvents": null,
           "iconFill": null,
           "tag": "SPAN"
+        },
+        "link": {
+          "root": [
+            24,
+            402,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            408,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "A"
         }
       },
       "live": [
@@ -868,6 +1070,152 @@
       "stopped": {
         "child": 1,
         "parent": 0
+      },
+      "link": {
+        "tab": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "enterDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "enterUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "pointerDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 1,
+          "translate": "0px 1px"
+        },
+        "pointerUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "blur": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "outside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "releasedOutside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "idleBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "focusedBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "idlePaintedBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "idleOuterShadow": [
+          10,
+          10,
+          10,
+          255
+        ]
       },
       "keys": {
         "click": 1,
@@ -1203,6 +1551,34 @@
           "iconPointerEvents": null,
           "iconFill": null,
           "tag": "SPAN"
+        },
+        "link": {
+          "root": [
+            24,
+            438,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            446,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "A"
         }
       },
       "live": [
@@ -1302,6 +1678,152 @@
       "stopped": {
         "child": 1,
         "parent": 0
+      },
+      "link": {
+        "tab": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "enterDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "enterUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "pointerDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 1,
+          "translate": "0px 1px"
+        },
+        "pointerUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "blur": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "outside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "releasedOutside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "idleBorder": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "focusedBorder": [
+          161,
+          161,
+          161,
+          255
+        ],
+        "idlePaintedBorder": [
+          251,
+          251,
+          251,
+          255
+        ],
+        "idleOuterShadow": [
+          254,
+          254,
+          254,
+          255
+        ]
       },
       "keys": {
         "click": 1,
@@ -1637,6 +2159,34 @@
           "iconPointerEvents": null,
           "iconFill": null,
           "tag": "SPAN"
+        },
+        "link": {
+          "root": [
+            24,
+            438,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            446,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "A"
         }
       },
       "live": [
@@ -1736,6 +2286,152 @@
       "stopped": {
         "child": 1,
         "parent": 0
+      },
+      "link": {
+        "tab": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "spaceUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 0,
+          "translate": "none"
+        },
+        "enterDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "enterUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 1,
+          "translate": "none"
+        },
+        "pointerDown": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "",
+          "clicks": 1,
+          "translate": "0px 1px"
+        },
+        "pointerUp": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": true,
+          "focused": true,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "blur": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "outside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "0px 1px"
+        },
+        "releasedOutside": {
+          "role": null,
+          "href": "#destination",
+          "slot": null,
+          "tabIndex": 0,
+          "focusVisible": false,
+          "focused": false,
+          "cursor": "pointer",
+          "hash": "#destination",
+          "clicks": 2,
+          "translate": "none"
+        },
+        "idleBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "focusedBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "idlePaintedBorder": [
+          47,
+          47,
+          47,
+          255
+        ],
+        "idleOuterShadow": [
+          10,
+          10,
+          10,
+          255
+        ]
       },
       "keys": {
         "click": 1,

@@ -1,6 +1,8 @@
 //! Browser comparison for direct native Button content and retained dynamic markers.
 use gfx_ui_shadcn::{
-    button::{ButtonContent, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    button::{
+        ButtonContent, ButtonEvents, ButtonLinkProps, ButtonProps, ButtonSize, ButtonVariant,
+    },
     data::{Attributes, DataAttributes},
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -24,8 +26,8 @@ use serde_json::Value;
 use std::time::Duration;
 
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1H15V15H1Z"/></svg>"#;
-const CASES: [&str; 9] = [
-    "plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom",
+const CASES: [&str; 10] = [
+    "plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom", "link",
 ];
 
 fn parameters() -> (String, String) {
@@ -92,6 +94,7 @@ struct StateSources {
     markers: State<Attributes>,
     disabled: StateCell<bool>,
     count: StateCell<u32>,
+    link_clicks: StateCell<u32>,
     child_clicks: StateCell<u32>,
     stop_click: StateCell<bool>,
 }
@@ -103,6 +106,28 @@ fn configure_button(
     name: &'static str,
     sources: &StateSources,
 ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+    button.automation_id(name);
+    if name == "link" {
+        let link_clicks = sources.link_clicks.clone();
+        button.configure_link(
+            ctx,
+            theme,
+            ButtonLinkProps {
+                href: "#destination",
+                label: "New message",
+                variant: ButtonVariant::Outline,
+                ..Default::default()
+            },
+            move |href, _| {
+                assert_eq!(href, "#destination");
+                link_clicks.set(link_clicks.get_val() + 1);
+                Ok(())
+            },
+        )?;
+        button.root.semantic_value(&sources.link_clicks);
+        authored_label(&button.content.handle(), name, sources)?;
+        return Ok(());
+    }
     let custom_root = name == "custom";
     let count = sources.count.clone();
     button.configure(
@@ -127,7 +152,6 @@ fn configure_button(
             Ok(())
         }),
     )?;
-    button.automation_id(name);
     let host = button.content.handle();
     match name {
         "plain" | "custom" => authored_label(&host, name, sources)?,
@@ -191,6 +215,7 @@ impl WidgetInit for Scene {
             markers: State::new(Attributes::default()),
             disabled: StateCell::new(false),
             count: StateCell::new(0),
+            link_clicks: StateCell::new(0),
             child_clicks: StateCell::new(0),
             stop_click: StateCell::new(false),
         };
@@ -247,8 +272,13 @@ impl WidgetInit for Scene {
 
 fn compare(snapshot: &AutomationSnapshot, id: &str, expected: &Value) {
     let root = snapshot.unique_node_by_automation_id(id).unwrap();
-    assert_eq!(root.role, SemanticRole::Button, "{id}");
-    assert_eq!(root.name.as_deref(), Some(id));
+    if id == "link" {
+        assert_eq!(root.role, SemanticRole::Link, "buttonVariants anchor role");
+        assert_eq!(root.name.as_deref(), Some("New message"));
+    } else {
+        assert_eq!(root.role, SemanticRole::Button, "{id}");
+        assert_eq!(root.name.as_deref(), Some(id));
+    }
     for (native_id, part) in [
         (id.to_owned(), "root"),
         (format!("{id}-label"), "label"),
@@ -336,6 +366,120 @@ async fn verify_pointer(ui: &UiAutomation, reference: &Value, name: &str) -> any
     check(&snapshot(ui).await?, "pressed");
     ui.reset_input().await?;
     check(&snapshot(ui).await?, "released");
+    Ok(())
+}
+
+async fn assert_border_pixel(
+    ui: &UiAutomation,
+    point: (u32, u32, u32, u32),
+    expected: &Value,
+    phase: &str,
+) -> anyhow::Result<()> {
+    let actual = ui.screenshot_logical(point).await?.rgba8().to_vec();
+    let expected: Vec<_> = expected
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|channel| channel.as_u64().unwrap() as u8)
+        .collect();
+    assert!(
+        actual
+            .iter()
+            .zip(&expected)
+            .all(|(a, b)| a.abs_diff(*b) <= 3),
+        "link {phase} border pixel: native {actual:?}, Chromium {expected:?}"
+    );
+    Ok(())
+}
+
+async fn verify_link(ui: &UiAutomation, reference: &Value) -> anyhow::Result<()> {
+    let initial = snapshot(ui).await?;
+    let initial_label = initial
+        .unique_node_by_automation_id("link-label")
+        .unwrap()
+        .bounds;
+    let check = |native: &AutomationSnapshot, phase: &str| {
+        let chrome = &reference[phase];
+        let link = native.unique_node_by_automation_id("link").unwrap();
+        let label = native.unique_node_by_automation_id("link-label").unwrap();
+        assert_eq!(link.role, SemanticRole::Link);
+        assert_eq!(link.url.as_deref(), chrome["href"].as_str());
+        assert_eq!(
+            link.focused,
+            chrome["focused"].as_bool().unwrap(),
+            "{phase}"
+        );
+        assert_eq!(
+            link.value,
+            chrome["clicks"].as_f64().map(AutomationValue::Number),
+            "{phase}"
+        );
+        let shift = label.bounds.y - initial_label.y;
+        let expected_shift = if chrome["translate"] == "none" {
+            0.
+        } else {
+            1.
+        };
+        assert!(
+            (shift - expected_shift).abs() < 0.05,
+            "{phase}: native shift {shift}, Chromium {expected_shift}"
+        );
+    };
+
+    let link_bounds = initial.unique_node_by_automation_id("link").unwrap().bounds;
+    let border_point = (
+        (link_bounds.x + link_bounds.width / 2.) as u32,
+        link_bounds.y as u32,
+        1,
+        1,
+    );
+    assert_border_pixel(ui, border_point, &reference["idleBorder"], "idle").await?;
+    let (x, y, width, height) = border_point;
+    assert_border_pixel(
+        ui,
+        (x, y - 1, width, height),
+        &reference["idleOuterShadow"],
+        "outside edge",
+    )
+    .await?;
+
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    check(&snapshot(ui).await?, "tab");
+    assert_border_pixel(
+        ui,
+        border_point,
+        &reference["focusedBorder"],
+        "focus-visible",
+    )
+    .await?;
+    for (key, down, up) in [
+        (NamedKey::Space, "spaceDown", "spaceUp"),
+        (NamedKey::Enter, "enterDown", "enterUp"),
+    ] {
+        let pressed = KeyInput::pressed(Key::Named(key));
+        ui.key(pressed.clone()).await?;
+        check(&snapshot(ui).await?, down);
+        ui.key(pressed.released_version()).await?;
+        check(&snapshot(ui).await?, up);
+    }
+
+    let center = (
+        initial_label.x + initial_label.width / 2.,
+        initial_label.y + initial_label.height / 2.,
+    );
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "pointerDown");
+    ui.mouse_up_at(center, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "pointerUp");
+
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    ui.find_by_id("plain").await?.focus().await?;
+    check(&snapshot(ui).await?, "blur");
+    let outside = (410., 410.);
+    ui.move_mouse(outside).await?;
+    check(&snapshot(ui).await?, "outside");
+    ui.mouse_up_at(outside, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "releasedOutside");
     Ok(())
 }
 
@@ -456,6 +600,7 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     assert!(subject.disabled);
     assert_eq!(subject.focused, keys["focused"].as_bool().unwrap());
     assert_eq!(count(&disabled), keys["disabled"].as_f64().unwrap());
+    verify_link(&ui, &reference["link"]).await?;
     println!("Button content verified for {style}/{mode}");
     Ok(())
 }
@@ -468,7 +613,7 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Button content".into(),
         width: 450,
-        height: 440,
+        height: 500,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

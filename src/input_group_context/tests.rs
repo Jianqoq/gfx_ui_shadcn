@@ -62,6 +62,7 @@ fn authored_group_disabled_is_distinct_from_a_disabled_child_and_immediate_child
         let g = Part::new(ctx, group.as_ref(), Kind::Group).unwrap();
         let a = Part::new(ctx, addon.as_ref(), Kind::Addon).unwrap();
         let b = Part::new(ctx, button.as_ref(), Kind::Button).unwrap();
+        let source = Provider::button(ctx, button.as_ref()).unwrap();
         b.bind_scope_source(&StateCell::new(Scope {
             disabled: true,
             ..Default::default()
@@ -81,6 +82,15 @@ fn authored_group_disabled_is_distinct_from_a_disabled_child_and_immediate_child
         g.prepare(ctx).unwrap();
         assert!(g.facts().get_val().disabled);
         assert!(g.facts().get_val().block_end);
+        assert!(a.facts().get_val().direct_button);
+        source.set_source_element(Some(crate::data::SourceElement::Link));
+        g.prepare(ctx).unwrap();
+        assert!(
+            !a.facts().get_val().direct_button,
+            "an anchor must leave the add-on margin unchanged"
+        );
+        source.set_source_element(Some(crate::data::SourceElement::Button));
+        g.prepare(ctx).unwrap();
         assert!(a.facts().get_val().direct_button);
         assert!(!a.facts().get_val().group_disabled);
         authored.set(Attributes::default().with("disabled", "true"));

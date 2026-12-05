@@ -199,7 +199,8 @@ pub(crate) fn button_colors(
         alpha(t.destructive, 0.4)
     } else if invalid {
         destructive
-    } else if focused {
+    // In dark Outline, dark:border-input follows focus-visible:border-ring.
+    } else if focused && !(dark && variant == Variant::Outline) {
         t.ring
     } else {
         border
@@ -242,6 +243,21 @@ mod tests {
                 }
             );
             assert_eq!(ghost.background, t.muted);
+            let focused = Interaction {
+                focused: true,
+                ..state
+            };
+            let outline_focus = button_colors(t, Variant::Outline, focused, false, false);
+            let outline_invalid = button_colors(t, Variant::Outline, focused, false, true);
+            assert_eq!(
+                outline_focus.border,
+                if mode == Mode::Dark { t.input } else { t.ring }
+            );
+            assert_eq!(outline_focus.ring, alpha(t.ring, 0.5));
+            assert_eq!(
+                outline_invalid.border,
+                alpha(t.destructive, if mode == Mode::Dark { 0.5 } else { 1.0 })
+            );
             let hovered = Interaction {
                 hovered: true,
                 ..state

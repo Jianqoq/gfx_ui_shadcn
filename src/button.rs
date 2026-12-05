@@ -11,7 +11,7 @@ use crate::{
     theme::{FONT_FAMILY, Theme, Tokens},
 };
 pub use appearance::{ButtonLayout, ButtonStyle, ButtonVisualState};
-pub use content::{ButtonContent, ButtonContentSurface};
+pub use content::{ButtonContent, ButtonContentSurface, ButtonLinkProps};
 use gfx_ui::{
     Brush,
     build::BuildContext,
@@ -210,7 +210,7 @@ impl Button {
                 group: self.group.as_ref(),
                 authored: None,
             },
-            events,
+            skin::Action::Button(events),
         )?;
         let scope = &skin.bindings;
         let metric = |pick: fn(ButtonLayout) -> f32| {

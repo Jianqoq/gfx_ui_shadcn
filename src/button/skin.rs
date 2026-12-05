@@ -9,12 +9,13 @@ use crate::{
     interaction::{ButtonAvailability, Control},
     motion,
     style::{Interaction, Style, button_colors},
-    theme::{Theme, Tokens},
+    theme::{Mode, Theme, Tokens},
 };
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{Rect, SvgDocument},
+    input::CursorIcon,
     layout::StyleExt,
     motion::MotionPolicy,
     prelude::*,
@@ -43,6 +44,11 @@ pub(super) struct Setup<'a> {
     pub appearance: Appearance,
     pub group: Option<&'a ButtonGroupItem>,
     pub authored: Option<StateCell<IconEdges>>,
+}
+
+pub(super) enum Action<'a> {
+    Button(ButtonEvents),
+    Link { href: &'a str, events: ButtonEvents },
 }
 
 pub(super) struct Applied {
@@ -103,7 +109,7 @@ impl Skin {
         surfaces: Surfaces<'_>,
         theme: &Theme,
         setup: Setup<'_>,
-        events: ButtonEvents,
+        action: Action<'_>,
     ) -> gfx_ui::errors::Result<Applied> {
         let Surfaces { root, body, ring } = surfaces;
         let Setup {
@@ -151,10 +157,21 @@ impl Skin {
             _ => Vec::new(),
         };
         let color_style = appearance.clone();
+        let link = matches!(action, Action::Link { .. });
         let actual_focus = StateCell::new(ctx.scene.is_focused(root.id()));
         let map_colors =
             move |tokens: Tokens, variant, state: Interaction, focused, expanded, invalid| {
-                let base = button_colors(tokens, variant, state, expanded, invalid);
+                let mut base = button_colors(tokens, variant, state, expanded, invalid);
+                // The bare buttonVariants recipe retains border-transparent. Button's cn removes
+                // it when Outline supplies border-border. Dark and focus selectors still win.
+                if link
+                    && variant == ButtonVariant::Outline
+                    && tokens.mode == Mode::Light
+                    && !state.focused
+                    && !invalid
+                {
+                    base.border = Color::TRANSPARENT;
+                }
                 match &color_style {
                     Appearance::Recipe | Appearance::Toolbar { .. } => base,
                     Appearance::Composed(palette) => palette(tokens, state, invalid, base),
@@ -216,12 +233,19 @@ impl Skin {
             .map(|s| SvgDocument::parse(s, initial.foreground))
             .transpose()?;
         let underline = TextUnderline::new(4.0, 1.0).map_err(anyhow::Error::new)?;
-        // Source Button emits data-slot only; its size variant is a class, not data-size.
+        // buttonVariants supplies CSS classes. Only Button itself generates a data-slot.
+        let attributes = crate::data::Attributes::default();
         self.data.bind(
             ctx,
-            &gfx_ui::var::State::new(crate::data::Attributes::default().with("slot", "button")),
+            &gfx_ui::var::State::new(if link {
+                attributes
+            } else {
+                attributes.with("slot", "button")
+            }),
         )?;
-        self.data.set_source_element(Some(if props.native_button {
+        self.data.set_source_element(Some(if link {
+            crate::data::SourceElement::Link
+        } else if props.native_button {
             crate::data::SourceElement::Button
         } else {
             crate::data::SourceElement::Other
@@ -232,7 +256,11 @@ impl Skin {
         root.drop_animations(ctx)?;
         // HTML buttons have a UA default cursor even inside a peer-disabled Label.
         // Store that declaration so ancestors never override an enabled nested button.
-        root.cursor_icon(gfx_ui::input::CursorIcon::Default);
+        root.cursor_icon(if link {
+            CursorIcon::Pointer
+        } else {
+            CursorIcon::Default
+        });
         let availability = ButtonAvailability::new(
             &self.bindings,
             &self.availability,
@@ -257,14 +285,19 @@ impl Skin {
             },
         );
         part.bind_scope_source(scope.as_state());
-        self.control.install_button(
-            root,
-            ctx,
-            &self.bindings,
-            &availability,
-            props.activation_keys,
-            toolbar_focusable.is_some(),
-        );
+        if link {
+            self.control
+                .install_link(root, ctx, &self.bindings, &native_disabled);
+        } else {
+            self.control.install_button(
+                root,
+                ctx,
+                &self.bindings,
+                &availability,
+                props.activation_keys,
+                toolbar_focusable.is_some(),
+            );
+        }
         root.interaction_handle().set_enter_activation_repeats(true);
         let focus = actual_focus.clone();
         root.on_focused(ctx, move |_| {
@@ -518,17 +551,27 @@ impl Skin {
                 gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, f64::from(shift.get_val())))
             }));
         }
-        root.semantic_role(SemanticRole::Button)
-            .accessible_name(props.accessible_name.unwrap_or(props.label))
+        root.accessible_name(props.accessible_name.unwrap_or(props.label))
             .semantic_invalid(&invalid);
         if props.expanded.is_some() {
             root.semantic_expanded(&expanded);
         } else {
             root.semantics_handle().clear_expanded();
         }
-        let callback = events.on_activate;
+        let events = match action {
+            Action::Button(events) => {
+                root.semantic_role(SemanticRole::Button);
+                events
+            }
+            Action::Link { href, events } => {
+                root.semantic_role(SemanticRole::Link).semantic_url(href);
+                let semantics = root.semantics_handle();
+                self.bindings.on_retire(move || semantics.clear_url());
+                events
+            }
+        };
         root.on_activated(ctx, move |e| {
-            if let Some(callback) = &callback {
+            if let Some(callback) = &events.on_activate {
                 callback(e)?;
             }
             Ok(())

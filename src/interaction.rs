@@ -7,7 +7,9 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
     input::{ElementState, Key, MouseButton, NamedKey},
-    interaction::{FocusPolicy, PointerButtonChange, PointerButtonObserver, WindowKeyEvent},
+    interaction::{
+        ActivationKeys, FocusPolicy, PointerButtonChange, PointerButtonObserver, WindowKeyEvent,
+    },
     var::StateCell,
 };
 
@@ -208,6 +210,31 @@ impl Control {
         keys: gfx_ui::interaction::ActivationKeys,
     ) {
         self.install_control(widget, ctx, scope, disabled, keys, PressPolicy::default());
+    }
+
+    pub(crate) fn install_link(
+        &self,
+        widget: &mut impl Widget,
+        ctx: &mut BuildContext,
+        scope: &Bindings,
+        disabled: &StateCell<bool>,
+    ) {
+        let interaction = widget.interaction_handle();
+        interaction.set_space_activation_on_press(false);
+        interaction.set_space_capture_repeats(false);
+        interaction.set_space_activation_on_focused_release(false);
+        self.install_control(
+            widget,
+            ctx,
+            scope,
+            disabled,
+            ActivationKeys::Enter,
+            PressPolicy {
+                // Chromium keeps a held anchor active even when another element receives focus.
+                pointer_survives_blur: true,
+                ..Default::default()
+            },
+        );
     }
 
     pub fn install_button(

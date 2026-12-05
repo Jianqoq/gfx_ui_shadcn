@@ -109,7 +109,10 @@ ButtonContent adds caller-owned native children as direct flex items and preserv
 identity through reconfiguration. The Nova/Vega light/dark oracle compares nested icon
 markers, live padding changes, explicit SVG sizes, ink, RTL and Space activation. A nonnative
 Button also reports its authored source identity to source-sensitive selectors.
+The same recipe can style a native link with application-owned navigation. The
+Chromium anchor and native link share Tab, Enter, Space and pointer expectations.
 [Authored Button content](button-style.md#authored-button-content)
+[Styling a native link](button-style.md#styling-a-native-link)
 
 Button remains `in_progress`: arbitrary external render roots and native/browser font
 rasterization still need review.
@@ -391,7 +394,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
-| button | in_progress | src/button.rs | 13 | 53 |
+| button | in_progress | src/button.rs | 15 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 37 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |

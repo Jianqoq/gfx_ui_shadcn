@@ -13,7 +13,7 @@ const server = await createServer({
   optimizeDeps: { entries: ["button-content.html"] },
   server: { host: "127.0.0.1", port: 4331, strictPort: true },
 })
-const ids = ["plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom"]
+const ids = ["plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom", "link"]
 let browser
 try {
   await server.listen()
@@ -22,7 +22,7 @@ try {
   })
   const reports = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
-    const page = await browser.newPage({ viewport: { width: 450, height: 440 } })
+    const page = await browser.newPage({ viewport: { width: 450, height: 500 } })
     const errors = []
     page.on("pageerror", error => errors.push(error.message))
     await page.goto("http://127.0.0.1:4331/button-content.html?" + new URLSearchParams({ style, mode }))
@@ -117,8 +117,87 @@ try {
     const disabled = await count()
     const focused = await custom.evaluate(node => document.activeElement === node)
     assert.deepEqual([click, down, up, disabled, focused], [1, 1, 2, 2, true])
+    const anchor = page.getByTestId("link")
+    const topEdgePixel = async offset => {
+      const box = await anchor.boundingBox()
+      const pixel = await page.screenshot({ clip: {
+        x: Math.floor(box.x + box.width / 2), y: Math.floor(box.y) + offset, width: 1, height: 1,
+      } })
+      return page.evaluate(async bytes => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(bytes)], { type: "image/png" }))
+        const canvas = new OffscreenCanvas(1, 1)
+        const ctx = canvas.getContext("2d")
+        ctx.drawImage(bitmap, 0, 0)
+        return Array.from(ctx.getImageData(0, 0, 1, 1).data)
+      }, [...pixel])
+    }
+    const compositedBorder = () => anchor.evaluate(node => {
+      const canvas = new OffscreenCanvas(1, 1)
+      const ctx = canvas.getContext("2d")
+      const page = getComputedStyle(node.closest("main"))
+      // At the padding-clipped border, isolate the border from any shadow behind it.
+      ctx.fillStyle = page.backgroundColor
+      ctx.fillRect(0, 0, 1, 1)
+      ctx.fillStyle = getComputedStyle(node).borderTopColor
+      ctx.fillRect(0, 0, 1, 1)
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data)
+    })
+    const idleBorder = await compositedBorder()
+    const idlePaintedBorder = await topEdgePixel(0)
+    const idleOuterShadow = await topEdgePixel(-1)
+    const anchorState = () => anchor.evaluate(node => ({
+      role: node.getAttribute("role"),
+      href: node.getAttribute("href"),
+      slot: node.getAttribute("data-slot"),
+      tabIndex: node.tabIndex,
+      focusVisible: node.matches(":focus-visible"),
+      focused: document.activeElement === node,
+      cursor: getComputedStyle(node).cursor,
+      hash: location.hash,
+      clicks: Number(document.querySelector("[data-testid=link-clicks]").textContent),
+      translate: getComputedStyle(node).translate,
+    }))
+    await page.keyboard.press("Tab")
+    const tab = await anchorState()
+    const focusedBorder = await compositedBorder()
+    await page.keyboard.down("Space")
+    const spaceDown = await anchorState()
+    await page.keyboard.up("Space")
+    const spaceUp = await anchorState()
+    await page.keyboard.down("Enter")
+    const enterDown = await anchorState()
+    await page.keyboard.up("Enter")
+    const enterUp = await anchorState()
+    await page.evaluate(() => history.replaceState(null, "", location.pathname + location.search))
+    const { x, y, width, height } = await anchor.boundingBox()
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down()
+    const pointerDown = await anchorState()
+    await page.mouse.up()
+    const pointerUp = await anchorState()
+    assert.deepEqual([tab.role, tab.href, tab.slot, tab.tabIndex, tab.focusVisible, tab.focused, tab.cursor],
+      [null, "#destination", null, 0, true, true, "pointer"])
+    assert.deepEqual([spaceDown.clicks, spaceUp.clicks, enterDown.clicks, enterUp.clicks,
+      pointerDown.clicks, pointerUp.clicks], [0, 0, 1, 1, 1, 2])
+    assert.deepEqual([spaceUp.hash, enterDown.hash, pointerDown.hash, pointerUp.hash],
+      ["", "#destination", "", "#destination"])
+    assert.deepEqual([spaceDown.translate, enterDown.translate, pointerDown.translate, pointerUp.translate],
+      ["none", "none", "0px 1px", "none"])
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down()
+    await page.getByTestId("plain").focus()
+    const blur = await anchorState()
+    await page.mouse.move(410, 410)
+    const outside = await anchorState()
+    await page.mouse.up()
+    const releasedOutside = await anchorState()
+    assert.deepEqual([blur.translate, outside.translate, releasedOutside.translate],
+      ["0px 1px", "0px 1px", "none"])
+    assert.deepEqual([blur.focused, outside.clicks, releasedOutside.clicks], [false, 2, 2])
     assert.deepEqual(errors, [])
-    reports.push({ style, mode, initial, live, pointer, stopped, keys: { click, down, up, disabled, focused, disabledHeld } })
+    const link = { tab, spaceDown, spaceUp, enterDown, enterUp, pointerDown, pointerUp,
+      blur, outside, releasedOutside, idleBorder, focusedBorder, idlePaintedBorder, idleOuterShadow }
+    reports.push({ style, mode, initial, live, pointer, stopped, link, keys: { click, down, up, disabled, focused, disabledHeld } })
     await page.close()
   }
   const files = [

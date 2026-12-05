@@ -20,7 +20,10 @@ impl InputGroupAlign {
     }
 }
 
-use crate::part_index::{Entries, Family as PartFamily};
+use crate::{
+    data::SourceElement,
+    part_index::{Entries, Family as PartFamily},
+};
 use gfx_ui::{build::BuildContext, ids::ElementId};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -119,7 +122,8 @@ impl PartFamily for Family {
                     }
                 }
                 for child in ctx.tree.node(id)?.child_ids() {
-                    f.direct_button |= live.get(&child).is_some_and(|e| e.kind == Kind::Button);
+                    // the CSS >button selector follows the source tag, including authored roots.
+                    f.direct_button |= data.element(ctx, child) == Some(SourceElement::Button);
                     f.direct_kbd |= data.matches(ctx, child, "slot", "kbd");
                 }
             }
