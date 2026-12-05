@@ -3,7 +3,8 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState, HitArea},
     interaction::{ButtonAvailability, Control},
-    style::{ControlColors, Interaction},
+    motion::{self, RingShadows},
+    style::{ControlColors, Interaction, Style},
     theme::{Theme, Tokens},
 };
 use gfx_ui::{
@@ -13,6 +14,7 @@ use gfx_ui::{
     interaction::{ActivationKeys, PointerEvents},
     layout::StyleExt,
     macros::component,
+    motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
@@ -28,7 +30,7 @@ pub struct CheckboxProps<'a> {
     /// The containing FieldLabel's native focus-visible state suppresses the inner ring.
     pub field_label_focus: Option<&'a StateCell<bool>>,
 }
-#[component(hierarchy:root {surface {indicator} ring hit_target},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {indicator} hit_target},initialize:initialize,prepare:prepare)]
 pub struct Checkbox {
     #[child]
     pub root: Rect,
@@ -38,9 +40,6 @@ pub struct Checkbox {
     pub surface: Rect,
     #[child]
     pub indicator: Svg,
-    #[child]
-    #[overlay]
-    ring: Rect,
     #[child]
     hit_target: HitArea,
     #[default(None)]
@@ -72,7 +71,6 @@ fn colors(
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.surface.set_pointer_events(PointerEvents::None);
-        self.ring.set_pointer_events(PointerEvents::None);
         // The child owns hit geometry. The original root still owns focus and one activation.
         self.root
             .interaction_handle()
@@ -158,6 +156,9 @@ impl Checkbox {
         let paint_mixed = mixed.clone();
 
         let parent_focus = props.field_label_focus.cloned().unwrap_or_default();
+        let shadow_interaction = interaction.clone();
+        let shadow_invalid = invalid.clone();
+        let shadow_parent_focus = parent_focus.clone();
         let palette = self.bindings.cell(
             [
                 tokens.dependency(),
@@ -178,25 +179,80 @@ impl Checkbox {
                 )
             },
         );
-        let paint = |pick: fn(ControlColors) -> Color| {
-            let p = palette.clone();
+        let policy_for = |animated_style| {
+            let style = theme.style.clone();
+            let policy = theme.motion.clone();
             self.bindings
-                .value([p.dependency()], move || Brush::Solid(pick(p.get_val())))
+                .cell([style.dependency(), policy.dependency()], move || {
+                    if style.get_val() == animated_style {
+                        policy.get_val()
+                    } else {
+                        MotionPolicy::Instant
+                    }
+                })
         };
-        self.surface
-            .color(paint(|p| p.background))
-            .border_color(paint(|p| p.border));
-        let p = palette.clone();
-        self.indicator
-            .current_color(
-                &self
-                    .bindings
-                    .cell([p.dependency()], move || p.get_val().foreground),
+        let nova = policy_for(Style::Nova);
+        let vega = policy_for(Style::Vega);
+        let owner = self.id();
+        let paint = |pick: fn(ControlColors) -> Color, ctx: &mut BuildContext| {
+            let p = palette.clone();
+            let target = self
+                .bindings
+                .cell([p.dependency()], move || pick(p.get_val()));
+            motion::bind(
+                ctx,
+                owner,
+                &self.bindings,
+                target.as_state(),
+                nova.as_state(),
             )
+        };
+        let background = paint(|p| p.background, ctx);
+        let border = paint(|p| p.border, ctx);
+        let foreground = paint(|p| p.foreground, ctx);
+        let style = theme.style.clone();
+        let target = self.bindings.cell(
+            [
+                style.dependency(),
+                palette.dependency(),
+                shadow_interaction.dependency(),
+                shadow_invalid.dependency(),
+                shadow_parent_focus.dependency(),
+            ],
+            move || {
+                let interaction = shadow_interaction.get_val();
+                let ring = !shadow_parent_focus.get_val()
+                    && (shadow_invalid.get_val() || (interaction.focused && !interaction.disabled));
+                RingShadows::target(palette.get_val().ring, ring, style.get_val() == Style::Vega)
+            },
+        );
+        // Nova transitions each color independently and applies its shadow immediately.
+        // Vega transitions the ring as part of the same CSS shadow list as its elevation.
+        let shadows = motion::bind(
+            ctx,
+            owner,
+            &self.bindings,
+            target.as_state(),
+            vega.as_state(),
+        );
+        self.surface
+            .color(self.bindings.value([background.dependency()], move || {
+                Brush::Solid(background.get_val())
+            }))
+            .border_color(self.bindings.value([border.dependency()], move || {
+                Brush::Solid(border.get_val())
+            }))
+            .shadows(
+                self.bindings
+                    .value([shadows.dependency()], move || shadows.get_val().layers()),
+            );
+        self.indicator
+            .current_color(&foreground)
             .width(px(14.0))
             .height(px(14.0))
             .flex_shrink(0.0)
             .data(CHECK)?;
+
         let checked = state.checked.clone();
         self.indicator.visible(
             &self
@@ -205,16 +261,6 @@ impl Checkbox {
                     checked.get_val() || mixed.get_val()
                 }),
         );
-        self.ring
-            .color(Color::TRANSPARENT)
-            .position(absolute())
-            .inset_left(px(-3.0))
-            .inset_right(px(-3.0))
-            .inset_top(px(-3.0))
-            .inset_bottom(px(-3.0))
-            .border_widths(BorderWidths::all(3.0))
-            .border_radius(BorderRadius::all(7.0))
-            .border_color(paint(|p| p.ring));
 
         Ok(())
     }
@@ -265,3 +311,6 @@ mod field_label_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod motion_tests;

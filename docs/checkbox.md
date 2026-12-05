@@ -53,12 +53,37 @@ first Legend exemption and restoration. An enabled sibling fades for each
 of the four disabled sources. Release regressions also check nested Fields,
 source removal and reparenting, independent contributors and Portal boundaries.
 
-Checkbox remains in progress for authored-root variants, transitions and
-the remaining visual and interaction cases.
-
 ```powershell
 cargo test --release --locked --features dx12 --test checkbox_surface --test switch_surface
 cargo build --release --locked --features dx12 --example checkbox_surface --example switch_surface
 node reference/capture-checkbox-surface.mjs artifacts/checkbox-surface target/release/examples/checkbox_surface.exe
 python tools/capture_switch_surface.py --exe target/release/examples/switch_surface.exe
+```
+
+## Checked and focus transitions
+
+Nova animates background, border and inherited checkmark color for 150 ms with
+the pinned Tailwind curve. Its focus ring applies immediately. Vega applies
+the colors immediately and animates the box shadow, including the focus ring
+and its always-present shadow-xs layer. Previously, Checkbox wrote all paint
+at the endpoint and Vega never created its resting shadow.
+
+Each CSS property uses an owner-scoped binding on the existing native Motion
+clock. An interrupted property reverses from its displayed value. Checking
+a focused control leaves unrelated shadow timing intact. The focus decoration
+is now a border-box shadow on the retained surface. It stays inside the Field
+opacity scope and updates without changing layout or the pointer target.
+
+The [Chromium and DX12 frames](screenshots/checkbox-motion/summary.json)
+capture checked and keyboard-focused paint at 0, 75 and 150 ms in both styles
+and modes. Across 24 frames the 96 samples of fill, border, opaque checkmark
+ink and focus ring differ by at most one 8-bit color value per channel.
+A separate sample on the antialiased checkmark edge differs by up to 14.
+Release regressions cover reversal, independent targets, and instant policy
+settling. Authored-root variants and full raster parity remain open.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_motion
+node reference/capture-checkbox-motion.mjs artifacts/checkbox-motion target/release/examples/checkbox_motion.exe
+python tools/compare_checkbox_motion.py artifacts/checkbox-motion
 ```

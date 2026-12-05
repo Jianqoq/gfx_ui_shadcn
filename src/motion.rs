@@ -16,6 +16,9 @@ use gfx_ui::{
 };
 use std::{cell::Cell, rc::Rc, time::Duration};
 
+mod shadows;
+pub(crate) use shadows::RingShadows;
+
 /// Authored CSS curves, executed by Motion's f64 easing implementation.
 pub(crate) const STANDARD: Ease = Ease::CubicBezier(0.4, 0.0, 0.2, 1.0);
 pub(crate) const CSS_EASE: Ease = Ease::CubicBezier(0.25, 0.1, 0.25, 1.0);

@@ -1,82 +1,16 @@
 //! Toggle's CSS properties retarget independently on the shared native Motion clock.
 use super::Toggle;
 use crate::{
-    motion::{self, ColorRamp, Value},
+    motion::{self, RingShadows},
     style::{ControlColors, Style},
-    theme::{Theme, alpha},
+    theme::Theme,
 };
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     motion::MotionPolicy,
-    props::{RectShadow, RectShadowLayer},
     var::StateCell,
 };
-
-#[derive(Clone, Copy, PartialEq)]
-struct Shadows {
-    spread: f32,
-    ring: Color,
-    elevation: f32,
-    outline: Color,
-}
-
-impl Shadows {
-    fn target(ring: Color, focused: bool, outline: bool) -> Self {
-        Self {
-            spread: if focused { 3.0 } else { 0.0 },
-            ring,
-            elevation: if outline { 1.0 } else { 0.0 },
-            outline: if outline {
-                alpha(Color::BLACK, 0.05)
-            } else {
-                Color::TRANSPARENT
-            },
-        }
-    }
-
-    fn layers(self) -> Vec<RectShadowLayer> {
-        let ring = self.spread > 0.0 && self.ring.a != 0;
-        let outline = self.outline.a != 0;
-        let mut layers = Vec::with_capacity(usize::from(ring) + usize::from(outline));
-        if ring {
-            layers.push(RectShadowLayer::new(
-                RectShadow::new(0.0, 0.0, 0.0).outer().spread(self.spread),
-                self.ring,
-            ));
-        }
-        if outline {
-            // CSS shadow-xs interpolates the 1px y offset and 2px blur diameter together.
-            layers.push(RectShadowLayer::new(
-                RectShadow::new(0.0, self.elevation, self.elevation).outer(),
-                self.outline,
-            ));
-        }
-        layers
-    }
-}
-
-impl Value for Shadows {
-    type Ramp = ((f32, f32), ColorRamp, (f32, f32), ColorRamp);
-
-    fn prepare(start: Self, end: Self) -> Self::Ramp {
-        (
-            f32::prepare(start.spread, end.spread),
-            Color::prepare(start.ring, end.ring),
-            f32::prepare(start.elevation, end.elevation),
-            Color::prepare(start.outline, end.outline),
-        )
-    }
-
-    fn sample((spread, ring, elevation, outline): Self::Ramp, progress: f32) -> Self {
-        Self {
-            spread: f32::sample(spread, progress),
-            ring: Color::sample(ring, progress),
-            elevation: f32::sample(elevation, progress),
-            outline: Color::sample(outline, progress),
-        }
-    }
-}
 
 impl Toggle {
     pub(super) fn bind_paint(
@@ -113,7 +47,7 @@ impl Toggle {
             [focus.dependency(), color.dependency(), outline.dependency()],
             move || {
                 let state = focus.get_val();
-                Shadows::target(
+                RingShadows::target(
                     color.get_val().ring,
                     state.focused && !state.disabled,
                     outline.get_val(),

@@ -109,6 +109,8 @@ The baseline confirms 16px checkboxes, both switch sizes, and the default 4px No
 The [Checkbox Field opacity comparison](checkbox.md#disabled-fill-in-a-field) covers standalone
 fill and the shared native disability rule in a Field, with live Checkbox, Switch, native Button,
 Input and FieldSet changes. Card ring/footer geometry now matches the source layout semantics.
+The [Checkbox motion comparison](checkbox.md#checked-and-focus-transitions) covers intermediate
+Nova color and Vega shadow samples using the same native Motion driver as Toggle.
 Native font metrics and the remaining component/transition cases still require comparison.
 These observations are recorded differences, not silently accepted completion claims.
 
@@ -433,7 +435,7 @@ component to verified parity.
 | card | in_progress | src/card.rs | 38 | 290 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 11 | 35 |
+| checkbox | in_progress | src/checkbox.rs | 13 | 36 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 19 | 72 |
