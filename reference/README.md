@@ -54,3 +54,9 @@ and CSS flow are separate fixture inputs. node anchored-arrow-cases.mjs invokes 
 Floating UI middleware for 10,368 arrow cases, independently of native implementation math. The
 browser transactions currently specify future native Root/Trigger/Provider work; only native
 TooltipContent has been implemented. See docs/tooltip.md for honest acceptance scope.
+
+
+`node reference/capture-toggle-bidi.mjs` records the pinned Toggle's bidirectional label layout
+in four Nova/Vega Light/Dark scenes. Run the native `toggle_bidi` example with the same
+`SHADCN_VEGA` and `SHADCN_DARK` switches to compare live DX12 geometry and capture window images.
+The native integration test also compares visual cluster order and left/right edges.

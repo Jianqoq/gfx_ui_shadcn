@@ -172,15 +172,22 @@ impl Toggle {
                     inherited.dependency(),
                     foreground.dependency(),
                     content_metrics.dependency(),
+                    flow.dependency(),
                 ],
-                move || TextStyle {
-                    family: inherited.get_ref().family.or(Some(FONT_FAMILY)),
-                    font_size: Some(content_metrics.get_val().font),
-                    line_height: Some(20.0.into()),
-                    weight: Some(TextWeight::MEDIUM),
-                    wrap: Some(TextWrap::None),
-                    color: Some(Brush::Solid(foreground.get_val())),
-                    ..Default::default()
+                {
+                    let flow = flow.clone();
+                    move || TextStyle {
+                        direction: Some(crate::layout_direction::paragraph_direction(
+                            flow.get_val(),
+                        )),
+                        family: inherited.get_ref().family.or(Some(FONT_FAMILY)),
+                        font_size: Some(content_metrics.get_val().font),
+                        line_height: Some(20.0.into()),
+                        weight: Some(TextWeight::MEDIUM),
+                        wrap: Some(TextWrap::None),
+                        color: Some(Brush::Solid(foreground.get_val())),
+                        ..Default::default()
+                    }
                 },
             ),
         )?;

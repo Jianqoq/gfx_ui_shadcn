@@ -34,7 +34,7 @@ fn toggle_reflows_inline_children_on_live_layout_direction_changes() {
                     &theme,
                     &ToggleState::default(),
                     ToggleProps {
-                        label: "Start",
+                        label: "Buy بيع 12.5",
                         icon: Some(ICON),
                         icon_position: ToggleIconPosition::InlineStart,
                         variant: ToggleVariant::Outline,
@@ -48,6 +48,13 @@ fn toggle_reflows_inline_children_on_live_layout_direction_changes() {
             let icon = widget.root.leading.id();
             let left = widget.root.leading.get_base().world_bounds().x0;
             assert!(left < widget.root.label.get_base().world_bounds().x0);
+            let label_rtl = |toggle: &Toggle| {
+                toggle
+                    .label
+                    .with_prepared_layout(|view| view.runs().next().unwrap().rtl)
+                    .unwrap()
+            };
+            assert!(!label_rtl(&widget.root));
 
             direction.set(LayoutDirection::Rtl);
             semantic_snapshot(widget.as_mut(), ctx, (400.0, 160.0)).unwrap();
@@ -56,12 +63,14 @@ fn toggle_reflows_inline_children_on_live_layout_direction_changes() {
                     > widget.root.label.get_base().world_bounds().x0,
                 "{style:?}: inline-start follows RTL"
             );
+            assert!(label_rtl(&widget.root));
             assert_eq!(widget.id(), id);
             assert_eq!(widget.root.leading.id(), icon);
 
             direction.set(LayoutDirection::Ltr);
             semantic_snapshot(widget.as_mut(), ctx, (400.0, 160.0)).unwrap();
             assert_eq!(widget.root.leading.get_base().world_bounds().x0, left);
+            assert!(!label_rtl(&widget.root));
         });
     }
 }

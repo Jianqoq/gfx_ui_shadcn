@@ -750,14 +750,15 @@ native surface always used LTR, so the icon stayed on its original side after th
 across Nova and Vega in both modes. DX12 compares the root, label and icon boxes within one
 logical pixel alongside keyboard focus, pressed state and node identity. The CSS capture also
 records the 150ms transition properties and keeps the box stationary during a primary press.
-Mixed-script bidirectional text and broader cross-state transition review remain open.
-A Windows probe with Inter matched mixed-script label and icon geometry within 0.18 logical
-pixels across 16 Nova/Vega and LTR/RTL cases. Six RTL Arabic, Hebrew and symbol cases still
-followed automatic paragraph direction. Setting the pinned Cosmic Text buffer direction
-corrected their order, but its RTL no-wrap measurement reported 46.99 logical pixels for
-one mixed label with a 70.46 pixel glyph span. A direct unbounded word-wrap probe reported
-the full span. Renderer paragraph direction, no-wrap alignment and intrinsic measurement
-need to be addressed together.
+The [mixed-script Chromium oracle](../tests/fixtures/toggle-bidi-browser.json) records
+32 layouts across Nova, Vega, both themes and both base directions with Arabic, Hebrew,
+Chinese and emoji fallback. It captures browser font families, visual grapheme ordering,
+individual cluster positions, button and label widths, and the inline-start icon offset.
+Toggle labels inherit a native paragraph direction from the same scoped value as their
+flex layout. The renderer repairs Cosmic Text's incomplete inline advance for an
+unellipsized no-wrap row with an opposite-direction first word, using the shared shaped
+glyphs and preserving the logical source. Live direction changes retain control and icon
+identity. Broader cross-state transition review remains open.
 
 ### Toggle focus shadow motion
 

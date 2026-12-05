@@ -5,6 +5,7 @@ use gfx_ui::{
     elements::DynChildren,
     layout::StyleExt,
     macros::component,
+    text::{TextDirection, TextStyle, TextStyleOverlay},
     var::{StateCell, VarCellArg},
 };
 
@@ -12,7 +13,14 @@ pub use gfx_ui::lib::taffy::Direction as LayoutDirection;
 
 type Declaration = Option<LayoutDirection>;
 
-/// Publishes visual inline direction on the supplied root and to layout consumers below it.
+pub(crate) fn paragraph_direction(direction: LayoutDirection) -> TextDirection {
+    match direction {
+        LayoutDirection::Ltr => TextDirection::Ltr,
+        LayoutDirection::Rtl => TextDirection::Rtl,
+    }
+}
+
+/// Publishes inline layout and paragraph direction on the supplied root and descendants.
 /// The root retains its layout and semantic identity.
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct LayoutDirectionProvider<W: Widget + StyleExt + 'static = DynChildren> {
@@ -22,6 +30,8 @@ pub struct LayoutDirectionProvider<W: Widget + StyleExt + 'static = DynChildren>
     provider: Option<scoped::Provider<Declaration>>,
     #[default(None)]
     reading: Option<LayoutDirectionReading>,
+    #[default(None)]
+    text: Option<TextStyleOverlay>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -32,6 +42,7 @@ impl<W: Widget + StyleExt + 'static> LayoutDirectionProvider<W> {
         let provider = scoped::Provider::new(ctx, self.root.as_ref())?;
         provider.value().set(Some(LayoutDirection::Ltr));
         self.provider = Some(provider);
+        self.text = Some(ctx.text_style_overlay(self.root.as_ref())?);
         self.reading = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
     }
@@ -61,6 +72,13 @@ impl<W: Widget + StyleExt + 'static> LayoutDirectionProvider<W> {
             source.get_val().unwrap_or_default()
         });
         self.root.layout_direction(&flow);
+        self.text.as_ref().unwrap().set(
+            ctx,
+            self.bindings.value([flow.dependency()], move || TextStyle {
+                direction: Some(paragraph_direction(flow.get_val())),
+                ..Default::default()
+            }),
+        )?;
         self.prepare(ctx)
     }
 }

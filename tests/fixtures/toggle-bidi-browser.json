@@ -1,0 +1,3127 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/toggle-bidi.html": "e2d564d41a2c0dc9d05ec35f199c3a6e985b208e66835d0e370ab36489866f58",
+    "reference/toggle-bidi.tsx": "9aa9ad3fa4f65fbadbac2bf2000d7eed3e7a73f0cdb30dfa953a2ca6471e3b86",
+    "reference/capture-toggle-bidi.mjs": "02857e3125b76c04ba6b6d1bca55923fa17b8b2489793548bd5f81243e736259"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "ب",
+              "x": 63.84375,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 60.71875,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 54.953125,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 51.546875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 26.890625,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 32.203125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 40.078125,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 43.8125,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 102.984375,
+          "labelWidth": 66.984375,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "ק",
+              "x": 67.328125,
+              "width": 7.046875
+            },
+            {
+              "segment": "נ",
+              "x": 62.8125,
+              "width": 4.53125
+            },
+            {
+              "segment": "ה",
+              "x": 55.109375,
+              "width": 7.71875
+            },
+            {
+              "segment": " ",
+              "x": 51.703125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 26.890625,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 32.203125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 40.078125,
+              "width": 3.90625
+            },
+            {
+              "segment": "5",
+              "x": 43.96875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 110.375,
+          "labelWidth": 74.375,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 12.8125
+            },
+            {
+              "segment": "入",
+              "x": 12.796875,
+              "width": 12.8125
+            },
+            {
+              "segment": " ",
+              "x": 25.59375,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 29,
+              "width": 7.703125
+            },
+            {
+              "segment": "T",
+              "x": 36.6875,
+              "width": 7.984375
+            },
+            {
+              "segment": "C",
+              "x": 44.65625,
+              "width": 9.40625
+            },
+            {
+              "segment": " ",
+              "x": 54.046875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 57.453125,
+              "width": 5.328125
+            },
+            {
+              "segment": "2",
+              "x": 62.765625,
+              "width": 7.90625
+            },
+            {
+              "segment": ".",
+              "x": 70.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 74.390625,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 118.125,
+          "labelWidth": 82.125,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "⚙️",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "⚙️",
+              "x": 26.875,
+              "width": 17.59375
+            },
+            {
+              "segment": " ",
+              "x": 44.453125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 84.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 81.703125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 75.9375,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 72.53125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 47.875,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 53.1875,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 61.0625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 64.796875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 123.96875,
+          "labelWidth": 87.96875,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 43.5,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 51.90625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 59.59375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 40.078125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 36.953125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 33.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 28.0625,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 24.65625,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 16.921875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 102.96875,
+          "labelWidth": 66.96875,
+          "iconX": 77.96875,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 50.90625,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 59.3125,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 67,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 47.46875,
+              "width": 3.4375
+            },
+            {
+              "segment": "ק",
+              "x": 40.4375,
+              "width": 7.046875
+            },
+            {
+              "segment": "נ",
+              "x": 35.921875,
+              "width": 4.53125
+            },
+            {
+              "segment": "ה",
+              "x": 28.21875,
+              "width": 7.71875
+            },
+            {
+              "segment": " ",
+              "x": 24.8125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.90625
+            },
+            {
+              "segment": "5",
+              "x": 17.078125,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 110.375,
+          "labelWidth": 74.375,
+          "iconX": 85.375,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 12.8125
+            },
+            {
+              "segment": "入",
+              "x": 12.796875,
+              "width": 12.8125
+            },
+            {
+              "segment": " ",
+              "x": 25.59375,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 29,
+              "width": 7.703125
+            },
+            {
+              "segment": "T",
+              "x": 36.6875,
+              "width": 7.984375
+            },
+            {
+              "segment": "C",
+              "x": 44.65625,
+              "width": 9.40625
+            },
+            {
+              "segment": " ",
+              "x": 54.046875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 57.453125,
+              "width": 5.328125
+            },
+            {
+              "segment": "2",
+              "x": 62.765625,
+              "width": 7.90625
+            },
+            {
+              "segment": ".",
+              "x": 70.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 74.390625,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 118.125,
+          "labelWidth": 82.125,
+          "iconX": 93.125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "⚙️",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 64.484375,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 72.890625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 80.578125,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 61.0625,
+              "width": 3.421875
+            },
+            {
+              "segment": "⚙️",
+              "x": 43.484375,
+              "width": 17.59375
+            },
+            {
+              "segment": " ",
+              "x": 40.078125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 36.953125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 33.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 28.0625,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 24.65625,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 16.921875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 123.953125,
+          "labelWidth": 87.953125,
+          "iconX": 98.953125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "ب",
+              "x": 63.84375,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 60.71875,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 54.953125,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 51.546875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 26.890625,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 32.203125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 40.078125,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 43.8125,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 102.984375,
+          "labelWidth": 66.984375,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "ק",
+              "x": 67.328125,
+              "width": 7.046875
+            },
+            {
+              "segment": "נ",
+              "x": 62.8125,
+              "width": 4.53125
+            },
+            {
+              "segment": "ה",
+              "x": 55.109375,
+              "width": 7.71875
+            },
+            {
+              "segment": " ",
+              "x": 51.703125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 26.890625,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 32.203125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 40.078125,
+              "width": 3.90625
+            },
+            {
+              "segment": "5",
+              "x": 43.96875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 110.375,
+          "labelWidth": 74.375,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 12.8125
+            },
+            {
+              "segment": "入",
+              "x": 12.796875,
+              "width": 12.8125
+            },
+            {
+              "segment": " ",
+              "x": 25.59375,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 29,
+              "width": 7.703125
+            },
+            {
+              "segment": "T",
+              "x": 36.6875,
+              "width": 7.984375
+            },
+            {
+              "segment": "C",
+              "x": 44.65625,
+              "width": 9.40625
+            },
+            {
+              "segment": " ",
+              "x": 54.046875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 57.453125,
+              "width": 5.328125
+            },
+            {
+              "segment": "2",
+              "x": 62.765625,
+              "width": 7.90625
+            },
+            {
+              "segment": ".",
+              "x": 70.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 74.390625,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 118.125,
+          "labelWidth": 82.125,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "⚙️",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 8.40625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 16.09375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 23.453125,
+              "width": 3.4375
+            },
+            {
+              "segment": "⚙️",
+              "x": 26.875,
+              "width": 17.59375
+            },
+            {
+              "segment": " ",
+              "x": 44.453125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 84.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 81.703125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 75.9375,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 72.53125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 47.875,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 53.1875,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 61.0625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 64.796875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 123.96875,
+          "labelWidth": 87.96875,
+          "iconX": 7,
+          "labelX": 25,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 43.5,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 51.90625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 59.59375,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 40.078125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 36.953125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 33.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 28.0625,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 24.65625,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 16.921875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 102.96875,
+          "labelWidth": 66.96875,
+          "iconX": 77.96875,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 50.90625,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 59.3125,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 67,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 47.46875,
+              "width": 3.4375
+            },
+            {
+              "segment": "ק",
+              "x": 40.4375,
+              "width": 7.046875
+            },
+            {
+              "segment": "נ",
+              "x": 35.921875,
+              "width": 4.53125
+            },
+            {
+              "segment": "ה",
+              "x": 28.21875,
+              "width": 7.71875
+            },
+            {
+              "segment": " ",
+              "x": 24.8125,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.90625
+            },
+            {
+              "segment": "5",
+              "x": 17.078125,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 110.375,
+          "labelWidth": 74.375,
+          "iconX": 85.375,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 12.8125
+            },
+            {
+              "segment": "入",
+              "x": 12.796875,
+              "width": 12.8125
+            },
+            {
+              "segment": " ",
+              "x": 25.59375,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 29,
+              "width": 7.703125
+            },
+            {
+              "segment": "T",
+              "x": 36.6875,
+              "width": 7.984375
+            },
+            {
+              "segment": "C",
+              "x": 44.65625,
+              "width": 9.40625
+            },
+            {
+              "segment": " ",
+              "x": 54.046875,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 57.453125,
+              "width": 5.328125
+            },
+            {
+              "segment": "2",
+              "x": 62.765625,
+              "width": 7.90625
+            },
+            {
+              "segment": ".",
+              "x": 70.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 74.390625,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 118.125,
+          "labelWidth": 82.125,
+          "iconX": 93.125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "⚙️",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 64.484375,
+              "width": 8.40625
+            },
+            {
+              "segment": "u",
+              "x": 72.890625,
+              "width": 7.703125
+            },
+            {
+              "segment": "y",
+              "x": 80.578125,
+              "width": 7.375
+            },
+            {
+              "segment": " ",
+              "x": 61.0625,
+              "width": 3.421875
+            },
+            {
+              "segment": "⚙️",
+              "x": 43.484375,
+              "width": 17.59375
+            },
+            {
+              "segment": " ",
+              "x": 40.078125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 36.953125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ي",
+              "x": 33.828125,
+              "width": 3.140625
+            },
+            {
+              "segment": "ع",
+              "x": 28.0625,
+              "width": 5.78125
+            },
+            {
+              "segment": " ",
+              "x": 24.65625,
+              "width": 3.421875
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.3125
+            },
+            {
+              "segment": "2",
+              "x": 5.3125,
+              "width": 7.890625
+            },
+            {
+              "segment": ".",
+              "x": 13.1875,
+              "width": 3.75
+            },
+            {
+              "segment": "5",
+              "x": 16.921875,
+              "width": 7.734375
+            }
+          ],
+          "buttonWidth": 123.953125,
+          "labelWidth": 87.953125,
+          "iconX": 98.953125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 56.375,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 111.25,
+          "labelWidth": 73.25,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": " ",
+              "x": 56.53125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 119.328125,
+          "labelWidth": 81.328125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": " ",
+              "x": 28,
+              "width": 3.734375
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": " ",
+              "x": 59.109375,
+              "width": 3.75
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 127.8125,
+          "labelWidth": 89.8125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "⚙️",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "⚙️",
+              "x": 29.390625,
+              "width": 19.234375
+            },
+            {
+              "segment": " ",
+              "x": 48.609375,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 92.78125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 89.359375,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 83.046875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 79.328125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 52.359375,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 58.15625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 66.796875,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 70.875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 134.203125,
+          "labelWidth": 96.203125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 43.828125,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 26.96875,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 111.25,
+          "labelWidth": 73.25,
+          "iconX": 84.25,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 51.90625,
+              "width": 3.75
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": " ",
+              "x": 27.125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 119.328125,
+          "labelWidth": 81.328125,
+          "iconX": 92.328125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": " ",
+              "x": 28,
+              "width": 3.734375
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": " ",
+              "x": 59.109375,
+              "width": 3.75
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 127.8125,
+          "labelWidth": 89.8125,
+          "iconX": 100.8125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "⚙️",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 70.53125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 79.71875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 88.140625,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 66.78125,
+              "width": 3.75
+            },
+            {
+              "segment": "⚙️",
+              "x": 47.5625,
+              "width": 19.234375
+            },
+            {
+              "segment": " ",
+              "x": 43.828125,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 26.96875,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 134.203125,
+          "labelWidth": 96.203125,
+          "iconX": 107.203125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 56.375,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 111.25,
+          "labelWidth": 73.25,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": " ",
+              "x": 56.53125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 119.328125,
+          "labelWidth": 81.328125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": " ",
+              "x": 28,
+              "width": 3.734375
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": " ",
+              "x": 59.109375,
+              "width": 3.75
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 127.8125,
+          "labelWidth": 89.8125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "ltr-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "B",
+            "u",
+            "y",
+            "⚙️",
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 25.65625,
+              "width": 3.75
+            },
+            {
+              "segment": "⚙️",
+              "x": 29.390625,
+              "width": 19.234375
+            },
+            {
+              "segment": " ",
+              "x": 48.609375,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 92.78125,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 89.359375,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 83.046875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 79.328125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 52.359375,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 58.15625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 66.796875,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 70.875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 134.203125,
+          "labelWidth": 96.203125,
+          "iconX": 7,
+          "labelX": 27,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 43.828125,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 26.96875,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 111.25,
+          "labelWidth": 73.25,
+          "iconX": 84.25,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ה",
+            "נ",
+            "ק",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 51.90625,
+              "width": 3.75
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": " ",
+              "x": 27.125,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 119.328125,
+          "labelWidth": 81.328125,
+          "iconX": 92.328125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "order": [
+            "买",
+            "入",
+            "B",
+            "T",
+            "C",
+            "1",
+            "2",
+            ".",
+            "5"
+          ],
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": " ",
+              "x": 28,
+              "width": 3.734375
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": " ",
+              "x": 59.109375,
+              "width": 3.75
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 127.8125,
+          "labelWidth": 89.8125,
+          "iconX": 100.8125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Noto Sans SC",
+              "postScriptName": "Noto-Sans-SC-Medium",
+              "glyphCount": 2
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 9
+            }
+          ]
+        },
+        {
+          "id": "rtl-symbols",
+          "text": "Buy ⚙️ بيع 12.5",
+          "order": [
+            "1",
+            "2",
+            ".",
+            "5",
+            "ع",
+            "ي",
+            "ب",
+            "⚙️",
+            "B",
+            "u",
+            "y"
+          ],
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 70.53125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 79.71875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 88.140625,
+              "width": 8.0625
+            },
+            {
+              "segment": " ",
+              "x": 66.78125,
+              "width": 3.75
+            },
+            {
+              "segment": "⚙️",
+              "x": 47.5625,
+              "width": 19.234375
+            },
+            {
+              "segment": " ",
+              "x": 43.828125,
+              "width": 3.75
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": " ",
+              "x": 26.96875,
+              "width": 3.734375
+            },
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            }
+          ],
+          "buttonWidth": 134.203125,
+          "labelWidth": 96.203125,
+          "iconX": 107.203125,
+          "labelX": 7,
+          "fonts": [
+            {
+              "familyName": "Arial",
+              "postScriptName": "ArialMT",
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Segoe UI Emoji",
+              "postScriptName": "SegoeUIEmoji",
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Inter",
+              "postScriptName": "Inter-Medium",
+              "glyphCount": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
