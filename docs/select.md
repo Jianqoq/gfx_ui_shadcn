@@ -37,8 +37,19 @@ an active session. Closed Home/End are inert; opening ArrowUp enters the last it
 is selected. Custom label formatting precedes mounted labels. An empty serialized single value
 uses the placeholder, while an empty multiple collection is the empty multiple state.
 
-The trigger opens on primary mousedown, with actual press modifiers. Keyboard/accessibility
-activation remains explicit. Trigger and Value publish measured native world geometry; Value
+The trigger opens on primary mousedown with actual press modifiers. Enter opens on keydown.
+The old raw Space handler also opened on keydown, bypassing the native release transaction.
+A native Trigger now lets gfx_ui own the Space press and release, including capture on a repeated
+down if the previous press was canceled. Typeahead can consume a Space down without undoing an
+earlier accepted press. Native pressed paint follows accepted keydowns and clears on release,
+blur, or window input cancellation. A custom Trigger follows Base's keyup click even after focus transfer or a typing Space.
+The Chromium and actual-window tests cover both render choices, held and repeated keys, typing,
+read-only state, and disable/re-enable transitions. The source capture records 112 key sequences
+across Nova/Vega and light/dark. Run the Release DX12 `select_trigger_availability` example for
+each theme with `SHADCN_SELECT_NATIVE=0` and `SHADCN_SELECT_NATIVE=1`. Native runs also check
+that window input cancellation clears pressed paint and prevents a late release from opening.
+
+Trigger and Value publish measured native world geometry; Value
 measurement does not depend on dispatched position events, so native/offscreen layout agrees.
 Groups label their actual native group. Trigger semantics expose the value and distinguish
 disabled from read-only. The retained closed popup is excluded from pointer/focus/AX participation.

@@ -1,4 +1,6 @@
-//! Real-window keyboard, focus, and pointer acceptance for a custom SelectTrigger.
+//! Real-window SelectTrigger input, focus and render-element acceptance.
+#[path = "select_trigger_availability/space.rs"]
+mod space;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
     gfx_ui::{
@@ -6,7 +8,7 @@ use gfx_ui_shadcn::{
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
         command::Command,
-        elements::Rect,
+        elements::{DynChildren, Rect},
         input::{Key, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
@@ -16,8 +18,8 @@ use gfx_ui_shadcn::{
         var::StateCell,
     },
     select::{
-        Select, SelectContentProps, SelectEvents, SelectItem, SelectItemProps, SelectState,
-        SelectTrigger, SelectTriggerProps, SelectValue,
+        Select, SelectContentProps, SelectEvents, SelectItem, SelectItemProps, SelectSelection,
+        SelectState, SelectTrigger, SelectTriggerProps, SelectValue,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -30,6 +32,10 @@ fn parameters() -> (String, String) {
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
         std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
     )
+}
+
+fn native_button() -> bool {
+    std::env::var("SHADCN_SELECT_NATIVE").as_deref() == Ok("1")
 }
 
 #[component(hierarchy:root {before select trigger after})]
@@ -89,27 +95,35 @@ impl WidgetInit for Scene {
             button.automation_id(id);
         }
 
-        let state = SelectState::single_with(Some("b".to_owned()), |_| "B".into());
+        let state = SelectState::single_with(Some("b".to_owned()), |value| {
+            if value == "g" {
+                "Green Apple"
+            } else {
+                "Banana"
+            }
+            .into()
+        });
         state.modal.set(false);
         self.select
             .configure(ctx, &state, SelectEvents::default())?;
         let owner = self.select.context();
-        let disabled = StateCell::new(true);
-        self.trigger.configure(
+        let disabled = StateCell::new(!native_button());
+        self.trigger.configure_with_style(
             ctx,
             &theme,
             &owner,
             SelectTriggerProps {
-                native_button: false,
+                native_button: native_button(),
                 disabled: Some(&disabled),
                 accessible_name: Some("Fruit"),
                 ..Default::default()
             },
+            space::PressPaint,
         )?;
         self.trigger.width(px(140.)).automation_id("subject");
         self.trigger.content_mut().configure(ctx, &owner, "")?;
         let item_theme = theme.clone();
-        self.select.set_content::<SelectItem, _>(
+        self.select.set_content::<DynChildren, _>(
             ctx,
             &theme,
             SelectContentProps {
@@ -117,19 +131,51 @@ impl WidgetInit for Scene {
                 viewport: Some(StateCell::new((500., 180.))),
                 ..Default::default()
             },
-            move |popup, ctx, owner| {
+            move |popup, _ctx, owner| {
                 popup.automation_id("popup");
-                popup.body_mut().configure(
-                    ctx,
-                    &item_theme,
-                    owner,
-                    SelectItemProps::new("b".to_owned(), "B"),
-                )
+                for (value, label) in [("b", "Banana"), ("g", "Green Apple")] {
+                    let owner = owner.clone();
+                    let theme = item_theme.clone();
+                    popup
+                        .body_mut()
+                        .handle()
+                        .push_with::<SelectItem, _>(move |item, ctx| {
+                            item.configure(
+                                ctx,
+                                &theme,
+                                &owner,
+                                SelectItemProps::new(value.to_owned(), label),
+                            )
+                        })
+                        .map_err(anyhow::Error::new)?;
+                }
+                Ok(())
             },
+        )?;
+        for (id, disable) in [("enable", false), ("disable", true)] {
+            let disabled = disabled.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(id, id, move |_| {
+                    disabled.set(disable);
+                    Ok(())
+                }),
+            )?;
+        }
+        let read_only = state.read_only.clone();
+        ctx.register_command(
+            self.id(),
+            &Command::new("readonly", "Make Select read only", move |_| {
+                read_only.set(true);
+                Ok(())
+            }),
         )?;
         ctx.register_command(
             self.id(),
-            &Command::new("enable", "Enable the Select Trigger", move |_| {
+            &Command::new("reset", "Reset the Select keyboard case", move |_| {
+                state.open.set(false);
+                state.read_only.set(false);
+                state.value.set(SelectSelection::Single(Some("b".into())));
                 disabled.set(false);
                 Ok(())
             }),
@@ -162,18 +208,34 @@ fn expanded(snapshot: &AutomationSnapshot) -> bool {
 
 async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = parameters();
+    let native = native_button();
     let fixture: Value = serde_json::from_str(include_str!(
         "../tests/fixtures/select-trigger-availability-browser.json"
     ))?;
-    let reference = fixture["reports"]
+    let matches_theme = |report: &&Value| report["style"] == style && report["mode"] == mode;
+    if !native {
+        let reference = fixture["reports"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(matches_theme)
+            .unwrap();
+        verify_availability(&ui, reference).await?;
+        println!("Custom SelectTrigger verified for {style}/{mode}");
+    }
+    let expected = fixture["spaceReports"]
         .as_array()
         .unwrap()
         .iter()
-        .find(|report| report["style"] == style && report["mode"] == mode)
+        .filter(matches_theme)
+        .find(|report| report["native"] == native)
         .unwrap();
+    space::verify(&ui, expected).await
+}
 
+async fn verify_availability(ui: &UiAutomation, reference: &Value) -> anyhow::Result<()> {
     ui.wait_for_id("subject").visible().await?;
-    let initial = snapshot(&ui).await?;
+    let initial = snapshot(ui).await?;
     let subject = initial.unique_node_by_automation_id("subject").unwrap();
     assert!(subject.disabled && subject.focusable && !subject.expandable);
     let bounds = subject.bounds;
@@ -190,10 +252,10 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
 
     ui.find_by_id("before").await?.focus().await?;
     ui.press_key(Key::Named(NamedKey::Tab)).await?;
-    assert_eq!(focused(&snapshot(&ui).await?), reference["disabledTab"]);
+    assert_eq!(focused(&snapshot(ui).await?), reference["disabledTab"]);
 
     ui.find_by_id("subject").await?.focus().await?;
-    assert_eq!(focused(&snapshot(&ui).await?), reference["programmatic"]);
+    assert_eq!(focused(&snapshot(ui).await?), reference["programmatic"]);
     let focused_ring = ui.screenshot_logical(ring).await?;
     assert_eq!(
         focused_ring.rgba8() != rest_ring.rgba8(),
@@ -208,42 +270,41 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
         Key::Character("b".into()),
     ] {
         ui.press_key(key).await?;
-        disabled_keys.push(expanded(&snapshot(&ui).await?));
+        disabled_keys.push(expanded(&snapshot(ui).await?));
     }
     assert_eq!(json!(disabled_keys), reference["disabledKeys"]);
 
     ui.find_by_id("before").await?.focus().await?;
     ui.move_mouse((470., 150.)).await?;
-    snapshot(&ui).await?;
+    snapshot(ui).await?;
     let rest_fill = ui.screenshot_logical(fill).await?;
     ui.move_mouse(center).await?;
-    snapshot(&ui).await?;
+    snapshot(ui).await?;
     let hovered_fill = ui.screenshot_logical(fill).await?;
     assert_eq!(
         hovered_fill.rgba8() != rest_fill.rgba8(),
         reference["hovered"]
     );
     ui.mouse_down_at(center, MouseButton::Left).await?;
-    let pressed = snapshot(&ui).await?;
+    let pressed = snapshot(ui).await?;
     assert_eq!(expanded(&pressed), reference["disabledPointerOpen"]);
     assert_eq!(focused(&pressed), reference["disabledPointerFocus"]);
     ui.mouse_up_at(center, MouseButton::Left).await?;
 
     ui.invoke_command("enable").await?;
-    snapshot(&ui).await?;
+    snapshot(ui).await?;
     ui.press_key(Key::Named(NamedKey::Tab)).await?;
-    assert_eq!(focused(&snapshot(&ui).await?), reference["enabledTab"]);
+    assert_eq!(focused(&snapshot(ui).await?), reference["enabledTab"]);
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
-    assert_eq!(expanded(&snapshot(&ui).await?), reference["enabledKeyOpen"]);
+    assert_eq!(expanded(&snapshot(ui).await?), reference["enabledKeyOpen"]);
     ui.press_key(Key::Named(NamedKey::Escape)).await?;
-    assert!(!expanded(&snapshot(&ui).await?));
+    assert!(!expanded(&snapshot(ui).await?));
     ui.mouse_down_at(center, MouseButton::Left).await?;
     assert_eq!(
-        expanded(&snapshot(&ui).await?),
+        expanded(&snapshot(ui).await?),
         reference["enabledPointerOpen"]
     );
     ui.mouse_up_at(center, MouseButton::Left).await?;
-    println!("Custom SelectTrigger verified for {style}/{mode}");
     Ok(())
 }
 

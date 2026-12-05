@@ -4,9 +4,11 @@
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
     "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/capture-select-trigger-availability.mjs": "5b01ef3ff05db93336a680ac16375f7870a0aebbbf3634b06d2ed8a3bb0efc65",
+    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs": "6b007a0c6069af60e5eaa23a498a6f0d6bf7d19ab7cf218f0c986fd41375ea34",
+    "reference/capture-select-trigger-availability.mjs": "17d85e9df33a13753be13b05992dfd7f6e63ce0562cb83ff9b84f7aa742c0fd0",
+    "reference/select-trigger-space.mjs": "b1a0699a68f25a84be5bf809796a87f178f6ff4d1251968b69eadb702818054f",
     "reference/select-trigger-availability.html": "71632971f8341d55db0450f06f11309e1a6724cad3d88b81e93d6940464c11d5",
-    "reference/select-trigger-availability.tsx": "416ba65f1cd037df2301c2e0debc491ccf0253d3a2c8eed699054d847ed35503"
+    "reference/select-trigger-availability.tsx": "1ff4474e57ffcad3a8cea659bb82d5a38965de004dbca76a4901fdc2cb6e2880"
   },
   "reports": [
     {
@@ -88,6 +90,896 @@
       "enabledTab": "subject",
       "enabledKeyOpen": true,
       "enabledPointerOpen": true
+    }
+  ],
+  "spaceReports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": true,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": true,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": false
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": false,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": true,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": true,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": false
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": false,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": true,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": true,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": false
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": false,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": true,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": true,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": false
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": true,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": true
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": true,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": false,
+      "phases": [
+        {
+          "name": "hold",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "blur-return",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "blur-return-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "typing-transfer-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-after-press",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "typing-timeout-repeat",
+          "down": false,
+          "active": false,
+          "repeated": {
+            "expanded": false,
+            "active": false
+          },
+          "up": true
+        },
+        {
+          "name": "disable",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "disable-enable",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "disabled-held",
+          "down": false,
+          "active": false,
+          "up": true
+        },
+        {
+          "name": "readonly",
+          "down": false,
+          "active": false,
+          "up": false
+        },
+        {
+          "name": "enter",
+          "down": true,
+          "active": false,
+          "up": true
+        }
+      ]
     }
   ]
 }

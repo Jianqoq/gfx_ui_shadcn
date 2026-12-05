@@ -91,13 +91,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let data = Provider::button(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let control = Control::default();
+        control.observe_space_cancellation(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             owner,
             fieldset,
             data,
             bindings,
-            control: Control::default(),
+            control,
             context: None,
             group: None,
             published: false,
@@ -219,6 +221,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             props.native_button,
             false,
         );
+        // Select filters Space for typeahead before publishing keyboard pressed paint.
         self.control.install_with_keys(
             self.inner.root.as_mut(),
             ctx,
@@ -226,6 +229,16 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &availability.native_disabled,
             ActivationKeys::None,
         );
+        let native_button = props.native_button;
+        self.inner.root.activation_keys(if native_button {
+            ActivationKeys::Space
+        } else {
+            ActivationKeys::None
+        });
+        self.inner
+            .root
+            .interaction_handle()
+            .set_space_capture_repeats(native_button);
         let (text, empty) = (view.text.clone(), view.empty.clone());
         let semantic_value =
             self.bindings
@@ -317,16 +330,40 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         });
         let c = context.clone();
         let disabled = availability.disabled.clone();
+        let control = self.control.clone();
         self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {
-            if disabled.get_val() || e.event.state != ElementState::Pressed {
+            let space = e.event.logical_key == Key::Named(NamedKey::Space);
+            if e.event.state == ElementState::Released {
+                if space && native_button {
+                    control.space_changed(false);
+                } else if space
+                    && !disabled.get_val()
+                    && let Ok(m) = c.model()
+                {
+                    // Base's custom button invokes click on the focused span's keyup.
+                    m.toggle_trigger(Some(ActivationSource::Keyboard))?;
+                }
+                return Ok(());
+            }
+            if disabled.get_val() {
                 return Ok(());
             }
             let Ok(m) = c.model() else { return Ok(()) };
-            let state = m.state()?;
-            if !state.available() {
+            let available = m.state()?.available();
+            let character = available
+                .then(|| m.character(&e.event.logical_key, modifiers))
+                .flatten();
+            if space && native_button {
+                if character.is_some() {
+                    e.prevent_keyboard_activation();
+                } else {
+                    control.space_changed(true);
+                }
+            }
+            if !available {
                 return Ok(());
             }
-            if let Some(c) = m.character(&e.event.logical_key, modifiers) {
+            if let Some(c) = character {
                 if let Some(id) = m.typeahead(c)? {
                     e.request_focus(id);
                 }
@@ -341,7 +378,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         e.request_focus(id);
                     }
                 }
-                Key::Named(NamedKey::Enter | NamedKey::Space) => {
+                Key::Named(NamedKey::Enter) => {
                     m.toggle_trigger(Some(ActivationSource::Keyboard))?;
                 }
 

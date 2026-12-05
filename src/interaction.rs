@@ -5,8 +5,9 @@ pub(crate) use visual::{HoverObservers, VisualObservers};
 use crate::{bindings::Bindings, fieldset::Reading, style::Interaction};
 use gfx_ui::{
     build::{BuildContext, Widget},
+    ids::ElementId,
     input::{ElementState, Key, MouseButton, NamedKey},
-    interaction::FocusPolicy,
+    interaction::{FocusPolicy, WindowKeyEvent},
     var::StateCell,
 };
 
@@ -90,11 +91,34 @@ impl Control {
             .set_if_changed(pressed && !self.state.get_val().disabled);
         self.refresh_press();
     }
-    fn space_changed(&self, pressed: bool) {
+    pub(crate) fn space_changed(&self, pressed: bool) {
         self.space_pressed
             .set_if_changed(pressed && !self.state.get_val().disabled);
         self.refresh_press();
     }
+    /// Listen to window cancellation only while keyboard pressed paint exists.
+    pub(crate) fn observe_space_cancellation(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        let control = self.clone();
+        let observer = ctx.keyboard_observer(owner, move |event| {
+            if matches!(event, WindowKeyEvent::Cancelled) {
+                control.space_changed(false);
+            }
+            Ok(())
+        })?;
+        let watch = self.space_pressed.watch(move |pressed| {
+            observer.set_enabled(pressed);
+        });
+        ctx.on_unmount(owner, move |_| {
+            drop(watch);
+            Ok(())
+        })?;
+        Ok(())
+    }
+
     fn refresh_press(&self) {
         change(&self.state, |s| {
             s.pressed =
