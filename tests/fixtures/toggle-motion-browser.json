@@ -10,7 +10,7 @@
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-motion.html": "737db7c3163f5d3c8dd7fa5a748370ca79c1d741e1aa22ea68a229f1bf94240a",
     "reference/toggle-motion.tsx": "932242458513ddbd1507df7e471a9a617cc0922be5c22ab4f715ef461b1a7915",
-    "reference/capture-toggle-motion.mjs": "37316ba1b8ab4761244a063eb58e371748a52c6a16533e803c978cf7cd78d12a",
+    "reference/capture-toggle-motion.mjs": "872e7e8b5c1409def7e81e4e736a48a3883d44f8da769d1b21620994906a384c",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
@@ -70,6 +70,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -176,6 +183,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -282,6 +296,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -355,6 +376,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -461,6 +489,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -567,6 +602,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -640,6 +682,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -746,6 +795,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -852,6 +908,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -925,6 +988,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -1031,6 +1101,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
       },
+      "space": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -1137,6 +1214,13 @@
         "time": 37.5,
         "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
+      "space": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [

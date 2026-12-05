@@ -7,7 +7,8 @@ use gfx_ui_shadcn::{
         command::Command,
         elements::{DynChildren, Rect},
         ids::ElementId,
-        input::{Key, ModifiersState, NamedKey},
+        input::{Key, KeyInput, ModifiersState, NamedKey},
+        interaction::component_event::ActivationSource,
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
@@ -91,7 +92,10 @@ fn configure_toggle(
             variant,
             ..Default::default()
         },
-        ToggleEvents::default(),
+        ToggleEvents::new(|_, event| {
+            assert_eq!(event.event.source, ActivationSource::Keyboard);
+            Ok(gfx_ui_shadcn::checkable::ChangeDecision::Accept)
+        }),
     )?;
     toggle.automation_id(id);
     Ok(())
@@ -336,8 +340,27 @@ fn main() -> anyhow::Result<()> {
                     "coalesced availability writes restarted the focus shadow",
                 );
 
-                ui.press_key(Key::Named(NamedKey::Space)).await?;
-                ui.wait_until_idle(Duration::from_secs(2)).await?;
+                let space = KeyInput::pressed(Key::Named(NamedKey::Space));
+                let phases = [
+                    ("down", space.clone()),
+                    ("up", space.released_version()),
+                    ("held", space.clone()),
+                    ("repeat", space.clone().repeat(true)),
+                    ("release after repeat", space.released_version()),
+                ];
+                let reference = frame["space"].as_array().unwrap();
+                assert_eq!(reference.len(), phases.len());
+                for ((phase, input), reference) in phases.into_iter().zip(reference) {
+                    ui.key(input).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let snapshot = ui.semantics_snapshot().await?;
+                    let node = snapshot.unique_node_by_automation_id("subject").unwrap();
+                    assert_eq!(node.pressed, reference.as_bool(), "{variant} Space {phase}");
+                }
+                if reference.last().unwrap().as_bool() == Some(false) {
+                    ui.press_key(Key::Named(NamedKey::Space)).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                }
                 assert_eq!(
                     ui.screenshot_logical(strip).await?.rgba8(),
                     quarter.rgba8(),

@@ -87,7 +87,11 @@ try {
       assert.equal(availabilityBatch.length, 150)
       assert.equal(availabilityBatch.shadow, forward.samples[1].shadow)
 
-      await page.keyboard.press("Space")
+      const isPressed = async () => (await id("subject").getAttribute("aria-pressed")) === "true"
+      await page.keyboard.down("Space")
+      const down = await isPressed()
+      await page.keyboard.up("Space")
+      const up = await isPressed()
       const pressed = await id("subject").evaluate(node => {
         const css = getComputedStyle(node)
         const sample = css.boxShadow
@@ -103,6 +107,18 @@ try {
       assert.equal(pressed.retained, true)
       assert.equal(pressed.time, 37.5)
       assert.equal(pressed.shadow, forward.samples[1].shadow)
+
+      await page.keyboard.down("Space")
+      const held = await isPressed()
+      await page.keyboard.down("Space")
+      const repeat = await isPressed()
+      await page.keyboard.up("Space")
+      const released = await isPressed()
+      const space = [down, up, held, repeat, released]
+      assert.deepEqual(space, variant === "joined"
+        ? [true, true, false, true, true]
+        : [false, true, true, true, false])
+      if (!released) await page.keyboard.press("Space")
 
       // Compare the reversal from the same frame that survived activation.
       await page.keyboard.press("Shift+Tab")
@@ -155,7 +171,7 @@ try {
         assert.ok(sizeChange.samples.every(sample => sample.shadow === sizeChange.initial.shadow))
       }
       assert.deepEqual(errors, [])
-      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, reverse, sizeChange })
+      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, space, reverse, sizeChange })
       await page.close()
     }
   }
@@ -175,7 +191,7 @@ try {
     browser: await browser.version(), sources, cases,
   }, null, 2) + "\n")
   console.log(cases.length + " Toggle motion scenes / " + cases.reduce((n, test) =>
-    n + test.forward.samples.length + 2 + test.reverse.samples.length + (test.sizeChange?.samples.length ?? 0), 0) + " states")
+    n + test.forward.samples.length + 2 + test.space.length + test.reverse.samples.length + (test.sizeChange?.samples.length ?? 0), 0) + " states")
 } finally {
   await browser?.close()
   await server.close()

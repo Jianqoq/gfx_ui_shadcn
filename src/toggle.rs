@@ -147,9 +147,10 @@ impl Toggle {
             };
             self.control
                 .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
-            self.root
-                .interaction_handle()
-                .set_descendant_click_activation(props.custom);
+            let interaction = self.root.interaction_handle();
+            // Base UI composite items activate on Space down, with keyboard provenance.
+            interaction.set_space_activation_on_press(self.group.is_some());
+            interaction.set_descendant_click_activation(props.custom);
             self.configure_skin(ctx, theme, &state, props, document)?;
             state::install(
                 self.root.as_mut(),

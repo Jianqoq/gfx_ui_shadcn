@@ -860,6 +860,13 @@ joined items share one border, and endpoint caps use 10px Nova / 8px Vega roundi
 row/square/all-borders conclusion came from missing global styles in the reference, not upstream
 behavior. Native code and failed-first regressions now follow the corrected reference.
 
+The pinned Base composite activates a ToggleGroup item on Space down, including repeat.
+Standalone Toggle follows the button release transaction. Native composite items opt into
+the renderer's press activation policy, which keeps the callback's keyboard source and the
+ordinary item-before-group transaction. The former shared release policy delayed the first
+state change and suppressed subsequent repeat activations. The motion oracle checks 60
+separate Space phases across both styles, modes and standalone or joined variants.
+
 Joined corner caps and the first outline border follow the committed direct child order,
 matching the browser's `:first-child` and `:last-child` selectors. Plain children at either
 end take that position. The old native layout used the filtered toggle membership for the
