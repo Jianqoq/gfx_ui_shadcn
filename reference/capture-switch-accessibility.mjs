@@ -85,7 +85,8 @@ async function browserStates(page) {
       nodes[id] = {
         name: ax.name.value, role: ax.role.value, enabled: !props.disabled,
         checked: props.checked === "true", focusable: props.focusable === true,
-        identity: ax.nodeId,
+        required: await page.locator(selector(id)).getAttribute("aria-required") === "true",
+        axRequired: props.required ?? null, identity: ax.nodeId,
       }
     }
     snapshots[phase] = nodes
@@ -93,6 +94,9 @@ async function browserStates(page) {
   for (const id of ids) assert.equal(snapshots.initial[id].checked, ["read-only", "disabled"].includes(id), id)
   for (const phase of phases.slice(1)) assert.ok(ids.every(id => snapshots[phase][id].checked))
   assert.ok(snapshots.initial.direct.enabled && !snapshots.updated.direct.enabled)
+  assert.equal(snapshots.initial.sibling.required, false)
+  assert.equal(snapshots.updated.sibling.required, true)
+  assert.ok(phases.every(phase => snapshots[phase]["read-only"].required))
   const labelActivation = []
   for (const [id, checked] of [["earlier-adjacent-label", false], ["adjacent-label", true]]) {
     await page.locator("#" + id).click()
@@ -116,7 +120,25 @@ async function browserStates(page) {
     assert.equal(host.name.value, hostName, "actual Chromium name of the native button")
     labelVisibility.push({ visible, name: expected, checked: true, hostName })
   }
-  return { snapshots, labelActivation, labelVisibility }
+  const explicitLabelReferences = []
+  const cycle = page.locator("#cycle-label-reference")
+  for (const [phase, name] of [
+    ["explicit", "Second ordered label First ordered label"],
+    ["missing", "Ignored ordered name"],
+    ["empty", "Ignored ordered name"],
+    ["automatic", names.ordered],
+  ]) {
+    await cycle.click()
+    assert.equal(await cycle.getAttribute("aria-label"), phase)
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: document.nodeId, selector: selector("ordered") })
+    const { nodes: [ax] } = await cdp.send("Accessibility.getPartialAXTree", { nodeId, fetchRelatives: false })
+    assert.equal(ax.name.value, name, phase)
+    assert.equal(ax.nodeId, identity.ordered, phase)
+    const checked = ax.properties.some(prop => prop.name === "checked" && prop.value.value === "true")
+    assert.equal(checked, true, phase)
+    explicitLabelReferences.push({ phase, name: ax.name.value, checked })
+  }
+  return { snapshots, labelActivation, labelVisibility, explicitLabelReferences }
 }
 
 let browser
@@ -125,9 +147,9 @@ try {
   await fs.mkdir(output, { recursive: true })
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe" })
   const page = await browser.newPage()
-  const { snapshots, labelActivation, labelVisibility } = await browserStates(page)
+  const { snapshots, labelActivation, labelVisibility, explicitLabelReferences } = await browserStates(page)
   const { commit: upstream } = JSON.parse(await fs.readFile(path.join(repo, "upstream/manifest.json"), "utf8"))
-  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots, labelActivation, labelVisibility }
+  const report = { upstream, chromium: browser.version(), browserSources: await hashes(sources), browser: snapshots, labelActivation, labelVisibility, explicitLabelReferences }
   await fs.writeFile(path.join(output, "browser.json"), JSON.stringify(report, null, 2) + "\n")
   if (exe) {
     const { [exe]: nativeExecutable } = await hashes([exe])
@@ -145,7 +167,9 @@ try {
     for (const phase of phases) for (const id of ids) {
       const observed = native.phases[phase][id]
       const expected = snapshots[phase][id]
-      for (const prop of ["name", "checked", "enabled", "focusable"]) {
+      // Chromium AX omits required for this role. Verify the native UIA property against the
+      // installed Switch's declaration and record the browser AX result separately.
+      for (const prop of ["name", "checked", "enabled", "focusable", "required"]) {
         if (observed[prop] === expected[prop]) continue
         mismatches.push({ phase, id, property: prop, native: observed[prop], browser: expected[prop] })
       }
@@ -161,6 +185,7 @@ try {
     }, null, 2) + "\n")
     assert.deepEqual(mismatches, [])
     assert.deepEqual(native.labelVisibility, labelVisibility)
+    assert.deepEqual(native.explicitLabelReferences, explicitLabelReferences)
     console.log(`${phases.length * ids.length} Windows UIA and Chromium AX state pairs match`)
   } else {
     console.log(`${phases.length * ids.length} Chromium AX states captured`)

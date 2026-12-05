@@ -187,7 +187,21 @@ Windows UI Automation with Chromium AX. Its four phases exercise an explicit
 name, a sibling Label before and after removal of the explicit name, wrapping
 and adjacent labels, and readonly and disabled states. Real UIA Toggle operates
 on writable switches. A readonly Switch retains its value and enabled state,
-while UIA rejects a disabled Switch's Toggle call. Runtime IDs remain stable.
+while UIA rejects a disabled Switch's Toggle call. The receipt verifies
+`IsRequiredForForm` against the installed Switch's authored `aria-required`
+declaration, including a readonly root and a live native-button update. It
+records Chromium's omitted AX `required` field separately. Runtime IDs
+remain stable. Headed Chrome also publishes the required property for the
+readonly Switch through UIA.
+[UIA property mapping](https://www.w3.org/TR/core-aam-1.2/#ariaRequiredTrue)
+
+The Windows provider audit has one open read-only property difference. Query
+`UIA_AriaPropertiesPropertyId` on the fixture's “Send receipts” Switch.
+Chrome's Windows provider includes `readonly=true`. The locked AccessKit
+Windows provider returns an empty property string for the same native
+control, even though the renderer publishes read-only metadata and Toggle
+leaves the value intact. This is a platform projection gap.
+[UIA read-only mapping](https://www.w3.org/TR/core-aam-1.2/#ariaReadonlyTrue)
 
 Label and FieldLabel publish their visible text as the first piece of their
 semantic content. A generated Switch reference can then read the enclosed control
@@ -203,6 +217,16 @@ then the first association in authored order. The input is a source sibling of
 the Switch root. Native layout hosts inside Label and FieldLabel preserve the
 authored parent and sibling topology. Native buttons still combine their
 ordered fallback labels. Every associated Label keeps its activation route.
+
+An authored label reference suppresses the generated reference on nonnative
+roots. The explicit targets contribute text in declaration order. An empty
+declaration or one with only missing targets leaves the authored fallback
+name available. Clearing the declaration restores generated-label selection.
+The previous snapshot selected the generated label after filtering the
+explicit references. At that point it could no longer distinguish an empty
+declaration from an absent one. The renderer now selects the applicable rule
+before filtering targets. The platform receipt also verifies that changing
+the reference preserves checked state and runtime identity.
 
 The Windows matrix covers all three generated-reference branches with multiple
 labels, native-button fallback, and activation of both competing adjacent

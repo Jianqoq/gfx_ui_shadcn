@@ -31,7 +31,7 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
-    semantics::SemanticRole,
+    semantics::{AssociatedLabelPolicy, SemanticRole},
     var::{State, StateCell},
 };
 
@@ -270,10 +270,14 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         let root = self.root.as_mut();
         checkable::install_semantics(root, state, props.switch.accessible_name);
         root.semantic_role(SemanticRole::Switch);
-        // The native button's host-language label is a fallback. A nonnative Switch uses
-        // Base UI's generated label reference, which takes priority over its explicit name.
+        // Base generates the reference only in the absence of an authored declaration.
+        // Native button roots instead use their host-language labels as fallback names.
         root.semantics_handle()
-            .set_associated_labels_fallback(native_button);
+            .set_associated_label_policy(if native_button {
+                AssociatedLabelPolicy::NativeFallback
+            } else {
+                AssociatedLabelPolicy::GeneratedReference
+            });
         LabelLink::use_generated_reference(ctx, root, !native_button)?;
         if let Some(link) = props.link {
             root.semantic_url(link.href);

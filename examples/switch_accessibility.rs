@@ -6,6 +6,7 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
+        ids::ElementId,
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
@@ -22,7 +23,7 @@ use gfx_ui_shadcn::{
     direct sibling_label sibling native_extra wrapped_label { wrapped { native_button_content } }
     outer_fallback implicit_label { implicit inline_tail }
     named_label { named } adjacent_early adjacent adjacent_label { hidden_label_detail } ordered_first ordered_second ordered
-    read_only disabled update toggle_label_display
+    read_only disabled update toggle_label_display cycle_label_reference
 })]
 struct Scene {
     #[child]
@@ -75,6 +76,8 @@ struct Scene {
     update: Button,
     #[child]
     toggle_label_display: Button,
+    #[child]
+    cycle_label_reference: Button,
 }
 
 fn position(widget: &mut impl StyleExt, x: f32, y: f32) {
@@ -96,8 +99,10 @@ impl WidgetInit for Scene {
         theme.provide_text_style(ctx, self.root.id())?;
 
         let direct = CheckableState::default();
+        let sibling = CheckableState::default();
         let read_only = CheckableState::new(true);
         read_only.read_only.set(true);
+        read_only.required.set(true);
         let disabled = CheckableState::new(true);
         disabled.disabled.set(true);
         for (switch, state, id, name, native_button, y) in [
@@ -111,7 +116,7 @@ impl WidgetInit for Scene {
             ),
             (
                 &mut self.sibling,
-                CheckableState::default(),
+                sibling.clone(),
                 "sibling",
                 "Sync controls",
                 true,
@@ -343,6 +348,47 @@ impl WidgetInit for Scene {
             .link()
             .connect(ctx, self.ordered.as_mut())?;
 
+        let ordered = self.ordered.semantics_handle();
+        let labels = [self.ordered_second.id(), self.ordered_first.id()];
+        let reference_phase = State::new("automatic".to_owned());
+        self.cycle_label_reference.configure(
+            ctx,
+            &theme,
+            ButtonProps {
+                label: "Change label reference",
+                ..Default::default()
+            },
+            ButtonEvents::new({
+                let phase = reference_phase.clone();
+                move |_| {
+                    let next = match phase.get_ref().as_str() {
+                        "automatic" => {
+                            ordered.set_labelled_by(labels);
+                            "explicit"
+                        }
+                        "explicit" => {
+                            ordered.set_labelled_by([ElementId::new(u64::MAX)]);
+                            "missing"
+                        }
+                        "missing" => {
+                            ordered.set_labelled_by([]);
+                            "empty"
+                        }
+                        _ => {
+                            ordered.clear_labelled_by();
+                            "automatic"
+                        }
+                    };
+                    phase.set(next.to_owned());
+                    Ok(())
+                }
+            }),
+        )?;
+        position(self.cycle_label_reference.as_mut(), 16., 343.);
+        self.cycle_label_reference
+            .automation_id("cycle-label-reference")
+            .accessible_name(&reference_phase);
+
         self.native_button_content
             .text("Cloud".to_owned())
             .semantic_role(SemanticRole::Label)
@@ -375,6 +421,7 @@ impl WidgetInit for Scene {
                 child_name.set("Device backup".to_owned());
                 sibling_name.set(String::new());
                 direct.disabled.set(true);
+                sibling.required.set(true);
                 Ok(())
             }),
         )?;
@@ -393,7 +440,7 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Switch platform accessibility".into(),
         width: 420,
-        height: 356,
+        height: 390,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

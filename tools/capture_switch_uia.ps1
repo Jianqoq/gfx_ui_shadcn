@@ -22,7 +22,7 @@ function FindFixtureElement($window, [string]$id) {
     if($result.Count -gt 1) { throw "Duplicate fixture ID $id" }
     if($result.Count -eq 0) { return $null }
     $ownerPid = $result[0].Current.ProcessId
-    if($ownerPid -eq 0) { return $null }
+    if(!$ownerPid) { return $null }
     if($ownerPid -ne $taskProcess.Id) { throw "Element $id belongs to process $ownerPid" }
     return $result[0]
 }
@@ -46,6 +46,7 @@ function Snapshot($window) {
             ariaRole = $automationRoles[$id]
             enabled = $node.Current.IsEnabled
             focusable = $node.Current.IsKeyboardFocusable
+            required = $node.Current.IsRequiredForForm
             checked = ($state -eq [System.Windows.Automation.ToggleState]::On)
             identity = @($node.GetRuntimeId()) -join '.'
         }
@@ -105,7 +106,7 @@ try {
     (FindFixtureElement $window 'update').GetCurrentPattern($invoke::Pattern).Invoke()
     $phases.updated = WaitForSnapshot $window {
         param($nodes)
-        !$nodes.direct.enabled -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync Backup sync' -and
+        !$nodes.direct.enabled -and $nodes.sibling.required -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync Backup sync' -and
             $nodes.implicit.name -eq 'Local storage Device backup privacy'
     }
     $actions.updated = Toggle $window 'direct'
@@ -130,8 +131,23 @@ try {
         if ($state.identity -ne $phases.initial.adjacent.identity) { throw 'Label visibility replaced the Switch' }
         [ordered]@{visible=$visible;name=$state.name;checked=$state.checked;hostName=$snapshot.sibling.name}
     })
+    $explicitLabelReferences = @(foreach ($phase in @('explicit', 'missing', 'empty', 'automatic')) {
+        $cycle = FindFixtureElement $window 'cycle-label-reference'
+        $cycle.GetCurrentPattern($invoke::Pattern).Invoke()
+        $deadline = [DateTime]::UtcNow.AddSeconds(4)
+        do {
+            $current = (FindFixtureElement $window 'cycle-label-reference').Current.Name
+            if ($current -eq $phase) { break }
+            Start-Sleep -Milliseconds 25
+        } while ([DateTime]::UtcNow -lt $deadline)
+        if ($current -ne $phase) { throw "Expected authored label reference phase $phase, got $current" }
+        $state = (Snapshot $window).ordered
+        if ($state.identity -ne $phases.initial.ordered.identity) { throw 'Changing an explicit label reference replaced the Switch' }
+        [ordered]@{phase=$phase;name=$state.name;checked=$state.checked}
+    })
     [ordered]@{
         phases=$phases;actions=$actions;labelActivation=$labelActivation;labelVisibility=$labelVisibility
+        explicitLabelReferences=$explicitLabelReferences
     } | ConvertTo-Json -Depth 10
 } finally {
     if(!$taskProcess.HasExited) {

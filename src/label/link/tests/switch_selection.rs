@@ -133,6 +133,20 @@ fn generated_switch_names_follow_current_source_order_without_changing_native_bu
 
         scene.toggle.semantic_labelled_by([first]);
         assert_eq!(assert_labels(scene.as_mut(), ctx, &["first"]), identity);
+        // CSS-hidden layout nodes remain valid explicit targets. Use an unallocated ID.
+        scene
+            .toggle
+            .semantic_labelled_by([gfx_ui::ids::ElementId::new(u64::MAX)]);
+        assert_eq!(assert_labels(scene.as_mut(), ctx, &[]), identity);
+        configure_switch(scene.toggle.as_mut(), ctx, true);
+        assert_eq!(
+            assert_labels(scene.as_mut(), ctx, &["second", "first", "next"]),
+            identity
+        );
+        configure_switch(scene.toggle.as_mut(), ctx, false);
+        assert_eq!(assert_labels(scene.as_mut(), ctx, &[]), identity);
+        scene.toggle.semantic_labelled_by([]);
+        assert_eq!(assert_labels(scene.as_mut(), ctx, &[]), identity);
         scene.toggle.semantics_handle().clear_labelled_by();
         assert_eq!(assert_labels(scene.as_mut(), ctx, &["next"]), identity);
     });
