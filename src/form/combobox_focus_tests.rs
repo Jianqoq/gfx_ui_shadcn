@@ -104,7 +104,7 @@ fn required_portal_validation_focuses_the_same_disclosure_as_the_official_combob
                 }
                 slot => panic!("unexpected official validation focus slot {slot}"),
             };
-            assert_eq!(invalid, Some(Some(focus)), "{kind}");
+            assert_eq!(invalid.and_then(|field| field.focus), Some(focus), "{kind}");
         });
     }
 }

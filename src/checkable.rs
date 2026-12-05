@@ -10,8 +10,8 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 pub(crate) use hit_area::HitArea;
-pub(crate) use model::Model;
 pub use model::{CheckableContext, CheckableFormSnapshot, CheckableSnapshot};
+pub(crate) use model::{FormName, Model};
 pub(crate) use skin::colors;
 use std::rc::Rc;
 

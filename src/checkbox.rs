@@ -22,8 +22,9 @@ use gfx_ui::{
 
 pub use crate::authored_link::AuthoredLink as CheckboxRenderLink;
 pub use group::{
-    CheckboxGroup, CheckboxGroupContext, CheckboxGroupEvents, CheckboxGroupHandler,
-    CheckboxGroupMember, CheckboxGroupState,
+    CheckboxGroup, CheckboxGroupContext, CheckboxGroupEvents, CheckboxGroupFieldContext,
+    CheckboxGroupFieldOptions, CheckboxGroupFieldState, CheckboxGroupFieldStatus,
+    CheckboxGroupHandler, CheckboxGroupMember, CheckboxGroupState, CheckboxGroupValidator,
 };
 
 #[derive(Clone, Copy, Default)]

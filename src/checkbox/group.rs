@@ -1,8 +1,13 @@
 //! Base CheckboxGroup composition for the built-in and authored Checkbox roots.
+mod field;
 mod member;
 mod model;
 mod selection;
 
+pub use field::{
+    CheckboxGroupFieldContext, CheckboxGroupFieldOptions, CheckboxGroupFieldState,
+    CheckboxGroupFieldStatus, CheckboxGroupValidator,
+};
 pub use member::CheckboxGroupMember;
 pub use model::CheckboxGroupContext;
 use model::Model;
@@ -81,8 +86,9 @@ impl CheckboxGroup {
     }
 
     fn prepare(&mut self, ctx: &BuildContext) -> Result<()> {
-        self.model.as_ref().unwrap().prepare(ctx);
-        Ok(())
+        let model = self.model.as_ref().unwrap();
+        model.prepare(ctx);
+        Ok(model.field().prepare(model, ctx)?)
     }
 
     pub fn handle(&self) -> DynChildrenHandle {
@@ -101,13 +107,55 @@ impl CheckboxGroup {
         accessible_name: &str,
         events: CheckboxGroupEvents,
     ) -> Result<()> {
+        self.configure_inner(ctx, state, accessible_name, events, None)
+    }
+
+    /// Attach the selection as one logical Base field over each member's native input.
+    pub fn configure_validated(
+        &mut self,
+        ctx: &mut BuildContext,
+        state: &CheckboxGroupState,
+        accessible_name: &str,
+        events: CheckboxGroupEvents,
+        field: CheckboxGroupFieldOptions<'_>,
+    ) -> Result<()> {
+        let model = self.model.as_ref().unwrap();
+        model.validate(ctx)?;
+        let control = model.field().control(ctx, model.context());
+        field
+            .form
+            .bind_control(ctx, self, Default::default(), control)?;
+        self.configure_inner(ctx, state, accessible_name, events, Some(field))
+    }
+
+    pub fn field_context(&self) -> CheckboxGroupFieldContext {
+        let model = self.model.as_ref().unwrap();
+        model.field().context(model.context())
+    }
+
+    fn configure_inner(
+        &mut self,
+        ctx: &BuildContext,
+        state: &CheckboxGroupState,
+        accessible_name: &str,
+        events: CheckboxGroupEvents,
+        field: Option<CheckboxGroupFieldOptions<'_>>,
+    ) -> Result<()> {
         let model = self.model.as_ref().unwrap();
         model.validate(ctx)?;
         ctx.validate_owner(self.id())?;
+        let field_disabled = field
+            .as_ref()
+            .map(|field| field.state.disabled.clone())
+            .unwrap_or_default();
+
+        let values = state.values.get_ref().clone();
+        model.field().configure(model, &values, field);
         self.root
             .accessible_name(accessible_name)
-            .semantic_disabled(model.disabled());
-        model.configure(state, events);
+            .semantic_disabled(model.disabled())
+            .semantic_invalid(model.field().invalid());
+        model.configure_with_field(state, events, field_disabled);
         Ok(())
     }
 }

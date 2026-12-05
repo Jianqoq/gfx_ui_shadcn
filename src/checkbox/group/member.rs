@@ -1,7 +1,7 @@
 use super::{CheckboxGroupContext, model::Model};
 use crate::{
     bindings::Bindings,
-    checkable::{ChangeDecision, CheckableEvents, CheckableState},
+    checkable::{ChangeDecision, CheckableContext, CheckableEvents, CheckableState},
 };
 use gfx_ui::{
     build::BuildContext,
@@ -42,12 +42,13 @@ impl Projection {
         group: &Model,
         parent: bool,
         bindings: &Bindings,
-        owner: ElementId,
+        (owner, input): (ElementId, CheckableContext),
         authored: &CheckableState,
         mixed: &StateCell<bool>,
         events: CheckableEvents,
     ) -> Self {
         let member = group.register(bindings, owner, &authored.value, &authored.disabled, parent);
+        member.bind_input(input);
         let snapshot = group.snapshot().clone();
         let source = snapshot.clone();
         let key = authored.value.clone();
@@ -116,7 +117,19 @@ impl Projection {
                 String::new()
             }
         });
+        let field_invalid = group.field().invalid().clone();
+        let local_invalid = authored.invalid.clone();
+        let availability = disabled.as_state().clone();
+        let invalid = bindings.cell(
+            [
+                field_invalid.dependency(),
+                local_invalid.dependency(),
+                availability.dependency(),
+            ],
+            move || local_invalid.get_val() || (!availability.get_val() && field_invalid.get_val()),
+        );
         let mut state = authored.clone();
+        state.invalid = invalid.as_state().clone();
         state.checked = checked.as_state().clone();
         state.disabled = disabled.as_state().clone();
         state.value = value.as_state().clone();

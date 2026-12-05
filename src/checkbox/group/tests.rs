@@ -133,3 +133,143 @@ fn checkbox_group_rebind_retires_previous_sources_and_context_unmounts() {
         assert!(context.values().is_err());
     });
 }
+
+#[test]
+fn checkbox_field_validates_all_enabled_inputs_and_focuses_the_registered_group_control() {
+    use crate::{
+        checkable::CheckableState,
+        checkbox::{Checkbox, CheckboxRenderProps},
+        form::{FieldProps, Form, ValidationMode},
+        theme::Theme,
+    };
+    use gfx_ui::testing::with_build_context;
+    #[component(hierarchy:form {group {parent first second}})]
+    struct Scene {
+        #[child]
+        form: Form,
+        #[child]
+        group: CheckboxGroup,
+        #[child]
+        parent: Checkbox,
+        #[child]
+        first: Checkbox,
+        #[child]
+        second: Checkbox,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let form = scene.form.context();
+        let group_state = CheckboxGroupState::new(values(&["a"]));
+        group_state.all_values.set(Some(values(&["a", "b"])));
+        let field_state = CheckboxGroupFieldState::default();
+        scene
+            .group
+            .configure_validated(
+                ctx,
+                &group_state,
+                "Delivery",
+                Default::default(),
+                CheckboxGroupFieldOptions {
+                    form: &form,
+                    name: "delivery",
+                    state: &field_state,
+                    mode: ValidationMode::OnBlur,
+                    validate: None,
+                },
+            )
+            .unwrap();
+        let group = scene.group.context();
+        let theme = Theme::default();
+        for (key, checkbox) in [
+            ("all", scene.parent.as_mut()),
+            ("a", scene.first.as_mut()),
+            ("b", scene.second.as_mut()),
+        ] {
+            let state = CheckableState::default();
+            state.value.set(key.into());
+            state.required.set(key != "all");
+            checkbox
+                .configure_grouped(
+                    ctx,
+                    &theme,
+                    &state,
+                    CheckboxRenderProps::default(),
+                    if key == "all" {
+                        CheckboxGroupMember::Parent(&group)
+                    } else {
+                        CheckboxGroupMember::Item(&group)
+                    },
+                    Default::default(),
+                )
+                .unwrap();
+            form.bind(
+                ctx,
+                checkbox,
+                FieldProps {
+                    name: Some("ignored"),
+                },
+            )
+            .unwrap();
+        }
+        let field = scene.group.field_context();
+        field.validate(ctx).unwrap();
+        let model = group.model().unwrap();
+        assert_eq!(model.field_focus_target(), Some(scene.first.id()));
+        assert_eq!(field.status.get_val().valid, Some(false));
+        assert_eq!(
+            form.field_values(ctx)
+                .unwrap()
+                .get::<Vec<String>>("delivery"),
+            Some(&values(&["a"]))
+        );
+        assert_eq!(
+            form.data(ctx).unwrap().entries,
+            [("delivery".into(), "a".into())]
+        );
+        assert_eq!(
+            scene
+                .parent
+                .context()
+                .form_snapshot(Some("ignored"))
+                .unwrap()
+                .name,
+            None
+        );
+        assert!(
+            !scene
+                .first
+                .context()
+                .form_snapshot(None)
+                .unwrap()
+                .value_missing
+        );
+        assert!(
+            scene
+                .second
+                .context()
+                .form_snapshot(None)
+                .unwrap()
+                .value_missing
+        );
+        assert!(!form.check_validity(ctx).unwrap());
+
+        group_state.values.set(values(&["a", "b"]));
+        model.field().prepare(&model, ctx).unwrap();
+        assert_eq!(field.status.get_val().valid, Some(true));
+        assert!(field.status.get_val().dirty && field.status.get_val().filled);
+        assert!(field.errors.errors.get_ref().is_empty());
+        assert!(form.check_validity(ctx).unwrap());
+
+        field_state.disabled.set(true);
+        model.field().prepare(&model, ctx).unwrap();
+        assert_eq!(field.status.get_val().valid, None);
+        assert!(
+            form.field_values(ctx)
+                .unwrap()
+                .get::<Vec<String>>("delivery")
+                .is_none()
+        );
+        assert!(form.data(ctx).unwrap().entries.is_empty());
+    });
+}

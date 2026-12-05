@@ -1,8 +1,12 @@
 use super::{
     CheckboxGroupEvents, CheckboxGroupState,
+    field::{self, Field},
     selection::{ChildEdit, Cycle},
 };
-use crate::{bindings::Bindings, checkable::ChangeDecision};
+use crate::{
+    bindings::Bindings,
+    checkable::{ChangeDecision, CheckableContext},
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -37,6 +41,7 @@ pub(super) struct Member {
     pub parent: bool,
     owner: ElementId,
     live: Cell<bool>,
+    input: RefCell<Option<CheckableContext>>,
 }
 
 struct Inner {
@@ -54,6 +59,8 @@ struct Inner {
     membership: Cell<u64>,
     prepared: Cell<Option<(u64, u64)>>,
     controls: State<Vec<ElementId>>,
+    field: Field,
+    field_focus: Cell<Option<ElementId>>,
     redraw: Weak<Cell<bool>>,
 }
 
@@ -72,7 +79,7 @@ impl Drop for Lease {
 }
 
 impl CheckboxGroupContext {
-    pub(super) fn model(&self) -> Option<Model> {
+    pub(in crate::checkbox) fn model(&self) -> Option<Model> {
         self.0.upgrade().filter(|m| m.alive.get()).map(Model)
     }
 
@@ -102,6 +109,8 @@ impl Model {
             membership: Cell::default(),
             prepared: Cell::default(),
             controls: State::default(),
+            field: Field::default(),
+            field_focus: Cell::default(),
             redraw: Rc::downgrade(&root.get_base().get_redraw_signal()),
         }));
         let lease = Lease(model.clone());
@@ -136,7 +145,12 @@ impl Model {
             .ok_or_else(|| anyhow::anyhow!("CheckboxGroup is not configured"))
     }
 
-    pub fn configure(&self, state: &CheckboxGroupState, events: CheckboxGroupEvents) {
+    pub fn configure_with_field(
+        &self,
+        state: &CheckboxGroupState,
+        events: CheckboxGroupEvents,
+        field_disabled: StateCell<bool>,
+    ) {
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
@@ -157,6 +171,7 @@ impl Model {
                 state.values.dependency(),
                 state.all_values.dependency(),
                 state.disabled.dependency(),
+                field_disabled.dependency(),
             ],
             move || {
                 let values = source.values.get_ref();
@@ -164,7 +179,7 @@ impl Model {
                     selected: values.iter().cloned().collect(),
                     values: values.clone(),
                     all: source.all_values.get_ref().clone(),
-                    disabled: source.disabled.get_val(),
+                    disabled: source.disabled.get_val() || field_disabled.get_val(),
                 }
             },
         );
@@ -207,13 +222,51 @@ impl Model {
         &self.0.controls
     }
 
+    pub(in crate::checkbox) fn field(&self) -> &Field {
+        &self.0.field
+    }
+
+    pub fn field_name(&self) -> &State<Option<String>> {
+        self.0.field.name()
+    }
+
+    pub(super) fn field_inputs(&self, ctx: &BuildContext) -> anyhow::Result<Vec<field::Input>> {
+        let mut inputs = Vec::new();
+        self.each_attached(ctx, |member| {
+            if let Some(context) = member.input.borrow().clone() {
+                inputs.push(context.form_snapshot(None).map(|snapshot| field::Input {
+                    owner: member.owner,
+                    parent: member.parent,
+                    context,
+                    snapshot,
+                }));
+            }
+        });
+        let inputs: Vec<_> = inputs.into_iter().collect::<anyhow::Result<_>>()?;
+        self.0.field_focus.set(
+            inputs
+                .iter()
+                .find(|input| !input.parent)
+                .map(|input| input.owner),
+        );
+        Ok(inputs)
+    }
+
+    pub(super) fn field_focus_target(&self) -> Option<ElementId> {
+        self.0.field_focus.get()
+    }
+
+    pub(super) fn redraw(&self) {
+        if let Some(signal) = self.0.redraw.upgrade() {
+            signal.set(true);
+        }
+    }
+
     fn changed(&self) {
         self.0
             .membership
             .set(self.0.membership.get().wrapping_add(1));
-        if let Some(signal) = self.0.redraw.upgrade() {
-            signal.set(true);
-        }
+        self.redraw();
     }
 
     pub(super) fn register(
@@ -230,6 +283,7 @@ impl Model {
             disabled: disabled.clone(),
             parent,
             live: Cell::new(true),
+            input: RefCell::default(),
         });
         self.0.members.borrow_mut().push(Rc::downgrade(&member));
         self.changed();
@@ -294,6 +348,13 @@ impl Model {
         });
         drop(snapshot);
         self.0.controls.set_if_changed(controls);
+        let mut focus = None;
+        self.each_attached(ctx, |member| {
+            if focus.is_none() && !member.parent && member.input.borrow().is_some() {
+                focus = Some(member.owner);
+            }
+        });
+        self.0.field_focus.set(focus);
     }
 
     pub(super) fn generation(&self) -> u64 {
@@ -380,7 +441,14 @@ impl Model {
             self.0.bindings.clear();
             self.0.configuration.take();
             self.0.members.borrow_mut().clear();
+            self.0.field.retire();
             self.0.controls.set_if_changed(Vec::new());
         }
+    }
+}
+
+impl Member {
+    pub(super) fn bind_input(&self, input: CheckableContext) {
+        self.input.replace(Some(input));
     }
 }

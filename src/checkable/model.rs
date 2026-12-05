@@ -7,7 +7,7 @@ use gfx_ui::{
     interaction::component_event::Activated,
     layout::LayoutTreeScope,
     scene::event_ctx::EventCtx,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -29,18 +29,27 @@ pub struct CheckableFormSnapshot {
     pub disabled: bool,
     pub input_disabled: bool,
     pub value: String,
+    pub name: Option<String>,
     pub required: bool,
     pub will_validate: bool,
     pub value_missing: bool,
+    pub custom_validity: Option<String>,
     pub valid: bool,
     pub entries: Vec<(String, String)>,
 }
+#[derive(Clone)]
+pub(crate) enum FormName {
+    Author,
+    Parent,
+    Field(State<Option<String>>),
+}
+
 #[derive(Clone)]
 struct Configuration {
     state: CheckableState,
     mixed: StateCell<bool>,
     events: CheckableEvents,
-    include_name: bool,
+    name: FormName,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct Stamp {
@@ -80,6 +89,7 @@ struct Inner {
     input_checked: Cell<bool>,
     input_mixed: Cell<bool>,
     tracked_checked: Cell<bool>,
+    custom_validity: RefCell<Option<String>>,
 }
 #[derive(Clone)]
 pub(crate) struct Model(Rc<Inner>);
@@ -127,6 +137,17 @@ impl CheckableContext {
     pub fn form_snapshot(&self, name: Option<&str>) -> anyhow::Result<CheckableFormSnapshot> {
         self.model()?.form_snapshot(name)
     }
+    /// Set the retained input's custom constraint independently of its checked state and entries.
+    /// An empty message clears the constraint, including on a currently disabled input.
+    pub fn set_custom_validity(&self, message: &str) -> anyhow::Result<()> {
+        let model = self.model()?;
+        model.configuration()?;
+        model
+            .0
+            .custom_validity
+            .replace((!message.is_empty()).then(|| message.to_owned()));
+        Ok(())
+    }
     /// HTML reset changes the hidden input, not the rendered Base checked state or its tracker.
     pub fn reset_input(&self) -> anyhow::Result<()> {
         self.model()?.reset_input()
@@ -147,6 +168,7 @@ impl Model {
             input_checked: Cell::new(false),
             input_mixed: Cell::new(false),
             tracked_checked: Cell::new(false),
+            custom_validity: RefCell::default(),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(owner.id(), move |_| {
@@ -190,7 +212,7 @@ impl Model {
         mixed: StateCell<bool>,
         events: CheckableEvents,
     ) -> anyhow::Result<()> {
-        self.configure_with_form_name(ctx, state, mixed, events, true)
+        self.configure_with_form_name(ctx, state, mixed, events, FormName::Author)
     }
 
     pub(crate) fn configure_with_form_name(
@@ -199,7 +221,7 @@ impl Model {
         state: &CheckableState,
         mixed: StateCell<bool>,
         events: CheckableEvents,
-        include_name: bool,
+        name: FormName,
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
         ctx.validate_owner(self.0.owner)?;
@@ -211,7 +233,7 @@ impl Model {
             state: state.clone(),
             mixed: mixed.clone(),
             events,
-            include_name,
+            name,
         }));
         self.reconcile();
         self.0
@@ -294,8 +316,17 @@ impl Model {
         let value = c.state.value.get_ref().clone();
         let required = c.state.required.get_val();
         let missing = required && !checked;
+        let custom_validity = self.0.custom_validity.borrow().clone();
         let mut entries = Vec::new();
-        if let Some(name) = name.filter(|n| c.include_name && !n.is_empty() && !input_disabled) {
+        let field_name = match &c.name {
+            FormName::Field(source) => Some(source.get_ref()),
+            _ => None,
+        };
+        let name = match &c.name {
+            FormName::Parent => None,
+            _ => field_name.as_deref().and_then(Option::as_deref).or(name),
+        };
+        if let Some(name) = name.filter(|n| !n.is_empty() && !input_disabled) {
             // The separate unchecked hidden input follows rendered ROOT checkedness. A native
             // reset may therefore temporarily leave both entries, or neither, just like HTML.
             if !c.state.checked.get_val()
@@ -313,10 +344,12 @@ impl Model {
             disabled,
             input_disabled,
             value,
+            name: name.map(str::to_owned),
             required,
             will_validate: !input_disabled,
             value_missing: missing,
-            valid: !missing,
+            valid: !missing && custom_validity.is_none(),
+            custom_validity,
             entries,
         })
     }

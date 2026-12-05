@@ -15,8 +15,15 @@ impl Model {
             let input = context.form_snapshot(name)?;
             Ok(FieldSnapshot {
                 entries: input.entries,
-                error: (input.will_validate && input.value_missing)
-                    .then_some(ValidationError::ValueMissing),
+                error: input
+                    .will_validate
+                    .then(|| {
+                        input
+                            .custom_validity
+                            .map(ValidationError::Custom)
+                            .or(input.value_missing.then_some(ValidationError::ValueMissing))
+                    })
+                    .flatten(),
                 focus_target: Some(target),
             })
         })

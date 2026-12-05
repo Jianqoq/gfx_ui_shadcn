@@ -186,9 +186,7 @@ roots use the same group, form and paint path as the built-in root.
   checkboxes suppress their standalone unchecked entry, and the parent cannot
   submit an entry. Reset updates native hidden-input checkedness independently
   from published group selection. The selected keys keep caller-defined order.
-- Use the surrounding native Form for aggregate validation policy. This change
-  covers the Checkbox group's native select-all and per-input form behavior.
-  Base UI's separate aggregate Field validation lifecycle still needs parity work.
+- For Base Field validation, use [group field validation](#checkbox-group-field-validation).
 
 The [Chromium and DX12 comparison](screenshots/checkbox-group/summary.json)
 matches 60 states across Nova and Vega in light and dark mode. It compares
@@ -201,4 +199,57 @@ entries and input state. The 352 solid paint points are equal. The 96 full
 cargo build --release --locked --features dx12 --example checkbox_group
 node reference/capture-checkbox-group.mjs artifacts/checkbox-group target/release/examples/checkbox_group.exe
 python tools/compare_checkbox_group.py artifacts/checkbox-group
+```
+
+## Checkbox group Field validation
+
+`CheckboxGroup::configure_validated` registers the selection once as a named
+logical field. Each hidden checkbox still owns its checkedness, required
+constraint, custom validity and successful entry. The group field name takes
+priority over member names. The parent keeps its unnamed input and never
+submits an entry. `FormEvent::field_values` returns the ordered selection as
+`Vec<String>` under the field name, alongside the existing native FormData.
+
+The Base validator uses the first enabled invalid input in mount order. If all
+enabled inputs are valid it uses the first enabled input. Disabled inputs keep
+raw validity but do not participate in native blocking. Error focus targets
+the first ordinary checkbox in the group. Pointer submission carries pointer
+focus visibility to that target. A keyboard submission keeps visible focus.
+
+`CheckboxGroupFieldOptions` supports synchronous validation on submit, on
+blur and on change. Submit mode also revalidates on change after an attempted
+submit. The context publishes dirty, touched, filled and focused state.
+`CheckboxGroupFieldContext::apply_errors` presents a server response in the
+current UI event and preserves first-invalid focus after a previous successful
+submission. A selection change clears the displayed server errors. An
+identical later response is delivered again.
+
+`CheckboxGroupFieldContext::configure_error` connects the visual FieldError
+and publishes the description relation to its members. Base-generated errors
+enter the shadcn wrapper as authored children. Multiple messages therefore
+use an unmarked, unindented list in their original order. The ordinary
+`FieldErrorState::errors` path retains its deduplication, bullets and row gap.
+
+The [Chromium and DX12 receipt](screenshots/checkbox-field-validation/summary.json)
+covers the three synchronous validation modes in Nova and Vega, light and dark.
+It compares change/blur timing before and after an attempted submit, logical
+form values, native entries, disabled and required inputs, multi-message errors,
+repeated server responses, focus, accessibility relations and control bounds.
+Across 252 matched states, the 828 solid checkbox samples differ by at most
+one 8-bit channel value. The 240 full checkbox crops differ by up to 22 at
+edges. The 36 error-text regions have a maximum mean channel difference of
+7.34. The worst dark scene uses the same solid red and row positions in both
+captures. Chromium applies colored subpixel coverage while the native text
+edges in these captures use grayscale coverage.
+
+- [Chromium multi-message error](screenshots/checkbox-field-validation/browser-custom.png)
+- [DX12 multi-message error](screenshots/checkbox-field-validation/native-custom.png)
+
+Async validators, debounce and general Base Field registration for other control
+families remain open.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_field_validation
+node reference/capture-checkbox-field-validation.mjs artifacts/checkbox-field-validation target/release/examples/checkbox_field_validation.exe
+python tools/compare_checkbox_field_validation.py artifacts/checkbox-field-validation
 ```

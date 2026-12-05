@@ -1,5 +1,6 @@
 //! Native form ownership, successful-entry ordering, constraint focus and cancellable actions.
 mod model;
+mod validation;
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -9,6 +10,7 @@ use gfx_ui::{
     scene::event_ctx::EventCtx,
 };
 pub(crate) use model::{ControlOwner, button::FormButton};
+pub use validation::{FormFieldValues, ValidationMode};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ButtonType {
@@ -79,6 +81,7 @@ pub struct Control {
     blocker: bool,
     explicit_editor_owner: bool,
     read: Read,
+    validation: Option<validation::Registration>,
     reset: Option<Rc<dyn Fn() -> anyhow::Result<()>>>,
 }
 impl Control {
@@ -91,6 +94,7 @@ impl Control {
             blocker: false,
             explicit_editor_owner: false,
             read: Rc::new(read),
+            validation: None,
             reset: None,
         }
     }
@@ -100,6 +104,15 @@ impl Control {
     }
     pub(crate) fn with_explicit_editor_owner(mut self) -> Self {
         self.explicit_editor_owner = true;
+        self
+    }
+
+    pub(crate) fn with_validation(
+        mut self,
+        value: impl Fn() -> Option<(String, Rc<dyn std::any::Any>)> + 'static,
+        commit: impl Fn(&BuildContext, &FormFieldValues) -> anyhow::Result<()> + 'static,
+    ) -> Self {
+        self.validation = Some(validation::Registration::new(value, commit));
         self
     }
 
@@ -125,10 +138,16 @@ pub struct FormProps {
 pub struct FormEvent {
     canceled: bool,
     submitter: Option<ElementId>,
+    field_values: FormFieldValues,
 }
 impl FormEvent {
     pub fn submitter(&self) -> Option<ElementId> {
         self.submitter
+    }
+
+    /// Values from the named logical Base fields at the time of submission.
+    pub fn field_values(&self) -> &FormFieldValues {
+        &self.field_values
     }
 
     pub fn cancel(&mut self) {
@@ -171,13 +190,33 @@ impl FormContext {
     pub fn data(&self, ctx: &BuildContext) -> anyhow::Result<FormData> {
         Ok(self.model()?.collect(ctx)?.0)
     }
+    pub fn field_values(&self, ctx: &BuildContext) -> anyhow::Result<FormFieldValues> {
+        self.model()?.field_values(ctx)
+    }
+
+    pub(crate) fn submit_attempted(&self) -> bool {
+        self.model().is_ok_and(|model| model.submit_attempted.get())
+    }
+
+    pub(crate) fn field_error_focus(
+        &self,
+        ctx: &BuildContext,
+    ) -> anyhow::Result<Option<ElementId>> {
+        let model = self.model()?;
+        if model.submitted.replace(false) {
+            Ok(model.collect(ctx)?.1.and_then(|invalid| invalid.focus))
+        } else {
+            Ok(None)
+        }
+    }
+
     pub fn check_validity(&self, ctx: &BuildContext) -> anyhow::Result<bool> {
         Ok(self.model()?.collect(ctx)?.1.is_none())
     }
     /// Validate and request focus for the first invalid control.
     pub fn report_validity<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
         let (_, invalid) = self.model()?.collect(&event.build_context()?)?;
-        if let Some(Some(id)) = invalid {
+        if let Some(id) = invalid.and_then(|invalid| invalid.focus) {
             event.request_focus_with_visibility(id, true);
         }
         Ok(invalid.is_none())
@@ -193,30 +232,35 @@ impl FormContext {
 
     fn submit_in(&self, ctx: &BuildContext) -> anyhow::Result<(bool, Option<ElementId>)> {
         self.submit_with(ctx, None)
+            .map(|(submitted, invalid)| (submitted, invalid.and_then(|field| field.focus)))
     }
 
     fn submit_with(
         &self,
         ctx: &BuildContext,
         submitter: Option<&model::button::Submitter>,
-    ) -> anyhow::Result<(bool, Option<ElementId>)> {
+    ) -> anyhow::Result<(bool, Option<model::InvalidField>)> {
         let model = self.model()?;
-        let (data, invalid) = model.collect_with(ctx, submitter)?;
         let configuration = model.configuration();
-        if !configuration.0.no_validate
-            && !submitter.is_some_and(|button| button.no_validate)
-            && let Some(target) = invalid
-        {
-            return Ok((false, target));
+        let validate =
+            !configuration.0.no_validate && !submitter.is_some_and(|button| button.no_validate);
+        if validate {
+            model.commit_validation(ctx)?;
+        }
+        let (data, invalid) = model.collect_with(ctx, submitter)?;
+        if validate && let Some(target) = invalid {
+            return Ok((false, Some(target)));
         }
         let mut details = FormEvent {
             submitter: submitter.map(|button| button.id),
+            field_values: model.field_values(ctx)?,
             ..Default::default()
         };
         if let Some(handler) = configuration.1.on_submit {
             handler(&data, &mut details)?;
         }
         self.model()?;
+        model.submitted.set(!details.canceled);
         Ok((!details.canceled, None))
     }
     pub fn reset<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {

@@ -88,6 +88,12 @@ pub(super) enum Implicit {
     Submit,
     None,
 }
+#[derive(Clone, Copy)]
+pub(super) struct InvalidField {
+    pub focus: Option<ElementId>,
+    pub logical: bool,
+}
+
 type Order = Vec<Weak<Entry>>;
 pub(super) struct Model {
     alive: Cell<bool>,
@@ -99,6 +105,8 @@ pub(super) struct Model {
     order: RefCell<Order>,
     prepared: Cell<Option<(u64, u64)>>,
     configuration: RefCell<(FormProps, FormEvents)>,
+    pub(super) submit_attempted: Cell<bool>,
+    pub(super) submitted: Cell<bool>,
 }
 impl Model {
     pub fn new(ctx: &mut BuildContext, owner: ElementId) -> Rc<Self> {
@@ -113,6 +121,8 @@ impl Model {
             order: RefCell::default(),
             prepared: Cell::new(None),
             configuration: RefCell::new((FormProps::default(), FormEvents::default())),
+            submit_attempted: Cell::default(),
+            submitted: Cell::default(),
         });
         registry
             .upgrade()
@@ -229,10 +239,45 @@ impl Model {
             .filter(|e| e.alive.get())
             .collect())
     }
-    pub fn collect(
+    fn validators(
         &self,
         ctx: &BuildContext,
-    ) -> anyhow::Result<(FormData, Option<Option<ElementId>>)> {
+    ) -> anyhow::Result<Vec<(Rc<Entry>, validation::Registration)>> {
+        Ok(self
+            .ordered(ctx)?
+            .into_iter()
+            .filter_map(|field| {
+                let control = field.control.borrow();
+                let registration = control.as_ref()?.validation.clone()?;
+                Some((field.clone(), registration))
+            })
+            .collect())
+    }
+
+    pub fn field_values(&self, ctx: &BuildContext) -> anyhow::Result<FormFieldValues> {
+        let mut values = FormFieldValues::default();
+        for (_, registration) in self.validators(ctx)? {
+            if let Some((name, value)) = (registration.value)() {
+                values.insert(name, value);
+            }
+        }
+        Ok(values)
+    }
+
+    pub fn commit_validation(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.submit_attempted.set(true);
+        let registrations = self.validators(ctx)?;
+        let values = self.field_values(ctx)?;
+        for (owner, registration) in registrations {
+            if owner.alive.get() && (registration.value)().is_some() {
+                (registration.commit)(ctx, &values)?;
+            }
+            anyhow::ensure!(self.alive(), "Form retired while validating fields");
+        }
+        Ok(())
+    }
+
+    pub fn collect(&self, ctx: &BuildContext) -> anyhow::Result<(FormData, Option<InvalidField>)> {
         self.collect_with(ctx, None)
     }
 
@@ -240,7 +285,7 @@ impl Model {
         &self,
         ctx: &BuildContext,
         submitter: Option<&button::Submitter>,
-    ) -> anyhow::Result<(FormData, Option<Option<ElementId>>)> {
+    ) -> anyhow::Result<(FormData, Option<InvalidField>)> {
         let extra =
             submitter.and_then(|button| button.entry.as_ref().map(|entry| (button.id, entry)));
         for _ in 0..64 {
@@ -283,7 +328,10 @@ impl Model {
                     break;
                 }
                 if snapshot.error.is_some() && invalid.is_none() {
-                    invalid = Some(snapshot.focus_target);
+                    invalid = Some(InvalidField {
+                        focus: snapshot.focus_target,
+                        logical: control.validation.is_some(),
+                    });
                 }
                 entries.extend(snapshot.entries);
             }

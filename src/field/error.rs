@@ -40,15 +40,30 @@ enum Content {
     List(Vec<String>),
     Custom,
 }
-fn resolve(errors: &[Option<String>], children: Option<&str>, custom: bool) -> Content {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ListPresentation {
+    Recipe,
+    Authored,
+}
+
+fn resolve(
+    errors: &[Option<String>],
+    children: Option<&str>,
+    custom: bool,
+    list: ListPresentation,
+) -> Content {
     if custom {
         return Content::Custom;
     }
     if let Some(text) = children.filter(|s| !s.is_empty()) {
         return Content::Text(text.to_owned());
     }
-    let mut seen = HashSet::new();
-    let unique: Vec<_> = errors.iter().filter(|m| seen.insert(*m)).collect();
+    let unique: Vec<_> = if list == ListPresentation::Authored {
+        errors.iter().collect()
+    } else {
+        let mut seen = HashSet::new();
+        errors.iter().filter(|m| seen.insert(*m)).collect()
+    };
     if unique.len() <= 1 {
         unique
             .first()
@@ -83,7 +98,7 @@ impl ErrorLine {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
-    fn configure(&mut self, theme: &Theme, message: &str) {
+    fn configure(&mut self, theme: &Theme, message: &str, list: ListPresentation) {
         self.bindings.clear();
         let t = theme.tokens.clone();
         let color = self.bindings.value([t.dependency()], move || {
@@ -96,6 +111,7 @@ impl ErrorLine {
             .semantic_role(SemanticRole::ListItem)
             .accessible_name(message);
         self.bullet
+            .visible(list == ListPresentation::Recipe)
             .color(&color)
             .width(px(4.0))
             .height(px(4.0))
@@ -141,6 +157,25 @@ impl FieldError {
         theme: &Theme,
         state: &FieldErrorState,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_list(ctx, theme, state, ListPresentation::Recipe)
+    }
+
+    pub(crate) fn configure_messages(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &FieldErrorState,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_list(ctx, theme, state, ListPresentation::Authored)
+    }
+
+    fn configure_list(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &FieldErrorState,
+        list: ListPresentation,
+    ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let errors = state.errors.clone();
         let children = state.children.clone();
@@ -156,6 +191,7 @@ impl FieldError {
                     &errors.get_ref(),
                     children.get_ref().as_deref(),
                     custom.get_val(),
+                    list,
                 )
             },
         );
@@ -204,8 +240,16 @@ impl FieldError {
                 matches!(&*source.get_ref(), Content::List(_))
             }))
             .flex_direction(flex_column())
-            .gap(px(4.0))
-            .margin_left(px(16.0))
+            .gap(px(if list == ListPresentation::Recipe {
+                4.0
+            } else {
+                0.0
+            }))
+            .margin_left(px(if list == ListPresentation::Recipe {
+                16.0
+            } else {
+                0.0
+            }))
             .min_width(px(0.0))
             .semantic_role(SemanticRole::List);
         let source = content.clone();
@@ -231,7 +275,7 @@ impl FieldError {
                 let message = message.clone();
                 let theme = theme.clone();
                 batch.push_with::<ErrorLine, _>(move |line, _| {
-                    line.configure(&theme, &message);
+                    line.configure(&theme, &message, list);
                     Ok(())
                 })?;
             }
@@ -253,6 +297,22 @@ impl FieldError {
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn resolve(errors: &[Option<String>], children: Option<&str>, custom: bool) -> Content {
+        super::resolve(errors, children, custom, ListPresentation::Recipe)
+    }
+
+    #[test]
+    fn base_field_messages_follow_authored_child_list_order_without_recipe_deduplication() {
+        assert_eq!(
+            super::resolve(
+                &messages(&[Some("A"), Some("A")]),
+                None,
+                false,
+                ListPresentation::Authored
+            ),
+            Content::List(vec!["A".into(), "A".into()])
+        );
+    }
     fn messages(values: &[Option<&str>]) -> Vec<Option<String>> {
         values.iter().map(|v| v.map(str::to_owned)).collect()
     }
@@ -304,7 +364,7 @@ mod tests {
     fn list_markers_use_the_browser_outside_marker_gutter() {
         gfx_ui::testing::with_build_context(|ctx| {
             let mut line = ErrorLine::build(ctx).unwrap();
-            line.configure(&Theme::default(), "An error");
+            line.configure(&Theme::default(), "An error", ListPresentation::Recipe);
             gfx_ui::testing::semantic_snapshot(&mut *line, ctx, (240.0, 100.0)).unwrap();
             let row = line.root.get_base().world_bounds();
             let marker = line.bullet.get_base().world_bounds();

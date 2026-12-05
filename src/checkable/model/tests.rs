@@ -305,7 +305,13 @@ fn checkbox_group_parent_is_unnamed_but_still_a_native_constraint() {
         state.unchecked_value.set(Some("off".into()));
         let (root, model) = configured(ctx, &state);
         model
-            .configure_with_form_name(ctx, &state, StateCell::default(), Default::default(), false)
+            .configure_with_form_name(
+                ctx,
+                &state,
+                StateCell::default(),
+                Default::default(),
+                FormName::Parent,
+            )
             .unwrap();
         let initial = model.form_snapshot(Some("master")).unwrap();
         assert!(initial.will_validate && initial.value_missing && initial.entries.is_empty());
@@ -313,5 +319,35 @@ fn checkbox_group_parent_is_unnamed_but_still_a_native_constraint() {
         let checked = model.form_snapshot(Some("master")).unwrap();
         assert!(checked.valid && checked.entries.is_empty());
         ctx.validate_owner(root.id()).unwrap();
+    });
+}
+
+#[test]
+fn checkable_custom_validity_survives_reset_and_tracks_constraint_participation() {
+    with_build_context(|ctx| {
+        let state = CheckableState::new(true);
+        let (_root, model) = configured(ctx, &state);
+        let context = model.context();
+        context
+            .set_custom_validity("Check this subscription")
+            .unwrap();
+        assert_eq!(
+            model
+                .form_snapshot(Some("alerts"))
+                .unwrap()
+                .custom_validity
+                .as_deref(),
+            Some("Check this subscription")
+        );
+        model.reset_input().unwrap();
+        let checked = model.form_snapshot(Some("alerts")).unwrap();
+        assert!(checked.will_validate && !checked.valid && !checked.value_missing);
+        assert_eq!(checked.entries, [("alerts".into(), "on".into())]);
+        state.disabled.set(true);
+        let disabled = model.form_snapshot(Some("alerts")).unwrap();
+        assert!(!disabled.will_validate && !disabled.valid && disabled.entries.is_empty());
+        state.disabled.set(false);
+        context.set_custom_validity("").unwrap();
+        assert!(model.form_snapshot(Some("alerts")).unwrap().valid);
     });
 }

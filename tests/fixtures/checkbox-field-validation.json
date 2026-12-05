@@ -1,0 +1,23 @@
+[
+  { "phase": "initial" },
+  { "phase": "select-before-submit", "click": "a" },
+  { "phase": "blur-before-submit", "click": "outside" },
+  { "phase": "clear-before-submit", "click": "a" },
+  { "phase": "submit-empty", "click": "submit" },
+  { "phase": "select-first", "click": "a" },
+  { "phase": "blur-first", "click": "outside" },
+  { "phase": "select-second", "click": "b" },
+  { "phase": "submit-valid", "click": "submit" },
+  { "phase": "server-errors", "patch": { "errors": { "alerts": ["Server rejected alerts", "Try again"] } } },
+  { "phase": "submit-server-errors", "click": "submit" },
+  { "phase": "change-clears-server-errors", "click": "a" },
+  { "phase": "restore-both", "click": "a" },
+  { "phase": "repeat-server-errors", "patch": { "errors": { "alerts": ["Server rejected alerts", "Try again"] } } },
+  { "phase": "clear-server-errors", "patch": { "errors": { "alerts": [] } } },
+  { "phase": "custom-validity", "patch": { "blocked": true }, "validate": true },
+  { "phase": "submit-custom-error", "click": "submit" },
+  { "phase": "disable-invalid-field", "patch": { "disabled": true } },
+  { "phase": "submit-disabled-field", "click": "submit" },
+  { "phase": "enable-valid-field", "patch": { "disabled": false, "blocked": false }, "validate": true },
+  { "phase": "submit-recovered", "click": "submit" }
+]

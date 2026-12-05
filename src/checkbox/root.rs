@@ -1,6 +1,6 @@
 use super::{CheckboxGroupMember, CheckboxRender, CheckboxRenderProps, group::Projection};
 use crate::{
-    checkable::{self, CheckableEvents, CheckableState},
+    checkable::{self, CheckableEvents, CheckableState, FormName},
     data::{Attributes, FieldOpacity, Provider, SourceElement},
     form::{self, ButtonType, FormButton},
     interaction::ButtonAvailability,
@@ -15,7 +15,7 @@ use gfx_ui::{
     layout::StyleExt,
     prelude::*,
     scene::event_ctx::EventCtx,
-    semantics::{AssociatedLabelPolicy, SemanticRole},
+    semantics::{AssociatedLabelPolicy, SemanticRole, SemanticTargets},
     text::TextColorScope,
     var::StateCell,
 };
@@ -103,7 +103,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 group,
                 *parent,
                 &self.bindings,
-                self.root.id(),
+                (self.root.id(), model.context()),
                 state,
                 &mixed,
                 events,
@@ -117,7 +117,12 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         } else {
             (state.clone(), state.checked.clone(), mixed, events)
         };
-        model.configure_with_form_name(ctx, &state, mixed.clone(), events, !parent)?;
+        let name = match &group {
+            Some((_, true)) => FormName::Parent,
+            Some((group, false)) => FormName::Field(group.field_name().clone()),
+            None => FormName::Author,
+        };
+        model.configure_with_form_name(ctx, &state, mixed.clone(), events, name)?;
         let state = CheckableState {
             checked: display_checked,
             ..state
@@ -222,7 +227,41 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         } else if let Some(button) = button {
             writer.set_activation_default(move |event| button.activate(event));
         }
+        if let Some((group, _)) = &group {
+            let focus = group.context();
+            let blur = group.context();
+            let disabled = state.disabled.clone();
+            root.on_focused(&mut writer, move |_| {
+                if let Some(group) = focus.model()
+                    && !disabled.get_val()
+                {
+                    group.field().focus(&group, owner);
+                }
+                Ok(())
+            });
+            root.on_blurred(&mut writer, move |event| {
+                if let Some(group) = blur.model() {
+                    group.field().blur(&group, &event.build_context()?, owner)?;
+                }
+                Ok(())
+            });
+        }
         drop(writer);
+        if let Some((group, _)) = &group
+            && group.field_name().get_ref().is_some()
+        {
+            let context = group.context();
+            root.semantic_described_by(SemanticTargets::computed(move || {
+                context
+                    .model()
+                    .and_then(|group| group.field().description())
+                    .into_iter()
+                    .collect()
+            }));
+            let semantics = root.semantics_handle();
+            self.bindings
+                .on_retire(move || semantics.clear_described_by());
+        }
         availability.install_with_disabled_clicks(root, &self.bindings, !native_button);
         let interaction = root.interaction_handle();
         if native_button {

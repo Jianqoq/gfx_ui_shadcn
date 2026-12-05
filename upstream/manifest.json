@@ -1331,7 +1331,8 @@
         "examples/checkbox_paint.rs",
         "src/checkbox/group/tests.rs",
         "src/checkable/model/tests.rs",
-        "examples/checkbox_group.rs"
+        "examples/checkbox_group.rs",
+        "examples/checkbox_field_validation.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -1372,7 +1373,10 @@
         "docs/screenshots/checkbox-motion/summary.json",
         "docs/screenshots/checkbox-render-root/summary.json",
         "docs/screenshots/checkbox-paint/summary.json",
-        "docs/screenshots/checkbox-group/summary.json"
+        "docs/screenshots/checkbox-group/summary.json",
+        "docs/screenshots/checkbox-field-validation/summary.json",
+        "docs/screenshots/checkbox-field-validation/browser-custom.png",
+        "docs/screenshots/checkbox-field-validation/native-custom.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -1984,7 +1988,8 @@
         "tests/label_association_order.rs",
         "src/label/link/tests.rs",
         "tests/label_multiple.rs",
-        "examples/switch_field_label.rs"
+        "examples/switch_field_label.rs",
+        "examples/checkbox_field_validation.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
@@ -2058,7 +2063,10 @@
         "docs/screenshots/switch-field-label/browser-vega-dark-checked.png",
         "docs/screenshots/switch-field-label/native-nova-light-peer.png",
         "docs/screenshots/switch-field-label/native-vega-dark-checked.png",
-        "docs/screenshots/switch-field-label/summary.json"
+        "docs/screenshots/switch-field-label/summary.json",
+        "docs/screenshots/checkbox-field-validation/summary.json",
+        "docs/screenshots/checkbox-field-validation/browser-custom.png",
+        "docs/screenshots/checkbox-field-validation/native-custom.png"
       ],
       "status": "in_progress",
       "implemented_exports": [

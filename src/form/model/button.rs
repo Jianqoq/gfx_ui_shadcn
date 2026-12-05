@@ -90,8 +90,16 @@ impl FormButton {
         match &self.action {
             Action::Submit(submitter) => {
                 let (_, focus) = form.submit_with(&event.build_context()?, Some(submitter))?;
-                if let Some(id) = focus {
-                    event.request_focus_with_visibility(id, true);
+                if let Some(field) = focus
+                    && let Some(id) = field.focus
+                {
+                    // Focusing a Base checkbox after pointer submission does not start
+                    // keyboard-visible focus. Native text-editor validation retains its policy.
+                    let pointer = matches!(
+                        event.event.source,
+                        gfx_ui::interaction::component_event::ActivationSource::Pointer { .. }
+                    );
+                    event.request_focus_with_visibility(id, !field.logical || !pointer);
                 }
             }
             Action::Reset => {
