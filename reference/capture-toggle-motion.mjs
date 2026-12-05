@@ -12,7 +12,14 @@ const artifacts = path.join(repo, "artifacts")
 await fs.mkdir(artifacts, { recursive: true })
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
-  optimizeDeps: { entries: ["toggle-motion.html"] },
+  optimizeDeps: {
+    entries: ["toggle-motion.html"],
+    include: [
+      "react", "react/jsx-runtime", "react/jsx-dev-runtime", "react-dom/client",
+      "@base-ui/react/button", "@base-ui/react/toggle", "@base-ui/react/toggle-group",
+      "class-variance-authority", "clsx", "tailwind-merge",
+    ],
+  },
   server: { host: "127.0.0.1", port: 4296, strictPort: true },
 })
 
@@ -61,6 +68,25 @@ try {
         await page.screenshot({ path: path.join(artifacts, `browser-toggle-motion-${style}-${mode}-${variant}-quarter.png`) })
       }
 
+      const availabilityBatch = await id("subject").evaluate(node => {
+        node.disabled = true
+        node.disabled = false
+        const boxShadow = getComputedStyle(node).boxShadow
+        const transition = node.getAnimations().find(animation => animation.transitionProperty === "box-shadow")
+        return {
+          focused: node.matches(":focus-visible"),
+          retained: transition === window.activeToggleShadow,
+          time: Number(transition.currentTime),
+          length: Number(transition.effect.getTiming().duration),
+          shadow: boxShadow,
+        }
+      })
+      assert.equal(availabilityBatch.focused, true)
+      assert.equal(availabilityBatch.retained, true)
+      assert.equal(availabilityBatch.time, 37.5)
+      assert.equal(availabilityBatch.length, 150)
+      assert.equal(availabilityBatch.shadow, forward.samples[1].shadow)
+
       await page.keyboard.press("Space")
       const pressed = await id("subject").evaluate(node => {
         const css = getComputedStyle(node)
@@ -97,7 +123,7 @@ try {
       })
       assert.ok(reverse.length > 35 && reverse.length < 36, JSON.stringify(reverse))
       assert.deepEqual(errors, [])
-      cases.push({ style, mode, variant, bounds: forward.bounds, forward, pressed, reverse })
+      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, reverse })
       await page.close()
     }
   }
@@ -117,7 +143,7 @@ try {
     browser: await browser.version(), sources, cases,
   }, null, 2) + "\n")
   console.log(cases.length + " Toggle motion scenes / " + cases.reduce((n, test) =>
-    n + test.forward.samples.length + 1 + test.reverse.samples.length, 0) + " states")
+    n + test.forward.samples.length + 2 + test.reverse.samples.length, 0) + " states")
 } finally {
   await browser?.close()
   await server.close()

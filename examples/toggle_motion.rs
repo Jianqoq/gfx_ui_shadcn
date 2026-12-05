@@ -77,6 +77,7 @@ fn configure_toggle(
     toggle: &mut Box<Toggle>,
     ctx: &mut BuildContext,
     theme: &Theme,
+    state: &ToggleState,
     id: &str,
     label: &str,
     variant: ToggleVariant,
@@ -84,7 +85,7 @@ fn configure_toggle(
     toggle.configure(
         ctx,
         theme,
-        &ToggleState::default(),
+        state,
         ToggleProps {
             label,
             variant,
@@ -139,6 +140,8 @@ impl WidgetInit for Scene {
             button.automation_id(name);
         }
         let owner = self.subject.clone();
+        let subject_state = ToggleState::default();
+        let mounted_state = subject_state.clone();
         let children = self.content.handle();
         if variant == "joined" {
             children.push_with::<ToggleGroup, _>(move |group, _| {
@@ -160,6 +163,7 @@ impl WidgetInit for Scene {
                             toggle,
                             ctx,
                             &first_theme,
+                            &mounted_state,
                             "subject",
                             "Toggle",
                             ToggleVariant::Outline,
@@ -175,6 +179,7 @@ impl WidgetInit for Scene {
                             toggle,
                             ctx,
                             &theme,
+                            &ToggleState::default(),
                             "next",
                             "Next",
                             ToggleVariant::Outline,
@@ -190,11 +195,31 @@ impl WidgetInit for Scene {
                 ToggleVariant::Outline
             };
             children.push_with::<Toggle, _>(move |toggle, ctx| {
-                configure_toggle(toggle, ctx, &theme, "subject", "Toggle", variant)?;
+                configure_toggle(
+                    toggle,
+                    ctx,
+                    &theme,
+                    &mounted_state,
+                    "subject",
+                    "Toggle",
+                    variant,
+                )?;
                 owner.set(Some(toggle.id()));
                 Ok(())
             })?;
         }
+        ctx.register_command(
+            self.id(),
+            &Command::new(
+                "pulse-availability",
+                "Change the subject's availability twice in one update",
+                move |_| {
+                    subject_state.disabled.set(true);
+                    subject_state.disabled.set(false);
+                    Ok(())
+                },
+            ),
+        )?;
         let request = self.sample_quarter.clone();
         let redraw = self.root.get_base().get_redraw_signal();
         ctx.register_command(
@@ -294,6 +319,22 @@ fn main() -> anyhow::Result<()> {
                         "artifacts/native-toggle-motion-{style}-{mode}-{variant}-quarter.png"
                     ))?;
                 }
+
+                ui.invoke_command("pulse-availability").await?;
+                ui.wait_until_idle(Duration::from_secs(2)).await?;
+                assert!(
+                    ui.semantics_snapshot()
+                        .await?
+                        .unique_node_by_automation_id("subject")
+                        .unwrap()
+                        .focused,
+                    "coalesced availability writes changed committed focus",
+                );
+                assert_eq!(
+                    ui.screenshot_logical(strip).await?.rgba8(),
+                    quarter.rgba8(),
+                    "coalesced availability writes restarted the focus shadow",
+                );
 
                 ui.press_key(Key::Named(NamedKey::Space)).await?;
                 ui.wait_until_idle(Duration::from_secs(2)).await?;

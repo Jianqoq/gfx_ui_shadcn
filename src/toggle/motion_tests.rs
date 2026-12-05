@@ -204,3 +204,57 @@ fn toggle_focus_shadow_settles_when_motion_switches_to_instant() {
         });
     }
 }
+
+#[test]
+fn same_frame_availability_changes_keep_the_in_flight_toggle_focus_shadow() {
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            let mut toggle = Toggle::build(ctx).unwrap();
+            let theme = Theme::default();
+            theme.style.set(style);
+            theme.motion.set(MotionPolicy::Animated(millis(150.0)));
+            let state = ToggleState::default();
+            toggle
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    ToggleProps {
+                        label: "Toggle",
+                        ..Default::default()
+                    },
+                    ToggleEvents::default(),
+                )
+                .unwrap();
+            let focused = crate::style::Interaction {
+                focused: true,
+                ..Default::default()
+            };
+            toggle.control.state.set(focused);
+            ctx.motion_manager.update_animations().unwrap();
+            seek_paint(&toggle, ctx, 37.5);
+            let ring = toggle.surface.get_shadows();
+            assert!((ring[0].shadow.spread - 0.709762).abs() < 0.000_02);
+            let slot = ctx
+                .motion_manager
+                .get_component_animations(&toggle.id())
+                .into_iter()
+                .find(|id| ctx.motion_manager.get(*id).unwrap().duration == millis(150.0))
+                .unwrap();
+
+            state.disabled.set(true);
+            state.disabled.set(false);
+            // Preserve focus ownership when both writes occur before a presentation boundary.
+            toggle.control.state.set(focused);
+            ctx.motion_manager.update_animations().unwrap();
+
+            assert_eq!(
+                ctx.motion_manager.get(slot).unwrap().duration,
+                millis(150.0)
+            );
+            assert_eq!(toggle.surface.get_shadows(), ring);
+            seek_paint(&toggle, ctx, 75.0);
+            assert!((toggle.surface.get_shadows()[0].shadow.spread - 2.326684).abs() < 0.000_02);
+        });
+    }
+}

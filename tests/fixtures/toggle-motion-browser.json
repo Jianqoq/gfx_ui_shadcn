@@ -10,7 +10,7 @@
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-motion.html": "737db7c3163f5d3c8dd7fa5a748370ca79c1d741e1aa22ea68a229f1bf94240a",
     "reference/toggle-motion.tsx": "5af9aadf96680d27acd1b6f91386ec81f527d639fc384f3208c790d4a3a2f40e",
-    "reference/capture-toggle-motion.mjs": "6ea51cf2d559f6e0583d078e3320a9034590e05a79512acc60c8abd1c2bfdc8c",
+    "reference/capture-toggle-motion.mjs": "9d0e00ca32d944c9f3c33bb3c9ed1b72f23f6c9a102b30d5d6a40220197f7396",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
@@ -57,6 +57,13 @@
           32
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -123,6 +130,13 @@
           32
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -188,6 +202,13 @@
           63.609375,
           32
         ]
+      },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
       "pressed": {
         "pressed": true,
@@ -255,6 +276,13 @@
           32
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -321,6 +349,13 @@
           32
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -386,6 +421,13 @@
           63.609375,
           32
         ]
+      },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
       "pressed": {
         "pressed": true,
@@ -452,6 +494,13 @@
           65.609375,
           36
         ]
+      },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
       "pressed": {
         "pressed": true,
@@ -519,6 +568,13 @@
           36
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -584,6 +640,13 @@
           63.609375,
           36
         ]
+      },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
       "pressed": {
         "pressed": true,
@@ -651,6 +714,13 @@
           36
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -717,6 +787,13 @@
           36
         ]
       },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+      },
       "pressed": {
         "pressed": true,
         "retained": true,
@@ -782,6 +859,13 @@
           63.609375,
           36
         ]
+      },
+      "availabilityBatch": {
+        "focused": true,
+        "retained": true,
+        "time": 37.5,
+        "length": 150,
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.118294) 0px 0px 0px 0.709762px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
       },
       "pressed": {
         "pressed": true,

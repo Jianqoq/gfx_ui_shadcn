@@ -770,11 +770,13 @@ color and opacity have independent targets, so activation can change the palette
 in-flight focus shadow keeps its playhead. Vega continues to switch fill, border and opacity
 immediately. Animation uses the existing native Motion driver and preserves layout.
 
-[The Chromium motion oracle](../tests/fixtures/toggle-motion-browser.json) records 108 states
+[The Chromium motion oracle](../tests/fixtures/toggle-motion-browser.json) records 120 states
 for standalone default, standalone outline and joined outline Toggles in Nova/Vega and
 Light/Dark. Standalone focus-shadow geometry, alpha and shortened reversal timing
 are checked against the native Motion clock. Twelve DX12 windows sample the real ring after 37.5 ms, verify that
-Space leaves its painted pixels unchanged, and check that blur removes the ring.
+same-frame disable/enable writes and Space leave its painted pixels unchanged, and
+check that blur removes the ring. Chromium retains both the animation identity and its
+37.5 ms playhead across the availability batch.
 
 [Native Nova outline at 37.5 ms](screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png)
 and [the Chromium capture](screenshots/toggle-motion/browser-toggle-motion-nova-light-outline-quarter.png).

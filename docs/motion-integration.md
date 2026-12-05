@@ -50,6 +50,12 @@ cycles stop with visibility/reduced-motion policy, reconfigure without allocatin
 binding, and retire with the real owner. Dialog/Accordion completion remains isolated to
 the accepted transition and participates in the same presented-completion/idle barrier.
 
+Reactive animated targets commit at the native Motion update boundary. An intermediate
+style write that returns to the installed target before that boundary leaves its playhead
+and reversal history intact. This fixes Toggle re-enabling in the same batch restarting a
+150 ms focus shadow with a 114.5 ms duration. Instant policies still publish synchronously
+and retire the replaced native track even if animated policy resumes before sampling.
+
 Toggle and ToggleGroupItem project CSS paint changes through independent property targets.
 The ring and outline layers share one box-shadow transition, whose spread and alpha are sampled
 together. A Space activation can retarget fill while the focus shadow keeps its original

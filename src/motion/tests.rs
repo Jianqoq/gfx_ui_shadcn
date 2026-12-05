@@ -63,6 +63,41 @@ fn reactive_instant_mode_and_retirement_cancel_pending_motion() {
 }
 
 #[test]
+fn a_synchronous_policy_change_retires_the_old_animation_even_if_animated_policy_resumes() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let scope = Bindings::default();
+        let source = StateCell::new(0.0f32);
+        let animated = MotionPolicy::Animated(Duration::from_millis(100));
+        let policy = StateCell::new(animated);
+        let output = bind(ctx, root.id(), &scope, &source, &policy);
+
+        source.set(10.0);
+        ctx.motion_manager.update_animations().unwrap();
+        let id = ctx.motion_manager.get_component_animations(&root.id())[0];
+        ctx.motion_manager.pause_animation(id);
+        ctx.motion_manager
+            .get_mut(id)
+            .unwrap()
+            .seek(Duration::from_millis(25));
+        ctx.motion_manager.update_animations().unwrap();
+        assert!((0.0..10.0).contains(&output.get_val()));
+
+        policy.set(MotionPolicy::Instant);
+        source.set(20.0);
+        assert_eq!(output.get_val(), 20.0);
+        policy.set(animated);
+        ctx.motion_manager.update_animations().unwrap();
+        assert_eq!(output.get_val(), 20.0);
+        assert_eq!(
+            ctx.motion_manager.get(id).unwrap().state(),
+            gfx_ui::motion::binding::BindingState::Pending,
+        );
+        assert!(!ctx.motion_manager.has_running_animations());
+    });
+}
+
+#[test]
 fn colors_match_the_actual_pinned_breadcrumb_browser_transition_curves() {
     let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(
         "../../tests/fixtures/breadcrumb-color-transitions.json"

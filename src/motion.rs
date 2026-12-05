@@ -8,7 +8,10 @@ use gfx_ui::{
     Color,
     build::BuildContext,
     ids::ElementId,
-    motion::{Ease, MotionPolicy, binding::property::Keyframe},
+    motion::{
+        Ease, MotionPolicy,
+        binding::{NumberMotionUpdate, property::Keyframe},
+    },
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc, time::Duration};
@@ -106,6 +109,14 @@ impl Value for ControlColors {
         }
     }
 }
+#[derive(Clone, Copy)]
+struct PendingTarget<T> {
+    value: T,
+    policy: MotionPolicy,
+    easing: Ease,
+    snapped: bool,
+}
+
 struct Track<T: Value> {
     value: StateCell<T>,
     target: Cell<T>,
@@ -113,6 +124,7 @@ struct Track<T: Value> {
     factor: Cell<f32>,
     progress: Cell<f32>,
     ramp: Cell<T::Ramp>,
+    pending: Cell<Option<PendingTarget<T>>>,
 }
 impl<T: Value> Track<T> {
     fn new(value: T) -> Self {
@@ -123,6 +135,29 @@ impl<T: Value> Track<T> {
             factor: Cell::new(1.0),
             progress: Cell::new(1.0),
             ramp: Cell::new(T::prepare(value, value)),
+            pending: Cell::new(None),
+        }
+    }
+    fn commit_target(&self) -> NumberMotionUpdate {
+        let Some(pending) = self.pending.take() else {
+            return NumberMotionUpdate::Keep;
+        };
+        // Browser computed styles can coalesce several writes before the next style sample.
+        // Compare the final target with the last committed one before touching reversal state.
+        if pending.value == self.target.get() {
+            return if pending.snapped {
+                NumberMotionUpdate::Cancel
+            } else {
+                NumberMotionUpdate::Keep
+            };
+        }
+        match self.retarget(pending.value, pending.policy) {
+            Some(duration) => NumberMotionUpdate::Restart {
+                easing: pending.easing,
+                duration,
+                delay: Duration::ZERO,
+            },
+            None => NumberMotionUpdate::Cancel,
         }
     }
     fn sample(&self, progress: f32) {
@@ -216,25 +251,28 @@ pub(crate) fn bind_target<T: Value>(
     ctx.motion_manager.pause_animation(id);
     let output = track.value.clone();
     let watcher = trigger.clone();
+    let resolve = {
+        let track = track.clone();
+        Rc::new(move || track.commit_target())
+    };
     scope.watch(source, move |(next, policy, easing)| {
-        if let Some(duration) = track.retarget(next, policy) {
-            watcher.animate(
-                easing,
-                duration,
-                Duration::ZERO,
-                [
-                    Keyframe {
-                        time: 0.0,
-                        value: 0.0.into(),
-                    },
-                    Keyframe {
-                        time: 1.0,
-                        value: 1.0.into(),
-                    },
-                ],
-            );
-        } else {
-            watcher.cancel();
+        let instant = policy.duration().is_none();
+        let pending = track.pending.get();
+        if pending.is_none()
+            && next == track.target.get()
+            && (!instant || track.progress.get() == 1.0)
+        {
+            return;
+        }
+        track.pending.set(Some(PendingTarget {
+            value: next,
+            policy,
+            easing,
+            snapped: instant || pending.is_some_and(|target| target.snapped),
+        }));
+        watcher.retarget_with(resolve.clone());
+        if instant {
+            track.retarget(next, policy);
         }
     });
     scope.on_retire(move || {
