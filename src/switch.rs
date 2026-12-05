@@ -3,17 +3,23 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState},
     interaction::Control,
-    style::{ControlColors, Interaction},
+    motion,
+    native_alias::native_alias,
+    style::{ControlColors, Interaction, Style},
     theme::{Mode, Theme, Tokens, alpha},
 };
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::Rect,
+    errors::Result,
+    hit_test::result::{BoxHitTestResult, HitTestEntry},
+    input::CursorIcon,
+    interaction::{PointerEvents, spatial_index::ClipRegion},
     layout::StyleExt,
-    macros::component,
+    macros::{WidgetTrace, component},
     prelude::*,
-    props::{BorderRadius, BorderWidths},
+    props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
     semantics::SemanticRole,
 };
 
@@ -36,7 +42,7 @@ pub struct SwitchProps<'a> {
     pub accessible_name: &'a str,
     pub size: SwitchSize,
 }
-#[component(hierarchy:root {surface {thumb} ring},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {thumb} ring hit_target},initialize:initialize,prepare:prepare)]
 pub struct Switch {
     #[child]
     pub root: Rect,
@@ -49,6 +55,8 @@ pub struct Switch {
     #[child]
     #[overlay]
     ring: Rect,
+    #[child]
+    hit_target: HitArea,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]
@@ -56,6 +64,50 @@ pub struct Switch {
     #[default(None)]
     model: Option<checkable::Model>,
 }
+// The CSS pseudo-element uses a half-open border box. Rect's shape hit includes its
+// trailing edge, so first apply the renderer's transform-aware layout-box test.
+#[derive(WidgetTrace)]
+struct HitArea {
+    #[widget_trace]
+    inner: Box<Rect>,
+}
+native_alias!([] HitArea => Rect, build:HitArea::build_area, before:HitArea::prepare_area, hit:HitArea::hit_area);
+impl HitArea {
+    fn build_area(ctx: &mut BuildContext) -> Result<Box<Self>> {
+        Ok(Box::new(Self {
+            inner: Rect::build(ctx)?,
+        }))
+    }
+
+    fn prepare_area(&mut self, ctx: &mut BuildContext, visible: bool) -> Result<bool> {
+        self.inner.before_compute_layout(ctx, visible)
+    }
+
+    fn hit_area(
+        &self,
+        hits: &mut BoxHitTestResult,
+        point: (f32, f32),
+        clip: Option<&ClipRegion>,
+    ) -> Result<bool> {
+        if !self.inner.can_target_pointer_at(hits, point)
+            || clip.is_some_and(|clip| !clip.region.contains_point(point.0, point.1))
+            || !self.inner.box_hit_test(point)?
+        {
+            return Ok(false);
+        }
+        let base = self.inner.get_base();
+        hits.add_for_input(
+            HitTestEntry {
+                target: self.inner.id(),
+                position: point,
+                cursor: base.get_cursor(),
+            },
+            base.is_enabled(),
+        );
+        Ok(true)
+    }
+}
+
 fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> ControlColors {
     let dark = t.mode == Mode::Dark;
     ControlColors {
@@ -92,12 +144,27 @@ fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> 
 }
 impl Switch {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.ring
-            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        self.surface.set_pointer_events(PointerEvents::None);
+        self.ring.set_pointer_events(PointerEvents::None);
+        // The artwork occupies the border box. The authored ::after starts at the inside
+        // of that one-pixel border and extends 12/8px without enlarging the semantic root.
+        self.hit_target
+            .exclude_from_semantics()
+            .position(absolute())
+            .inset_left(px(-11.0))
+            .inset_right(px(-11.0))
+            .inset_top(px(-7.0))
+            .inset_bottom(px(-7.0));
+        self.root.interaction_handle().set_hover_when_disabled(true);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if self.control.state.get_val().disabled {
+            self.hit_target.cursor_icon(CursorIcon::NotAllowed);
+        } else {
+            self.hit_target.clear_cursor_icon();
+        }
         self.model.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> checkable::CheckableContext {
@@ -148,6 +215,17 @@ impl Switch {
             .align_items(align_center())
             .border_radius(BorderRadius::all(height / 2.0))
             .border_widths(BorderWidths::all(1.0));
+        let style = theme.style.clone();
+        self.surface.shadows(self.bindings.value(
+            [style.dependency()],
+            move || match style.get_val() {
+                Style::Nova => Vec::new(),
+                Style::Vega => vec![RectShadowLayer::new(
+                    RectShadow::new(0., 1., 1.).outer().strength(0.05),
+                    Color::BLACK,
+                )],
+            },
+        ));
         let tokens = theme.tokens.clone();
         let interaction = self.control.state.clone();
         let checked = state.checked.clone();
@@ -168,8 +246,15 @@ impl Switch {
                 )
             },
         );
+        let track = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            palette.as_state(),
+            &theme.motion,
+        );
         let paint = |pick: fn(ControlColors) -> Color| {
-            let p = palette.clone();
+            let p = track.clone();
             self.bindings
                 .value([p.dependency()], move || Brush::Solid(pick(p.get_val())))
         };
@@ -181,16 +266,24 @@ impl Switch {
             .height(px(thumb))
             .flex_shrink(0.0)
             .border_radius(BorderRadius::all(thumb / 2.0))
-            .color(paint(|p| p.foreground));
+            .color(self.bindings.value([palette.dependency()], move || {
+                Brush::Solid(palette.get_val().foreground)
+            }));
         let checked = state.checked.clone();
+        let offset = self.bindings.cell([checked.dependency()], move || {
+            if checked.get_val() { thumb - 2.0 } else { 0.0 }
+        });
+        let displacement = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            offset.as_state(),
+            &theme.motion,
+        );
         self.thumb
-            .translate(&self.bindings.cell([checked.dependency()], move || {
+            .translate(&self.bindings.cell([displacement.dependency()], move || {
                 gfx_ui::lib::peniko::kurbo::Affine::translate((
-                    if checked.get_val() {
-                        f64::from(thumb - 2.0)
-                    } else {
-                        0.0
-                    },
+                    f64::from(displacement.get_val()),
                     0.0,
                 ))
             }));
@@ -205,10 +298,16 @@ impl Switch {
             .border_radius(BorderRadius::all(height / 2.0 + 3.0))
             .border_color(paint(|p| p.ring));
         let disabled = state.disabled.clone();
-        self.surface
-            .opacity(&self.bindings.cell([disabled.dependency()], move || {
-                if disabled.get_val() { 0.5 } else { 1.0 }
-            }));
+        let opacity = self.bindings.cell([disabled.dependency()], move || {
+            if disabled.get_val() { 0.5 } else { 1.0 }
+        });
+        self.surface.opacity(&motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            opacity.as_state(),
+            &theme.motion,
+        ));
         Ok(())
     }
 }

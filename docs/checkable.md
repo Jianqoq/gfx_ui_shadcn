@@ -117,3 +117,10 @@ The Card form window/source comparison additionally verifies actual Label click 
 Checkbox Space and Switch Enter across both installed styles and modes, with retained checked
 state through live palette/size changes. See card.md and the saved comparison report. These
 records verify native declared-name/label relations and behavior, not platform-computed names.
+
+## Switch surface checkpoint
+
+The [Switch comparison](switch.md) adds actual Form reset and subsequent
+Space/Enter behavior for both styles and modes. It also verifies the
+expanded pointer target, focus/invalid paint and the Motion travel at
+both sizes. The broader FieldSet and wrapped-label work is tracked above.

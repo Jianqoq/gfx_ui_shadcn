@@ -23,9 +23,11 @@ Other component families retain their own parity gates.
 
 Checkbox, Switch and every exported Progress part now have native implementations, release
 semantic/edge tests and a real light/dark window acceptance scene. These entries remain
-`in_progress`: checkable/progress transitions, expanded pointer hit targets, form/label composition, Vega shadow details and matching browser reference captures still require parity work.
-The native scenario checks pointer/Space/Enter activation, disabled Tab skipping, read-only state,
-mixed semantics, progress independence, group opacity and the uncropped outer validation ring.
+`in_progress`. The native scenario checks pointer/Space/Enter activation, disabled Tab skipping,
+read-only state, mixed semantics, progress independence, group opacity and the uncropped outer
+validation ring. The standalone [Switch comparison](switch.md) covers the extended pointer surface,
+native Motion, Vega shadow and actual Form reset in Nova and Vega across light and dark modes.
+The remaining Switch and Checkbox composition gates are tracked in their component documentation.
 
 ![Native control states](screenshots/native-controls.png)
 
@@ -450,7 +452,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 15 | 21 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 5 | 33 |
+| switch | in_progress | src/switch.rs | 7 | 38 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |

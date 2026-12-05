@@ -4332,7 +4332,9 @@
         "rebinding_checkable_retires_old_disabled_and_validation_sources",
         "unavailable_roots_never_toggle_and_cancel_or_error_restores_native_checkedness",
         "tests/checkable_label_names.rs",
-        "examples/card_form.rs"
+        "examples/card_form.rs",
+        "tests/switch_surface.rs",
+        "examples/switch_surface.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -4367,7 +4369,12 @@
         "docs/screenshots/native-card-form-vega-dark-small.png",
         "docs/screenshots/browser-card-form-vega-dark-small.png",
         "docs/screenshots/native-card-form-vega-dark-theme.png",
-        "docs/screenshots/browser-card-form-vega-dark-theme.png"
+        "docs/screenshots/browser-card-form-vega-dark-theme.png",
+        "docs/screenshots/switch-surface/browser-vega-dark-focus.png",
+        "docs/screenshots/switch-surface/browser-vega-light-focus.png",
+        "docs/screenshots/switch-surface/native-vega-dark-focus.png",
+        "docs/screenshots/switch-surface/native-vega-light-focus.png",
+        "docs/screenshots/switch-surface/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
