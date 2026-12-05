@@ -1,0 +1,371 @@
+//! Browser comparison for direct native Button content and retained dynamic markers.
+use gfx_ui_shadcn::{
+    button::{ButtonContent, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    data::{Attributes, DataAttributes},
+    gfx_ui::{
+        app::{AppRunner, Window, WindowConfig, WindowFlags},
+        automation::{AutomationScenario, UiAutomation},
+        build::{BuildContext, Widget, WidgetInit},
+        command::Command,
+        elements::{DynChildren, DynChildrenHandle, Svg, Text},
+        input::{Key, KeyInput, NamedKey},
+        layout::StyleExt,
+        macros::{app, component},
+        motion::MotionPolicy,
+        prelude::*,
+        semantics::{AutomationSnapshot, AutomationValue, SemanticRole},
+        var::{State, StateCell},
+    },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
+    style::Style,
+    theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
+};
+use serde_json::Value;
+use std::time::Duration;
+
+const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1H15V15H1Z"/></svg>"#;
+const CASES: [&str; 9] = [
+    "plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom",
+];
+
+fn parameters() -> (String, String) {
+    (
+        std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
+        std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
+    )
+}
+
+#[component(hierarchy:root)]
+struct Scene {
+    #[child]
+    root: DynChildren,
+}
+
+fn marker(edge: &str) -> Attributes {
+    Attributes::default().with("icon", format!("inline-{edge}"))
+}
+
+fn authored_icon(
+    host: &DynChildrenHandle,
+    name: &'static str,
+    source: State<Attributes>,
+) -> anyhow::Result<()> {
+    host.push_with::<DataAttributes<Svg>, _>(move |icon, ctx| {
+        icon.configure(ctx, &source)?;
+        icon.root.data(ICON)?;
+        icon.root.automation_id(format!("{name}-icon"));
+        if name == "explicit" {
+            icon.root.width(px(8.)).height(px(8.));
+        }
+        Ok(())
+    })?;
+    Ok(())
+}
+
+fn authored_label(host: &DynChildrenHandle, name: &'static str) -> anyhow::Result<()> {
+    host.push_with::<Text, _>(move |label, _| {
+        label
+            .text("New message".to_owned())
+            .automation_id(format!("{name}-label"));
+        Ok(())
+    })?;
+    Ok(())
+}
+
+#[derive(Clone)]
+struct StateSources {
+    markers: State<Attributes>,
+    disabled: StateCell<bool>,
+    count: StateCell<u32>,
+}
+
+fn configure_button(
+    button: &mut ButtonContent,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    name: &'static str,
+    sources: &StateSources,
+) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+    let custom_root = name == "custom";
+    let count = sources.count.clone();
+    button.configure(
+        ctx,
+        theme,
+        ButtonProps {
+            accessible_name: Some(name),
+            variant: ButtonVariant::Outline,
+            size: if name == "square" {
+                ButtonSize::Icon
+            } else {
+                ButtonSize::Default
+            },
+            native_button: !custom_root,
+            disabled: custom_root.then_some(&sources.disabled),
+            ..Default::default()
+        },
+        ButtonEvents::new(move |_| {
+            if custom_root {
+                count.set(count.get_val() + 1);
+            }
+            Ok(())
+        }),
+    )?;
+    button.automation_id(name);
+    let host = button.content.handle();
+    match name {
+        "plain" | "custom" => authored_label(&host, name)?,
+        "trailing" => {
+            authored_label(&host, name)?;
+            authored_icon(&host, name, State::new(marker("end")))?;
+        }
+        "nested" => {
+            host.push_with::<DynChildren, _>(move |nested, _| {
+                nested.automation_id("nested-wrap");
+                authored_icon(&nested.handle(), name, State::new(marker("start")))?;
+                Ok(())
+            })
+            .map_err(anyhow::Error::new)?;
+            authored_label(&host, name)?;
+        }
+        _ => {
+            let marker = if name == "live" {
+                sources.markers.clone()
+            } else {
+                State::new(marker("start"))
+            };
+            authored_icon(&host, name, marker)?;
+            if name != "square" {
+                authored_label(&host, name)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+impl WidgetInit for Scene {
+    type Args<'a> = ();
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+        let (style, mode) = parameters();
+        let theme = Theme::new(
+            if mode == "dark" {
+                Mode::Dark
+            } else {
+                Mode::Light
+            },
+            if style == "vega" {
+                Style::Vega
+            } else {
+                Style::Nova
+            },
+        );
+        theme.motion.set(MotionPolicy::Instant);
+        self.root
+            .width(pct(100.))
+            .height(pct(100.))
+            .pad(px(24.))
+            .gap(px(10.))
+            .flex_direction(flex_column())
+            .align_items(align_start());
+        self.root
+            .surface_mut()
+            .color(theme.tokens.get_val().background);
+        theme.provide_text_style(ctx, self.root.id())?;
+        let sources = StateSources {
+            markers: State::new(Attributes::default()),
+            disabled: StateCell::new(false),
+            count: StateCell::new(0),
+        };
+        self.root
+            .automation_id("scene")
+            .semantic_value(&sources.count);
+        for name in CASES {
+            let theme = theme.clone();
+            let sources = sources.clone();
+            if name == "rtl" {
+                self.root
+                    .handle()
+                    .push_with::<LayoutDirectionProvider<ButtonContent>, _>(move |row, ctx| {
+                        row.configure(ctx, LayoutDirection::Rtl)?;
+                        configure_button(&mut row.root, ctx, &theme, name, &sources)
+                    })?;
+            } else {
+                self.root
+                    .handle()
+                    .push_with::<ButtonContent, _>(move |row, ctx| {
+                        configure_button(row, ctx, &theme, name, &sources)
+                    })?;
+            }
+        }
+        for edge in ["start", "end"] {
+            let source = sources.markers.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(edge, edge, move |_| {
+                    source.set(marker(edge));
+                    Ok(())
+                }),
+            )?;
+        }
+        let disabled = sources.disabled;
+        ctx.register_command(
+            self.id(),
+            &Command::new("disable", "Disable custom button", move |_| {
+                disabled.set(true);
+                Ok(())
+            }),
+        )?;
+        Ok(())
+    }
+}
+
+fn compare(snapshot: &AutomationSnapshot, id: &str, expected: &Value) {
+    let root = snapshot.unique_node_by_automation_id(id).unwrap();
+    assert_eq!(root.role, SemanticRole::Button, "{id}");
+    assert_eq!(root.name.as_deref(), Some(id));
+    for (native_id, part) in [
+        (id.to_owned(), "root"),
+        (format!("{id}-label"), "label"),
+        (format!("{id}-icon"), "icon"),
+        ("nested-wrap".to_owned(), "nested"),
+    ] {
+        if let Some(bounds) = expected[part].as_array() {
+            let measured = snapshot
+                .unique_node_by_automation_id(&native_id)
+                .unwrap()
+                .bounds;
+            for (axis, (native, browser)) in
+                [measured.x, measured.y, measured.width, measured.height]
+                    .into_iter()
+                    .zip(bounds)
+                    .enumerate()
+            {
+                let browser = browser.as_f64().unwrap();
+                assert!(
+                    (f64::from(native) - browser).abs() < 0.20,
+                    "{id}/{part}/{axis}: native {native}, Chromium {browser}"
+                );
+            }
+        }
+    }
+}
+
+async fn snapshot(ui: &UiAutomation) -> anyhow::Result<AutomationSnapshot> {
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    Ok(ui.semantics_snapshot().await?)
+}
+
+fn count(snapshot: &AutomationSnapshot) -> f64 {
+    if let Some(AutomationValue::Number(value)) = snapshot
+        .unique_node_by_automation_id("scene")
+        .unwrap()
+        .value
+    {
+        value
+    } else {
+        panic!("missing activation count")
+    }
+}
+
+async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
+    let (style, mode) = parameters();
+    let oracle: Value = serde_json::from_str(include_str!(
+        "../tests/fixtures/button-content-browser.json"
+    ))?;
+    let reference = oracle["reports"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|entry| entry["style"] == style && entry["mode"] == mode)
+        .unwrap();
+    ui.wait_for_id("custom").visible().await?;
+    let initial = snapshot(&ui).await?;
+    for name in CASES {
+        let expected = &reference["initial"][name];
+        compare(&initial, name, expected);
+        if let Some(rgba) = expected["iconFill"].as_array() {
+            let icon_id = format!("{name}-icon");
+            let icon = initial.unique_node_by_automation_id(&icon_id).unwrap();
+            let position = icon.bounds;
+            let pixel = ui
+                .screenshot_logical((
+                    (position.x + position.width / 2.) as u32,
+                    (position.y + position.height / 2.) as u32,
+                    1,
+                    1,
+                ))
+                .await?;
+            for (actual, expected) in pixel.rgba8().iter().zip(rgba) {
+                assert!(
+                    actual.abs_diff(expected.as_u64().unwrap() as u8) <= 1,
+                    "{name}: inherited SVG ink channel {actual}, expected {expected}"
+                );
+            }
+        }
+    }
+    ui.screenshot_full().await?.save(format!(
+        "artifacts/native-button-content-{style}-{mode}.png"
+    ))?;
+    let icon = initial
+        .unique_node_by_automation_id("live-icon")
+        .unwrap()
+        .id;
+    for phase in reference["live"].as_array().unwrap() {
+        ui.invoke_command(phase["edge"].as_str().unwrap()).await?;
+        let native = snapshot(&ui).await?;
+        compare(&native, "live", phase);
+        assert_eq!(
+            native.unique_node_by_automation_id("live-icon").unwrap().id,
+            icon
+        );
+    }
+    let keys = &reference["keys"];
+    let label = initial
+        .unique_node_by_automation_id("custom-label")
+        .unwrap()
+        .bounds;
+    ui.click(
+        (label.x + label.width / 2., label.y + label.height / 2.),
+        gfx_ui_shadcn::gfx_ui::input::MouseButton::Left,
+    )
+    .await?;
+    assert_eq!(
+        count(&snapshot(&ui).await?),
+        keys["click"].as_f64().unwrap()
+    );
+    ui.find_by_id("custom").await?.focus().await?;
+    let space = KeyInput::pressed(Key::Named(NamedKey::Space));
+    ui.key(space.clone()).await?;
+    assert_eq!(count(&snapshot(&ui).await?), keys["down"].as_f64().unwrap());
+    ui.key(space.released_version()).await?;
+    assert_eq!(count(&snapshot(&ui).await?), keys["up"].as_f64().unwrap());
+    ui.invoke_command("disable").await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    let disabled = snapshot(&ui).await?;
+    let subject = disabled.unique_node_by_automation_id("custom").unwrap();
+    assert!(subject.disabled);
+    assert_eq!(subject.focused, keys["focused"].as_bool().unwrap());
+    assert_eq!(count(&disabled), keys["disabled"].as_f64().unwrap());
+    println!("Button content verified for {style}/{mode}");
+    Ok(())
+}
+
+#[app(hierarchy:window,args:())]
+struct Demo {
+    window: Window<Scene>,
+}
+fn main() -> anyhow::Result<()> {
+    let window = Window::new(WindowConfig {
+        title: "Button content".into(),
+        width: 450,
+        height: 440,
+        default_font: Some(FONT_FAMILY),
+        flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
+        ..Default::default()
+    })
+    .load_fonts(&[FONT_INTER])
+    .spawn_automation_test(
+        1,
+        AutomationScenario::new("button-content").step("Chromium composition", verify),
+    );
+    AppRunner::new(Demo { window }).run(())
+}

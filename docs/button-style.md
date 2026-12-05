@@ -120,6 +120,50 @@ Color and layout overrides cover the exposed Button fields. Other presentation
 details, including the shadow, opacity transition, and press translation, follow
 the component recipe.
 
+## Authored Button content
+
+Use `ButtonContent` when the control contains caller-owned native widgets. Its
+`content` is a `DynChildren` surface by default. Append text, marked or sized SVGs,
+and nested widgets through its handle. Static compositions can provide their own
+`ButtonContentSurface` with an opacity-capable Rect root.
+
+```rust,ignore
+button.configure(
+    ctx,
+    &theme,
+    ButtonProps {
+        accessible_name: Some("New message"),
+        variant: ButtonVariant::Outline,
+        ..Default::default()
+    },
+    ButtonEvents::default(),
+)?;
+button.content.handle().push_with::<Text, _>(|text, _| {
+    text.text("New message".to_owned());
+    Ok(())
+})?;
+```
+
+The authored children are direct flex items of the painted surface. The
+convenience Button and ButtonContent share the same recipe, disabled rules,
+Motion, keyboard activation, focus ring and ButtonGroup behavior. ButtonContent
+uses the supplied label or accessible name for its logical root. Set
+`native_button: false` for a nonnative source root.
+
+Use `DataAttributes` to mark `icon=inline-start` or `icon=inline-end` on a native
+descendant. The marker changes its physical padding side in either layout
+direction. The nearest authored direction orders the flex children. Text and
+SVGs inherit the Button colors and typography defaults. SVGs can set explicit
+dimensions. The Button Link recipe applies its underline to in-flow authored
+text. Reconfiguration preserves the children and their event handlers.
+
+The original fixed label and SVG slots could express only their built-in order,
+and the source tag reported a button even after choosing nonnative semantics.
+The shared skin now owns source identity and both paths' input and paint.
+`reference/capture-button-content.mjs` records the official geometry and
+key sequences. The Release DX12 `button_content` example uses those cases
+with `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+
 ## Button styles in popup triggers
 
 `DialogTrigger<Button, P>::configure_with_style` and

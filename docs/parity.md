@@ -105,7 +105,14 @@ Application geometry sources now refresh padding, font/icon metrics and square s
 separate metrics dependency list; paint changes do not reshape the button. Invalid live geometry
 retains the last valid layout and recovers, and teardown retires both dependency sets.
 The native example and source-installed test exercise the public interface. [Custom Button styles](button-style.md)
-Button remains `in_progress`: full composition and native/browser font metrics still need review.
+ButtonContent adds caller-owned native children as direct flex items and preserves their
+identity through reconfiguration. The Nova/Vega light/dark oracle compares nested icon
+markers, live padding changes, explicit SVG sizes, ink, RTL and Space activation. A nonnative
+Button also reports its authored source identity to source-sensitive selectors.
+[Authored Button content](button-style.md#authored-button-content)
+
+Button remains `in_progress`: arbitrary external render roots and native/browser font
+rasterization still need review.
 
 ![Native button states](screenshots/native-buttons.png)
 

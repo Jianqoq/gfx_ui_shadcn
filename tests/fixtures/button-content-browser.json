@@ -1,0 +1,1674 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/capture-button-content.mjs": "ac52e78fb00a13f1713fb30ed1b54f91121b602faa970733120335d98e753abd",
+    "reference/button-content.html": "15a738c40fb4bc3f0ca98540bffbe6ad7dc8b7e11192e3cfeddc5a59c069c2fa",
+    "reference/button-content.tsx": "bad45ce77793991a8e21d7ba01f8d7790ff0f1c8ad8d15176751984fa4cdc847"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "initial": {
+        "plain": {
+          "root": [
+            24,
+            24,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            30,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "BUTTON"
+        },
+        "leading": {
+          "root": [
+            24,
+            66,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            72,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            74,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "trailing": {
+          "root": [
+            24,
+            108,
+            136.515625,
+            32
+          ],
+          "label": [
+            35,
+            114,
+            94.515625,
+            20
+          ],
+          "icon": [
+            135.515625,
+            116,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "nested": {
+          "root": [
+            24,
+            150,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            156,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            158,
+            16,
+            16
+          ],
+          "nested": [
+            33,
+            158,
+            16,
+            16
+          ],
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "root": [
+            24,
+            192,
+            128.515625,
+            32
+          ],
+          "label": [
+            47,
+            198,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            204,
+            8,
+            8
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "rtl": {
+          "root": [
+            24,
+            234,
+            136.515625,
+            32
+          ],
+          "label": [
+            33,
+            240,
+            94.515625,
+            20
+          ],
+          "icon": [
+            133.515625,
+            242,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "square": {
+          "root": [
+            24,
+            276,
+            32,
+            32
+          ],
+          "label": null,
+          "icon": [
+            32,
+            284,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            0,
+            0
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "live": {
+          "root": [
+            24,
+            318,
+            138.515625,
+            32
+          ],
+          "label": [
+            57,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "custom": {
+          "root": [
+            24,
+            360,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            366,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "SPAN"
+        }
+      },
+      "live": [
+        {
+          "edge": "start",
+          "root": [
+            24,
+            318,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        {
+          "edge": "end",
+          "root": [
+            24,
+            318,
+            136.515625,
+            32
+          ],
+          "label": [
+            57,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        }
+      ],
+      "keys": {
+        "click": 1,
+        "down": 1,
+        "up": 2,
+        "disabled": 2,
+        "focused": true
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "initial": {
+        "plain": {
+          "root": [
+            24,
+            24,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            30,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "BUTTON"
+        },
+        "leading": {
+          "root": [
+            24,
+            66,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            72,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            74,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "trailing": {
+          "root": [
+            24,
+            108,
+            136.515625,
+            32
+          ],
+          "label": [
+            35,
+            114,
+            94.515625,
+            20
+          ],
+          "icon": [
+            135.515625,
+            116,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "nested": {
+          "root": [
+            24,
+            150,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            156,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            158,
+            16,
+            16
+          ],
+          "nested": [
+            33,
+            158,
+            16,
+            16
+          ],
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "root": [
+            24,
+            192,
+            128.515625,
+            32
+          ],
+          "label": [
+            47,
+            198,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            204,
+            8,
+            8
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "rtl": {
+          "root": [
+            24,
+            234,
+            136.515625,
+            32
+          ],
+          "label": [
+            33,
+            240,
+            94.515625,
+            20
+          ],
+          "icon": [
+            133.515625,
+            242,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "square": {
+          "root": [
+            24,
+            276,
+            32,
+            32
+          ],
+          "label": null,
+          "icon": [
+            32,
+            284,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            0,
+            0
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "live": {
+          "root": [
+            24,
+            318,
+            138.515625,
+            32
+          ],
+          "label": [
+            57,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "custom": {
+          "root": [
+            24,
+            360,
+            116.515625,
+            32
+          ],
+          "label": [
+            35,
+            366,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "SPAN"
+        }
+      },
+      "live": [
+        {
+          "edge": "start",
+          "root": [
+            24,
+            318,
+            136.515625,
+            32
+          ],
+          "label": [
+            55,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        {
+          "edge": "end",
+          "root": [
+            24,
+            318,
+            136.515625,
+            32
+          ],
+          "label": [
+            57,
+            324,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            326,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        }
+      ],
+      "keys": {
+        "click": 1,
+        "down": 1,
+        "up": 2,
+        "disabled": 2,
+        "focused": true
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "initial": {
+        "plain": {
+          "root": [
+            24,
+            24,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            32,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "BUTTON"
+        },
+        "leading": {
+          "root": [
+            24,
+            70,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            78,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            80,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "trailing": {
+          "root": [
+            24,
+            116,
+            136.515625,
+            36
+          ],
+          "label": [
+            35,
+            124,
+            94.515625,
+            20
+          ],
+          "icon": [
+            135.515625,
+            126,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "nested": {
+          "root": [
+            24,
+            162,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            170,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            172,
+            16,
+            16
+          ],
+          "nested": [
+            33,
+            172,
+            16,
+            16
+          ],
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "root": [
+            24,
+            208,
+            128.515625,
+            36
+          ],
+          "label": [
+            47,
+            216,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            222,
+            8,
+            8
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "rtl": {
+          "root": [
+            24,
+            254,
+            136.515625,
+            36
+          ],
+          "label": [
+            33,
+            262,
+            94.515625,
+            20
+          ],
+          "icon": [
+            133.515625,
+            264,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "square": {
+          "root": [
+            24,
+            300,
+            36,
+            36
+          ],
+          "label": null,
+          "icon": [
+            34,
+            310,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            0,
+            0
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "live": {
+          "root": [
+            24,
+            346,
+            138.515625,
+            36
+          ],
+          "label": [
+            57,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "custom": {
+          "root": [
+            24,
+            392,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            400,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "SPAN"
+        }
+      },
+      "live": [
+        {
+          "edge": "start",
+          "root": [
+            24,
+            346,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        {
+          "edge": "end",
+          "root": [
+            24,
+            346,
+            136.515625,
+            36
+          ],
+          "label": [
+            57,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            10,
+            10,
+            10,
+            255
+          ],
+          "tag": "BUTTON"
+        }
+      ],
+      "keys": {
+        "click": 1,
+        "down": 1,
+        "up": 2,
+        "disabled": 2,
+        "focused": true
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "initial": {
+        "plain": {
+          "root": [
+            24,
+            24,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            32,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "BUTTON"
+        },
+        "leading": {
+          "root": [
+            24,
+            70,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            78,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            80,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "trailing": {
+          "root": [
+            24,
+            116,
+            136.515625,
+            36
+          ],
+          "label": [
+            35,
+            124,
+            94.515625,
+            20
+          ],
+          "icon": [
+            135.515625,
+            126,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "nested": {
+          "root": [
+            24,
+            162,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            170,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            172,
+            16,
+            16
+          ],
+          "nested": [
+            33,
+            172,
+            16,
+            16
+          ],
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "root": [
+            24,
+            208,
+            128.515625,
+            36
+          ],
+          "label": [
+            47,
+            216,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            222,
+            8,
+            8
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "rtl": {
+          "root": [
+            24,
+            254,
+            136.515625,
+            36
+          ],
+          "label": [
+            33,
+            262,
+            94.515625,
+            20
+          ],
+          "icon": [
+            133.515625,
+            264,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "square": {
+          "root": [
+            24,
+            300,
+            36,
+            36
+          ],
+          "label": null,
+          "icon": [
+            34,
+            310,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            0,
+            0
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "live": {
+          "root": [
+            24,
+            346,
+            138.515625,
+            36
+          ],
+          "label": [
+            57,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        "custom": {
+          "root": [
+            24,
+            392,
+            116.515625,
+            36
+          ],
+          "label": [
+            35,
+            400,
+            94.515625,
+            20
+          ],
+          "icon": null,
+          "nested": null,
+          "padding": [
+            10,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": null,
+          "iconFill": null,
+          "tag": "SPAN"
+        }
+      },
+      "live": [
+        {
+          "edge": "start",
+          "root": [
+            24,
+            346,
+            136.515625,
+            36
+          ],
+          "label": [
+            55,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            33,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            8,
+            10
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        },
+        {
+          "edge": "end",
+          "root": [
+            24,
+            346,
+            136.515625,
+            36
+          ],
+          "label": [
+            57,
+            354,
+            94.515625,
+            20
+          ],
+          "icon": [
+            35,
+            356,
+            16,
+            16
+          ],
+          "nested": null,
+          "padding": [
+            10,
+            8
+          ],
+          "font": [
+            14,
+            20,
+            500
+          ],
+          "iconPointerEvents": "none",
+          "iconFill": [
+            250,
+            250,
+            250,
+            255
+          ],
+          "tag": "BUTTON"
+        }
+      ],
+      "keys": {
+        "click": 1,
+        "down": 1,
+        "up": 2,
+        "disabled": 2,
+        "focused": true
+      }
+    }
+  ]
+}

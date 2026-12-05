@@ -1,0 +1,100 @@
+import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
+import fs from "node:fs/promises"
+import path from "node:path"
+import { chromium } from "playwright-core"
+import { createServer } from "vite"
+import "./generate.mjs"
+
+const root = import.meta.dirname
+const repo = path.join(root, "..")
+const server = await createServer({
+  root, configFile: path.join(root, "vite.config.mjs"),
+  optimizeDeps: { entries: ["button-content.html"] },
+  server: { host: "127.0.0.1", port: 4331, strictPort: true },
+})
+const ids = ["plain", "leading", "trailing", "nested", "explicit", "rtl", "square", "live", "custom"]
+let browser
+try {
+  await server.listen()
+  browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  })
+  const reports = []
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: 450, height: 440 } })
+    const errors = []
+    page.on("pageerror", error => errors.push(error.message))
+    await page.goto("http://127.0.0.1:4331/button-content.html?" + new URLSearchParams({ style, mode }))
+    await page.getByTestId("plain").waitFor()
+    await page.addStyleTag({ content: "* { transition-duration: 0s !important; }" })
+    await page.evaluate(() => document.fonts.ready)
+    const read = id => page.getByTestId(id).evaluate(root => {
+      const dimensions = node => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return [x, y, width, height]
+      }
+      const part = name => {
+        const node = root.querySelector(`[data-testid=${name}]`)
+        return node ? dimensions(node) : null
+      }
+      const css = getComputedStyle(root)
+      const icon = root.querySelector("svg")
+      const iconFill = icon ? (() => {
+        const canvas = document.createElement("canvas")
+        const pixel = canvas.getContext("2d")
+        const pathStyle = getComputedStyle(icon.querySelector("path"))
+        pixel.fillStyle = pathStyle.fill.toLowerCase() === "currentcolor" ? pathStyle.color : pathStyle.fill
+        pixel.fillRect(0, 0, 1, 1)
+        return Array.from(pixel.getImageData(0, 0, 1, 1).data)
+      })() : null
+      return {
+        root: dimensions(root), label: part("label"), icon: part("icon"), nested: part("nested-wrap"),
+        padding: [parseFloat(css.paddingLeft), parseFloat(css.paddingRight)],
+        font: [parseFloat(css.fontSize), parseFloat(css.lineHeight), Number(css.fontWeight)],
+        iconPointerEvents: icon ? getComputedStyle(icon).pointerEvents : null,
+        iconFill,
+        tag: root.tagName,
+      }
+    })
+    const initial = Object.fromEntries(await Promise.all(ids.map(async id => [id, await read(id)])))
+    await fs.mkdir(path.join(repo, "artifacts"), { recursive: true })
+    await page.screenshot({ path: path.join(repo, "artifacts", `browser-button-content-${style}-${mode}.png`) })
+    const live = []
+    for (const edge of ["start", "end"]) {
+      await page.getByTestId(edge).evaluate(node => node.click())
+      live.push({ edge, ...await read("live") })
+    }
+    const custom = page.getByTestId("custom")
+    const count = async () => Number(await page.getByTestId("count").textContent())
+    await custom.getByTestId("label").click()
+    const click = await count()
+    await custom.focus()
+    await page.keyboard.down("Space")
+    const down = await count()
+    await page.keyboard.up("Space")
+    const up = await count()
+    await page.getByTestId("disable").evaluate(node => node.click())
+    await page.keyboard.press("Space")
+    const disabled = await count()
+    const focused = await custom.evaluate(node => document.activeElement === node)
+    assert.deepEqual([click, down, up, disabled, focused], [1, 1, 2, 2, true])
+    assert.deepEqual(errors, [])
+    reports.push({ style, mode, initial, live, keys: { click, down, up, disabled, focused } })
+    await page.close()
+  }
+  const files = [
+    "upstream/base/button.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs",
+    "reference/capture-button-content.mjs", "reference/button-content.html", "reference/button-content.tsx",
+  ]
+  const sources = Object.fromEntries(await Promise.all(files.map(async file => [
+    file, createHash("sha256").update(await fs.readFile(path.join(repo, file))).digest("hex"),
+  ])))
+  await fs.writeFile(path.join(repo, "tests/fixtures/button-content-browser.json"),
+    JSON.stringify({ browser: await browser.version(), sources, reports }, null, 2) + "\n")
+  console.log(`${reports.length} official Button content scenes captured`)
+} finally {
+  await browser?.close()
+  await server.close()
+}
