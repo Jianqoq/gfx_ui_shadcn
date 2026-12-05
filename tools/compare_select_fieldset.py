@@ -10,7 +10,7 @@ def expected(state):
     return {"disabled":state["input"]["disabled"],"inputDisabled":state["input"]["inputDisabled"],
         "snapshot":{"entries":state["form"]["entries"],"willValidate":state["input"]["willValidate"],
                     "valueMissing":state["input"]["valueMissing"],"valid":state["input"]["valid"]},
-        "triggerEnabled":not(state["trigger"]["nativeDisabled"] or state["trigger"]["ariaDisabled"]),
+        "triggerEnabled":not state["trigger"]["nativeDisabled"],
         "probe":state["probe"],"form":state["form"]}
 
 def ring_ratio(before_path,after_path,before_box,after_box):

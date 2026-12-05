@@ -26,10 +26,16 @@ flag.
 `SelectTriggerProps` now exposes its own optional disabled source and explicit
 `native_button` composition (true by default). Trigger availability combines
 Root and Trigger-owned flags, and adds its own FieldSet ancestry for a native
-button. A custom span retains the Base disabled rules without acquiring a
-button's inherited `:disabled` state. The native interaction handle, accessibility
-state and visual bindings use that resolved Trigger state; Root's global state
-and input scope are preserved.
+button. Root's authored state and the hidden input's physical scope stay separate.
+
+The old Trigger passed the effective disabled flag to the native input handle.
+That removed focus and pointer hits from an aria-disabled custom span. Trigger now
+uses the same availability policy as Button. A disabled span keeps programmatic
+focus, focus-visible and hover paint. It skips Tab, preserves the previous focus
+on a pointer press and blocks keyboard, pointer and accessibility activation.
+The trigger's logical disabled state is exposed to custom paint. Only native
+`:disabled` dims the surface or removes programmatic focus. This fixes the input
+routing at the shared interaction boundary.
 
 CSS `:disabled` opacity belongs to the complete Trigger root. The previous
 surface-only group excluded its overflowing invalid ring. Trigger now records
@@ -111,6 +117,21 @@ The existing closed Select baseline was also rebuilt and repeated in Nova/Vega:
 Its [separate regression record](screenshots/select-fieldset-baseline.json)
 identifies the executable and artifacts; it does not replace Popup/interaction or
 full raster acceptance.
+
+The disabled custom Trigger regression adds programmatic focusability and semantic
+disability assertions to all 1,344 FieldSet states. A separate Chromium and DX12
+comparison covers Nova and Vega in both color modes, including Tab, programmatic
+focus and its painted ring, hover fill, disabled input, and keyboard and mouse
+opening after live re-enable.
+
+```shell
+node reference/capture-select-trigger-availability.mjs
+cargo build --release --locked --features dx12 --example select_trigger_availability
+```
+
+Run the built example with `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+The four official outcomes and source hashes are in
+[the Chromium fixture](../tests/fixtures/select-trigger-availability-browser.json).
 
 The subsequent [portal/FieldSet checkpoint](portal-fieldset.md) extends physical
 boundaries to the other existing default popup containers and removes the generic

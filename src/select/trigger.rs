@@ -4,7 +4,7 @@ use crate::{
     bindings::Bindings,
     button_group::{ButtonGroupItem, ButtonGroupMember},
     data::{Provider, SourceElement},
-    interaction::Control,
+    interaction::{ButtonAvailability, Control},
     owner::Owner,
     theme::Theme,
 };
@@ -212,16 +212,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             })
             .as_state()
             .clone();
-        let disabled = if props.native_button {
-            self.fieldset.bind_disabled(&self.bindings, &base)
-        } else {
-            base
-        };
+        let availability = ButtonAvailability::new(
+            &self.bindings,
+            &self.fieldset,
+            &base,
+            props.native_button,
+            false,
+        );
         self.control.install_with_keys(
             self.inner.root.as_mut(),
             ctx,
             &self.bindings,
-            &disabled,
+            &availability.native_disabled,
             ActivationKeys::None,
         );
         let (text, empty) = (view.text.clone(), view.empty.clone());
@@ -271,10 +273,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             Ok(())
         });
         let c = context.clone();
+        let disabled = availability.disabled.clone();
         self.inner
             .root
             .on_mouse_down(ctx, MouseButton::Left, move |e| {
-                if let Ok(m) = c.model() {
+                // Custom aria-disabled roots still receive raw pointer input and paint hover.
+                if !disabled.get_val()
+                    && let Ok(m) = c.model()
+                {
                     let open = m.state()?.open.get_val();
                     let generation = m.generation();
                     let accepted = m.toggle_trigger(Some(ActivationSource::Pointer {
@@ -299,8 +305,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 Ok(())
             });
         let c = context.clone();
+        let disabled = availability.disabled.clone();
         self.inner.root.on_activated(ctx, move |e| {
-            if !matches!(e.event.source, ActivationSource::Pointer { .. })
+            if !disabled.get_val()
+                && !matches!(e.event.source, ActivationSource::Pointer { .. })
                 && let Ok(m) = c.model()
             {
                 m.toggle_trigger(Some(e.event.source))?;
@@ -308,8 +316,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             Ok(())
         });
         let c = context.clone();
+        let disabled = availability.disabled.clone();
         self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {
-            if e.event.state != ElementState::Pressed {
+            if disabled.get_val() || e.event.state != ElementState::Pressed {
                 return Ok(());
             }
             let Ok(m) = c.model() else { return Ok(()) };
@@ -347,14 +356,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .width(px(16.))
             .height(px(16.))
             .flex_shrink(0.);
-        // CSS :disabled opacity covers the whole button, including its overflowing ring.
-        // A custom span's authored aria-disabled state does not match that pseudo-class.
+        availability.install(self.inner.root.as_mut(), &self.bindings);
         let mut paint = view;
-        paint.disabled = if props.native_button {
-            disabled
-        } else {
-            StateCell::new(false)
-        };
+        paint.disabled = availability.disabled;
         super::skin::trigger(
             ctx,
             &mut self.inner,
@@ -362,6 +366,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             theme,
             super::skin::TriggerPaint {
                 view: paint,
+                native_disabled: availability.native_disabled,
                 interaction: self.control.state.clone(),
                 size: props.size,
                 style,

@@ -1,0 +1,93 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/capture-select-trigger-availability.mjs": "5b01ef3ff05db93336a680ac16375f7870a0aebbbf3634b06d2ed8a3bb0efc65",
+    "reference/select-trigger-availability.html": "71632971f8341d55db0450f06f11309e1a6724cad3d88b81e93d6940464c11d5",
+    "reference/select-trigger-availability.tsx": "416ba65f1cd037df2301c2e0debc491ccf0253d3a2c8eed699054d847ed35503"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "disabledTab": "after",
+      "programmatic": "subject",
+      "focusVisible": true,
+      "disabledKeys": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hovered": false,
+      "disabledPointerOpen": false,
+      "disabledPointerFocus": "before",
+      "enabledTab": "subject",
+      "enabledKeyOpen": true,
+      "enabledPointerOpen": true
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "disabledTab": "after",
+      "programmatic": "subject",
+      "focusVisible": true,
+      "disabledKeys": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hovered": true,
+      "disabledPointerOpen": false,
+      "disabledPointerFocus": "before",
+      "enabledTab": "subject",
+      "enabledKeyOpen": true,
+      "enabledPointerOpen": true
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "disabledTab": "after",
+      "programmatic": "subject",
+      "focusVisible": true,
+      "disabledKeys": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hovered": false,
+      "disabledPointerOpen": false,
+      "disabledPointerFocus": "before",
+      "enabledTab": "subject",
+      "enabledKeyOpen": true,
+      "enabledPointerOpen": true
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "disabledTab": "after",
+      "programmatic": "subject",
+      "focusVisible": true,
+      "disabledKeys": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "hovered": true,
+      "disabledPointerOpen": false,
+      "disabledPointerFocus": "before",
+      "enabledTab": "subject",
+      "enabledKeyOpen": true,
+      "enabledPointerOpen": true
+    }
+  ]
+}

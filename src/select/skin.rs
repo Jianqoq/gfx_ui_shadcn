@@ -95,6 +95,7 @@ pub(super) fn item(
 
 pub(super) struct TriggerPaint<'a> {
     pub view: super::model::View,
+    pub native_disabled: StateCell<bool>,
     pub interaction: StateCell<crate::style::Interaction>,
     pub size: super::SelectSize,
     pub style: Option<std::rc::Rc<dyn super::SelectTriggerStyle>>,
@@ -112,6 +113,7 @@ pub(super) fn trigger<
     use gfx_ui::{layout::StyleExt, prelude::*, props::BorderWidths, text::TextStyle};
     let TriggerPaint {
         view,
+        native_disabled,
         interaction,
         size,
         style: custom,
@@ -172,7 +174,11 @@ pub(super) fn trigger<
         v.empty.dependency(),
     ];
     if let Some(style) = &custom {
-        dependencies.extend([v.open.dependency(), v.read_only.dependency()]);
+        dependencies.extend([
+            v.open.dependency(),
+            v.read_only.dependency(),
+            v.disabled.dependency(),
+        ]);
         dependencies.extend(style.color_dependencies());
     }
     let target = b.cell(dependencies, move || {
@@ -186,7 +192,7 @@ pub(super) fn trigger<
                 hovered: interaction.hovered,
                 pressed: interaction.pressed,
                 focus_visible: interaction.focused,
-                disabled: interaction.disabled,
+                disabled: v.disabled.get_val(),
                 expanded: v.open.get_val(),
                 invalid: v.invalid.get_val(),
                 read_only: v.read_only.get_val(),
@@ -224,9 +230,11 @@ pub(super) fn trigger<
     let c = colors.clone();
     s.surface
         .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
-    let d = view.disabled.clone();
+    // Only native :disabled dims the complete surface, including the overflowing ring.
     s.root
-        .opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
+        .opacity(&b.cell([native_disabled.dependency()], move || {
+            if native_disabled.get_val() { 0.5 } else { 1. }
+        }));
     s.ring
         .position(absolute())
         .inset_left(px(-3.))

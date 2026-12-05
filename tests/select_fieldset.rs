@@ -258,11 +258,20 @@ fn native_select_matches_independent_root_trigger_and_portal_fieldset_scopes() {
             for phase in report["phases"].as_array().unwrap() {
                 let op = phase["op"].as_str().unwrap();
                 host.fixture.apply(op).unwrap();
-                frames::idle(host.as_mut(), ctx, (600., 540.)).unwrap();
+                let snapshot = frames::idle(host.as_mut(), ctx, (600., 540.)).unwrap();
                 let s = &phase["state"];
+                let native_disabled = s["trigger"]["nativeDisabled"].as_bool().unwrap();
+                let aria_disabled = s["trigger"]["ariaDisabled"].as_bool().unwrap();
+                let trigger = snapshot.unique_node_by_automation_id("trigger").unwrap();
+                assert_eq!(trigger.disabled, native_disabled || aria_disabled);
+                assert_eq!(
+                    trigger.focusable, !native_disabled,
+                    "{}/{}/{}/{} programmatic focus",
+                    report["style"], report["mode"], report["name"], op
+                );
                 let expected = json!({"disabled":s["input"]["disabled"],"inputDisabled":s["input"]["inputDisabled"],
                     "snapshot":{"entries":s["form"]["entries"],"willValidate":s["input"]["willValidate"],"valueMissing":s["input"]["valueMissing"],"valid":s["input"]["valid"]},
-                    "triggerEnabled":!(s["trigger"]["nativeDisabled"].as_bool().unwrap()||s["trigger"]["ariaDisabled"].as_bool().unwrap()),"probe":s["probe"],"form":s["form"]});
+                    "triggerEnabled":!native_disabled,"probe":s["probe"],"form":s["form"]});
                 assert_eq!(
                     host.fixture.read(ctx, &host.form.context()).unwrap(),
                     expected,
