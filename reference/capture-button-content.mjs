@@ -118,11 +118,8 @@ try {
     const focused = await custom.evaluate(node => document.activeElement === node)
     assert.deepEqual([click, down, up, disabled, focused], [1, 1, 2, 2, true])
     const anchor = page.getByTestId("link")
-    const topEdgePixel = async offset => {
-      const box = await anchor.boundingBox()
-      const pixel = await page.screenshot({ clip: {
-        x: Math.floor(box.x + box.width / 2), y: Math.floor(box.y) + offset, width: 1, height: 1,
-      } })
+    const edgePixel = async (x, y) => {
+      const pixel = await page.screenshot({ clip: { x, y, width: 1, height: 1 } })
       return page.evaluate(async bytes => {
         const bitmap = await createImageBitmap(new Blob([Uint8Array.from(bytes)], { type: "image/png" }))
         const canvas = new OffscreenCanvas(1, 1)
@@ -131,20 +128,17 @@ try {
         return Array.from(ctx.getImageData(0, 0, 1, 1).data)
       }, [...pixel])
     }
-    const compositedBorder = () => anchor.evaluate(node => {
-      const canvas = new OffscreenCanvas(1, 1)
-      const ctx = canvas.getContext("2d")
-      const page = getComputedStyle(node.closest("main"))
-      // At the padding-clipped border, isolate the border from any shadow behind it.
-      ctx.fillStyle = page.backgroundColor
-      ctx.fillRect(0, 0, 1, 1)
-      ctx.fillStyle = getComputedStyle(node).borderTopColor
-      ctx.fillRect(0, 0, 1, 1)
-      return Array.from(ctx.getImageData(0, 0, 1, 1).data)
-    })
-    const idleBorder = await compositedBorder()
-    const idlePaintedBorder = await topEdgePixel(0)
-    const idleOuterShadow = await topEdgePixel(-1)
+    const box = await anchor.boundingBox()
+    const middleX = Math.floor(box.x + box.width / 2)
+    const middleY = Math.floor(box.y + box.height / 2)
+    const top = Math.floor(box.y)
+    const idleBorder = {
+      top: await edgePixel(middleX, top),
+      right: await edgePixel(Math.ceil(box.x + box.width) - 1, middleY),
+      bottom: await edgePixel(middleX, Math.ceil(box.y + box.height) - 1),
+      left: await edgePixel(Math.floor(box.x), middleY),
+    }
+    const idleOuterShadow = await edgePixel(middleX, top - 1)
     const anchorState = () => anchor.evaluate(node => ({
       role: node.getAttribute("role"),
       href: node.getAttribute("href"),
@@ -159,7 +153,7 @@ try {
     }))
     await page.keyboard.press("Tab")
     const tab = await anchorState()
-    const focusedBorder = await compositedBorder()
+    const focusedBorder = await edgePixel(middleX, top)
     await page.keyboard.down("Space")
     const spaceDown = await anchorState()
     await page.keyboard.up("Space")
@@ -196,7 +190,7 @@ try {
     assert.deepEqual([blur.focused, outside.clicks, releasedOutside.clicks], [false, 2, 2])
     assert.deepEqual(errors, [])
     const link = { tab, spaceDown, spaceUp, enterDown, enterUp, pointerDown, pointerUp,
-      blur, outside, releasedOutside, idleBorder, focusedBorder, idlePaintedBorder, idleOuterShadow }
+      blur, outside, releasedOutside, idleBorder, focusedBorder, idleOuterShadow }
     reports.push({ style, mode, initial, live, pointer, stopped, link, keys: { click, down, up, disabled, focused, disabledHeld } })
     await page.close()
   }

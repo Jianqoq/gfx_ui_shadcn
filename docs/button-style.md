@@ -220,12 +220,11 @@ border class that Button drops during class merging. In both Button and the
 link recipe, dark Outline keeps its input-colored border during keyboard focus
 and still paints the focus ring. The invalid border takes precedence.
 
-The border-color oracle isolates the stroke from the shadow. The fixture also
-records the Chromium painted border and checks a pixel outside it for the outer
-shadow. In Vega light, Chromium's shadow reaches through the transparent border
-while gfx_ui cuts its Gaussian shadow off at the border box. The center of the
-top edge at 1× measures RGB 251 in Chromium and RGB 255 in gfx_ui. This renderer
-difference remains open.
+The links' idle and focused border checks sample the actual Chromium screenshot,
+including any shadow beneath transparent border paint. A separate outside-edge
+sample checks the exterior halo. The renderer uses Chromium's background-aware
+knockout, so the same Vega light shadow is visible through the transparent
+border without changing the component recipe or layout.
 
 [Official Button as Link](https://ui.shadcn.com/docs/components/base/button#as-link)
 

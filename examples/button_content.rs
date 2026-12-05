@@ -433,7 +433,23 @@ async fn verify_link(ui: &UiAutomation, reference: &Value) -> anyhow::Result<()>
         1,
         1,
     );
-    assert_border_pixel(ui, border_point, &reference["idleBorder"], "idle").await?;
+    let middle_y = (link_bounds.y + link_bounds.height / 2.) as u32;
+    for (edge, x, y) in [
+        ("top", border_point.0, border_point.1),
+        (
+            "right",
+            (link_bounds.x + link_bounds.width).ceil() as u32 - 1,
+            middle_y,
+        ),
+        (
+            "bottom",
+            border_point.0,
+            (link_bounds.y + link_bounds.height).ceil() as u32 - 1,
+        ),
+        ("left", link_bounds.x as u32, middle_y),
+    ] {
+        assert_border_pixel(ui, (x, y, 1, 1), &reference["idleBorder"][edge], edge).await?;
+    }
     let (x, y, width, height) = border_point;
     assert_border_pixel(
         ui,
