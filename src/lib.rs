@@ -97,6 +97,8 @@ pub mod theme;
 pub mod toast;
 pub mod toggle;
 pub mod toggle_group;
+pub mod toolbar;
+mod toolbar_navigation;
 pub mod tooltip;
 pub mod trace;
 pub use gfx_ui;

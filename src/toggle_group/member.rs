@@ -3,13 +3,13 @@ use crate::{
     bindings::Bindings,
     layout_direction::LayoutDirection,
     toggle::{Toggle, ToggleSize, ToggleState, ToggleVariant},
+    toolbar_navigation::Item as ToolbarItem,
 };
 use gfx_ui::{
-    build::{BuildContext, InteractionHandle, Widget},
+    build::{BuildContext, Widget},
     elements::DynChildId,
     ids::ElementId,
     input::{ElementState, Key},
-    layout::StyleExt,
     var::StateCell,
 };
 use std::{
@@ -91,8 +91,7 @@ struct Inner {
     pressed: StateCell<bool>,
     group_disabled: StateCell<bool>,
     disabled: RefCell<StateCell<bool>>,
-    handle: RefCell<Option<InteractionHandle>>,
-    visible: RefCell<Option<Rc<dyn Fn() -> bool>>>,
+    toolbar: RefCell<Option<ToolbarItem>>,
 }
 #[derive(Clone)]
 pub(crate) struct Member(Rc<Inner>);
@@ -115,8 +114,7 @@ impl Member {
             pressed: StateCell::default(),
             group_disabled: StateCell::default(),
             disabled: RefCell::default(),
-            handle: RefCell::default(),
-            visible: RefCell::default(),
+            toolbar: RefCell::default(),
         }))
     }
     pub(super) fn key(&self) -> Option<DynChildId> {
@@ -142,10 +140,10 @@ impl Member {
             && !self.0.disabled.borrow().get_val()
             && self
                 .0
-                .visible
+                .toolbar
                 .borrow()
                 .as_ref()
-                .is_some_and(|visible| visible())
+                .is_some_and(ToolbarItem::is_visible)
     }
     pub(crate) fn config(&self) -> StateCell<MemberConfig> {
         self.0.config.clone()
@@ -154,8 +152,8 @@ impl Member {
         self.0.layout_direction.clone()
     }
     pub(super) fn set_tab_stop(&self, tab_stop: bool) {
-        if let Some(handle) = self.0.handle.borrow().as_ref() {
-            handle.set_tab_stop(tab_stop)
+        if let Some(toolbar) = self.0.toolbar.borrow().as_ref() {
+            toolbar.set_local_tab_stop(tab_stop);
         }
     }
     pub(super) fn publish(
@@ -175,9 +173,7 @@ impl Member {
             if let Some(key) = self.key() {
                 self.with_model(|model| model.focus(key, false))
             };
-            if let Some(handle) = self.0.handle.borrow().as_ref() {
-                handle.set_tab_stop(false)
-            }
+            self.set_tab_stop(false);
         }
     }
     pub(crate) fn bind(
@@ -186,19 +182,25 @@ impl Member {
         toggle: &mut Toggle,
         ctx: &mut BuildContext,
         state: &ToggleState,
-    ) -> ToggleState {
+    ) -> gfx_ui::errors::Result<ToggleState> {
         self.0.element.set(Some(toggle.id()));
         *self.0.disabled.borrow_mut() = state.disabled.clone();
-        *self.0.handle.borrow_mut() = Some(toggle.root.interaction_handle());
-        *self.0.visible.borrow_mut() = Some({
-            let visible = toggle.root.get_visible();
-            Rc::new(move || visible.is_visible())
-        });
+        let previous = self.0.toolbar.borrow().clone();
+        let toolbar = if let Some(previous) = previous {
+            previous
+        } else {
+            let toolbar = ToolbarItem::new(ctx, toggle.root.as_ref())?;
+            self.0.toolbar.replace(Some(toolbar.clone()));
+            toolbar
+        };
+        toolbar.install_focus(ctx, toggle.root.as_mut());
         let own = state.disabled.clone();
         let group = self.0.group_disabled.clone();
-        let disabled = scope.cell([own.dependency(), group.dependency()], move || {
-            own.get_val() || group.get_val()
-        });
+        let inherited = toolbar.disabled();
+        let disabled = scope.cell(
+            [own.dependency(), group.dependency(), inherited.dependency()],
+            move || own.get_val() || group.get_val() || inherited.get_val(),
+        );
         let effective = ToggleState {
             pressed: self.0.pressed.clone(),
             disabled: disabled.as_state().clone(),
@@ -229,6 +231,12 @@ impl Member {
         });
         let item = self.clone();
         toggle.root.on_keyboard_input(ctx, move |e, modifiers| {
+            if toolbar.has_toolbar() {
+                if let Some(target) = toolbar.target(e, modifiers) {
+                    e.request_focus(target);
+                }
+                return Ok(());
+            }
             if e.event.state == ElementState::Pressed
                 && modifiers.is_empty()
                 && let Key::Named(key) = e.event.logical_key
@@ -243,7 +251,7 @@ impl Member {
             Ok(())
         });
         self.with_model(|model| model.refresh());
-        effective
+        Ok(effective)
     }
     pub(super) fn attach(
         &self,

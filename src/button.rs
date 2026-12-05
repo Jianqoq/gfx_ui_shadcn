@@ -48,6 +48,7 @@ pub(crate) type ButtonPalette = fn(Tokens, Interaction, bool, ControlColors) -> 
 #[derive(Clone)]
 enum Appearance {
     Recipe,
+    Toolbar { focusable_when_disabled: bool },
     Composed(ButtonPalette),
     Custom(Rc<dyn ButtonStyle>),
 }
@@ -163,6 +164,26 @@ impl Button {
         )
     }
 
+    pub(crate) fn configure_toolbar(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonProps<'_>,
+        events: ButtonEvents,
+        focusable_when_disabled: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            events,
+            Appearance::Toolbar {
+                focusable_when_disabled,
+            },
+        )
+        .map(|_| ())
+    }
+
     fn configure_appearance(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
@@ -195,6 +216,12 @@ impl Button {
         ctx.validate_owner(self.id())?;
         let size = props.size;
         let composed = matches!(appearance, Appearance::Composed(_));
+        let toolbar_focusable = match appearance {
+            Appearance::Toolbar {
+                focusable_when_disabled,
+            } => Some(focusable_when_disabled),
+            _ => None,
+        };
         let custom_colors = match &appearance {
             Appearance::Custom(style) => style.color_dependencies(),
             _ => Vec::new(),
@@ -209,7 +236,7 @@ impl Button {
             move |tokens: Tokens, variant, state: Interaction, focused, expanded, invalid| {
                 let base = button_colors(tokens, variant, state, expanded, invalid);
                 match &color_style {
-                    Appearance::Recipe => base,
+                    Appearance::Recipe | Appearance::Toolbar { .. } => base,
                     Appearance::Composed(palette) => palette(tokens, state, invalid, base),
                     Appearance::Custom(style) => style.colors(
                         ButtonVisualState {
@@ -279,11 +306,15 @@ impl Button {
         self.root.cursor_icon(gfx_ui::input::CursorIcon::Default);
         // Button is a native button. Inherited :disabled must drive its actual activation,
         // focus, opacity and InputGroup state; the ancestor hit gate is not sufficient.
-        let disabled = self
-            .availability
-            .as_ref()
-            .unwrap()
-            .bind_disabled(&self.bindings, &disabled);
+        let availability = self.availability.as_ref().unwrap();
+        let disabled = availability.bind_disabled(&self.bindings, &disabled);
+        // Base's aria-disabled toolbar button still takes focus and hover. A native disabled
+        // fieldset always wins, and semantic activation stays gated by effective availability.
+        let native_disabled = if toolbar_focusable == Some(true) {
+            availability.source()
+        } else {
+            disabled.clone()
+        };
         let part = self.input_group.as_ref().unwrap();
         part.bindings.clear();
         let d = disabled.clone();
@@ -303,7 +334,7 @@ impl Button {
             self.root.as_mut(),
             ctx,
             &self.bindings,
-            &disabled,
+            &native_disabled,
             props.activation_keys,
         );
         let focus = actual_focus.clone();
@@ -533,7 +564,9 @@ impl Button {
                 .bindings
                 .cell([r.dependency()], move || ring_radius(r.get_val())),
         );
-        let disabled_source = disabled.clone();
+        // CSS :disabled opacity applies only to natively disabled controls. Toolbar buttons
+        // that keep focus expose aria-disabled while retaining their normal text contrast.
+        let disabled_source = native_disabled;
         let opacity_target = self.bindings.cell([disabled_source.dependency()], move || {
             if disabled_source.get_val() { 0.5 } else { 1.0 }
         });
@@ -586,6 +619,13 @@ impl Button {
             }
             Ok(())
         });
+        if toolbar_focusable.is_some() {
+            self.root.semantic_disabled(&disabled);
+            let interaction = self.root.interaction_handle();
+            self.bindings.watch(&disabled, move |disabled| {
+                interaction.set_activation_target(!disabled);
+            });
+        }
         if let Some(group) = &self.group {
             group.watch_focus(&self.bindings, &self.control.state, |state| {
                 state.focused && !state.disabled

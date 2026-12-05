@@ -434,7 +434,7 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 9 | 40 |
+| toggle-group | in_progress | src/toggle_group.rs | 9 | 44 |
 | toggle | in_progress | src/toggle.rs | 7 | 22 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
@@ -750,7 +750,10 @@ native surface always used LTR, so the icon stayed on its original side after th
 across Nova and Vega in both modes. DX12 compares the root, label and icon boxes within one
 logical pixel alongside keyboard focus, pressed state and node identity. The CSS capture also
 records the 150ms transition properties and keeps the box stationary during a primary press.
-Mixed-script text and transition timing review remain open.
+Mixed-script text and transition timing review remain open. Chromium grows the focus shadow
+from zero to three logical pixels while fading it in over 150 ms in both styles. The native
+Toggle currently fades a fixed-width border. In Chromium an intervening press keeps the
+in-flight focus shadow's progress.
 
 [Native Nova direction comparison](screenshots/toggle-direction/native-toggle-direction-nova-light.png)
 and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-nova-light.png).
@@ -895,8 +898,37 @@ and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-
 [Native Vega with forward Tab after moving the former owner](screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-tab-after-move-forward.png)
 and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-tab-after-move-forward.png).
 
-ToggleGroup remains in_progress pending nested toolbar composition, wider custom-child
-cases, full transition timing, and broader RTL/raster fidelity.
+### ToggleGroup inside Toolbar
+
+A ToggleGroup nested in a native Toolbar retains its own values and pressed state. Toolbar
+buttons and group items share one sequential entry and one directional sequence. The Toolbar
+sets the keyboard orientation, direction and looping independently of each ToggleGroup's
+layout. Focusable disabled Toolbar buttons remain in the sequence and suppress activation.
+Natively disabled ToggleGroup items are skipped. Only natively disabled buttons receive
+the source Button's :disabled opacity.
+
+The window projects live registered parts through committed authored layout order. An inner
+Toolbar owns its own sequence. The nearest authored Toolbar.Group supplies its disabled
+state, including across a nested Toolbar root. Leaving a Toolbar restores a control's local
+Tab policy. Structural and scope-availability changes invalidate the projection. Arrow and
+Tab traversal use retained membership between those changes.
+
+[The Chromium Toolbar oracle](../tests/fixtures/toggle-group-toolbar-browser.json) records
+156 states across horizontal, vertical and RTL profiles, Nova/Vega and Light/Dark.
+Native DX12 automation checks keyboard focus, activation, semantics and control boxes
+within one logical pixel. A raster check verifies that a focusable aria-disabled button
+retains the enabled button's text contrast.
+
+[Native Nova horizontal Toolbar](screenshots/toggle-group-toolbar/native-toggle-group-toolbar-nova-light-horizontal.png)
+and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-nova-light-horizontal.png).
+
+[Native Vega vertical Toolbar](screenshots/toggle-group-toolbar/native-toggle-group-toolbar-vega-dark-vertical.png)
+and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-vega-dark-vertical.png).
+
+ToggleGroup remains in_progress pending wider custom-child cases, full transition timing,
+and broader RTL/raster fidelity. The Toolbar composition supplies the root, group and button
+parts used by ToggleGroup. Other Base Toolbar parts and third-party render integrations
+still lack native/browser coverage.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.
 

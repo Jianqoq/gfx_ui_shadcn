@@ -117,7 +117,7 @@ impl Toggle {
         let state = match self.group.clone() {
             Some(member) => {
                 let scope = self.bindings.clone();
-                member.bind(&scope, self, ctx, state)
+                member.bind(&scope, self, ctx, state)?
             }
             None => state.clone(),
         };

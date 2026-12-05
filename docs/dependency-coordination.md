@@ -1150,3 +1150,25 @@ consumer, 113 Python evidence tests, and eight pinned-source checks passed.
 The App-accepted minimized-client revision e6d803390a64f7b0b2df900260e5d3541c2bb948 belongs
 to a separate renderer lineage. The App integration still requires the accepted combination
 and its native minimize/restore checks.
+
+## ToggleGroup in Toolbar candidate
+
+This component candidate retains renderer 077ff49ba2f9db6e8069e9b10747f2f8ec84918c.
+The native Toolbar root, group and button let ToggleGroup share the Toolbar's Tab
+entry and directional order while retaining its own selection. The composition projects
+only committed authored members and restores local Tab policy when a member leaves.
+Focusable disabled Toolbar buttons retain text contrast and block activation. Native
+disabled toggles stay unavailable to navigation.
+
+Twelve DX12 windows matched 156 Chromium states, including horizontal and vertical
+navigation, RTL, and disabling a group or the whole Toolbar. The previous sixteen
+ToggleGroup comparison windows and twelve Toggle/ToggleGroup regression windows passed.
+The [parity report](parity.md#togglegroup-inside-toolbar) links the matching captures.
+
+The component workspace passed 1,564 Release and documentation tests with seven
+existing ignores. The source-install consumer, formatting, strict all-target Release Clippy,
+113 Python evidence tests and eight pinned-source checks passed.
+
+The App still owns adoption of a paired component and renderer revision. This candidate
+uses the earlier standalone renderer lineage and requires preserving the App's accepted
+native minimize/restore behavior when integrating its locks.
