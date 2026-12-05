@@ -4,7 +4,7 @@ use crate::{
     checkable::{self, CheckableState},
     motion::{self, RingShadows},
     style::{ControlColors, Interaction, Style},
-    theme::{Theme, Tokens},
+    theme::{Mode, Theme, Tokens},
 };
 use gfx_ui::{
     Brush, Color,
@@ -13,6 +13,7 @@ use gfx_ui::{
     motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
+    text::TextStyle,
     var::StateCell,
 };
 
@@ -21,8 +22,8 @@ const CHECK: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height
 fn colors(
     t: Tokens,
     interaction: Interaction,
-    checked: bool,
-    mixed: bool,
+    selected: bool,
+    aria_checked: bool,
     invalid: bool,
     field_label_focus: bool,
 ) -> ControlColors {
@@ -34,7 +35,9 @@ fn colors(
             disabled: false,
             ..interaction
         },
-        checked && !mixed,
+        selected,
+        // The source dark aria-invalid rule wins even for a checked control.
+        t.mode == Mode::Light && aria_checked,
         invalid,
         field_label_focus,
     )
@@ -48,6 +51,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         state: &CheckableState,
         field_label_focus: Option<StateCell<bool>>,
         mixed: StateCell<bool>,
+        selected: StateCell<bool>,
     ) -> gfx_ui::errors::Result<()> {
         self.surface
             .position(absolute())
@@ -65,6 +69,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
         let paint_mixed = mixed.clone();
+        let inherited = self.inherited_color.as_ref().unwrap().source();
 
         let parent_focus = field_label_focus.unwrap_or_default();
         let shadow_interaction = interaction.clone();
@@ -78,16 +83,23 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 mixed.dependency(),
                 invalid.dependency(),
                 parent_focus.dependency(),
+                selected.dependency(),
+                inherited.dependency(),
             ],
             move || {
-                colors(
+                let selected = selected.get_val();
+                let mut paint = colors(
                     tokens.get_val(),
                     interaction.get_val(),
-                    checked.get_val(),
-                    paint_mixed.get_val(),
+                    selected,
+                    checked.get_val() && !paint_mixed.get_val(),
                     invalid.get_val(),
                     parent_focus.get_val(),
-                )
+                );
+                if !selected && let Some(Brush::Solid(color)) = inherited.get_ref().as_ref() {
+                    paint.foreground = *color;
+                }
+                paint
             },
         );
         let policy_for = |animated_style| {
@@ -157,8 +169,18 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 self.bindings
                     .value([shadows.dependency()], move || shadows.get_val().layers()),
             );
+        // The CSS foreground belongs to the root. The default propagates to the SVG
+        // and any authored children, while explicit owner declarations keep priority.
+        ctx.provide_default_text_style(
+            owner,
+            self.bindings
+                .value([foreground.dependency()], move || TextStyle {
+                    color: Some(Brush::Solid(foreground.get_val())),
+                    ..Default::default()
+                }),
+        )?;
         self.indicator
-            .current_color(&foreground)
+            .inherit_current_color(ctx)?
             .width(px(14.0))
             .height(px(14.0))
             .flex_shrink(0.0)
@@ -178,9 +200,33 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
 }
 
 #[cfg(test)]
-mod field_label_tests {
+mod tests {
     use super::*;
-    use crate::theme::Mode;
+    #[test]
+    fn invalid_border_uses_aria_checked_in_light_and_the_dark_override_in_dark() {
+        for mode in [Mode::Light, Mode::Dark] {
+            let t = Tokens::neutral(mode);
+            for selected in [false, true] {
+                for aria_checked in [false, true] {
+                    let actual = colors(
+                        t,
+                        Interaction::default(),
+                        selected,
+                        aria_checked,
+                        true,
+                        false,
+                    );
+                    let expected = match (mode, aria_checked) {
+                        (Mode::Dark, _) => crate::theme::alpha(t.destructive, 0.5),
+                        (Mode::Light, true) => t.primary,
+                        (Mode::Light, false) => t.destructive,
+                    };
+                    assert_eq!(actual.border, expected);
+                }
+            }
+        }
+    }
+
     #[test]
     fn a_focused_containing_label_owns_the_ring_and_control_border_priority() {
         for mode in [Mode::Light, Mode::Dark] {
@@ -190,8 +236,9 @@ mod field_label_tests {
                     focused: true,
                     ..Default::default()
                 };
-                let normal = colors(t, interaction, checked, mixed, true, false);
-                let contained = colors(t, interaction, checked, mixed, true, true);
+                let selected = checked && !mixed;
+                let normal = colors(t, interaction, selected, selected, true, false);
+                let contained = colors(t, interaction, selected, selected, true, true);
                 assert_ne!(normal.ring, Color::TRANSPARENT);
                 assert_eq!(contained.ring, Color::TRANSPARENT);
                 assert_eq!(

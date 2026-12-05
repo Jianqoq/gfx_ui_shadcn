@@ -15,6 +15,7 @@ use gfx_ui::{
     elements::{DynChildren, Rect, Svg},
     layout::StyleExt,
     macros::component,
+    text::TextColorReading,
     var::{State, StateCell},
 };
 
@@ -56,6 +57,8 @@ pub struct CheckboxRender<W: Widget + StyleExt + 'static = DynChildren> {
     hit_target: HitArea,
     #[default(None)]
     field_opacity: Option<FieldOpacity>,
+    #[default(None)]
+    inherited_color: Option<TextColorReading>,
     #[default(None)]
     data: Option<Provider>,
     #[default(Bindings::default())]

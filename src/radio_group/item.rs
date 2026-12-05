@@ -180,6 +180,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
                         ..Default::default()
                     },
                     checked.get_val(),
+                    checked.get_val(),
                     f.invalid,
                     parent.get_val(),
                 )

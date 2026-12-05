@@ -1,0 +1,75 @@
+[
+  {
+    "id": "unchecked"
+  },
+  {
+    "id": "checked",
+    "checked": true
+  },
+  {
+    "id": "mixed-unchecked",
+    "mixed": true
+  },
+  {
+    "id": "mixed-checked",
+    "checked": true,
+    "mixed": true
+  },
+  {
+    "id": "invalid-unchecked",
+    "invalid": true
+  },
+  {
+    "id": "invalid-checked",
+    "checked": true,
+    "invalid": true
+  },
+  {
+    "id": "invalid-mixed-unchecked",
+    "mixed": true,
+    "invalid": true
+  },
+  {
+    "id": "invalid-mixed-checked",
+    "checked": true,
+    "mixed": true,
+    "invalid": true
+  },
+  {
+    "id": "authored-checked",
+    "dataChecked": "true"
+  },
+  {
+    "id": "authored-unchecked",
+    "checked": true,
+    "dataChecked": null
+  },
+  {
+    "id": "invalid-authored-checked",
+    "invalid": true,
+    "dataChecked": ""
+  },
+  {
+    "id": "invalid-authored-unchecked",
+    "checked": true,
+    "invalid": true,
+    "dataChecked": null
+  },
+  {
+    "id": "ambient-mixed",
+    "mixed": true,
+    "ambient": true
+  },
+  {
+    "id": "ambient-selected",
+    "checked": true,
+    "ambient": true
+  },
+  {
+    "id": "ambient-authored-mixed",
+    "mixed": true,
+    "ambient": true,
+    "dataChecked": "false",
+    "dataState": "checked"
+  }
+]

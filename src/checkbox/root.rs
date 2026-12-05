@@ -16,6 +16,7 @@ use gfx_ui::{
     prelude::*,
     scene::event_ctx::EventCtx,
     semantics::{AssociatedLabelPolicy, SemanticRole},
+    text::TextColorScope,
     var::StateCell,
 };
 
@@ -31,12 +32,14 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         self.data = Some(Provider::new(ctx, root)?);
         self.model = Some(checkable::Model::new(ctx, root)?);
         self.field_opacity = Some(FieldOpacity::new(ctx, root));
+        self.inherited_color = Some(ctx.text_color_reader(root.id(), TextColorScope::Ancestors)?);
         self.bindings.attach(ctx, self.id())
     }
 
     pub(super) fn prepare(&mut self, ctx: &mut BuildContext) -> Result<()> {
         self.model.as_ref().unwrap().prepare(ctx)?;
         self.field_opacity.as_ref().unwrap().prepare(ctx)?;
+        self.inherited_color.as_ref().unwrap().prepare(ctx)?;
         if self.native_disabled.get_val() {
             self.hit_target.cursor_icon(CursorIcon::NotAllowed);
         } else if self.anchor {
@@ -188,13 +191,14 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         } else {
             SourceElement::Other
         }));
-        self.bind_attributes(ctx, props, state, &mixed)?;
+        let selected = self.bind_attributes(ctx, props, state, &mixed)?;
         self.configure_paint(
             ctx,
             theme,
             state,
             props.checkbox.field_label_focus.cloned(),
             mixed,
+            selected,
         )
     }
 
@@ -204,7 +208,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         props: CheckboxRenderProps<'_>,
         state: &CheckableState,
         mixed: &StateCell<bool>,
-    ) -> Result<()> {
+    ) -> Result<StateCell<bool>> {
         let authored = props.attributes.cloned().unwrap_or_default();
         let state = state.clone();
         let mixed = mixed.clone();
@@ -243,6 +247,39 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 data
             },
         );
-        Ok(self.data.as_ref().unwrap().bind(ctx, values.as_state())?)
+        self.data.as_ref().unwrap().bind(ctx, values.as_state())?;
+        Ok(self
+            .bindings
+            .cell([values.dependency()], move || {
+                let data = values.as_state().get_ref();
+                selected_by_data(&data)
+            })
+            .as_state()
+            .clone())
+    }
+}
+
+// Match the installed data-checked variant, including its legacy state alias.
+pub(super) fn selected_by_data(data: &Attributes) -> bool {
+    data.get("state") == Some("checked")
+        || data.get("checked").is_some_and(|value| value != "false")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn data_checked_and_legacy_state_are_independent_selection_selectors() {
+        let empty = Attributes::default();
+        assert!(!selected_by_data(&empty));
+        assert!(selected_by_data(&empty.clone().with("checked", "")));
+        assert!(selected_by_data(&empty.clone().with("checked", "true")));
+        let disabled = empty.clone().with("checked", "false");
+        assert!(!selected_by_data(&disabled));
+        assert!(selected_by_data(&disabled.with("state", "checked")));
+        assert!(!selected_by_data(
+            &empty.with("checked", "").without("checked")
+        ));
     }
 }

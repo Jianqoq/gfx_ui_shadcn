@@ -8,6 +8,7 @@ pub(crate) fn colors(
     t: Tokens,
     interaction: Interaction,
     selected: bool,
+    invalid_primary_border: bool,
     invalid: bool,
     field_label_focus: bool,
 ) -> ControlColors {
@@ -26,7 +27,7 @@ pub(crate) fn colors(
             t.foreground
         },
         border: if invalid {
-            if selected {
+            if invalid_primary_border {
                 t.primary
             } else {
                 alpha(t.destructive, if dark { 0.5 } else { 1.0 })

@@ -127,3 +127,36 @@ cargo build --release --locked --features dx12 --example checkbox_render_root
 node reference/capture-checkbox-render-root.mjs artifacts/checkbox-render-root target/release/examples/checkbox_render_root.exe
 python tools/compare_checkbox_render_root.py artifacts/checkbox-render-root
 ```
+
+## Resolved selection paint
+
+The `CheckboxRenderProps.attributes` overrides for `data-checked` and legacy
+`data-state="checked"` drive fills and selected foregrounds. A literal
+`data-checked="false"` disables
+that matching branch. The hidden input, indicator visibility and accessible
+checkedness continue to follow the independent checked and indeterminate state.
+Previously these two inputs were conflated, so an authored selector change
+updated recorded attributes while the visible control kept its old colors.
+
+The invalid border resolves against `aria-checked` in light mode. The pinned
+dark error rule supplies the translucent destructive border even when checked.
+The existing FieldLabel override still controls its contained border and ring.
+The checkbox root publishes its animated default foreground through the
+native text cascade so currentColor and authored children receive it.
+Unselected paint inherits the surrounding color when declared.
+
+The [paint comparison](screenshots/checkbox-paint/summary.json) covers resting,
+live author updates and keyboard focus in both styles and modes. Geometry and
+semantic checkedness agree across all 180 cases. The 672 solid samples differ
+by at most one 8-bit channel value. The full 24×24 crops retain a maximum
+difference of 45, which includes antialiasing at the checkmark edge.
+The measured stroke area is 16.29 square logical pixels for native at 1×,
+15.23 for Chromium at 1× and 16.59 for Chromium at 4×. Its analytic round
+outline covers 16.40 square logical pixels. The SVG path and stroke width
+remain the published asset geometry.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_paint
+node reference/capture-checkbox-paint.mjs artifacts/checkbox-paint target/release/examples/checkbox_paint.exe
+python tools/compare_checkbox_paint.py artifacts/checkbox-paint
+```
