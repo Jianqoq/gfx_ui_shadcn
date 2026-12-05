@@ -7,6 +7,7 @@ pub use crate::separator::Orientation;
 pub use crate::toggle::Toggle as ToggleGroupItem;
 use crate::{
     bindings::Bindings,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     style::Style,
     theme::{Theme, alpha},
     toggle::{ToggleSize, ToggleVariant},
@@ -58,11 +59,14 @@ pub struct ToggleGroup {
     lifetime: Bindings,
     #[default(None)]
     direction: Option<crate::direction::DirectionReading>,
+    #[default(None)]
+    layout_direction: Option<LayoutDirectionReading>,
 }
 impl ToggleGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         self.direction = Some(crate::direction::use_direction(ctx, self.root.as_ref())?);
+        self.layout_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.lifetime.attach(ctx, self.id())?;
         self.content.foreground_child(self.model.foreground());
         let model = self.model.clone();
@@ -79,7 +83,8 @@ impl ToggleGroup {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.direction.as_ref().unwrap().prepare(ctx)
+        self.direction.as_ref().unwrap().prepare(ctx)?;
+        self.layout_direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn handle(&self) -> ToggleGroupHandle {
         ToggleGroupHandle {
@@ -115,22 +120,34 @@ impl ToggleGroup {
             .flex_grow(1.0)
             .min_width(px(0.0))
             .gap(px(props.spacing * 4.0));
-        // DirectionProvider controls Base navigation, while CSS dir controls visual order.
-        // Sharing one source here silently mirrored a provider-only LTR row.
-        let direction = state.layout_direction.clone();
+        // The Base DirectionProvider controls keys; CSS dir drives the visual flex axes.
+        let inherited = self.layout_direction.as_ref().unwrap().source();
+        let fallback = state.layout_direction.clone();
+        let flow = self
+            .bindings
+            .cell([inherited.dependency(), fallback.dependency()], move || {
+                inherited
+                    .get_val()
+                    .unwrap_or_else(|| match fallback.get_val() {
+                        crate::direction::Direction::Ltr => LayoutDirection::Ltr,
+                        crate::direction::Direction::Rtl => LayoutDirection::Rtl,
+                    })
+            });
+        let published = self.model.layout_direction().clone();
+        self.bindings.watch(flow.as_state(), move |direction| {
+            published.set_if_changed(direction);
+        });
+        self.root.layout_direction(self.model.layout_direction());
         let orientation = state.orientation.clone();
-        self.content.flex_direction(&self.bindings.cell(
-            [direction.dependency(), orientation.dependency()],
-            move || {
+        self.content
+            .layout_direction(self.model.layout_direction())
+            .flex_direction(&self.bindings.cell([orientation.dependency()], move || {
                 if orientation.get_val() == Orientation::Vertical {
                     flex_column()
-                } else if direction.get_val() == crate::direction::Direction::Rtl {
-                    gfx_ui::lib::taffy::FlexDirection::RowReverse
                 } else {
                     flex_row()
                 }
-            },
-        ));
+            }));
         let orientation = state.orientation.clone();
         self.content
             .align_items(&self.bindings.cell([orientation.dependency()], move || {

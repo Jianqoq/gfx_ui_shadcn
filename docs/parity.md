@@ -434,8 +434,8 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 4 | 20 |
-| toggle | in_progress | src/toggle.rs | 3 | 14 |
+| toggle-group | in_progress | src/toggle_group.rs | 6 | 24 |
+| toggle | in_progress | src/toggle.rs | 5 | 18 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -721,7 +721,7 @@ retains its automatic paragraph direction.
 
 Toggle and the exported toggle recipe have native implementations with default/outline, all three
 sizes, optional marked/unmarked SVG, pressed, invalid, disabled, pointer and keyboard activation.
-Eight release tests cover actual native intrinsic dimensions against installed-browser measurements,
+Ten release tests cover actual native intrinsic dimensions against installed-browser measurements,
 font sizing, palettes, source replacement, atomic malformed-SVG replacement and accepted/canceled/
 failed/disabled/retired/controlled change transactions. Native window acceptance in Nova and Vega
 checks pointer/Space/Enter, cancellation, keyboard focus rings and caller-owned content event
@@ -741,8 +741,22 @@ to the stopped child starts at the Toggle in both directions. A gesture between 
 passive sibling under one wrapper starts at that wrapper. Release outside the containing
 control and release over an independent Toggle cancel the original click. The oracle also
 covers focus, Space, explicit propagation stop, right click and the item/group transaction.
-Broader custom content/font inheritance, RTL/raster fidelity and transition timing review
-remain open.
+Toggle resolves visual inline direction from its nearest layout declaration. The renderer's
+flex direction moves leading and trailing content using the same physical padding markers as
+the official classes. A local LTR declaration restores its own flow inside RTL. The earlier
+native surface always used LTR, so the icon stayed on its original side after the scope changed.
+
+[The direction browser oracle](../tests/fixtures/toggle-direction-browser.json) records 28 states
+across Nova and Vega in both modes. DX12 compares the root, label and icon boxes within one
+logical pixel alongside keyboard focus, pressed state and node identity. The CSS capture also
+records the 150ms transition properties and keeps the box stationary during a primary press.
+Broader custom content/font inheritance, mixed-script text and transition timing review remain open.
+
+[Native Nova direction comparison](screenshots/toggle-direction/native-toggle-direction-nova-light.png)
+and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-nova-light.png).
+
+[Native Vega direction comparison](screenshots/toggle-direction/native-toggle-direction-vega-dark.png)
+and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-vega-dark.png).
 
 ![Native Nova Toggle](screenshots/native-toggles.png)
 
@@ -766,7 +780,7 @@ focus, RTL, loop policy, Home/End, hidden/disabled skipping and painter promotio
 children. Item callbacks precede group callbacks; either can veto or fail, and explicit controlled
 publications win over an in-flight proposal. Rebind/unmount/failed-candidate lifetimes retire ownership.
 
-Thirteen release tests cover actual bounds and installed Inter widths in both styles, source replacement,
+Eighteen release tests cover actual bounds and installed Inter widths in both styles, source replacement,
 invalid spacing atomicity, shared pressed/disabled semantics, live Tab policy, committed reorder,
 failed factory rollback, transaction ordering/cancellation/errors/controlled updates/retirement,
 and navigation edge cases. Real native and official installed windows run matching pointer, Space,
@@ -798,6 +812,12 @@ and [the Chromium capture](screenshots/toggle-group-values/browser-toggle-group-
 
 [Native Vega value lifecycle](screenshots/toggle-group-values/native-toggle-group-values-vega-dark.png)
 and [the Chromium capture](screenshots/toggle-group-values/browser-toggle-group-values-vega-dark.png).
+
+A ToggleGroup resolves the visual layout declaration for the group and for its retained
+items. The group state supplies a fallback outside a layout-direction scope. Base UI's
+DirectionProvider independently governs keyboard order. The direction capture above covers
+horizontal and vertical joined outlines, physical border and corner selectors, a local LTR
+override, and focus movement under mismatched visual and keyboard directions.
 
 ToggleGroup remains in_progress: nested toolbar composition, arbitrary custom-child
 style/event inheritance, full transition timing, remaining accessibility edge

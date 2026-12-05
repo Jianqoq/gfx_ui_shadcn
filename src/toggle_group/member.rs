@@ -1,6 +1,7 @@
 use super::{Orientation, ToggleGroupProps, model::Model};
 use crate::{
     bindings::Bindings,
+    layout_direction::LayoutDirection,
     toggle::{Toggle, ToggleSize, ToggleState, ToggleVariant},
 };
 use gfx_ui::{
@@ -86,6 +87,7 @@ struct Inner {
     element: Cell<Option<ElementId>>,
     alive: Cell<bool>,
     pub config: StateCell<MemberConfig>,
+    layout_direction: StateCell<LayoutDirection>,
     pressed: StateCell<bool>,
     group_disabled: StateCell<bool>,
     disabled: RefCell<StateCell<bool>>,
@@ -109,6 +111,7 @@ impl Member {
             element: Cell::default(),
             alive: Cell::new(true),
             config: StateCell::default(),
+            layout_direction: model.layout_direction().clone(),
             pressed: StateCell::default(),
             group_disabled: StateCell::default(),
             disabled: RefCell::default(),
@@ -146,6 +149,9 @@ impl Member {
     }
     pub(crate) fn config(&self) -> StateCell<MemberConfig> {
         self.0.config.clone()
+    }
+    pub(crate) fn layout_direction(&self) -> StateCell<LayoutDirection> {
+        self.0.layout_direction.clone()
     }
     pub(super) fn set_tab_stop(&self, tab_stop: bool) {
         if let Some(handle) = self.0.handle.borrow().as_ref() {

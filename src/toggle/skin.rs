@@ -116,6 +116,20 @@ impl Toggle {
                 Brush::Solid(f(colors.get_val()))
             })
         };
+        let direction = self.layout_direction.as_ref().unwrap().source();
+        let group_direction = self
+            .group
+            .as_ref()
+            .map(|member| member.layout_direction())
+            .unwrap_or_default();
+        let flow = self.bindings.cell(
+            [direction.dependency(), group_direction.dependency()],
+            move || {
+                direction
+                    .get_val()
+                    .unwrap_or_else(|| group_direction.get_val())
+            },
+        );
         self.root
             .color(Color::TRANSPARENT)
             .border_widths(BorderWidths::all(0.0))
@@ -125,6 +139,7 @@ impl Toggle {
             .justify_content(justify_center())
             .flex_shrink(if self.group.is_some() { 0.0 } else { 1.0 });
         self.surface
+            .layout_direction(&flow)
             .color(pick(|p| p.background))
             .border_color(pick(|p| p.border))
             .height(pct(100.0))
@@ -220,6 +235,7 @@ impl Toggle {
         );
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
+        // The authored pl/pr markers are physical sides even when flex-inline order reverses.
         for leading in [true, false] {
             let marker = props.icon.is_some()
                 && props.icon_position
@@ -268,6 +284,7 @@ impl Toggle {
             .flex_shrink(0.0)
             .wrap(TextWrap::None);
         self.content
+            .layout_direction(&flow)
             .visible(props.custom)
             .flex_direction(flex_row())
             .align_items(align_center())

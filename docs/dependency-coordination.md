@@ -1042,3 +1042,21 @@ ignores, including the installed-source consumer. Formatting, strict all-target 
 Clippy, 113 Python evidence tests and eight pinned source checks passed. Four DX12 windows
 matched 52 Chromium states. Four established Toggle and ToggleGroup window regressions
 passed again. See [ToggleGroup value parity](parity.md#native-togglegroup).
+
+## Toggle inline direction candidate
+
+With renderer c1cc2cf5557804ae58a900c8213feb0fbad6e4da, Toggle resolves its nearest
+visual layout declaration. ToggleGroup applies the same direction to its row and retained
+items. The group's authored state supplies a fallback outside a declaration. The Base
+DirectionProvider governs keyboard movement independently, and the outline padding and
+joined edges use the source's physical sides.
+
+Four DX12 windows matched 28 Chromium states across Nova and Vega in both modes. Native
+control, label, and icon geometry each stayed within one logical pixel of the recorded boxes.
+The final run reproduced the paired screenshots byte for byte. Four existing Toggle and
+ToggleGroup window regressions passed again.
+
+The component workspace passed 1,560 Release and documentation tests with seven existing
+ignores, including independent source installation. Formatting, strict all-target Release
+Clippy, the three direction regressions, and the final native proof passed. The 113 Python
+evidence tests and eight pinned source checks passed. See [Toggle direction](parity.md#native-toggle).

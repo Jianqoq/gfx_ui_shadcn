@@ -4,6 +4,7 @@ use super::{
 };
 use crate::{
     checkable::ChangeDecision,
+    layout_direction::LayoutDirection,
     toggle::{ToggleEvents, ToggleState},
 };
 use gfx_ui::{
@@ -32,6 +33,7 @@ pub(super) struct Inner {
     items: RefCell<HashMap<DynChildId, Member>>,
     tab_owner: Cell<Option<DynChildId>>,
     foreground: StateCell<Option<DynChildId>>,
+    layout_direction: StateCell<LayoutDirection>,
 }
 impl Default for Model {
     fn default() -> Self {
@@ -45,6 +47,7 @@ impl Default for Model {
             items: RefCell::default(),
             tab_owner: Cell::default(),
             foreground: StateCell::default(),
+            layout_direction: StateCell::default(),
         }))
     }
 }
@@ -69,6 +72,9 @@ impl Model {
     }
     pub(super) fn foreground(&self) -> &StateCell<Option<DynChildId>> {
         &self.0.foreground
+    }
+    pub(super) fn layout_direction(&self) -> &StateCell<LayoutDirection> {
+        &self.0.layout_direction
     }
     pub(super) fn reserve(&self, id: DynChildId, item: Member) {
         self.0.items.borrow_mut().insert(id, item);

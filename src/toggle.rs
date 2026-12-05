@@ -2,7 +2,12 @@
 mod skin;
 mod state;
 pub mod style;
-use crate::{bindings::Bindings, interaction::Control, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    interaction::Control,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    theme::Theme,
+};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -61,16 +66,20 @@ pub struct Toggle {
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
     #[default(None)]
+    layout_direction: Option<LayoutDirectionReading>,
+    #[default(None)]
     _source_element: Option<crate::data::Provider>,
 }
 impl Toggle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
+        self.layout_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.availability.as_ref().unwrap().prepare(ctx)
+        self.availability.as_ref().unwrap().prepare(ctx)?;
+        self.layout_direction.as_ref().unwrap().prepare(ctx)
     }
     /// Stable foreground for caller-authored native SVG/text children.
     pub fn foreground(&self) -> StateCell<Color> {

@@ -18,7 +18,8 @@ pub struct ToggleGroupState {
     pub loop_focus: StateCell<bool>,
     /// Explicit context override; None inherits the nearest DirectionProvider.
     pub direction: Option<StateCell<crate::direction::Direction>>,
-    /// Native equivalent of the CSS layout `dir` declaration, independent of Base context.
+    /// Visual direction fallback when no layout-direction scope declares one.
+    /// Base UI navigation uses the independent `direction` source.
     pub layout_direction: StateCell<crate::direction::Direction>,
 }
 impl Default for ToggleGroupState {

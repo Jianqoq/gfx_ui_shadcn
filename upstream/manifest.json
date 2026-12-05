@@ -4506,7 +4506,9 @@
         "tests/toggle_group.rs",
         "src/toggle_group/model/tests.rs",
         "examples/toggle_content.rs",
-        "examples/toggle_group_values.rs"
+        "examples/toggle_group_values.rs",
+        "tests/toggle_direction.rs",
+        "examples/toggle_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggle-groups.png",
@@ -4528,7 +4530,11 @@
         "docs/screenshots/toggle-group-values/browser-toggle-group-values-nova-light.png",
         "docs/screenshots/toggle-group-values/native-toggle-group-values-nova-light.png",
         "docs/screenshots/toggle-group-values/browser-toggle-group-values-vega-dark.png",
-        "docs/screenshots/toggle-group-values/native-toggle-group-values-vega-dark.png"
+        "docs/screenshots/toggle-group-values/native-toggle-group-values-vega-dark.png",
+        "docs/screenshots/toggle-direction/browser-toggle-direction-nova-light.png",
+        "docs/screenshots/toggle-direction/native-toggle-direction-nova-light.png",
+        "docs/screenshots/toggle-direction/browser-toggle-direction-vega-dark.png",
+        "docs/screenshots/toggle-direction/native-toggle-direction-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -4545,7 +4551,9 @@
       "semantic_tests": [
         "tests/toggle.rs",
         "src/toggle/state.rs",
-        "examples/toggle_content.rs"
+        "examples/toggle_content.rs",
+        "tests/toggle_direction.rs",
+        "examples/toggle_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggles.png",
@@ -4561,7 +4569,11 @@
         "docs/screenshots/toggle-content/browser-toggle-content-nova-light.png",
         "docs/screenshots/toggle-content/native-toggle-content-nova-light.png",
         "docs/screenshots/toggle-content/browser-toggle-content-vega-dark.png",
-        "docs/screenshots/toggle-content/native-toggle-content-vega-dark.png"
+        "docs/screenshots/toggle-content/native-toggle-content-vega-dark.png",
+        "docs/screenshots/toggle-direction/browser-toggle-direction-nova-light.png",
+        "docs/screenshots/toggle-direction/native-toggle-direction-nova-light.png",
+        "docs/screenshots/toggle-direction/browser-toggle-direction-vega-dark.png",
+        "docs/screenshots/toggle-direction/native-toggle-direction-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": [
