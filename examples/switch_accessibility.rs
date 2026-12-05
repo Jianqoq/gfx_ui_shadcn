@@ -5,10 +5,11 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
-        elements::Rect,
+        elements::{Rect, Text},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
+        semantics::SemanticRole,
         var::State,
     },
     label::{Label, LabelProps},
@@ -18,7 +19,9 @@ use gfx_ui_shadcn::{
 };
 
 #[component(hierarchy:root {
-    direct sibling_label sibling wrapped_label { wrapped } implicit_label { implicit } read_only disabled update
+    direct sibling_label sibling wrapped_label { wrapped { native_button_content } }
+    implicit_label { implicit inline_tail }
+    named_label { named } adjacent_label adjacent read_only disabled update
 })]
 struct Scene {
     #[child]
@@ -34,9 +37,21 @@ struct Scene {
     #[child]
     wrapped: Switch,
     #[child]
+    native_button_content: Text,
+    #[child]
     implicit_label: Label,
     #[child]
     implicit: Switch,
+    #[child]
+    inline_tail: Text,
+    #[child]
+    named_label: Label,
+    #[child]
+    named: Switch,
+    #[child]
+    adjacent_label: Label,
+    #[child]
+    adjacent: Switch,
     #[child]
     read_only: Switch,
     #[child]
@@ -102,12 +117,28 @@ impl WidgetInit for Scene {
                 0.,
             ),
             (
+                &mut self.named,
+                CheckableState::default(),
+                "named",
+                "Ignored child name",
+                false,
+                0.,
+            ),
+            (
+                &mut self.adjacent,
+                CheckableState::default(),
+                "adjacent",
+                "Ignored explicit name",
+                false,
+                176.,
+            ),
+            (
                 &mut self.read_only,
                 read_only,
                 "read-only",
                 "Send receipts",
                 false,
-                144.,
+                208.,
             ),
             (
                 &mut self.disabled,
@@ -115,7 +146,7 @@ impl WidgetInit for Scene {
                 "disabled",
                 "Delivery tracking",
                 true,
-                176.,
+                240.,
             ),
         ] {
             switch.configure_render(
@@ -138,11 +169,13 @@ impl WidgetInit for Scene {
 
         let sibling_id = self.sibling.id();
         let wrapped_id = self.wrapped.id();
-        for (label, switch, text, target, implicit, y) in [
+        let adjacent_id = self.adjacent.id();
+        for (label, switch, text, name, target, implicit, y) in [
             (
                 &mut self.sibling_label,
                 &mut self.sibling,
                 "Auto sync",
+                None,
                 Some(sibling_id),
                 false,
                 48.,
@@ -151,6 +184,7 @@ impl WidgetInit for Scene {
                 &mut self.wrapped_label,
                 &mut self.wrapped,
                 "Data archive",
+                None,
                 Some(wrapped_id),
                 false,
                 80.,
@@ -160,8 +194,27 @@ impl WidgetInit for Scene {
                 &mut self.implicit,
                 "Local storage",
                 None,
+                None,
                 true,
                 112.,
+            ),
+            (
+                &mut self.named_label,
+                &mut self.named,
+                "Visible notification label",
+                Some("Notification policy"),
+                None,
+                true,
+                144.,
+            ),
+            (
+                &mut self.adjacent_label,
+                &mut self.adjacent,
+                "Adjacent label",
+                None,
+                Some(adjacent_id),
+                false,
+                176.,
             ),
         ] {
             label.configure(
@@ -169,6 +222,7 @@ impl WidgetInit for Scene {
                 &theme,
                 LabelProps {
                     text,
+                    accessible_name: name,
                     target,
                     has_custom_content: implicit,
                     ..Default::default()
@@ -178,10 +232,25 @@ impl WidgetInit for Scene {
             label.width(px(250.)).height(px(24.));
             label.link().connect(ctx, switch.as_mut())?;
         }
+        self.native_button_content
+            .text("Cloud".to_owned())
+            .semantic_role(SemanticRole::Label)
+            .accessible_name("Cloud");
+        self.inline_tail
+            .text("privacy".to_owned())
+            .semantic_role(SemanticRole::Label)
+            .accessible_name("privacy");
+        position(self.inline_tail.as_mut(), 120., 0.);
+
+        let child_name = State::new("Hidden input fallback".to_owned());
+        self.implicit.accessible_name(&child_name);
         let sibling_name = State::new("Sync controls".to_owned());
         self.sibling.accessible_name(&sibling_name);
         let archive = State::new("Data archive".to_owned());
-        self.wrapped_label.root.accessible_name(&archive);
+        self.wrapped_label
+            .root
+            .semantics_handle()
+            .set_name_from_content(&archive);
         self.wrapped_label.text.text(&archive);
         self.update.configure(
             ctx,
@@ -192,12 +261,13 @@ impl WidgetInit for Scene {
             },
             ButtonEvents::new(move |_| {
                 archive.set("Saved archive".to_owned());
+                child_name.set("Device backup".to_owned());
                 sibling_name.set(String::new());
                 direct.disabled.set(true);
                 Ok(())
             }),
         )?;
-        position(self.update.as_mut(), 16., 208.);
+        position(self.update.as_mut(), 16., 272.);
         self.update.automation_id("update");
         Ok(())
     }
@@ -212,7 +282,7 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Switch platform accessibility".into(),
         width: 290,
-        height: 260,
+        height: 324,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

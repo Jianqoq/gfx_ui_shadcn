@@ -41,8 +41,9 @@ painted sibling in 36 state pairs and 20 frame pairs. The remaining gates are tr
 component's documentation.
 
 The [Switch Windows accessibility comparison](switch.md#windows-accessibility)
-checks real UIA names, Toggle actions, enabled and focusable state. It records
-the remaining name-from-content difference for a wrapping nonnative Label.
+checks UIA names, Toggle actions, enabled and focusable state. The expanded
+capture covers a wrapping Label's child name, text order, live renaming and
+native-button subtree exclusion.
 
 ![Native control states](screenshots/native-controls.png)
 

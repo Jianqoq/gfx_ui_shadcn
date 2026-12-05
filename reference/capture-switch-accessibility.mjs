@@ -13,16 +13,18 @@ const repo = path.resolve(root, "..")
 const output = path.resolve(process.argv[2] ?? path.join(repo, "artifacts/switch-accessibility"))
 const exe = process.argv[3] && path.resolve(process.argv[3])
 const port = 4394
-const ids = ["direct", "sibling", "wrapped", "implicit", "read-only", "disabled"]
+const ids = ["direct", "sibling", "wrapped", "implicit", "named", "adjacent", "read-only", "disabled"]
 const names = {
   direct: "Notifications", sibling: "Sync controls", wrapped: "Data archive",
-  implicit: "Local storage Hidden input fallback", "read-only": "Send receipts", disabled: "Delivery tracking",
+  implicit: "Local storage Hidden input fallback privacy",
+  named: "Notification policy", adjacent: "Adjacent label",
+  "read-only": "Send receipts", disabled: "Delivery tracking",
 }
 const phases = ["initial", "toggled", "updated", "blocked"]
-const updatedNames = { sibling: "Auto sync", wrapped: "Saved archive" }
+const updatedNames = { sibling: "Auto sync", wrapped: "Saved archive", implicit: "Local storage Device backup privacy" }
 const expectedActions = {
   direct: "accepted", sibling: "accepted", wrapped: "accepted", implicit: "accepted",
-  "read-only": "accepted", disabled: "disabled", updated: "disabled",
+  named: "accepted", adjacent: "accepted", "read-only": "accepted", disabled: "disabled", updated: "disabled",
 }
 const sources = [
   "upstream/manifest.json", "upstream/base/switch.tsx", "upstream/base/label.tsx",
@@ -88,7 +90,7 @@ async function browserStates(page) {
     }
     snapshots[phase] = nodes
   }
-  assert.deepEqual(ids.map(id => snapshots.initial[id].checked), [false, false, false, false, true, true])
+  for (const id of ids) assert.equal(snapshots.initial[id].checked, ["read-only", "disabled"].includes(id), id)
   for (const phase of phases.slice(1)) assert.ok(ids.every(id => snapshots[phase][id].checked))
   assert.ok(snapshots.initial.direct.enabled && !snapshots.updated.direct.enabled)
   return snapshots
@@ -112,24 +114,16 @@ try {
     const native = JSON.parse(stdout)
     assert.equal((await hashes([exe]))[exe], nativeExecutable)
     const nativeSources = await hashes(["Cargo.lock", "src/switch.rs", "src/checkable.rs",
-      "src/label/link.rs", "examples/switch_accessibility.rs", "tools/capture_switch_uia.ps1",
+      "src/label.rs", "src/label/link.rs", "examples/switch_accessibility.rs", "tools/capture_switch_uia.ps1",
       "tools/windows_uia_properties.cs"])
     const mismatches = []
-    const knownDifferences = []
+
     for (const phase of phases) for (const id of ids) {
       const observed = native.phases[phase][id]
       const expected = snapshots[phase][id]
       for (const prop of ["name", "checked", "enabled", "focusable"]) {
         if (observed[prop] === expected[prop]) continue
-        const diff = { phase, id, property: prop, native: observed[prop], browser: expected[prop] }
-        // Browser reference-name traversal includes the explicit name of a nonnative
-        // Switch inside its own Label. The native Label currently exports its own text.
-        if (id === "implicit" && prop === "name" && observed.name === "Local storage"
-          && expected.name === "Local storage Hidden input fallback") {
-          knownDifferences.push(diff)
-        } else {
-          mismatches.push(diff)
-        }
+        mismatches.push({ phase, id, property: prop, native: observed[prop], browser: expected[prop] })
       }
       assert.equal(observed.role, "ControlType.Button", phase + "/" + id)
       assert.equal(observed.ariaRole, expected.role, phase + "/" + id)
@@ -138,10 +132,10 @@ try {
     }
     assert.deepEqual(native.actions, expectedActions)
     await fs.writeFile(path.join(output, "comparison.json"), JSON.stringify({
-      ...report, native, nativeExecutable, nativeSources, mismatches, knownDifferences,
+      ...report, native, nativeExecutable, nativeSources, mismatches,
     }, null, 2) + "\n")
     assert.deepEqual(mismatches, [])
-    console.log(`${phases.length * ids.length} Windows UIA and Chromium AX state pairs checked, ${knownDifferences.length} explicit name differences`)
+    console.log(`${phases.length * ids.length} Windows UIA and Chromium AX state pairs match`)
   } else {
     console.log(`${phases.length * ids.length} Chromium AX states captured`)
   }

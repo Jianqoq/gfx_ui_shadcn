@@ -18,6 +18,15 @@ use gfx_ui::{
 pub use link::LabelLink;
 pub(crate) use typography::Typography;
 
+pub(crate) fn set_label_name(root: &mut impl Widget, explicit: Option<&str>, text: &str) {
+    let semantics = root.semantics_handle();
+    if let Some(name) = explicit.filter(|name| !name.trim().is_empty()) {
+        semantics.set_name(name);
+    } else {
+        semantics.set_name_from_content(text);
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct LabelProps<'a> {
     pub text: &'a str,
@@ -103,8 +112,8 @@ impl Label {
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .align_items(align_center())
-            .semantic_role(SemanticRole::Label)
-            .accessible_name(props.accessible_name.unwrap_or(props.text));
+            .semantic_role(SemanticRole::Label);
+        set_label_name(self.root.as_mut(), props.accessible_name, props.text);
         self.surface
             .color(Color::TRANSPARENT)
             .width(pct(100.0))

@@ -1,6 +1,6 @@
 //! Native associated labels reuse the target's focus and activation transactions.
 use super::FieldContext;
-use crate::label::{LabelLink, Typography};
+use crate::label::{LabelLink, Typography, set_label_name};
 use crate::{
     bindings::Bindings,
     data,
@@ -136,7 +136,6 @@ impl FieldLabel {
             .flex_direction(flex_row())
             .align_items(align_stretch())
             .semantic_role(SemanticRole::Label)
-            .accessible_name(props.accessible_name.unwrap_or(props.text))
             .width(&self.bindings.cell([horizontal.dependency()], move || {
                 if wrapped || direct && !horizontal.get_val() {
                     Dimension::percent(1.0)
@@ -144,6 +143,7 @@ impl FieldLabel {
                     Dimension::fit_content()
                 }
             }));
+        set_label_name(self.root.as_mut(), props.accessible_name, props.text);
         let h = field.horizontal.clone();
         self.root
             .flex_grow(&self.bindings.cell([h.dependency()], move || {

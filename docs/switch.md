@@ -182,22 +182,25 @@ Switch sets fallback priority for its native-button root. Removing the explicit
 name restores the linked Label without replacing the Switch or its activation route.
 See the [HTML accessible-name rules for buttons](https://www.w3.org/TR/html-aam-1.0/#button-element-accessible-name-computation).
 
-The [platform receipt](screenshots/switch-accessibility/summary.json) compares the
-actual Windows UI Automation provider with the Chromium accessibility tree.
-It exercises an explicit name, a sibling Label before and after removal of the
-explicit name, a wrapping native-button Label before and after renaming, and
-readonly and disabled switches. Real UIA Toggle operates on the writable
-controls. A readonly Switch retains its value and separate enabled state, while
-UIA rejects a disabled Switch's Toggle call. Runtime IDs remain stable within
-each native window. This is property and action coverage. Narrator speech is
-outside this capture.
+The [platform receipt](screenshots/switch-accessibility/summary.json) compares
+Windows UI Automation with Chromium AX. Its four phases exercise an explicit
+name, a sibling Label before and after removal of the explicit name, wrapping
+and adjacent labels, and readonly and disabled states. Real UIA Toggle operates
+on writable switches. A readonly Switch retains its value and enabled state,
+while UIA rejects a disabled Switch's Toggle call. Runtime IDs remain stable.
 
-The receipt also records an unresolved case. When a nonnative Switch has an
-explicit name and is wrapped by its Label, Chromium can include that child name
-in the generated reference text, for example `Local storage Hidden input fallback`.
-Native publication currently exposes `Local storage`. Since this requires
-name-from-content handling for a referenced Label, overall Switch acceptance
-remains in progress.
+Label and FieldLabel publish their visible text as the first piece of their
+semantic content. A generated Switch reference can then read the enclosed control
+and any following semantic text in authored order. When traversal reaches the
+Switch, its own name contributes without reopening the outer Label reference.
+An explicit name on the Label takes precedence. Native-button Label fallback
+reads the surrounding content and excludes the button's subtree. This preserves
+both kinds of wrapping label while the renderer publishes one resolved name.
+
+Switch remains in progress for multiple associated labels. The pinned Base UI
+browser chooses the wrapping label first, then an explicit label immediately
+after the hidden input, then the first native association in document order.
+The native association model still exposes all associated labels in order.
 
 ```powershell
 cargo build --release --locked --features dx12 --example switch_accessibility

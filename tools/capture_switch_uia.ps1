@@ -8,7 +8,7 @@ $element = [System.Windows.Automation.AutomationElement]
 $toggle = [System.Windows.Automation.TogglePattern]
 $invoke = [System.Windows.Automation.InvokePattern]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
-$ids = @('direct', 'sibling', 'wrapped', 'implicit', 'read-only', 'disabled')
+$ids = @('direct', 'sibling', 'wrapped', 'implicit', 'named', 'adjacent', 'read-only', 'disabled')
 $taskInfo = [System.Diagnostics.ProcessStartInfo]::new()
 $taskInfo.FileName = (Resolve-Path -LiteralPath $Executable).Path
 $taskInfo.WorkingDirectory = Split-Path -Parent $PSScriptRoot
@@ -92,17 +92,19 @@ try {
 
     $phases = [ordered]@{initial = Snapshot $window}
     $actions = [ordered]@{}
-    foreach($id in @('direct', 'sibling', 'wrapped', 'implicit', 'read-only', 'disabled')) {
+    foreach($id in $ids) {
         $actions[$id] = Toggle $window $id
     }
     $phases.toggled = WaitForSnapshot $window {
         param($nodes)
-        $nodes.direct.checked -and $nodes.sibling.checked -and $nodes.wrapped.checked -and $nodes.implicit.checked
+        $nodes.direct.checked -and $nodes.sibling.checked -and $nodes.wrapped.checked -and
+            $nodes.implicit.checked -and $nodes.named.checked -and $nodes.adjacent.checked
     }
     (FindFixtureElement $window 'update').GetCurrentPattern($invoke::Pattern).Invoke()
     $phases.updated = WaitForSnapshot $window {
         param($nodes)
-        !$nodes.direct.enabled -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync'
+        !$nodes.direct.enabled -and $nodes.wrapped.name -eq 'Saved archive' -and $nodes.sibling.name -eq 'Auto sync' -and
+            $nodes.implicit.name -eq 'Local storage Device backup privacy'
     }
     $actions.updated = Toggle $window 'direct'
     $phases.blocked = Snapshot $window
