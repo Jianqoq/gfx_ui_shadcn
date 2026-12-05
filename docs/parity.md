@@ -727,22 +727,22 @@ failed/disabled/retired/controlled change transactions. Native window acceptance
 checks pointer/Space/Enter, cancellation, keyboard focus rings and caller-owned content event
 retention through parent reconfiguration. Its pressed automation property matches aria-pressed.
 
-Custom content uses the renderer's opt-in primary-click routing. A child with a raw click
-handler retains the matching press and release, and the Toggle receives pointer focus. On a
-matched click, native child handlers run in order before the existing pressed-change transaction.
-A child can call `event.stop_propagation()` to retain its click without changing the Toggle.
-Standalone and grouped Toggle use the same route. The earlier raw child handler claimed the
-press, which prevented the outer control from receiving pointer activation.
+Custom content uses the renderer's opt-in primary-click routing. The native press owner
+receives the release cleanup and the Toggle receives pointer focus. A press and release
+within the same Toggle dispatch their click from the lowest common ancestor of the hit leaves.
+Handlers from that ancestor to the Toggle run before the existing pressed-change transaction.
+A child can call `event.stop_propagation()` to stop reaching outer handlers. Standalone and
+grouped Toggle use the same route.
 
-[The custom-content browser oracle](../tests/fixtures/toggle-content-browser.json) covers nested
-handler order, focus, Space after pointer focus, explicit propagation stop, right click, release
-outside, and the item/group transaction. Native automation replays the oracle's 28 states across
-Nova and Vega in both modes. Independent native input surfaces keep their own ownership,
-including separately focusable controls. Chromium retargets a press and release on different
-child spans to their shared parent. Moving from the ordinary child to the stopped child in
-this scene reaches the Toggle and records only its change callback. Native currently requires
-the press and release to hit the same original target. Broader custom content/font inheritance,
-RTL/raster fidelity, and transition timing review remain open.
+[The custom-content browser oracle](../tests/fixtures/toggle-content-browser.json) covers
+48 steps across Nova and Vega in both modes. Native automation checks the two control boxes
+against each recorded browser state within one logical pixel. The route from an ordinary child
+to the stopped child starts at the Toggle in both directions. A gesture between a clickable child and a
+passive sibling under one wrapper starts at that wrapper. Release outside the containing
+control and release over an independent Toggle cancel the original click. The oracle also
+covers focus, Space, explicit propagation stop, right click and the item/group transaction.
+Broader custom content/font inheritance, RTL/raster fidelity and transition timing review
+remain open.
 
 ![Native Nova Toggle](screenshots/native-toggles.png)
 

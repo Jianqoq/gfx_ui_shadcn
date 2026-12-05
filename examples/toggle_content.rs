@@ -20,7 +20,7 @@ use gfx_ui_shadcn::{
 };
 use std::time::Duration;
 
-#[component(hierarchy:root {inner {text}})]
+#[component(hierarchy:root {inner {text} passive})]
 struct Content {
     #[child]
     root: Rect,
@@ -28,6 +28,8 @@ struct Content {
     inner: Rect,
     #[child]
     text: Text,
+    #[child]
+    passive: Text,
 }
 
 #[component(hierarchy:root {toggle group status})]
@@ -84,7 +86,18 @@ fn add_content(
                     }
                     Ok(())
                 });
+            child.passive.visible(id == "child");
             if id == "child" {
+                child.root.flex_direction(flex_row()).gap(px(4.0));
+                child
+                    .passive
+                    .automation_id("passive")
+                    .text("Mate".to_owned())
+                    .color(&foreground)
+                    .family(FONT_FAMILY)
+                    .font_size(14.0)
+                    .line_height(20.0)
+                    .weight(gfx_ui_shadcn::gfx_ui::text::TextWeight::MEDIUM);
                 child.root.on_clicked(ctx, MouseButton::Left, move |_| {
                     record(&events, "wrapper");
                     Ok(())
@@ -198,7 +211,7 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "shadcn/ui · Toggle content".into(),
         width: 400,
-        height: 220,
+        height: 260,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -247,10 +260,31 @@ fn main() -> anyhow::Result<()> {
                     }
                     "release-outside" => {
                         ui.mouse_down_at(point, MouseButton::Left).await?;
-                        ui.mouse_up_at((360.0, 200.0), MouseButton::Left).await?;
+                        ui.mouse_up_at((360.0, 230.0), MouseButton::Left).await?;
                     }
                     "group-child" => ui.find_by_id("group-child").await?.click().await?,
-                    _ => panic!("Unknown browser phase: {phase}"),
+                    phase => {
+                        let (from, to) = match phase {
+                            "cross-sibling" => ("child", "stopped"),
+                            "cross-sibling-reverse" => ("stopped", "child"),
+                            "cross-nested" => ("child", "passive"),
+                            "cross-nested-reverse" => ("passive", "child"),
+                            "cross-control" => ("child", "group-child"),
+                            _ => panic!("Unknown browser phase: {phase}"),
+                        };
+                        let from = ui.find_by_id(from).await?.snapshot().await?.bounds;
+                        let to = ui.find_by_id(to).await?.snapshot().await?.bounds;
+                        ui.mouse_down_at(
+                            (from.x + from.width / 2.0, from.y + from.height / 2.0),
+                            MouseButton::Left,
+                        )
+                        .await?;
+                        ui.mouse_up_at(
+                            (to.x + to.width / 2.0, to.y + to.height / 2.0),
+                            MouseButton::Left,
+                        )
+                        .await?;
+                    }
                 }
                 ui.wait_until_idle(Duration::from_secs(2)).await?;
                 for id in ["toggle", "item"] {
@@ -265,13 +299,25 @@ fn main() -> anyhow::Result<()> {
                         expected[id]["focused"].as_bool(),
                         "{phase}: {id} focus"
                     );
+                    for (axis, measured) in [
+                        ("x", node.bounds.x),
+                        ("y", node.bounds.y),
+                        ("width", node.bounds.width),
+                        ("height", node.bounds.height),
+                    ] {
+                        let reference = expected[id]["bounds"][axis].as_f64().unwrap();
+                        assert!(
+                            (f64::from(measured) - reference).abs() <= 1.0,
+                            "{phase}: {id} {axis} {measured}, Chromium {reference}"
+                        );
+                    }
                 }
                 let log = expected["log"].as_str().unwrap();
                 if !log.is_empty() {
                     ui.wait_for_id("events").value(log).await?;
                 }
             }
-            ui.move_mouse((360.0, 200.0)).await?;
+            ui.move_mouse((360.0, 230.0)).await?;
             ui.wait_until_idle(Duration::from_secs(2)).await?;
             ui.screenshot_full().await?.save(format!(
                 "artifacts/native-toggle-content-{style}-{mode}.png"

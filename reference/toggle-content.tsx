@@ -21,7 +21,8 @@ function Scene() {
       <Toggle aria-label="Custom Toggle" data-testid="toggle" variant="outline"
         onPressedChange={pressed => append("change:" + pressed)}>
         <span onClick={() => append("wrapper")}>
-          <span data-testid="child" onClick={() => append("child")}>Click target</span>
+          <span data-testid="child" onClick={() => append("child")}>Click target</span>{" "}
+          <span data-testid="passive">Mate</span>
         </span>
         <span data-testid="stopped" onClick={event => { event.stopPropagation(); append("stopped") }}>Stop</span>
       </Toggle>

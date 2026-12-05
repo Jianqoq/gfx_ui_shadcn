@@ -8,8 +8,8 @@
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-content.html": "5da2fe4556fb36d8caf6f96ad491a85e20528cf5ca07bbeb1078330ee1fcc7ab",
-    "reference/toggle-content.tsx": "cd03ff4ce178771b0af415b51f25a44d57c4d79136d17060f227a8fe6996ec87",
-    "reference/capture-toggle-content.mjs": "435568ea154bbeeca7d27c292b75af42d7dd6e455d0414422061f816f5405993",
+    "reference/toggle-content.tsx": "6bad3f8e41e890c774eb53be98a651f0eb03e2645dffe3a319bcc84c44b32575",
+    "reference/capture-toggle-content.mjs": "493c071213c1f18766d9ae2ccf69c0cf98506d160667cdf7ba1eba5f14bb9874",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
@@ -22,11 +22,23 @@
           "phase": "initial",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": ""
         },
@@ -34,11 +46,23 @@
           "phase": "child",
           "toggle": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true"
         },
@@ -46,11 +70,23 @@
           "phase": "space",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false"
         },
@@ -58,11 +94,23 @@
           "phase": "stopped",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -70,11 +118,23 @@
           "phase": "secondary",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -82,25 +142,169 @@
           "phase": "release-outside",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "cross-sibling",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true"
+        },
+        {
+          "phase": "cross-sibling-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false"
+        },
+        {
+          "phase": "cross-nested",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true"
+        },
+        {
+          "phase": "cross-nested-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
+        },
+        {
+          "phase": "cross-control",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
         },
         {
           "phase": "group-child",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
-          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false group-child item:true group:item"
         }
       ]
     },
@@ -112,11 +316,23 @@
           "phase": "initial",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": ""
         },
@@ -124,11 +340,23 @@
           "phase": "child",
           "toggle": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true"
         },
@@ -136,11 +364,23 @@
           "phase": "space",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false"
         },
@@ -148,11 +388,23 @@
           "phase": "stopped",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -160,11 +412,23 @@
           "phase": "secondary",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -172,25 +436,169 @@
           "phase": "release-outside",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
           "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "cross-sibling",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true"
+        },
+        {
+          "phase": "cross-sibling-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false"
+        },
+        {
+          "phase": "cross-nested",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true"
+        },
+        {
+          "phase": "cross-nested-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
+        },
+        {
+          "phase": "cross-control",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
         },
         {
           "phase": "group-child",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 32
+            }
           },
           "item": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 72,
+              "width": 123.359375,
+              "height": 32
+            }
           },
-          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false group-child item:true group:item"
         }
       ]
     },
@@ -202,11 +610,23 @@
           "phase": "initial",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": ""
         },
@@ -214,11 +634,23 @@
           "phase": "child",
           "toggle": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true"
         },
@@ -226,11 +658,23 @@
           "phase": "space",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false"
         },
@@ -238,11 +682,23 @@
           "phase": "stopped",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -250,11 +706,23 @@
           "phase": "secondary",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -262,25 +730,169 @@
           "phase": "release-outside",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "cross-sibling",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true"
+        },
+        {
+          "phase": "cross-sibling-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false"
+        },
+        {
+          "phase": "cross-nested",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true"
+        },
+        {
+          "phase": "cross-nested-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
+        },
+        {
+          "phase": "cross-control",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
         },
         {
           "phase": "group-child",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
-          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false group-child item:true group:item"
         }
       ]
     },
@@ -292,11 +904,23 @@
           "phase": "initial",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": ""
         },
@@ -304,11 +928,23 @@
           "phase": "child",
           "toggle": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true"
         },
@@ -316,11 +952,23 @@
           "phase": "space",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false"
         },
@@ -328,11 +976,23 @@
           "phase": "stopped",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -340,11 +1000,23 @@
           "phase": "secondary",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
         },
@@ -352,25 +1024,169 @@
           "phase": "release-outside",
           "toggle": {
             "pressed": false,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
           "log": "child wrapper change:true change:false stopped"
+        },
+        {
+          "phase": "cross-sibling",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true"
+        },
+        {
+          "phase": "cross-sibling-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false"
+        },
+        {
+          "phase": "cross-nested",
+          "toggle": {
+            "pressed": true,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true"
+        },
+        {
+          "phase": "cross-nested-reverse",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
+        },
+        {
+          "phase": "cross-control",
+          "toggle": {
+            "pressed": false,
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
+          },
+          "item": {
+            "pressed": false,
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
+          },
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false"
         },
         {
           "phase": "group-child",
           "toggle": {
             "pressed": false,
-            "focused": false
+            "focused": false,
+            "bounds": {
+              "x": 24,
+              "y": 24,
+              "width": 170.671875,
+              "height": 36
+            }
           },
           "item": {
             "pressed": true,
-            "focused": true
+            "focused": true,
+            "bounds": {
+              "x": 24,
+              "y": 76,
+              "width": 123.359375,
+              "height": 36
+            }
           },
-          "log": "child wrapper change:true change:false stopped group-child item:true group:item"
+          "log": "child wrapper change:true change:false stopped change:true change:false wrapper change:true wrapper change:false group-child item:true group:item"
         }
       ]
     }

@@ -1011,3 +1011,20 @@ all-target Release Clippy passed. Four DX12 windows match 28 behavioral states i
 additional DX12 windows passed the established Toggle and ToggleGroup regressions.
 The evidence tools and pinned source checks passed 113 Python and eight Node tests.
 See [Toggle parity and the cross-descendant release difference](parity.md#native-toggle).
+
+## Toggle shared click target candidate
+
+Renderer c1cc2cf5557804ae58a900c8213feb0fbad6e4da uses the pressed and released hit leaves to
+start an opted-in click at their lowest common ancestor within one control. Press ownership
+still determines MouseUp delivery. Separate input owners, invalidated press leaves and pointer
+scope boundaries cancel the composed click.
+
+Four DX12 windows matched 48 Chromium interaction states. The native and Chromium fixtures
+use a 400 by 260 logical viewport to fit the complete callback log, with both controls'
+position and size checked within one logical pixel per state. Four established Toggle and
+ToggleGroup window scenarios passed again.
+
+Renderer Release passed 2,294 tests with four existing ignores. The component workspace passed
+1,556 Release and documentation tests with seven existing ignores, including independent source
+installation. Formatting and strict all-target Release Clippy passed in both repositories.
+The 113 Python evidence tests and eight pinned source checks passed. See [Toggle parity](parity.md#native-toggle).
