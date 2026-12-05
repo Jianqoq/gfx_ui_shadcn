@@ -67,6 +67,35 @@ try {
     }
     const custom = page.getByTestId("custom")
     const count = async () => Number(await page.getByTestId("count").textContent())
+    const childClicks = async () => Number(await page.getByTestId("child-clicks").textContent())
+    const pointer = {}
+    for (const id of ["plain", "custom"]) {
+      const label = page.getByTestId(id).getByTestId("label")
+      const position = await label.boundingBox()
+      const offset = async () => (await label.boundingBox()).y - position.y
+      await page.mouse.move(position.x + position.width / 2, position.y + position.height / 2)
+      await page.mouse.down()
+      const pressed = await offset()
+      await page.mouse.move(410, 410)
+      const outside = await offset()
+      await page.mouse.up()
+      const released = await offset()
+      assert.deepEqual([pressed, outside, released, await childClicks(), await count()], [1, 1, 0, 0, 0])
+      await page.mouse.move(position.x + position.width / 2, position.y + position.height / 2)
+      await page.mouse.down()
+      await page.getByTestId(id === "plain" ? "custom" : "plain").focus()
+      const focusTransferred = await offset()
+      await page.mouse.move(410, 410)
+      await page.mouse.up()
+      assert.equal(focusTransferred, id === "plain" ? 0 : 1)
+      assert.equal(await offset(), 0)
+      pointer[id] = { pressed, outside, released, focusTransferred }
+    }
+    await page.getByTestId("stop-click").evaluate(node => node.click())
+    await custom.getByTestId("label").click()
+    const stopped = { child: await childClicks(), parent: await count() }
+    assert.deepEqual(stopped, { child: 1, parent: 0 })
+    await page.getByTestId("stop-click").evaluate(node => node.click())
     await custom.getByTestId("label").click()
     const click = await count()
     await custom.focus()
@@ -74,13 +103,22 @@ try {
     const down = await count()
     await page.keyboard.up("Space")
     const up = await count()
+    const position = await custom.getByTestId("label").boundingBox()
+    await page.mouse.move(position.x + position.width / 2, position.y + position.height / 2)
+    await page.mouse.down()
     await page.getByTestId("disable").evaluate(node => node.click())
+    const disabledHeld = (await custom.getByTestId("label").boundingBox()).y - position.y
+    assert.equal(disabledHeld, 1)
+    await page.mouse.move(410, 410)
+    await page.mouse.up()
+    assert.equal((await custom.getByTestId("label").boundingBox()).y, position.y)
+    await custom.focus()
     await page.keyboard.press("Space")
     const disabled = await count()
     const focused = await custom.evaluate(node => document.activeElement === node)
     assert.deepEqual([click, down, up, disabled, focused], [1, 1, 2, 2, true])
     assert.deepEqual(errors, [])
-    reports.push({ style, mode, initial, live, keys: { click, down, up, disabled, focused } })
+    reports.push({ style, mode, initial, live, pointer, stopped, keys: { click, down, up, disabled, focused, disabledHeld } })
     await page.close()
   }
   const files = [

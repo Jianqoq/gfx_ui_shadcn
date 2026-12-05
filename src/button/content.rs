@@ -60,7 +60,10 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         if self.content.button_surface_mut().id() != id {
             return Err(anyhow::anyhow!("Button content surface must be its native root").into());
         }
-        self.skin = Some(skin::Skin::new(ctx, &self.root, &mut self.ring)?);
+        let mut skin = skin::Skin::new(ctx, &self.root, &mut self.ring)?;
+        skin.control
+            .observe_descendant_pointer(ctx, self.root.as_ref())?;
+        self.skin = Some(skin);
         self.authored = Some(Authored::new(
             ctx,
             self.root.as_ref(),

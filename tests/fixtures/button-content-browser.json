@@ -5,9 +5,9 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/capture-button-content.mjs": "ac52e78fb00a13f1713fb30ed1b54f91121b602faa970733120335d98e753abd",
+    "reference/capture-button-content.mjs": "f88f1b6bf89c9356c2af5c1dfa51836ec29620908d0a128fa3e09a171afe79b9",
     "reference/button-content.html": "15a738c40fb4bc3f0ca98540bffbe6ad7dc8b7e11192e3cfeddc5a59c069c2fa",
-    "reference/button-content.tsx": "bad45ce77793991a8e21d7ba01f8d7790ff0f1c8ad8d15176751984fa4cdc847"
+    "reference/button-content.tsx": "551b128a38359d3de2ad899ea61d13100019f0be81a0e70ded5640cbf4a88f45"
   },
   "reports": [
     {
@@ -417,12 +417,31 @@
           "tag": "BUTTON"
         }
       ],
+      "pointer": {
+        "plain": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 0
+        },
+        "custom": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 1
+        }
+      },
+      "stopped": {
+        "child": 1,
+        "parent": 0
+      },
       "keys": {
         "click": 1,
         "down": 1,
         "up": 2,
         "disabled": 2,
-        "focused": true
+        "focused": true,
+        "disabledHeld": 1
       }
     },
     {
@@ -832,12 +851,31 @@
           "tag": "BUTTON"
         }
       ],
+      "pointer": {
+        "plain": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 0
+        },
+        "custom": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 1
+        }
+      },
+      "stopped": {
+        "child": 1,
+        "parent": 0
+      },
       "keys": {
         "click": 1,
         "down": 1,
         "up": 2,
         "disabled": 2,
-        "focused": true
+        "focused": true,
+        "disabledHeld": 1
       }
     },
     {
@@ -1247,12 +1285,31 @@
           "tag": "BUTTON"
         }
       ],
+      "pointer": {
+        "plain": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 0
+        },
+        "custom": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 1
+        }
+      },
+      "stopped": {
+        "child": 1,
+        "parent": 0
+      },
       "keys": {
         "click": 1,
         "down": 1,
         "up": 2,
         "disabled": 2,
-        "focused": true
+        "focused": true,
+        "disabledHeld": 1
       }
     },
     {
@@ -1662,12 +1719,31 @@
           "tag": "BUTTON"
         }
       ],
+      "pointer": {
+        "plain": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 0
+        },
+        "custom": {
+          "pressed": 1,
+          "outside": 1,
+          "released": 0,
+          "focusTransferred": 1
+        }
+      },
+      "stopped": {
+        "child": 1,
+        "parent": 0
+      },
       "keys": {
         "click": 1,
         "down": 1,
         "up": 2,
         "disabled": 2,
-        "focused": true
+        "focused": true,
+        "disabledHeld": 1
       }
     }
   ]

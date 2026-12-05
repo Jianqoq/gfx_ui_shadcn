@@ -164,6 +164,22 @@ The shared skin now owns source identity and both paths' input and paint.
 key sequences. The Release DX12 `button_content` example uses those cases
 with `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
 
+A clickable child can own the raw native mouse capture. Previously the
+Button's pressed feedback was tied to mouse events dispatched to its root,
+so the child could activate correctly while the Button missed its active
+translation. ButtonContent now observes the primary button transition within
+its native subtree and keeps the existing Motion translation. The child's
+capture, click propagation, and Button activation use the renderer's normal
+dispatch.
+
+The Button remains pressed when the held pointer leaves its bounds. Releasing
+or cancelling the capture clears pointer feedback independently of Space.
+Moving focus clears native-button feedback, while the nonnative root retains
+its pointer feedback until release. Applying aria-disabled to the nonnative
+root preserves the held paint and blocks activation. The four DX12 scenes
+compare the one-pixel offset, outside release, focus transfer, and stopped
+child clicks against Chromium. They also exercise native capture cancellation.
+
 ## Button styles in popup triggers
 
 `DialogTrigger<Button, P>::configure_with_style` and

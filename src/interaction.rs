@@ -7,7 +7,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
     input::{ElementState, Key, MouseButton, NamedKey},
-    interaction::{FocusPolicy, WindowKeyEvent},
+    interaction::{FocusPolicy, PointerButtonChange, PointerButtonObserver, WindowKeyEvent},
     var::StateCell,
 };
 
@@ -75,7 +75,15 @@ pub(crate) struct Control {
     focus_visible: StateCell<bool>,
     pointer_pressed: StateCell<bool>,
     space_pressed: StateCell<bool>,
+    descendant_pointer: Option<PointerButtonObserver>,
 }
+
+#[derive(Default)]
+struct PressPolicy<'a> {
+    keyboard_disabled: Option<&'a StateCell<bool>>,
+    pointer_survives_blur: bool,
+}
+
 fn change(state: &StateCell<Interaction>, edit: impl FnOnce(&mut Interaction)) {
     let mut value = state.get_val();
     edit(&mut value);
@@ -96,6 +104,38 @@ impl Control {
             .set_if_changed(pressed && !self.state.get_val().disabled);
         self.refresh_press();
     }
+    /// Project the physical press of authored children onto their containing control.
+    /// The child's raw capture and click propagation remain in the renderer.
+    pub(crate) fn observe_descendant_pointer(
+        &mut self,
+        ctx: &mut BuildContext,
+        widget: &impl Widget,
+    ) -> gfx_ui::errors::Result<()> {
+        let owner = widget.id();
+        let interaction = widget.interaction_handle();
+        let control = self.clone();
+        self.descendant_pointer = Some(ctx.pointer_button_observer(owner, move |event| {
+            match event.change {
+                PointerButtonChange::Pressed {
+                    button: MouseButton::Left,
+                    first: true,
+                } if interaction.is_enabled() && event.pointer.is_within(owner) => {
+                    control.pointer_changed(true);
+                }
+                PointerButtonChange::Released {
+                    button: MouseButton::Left,
+                    ..
+                }
+                | PointerButtonChange::Cancelled {
+                    button: None | Some(MouseButton::Left),
+                } => control.pointer_changed(false),
+                _ => {}
+            }
+            Ok(())
+        })?);
+        Ok(())
+    }
+
     /// Listen to window cancellation only while keyboard pressed paint exists.
     pub(crate) fn observe_space_cancellation(
         &self,
@@ -167,7 +207,7 @@ impl Control {
         disabled: &StateCell<bool>,
         keys: gfx_ui::interaction::ActivationKeys,
     ) {
-        self.install_control(widget, ctx, scope, disabled, keys, None);
+        self.install_control(widget, ctx, scope, disabled, keys, PressPolicy::default());
     }
 
     pub fn install_button(
@@ -198,7 +238,13 @@ impl Control {
             scope,
             &availability.native_disabled,
             keys,
-            keyboard_disabled.as_ref(),
+            PressPolicy {
+                keyboard_disabled: keyboard_disabled.as_ref(),
+                // Chromium drops a native button's active state on focus transfer. A custom
+                // root keeps the pointer state until the physical transaction ends.
+                pointer_survives_blur: self.descendant_pointer.is_some()
+                    && !availability.native_button,
+            },
         );
     }
 
@@ -209,8 +255,12 @@ impl Control {
         scope: &Bindings,
         disabled: &StateCell<bool>,
         keys: gfx_ui::interaction::ActivationKeys,
-        keyboard_disabled: Option<&StateCell<bool>>,
+        policy: PressPolicy<'_>,
     ) {
+        let PressPolicy {
+            keyboard_disabled,
+            pointer_survives_blur,
+        } = policy;
         widget.activation_keys(keys);
         // Reconfiguration can replace the policy while Space is held. Retire the press whose
         // release the new policy ignores, while keeping pointer hold independent.
@@ -234,6 +284,9 @@ impl Control {
         let control = self.clone();
         scope.watch(disabled, move |disabled| {
             handle.set_enabled(!disabled);
+            if let Some(pointer) = &control.descendant_pointer {
+                pointer.set_enabled(!disabled);
+            }
             control.disabled_changed(disabled);
         });
         let state = self.state.clone();
@@ -248,16 +301,18 @@ impl Control {
             });
             Ok(())
         });
-        let control = self.clone();
-        widget.on_mouse_down(ctx, MouseButton::Left, move |_| {
-            control.pointer_changed(true);
-            Ok(())
-        });
-        let control = self.clone();
-        widget.on_mouse_up(ctx, MouseButton::Left, move |_| {
-            control.pointer_changed(false);
-            Ok(())
-        });
+        if self.descendant_pointer.is_none() {
+            let control = self.clone();
+            widget.on_mouse_down(ctx, MouseButton::Left, move |_| {
+                control.pointer_changed(true);
+                Ok(())
+            });
+            let control = self.clone();
+            widget.on_mouse_up(ctx, MouseButton::Left, move |_| {
+                control.pointer_changed(false);
+                Ok(())
+            });
+        }
         let control = self.clone();
         let keyboard_disabled = keyboard_disabled.cloned();
         widget.on_passive_keyboard_input(ctx, move |e, _| {
@@ -276,7 +331,10 @@ impl Control {
         let control = self.clone();
         widget.on_blurred(ctx, move |_| {
             control.focus_changed(false);
-            control.cancel_press();
+            control.space_changed(false);
+            if !pointer_survives_blur {
+                control.pointer_changed(false);
+            }
             Ok(())
         });
     }

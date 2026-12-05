@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget, WidgetInit},
         command::Command,
         elements::{DynChildren, DynChildrenHandle, Svg, Text},
-        input::{Key, KeyInput, NamedKey},
+        input::{Key, KeyInput, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         motion::MotionPolicy,
@@ -62,11 +62,26 @@ fn authored_icon(
     Ok(())
 }
 
-fn authored_label(host: &DynChildrenHandle, name: &'static str) -> anyhow::Result<()> {
-    host.push_with::<Text, _>(move |label, _| {
+fn authored_label(
+    host: &DynChildrenHandle,
+    name: &'static str,
+    sources: &StateSources,
+) -> anyhow::Result<()> {
+    let clickable = matches!(name, "plain" | "custom").then(|| sources.clone());
+    host.push_with::<Text, _>(move |label, ctx| {
         label
             .text("New message".to_owned())
             .automation_id(format!("{name}-label"));
+        if let Some(sources) = clickable {
+            label.semantic_value(&sources.child_clicks);
+            label.on_clicked(ctx, MouseButton::Left, move |event| {
+                sources.child_clicks.set(sources.child_clicks.get_val() + 1);
+                if sources.stop_click.get_val() {
+                    event.stop_propagation();
+                }
+                Ok(())
+            });
+        }
         Ok(())
     })?;
     Ok(())
@@ -77,6 +92,8 @@ struct StateSources {
     markers: State<Attributes>,
     disabled: StateCell<bool>,
     count: StateCell<u32>,
+    child_clicks: StateCell<u32>,
+    stop_click: StateCell<bool>,
 }
 
 fn configure_button(
@@ -113,9 +130,9 @@ fn configure_button(
     button.automation_id(name);
     let host = button.content.handle();
     match name {
-        "plain" | "custom" => authored_label(&host, name)?,
+        "plain" | "custom" => authored_label(&host, name, sources)?,
         "trailing" => {
-            authored_label(&host, name)?;
+            authored_label(&host, name, sources)?;
             authored_icon(&host, name, State::new(marker("end")))?;
         }
         "nested" => {
@@ -125,7 +142,7 @@ fn configure_button(
                 Ok(())
             })
             .map_err(anyhow::Error::new)?;
-            authored_label(&host, name)?;
+            authored_label(&host, name, sources)?;
         }
         _ => {
             let marker = if name == "live" {
@@ -135,7 +152,7 @@ fn configure_button(
             };
             authored_icon(&host, name, marker)?;
             if name != "square" {
-                authored_label(&host, name)?;
+                authored_label(&host, name, sources)?;
             }
         }
     }
@@ -174,6 +191,8 @@ impl WidgetInit for Scene {
             markers: State::new(Attributes::default()),
             disabled: StateCell::new(false),
             count: StateCell::new(0),
+            child_clicks: StateCell::new(0),
+            stop_click: StateCell::new(false),
         };
         self.root
             .automation_id("scene")
@@ -206,6 +225,14 @@ impl WidgetInit for Scene {
                 }),
             )?;
         }
+        let stop_click = sources.stop_click;
+        ctx.register_command(
+            self.id(),
+            &Command::new("stop-click", "Toggle child click propagation", move |_| {
+                stop_click.set(!stop_click.get_val());
+                Ok(())
+            }),
+        )?;
         let disabled = sources.disabled;
         ctx.register_command(
             self.id(),
@@ -266,6 +293,52 @@ fn count(snapshot: &AutomationSnapshot) -> f64 {
     }
 }
 
+async fn verify_pointer(ui: &UiAutomation, reference: &Value, name: &str) -> anyhow::Result<()> {
+    let label_id = format!("{name}-label");
+    let before = snapshot(ui).await?;
+    let baseline = before
+        .unique_node_by_automation_id(&label_id)
+        .unwrap()
+        .bounds;
+    let center = (
+        baseline.x + baseline.width / 2.,
+        baseline.y + baseline.height / 2.,
+    );
+    let check = |native: &AutomationSnapshot, phase: &str| {
+        let label = native.unique_node_by_automation_id(&label_id).unwrap();
+        let offset = f64::from(label.bounds.y - baseline.y);
+        let expected = reference[phase].as_f64().unwrap();
+        assert!(
+            (offset - expected).abs() < 0.05,
+            "{name} child {phase}: native {offset}px, Chromium {expected}px"
+        );
+        assert_eq!(label.value, Some(AutomationValue::Number(0.)));
+        assert_eq!(count(native), 0.);
+    };
+
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "pressed");
+    let outside = (410., 410.);
+    ui.move_mouse(outside).await?;
+    check(&snapshot(ui).await?, "outside");
+    ui.mouse_up_at(outside, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "released");
+
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    let focus_target = if name == "plain" { "custom" } else { "plain" };
+    ui.find_by_id(focus_target).await?.focus().await?;
+    check(&snapshot(ui).await?, "focusTransferred");
+    ui.move_mouse(outside).await?;
+    ui.mouse_up_at(outside, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "released");
+
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    check(&snapshot(ui).await?, "pressed");
+    ui.reset_input().await?;
+    check(&snapshot(ui).await?, "released");
+    Ok(())
+}
+
 async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = parameters();
     let oracle: Value = serde_json::from_str(include_str!(
@@ -318,16 +391,33 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
             icon
         );
     }
+    for name in ["plain", "custom"] {
+        verify_pointer(&ui, &reference["pointer"][name], name).await?;
+    }
     let keys = &reference["keys"];
     let label = initial
         .unique_node_by_automation_id("custom-label")
         .unwrap()
         .bounds;
-    ui.click(
-        (label.x + label.width / 2., label.y + label.height / 2.),
-        gfx_ui_shadcn::gfx_ui::input::MouseButton::Left,
-    )
-    .await?;
+    let center = (label.x + label.width / 2., label.y + label.height / 2.);
+    ui.invoke_command("stop-click").await?;
+    ui.click(center, MouseButton::Left).await?;
+    let stopped = snapshot(&ui).await?;
+    assert_eq!(
+        count(&stopped),
+        reference["stopped"]["parent"].as_f64().unwrap()
+    );
+    assert_eq!(
+        stopped
+            .unique_node_by_automation_id("custom-label")
+            .unwrap()
+            .value,
+        Some(AutomationValue::Number(
+            reference["stopped"]["child"].as_f64().unwrap()
+        )),
+    );
+    ui.invoke_command("stop-click").await?;
+    ui.click(center, MouseButton::Left).await?;
     assert_eq!(
         count(&snapshot(&ui).await?),
         keys["click"].as_f64().unwrap()
@@ -338,7 +428,28 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     assert_eq!(count(&snapshot(&ui).await?), keys["down"].as_f64().unwrap());
     ui.key(space.released_version()).await?;
     assert_eq!(count(&snapshot(&ui).await?), keys["up"].as_f64().unwrap());
+    ui.mouse_down_at(center, MouseButton::Left).await?;
     ui.invoke_command("disable").await?;
+    let held = snapshot(&ui).await?;
+    let held_label = held.unique_node_by_automation_id("custom-label").unwrap();
+    let offset = f64::from(held_label.bounds.y - label.y);
+    let expected = keys["disabledHeld"].as_f64().unwrap();
+    assert!(
+        (offset - expected).abs() < 0.05,
+        "aria-disabled child held: native {offset}px, Chromium {expected}px"
+    );
+    ui.move_mouse((410., 410.)).await?;
+    ui.mouse_up_at((410., 410.), MouseButton::Left).await?;
+    let released = snapshot(&ui).await?;
+    assert_eq!(
+        released
+            .unique_node_by_automation_id("custom-label")
+            .unwrap()
+            .bounds
+            .y,
+        label.y
+    );
+    ui.find_by_id("custom").await?.focus().await?;
     ui.press_key(Key::Named(NamedKey::Space)).await?;
     let disabled = snapshot(&ui).await?;
     let subject = disabled.unique_node_by_automation_id("custom").unwrap();

@@ -21,9 +21,15 @@ function Scene() {
   const [edge, setEdge] = useState<string>()
   const [disabled, setDisabled] = useState(false)
   const [count, setCount] = useState(0)
+  const [childClicks, setChildClicks] = useState(0)
+  const [stopClick, setStopClick] = useState(false)
   const label = <span data-testid="label">New message</span>
+  const clickableLabel = <span data-testid="label" onClick={event => {
+    setChildClicks(count => count + 1)
+    if (stopClick) event.stopPropagation()
+  }}>New message</span>
   const cases = [
-    { id: "plain", body: label },
+    { id: "plain", body: clickableLabel },
     { id: "leading", body: <><Icon edge="inline-start" />{label}</> },
     { id: "trailing", body: <>{label}<Icon edge="inline-end" /></> },
     { id: "nested", body: <><span data-testid="nested-wrap"><Icon edge="inline-start" /></span>{label}</> },
@@ -31,7 +37,7 @@ function Scene() {
     { id: "rtl", body: <><Icon edge="inline-start" />{label}</> },
     { id: "square", body: <Icon edge="inline-start" /> },
     { id: "live", body: <><Icon edge={edge} />{label}</> },
-    { id: "custom", body: label },
+    { id: "custom", body: clickableLabel },
   ]
   return <main className={mode === "dark" ? "dark" : ""}
     style={{ ...theme, minHeight: "100vh", background: "var(--background)", color: "var(--foreground)",
@@ -48,7 +54,9 @@ function Scene() {
     <button hidden data-testid="start" onClick={() => flushSync(() => setEdge("inline-start"))}>Start</button>
     <button hidden data-testid="end" onClick={() => flushSync(() => setEdge("inline-end"))}>End</button>
     <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(true))}>Disable</button>
+    <button hidden data-testid="stop-click" onClick={() => flushSync(() => setStopClick(value => !value))}>Toggle child click propagation</button>
     <output hidden data-testid="count">{count}</output>
+    <output hidden data-testid="child-clicks">{childClicks}</output>
   </main>
 }
 createRoot(document.getElementById("root")!).render(<Scene />)
