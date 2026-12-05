@@ -7,7 +7,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget, WidgetInit},
         command::Command,
         elements::Rect,
-        input::{Key, ModifiersState, NamedKey},
+        input::{Key, KeyInput, ModifiersState, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         motion::MotionPolicy,
@@ -289,6 +289,7 @@ fn main() -> anyhow::Result<()> {
                     .unwrap();
                 ui.wait_for_id("after").visible().await?;
                 ui.move_mouse((642.0, 280.0)).await?;
+                let mut held = None;
                 for expected in report["phases"].as_array().unwrap() {
                     let phase = expected["phase"].as_str().unwrap();
                     for action in expected["actions"].as_array().unwrap() {
@@ -301,6 +302,18 @@ fn main() -> anyhow::Result<()> {
                                 ui.set_modifiers(mods).await?;
                                 ui.press_key(key).await?;
                                 ui.set_modifiers(ModifiersState::empty()).await?;
+                            }
+                            "down" => {
+                                let (_, key) = key(arg);
+                                let input = KeyInput::pressed(key).repeat(held.is_some());
+                                ui.key(input.clone()).await?;
+                                held = Some(input);
+                            }
+                            "up" => {
+                                let input: KeyInput = held.take().expect("the scenario holds this key");
+                                let (_, expected) = key(arg);
+                                assert_eq!(input.logical_key, expected);
+                                ui.key(input.released_version()).await?;
                             }
                             _ => panic!("Unexpected action {method}"),
                         }
@@ -407,6 +420,7 @@ fn main() -> anyhow::Result<()> {
                         ))?;
                     }
                 }
+                println!("Toolbar keyboard verified for {style}/{mode}/{scenario}");
                 Ok(())
             },
         ),

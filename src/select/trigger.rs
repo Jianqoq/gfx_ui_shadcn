@@ -230,15 +230,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             ActivationKeys::None,
         );
         let native_button = props.native_button;
-        self.inner.root.activation_keys(if native_button {
-            ActivationKeys::Space
-        } else {
-            ActivationKeys::None
-        });
-        self.inner
-            .root
-            .interaction_handle()
-            .set_space_capture_repeats(native_button);
+        self.inner.root.activation_keys(ActivationKeys::Space);
+        let interaction = self.inner.root.interaction_handle();
+        interaction.set_space_capture_repeats(native_button);
+        interaction.set_space_activation_on_focused_release(!native_button);
         let (text, empty) = (view.text.clone(), view.empty.clone());
         let semantic_value =
             self.bindings
@@ -336,12 +331,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             if e.event.state == ElementState::Released {
                 if space && native_button {
                     control.space_changed(false);
-                } else if space
-                    && !disabled.get_val()
-                    && let Ok(m) = c.model()
-                {
-                    // Base's custom button invokes click on the focused span's keyup.
-                    m.toggle_trigger(Some(ActivationSource::Keyboard))?;
                 }
                 return Ok(());
             }

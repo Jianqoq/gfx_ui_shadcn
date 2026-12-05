@@ -10,7 +10,7 @@
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-group-toolbar.html": "354cf2447b50fa5ffa1929a257d20a49faaf5df88c0ab5e3b5e5345fb4a52e92",
     "reference/toggle-group-toolbar.tsx": "1e6d045f048ba81d47613c0a7a6a1b5c8e6e56f3c8a65464f7318e5d697cfbe7",
-    "reference/capture-toggle-group-toolbar.mjs": "c6c193826f653f37ce2abf9be73858f3df076668d16aa7ef7fba9b94178b956f",
+    "reference/capture-toggle-group-toolbar.mjs": "604f87cadd2028e8a94ef07534b5e0333d10e015fbf5c6c903b04b257332c6a8",
     "reference/node_modules/@base-ui/react/toolbar/root/ToolbarRoot.mjs": "e3cd9b4781604cf6b6b8cedc52a1ef25ec8fc80997ef4fadebccc6f47a09b1c8",
     "reference/node_modules/@base-ui/react/toolbar/group/ToolbarGroup.mjs": "1e94c5608e4601001f9ac0d4cf2de238eb6074fe025c40bf81534c731ee4d03b",
     "reference/node_modules/@base-ui/react/toolbar/button/ToolbarButton.mjs": "5bf5e5617ed4ff9915ef70696d3ff401150a45142429cfbad7792f1939bd2620",
@@ -1001,7 +1001,7 @@
         {
           "phase": "press-end",
           "actions": [
-            "key:Space"
+            "down:Space"
           ],
           "focus": "end",
           "orientation": "horizontal",
@@ -1015,6 +1015,202 @@
             "bold"
           ],
           "activations": 1,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                56,
+                54.25,
+                32
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                56,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                88,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                56,
+                99.84375,
+                32
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                56,
+                47.53125,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repeat-end",
+          "actions": [
+            "down:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                56,
+                54.25,
+                32
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                56,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                88,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                56,
+                99.84375,
+                32
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                56,
+                47.53125,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "release-end",
+          "actions": [
+            "up:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1112,7 +1308,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1210,7 +1406,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1308,7 +1504,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1406,7 +1602,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1504,7 +1700,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1602,7 +1798,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1700,7 +1896,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1798,7 +1994,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1897,7 +2093,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -1995,7 +2191,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -4806,7 +5002,7 @@
         {
           "phase": "press-end",
           "actions": [
-            "key:Space"
+            "down:Space"
           ],
           "focus": "end",
           "orientation": "horizontal",
@@ -4820,6 +5016,202 @@
             "bold"
           ],
           "activations": 1,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                56,
+                54.25,
+                32
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                56,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                88,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                56,
+                99.84375,
+                32
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                56,
+                47.53125,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repeat-end",
+          "actions": [
+            "down:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                56,
+                54.25,
+                32
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                56,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                88,
+                83,
+                32
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                56,
+                99.84375,
+                32
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                56,
+                47.53125,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "release-end",
+          "actions": [
+            "up:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -4917,7 +5309,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5015,7 +5407,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5113,7 +5505,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5211,7 +5603,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5309,7 +5701,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5407,7 +5799,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5505,7 +5897,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5603,7 +5995,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5702,7 +6094,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -5800,7 +6192,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -8611,7 +9003,7 @@
         {
           "phase": "press-end",
           "actions": [
-            "key:Space"
+            "down:Space"
           ],
           "focus": "end",
           "orientation": "horizontal",
@@ -8625,6 +9017,202 @@
             "bold"
           ],
           "activations": 1,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                60,
+                54.25,
+                36
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                60,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                96,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                60,
+                99.84375,
+                36
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                60,
+                47.53125,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repeat-end",
+          "actions": [
+            "down:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                60,
+                54.25,
+                36
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                60,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                96,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                60,
+                99.84375,
+                36
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                60,
+                47.53125,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "release-end",
+          "actions": [
+            "up:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -8722,7 +9310,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -8820,7 +9408,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -8918,7 +9506,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9016,7 +9604,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9114,7 +9702,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9212,7 +9800,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9310,7 +9898,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9408,7 +9996,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9507,7 +10095,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -9605,7 +10193,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12416,7 +13004,7 @@
         {
           "phase": "press-end",
           "actions": [
-            "key:Space"
+            "down:Space"
           ],
           "focus": "end",
           "orientation": "horizontal",
@@ -12430,6 +13018,202 @@
             "bold"
           ],
           "activations": 1,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                60,
+                54.25,
+                36
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                60,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                96,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                60,
+                99.84375,
+                36
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                60,
+                47.53125,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "repeat-end",
+          "actions": [
+            "down:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
+          "items": [
+            {
+              "id": "start",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                106.1875,
+                60,
+                54.25,
+                36
+              ]
+            },
+            {
+              "id": "bold",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": true,
+              "box": [
+                168.4375,
+                24,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "italic",
+              "disabled": true,
+              "focusable": false,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                60,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "underline",
+              "disabled": false,
+              "focusable": true,
+              "tab": false,
+              "pressed": false,
+              "box": [
+                168.4375,
+                96,
+                83,
+                36
+              ]
+            },
+            {
+              "id": "soft",
+              "disabled": true,
+              "focusable": true,
+              "tab": false,
+              "pressed": null,
+              "box": [
+                259.4375,
+                60,
+                99.84375,
+                36
+              ]
+            },
+            {
+              "id": "end",
+              "disabled": false,
+              "focusable": true,
+              "tab": true,
+              "pressed": null,
+              "box": [
+                367.28125,
+                60,
+                47.53125,
+                36
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "release-end",
+          "actions": [
+            "up:Space"
+          ],
+          "focus": "end",
+          "orientation": "horizontal",
+          "role": "toolbar",
+          "name": "Formatting",
+          "groupRoles": [
+            "group",
+            "group"
+          ],
+          "selected": [
+            "bold"
+          ],
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12527,7 +13311,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12625,7 +13409,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12723,7 +13507,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12821,7 +13605,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -12919,7 +13703,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -13017,7 +13801,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -13115,7 +13899,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -13213,7 +13997,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -13312,7 +14096,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",
@@ -13410,7 +14194,7 @@
           "selected": [
             "bold"
           ],
-          "activations": 1,
+          "activations": 2,
           "items": [
             {
               "id": "start",

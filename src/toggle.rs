@@ -107,6 +107,8 @@ impl Toggle {
             self.content.as_ref(),
         )?);
         self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
+        self.control
+            .observe_space_cancellation(ctx, self.root.id())?;
         self.bindings.attach(ctx, self.id())?;
         self.skin_bindings.attach(ctx, self.id())
     }
@@ -169,11 +171,10 @@ impl Toggle {
                 &self.bindings,
                 &availability,
                 gfx_ui::interaction::ActivationKeys::EnterAndSpace,
+                self.group.is_some(),
             );
             let interaction = self.root.interaction_handle();
             interaction.set_enter_activation_repeats(true);
-            // Base UI composite items activate on Space down, with keyboard provenance.
-            interaction.set_space_activation_on_press(self.group.is_some());
             interaction.set_descendant_click_activation(props.custom);
             self.configure_skin(
                 ctx,

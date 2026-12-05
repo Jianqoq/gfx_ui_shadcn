@@ -734,6 +734,20 @@ which keeps sequential focus when the browser applies aria-disabled. Native Fiel
 inheritance applies to native buttons independently of those options. The former shared
 native disabled path removed all focus and hover and applied native opacity to custom roots.
 
+The shared Space policy now distinguishes three source behaviors. Native standalone buttons
+take ownership on Space down and activate on release. A repeated down can start a new press
+after focus moves. Custom standalone roots activate the eligible focus owner on release.
+ToggleGroup items and Toolbar buttons activate on down, including repeats, and suppress native
+keyboard pressed paint. Previously standalone controls shared the renderer's default capture
+rule and Toolbar activated on release. SelectTrigger also uses the shared focused-release
+policy. The window keyboard observer clears pressed paint on input cancellation. Pointer presses
+keep their own cleanup path.
+
+The [rendered-button oracle](../tests/fixtures/rendered-button-availability-browser.json)
+covers transfer, repeat, held Space, blur and return, disabling, and re-enabling in 28 Nova/Vega
+light/dark scenes. The [Toolbar oracle](../tests/fixtures/toggle-group-toolbar-browser.json)
+checks press, repeat and release separately for the toolbar Button.
+
 Custom content uses the renderer's opt-in primary-click routing. The native press owner
 receives the release cleanup and the Toggle receives pointer focus. A press and release
 within the same Toggle dispatch their click from the lowest common ancestor of the hit leaves.

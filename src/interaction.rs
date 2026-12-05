@@ -177,9 +177,15 @@ impl Control {
         scope: &Bindings,
         availability: &ButtonAvailability,
         keys: gfx_ui::interaction::ActivationKeys,
+        composite: bool,
     ) {
-        // Only an enabled native button has the UA's keyboard :active paint.
-        let keyboard_disabled = if !availability.native_button {
+        let interaction = widget.interaction_handle();
+        interaction.set_space_activation_on_press(composite);
+        interaction.set_space_capture_repeats(availability.native_button && !composite);
+        interaction
+            .set_space_activation_on_focused_release(!availability.native_button && !composite);
+        // Composite buttons prevent the UA Space press. Custom roots have no UA pressed paint.
+        let keyboard_disabled = if !availability.native_button || composite {
             Some(StateCell::new(true))
         } else if availability.disabled_focus != FocusPolicy::Default {
             Some(availability.disabled.clone())

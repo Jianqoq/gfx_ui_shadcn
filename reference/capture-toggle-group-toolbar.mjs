@@ -23,7 +23,9 @@ const scenarios = {
     ["disabled-space", "soft", "key:Space"],
     ["home-ignored", "soft", "key:Home"],
     ["last", "end", "key:ArrowRight"],
-    ["press-end", "end", "key:Space"],
+    ["press-end", "end", "down:Space"],
+    ["repeat-end", "end", "down:Space"],
+    ["release-end", "end", "up:Space"],
     ["wrap", "start", "key:ArrowRight"],
     ["tab-exits", "after", "key:Tab"],
     ["reverse-enters", "start", "key:Shift+Tab"],
@@ -87,6 +89,8 @@ try {
         for (const action of actions) {
           const [method, arg] = action.split(":")
           if (method === "key") await page.keyboard.press(arg)
+          if (method === "down") await page.keyboard.down(arg)
+          if (method === "up") await page.keyboard.up(arg)
           if (method === "focus") await id(arg).focus()
           if (method === "script") await id(arg).evaluate(el => el.click())
         }
@@ -121,6 +125,7 @@ try {
         assert.ok(state.items.filter(item => item.tab).length <= 1, phase)
         if (["disabled-enter", "disabled-space"].includes(phase)) assert.equal(state.activations, 0, phase)
         if (phase === "press-end") assert.equal(state.activations, 1, phase)
+        if (phase === "repeat-end" || phase === "release-end") assert.equal(state.activations, 2, phase)
         phases.push({ phase, actions, ...state })
         if ((scenario === "horizontal" && phase === "exit-group") || (scenario === "vertical" && phase === "skip-disabled-toggle")) {
           await page.screenshot({ path: path.join(artifacts, `browser-toggle-group-toolbar-${style}-${mode}-${scenario}.png`), animations: "disabled" })

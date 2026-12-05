@@ -42,6 +42,7 @@ function Scene() {
     <Button data-testid="after" variant="outline">After</Button>
     <output hidden data-testid="count">{count}</output>
     <button hidden data-testid="enable" onClick={() => flushSync(() => setDisabled(false))}>Enable</button>
+    <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(true))}>Disable</button>
     <button hidden data-testid="gate" onClick={() => flushSync(() => setOuterDisabled(true))}>Disable fieldset</button>
   </main>
 }

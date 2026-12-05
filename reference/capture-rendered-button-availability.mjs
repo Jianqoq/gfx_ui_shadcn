@@ -24,6 +24,39 @@ const server = await createServer({
   },
   server: { host: "127.0.0.1", port: 4324, strictPort: true },
 })
+async function captureSpace(page, subject, before, count, profile) {
+  await page.mouse.move(480, 145)
+  const setEnabled = enabled => page.getByTestId(enabled ? "enable" : "disable").evaluate(node => node.click())
+  const phases = []
+  for (const name of ["transfer", "transfer-repeat", "hold", "blur-return", "disable", "disable-enable"]) {
+    await before.focus()
+    if (!name.startsWith("transfer")) await subject.focus()
+    const start = await count()
+    await page.keyboard.down("Space")
+    const down = await count() - start
+    if (name.startsWith("transfer") || name === "blur-return") {
+      if (name === "blur-return") await before.focus()
+      await subject.focus()
+    }
+    if (name === "transfer-repeat" || name === "hold") await page.keyboard.down("Space")
+    const repeated = await count() - start
+    if (name.startsWith("disable")) {
+      await setEnabled(false)
+      // Compare a committed disabled frame on both platforms before restoring availability.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    }
+    if (name === "disable-enable") {
+      await setEnabled(true)
+      await subject.focus()
+    }
+    await page.keyboard.up("Space")
+    const up = await count() - start
+    if (name === "disable") await setEnabled(true)
+    if (!profile.startsWith("group-")) assert.equal(repeated, 0, `${profile}/${name} pressed`)
+    phases.push({ name, down, repeated, up })
+  }
+  return phases
+}
 let browser
 try {
   await server.listen()
@@ -31,7 +64,7 @@ try {
     executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
   })
   const reports = []
-  for (const [style, mode] of [["nova", "light"], ["vega", "dark"]]) for (const profile of profiles) {
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) for (const profile of profiles) {
     const page = await browser.newPage({ viewport: { width: 500, height: 160 }, deviceScaleFactor: 1 })
     const errors = []
     page.on("pageerror", error => errors.push(error.message))
@@ -73,13 +106,15 @@ try {
     await page.mouse.click(x + width / 2, y + height / 2)
     const enabledCount = await count()
     const enabledFocused = await focus() === "subject"
+    const space = await captureSpace(page, subject, before, count, profile)
+    const beforeGate = await count()
     await page.getByTestId("gate").evaluate(node => node.click())
     const fieldset = await paint()
     const fieldsetFocused = await focus() === "subject"
     await before.focus()
     await subject.evaluate(node => node.focus())
     await page.keyboard.press("Enter")
-    const fieldsetCount = await count()
+    const fieldsetCount = await count() - beforeGate
 
     assert.equal(initial.nativeDisabled, profile.endsWith("-native"))
     assert.equal(initial.opacity, initial.nativeDisabled ? 0.5 : 1)
@@ -91,26 +126,28 @@ try {
     assert.equal(disabledPointerCount, 0)
     assert.equal(hoverPaint !== restingColor, !initial.nativeDisabled)
     assert.equal(fieldset.nativeDisabled, !profile.endsWith("-custom"))
-    assert.equal(fieldsetCount, fieldset.nativeDisabled ? 1 : 2)
+    assert.equal(fieldsetCount, fieldset.nativeDisabled ? 0 : 1)
     if (!initial.nativeDisabled) assert.equal(retainedPointerFocus, true)
     assert.deepEqual(errors, [])
     reports.push({
       style, mode, profile, initial, tabTarget, programmaticallyFocusable,
       hoverPaintChanged: hoverPaint !== restingColor, retainedPointerFocus,
       disabledKeyboardMoved, disabledKeyboardCount, disabledPointerCount, enabledCount, enabledFocused,
-      fieldset, fieldsetFocused, fieldsetCount,
+      fieldset, fieldsetFocused, fieldsetCount, space,
     })
     await page.close()
   }
   const sources = Object.fromEntries(await Promise.all([
     "upstream/base/button.tsx", "upstream/base/toggle.tsx", "upstream/base/toggle-group.tsx",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs",
     "upstream/styles/nova.css", "upstream/styles/vega.css", "reference/package-lock.json",
     "reference/generate.mjs", "reference/rendered-button-availability.html",
     "reference/rendered-button-availability.tsx", "reference/capture-rendered-button-availability.mjs",
   ].map(async (name) => [name, createHash("sha256").update(await fs.readFile(path.join(repo, name))).digest("hex")])))
   await fs.writeFile(path.join(repo, "tests/fixtures/rendered-button-availability-browser.json"),
     JSON.stringify({ browser: await browser.version(), sources, reports }, null, 2) + "\n")
-  console.log(reports.length + " rendered button availability scenes")
+  const cases = reports.reduce((total, report) => total + report.space.length, 0)
+  console.log(`${reports.length} rendered button availability scenes and ${cases} keyboard cases captured`)
 } finally {
   await browser?.close()
   await server.close()

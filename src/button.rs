@@ -136,6 +136,8 @@ impl Button {
             self.root.as_ref(),
             crate::input_group_context::Kind::Button,
         )?);
+        self.control
+            .observe_space_cancellation(ctx, self.root.id())?;
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -360,6 +362,7 @@ impl Button {
             &self.bindings,
             &availability,
             props.activation_keys,
+            toolbar_focusable.is_some(),
         );
         self.root
             .interaction_handle()

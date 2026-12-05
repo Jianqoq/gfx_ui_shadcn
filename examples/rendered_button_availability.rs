@@ -195,13 +195,16 @@ impl WidgetInit for Scene {
                 Ok(())
             })?;
         }
-        ctx.register_command(
-            self.id(),
-            &Command::new("enable", "Enable", move |_| {
-                disabled.set(false);
-                Ok(())
-            }),
-        )?;
+        for (name, disable) in [("enable", false), ("disable", true)] {
+            let disabled = disabled.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(name, name, move |_| {
+                    disabled.set(disable);
+                    Ok(())
+                }),
+            )?;
+        }
         ctx.register_command(
             self.id(),
             &Command::new("gate", "Disable fieldset", move |_| {
@@ -231,6 +234,61 @@ fn activation_count(snapshot: &AutomationSnapshot) -> f64 {
 async fn snapshot(ui: &UiAutomation) -> anyhow::Result<AutomationSnapshot> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     Ok(ui.semantics_snapshot().await?)
+}
+
+async fn verify_space(ui: &UiAutomation, reference: &Value, identity: &str) -> anyhow::Result<()> {
+    ui.move_mouse((480., 145.)).await?;
+    let key = KeyInput::pressed(Key::Named(NamedKey::Space));
+    for phase in reference["space"].as_array().unwrap() {
+        let name = phase["name"].as_str().unwrap();
+        ui.find_by_id("before").await?.focus().await?;
+        if !name.starts_with("transfer") {
+            ui.find_by_id("subject").await?.focus().await?;
+        }
+        let start = activation_count(&snapshot(ui).await?);
+        ui.key(key.clone()).await?;
+        let down = activation_count(&snapshot(ui).await?) - start;
+        assert_eq!(
+            down,
+            phase["down"].as_f64().unwrap(),
+            "{identity}/{name} down"
+        );
+        if name.starts_with("transfer") || name == "blur-return" {
+            if name == "blur-return" {
+                ui.find_by_id("before").await?.focus().await?;
+            }
+            ui.find_by_id("subject").await?.focus().await?;
+        }
+        if matches!(name, "transfer-repeat" | "hold") {
+            ui.key(key.clone().repeat(true)).await?;
+        }
+        let repeated = activation_count(&snapshot(ui).await?) - start;
+        assert_eq!(
+            repeated,
+            phase["repeated"].as_f64().unwrap(),
+            "{identity}/{name} held"
+        );
+        if name.starts_with("disable") {
+            ui.invoke_command("disable").await?;
+            snapshot(ui).await?;
+        }
+        if name == "disable-enable" {
+            ui.invoke_command("enable").await?;
+            ui.find_by_id("subject").await?.focus().await?;
+        }
+        ui.key(key.released_version()).await?;
+        let up = activation_count(&snapshot(ui).await?) - start;
+        assert_eq!(
+            up,
+            phase["up"].as_f64().unwrap(),
+            "{identity}/{name} release"
+        );
+        if name == "disable" {
+            ui.invoke_command("enable").await?;
+            snapshot(ui).await?;
+        }
+    }
+    Ok(())
 }
 
 async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
@@ -348,6 +406,32 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
         reference["enabledCount"].as_f64().unwrap()
     );
 
+    let identity = format!("{style}/{mode}/{profile}");
+    verify_space(&ui, reference, &identity).await?;
+    if profile == "button-native" && style == "nova" {
+        ui.find_by_id("subject").await?.focus().await?;
+        let rest = ui.screenshot_logical(edge).await?;
+        let count = activation_count(&snapshot(&ui).await?);
+        ui.key(space.clone()).await?;
+        snapshot(&ui).await?;
+        let pressed = ui.screenshot_logical(edge).await?;
+        assert_ne!(
+            pressed.rgba8(),
+            rest.rgba8(),
+            "native held Space moves the Button"
+        );
+        ui.reset_input().await?;
+        snapshot(&ui).await?;
+        let canceled = ui.screenshot_logical(edge).await?;
+        assert_eq!(
+            canceled.rgba8(),
+            rest.rgba8(),
+            "input reset clears pressed paint"
+        );
+        ui.key(space.released_version()).await?;
+        assert_eq!(activation_count(&snapshot(&ui).await?), count);
+    }
+    let before_gate = activation_count(&snapshot(&ui).await?);
     ui.invoke_command("gate").await?;
     let fieldset = snapshot(&ui).await?;
     let subject = fieldset.unique_node_by_automation_id("subject").unwrap();
@@ -359,9 +443,10 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     assert_eq!(requested.is_ok(), !disabled);
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     assert_eq!(
-        activation_count(&snapshot(&ui).await?),
+        activation_count(&snapshot(&ui).await?) - before_gate,
         reference["fieldsetCount"].as_f64().unwrap()
     );
+    println!("Rendered button verified for {identity}");
     Ok(())
 }
 
