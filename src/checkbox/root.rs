@@ -1,0 +1,248 @@
+use super::{CheckboxRender, CheckboxRenderProps};
+use crate::{
+    checkable::{self, CheckableEvents, CheckableState},
+    data::{Attributes, FieldOpacity, Provider, SourceElement},
+    form::{self, ButtonType, FormButton},
+    interaction::ButtonAvailability,
+    label::LabelLink,
+    theme::Theme,
+};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    errors::Result,
+    input::{CursorIcon, ElementState, Key, NamedKey},
+    interaction::{ActivationKeys, PointerEvents, component_event::Activated},
+    layout::StyleExt,
+    prelude::*,
+    scene::event_ctx::EventCtx,
+    semantics::{AssociatedLabelPolicy, SemanticRole},
+    var::StateCell,
+};
+
+impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
+    pub(super) fn initialize(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        self.surface
+            .paint_layer(-1)
+            .set_pointer_events(PointerEvents::None);
+        let root = self.root.as_ref();
+        root.interaction_handle()
+            .set_descendant_click_activation(true);
+        root.interaction_handle().set_hover_when_disabled(true);
+        self.data = Some(Provider::new(ctx, root)?);
+        self.model = Some(checkable::Model::new(ctx, root)?);
+        self.field_opacity = Some(FieldOpacity::new(ctx, root));
+        self.bindings.attach(ctx, self.id())
+    }
+
+    pub(super) fn prepare(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        self.model.as_ref().unwrap().prepare(ctx)?;
+        self.field_opacity.as_ref().unwrap().prepare(ctx)?;
+        if self.native_disabled.get_val() {
+            self.hit_target.cursor_icon(CursorIcon::NotAllowed);
+        } else if self.anchor {
+            self.hit_target.cursor_icon(CursorIcon::Pointer);
+        } else {
+            self.hit_target.clear_cursor_icon();
+        }
+        Ok(())
+    }
+
+    pub fn configure_render(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CheckableState,
+        props: CheckboxRenderProps<'_>,
+        events: CheckableEvents,
+    ) -> Result<()> {
+        let data = self.data.as_ref().unwrap();
+        let model = self.model.as_ref().unwrap();
+        data.validate(ctx)?;
+        let anchor = props.link.is_some();
+        let native_button = props.native_button && !anchor;
+        let button =
+            (native_button && props.form.button_type != ButtonType::Button).then_some(props.form);
+        if let Some(button) = button {
+            button.validate(ctx)?;
+        }
+        let mixed = props.checkbox.indeterminate.cloned().unwrap_or_default();
+        model.configure(ctx, state, mixed.clone(), events)?;
+        self.bindings.clear();
+        let availability = ButtonAvailability::new(
+            &self.bindings,
+            model.fieldset(),
+            &state.disabled,
+            native_button,
+            false,
+        );
+        self.native_disabled = availability.native_disabled.clone();
+        self.anchor = anchor;
+
+        let root = self.root.as_mut();
+        let owner = root.id();
+        checkable::install_semantics(root, state, props.checkbox.accessible_name);
+        root.semantic_role(SemanticRole::Checkbox)
+            .semantic_indeterminate(&mixed)
+            .width(px(16.0))
+            .height(px(16.0))
+            .flex_shrink(0.0)
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .justify_content(justify_center());
+        root.semantics_handle()
+            .set_associated_label_policy(if native_button {
+                AssociatedLabelPolicy::NativeFallback
+            } else {
+                AssociatedLabelPolicy::GeneratedReference
+            });
+        LabelLink::use_generated_reference(ctx, root, !native_button)?;
+        let native = self.native_disabled.clone();
+        let field = self.field_opacity.as_ref().unwrap().opacity().clone();
+        let opacity = self
+            .bindings
+            .cell([native.dependency(), field.dependency()], move || {
+                // Both selectors write the same CSS opacity, including when both are active.
+                if native.get_val() {
+                    0.5
+                } else {
+                    field.get_val()
+                }
+            });
+        root.bind_subtree_opacity(Some(opacity.as_state()))?;
+        if let Some(link) = props.link {
+            root.semantic_url(link.href);
+            let semantics = root.semantics_handle();
+            self.bindings.on_retire(move || semantics.clear_url());
+        }
+
+        let button =
+            button.map(|props| FormButton::new(ctx, owner, props, availability.disabled.clone()));
+        let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
+        let keys = if native_button {
+            ActivationKeys::Space
+        } else {
+            ActivationKeys::None
+        };
+        self.control.install_button(
+            root,
+            &mut writer,
+            &self.bindings,
+            &availability,
+            keys,
+            false,
+        );
+        let context = model.context();
+        let disabled = availability.disabled.clone();
+        let read_only = state.read_only.clone();
+        let click = move |event: &mut EventCtx<Activated>| {
+            context.activate_click(event, disabled.get_val(), read_only.get_val())
+        };
+        writer.set_component_action(click.clone());
+        let disabled = availability.disabled.clone();
+        writer.set_keyboard_default(move |event, _| {
+            if disabled.get_val() {
+                return Ok(());
+            }
+            match (&event.event.logical_key, event.event.state) {
+                (Key::Named(NamedKey::Enter), ElementState::Pressed) => {
+                    event.run_keyboard_component_action(owner, |event| {
+                        form::activate_default_submitter(event, owner)
+                    })?;
+                }
+                (Key::Named(NamedKey::Space), ElementState::Released) if !native_button => {
+                    event.run_keyboard_component_action(owner, &click)?;
+                }
+                _ => {}
+            }
+            Ok(())
+        });
+        if let Some(link) = props.link {
+            let href = link.href.to_owned();
+            let navigate = link.navigate.clone();
+            writer.set_activation_default(move |event| navigate(&href, event));
+        } else if let Some(button) = button {
+            writer.set_activation_default(move |event| button.activate(event));
+        }
+        drop(writer);
+        availability.install_with_disabled_clicks(root, &self.bindings, !native_button);
+        let interaction = root.interaction_handle();
+        if native_button {
+            let inherited = self.native_disabled.clone();
+            let authored = state.disabled.clone();
+            let blur = self
+                .bindings
+                .cell([inherited.dependency(), authored.dependency()], move || {
+                    inherited.get_val() && !authored.get_val()
+                });
+            self.bindings.watch(blur.as_state(), move |blur| {
+                interaction.set_blur_on_disabled_pointer_press(blur);
+            });
+        } else {
+            interaction.set_blur_on_disabled_pointer_press(false);
+        }
+
+        data.set_source_element(Some(if anchor {
+            SourceElement::Link
+        } else if native_button {
+            SourceElement::Button
+        } else {
+            SourceElement::Other
+        }));
+        self.bind_attributes(ctx, props, state, &mixed)?;
+        self.configure_paint(
+            ctx,
+            theme,
+            state,
+            props.checkbox.field_label_focus.cloned(),
+            mixed,
+        )
+    }
+
+    fn bind_attributes(
+        &self,
+        ctx: &BuildContext,
+        props: CheckboxRenderProps<'_>,
+        state: &CheckableState,
+        mixed: &StateCell<bool>,
+    ) -> Result<()> {
+        let authored = props.attributes.cloned().unwrap_or_default();
+        let state = state.clone();
+        let mixed = mixed.clone();
+        let values = self.bindings.value(
+            [
+                authored.dependency(),
+                mixed.dependency(),
+                state.checked.dependency(),
+                state.disabled.dependency(),
+                state.read_only.dependency(),
+                state.required.dependency(),
+                state.invalid.dependency(),
+            ],
+            move || {
+                let selection = if mixed.get_val() {
+                    "indeterminate"
+                } else if state.checked.get_val() {
+                    "checked"
+                } else {
+                    "unchecked"
+                };
+                let mut data = Attributes::default()
+                    .with("slot", "checkbox")
+                    .with(selection, "");
+                for (name, value) in [
+                    ("disabled", &state.disabled),
+                    ("readonly", &state.read_only),
+                    ("required", &state.required),
+                    ("invalid", &state.invalid),
+                ] {
+                    if value.get_val() {
+                        data = data.with(name, "");
+                    }
+                }
+                data.overlay(&authored.get_ref());
+                data
+            },
+        );
+        Ok(self.data.as_ref().unwrap().bind(ctx, values.as_state())?)
+    }
+}

@@ -17,6 +17,19 @@ struct Registry {
 }
 
 impl Registry {
+    fn source_form(
+        &self,
+        ctx: &BuildContext,
+        ancestry: &crate::data::Reading,
+        id: ElementId,
+    ) -> anyhow::Result<Option<FormContext>> {
+        let forms = self.forms.borrow();
+        Ok(ancestry
+            .source_ancestors(ctx, id)?
+            .find_map(|id| forms.get(&id).cloned())
+            .map(FormContext))
+    }
+
     fn control(&self, id: ElementId) -> Option<Rc<Entry>> {
         self.controls
             .borrow()
@@ -283,7 +296,7 @@ impl Model {
         }
         anyhow::bail!("Form controls did not stabilize")
     }
-    pub fn implicit_action(&self, ctx: &BuildContext) -> anyhow::Result<Implicit> {
+    pub fn default_submitter(&self, ctx: &BuildContext) -> anyhow::Result<Implicit> {
         let configuration = self.configuration();
         if let Some(id) = configuration.0.default_submitter
             && ctx.tree.has_node(id)
@@ -293,6 +306,14 @@ impl Model {
         }
         if let Some(id) = button::first_submitter(self, ctx)? {
             return Ok(Implicit::ActivateSubmitter(id));
+        }
+        Ok(Implicit::None)
+    }
+
+    pub fn implicit_action(&self, ctx: &BuildContext) -> anyhow::Result<Implicit> {
+        let default = self.default_submitter(ctx)?;
+        if !matches!(default, Implicit::None) {
+            return Ok(default);
         }
         Ok(if self.implicit_blockers(ctx)? > 1 {
             Implicit::None
@@ -392,4 +413,19 @@ pub(super) fn registered_owner(
         Some(input) => input.form(ctx, &registry)?,
         None => None,
     })
+}
+
+pub(super) fn checkable_owner(
+    ctx: &mut BuildContext,
+    id: ElementId,
+) -> anyhow::Result<Option<FormContext>> {
+    let owner = ControlOwner::new(ctx, id);
+    if let Some(form) = owner.form() {
+        return Ok(Some(form));
+    }
+    let Some(registry) = owner.registry.upgrade() else {
+        return Ok(None);
+    };
+    let ancestry = crate::data::Reading::new(ctx, Weak::new());
+    registry.source_form(ctx, &ancestry, id)
 }

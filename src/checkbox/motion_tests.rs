@@ -1,6 +1,10 @@
 use super::*;
-use crate::{style::Style, theme::Mode};
+use crate::{
+    style::{Interaction, Style},
+    theme::Mode,
+};
 use gfx_ui::{
+    Brush,
     motion::MotionPolicy,
     testing::{settled_semantic_snapshot, with_build_context},
 };

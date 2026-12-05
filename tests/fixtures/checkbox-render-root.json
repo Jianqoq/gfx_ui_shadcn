@@ -1,0 +1,182 @@
+[
+  {
+    "name": "initial"
+  },
+  {
+    "name": "native-child",
+    "click": [
+      48,
+      42
+    ]
+  },
+  {
+    "name": "native-space",
+    "key": "Space"
+  },
+  {
+    "name": "native-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "custom-child",
+    "click": [
+      100,
+      42
+    ]
+  },
+  {
+    "name": "custom-space",
+    "key": "Space"
+  },
+  {
+    "name": "custom-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "anchor-child",
+    "click": [
+      152,
+      42
+    ]
+  },
+  {
+    "name": "anchor-space",
+    "key": "Space"
+  },
+  {
+    "name": "anchor-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "default-extension",
+    "click": [
+      188,
+      41
+    ]
+  },
+  {
+    "name": "default-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "cancel-enter",
+    "patch": {
+      "cancelEnter": true
+    },
+    "focus": "native",
+    "key": "Enter"
+  },
+  {
+    "name": "cancel-component",
+    "patch": {
+      "cancelEnter": false,
+      "cancelClick": true
+    },
+    "click": [
+      48,
+      42
+    ]
+  },
+  {
+    "name": "cancel-proposal",
+    "patch": {
+      "cancelClick": false,
+      "cancelChange": true
+    },
+    "click": [
+      100,
+      42
+    ]
+  },
+  {
+    "name": "mixed",
+    "patch": {
+      "cancelChange": false,
+      "mixed": true
+    }
+  },
+  {
+    "name": "mixed-space",
+    "focus": "custom",
+    "key": "Space"
+  },
+  {
+    "name": "readonly-anchor",
+    "patch": {
+      "mixed": false,
+      "readOnly": true
+    },
+    "click": [
+      152,
+      42
+    ]
+  },
+  {
+    "name": "readonly-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "disabled-root",
+    "patch": {
+      "readOnly": false,
+      "disabled": true
+    },
+    "focus": "before",
+    "click": [
+      48,
+      42
+    ]
+  },
+  {
+    "name": "disabled-custom",
+    "click": [
+      100,
+      42
+    ]
+  },
+  {
+    "name": "disabled-focus",
+    "focus": "custom",
+    "key": "Enter"
+  },
+  {
+    "name": "fieldset-native",
+    "patch": {
+      "disabled": false,
+      "fieldset": true
+    },
+    "focus": "before",
+    "click": [
+      48,
+      42
+    ]
+  },
+  {
+    "name": "fieldset-custom",
+    "click": [
+      100,
+      42
+    ]
+  },
+  {
+    "name": "fieldset-custom-enter",
+    "key": "Enter"
+  },
+  {
+    "name": "disabled-submitter",
+    "patch": {
+      "fieldset": false,
+      "disabledSubmitter": true
+    },
+    "focus": "native",
+    "key": "Enter"
+  },
+  {
+    "name": "no-submitter",
+    "patch": {
+      "disabledSubmitter": false,
+      "hideSubmitter": true
+    },
+    "key": "Enter"
+  }
+]

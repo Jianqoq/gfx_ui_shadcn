@@ -102,6 +102,21 @@ impl CheckableContext {
         self.model()?.activate(event)?;
         Ok(())
     }
+    pub(crate) fn activate_click(
+        &self,
+        event: &mut EventCtx<Activated>,
+        disabled: bool,
+        read_only: bool,
+    ) -> anyhow::Result<()> {
+        if disabled {
+            event.prevent_default();
+        } else if !read_only {
+            // A writable checkbox or switch consumes the host action even if its change is vetoed.
+            event.prevent_default();
+            self.activate(event)?;
+        }
+        Ok(())
+    }
     pub fn state(&self) -> anyhow::Result<CheckableState> {
         Ok(self.model()?.configuration()?.state)
     }

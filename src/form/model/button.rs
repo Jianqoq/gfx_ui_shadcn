@@ -77,12 +77,7 @@ impl FormButton {
         let Some(registry) = self.registry.upgrade() else {
             return Ok(None);
         };
-        let forms = registry.forms.borrow();
-        Ok(self
-            .ancestry
-            .source_ancestors(ctx, self.id)?
-            .find_map(|id| forms.get(&id).cloned())
-            .map(FormContext))
+        registry.source_form(ctx, &self.ancestry, self.id)
     }
 
     pub(crate) fn activate(&self, event: &mut EventCtx<Activated>) -> anyhow::Result<()> {

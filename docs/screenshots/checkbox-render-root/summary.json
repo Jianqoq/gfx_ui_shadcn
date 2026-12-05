@@ -1,0 +1,8217 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "browserSources": {
+    "reference/checkbox-render-root.html": "cfbbcb8a9e882b034523837eb9719b8f26f9bb635bf643cf1db0ace38986a810",
+    "reference/checkbox-render-root.tsx": "70343eeb26984c5c1d3fe9903b94264b1fbab7f99c27c21336032bfd2e666d30",
+    "reference/capture-checkbox-render-root.mjs": "78d31115474b5b4cd0c6691d4228069205716dd5fa2c4410b0e6e8d58bde0363",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "tests/fixtures/checkbox-render-root.json": "61a7e48232ba15f6ec175a1ebb2a0947bf436e68a8998c52d44be5807ef508a7"
+  },
+  "nativeSources": {
+    "Cargo.lock": "44ccefd4a13f19981a3fb00e791723a5e448c8f657522abd1ef5e85c6cb857d2",
+    "src/checkbox.rs": "7b34bc9fd7860ad6aae79c2961bae44b9aa6eb37fdf79b64f5fcf4d69ecf3471",
+    "src/checkbox/root.rs": "11c659f360748e552bac85d8ac77e5aee7ec8adc6b86d89aab0fe324a27b8b20",
+    "src/checkbox/tests.rs": "656da484512caae03753380b7afe3ae7c94a214350911be5e67879774e6b15ef",
+    "src/checkbox/paint.rs": "18bfbcfff7770cd90fad7d6c36eeabcacc3e057a4bcbf12ac435ae8ae5eac7b5",
+    "src/checkable/model.rs": "755408df00a76acb914f95e677b02612fe9f4716be7403194d131731ce63de43",
+    "src/form.rs": "a4f82c89832d66ea531beea6809546942921dbc3ebadf88227ce48bd8f8a950e",
+    "src/form/model.rs": "65a203e385e864264f17487161c5d276b4acbafde6eb9c0216ab6f1a22e28037",
+    "src/form/model/button.rs": "90ab64ff70b38835ff64cb9fc7d5e0e3c3ad1ec9c3d5235b4b571294feac5623",
+    "src/form/model/implicit.rs": "0d94e17abb3668e94851bb3abe347bd41391124bf5d4d3b5b5f9e8d01ead8227",
+    "examples/checkbox_render_root.rs": "bbcee9209b102396a942fa56f4a1ac3cd3ca9fa8d39988bd617457282a70d203",
+    "tools/compare_checkbox_render_root.py": "e0adedf2ce7295a11b62bc07ccf17110e21f829653335e8289d338c81d45dcd2",
+    "tests/fixtures/checkbox-render-root.json": "61a7e48232ba15f6ec175a1ebb2a0947bf436e68a8998c52d44be5807ef508a7"
+  },
+  "nativeExecutable": "093129522e5cabf26085fb4ef0c3e4fc45b45edabe9b7219735025bb94f0a720",
+  "scenes": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "browser": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "name": "initial",
+            "focused": null,
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-child",
+            "focused": "native",
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-space",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-child",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-space",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-child",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-space",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-extension",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "default:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-enter",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-component",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-proposal",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed-space",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "readonly-anchor",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "readonly-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "disabled-root",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-custom",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-focus",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-native",
+            "focused": null,
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "no-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          }
+        ]
+      },
+      "native": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": null,
+            "name": "initial",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "focused": "native",
+            "name": "native-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "focused": "native",
+            "name": "native-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "native",
+            "name": "native-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "custom-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "custom-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "custom-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "focused": "anchor",
+            "name": "anchor-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "focused": "anchor",
+            "name": "anchor-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "anchor-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "default:true"
+            ],
+            "focused": "default",
+            "name": "default-extension",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "default",
+            "name": "default-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "focused": "native",
+            "name": "cancel-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "focused": "native",
+            "name": "cancel-component",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "cancel-proposal",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "custom",
+            "name": "mixed",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "mixed-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "focused": "anchor",
+            "name": "readonly-anchor",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "readonly-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "before",
+            "name": "disabled-root",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "focused": "before",
+            "name": "disabled-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "custom",
+            "name": "disabled-focus",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [],
+            "focused": null,
+            "name": "fieldset-native",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "disabled-submitter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "no-submitter",
+            "navigated": true
+          }
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "browser": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "name": "initial",
+            "focused": null,
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-child",
+            "focused": "native",
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-space",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-child",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-space",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-child",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-space",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-extension",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "default:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-enter",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-component",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-proposal",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed-space",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "readonly-anchor",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "readonly-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "disabled-root",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-custom",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-focus",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-native",
+            "focused": null,
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "no-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          }
+        ]
+      },
+      "native": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": null,
+            "name": "initial",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "focused": "native",
+            "name": "native-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "focused": "native",
+            "name": "native-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "native",
+            "name": "native-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "custom-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "custom-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "custom-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "focused": "anchor",
+            "name": "anchor-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "focused": "anchor",
+            "name": "anchor-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "anchor-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "default:true"
+            ],
+            "focused": "default",
+            "name": "default-extension",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "default",
+            "name": "default-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "focused": "native",
+            "name": "cancel-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "focused": "native",
+            "name": "cancel-component",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "cancel-proposal",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "custom",
+            "name": "mixed",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "mixed-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "focused": "anchor",
+            "name": "readonly-anchor",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "readonly-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "before",
+            "name": "disabled-root",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "focused": "before",
+            "name": "disabled-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "custom",
+            "name": "disabled-focus",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [],
+            "focused": null,
+            "name": "fieldset-native",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "disabled-submitter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "no-submitter",
+            "navigated": true
+          }
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "browser": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "name": "initial",
+            "focused": null,
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-child",
+            "focused": "native",
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-space",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-child",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-space",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-child",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-space",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-extension",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "default:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-enter",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-component",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-proposal",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed-space",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "readonly-anchor",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "readonly-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "disabled-root",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-custom",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-focus",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-native",
+            "focused": null,
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "no-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          }
+        ]
+      },
+      "native": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": null,
+            "name": "initial",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "focused": "native",
+            "name": "native-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "focused": "native",
+            "name": "native-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "native",
+            "name": "native-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "custom-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "custom-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "custom-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "focused": "anchor",
+            "name": "anchor-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "focused": "anchor",
+            "name": "anchor-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "anchor-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "default:true"
+            ],
+            "focused": "default",
+            "name": "default-extension",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "default",
+            "name": "default-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "focused": "native",
+            "name": "cancel-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "focused": "native",
+            "name": "cancel-component",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "cancel-proposal",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "custom",
+            "name": "mixed",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "mixed-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "focused": "anchor",
+            "name": "readonly-anchor",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "readonly-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "before",
+            "name": "disabled-root",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "focused": "before",
+            "name": "disabled-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "custom",
+            "name": "disabled-focus",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [],
+            "focused": null,
+            "name": "fieldset-native",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "disabled-submitter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "no-submitter",
+            "navigated": true
+          }
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "browser": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "name": "initial",
+            "focused": null,
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-child",
+            "focused": "native",
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-space",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "native-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-child",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-space",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-child",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-space",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "anchor-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-extension",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "default:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "default-enter",
+            "focused": "default",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-enter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-component",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "cancel-proposal",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "mixed-space",
+            "focused": "custom",
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": false
+          },
+          {
+            "name": "readonly-anchor",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "readonly-enter",
+            "focused": "anchor",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "disabled-root",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-custom",
+            "focused": "before",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-focus",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-native",
+            "focused": null,
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "fieldset-custom-enter",
+            "focused": "custom",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "entries": [],
+            "navigated": true
+          },
+          {
+            "name": "disabled-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          },
+          {
+            "name": "no-submitter",
+            "focused": "native",
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "events": [],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "navigated": true
+          }
+        ]
+      },
+      "native": {
+        "bounds": [
+          [
+            40,
+            34,
+            16,
+            16
+          ],
+          [
+            92,
+            34,
+            16,
+            16
+          ],
+          [
+            144,
+            34,
+            16,
+            16
+          ],
+          [
+            196,
+            34,
+            16,
+            16
+          ]
+        ],
+        "states": [
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": null,
+            "name": "initial",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "yes"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click",
+              "native:true"
+            ],
+            "focused": "native",
+            "name": "native-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:click",
+              "native:false"
+            ],
+            "focused": "native",
+            "name": "native-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "native",
+            "name": "native-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "custom-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "custom-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "custom-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "true",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "yes"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click",
+              "anchor:true"
+            ],
+            "focused": "anchor",
+            "name": "anchor-child",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:false"
+            ],
+            "focused": "anchor",
+            "name": "anchor-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "false"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "anchor-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "default:true"
+            ],
+            "focused": "default",
+            "name": "default-extension",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "default",
+            "name": "default-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:cancel-enter"
+            ],
+            "focused": "native",
+            "name": "cancel-enter",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "native:child",
+              "native:click"
+            ],
+            "focused": "native",
+            "name": "cancel-component",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "cancel-proposal",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "custom",
+            "name": "mixed",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "mixed",
+              "mixed",
+              "mixed",
+              "mixed"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "custom:true"
+            ],
+            "focused": "custom",
+            "name": "mixed-space",
+            "navigated": false
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "anchor:child",
+              "anchor:click"
+            ],
+            "focused": "anchor",
+            "name": "readonly-anchor",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "yes"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "anchor",
+            "name": "readonly-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "before",
+            "name": "disabled-root",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click"
+            ],
+            "focused": "before",
+            "name": "disabled-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "entries": [],
+            "events": [],
+            "focused": "custom",
+            "name": "disabled-focus",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "true",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [],
+            "focused": null,
+            "name": "fieldset-native",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "custom:child",
+              "custom:click",
+              "custom:false"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "entries": [],
+            "events": [
+              "submitter:click",
+              "submit:submitter"
+            ],
+            "focused": "custom",
+            "name": "fieldset-custom-enter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "disabled-submitter",
+            "navigated": true
+          },
+          {
+            "checked": [
+              "false",
+              "false",
+              "false",
+              "true"
+            ],
+            "disabled": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "entries": [
+              [
+                "native",
+                "no"
+              ],
+              [
+                "custom",
+                "no"
+              ],
+              [
+                "anchor",
+                "no"
+              ]
+            ],
+            "events": [],
+            "focused": "native",
+            "name": "no-submitter",
+            "navigated": true
+          }
+        ]
+      }
+    }
+  ],
+  "statePairs": 108,
+  "mismatches": [],
+  "samplePairs": 64,
+  "maxChannelDelta": 1,
+  "samples": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        242,
+        242,
+        242
+      ],
+      "native": [
+        242,
+        242,
+        242
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        32,
+        32,
+        32
+      ],
+      "native": [
+        33,
+        33,
+        33
+      ],
+      "maxChannelDelta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        15,
+        15,
+        15
+      ],
+      "native": [
+        16,
+        16,
+        16
+      ],
+      "maxChannelDelta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "initial",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "initial",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "initial",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "initial",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "native-child",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "mixed",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        242,
+        242,
+        242
+      ],
+      "native": [
+        242,
+        242,
+        242
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        23,
+        23,
+        23
+      ],
+      "native": [
+        23,
+        23,
+        23
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "initial",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "native-child",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        55,
+        55,
+        55
+      ],
+      "native": [
+        55,
+        55,
+        55
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "mixed",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        21,
+        21,
+        21
+      ],
+      "native": [
+        21,
+        21,
+        21
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "border",
+      "browser": [
+        32,
+        32,
+        32
+      ],
+      "native": [
+        33,
+        33,
+        33
+      ],
+      "maxChannelDelta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "button",
+      "point": "fill",
+      "browser": [
+        15,
+        15,
+        15
+      ],
+      "native": [
+        16,
+        16,
+        16
+      ],
+      "maxChannelDelta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "border",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "disabled-root",
+      "root": "container",
+      "point": "fill",
+      "browser": [
+        229,
+        229,
+        229
+      ],
+      "native": [
+        229,
+        229,
+        229
+      ],
+      "maxChannelDelta": 0
+    }
+  ]
+}

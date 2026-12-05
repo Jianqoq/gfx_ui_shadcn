@@ -26,14 +26,9 @@ impl Input {
         {
             return Ok(Some(FormContext(binding.form.clone())));
         }
-        let forms = registry.forms.borrow();
         // A source Portal moves the editor outside its logical form. A real form
         // inside that portal can still own it when there is no explicit association.
-        Ok(self
-            .ancestry
-            .source_ancestors(ctx, self.id)?
-            .find_map(|id| forms.get(&id).cloned())
-            .map(FormContext))
+        registry.source_form(ctx, &self.ancestry, self.id)
     }
 }
 

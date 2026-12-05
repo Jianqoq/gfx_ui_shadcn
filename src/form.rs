@@ -273,20 +273,42 @@ pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> 
         model::registered_owner(&mut ctx, id)?
     };
     if let Some(owner) = owner {
-        let model = owner.model()?;
-        let action = model.implicit_action(&event.build_context()?)?;
-        match action {
-            model::Implicit::Activate(id) => {
-                event.request_activation(id);
-            }
-            model::Implicit::ActivateSubmitter(id) => {
-                event.request_associated_activation(id);
-            }
-            model::Implicit::Submit => {
-                owner.submit(event)?;
-            }
-            model::Implicit::None => {}
+        let action = owner.model()?.implicit_action(&event.build_context()?)?;
+        run_implicit_action(event, owner, action)?;
+    }
+    Ok(())
+}
+
+/// Base Checkbox clicks only an actual default submitter. It never applies the
+/// text editor's no-button fallback, including when the form has zero blockers.
+pub(crate) fn activate_default_submitter<E>(
+    event: &mut EventCtx<E>,
+    id: ElementId,
+) -> anyhow::Result<()> {
+    let owner = model::checkable_owner(&mut event.build_context()?, id)?;
+    if let Some(owner) = owner {
+        let action = owner.model()?.default_submitter(&event.build_context()?)?;
+        run_implicit_action(event, owner, action)?;
+    }
+    Ok(())
+}
+
+fn run_implicit_action<E>(
+    event: &mut EventCtx<E>,
+    owner: FormContext,
+    action: model::Implicit,
+) -> anyhow::Result<()> {
+    match action {
+        model::Implicit::Activate(id) => {
+            event.request_activation(id);
         }
+        model::Implicit::ActivateSubmitter(id) => {
+            event.request_associated_activation(id);
+        }
+        model::Implicit::Submit => {
+            owner.submit(event)?;
+        }
+        model::Implicit::None => {}
     }
     Ok(())
 }

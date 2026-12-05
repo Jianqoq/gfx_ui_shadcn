@@ -46,14 +46,7 @@ impl Click {
     }
 
     fn run(&self, event: &mut EventCtx<Activated>) -> anyhow::Result<()> {
-        if self.disabled.get_val() {
-            event.prevent_default();
-        } else if !self.read_only.get_val() {
-            // Cancel the platform action before proposing the change. A rejected or
-            // controlled proposal still consumed this click in Base UI.
-            event.prevent_default();
-            self.context.activate(event)?;
-        }
-        Ok(())
+        self.context
+            .activate_click(event, self.disabled.get_val(), self.read_only.get_val())
     }
 }

@@ -1323,7 +1323,9 @@
         "src/data/native_disabled/tests.rs",
         "examples/checkbox_field_opacity.rs",
         "src/checkbox/motion_tests.rs",
-        "examples/checkbox_motion.rs"
+        "examples/checkbox_motion.rs",
+        "src/checkbox/tests.rs",
+        "examples/checkbox_render_root.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -1361,7 +1363,8 @@
         "docs/screenshots/browser-card-form-vega-dark-theme.png",
         "docs/screenshots/checkbox-surface/summary.json",
         "docs/screenshots/checkbox-field-opacity/summary.json",
-        "docs/screenshots/checkbox-motion/summary.json"
+        "docs/screenshots/checkbox-motion/summary.json",
+        "docs/screenshots/checkbox-render-root/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

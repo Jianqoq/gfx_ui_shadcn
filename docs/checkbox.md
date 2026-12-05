@@ -80,10 +80,50 @@ and modes. Across 24 frames the 96 samples of fill, border, opaque checkmark
 ink and focus ring differ by at most one 8-bit color value per channel.
 A separate sample on the antialiased checkmark edge differs by up to 14.
 Release regressions cover reversal, independent targets, and instant policy
-settling. Authored-root variants and full raster parity remain open.
+settling.
 
 ```powershell
 cargo build --release --locked --features dx12 --example checkbox_motion
 node reference/capture-checkbox-motion.mjs artifacts/checkbox-motion target/release/examples/checkbox_motion.exe
 python tools/compare_checkbox_motion.py artifacts/checkbox-motion
+```
+
+## Authored roots
+
+`CheckboxRender::<MyWidget>::build(ctx)` keeps the caller's widget as the control
+root. Configure it through `CheckboxRenderProps` for a native button, an anchor
+with `CheckboxRenderLink`, or an ordinary widget. The built-in `Checkbox` uses
+the same recipe on its own Rect. The root retains its identity, authored event
+handlers, label relations and child hit routing through configuration changes.
+Authored data overrides apply to the live checked, unchecked and indeterminate
+markers on the root.
+
+Native button Space runs the authored click path. Space on a nonnative root
+runs the Checkbox action directly. Enter clicks the hidden input's associated
+form's default submitter. A writable Checkbox consumes its root click default
+before it proposes a change. A read-only root can still run its authored
+navigation or form default. The native keyboard default runs after the widget's
+raw handlers, so an authored handler can cancel Enter independent of when it
+was registered.
+
+A native button follows FieldSet availability and the CSS disabled opacity
+rule. When the FieldSet alone disables the button, pressing it clears focus.
+An explicitly disabled button preserves focus. Both suppress the click. The
+hidden input participates in form data through the existing field owner. A
+nonnative root remains independently focusable and writable while its hidden
+input is disabled by a FieldSet. Both opacity rules resolve to the same 50%
+opacity.
+
+The [Chromium and DX12 authored-root comparison](screenshots/checkbox-render-root/summary.json)
+matches 108 pointer and keyboard states across both styles and modes. The
+matrix includes direct and descendant clicks, the hit extension, Enter,
+Space, canceled changes, read-only navigation, disabled controls, mixed
+checkedness, and actual form entries. The 64 solid fill and border samples
+differ by at most one 8-bit value per channel, including native disabled
+paint. Full raster parity remains open.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_render_root
+node reference/capture-checkbox-render-root.mjs artifacts/checkbox-render-root target/release/examples/checkbox_render_root.exe
+python tools/compare_checkbox_render_root.py artifacts/checkbox-render-root
 ```
