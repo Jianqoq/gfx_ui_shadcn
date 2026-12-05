@@ -3,8 +3,8 @@
   "chromium": "158.0.8127.108",
   "browserSources": {
     "reference/checkbox-group.html": "f5c790d40b29ae6b07d01eb5638b8d927e3f099c1a31cb9b9ea73c24829adb19",
-    "reference/checkbox-group.tsx": "5ffb940b628813873e69c033fb849506b32dcf5e81d9731d5d5c34f0264c99aa",
-    "reference/capture-checkbox-group.mjs": "704193c84a7f690eb7febd9ee42fea75f57b66e4b5960baf888d07523f219e69",
+    "reference/checkbox-group.tsx": "e86b7b7f22fd3fc8334064ed66f4376bdd00d8dabdbfe778a61203e59246c879",
+    "reference/capture-checkbox-group.mjs": "851f526311885fae691f358dd98a7b53ea9ad2d0d2eb29aaf80c207c19c58117",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
@@ -13,27 +13,30 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
-    "tests/fixtures/checkbox-group.json": "eef8a839441d76e3433d5be6e4de254b55cb5e6ad0982aec017a039d473f4b16"
+    "tests/fixtures/checkbox-group.json": "3221174ca4f7a0623c8ecc2f4791b0922864213f25aba31e95b307e7b530d37b"
   },
   "nativeSources": {
     "Cargo.lock": "44ccefd4a13f19981a3fb00e791723a5e448c8f657522abd1ef5e85c6cb857d2",
-    "src/checkbox.rs": "9177ccb87752ebf7054b16b7ae426550214e69161036faaf95caf3067bafe96f",
-    "src/checkbox/root.rs": "38e47c008b387971e53f8f3895697d419fb2124d8177ab409a02738aedb82757",
-    "src/checkbox/group.rs": "97f114fb09910d482eb34e2e4707cea885d0643f45d0292090a1384ff3280e7a",
-    "src/checkbox/group/model.rs": "0b8060ab5bbac14a9a65afc19a5878fc573f74d1c1841ef54d88f077f72cdaec",
-    "src/checkbox/group/member.rs": "9c8628dd068e22e450712c40b132a4e227ecee35aa74bb6b0d6c96d25d4e7eb8",
+    "src/checkbox.rs": "4e0ee03979a1ddcba9f6ee03e0e85bbdf30290e4643ef7c7447815aa40303c53",
+    "src/checkbox/root.rs": "9ec7f296f1a5315b1e0189908de4fe6bd07527f644351f6df6f80297c2cd9d9a",
+    "src/checkbox/group.rs": "a554db73ae6b78de8649d33cad47c9494e6880914c50427082681582e81d7b13",
+    "src/checkbox/group/model.rs": "680bd1171cbc7413fa97aeb07fb92190bbe0d2a7e75a3c86a1893b96eef4dac3",
+    "src/checkbox/group/member.rs": "09cc8da37cc5704a98541c53cda4a22587440c4740643424ce8637431507d95b",
     "src/checkbox/group/selection.rs": "dc9501876f2497b8d3c2aae3e2f2bf56cc90203b4b545ac89b43d854256db74c",
-    "src/checkbox/group/tests.rs": "4a391eca15d1133463e6734011651e60225ec8081f580a207d80f39ba9a689b3",
-    "src/checkable/model.rs": "84e99a366c5c5647fd7dd8ddd42e6769ae9c7b9411116f8ebf87440476ac1942",
-    "src/checkable/model/tests.rs": "3f6d6796374f618d02573b86b4d0ee02dbaae455e0ad853064f95217cf827c6f",
+    "src/checkbox/group/tests.rs": "a1a4be44d88dd4ed5cb8e572c6898757345b08dbd785a14d9551795bd3b9a573",
+    "src/field/item.rs": "b283bc2f42656577177e3c6e129390b4ea22894d0d9ae41c00bffc5db713e02f",
+    "src/field.rs": "599549b9d7269474c12dc492d1eb08a13f0b5be16276b5bbf0c520a4953e0354",
+    "src/scoped.rs": "81eb1c9ebd4401f6f20dbeed497dfe82844b1b7b1c8c36c9bb0546ea784650c9",
+    "src/checkable/model.rs": "c1786b159ad732acef52b26f922118239c1ff2de4cb49b783935833acdf3db90",
+    "src/checkable/model/tests.rs": "39b00813b6fb357da577291fc81ec6d7aa6a3caf301b6fb2a2ce3e48b0f8a212",
     "src/checkbox/paint.rs": "d5d5272522a0d1bb2d03ad23b8c79b0b2226a36ece07d59315866a2e7d7aa3b3",
-    "examples/checkbox_group.rs": "1ef4a7eff097c2a9c2f5ecdf44d9c536290dbe50202dac94c73932b1e625544f",
-    "tools/compare_checkbox_group.py": "ff3f48df36a06aebf548f18a8a794f3d6ab16e83bd1b2d8c137267b764150bc4",
+    "examples/checkbox_group.rs": "0ea1523a114abae943e91e54836192fba6180581db4f2954f9b260505272283a",
+    "tools/compare_checkbox_group.py": "dfd07c721bb5f7de70f0aee9a0a1608042c9aae73f223d869bc2994523aa628c",
     "tools/compare_checkbox_paint.py": "2854247feb4f88e0b7f103af17920e6c29dabbdcb5088ced94b95bb25f5610ba",
     "tools/png_pixels.py": "810cfdd812c96ec4d3f162aadb62612057a6d80cc2c6e63953b66332c7edbc4f",
-    "tests/fixtures/checkbox-group.json": "eef8a839441d76e3433d5be6e4de254b55cb5e6ad0982aec017a039d473f4b16"
+    "tests/fixtures/checkbox-group.json": "3221174ca4f7a0623c8ecc2f4791b0922864213f25aba31e95b307e7b530d37b"
   },
-  "nativeExecutable": "3dc30ddbc005704ecd261eb12eab450c48c8acb3f7f24c1896663c3465d822ff",
+  "nativeExecutable": "e582e0f8fe02256bc1affdd3b9b3870e4320f13821686eacd99b799372dd9061",
   "scenes": [
     {
       "style": "nova",
@@ -1882,7 +1885,7 @@
           ]
         },
         {
-          "phase": "reset-native-inputs",
+          "phase": "click-disabled-item",
           "values": [
             [
               "alpha",
@@ -1901,7 +1904,387 @@
           "entries": [
             [
               "whole",
+              "alpha"
+            ],
+            [
+              "whole",
               "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": true,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": true,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "two",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": true,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "reset-native-inputs",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
             ],
             [
               "plain",
@@ -1917,12 +2300,12 @@
                 16,
                 16
               ],
-              "checked": "true",
+              "checked": "mixed",
               "disabled": false,
               "inputChecked": false,
-              "inputMixed": false,
+              "inputMixed": true,
               "inputDisabled": false,
-              "value": "parent"
+              "value": ""
             },
             {
               "id": "alpha",
@@ -1962,12 +2345,12 @@
                 16,
                 16
               ],
-              "checked": "true",
-              "disabled": true,
+              "checked": "false",
+              "disabled": false,
               "inputChecked": true,
               "inputMixed": false,
-              "inputDisabled": true,
-              "value": "gamma"
+              "inputDisabled": false,
+              "value": ""
             },
             {
               "id": "one",
@@ -3849,11 +4232,11 @@
           "entries": [
             [
               "whole",
-              "beta"
+              "alpha"
             ],
             [
-              "plain",
-              ""
+              "whole",
+              "beta"
             ]
           ],
           "events": [],
@@ -3869,7 +4252,7 @@
               "checked": "true",
               "disabled": false,
               "id": "parent",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "parent"
@@ -3884,7 +4267,7 @@
               "checked": "true",
               "disabled": false,
               "id": "alpha",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "alpha"
@@ -3929,6 +4312,387 @@
               "checked": "false",
               "disabled": false,
               "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "click-disabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "events": [],
+          "focused": "two",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "parent"
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "gamma"
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
+            ],
+            [
+              "plain",
+              ""
+            ]
+          ],
+          "events": [],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
               "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
@@ -3959,8 +4723,7 @@
           "values": [
             [
               "alpha",
-              "beta",
-              "gamma"
+              "beta"
             ],
             []
           ]
@@ -5814,7 +6577,7 @@
           ]
         },
         {
-          "phase": "reset-native-inputs",
+          "phase": "click-disabled-item",
           "values": [
             [
               "alpha",
@@ -5833,7 +6596,387 @@
           "entries": [
             [
               "whole",
+              "alpha"
+            ],
+            [
+              "whole",
               "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": true,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": true,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "two",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": true,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "reset-native-inputs",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
             ],
             [
               "plain",
@@ -5849,12 +6992,12 @@
                 16,
                 16
               ],
-              "checked": "true",
+              "checked": "mixed",
               "disabled": false,
               "inputChecked": false,
-              "inputMixed": false,
+              "inputMixed": true,
               "inputDisabled": false,
-              "value": "parent"
+              "value": ""
             },
             {
               "id": "alpha",
@@ -5894,12 +7037,12 @@
                 16,
                 16
               ],
-              "checked": "true",
-              "disabled": true,
+              "checked": "false",
+              "disabled": false,
               "inputChecked": true,
               "inputMixed": false,
-              "inputDisabled": true,
-              "value": "gamma"
+              "inputDisabled": false,
+              "value": ""
             },
             {
               "id": "one",
@@ -7781,11 +8924,11 @@
           "entries": [
             [
               "whole",
-              "beta"
+              "alpha"
             ],
             [
-              "plain",
-              ""
+              "whole",
+              "beta"
             ]
           ],
           "events": [],
@@ -7801,7 +8944,7 @@
               "checked": "true",
               "disabled": false,
               "id": "parent",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "parent"
@@ -7816,7 +8959,7 @@
               "checked": "true",
               "disabled": false,
               "id": "alpha",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "alpha"
@@ -7861,6 +9004,387 @@
               "checked": "false",
               "disabled": false,
               "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "click-disabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "events": [],
+          "focused": "two",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "parent"
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "gamma"
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
+            ],
+            [
+              "plain",
+              ""
+            ]
+          ],
+          "events": [],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
               "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
@@ -7891,8 +9415,7 @@
           "values": [
             [
               "alpha",
-              "beta",
-              "gamma"
+              "beta"
             ],
             []
           ]
@@ -9746,7 +11269,7 @@
           ]
         },
         {
-          "phase": "reset-native-inputs",
+          "phase": "click-disabled-item",
           "values": [
             [
               "alpha",
@@ -9765,7 +11288,387 @@
           "entries": [
             [
               "whole",
+              "alpha"
+            ],
+            [
+              "whole",
               "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": true,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": true,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "two",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": true,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "reset-native-inputs",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
             ],
             [
               "plain",
@@ -9781,12 +11684,12 @@
                 16,
                 16
               ],
-              "checked": "true",
+              "checked": "mixed",
               "disabled": false,
               "inputChecked": false,
-              "inputMixed": false,
+              "inputMixed": true,
               "inputDisabled": false,
-              "value": "parent"
+              "value": ""
             },
             {
               "id": "alpha",
@@ -9826,12 +11729,12 @@
                 16,
                 16
               ],
-              "checked": "true",
-              "disabled": true,
+              "checked": "false",
+              "disabled": false,
               "inputChecked": true,
               "inputMixed": false,
-              "inputDisabled": true,
-              "value": "gamma"
+              "inputDisabled": false,
+              "value": ""
             },
             {
               "id": "one",
@@ -11713,11 +13616,11 @@
           "entries": [
             [
               "whole",
-              "beta"
+              "alpha"
             ],
             [
-              "plain",
-              ""
+              "whole",
+              "beta"
             ]
           ],
           "events": [],
@@ -11733,7 +13636,7 @@
               "checked": "true",
               "disabled": false,
               "id": "parent",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "parent"
@@ -11748,7 +13651,7 @@
               "checked": "true",
               "disabled": false,
               "id": "alpha",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "alpha"
@@ -11793,6 +13696,387 @@
               "checked": "false",
               "disabled": false,
               "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "click-disabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "events": [],
+          "focused": "two",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "parent"
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "gamma"
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
+            ],
+            [
+              "plain",
+              ""
+            ]
+          ],
+          "events": [],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
               "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
@@ -11823,8 +14107,7 @@
           "values": [
             [
               "alpha",
-              "beta",
-              "gamma"
+              "beta"
             ],
             []
           ]
@@ -13678,7 +15961,7 @@
           ]
         },
         {
-          "phase": "reset-native-inputs",
+          "phase": "click-disabled-item",
           "values": [
             [
               "alpha",
@@ -13697,7 +15980,387 @@
           "entries": [
             [
               "whole",
+              "alpha"
+            ],
+            [
+              "whole",
               "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": true,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": true,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "two",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "parent"
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "gamma"
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "items": [
+            {
+              "id": "parent",
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": true,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "alpha",
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "alpha"
+            },
+            {
+              "id": "beta",
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "inputChecked": true,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": "beta"
+            },
+            {
+              "id": "gamma",
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "one",
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            },
+            {
+              "id": "two",
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "inputChecked": false,
+              "inputMixed": false,
+              "inputDisabled": false,
+              "value": ""
+            }
+          ]
+        },
+        {
+          "phase": "reset-native-inputs",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ],
+          "events": [],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "focused": "gamma",
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
             ],
             [
               "plain",
@@ -13713,12 +16376,12 @@
                 16,
                 16
               ],
-              "checked": "true",
+              "checked": "mixed",
               "disabled": false,
               "inputChecked": false,
-              "inputMixed": false,
+              "inputMixed": true,
               "inputDisabled": false,
-              "value": "parent"
+              "value": ""
             },
             {
               "id": "alpha",
@@ -13758,12 +16421,12 @@
                 16,
                 16
               ],
-              "checked": "true",
-              "disabled": true,
+              "checked": "false",
+              "disabled": false,
               "inputChecked": true,
               "inputMixed": false,
-              "inputDisabled": true,
-              "value": "gamma"
+              "inputDisabled": false,
+              "value": ""
             },
             {
               "id": "one",
@@ -15645,11 +18308,11 @@
           "entries": [
             [
               "whole",
-              "beta"
+              "alpha"
             ],
             [
-              "plain",
-              ""
+              "whole",
+              "beta"
             ]
           ],
           "events": [],
@@ -15665,7 +18328,7 @@
               "checked": "true",
               "disabled": false,
               "id": "parent",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "parent"
@@ -15680,7 +18343,7 @@
               "checked": "true",
               "disabled": false,
               "id": "alpha",
-              "inputChecked": false,
+              "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
               "value": "alpha"
@@ -15725,6 +18388,387 @@
               "checked": "false",
               "disabled": false,
               "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "click-disabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              "gamma"
+            ]
+          ],
+          "events": [],
+          "focused": "two",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "parent"
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "gamma"
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "enable-item",
+          "values": [
+            [
+              "alpha",
+              "beta",
+              "gamma"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "alpha"
+            ],
+            [
+              "whole",
+              "beta"
+            ]
+          ],
+          "events": [
+            [
+              "checked",
+              "gamma",
+              false
+            ],
+            [
+              "values",
+              "whole",
+              [
+                "alpha",
+                "beta"
+              ]
+            ]
+          ],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "two",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            }
+          ],
+          "links": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "phase": "clear-enabled-item",
+          "values": [
+            [
+              "alpha",
+              "beta"
+            ],
+            []
+          ]
+        },
+        {
+          "entries": [
+            [
+              "whole",
+              "beta"
+            ],
+            [
+              "whole",
+              ""
+            ],
+            [
+              "plain",
+              ""
+            ]
+          ],
+          "events": [],
+          "focused": "gamma",
+          "items": [
+            {
+              "bounds": [
+                24,
+                30,
+                16,
+                16
+              ],
+              "checked": "mixed",
+              "disabled": false,
+              "id": "parent",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": true,
+              "value": ""
+            },
+            {
+              "bounds": [
+                60,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "alpha",
+              "inputChecked": false,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "alpha"
+            },
+            {
+              "bounds": [
+                96,
+                30,
+                16,
+                16
+              ],
+              "checked": "true",
+              "disabled": false,
+              "id": "beta",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": "beta"
+            },
+            {
+              "bounds": [
+                132,
+                30,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "gamma",
+              "inputChecked": true,
+              "inputDisabled": false,
+              "inputMixed": false,
+              "value": ""
+            },
+            {
+              "bounds": [
+                24,
+                76,
+                16,
+                16
+              ],
+              "checked": "false",
+              "disabled": false,
+              "id": "one",
               "inputChecked": true,
               "inputDisabled": false,
               "inputMixed": false,
@@ -15755,8 +18799,7 @@
           "values": [
             [
               "alpha",
-              "beta",
-              "gamma"
+              "beta"
             ],
             []
           ]
@@ -15764,7 +18807,7 @@
       ]
     }
   ],
-  "statePairs": 60,
+  "statePairs": 72,
   "mismatches": [],
   "frameHashes": {
     "nova-light/browser-initial.png": "27cdce4fd71c7469e902f0e790274a91f8fae34d9cb351c6c4275517ada69959",
@@ -15775,6 +18818,8 @@
     "nova-light/native-clear-except-disabled.png": "f44502cd859e5a742062f21f290967147b54480c06e605517b78ddd2a244fa25",
     "nova-light/browser-disable-group.png": "5dd74e51ca788202afec7f1e3cf76f6b2d84cba69cdb3f6208b8af68dcff7864",
     "nova-light/native-disable-group.png": "7c4f06034b3e11b7279b2dcfa6aad5cc70954cb183a22af33fbd3962ffa3724d",
+    "nova-light/browser-enable-item.png": "08fa399e015b03d7b6d588a95d06549f9cbd37223bb1c0b6240866b1b544d2ab",
+    "nova-light/native-enable-item.png": "46cd11cc2f7da0721e6a81a0ee5ac31c9080ab5d656d7148aea9330c560fa75b",
     "nova-dark/browser-initial.png": "e781ba8fee3a06ae04a576eedf828eec6e47df8ef8c8a1aae8a5fc5715384f4e",
     "nova-dark/native-initial.png": "629b54511ed1c0c1fc41118e9e8c47326fe387dc4dc2b4d7cb68d34c5e9670a9",
     "nova-dark/browser-select-all.png": "bdc8a0d7ef7cb4509802cf20814695f3394f8f4fa87e961f0fbd1849ada9af75",
@@ -15783,6 +18828,8 @@
     "nova-dark/native-clear-except-disabled.png": "af4a0bf5a94c3fb7e89aeeabb45c01c6a393f5c44a58edcc500c5e8dd86b82e2",
     "nova-dark/browser-disable-group.png": "348319dcd62e983c5a13313dc9f7077e20f258030f5e1351a653400efad23665",
     "nova-dark/native-disable-group.png": "41d25e119946cfe31362fbc4719f709d5ab219619a793d6a8c9fab0924a7a01c",
+    "nova-dark/browser-enable-item.png": "422062638bbd651fcf466573b9918c089c54fa8ed9f3175bd21e88525d9c6786",
+    "nova-dark/native-enable-item.png": "62cd8ad0d50a07094a06b65f3a4acf1eec7d2ffcbfe02cb9bf26e8987ccd1c48",
     "vega-light/browser-initial.png": "f762bb834dc5bd2efd08161bc03bd8b7b7c03bebc63f1c0dcee25383be9ce925",
     "vega-light/native-initial.png": "11b6cebb955af602398661911cc8131fb04b343ea28d46892972c10a6ad046c1",
     "vega-light/browser-select-all.png": "25a64531a486c2be805dd52201dc3343dc528d70c7eb3bbe3562a6e5d5169d84",
@@ -15791,6 +18838,8 @@
     "vega-light/native-clear-except-disabled.png": "70962004029292d03f77b44baa433b6017dde7214cb80bd993931ccd1b5cc22e",
     "vega-light/browser-disable-group.png": "71d678b375a2e6f684fab113e41e15f9631e84918d8b8f892264111ff8097634",
     "vega-light/native-disable-group.png": "58dcfe4f8134a277b85c45861ee8d402377751d7059f7a1e1f68a2cb7a004ef4",
+    "vega-light/browser-enable-item.png": "f66a10594fbd9bedd5fbea0dbcb7a60edf13bed060091116e9baab74385aeff7",
+    "vega-light/native-enable-item.png": "443796e7d53963688a10b265a791a4a595691c217dedc6ee647cf2bf1200b083",
     "vega-dark/browser-initial.png": "e781ba8fee3a06ae04a576eedf828eec6e47df8ef8c8a1aae8a5fc5715384f4e",
     "vega-dark/native-initial.png": "629b54511ed1c0c1fc41118e9e8c47326fe387dc4dc2b4d7cb68d34c5e9670a9",
     "vega-dark/browser-select-all.png": "e3cc9c47c3c07e211f1e81a7d961da35380ccb1715e3f1f68f3653a28201626f",
@@ -15798,9 +18847,11 @@
     "vega-dark/browser-clear-except-disabled.png": "4523c87646c5541d14a1a4ca5189b8e569e2dc770b829bf67858cda0ed74d9bc",
     "vega-dark/native-clear-except-disabled.png": "af4a0bf5a94c3fb7e89aeeabb45c01c6a393f5c44a58edcc500c5e8dd86b82e2",
     "vega-dark/browser-disable-group.png": "5f6f14920bbd64d0ae49f7a298561565a0c567e26fbac43a61414d10740fecb9",
-    "vega-dark/native-disable-group.png": "41d25e119946cfe31362fbc4719f709d5ab219619a793d6a8c9fab0924a7a01c"
+    "vega-dark/native-disable-group.png": "41d25e119946cfe31362fbc4719f709d5ab219619a793d6a8c9fab0924a7a01c",
+    "vega-dark/browser-enable-item.png": "762c8feae2d85740f0454b1583440810e03a63c6559072fca7d90d104160ab4c",
+    "vega-dark/native-enable-item.png": "62cd8ad0d50a07094a06b65f3a4acf1eec7d2ffcbfe02cb9bf26e8987ccd1c48"
   },
-  "samplePairs": 352,
+  "samplePairs": 440,
   "maxSolidDelta": 0,
   "fullCrops": [
     {
@@ -15972,6 +19023,48 @@
       "pixelsAboveTwo": 0
     },
     {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "parent",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "alpha",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "beta",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "gamma",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "one",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "nova-light",
+      "phase": "enable-item",
+      "item": "two",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
       "profile": "nova-dark",
       "phase": "initial",
       "item": "parent",
@@ -16135,6 +19228,48 @@
     {
       "profile": "nova-dark",
       "phase": "disable-group",
+      "item": "two",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
+      "item": "parent",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
+      "item": "alpha",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
+      "item": "beta",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
+      "item": "gamma",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
+      "item": "one",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "nova-dark",
+      "phase": "enable-item",
       "item": "two",
       "maxDelta": 3,
       "pixelsAboveTwo": 8
@@ -16308,6 +19443,48 @@
       "pixelsAboveTwo": 0
     },
     {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "parent",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "alpha",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "beta",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "gamma",
+      "maxDelta": 42,
+      "pixelsAboveTwo": 48
+    },
+    {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "one",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
+      "profile": "vega-light",
+      "phase": "enable-item",
+      "item": "two",
+      "maxDelta": 1,
+      "pixelsAboveTwo": 0
+    },
+    {
       "profile": "vega-dark",
       "phase": "initial",
       "item": "parent",
@@ -16471,6 +19648,48 @@
     {
       "profile": "vega-dark",
       "phase": "disable-group",
+      "item": "two",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
+      "item": "parent",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
+      "item": "alpha",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
+      "item": "beta",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
+      "item": "gamma",
+      "maxDelta": 37,
+      "pixelsAboveTwo": 46
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
+      "item": "one",
+      "maxDelta": 3,
+      "pixelsAboveTwo": 8
+    },
+    {
+      "profile": "vega-dark",
+      "phase": "enable-item",
       "item": "two",
       "maxDelta": 3,
       "pixelsAboveTwo": 8

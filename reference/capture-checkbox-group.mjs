@@ -16,7 +16,7 @@ const stepFile = "tests/fixtures/checkbox-group.json"
 const steps = JSON.parse(await fs.readFile(path.join(repo, stepFile), "utf8"))
 const run = promisify(execFile)
 const ids = ["parent", "alpha", "beta", "gamma", "one", "two"]
-const captures = ["initial", "select-all", "clear-except-disabled", "disable-group"]
+const captures = ["initial", "select-all", "clear-except-disabled", "disable-group", "enable-item"]
 const port = 4424
 
 async function hash(file) {
@@ -73,6 +73,11 @@ async function capture(page, style, mode, directory) {
   assert.deepEqual(at("cancel-group").values[0], ["gamma"])
   assert.deepEqual(at("controlled-proposal").values[1], ["one"])
   assert.deepEqual(at("controlled-accept").values[1], ["one", "two"])
+  assert.ok(at("click-disabled-item").items.find(item => item.id === "gamma").inputDisabled)
+  assert.deepEqual(at("click-disabled-item").events, [])
+  assert.ok(!at("enable-item").items.find(item => item.id === "gamma").inputDisabled)
+  assert.ok(at("enable-item").entries.some(([, value]) => value === "gamma"))
+  assert.ok(!at("clear-enabled-item").values[0].includes("gamma"))
   assert.deepEqual(at("initial").links, ["alpha", "beta", "gamma"])
   assert.ok(states.every(state => state.entries.every(([key]) => key !== "master")))
   return states
@@ -99,7 +104,7 @@ try {
   const nativeExecutable = exe && await hash(exe)
   const nativeSources = exe ? await hashes(["Cargo.lock", "src/checkbox.rs", "src/checkbox/root.rs",
     "src/checkbox/group.rs", "src/checkbox/group/model.rs", "src/checkbox/group/member.rs", "src/checkbox/group/selection.rs", "src/checkbox/group/tests.rs",
-    "src/checkable/model.rs", "src/checkable/model/tests.rs", "src/checkbox/paint.rs", "examples/checkbox_group.rs", "tools/compare_checkbox_group.py", "tools/compare_checkbox_paint.py", "tools/png_pixels.py", stepFile]) : {}
+    "src/field/item.rs", "src/field.rs", "src/scoped.rs", "src/checkable/model.rs", "src/checkable/model/tests.rs", "src/checkbox/paint.rs", "examples/checkbox_group.rs", "tools/compare_checkbox_group.py", "tools/compare_checkbox_paint.py", "tools/png_pixels.py", stepFile]) : {}
   const scenes = [], mismatches = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
     const directory = path.join(output, style + "-" + mode)

@@ -1,6 +1,7 @@
 //! Native, independently composable parts from the pinned Base Field source.
 mod container;
 mod error;
+mod item;
 mod label;
 mod separator;
 mod text;
@@ -8,6 +9,8 @@ use crate::{checkable::CheckableState, text_field::TextFieldState};
 pub use container::{Field, FieldContent, FieldGroup, FieldSet};
 pub use error::{FieldError, FieldErrorState};
 use gfx_ui::{Color, var::StateCell};
+pub use item::FieldItem;
+pub(crate) use item::ItemDisabled;
 pub use label::{FieldLabel, FieldLabelProps, LabelPlacement};
 pub use separator::FieldSeparator;
 pub use text::{DescriptionPosition, FieldDescription, FieldLegend, FieldTitle, LegendVariant};

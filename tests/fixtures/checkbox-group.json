@@ -78,6 +78,18 @@
     "click": "two"
   },
   {
+    "phase": "click-disabled-item",
+    "click": "gamma"
+  },
+  {
+    "phase": "enable-item",
+    "patch": { "itemDisabled": false }
+  },
+  {
+    "phase": "clear-enabled-item",
+    "click": "gamma"
+  },
+  {
     "phase": "reset-native-inputs",
     "reset": true
   }

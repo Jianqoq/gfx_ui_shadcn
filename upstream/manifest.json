@@ -1311,6 +1311,7 @@
       ],
       "native_module": "src/checkbox.rs",
       "semantic_tests": [
+        "src/field/item.rs",
         "checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live",
         "unavailable_roots_never_toggle_and_cancel_or_error_restores_native_checkedness",
         "tests/checkable_label_names.rs",
@@ -1981,6 +1982,7 @@
       ],
       "native_module": "src/field.rs",
       "semantic_tests": [
+        "src/field/item.rs",
         "tests/field.rs",
         "tests/field_layout.rs",
         "src/field/error.rs",

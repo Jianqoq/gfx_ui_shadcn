@@ -5,6 +5,7 @@ use crate::{
     form::{self, ButtonType, FormButton},
     interaction::ButtonAvailability,
     label::LabelLink,
+    scoped,
     theme::Theme,
 };
 use gfx_ui::{
@@ -32,12 +33,15 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         self.data = Some(Provider::new(ctx, root)?);
         self.model = Some(checkable::Model::new(ctx, root)?);
         self.field_opacity = Some(FieldOpacity::new(ctx, root));
+        self.field_item = Some(scoped::Reading::new(ctx, root)?);
         self.inherited_color = Some(ctx.text_color_reader(root.id(), TextColorScope::Ancestors)?);
         self.bindings.attach(ctx, self.id())
     }
 
     pub(super) fn prepare(&mut self, ctx: &mut BuildContext) -> Result<()> {
         self.model.as_ref().unwrap().prepare(ctx)?;
+        // Resolve the item's native input disability before sampling the Field's descendants.
+        self.field_item.as_ref().unwrap().prepare(ctx)?;
         self.field_opacity.as_ref().unwrap().prepare(ctx)?;
         self.inherited_color.as_ref().unwrap().prepare(ctx)?;
         if self.native_disabled.get_val() {
@@ -95,7 +99,19 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             button.validate(ctx)?;
         }
         let group = member.map(|member| member.resolve(ctx)).transpose()?;
+        let item = self.field_item.as_ref().unwrap().read_source(ctx)?;
         self.bindings.clear();
+        let mut state = state.clone();
+        let disabled = state.disabled.clone();
+        // Base Field.Item contributes to the effective prop, including the state used
+        // by CheckboxGroup when deciding which children a parent activation may change.
+        state.disabled = self
+            .bindings
+            .cell([disabled.dependency(), item.dependency()], move || {
+                disabled.get_val() || item.get_val().0
+            })
+            .as_state()
+            .clone();
         let mixed = props.checkbox.indeterminate.cloned().unwrap_or_default();
         let parent = group.as_ref().is_some_and(|(_, parent)| *parent);
         let (state, display_checked, mixed, events) = if let Some((group, parent)) = &group {
@@ -104,7 +120,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 *parent,
                 &self.bindings,
                 (self.root.id(), model.context()),
-                state,
+                &state,
                 &mixed,
                 events,
             );
@@ -115,7 +131,8 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 projected.events,
             )
         } else {
-            (state.clone(), state.checked.clone(), mixed, events)
+            let checked = state.checked.clone();
+            (state, checked, mixed, events)
         };
         let name = match &group {
             Some((group, parent)) => FormName::Group {
@@ -370,6 +387,59 @@ pub(super) fn selected_by_data(data: &Attributes) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn moving_into_disabled_field_item_updates_visual_field_in_the_same_prepare() {
+        use crate::{
+            checkbox::Checkbox,
+            field::{Field, FieldItem},
+        };
+        use gfx_ui::{macros::component, testing::with_build_context};
+
+        #[component(hierarchy:field {checkbox item})]
+        struct Scene {
+            #[child]
+            field: Field,
+            #[child]
+            checkbox: Checkbox,
+            #[child]
+            item: FieldItem,
+        }
+        with_build_context(|ctx| {
+            let mut scene = Scene::build(ctx).unwrap();
+            let theme = Theme::default();
+            let style = crate::field::FieldState::default();
+            style.disabled.set(true);
+            scene.field.configure(&theme, &style, Default::default());
+            scene.item.configure(ctx, &StateCell::new(true)).unwrap();
+            let checkbox = scene.checkbox.as_mut();
+            checkbox
+                .configure(
+                    ctx,
+                    &theme,
+                    &CheckableState::new(true),
+                    Default::default(),
+                    Default::default(),
+                )
+                .unwrap();
+            checkbox.before_compute_layout(ctx, true).unwrap();
+            assert!(!checkbox.context().snapshot().unwrap().disabled);
+            assert_eq!(
+                checkbox.field_opacity.as_ref().unwrap().opacity().get_val(),
+                1.0
+            );
+
+            ctx.tree
+                .set_children(scene.item.id(), &[checkbox.id()])
+                .unwrap();
+            checkbox.before_compute_layout(ctx, true).unwrap();
+            assert!(checkbox.context().snapshot().unwrap().disabled);
+            assert_eq!(
+                checkbox.field_opacity.as_ref().unwrap().opacity().get_val(),
+                0.5
+            );
+        });
+    }
 
     #[test]
     fn data_checked_and_legacy_state_are_independent_selection_selectors() {

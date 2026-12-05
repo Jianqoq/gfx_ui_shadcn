@@ -5,6 +5,7 @@ use gfx_ui_shadcn::{
         Checkbox, CheckboxGroup, CheckboxGroupEvents, CheckboxGroupMember, CheckboxGroupState,
         CheckboxProps, CheckboxRenderProps,
     },
+    field::FieldItem,
     form::{FieldProps, Form, FormContext},
     gfx_ui::{
         Command,
@@ -26,11 +27,12 @@ use serde_json::{Value, json};
 use std::{cell::RefCell, path::PathBuf, rc::Rc, time::Duration};
 
 const IDS: [&str; 6] = ["parent", "alpha", "beta", "gamma", "one", "two"];
-const CAPTURES: [&str; 4] = [
+const CAPTURES: [&str; 5] = [
     "initial",
     "select-all",
     "clear-except-disabled",
     "disable-group",
+    "enable-item",
 ];
 const STEPS: &str = include_str!("../tests/fixtures/checkbox-group.json");
 
@@ -46,9 +48,18 @@ struct Scene {
     plain: CheckboxGroup,
 }
 
+#[component(hierarchy:item {checkbox})]
+struct ScopedCheckbox {
+    #[child]
+    item: FieldItem,
+    #[child]
+    checkbox: Checkbox,
+}
+
 #[derive(Clone, Default)]
 struct Gates {
     disabled: StateCell<bool>,
+    item_disabled: StateCell<bool>,
     cancel_item: StateCell<bool>,
     cancel_group: StateCell<bool>,
     accept_plain: StateCell<bool>,
@@ -59,6 +70,7 @@ impl Gates {
         batch(|| {
             for (key, gate) in [
                 ("disabled", &self.disabled),
+                ("itemDisabled", &self.item_disabled),
                 ("cancelItem", &self.cancel_item),
                 ("cancelGroup", &self.cancel_group),
                 ("acceptPlain", &self.accept_plain),
@@ -125,11 +137,19 @@ fn attach_members(
             (form.clone(), theme.clone(), gates.clone(), report.clone());
         group
             .handle()
-            .push_with::<Checkbox, _>(move |checkbox, ctx| {
+            .push_with::<ScopedCheckbox, _>(move |definition, ctx| {
+                let disabled = if id == "gamma" {
+                    gates.item_disabled.clone()
+                } else {
+                    StateCell::default()
+                };
+                definition.item.configure(ctx, &disabled)?;
+                at(definition.item.as_mut(), index as f32 * 36.0, 0.0);
+                definition.item.width(px(16.0)).height(px(16.0));
+                let checkbox = &mut definition.checkbox;
                 let state = CheckableState::default();
                 state.value.set(id.to_owned());
                 state.unchecked_value.set(Some(format!("unchecked-{id}")));
-                state.disabled.set(id == "gamma");
                 let parent = id == "parent";
                 let checked_events = report.events.clone();
                 checkbox.configure_grouped(
@@ -160,7 +180,7 @@ fn attach_members(
                     }),
                 )?;
                 checkbox.automation_id(id);
-                at(checkbox.as_mut(), index as f32 * 36.0, 0.0);
+                at(checkbox.as_mut(), 0.0, 0.0);
                 form.bind(
                     ctx,
                     checkbox.as_ref(),
@@ -205,6 +225,7 @@ impl WidgetInit for Scene {
             .configure(ctx, Default::default(), Default::default())?;
         let form = self.form.context();
         let gates = Gates::default();
+        gates.item_disabled.set(true);
         let report = Report::default();
 
         let mut whole = CheckboxGroupState::new(keys(&["beta", "gamma"]));

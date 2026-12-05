@@ -7,8 +7,10 @@ use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState, HitArea},
     data::{Attributes, FieldOpacity, Provider},
+    field::ItemDisabled,
     form::ButtonFormProps,
     interaction::Control,
+    scoped,
     theme::Theme,
 };
 use gfx_ui::{
@@ -65,6 +67,8 @@ pub struct CheckboxRender<W: Widget + StyleExt + 'static = DynChildren> {
     hit_target: HitArea,
     #[default(None)]
     field_opacity: Option<FieldOpacity>,
+    #[default(None)]
+    field_item: Option<scoped::Reading<ItemDisabled>>,
     #[default(None)]
     inherited_color: Option<TextColorReading>,
     #[default(None)]

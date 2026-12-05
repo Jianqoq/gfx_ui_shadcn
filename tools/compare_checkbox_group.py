@@ -49,7 +49,7 @@ def compare(directory):
                 ]
                 crops.append(dict(profile=profile, phase=phase, item=item["id"],
                                   maxDelta=max(distances), pixelsAboveTwo=sum(d > 2 for d in distances)))
-    assert len(frames) == 32 and len(crops) == 96
+    assert len(frames) == 40 and len(crops) == 120
     mismatches = [sample for sample in solid if sample["delta"] > 2]
     report.update(frameHashes=frames, samplePairs=len(solid),
                   maxSolidDelta=max(sample["delta"] for sample in solid),

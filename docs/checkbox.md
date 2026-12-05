@@ -189,10 +189,10 @@ roots use the same group, form and paint path as the built-in root.
 - For Base Field validation, use [group field validation](#checkbox-group-field-validation).
 
 The [Chromium and DX12 comparison](screenshots/checkbox-group/summary.json)
-matches 60 states across Nova and Vega in light and dark mode. It compares
+matches 72 states across Nova and Vega in light and dark mode. It compares
 bounds, accessible checkedness and disabled state, focus, control relations,
 leaf/group callback order, controlled and uncontrolled values, and actual form
-entries and input state. The 352 solid paint points are equal. The 96 full
+entries and input state. The 440 solid paint points are equal. The 120 full
 24 × 24 crops retain a maximum channel difference of 45 at raster edges.
 
 ```powershell
@@ -200,6 +200,33 @@ cargo build --release --locked --features dx12 --example checkbox_group
 node reference/capture-checkbox-group.mjs artifacts/checkbox-group target/release/examples/checkbox_group.exe
 python tools/compare_checkbox_group.py artifacts/checkbox-group
 ```
+
+## Checkbox availability in Base Field.Item
+
+The pinned Checkbox reads a local disabled flag from the nearest Base
+Field.Item. Previously it only used its own disabled prop and CheckboxGroup
+state. Native controls now resolve Field.Item through the existing logical
+context registry. The same flag reaches activation, accessibility, the
+retained native input and the member record used by select-all. Disabled
+items keep their checked value but contribute no successful Form entries.
+Changing an item's flag updates existing controls. An inner Field.Item
+supplies its own local flag, while group disablement still applies to
+every group member. shadcn's visual Field supplies styling and CSS relationships.
+
+The CheckboxGroup comparison exercises an initially disabled Field.Item,
+its effect on a parent toggle, a rejected click and re-enablement. A
+release regression also exercises standalone inputs under nested items,
+switching the bound state and moving a control across item boundaries.
+A moved native input updates the Field opacity in the same preparation pass.
+The comparison tests item changes before native reset. A subsequent React
+rerender of the entire form reapplies the control props. In the native API,
+an item state update affects its own checkboxes, and root reconfiguration
+reapplies the authored value.
+
+`FieldItem::configure(ctx, &disabled)` binds the local flag.
+`FieldItem::handle()` accepts dynamic native children.
+Standalone Base Field validation and automatic item label/description
+association still require separate fidelity checks.
 
 ## Checkbox group Field validation
 
