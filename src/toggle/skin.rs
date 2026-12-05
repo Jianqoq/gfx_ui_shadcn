@@ -1,5 +1,6 @@
 use super::{
     Toggle, ToggleIconPosition, ToggleProps, ToggleState,
+    geometry::GeometryMotion,
     style::{self, ToggleSize, ToggleVariant, ToggleVisualState},
 };
 use crate::{
@@ -11,7 +12,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::SvgDocument,
     layout::StyleExt,
-    lib::taffy::Dimension,
+    lib::taffy::{Dimension, LengthPercentage},
     prelude::*,
     props::BorderWidths,
     semantics::SemanticRole,
@@ -120,6 +121,29 @@ impl Toggle {
             .align_items(align_center())
             .justify_content(justify_center())
             .flex_shrink(if self.group.is_some() { 0.0 } else { 1.0 });
+        let layout_motion = GeometryMotion::new(
+            &self.bindings,
+            self.id(),
+            theme,
+            &self.layout_mounted,
+            grouped,
+        );
+        let border_target = self
+            .bindings
+            .cell([variant.dependency(), group.dependency()], {
+                let variant = variant.clone();
+                let group = group.clone();
+                move || {
+                    group
+                        .get_val()
+                        .borders(if variant.get_val() == ToggleVariant::Outline {
+                            1.0
+                        } else {
+                            0.0
+                        })
+                }
+            });
+        let border_widths = layout_motion.borders(ctx, border_target.as_state());
         self.surface
             .layout_direction(&flow)
             .height(pct(100.0))
@@ -130,23 +154,7 @@ impl Toggle {
             .align_items(align_center())
             .justify_content(justify_center())
             .gap(px(4.0))
-            .border_widths(
-                &self
-                    .bindings
-                    .cell([variant.dependency(), group.dependency()], {
-                        let variant = variant.clone();
-                        let group = group.clone();
-                        move || {
-                            group.get_val().borders(
-                                if variant.get_val() == ToggleVariant::Outline {
-                                    1.0
-                                } else {
-                                    0.0
-                                },
-                            )
-                        }
-                    }),
-            );
+            .border_widths(&border_widths);
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
         let metric_size = size.clone();
@@ -162,7 +170,11 @@ impl Toggle {
         );
         self.content_style.as_mut().unwrap().metrics = Some(metrics.as_state().clone());
         let foreground = self.foreground.clone();
-        let content_metrics = metrics.clone();
+        let m = metrics.clone();
+        let font_target = self
+            .bindings
+            .cell([m.dependency()], move || m.get_val().font);
+        let content_font = layout_motion.length(ctx, font_target.as_state());
         // The component recipe supplies text defaults through the render root. Nested authored
         // declarations can override individual fields without reconfiguring the Toggle.
         ctx.provide_default_text_style(
@@ -171,7 +183,7 @@ impl Toggle {
                 [
                     inherited.dependency(),
                     foreground.dependency(),
-                    content_metrics.dependency(),
+                    content_font.dependency(),
                     flow.dependency(),
                 ],
                 {
@@ -181,7 +193,7 @@ impl Toggle {
                             flow.get_val(),
                         )),
                         family: inherited.get_ref().family.or(Some(FONT_FAMILY)),
-                        font_size: Some(content_metrics.get_val().font),
+                        font_size: Some(content_font.get_val()),
                         line_height: Some(20.0.into()),
                         weight: Some(TextWeight::MEDIUM),
                         wrap: Some(TextWrap::None),
@@ -192,14 +204,17 @@ impl Toggle {
             ),
         )?;
         let m = metrics.clone();
-        let height = self.bindings.cell([m.dependency()], move || {
-            Dimension::length(m.get_val().height)
-        });
+        let height_target = self
+            .bindings
+            .cell([m.dependency()], move || m.get_val().height);
+        let height = layout_motion.length(ctx, height_target.as_state());
         self.root
-            .height(&height)
-            .min_width(&self.bindings.cell([metrics.dependency()], {
-                let m = metrics.clone();
-                move || gfx_ui::lib::taffy::LengthPercentageAuto::length(m.get_val().height)
+            .height(&self.bindings.cell([height.dependency()], {
+                let height = height.clone();
+                move || Dimension::length(height.get_val())
+            }))
+            .min_width(&self.bindings.cell([height.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentageAuto::length(height.get_val())
             }))
             .width(&self.bindings.cell([group.dependency()], {
                 let group = group.clone();
@@ -237,6 +252,7 @@ impl Toggle {
                 )
             },
         );
+        let radius = layout_motion.corners(ctx, radius.as_state());
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
         // The authored pl/pr markers are physical sides even when flex-inline order reverses.
@@ -270,7 +286,7 @@ impl Toggle {
                                 authored.end
                             };
                     let joined = grouped && config.get_val().spacing == 0.0;
-                    gfx_ui::lib::taffy::LengthPercentage::length(if joined {
+                    if joined {
                         if marker { 6.0 } else { 8.0 }
                     } else if marker {
                         if size.get_val() == ToggleSize::Sm {
@@ -280,9 +296,13 @@ impl Toggle {
                         }
                     } else {
                         10.0
-                    })
+                    }
                 },
             );
+            let length = layout_motion.length(ctx, padding.as_state());
+            let padding = self.bindings.cell([length.dependency()], move || {
+                LengthPercentage::length(length.get_val())
+            });
             if leading {
                 self.surface.pad_left(&padding);
             } else {

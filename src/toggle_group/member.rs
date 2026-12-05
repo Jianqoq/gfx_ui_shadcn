@@ -183,7 +183,11 @@ impl Member {
         ctx: &mut BuildContext,
         state: &ToggleState,
     ) -> gfx_ui::errors::Result<ToggleState> {
-        self.0.element.set(Some(toggle.id()));
+        if self.0.element.replace(Some(toggle.id())).is_none() {
+            // The candidate joins the committed order after it is configured. Seed its
+            // own recipe and model inputs before creating the paint transition targets.
+            self.with_model(|model| model.initialize_member(self));
+        }
         *self.0.disabled.borrow_mut() = state.disabled.clone();
         let previous = self.0.toolbar.borrow().clone();
         let toolbar = if let Some(previous) = previous {

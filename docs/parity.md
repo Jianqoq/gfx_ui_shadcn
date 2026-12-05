@@ -955,6 +955,14 @@ and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group
 and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-vega-dark-vertical.png).
 
 Joined ToggleGroup items share the [Toggle focus-shadow transition](#toggle-focus-shadow-motion).
+The [live-layout browser fixture](../tests/fixtures/toggle-group-layout-browser.json) verifies
+that both items start in their committed visual state, then changes React group props while
+retaining them. Nova follows the captured geometry at the start,
+37.5 ms, 75 ms, completion and a shortened reversal. Vega applies the changed geometry immediately.
+The native regression compares actual item and group bounds, gap, per-side padding and borders,
+corner radii, label font size, icon dimensions and retained pressed state. The DX12 scene exercises
+the same reconfiguration with the selected item focused.
+
 ToggleGroup remains in_progress pending wider custom-child cases, other cross-state transition
 cases, and broader RTL/raster fidelity. The Toolbar composition supplies the root, group and button
 parts used by ToggleGroup. Other Base Toolbar parts and third-party render integrations

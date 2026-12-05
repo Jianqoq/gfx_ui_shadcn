@@ -70,6 +70,26 @@ impl Model {
             ..MemberConfig::default()
         });
     }
+    fn member_config(&self, state: &ToggleGroupState) -> MemberConfig {
+        MemberConfig {
+            orientation: state.orientation.get_val(),
+            ..self.0.config.get()
+        }
+    }
+    pub(super) fn initialize_member(&self, member: &Member) {
+        let state = self.0.state.borrow().clone();
+        let selected = state
+            .value
+            .get_ref()
+            .iter()
+            .any(|value| value == member.value());
+        member.publish(
+            self.member_config(&state),
+            selected,
+            state.disabled.get_val(),
+            false,
+        );
+    }
     pub(super) fn foreground(&self) -> &StateCell<Option<DynChildId>> {
         &self.0.foreground
     }
@@ -138,8 +158,7 @@ impl Model {
         let items = self.items();
         let disabled = state.disabled.get_val();
         let highlighted = self.0.highlighted.get();
-        let mut config = self.0.config.get();
-        config.orientation = state.orientation.get_val();
+        let config = self.member_config(&state);
         let count = items.len();
         let foreground = self.0.foreground.get_val();
         if !items

@@ -1,5 +1,6 @@
 //! Native two-state button, translated from the pinned Base Toggle.
 mod content;
+mod geometry;
 #[cfg(test)]
 mod motion_tests;
 mod paint;
@@ -41,7 +42,7 @@ pub struct ToggleProps<'a> {
     /// propagation or owns independent focus/activation.
     pub custom: bool,
 }
-#[component(hierarchy:root {surface {leading label trailing content}},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {leading label trailing content}},initialize:initialize,prepare:prepare,after_prepare:prepare_layout_motion)]
 pub struct Toggle {
     #[child]
     pub root: Rect,
@@ -64,6 +65,8 @@ pub struct Toggle {
     control: Control,
     #[default(StateCell::default())]
     foreground: StateCell<Color>,
+    #[default(StateCell::default())]
+    layout_mounted: StateCell<bool>,
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
     #[default(None)]
@@ -90,6 +93,12 @@ impl Toggle {
         self.layout_direction.as_ref().unwrap().prepare(ctx)?;
         let owner = self.root.id();
         self.content_style.as_mut().unwrap().prepare(ctx, owner)
+    }
+    fn prepare_layout_motion(&mut self, _: &BuildContext) -> gfx_ui::errors::Result<()> {
+        // Group order and cap targets settle during first attachment. The initial box
+        // is styled using the committed group geometry before it can start transitions.
+        self.layout_mounted.set_if_changed(true);
+        Ok(())
     }
     /// Stable foreground for caller-authored native SVG/text children.
     pub fn foreground(&self) -> StateCell<Color> {

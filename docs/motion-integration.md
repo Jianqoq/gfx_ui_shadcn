@@ -63,6 +63,18 @@ playhead. Border-box knockout shadows paint directly on the retained surface and
 in the same opacity group as the fill, border and text. Focus motion publishes paint changes
 without updating Taffy geometry. See [the Chromium comparison](parity.md#toggle-focus-shadow-motion).
 
+Live Nova ToggleGroup configuration also assigns Motion tracks to each affected item layout
+property. Heights and minimum widths share the same size target, while physical paddings,
+border edges, corners and inherited font size can retarget independently. Motion samples
+update the Taffy inputs, so sibling placement follows the boxes through the transition.
+The group gap and SVG dimensions use the new recipe immediately. Vega applies geometry
+immediately and continues to animate its authored paint properties. The first layout takes the committed member
+geometry directly, before live transitions become eligible. New members read the group's current variant,
+selection and availability before binding paint, so the initial border and selected fill
+start with their resolved values. Positive lengths in a one-pixel
+CSS border's transition produce a one-logical-pixel used border width, verified at Chromium
+device scale factors 1, 1.25, 2 and 3.
+
 This fixes the driver dependency at its source; old animation interfaces and polynomial
 aliases are not retained. Regression/semantic tests exercise real native binding output,
 CSS reversal duration, completion scheduling, owner removal, repeated cycles, instant

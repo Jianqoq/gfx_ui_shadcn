@@ -60,3 +60,7 @@ TooltipContent has been implemented. See docs/tooltip.md for honest acceptance s
 in four Nova/Vega Light/Dark scenes. Run the native `toggle_bidi` example with the same
 `SHADCN_VEGA` and `SHADCN_DARK` switches to compare live DX12 geometry and capture window images.
 The native integration test also compares visual cluster order and left/right edges.
+
+Run `node reference/capture-toggle-group-layout.mjs` to capture live ToggleGroup spacing and
+size changes across Nova/Vega, light/dark and both orientations. Native geometry and reversal
+are exercised by the `toggle_group_layout` integration test and its DX12 example.

@@ -122,6 +122,7 @@ fn group_value_controls_real_pressed_buttons_and_overrides_child_size_without_re
 fn replacing_group_sources_retires_old_values_and_availability_and_keeps_member_identity() {
     with_build_context(|ctx| {
         let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
         let mut group = ToggleGroup::build(ctx).unwrap();
         let old = ToggleGroupState::default();
         group
