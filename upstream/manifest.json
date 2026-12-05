@@ -780,6 +780,7 @@
         "tests/button_style_geometry.rs",
         "tests/button_content.rs",
         "examples/button_content.rs",
+        "examples/button_form.rs",
         "tests/document_selection.rs",
         "examples/badge_selection_commands.rs",
         "examples/card_form.rs"

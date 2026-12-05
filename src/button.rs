@@ -3,6 +3,7 @@ mod appearance;
 mod content;
 mod shadow;
 mod skin;
+pub use crate::form::{ButtonFormProps, ButtonType};
 pub use crate::style::{ControlColors, Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
@@ -41,6 +42,7 @@ pub struct ButtonProps<'a> {
     pub trailing_icon: Option<&'a str>,
     pub accessible_name: Option<&'a str>,
     pub has_popup: bool,
+    pub form: ButtonFormProps<'a>,
     /// A custom nonnative root exposes aria-disabled and does not inherit HTML FieldSet disability.
     pub native_button: bool,
     /// Keep a disabled button eligible for Tab and programmatic focus.
@@ -62,6 +64,7 @@ impl Default for ButtonProps<'_> {
             trailing_icon: None,
             accessible_name: None,
             has_popup: false,
+            form: ButtonFormProps::default(),
             native_button: true,
             focusable_when_disabled: false,
         }

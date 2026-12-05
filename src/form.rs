@@ -8,7 +8,37 @@ use gfx_ui::{
     macros::component,
     scene::event_ctx::EventCtx,
 };
-pub(crate) use model::ControlOwner;
+pub(crate) use model::{ControlOwner, button::FormButton};
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ButtonType {
+    #[default]
+    Button,
+    Submit,
+    Reset,
+}
+
+/// Native form behavior for Button and ButtonContent.
+#[derive(Clone, Copy, Default)]
+pub struct ButtonFormProps<'a> {
+    pub button_type: ButtonType,
+    /// Explicit form association. By default, the closest source Form owns the button.
+    pub owner: Option<&'a FormContext>,
+    pub name: Option<&'a str>,
+    pub value: &'a str,
+    /// Skip constraints for this submitter.
+    pub no_validate: bool,
+}
+
+impl ButtonFormProps<'_> {
+    pub(crate) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        if let Some(owner) = self.owner {
+            owner.model()?.validate(ctx)?;
+        }
+        Ok(())
+    }
+}
+
 use std::rc::Rc;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct FormData {
@@ -94,8 +124,13 @@ pub struct FormProps {
 #[derive(Default)]
 pub struct FormEvent {
     canceled: bool,
+    submitter: Option<ElementId>,
 }
 impl FormEvent {
+    pub fn submitter(&self) -> Option<ElementId> {
+        self.submitter
+    }
+
     pub fn cancel(&mut self) {
         self.canceled = true;
     }
@@ -157,15 +192,27 @@ impl FormContext {
     }
 
     fn submit_in(&self, ctx: &BuildContext) -> anyhow::Result<(bool, Option<ElementId>)> {
+        self.submit_with(ctx, None)
+    }
+
+    fn submit_with(
+        &self,
+        ctx: &BuildContext,
+        submitter: Option<&model::button::Submitter>,
+    ) -> anyhow::Result<(bool, Option<ElementId>)> {
         let model = self.model()?;
-        let (data, invalid) = model.collect(ctx)?;
+        let (data, invalid) = model.collect_with(ctx, submitter)?;
         let configuration = model.configuration();
         if !configuration.0.no_validate
+            && !submitter.is_some_and(|button| button.no_validate)
             && let Some(target) = invalid
         {
             return Ok((false, target));
         }
-        let mut details = FormEvent::default();
+        let mut details = FormEvent {
+            submitter: submitter.map(|button| button.id),
+            ..Default::default()
+        };
         if let Some(handler) = configuration.1.on_submit {
             handler(&data, &mut details)?;
         }
@@ -231,6 +278,9 @@ pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> 
         match action {
             model::Implicit::Activate(id) => {
                 event.request_activation(id);
+            }
+            model::Implicit::ActivateSubmitter(id) => {
+                event.request_associated_activation(id);
             }
             model::Implicit::Submit => {
                 owner.submit(event)?;

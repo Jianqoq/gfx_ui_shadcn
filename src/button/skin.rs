@@ -6,6 +6,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     button_group::{ButtonGroupItem, ring_radius},
+    form::FormButton,
     interaction::{ButtonAvailability, Control},
     motion,
     style::{Interaction, Style, button_colors},
@@ -158,6 +159,12 @@ impl Skin {
         };
         let color_style = appearance.clone();
         let link = matches!(action, Action::Link { .. });
+        let form =
+            (!link && props.native_button && props.form.button_type != super::ButtonType::Button)
+                .then_some(props.form);
+        if let Some(form) = form {
+            form.validate(ctx)?;
+        }
         let actual_focus = StateCell::new(ctx.scene.is_focused(root.id()));
         let map_colors =
             move |tokens: Tokens, variant, state: Interaction, focused, expanded, invalid| {
@@ -576,6 +583,10 @@ impl Skin {
             }
             Ok(())
         });
+        if let Some(form) = form {
+            let button = FormButton::new(ctx, root.id(), form, disabled);
+            ctx.set_activation_default(root.id(), move |event| button.activate(event))?;
+        }
         availability.install(root, &self.bindings);
         if let Some(group) = group {
             group.watch_focus(&self.bindings, &self.control.state, |state| {

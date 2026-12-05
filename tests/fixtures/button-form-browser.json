@@ -1,0 +1,320 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "reference/button-form.html": "c0d7aba08a108ac8e860acc983482838ac69bad27eb4c70886965d01a5f881b2",
+    "reference/button-form.tsx": "18ee08d84e43a959fac9097915bc32b94b4f3c2b7216f3d37a657690ade25441",
+    "reference/capture-button-form.mjs": "3baf73a7f1fa41678d6a3bc4c1b6c1770754f8a1ba3eda5a85bf0fbcb978f0dd",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533"
+  },
+  "phases": {
+    "ordinary": {
+      "history": [],
+      "cancels": 0,
+      "before": "alpha"
+    },
+    "blocked": {
+      "history": [],
+      "cancels": 0,
+      "before": "alpha"
+    },
+    "canceled": {
+      "history": [],
+      "cancels": 1,
+      "before": "alpha"
+    },
+    "implicit": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": "alpha"
+    },
+    "explicit": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": "alpha"
+    },
+    "invalid": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": "",
+      "focused": true
+    },
+    "external": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "external",
+          "data": [
+            [
+              "before",
+              ""
+            ],
+            [
+              "after",
+              "omega"
+            ],
+            [
+              "action",
+              "outside"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": ""
+    },
+    "reset": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "external",
+          "data": [
+            [
+              "before",
+              ""
+            ],
+            [
+              "after",
+              "omega"
+            ],
+            [
+              "action",
+              "outside"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": "alpha"
+    },
+    "hidden": {
+      "history": [
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        },
+        {
+          "submitter": "external",
+          "data": [
+            [
+              "before",
+              ""
+            ],
+            [
+              "after",
+              "omega"
+            ],
+            [
+              "action",
+              "outside"
+            ]
+          ]
+        },
+        {
+          "submitter": "submit",
+          "data": [
+            [
+              "before",
+              "alpha"
+            ],
+            [
+              "action",
+              "open"
+            ],
+            [
+              "after",
+              "omega"
+            ]
+          ]
+        }
+      ],
+      "cancels": 1,
+      "before": "alpha"
+    }
+  }
+}

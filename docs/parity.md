@@ -394,7 +394,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
-| button | in_progress | src/button.rs | 15 | 53 |
+| button | in_progress | src/button.rs | 16 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 37 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |

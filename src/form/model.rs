@@ -1,4 +1,5 @@
 //! One live binding per physical native control, including explicit external form owners.
+pub(super) mod button;
 mod implicit;
 use super::*;
 use gfx_ui::layout::LayoutTreeScope;
@@ -12,6 +13,7 @@ struct Registry {
     controls: RefCell<HashMap<ElementId, Weak<Entry>>>,
     forms: RefCell<HashMap<ElementId, Weak<Model>>>,
     implicit_inputs: RefCell<HashMap<ElementId, Weak<implicit::Input>>>,
+    buttons: RefCell<HashMap<ElementId, Weak<button::FormButton>>>,
 }
 
 impl Registry {
@@ -69,6 +71,7 @@ impl Drop for Lease {
 }
 pub(super) enum Implicit {
     Activate(ElementId),
+    ActivateSubmitter(ElementId),
     Submit,
     None,
 }
@@ -173,22 +176,34 @@ impl Model {
         self.changed();
         Ok(())
     }
+    fn visit_order<B>(
+        &self,
+        ctx: &BuildContext,
+        mut visit: impl FnMut(ElementId) -> std::ops::ControlFlow<B>,
+    ) -> anyhow::Result<Option<B>> {
+        let root = ctx.tree.node(self.owner)?.ancestors().last().unwrap().id();
+        let mut stack = vec![root];
+        while let Some(id) = stack.pop() {
+            if let std::ops::ControlFlow::Break(value) = visit(id) {
+                return Ok(Some(value));
+            }
+            stack.extend(ctx.tree.children(id)?.into_iter().rev());
+        }
+        Ok(None)
+    }
+
     fn ordered(&self, ctx: &BuildContext) -> anyhow::Result<Vec<Rc<Entry>>> {
         self.validate(ctx)?;
         let key = (ctx.tree.structure_generation(), self.revision.get());
         if self.prepared.get() != Some(key) {
-            let root = ctx.tree.node(self.owner)?.ancestors().last().unwrap().id();
             let fields = self.fields.borrow();
-            let mut stack = vec![root];
             let mut order = Vec::new();
-            while let Some(id) = stack.pop() {
-                if let Some(entry) = fields.get(&id)
-                    && entry.alive.get()
-                {
+            self.visit_order(ctx, |id| {
+                if let Some(entry) = fields.get(&id).filter(|entry| entry.alive.get()) {
                     order.push(Rc::downgrade(entry));
                 }
-                stack.extend(ctx.tree.children(id)?.into_iter().rev());
-            }
+                std::ops::ControlFlow::<()>::Continue(())
+            })?;
             drop(fields);
             self.order.replace(order);
             self.prepared.set(Some(key));
@@ -205,12 +220,41 @@ impl Model {
         &self,
         ctx: &BuildContext,
     ) -> anyhow::Result<(FormData, Option<Option<ElementId>>)> {
+        self.collect_with(ctx, None)
+    }
+
+    pub(super) fn collect_with(
+        &self,
+        ctx: &BuildContext,
+        submitter: Option<&button::Submitter>,
+    ) -> anyhow::Result<(FormData, Option<Option<ElementId>>)> {
+        let extra =
+            submitter.and_then(|button| button.entry.as_ref().map(|entry| (button.id, entry)));
         for _ in 0..64 {
             let order = self.ordered(ctx)?;
             let revision = self.revision.get();
             let mut entries = Vec::new();
             let mut invalid = None;
-            for field in order {
+            let mut extra_index = None;
+            let mut preceding_fields = 0;
+            if let Some((id, _)) = extra {
+                self.visit_order(ctx, |node| {
+                    if node == id {
+                        return std::ops::ControlFlow::Break(());
+                    }
+                    if order
+                        .get(preceding_fields)
+                        .is_some_and(|field| field.id == node)
+                    {
+                        preceding_fields += 1;
+                    }
+                    std::ops::ControlFlow::Continue(())
+                })?;
+            }
+            for (index, field) in order.into_iter().enumerate() {
+                if extra.is_some() && index == preceding_fields {
+                    extra_index = Some(entries.len());
+                }
                 if !field.alive.get() {
                     continue;
                 }
@@ -231,6 +275,9 @@ impl Model {
                 entries.extend(snapshot.entries);
             }
             if revision == self.revision.get() {
+                if let Some((_, entry)) = extra {
+                    entries.insert(extra_index.unwrap_or(entries.len()), entry.clone());
+                }
                 return Ok((FormData { entries }, invalid));
             }
         }
@@ -243,6 +290,9 @@ impl Model {
         {
             // A disabled default button suppresses implicit submission; do not fall through.
             return Ok(Implicit::Activate(id));
+        }
+        if let Some(id) = button::first_submitter(self, ctx)? {
+            return Ok(Implicit::ActivateSubmitter(id));
         }
         Ok(if self.implicit_blockers(ctx)? > 1 {
             Implicit::None

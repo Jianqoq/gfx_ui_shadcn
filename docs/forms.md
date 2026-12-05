@@ -39,13 +39,23 @@ has no focus target. no_validate bypasses submission validation; check_validity 
 actual constraints. FormEvents::on_submit receives an ordered FormData and a cancellable FormEvent.
 This native API reports acceptance; application navigation/network actions are host-owned.
 
-The default_submitter is an explicit native element ID. Its Button handler calls owner.submit(event).
-Single-line Input Enter activates that existing button, preserving its own disabled/activation
-rules; a disabled default button must not fall through to a direct submit. With no default button,
-more than one blocking text input suppresses implicit submission. A Select's shared text input
-also counts, including multiple mode; radio and textarea do not. A standalone Input keeps its
-existing on_submit behavior. Explicit FormContext::submit is equivalent to requestSubmit without
-a supplied submitter and can still run when the default button is disabled.
+Button and ButtonContent expose native form behavior through `ButtonFormProps`.
+`ButtonType::Button` is the default. Choose `Submit` or `Reset` to install a form
+default action on the native root. It uses the closest source Form unless an explicit `owner`
+is supplied. `FormProps::default_submitter` still supports an application-managed activator.
+
+Implicit Enter selects the first associated native submitter in source order, including a
+hidden submitter. A disabled first candidate suppresses submission. The default action follows activation callbacks and a
+callback can cancel it with `event.prevent_default()`. A submitter's nonempty name and value
+appear at its own position in the submitted data. `FormEvent::submitter()` identifies the initiating
+widget, and `no_validate` lets that submitter bypass constraints. Reset uses the existing
+cancelable Form reset path. [Base UI Button](https://base-ui.com/react/components/button#usage-guidelines)
+[HTML implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission)
+
+Without a default button, more than one blocking text input suppresses implicit submission.
+Select's shared text input counts, including multiple mode. A standalone Input retains its
+on_submit behavior. Explicit FormContext::submit submits without a supplied submitter and can
+run when the form's default button is disabled.
 
 FormContext::reset dispatches the reset handler before changing controls. Cancellation preserves
 all values. Input/textarea restore their current TextFieldState::default_value, with ordinary
