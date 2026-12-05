@@ -1,4 +1,4 @@
-use super::{CheckboxRender, CheckboxRenderProps};
+use super::{CheckboxGroupMember, CheckboxRender, CheckboxRenderProps, group::Projection};
 use crate::{
     checkable::{self, CheckableEvents, CheckableState},
     data::{Attributes, FieldOpacity, Provider, SourceElement},
@@ -58,9 +58,35 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         props: CheckboxRenderProps<'_>,
         events: CheckableEvents,
     ) -> Result<()> {
+        self.configure_root(ctx, theme, state, props, events, None)
+    }
+
+    pub fn configure_grouped(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CheckableState,
+        props: CheckboxRenderProps<'_>,
+        member: CheckboxGroupMember<'_>,
+        events: CheckableEvents,
+    ) -> Result<()> {
+        self.configure_root(ctx, theme, state, props, events, Some(member))
+    }
+
+    fn configure_root(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CheckableState,
+        props: CheckboxRenderProps<'_>,
+        events: CheckableEvents,
+        member: Option<CheckboxGroupMember<'_>>,
+    ) -> Result<()> {
         let data = self.data.as_ref().unwrap();
         let model = self.model.as_ref().unwrap();
         data.validate(ctx)?;
+        model.validate(ctx)?;
+        ctx.validate_owner(self.root.id())?;
         let anchor = props.link.is_some();
         let native_button = props.native_button && !anchor;
         let button =
@@ -68,9 +94,34 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         if let Some(button) = button {
             button.validate(ctx)?;
         }
-        let mixed = props.checkbox.indeterminate.cloned().unwrap_or_default();
-        model.configure(ctx, state, mixed.clone(), events)?;
+        let group = member.map(|member| member.resolve(ctx)).transpose()?;
         self.bindings.clear();
+        let mixed = props.checkbox.indeterminate.cloned().unwrap_or_default();
+        let parent = group.as_ref().is_some_and(|(_, parent)| *parent);
+        let (state, display_checked, mixed, events) = if let Some((group, parent)) = &group {
+            let projected = Projection::new(
+                group,
+                *parent,
+                &self.bindings,
+                self.root.id(),
+                state,
+                &mixed,
+                events,
+            );
+            (
+                projected.state,
+                projected.checked,
+                projected.mixed,
+                projected.events,
+            )
+        } else {
+            (state.clone(), state.checked.clone(), mixed, events)
+        };
+        model.configure_with_form_name(ctx, &state, mixed.clone(), events, !parent)?;
+        let state = CheckableState {
+            checked: display_checked,
+            ..state
+        };
         let availability = ButtonAvailability::new(
             &self.bindings,
             model.fieldset(),
@@ -83,7 +134,12 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
 
         let root = self.root.as_mut();
         let owner = root.id();
-        checkable::install_semantics(root, state, props.checkbox.accessible_name);
+        checkable::install_semantics(root, &state, props.checkbox.accessible_name);
+        if let Some((group, true)) = &group {
+            root.semantic_controls(group.controls());
+            let semantics = root.semantics_handle();
+            self.bindings.on_retire(move || semantics.clear_controls());
+        }
         root.semantic_role(SemanticRole::Checkbox)
             .semantic_indeterminate(&mixed)
             .width(px(16.0))
@@ -191,11 +247,11 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         } else {
             SourceElement::Other
         }));
-        let selected = self.bind_attributes(ctx, props, state, &mixed)?;
+        let selected = self.bind_attributes(ctx, props, &state, &mixed, parent)?;
         self.configure_paint(
             ctx,
             theme,
-            state,
+            &state,
             props.checkbox.field_label_focus.cloned(),
             mixed,
             selected,
@@ -208,6 +264,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         props: CheckboxRenderProps<'_>,
         state: &CheckableState,
         mixed: &StateCell<bool>,
+        parent: bool,
     ) -> Result<StateCell<bool>> {
         let authored = props.attributes.cloned().unwrap_or_default();
         let state = state.clone();
@@ -233,6 +290,9 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 let mut data = Attributes::default()
                     .with("slot", "checkbox")
                     .with(selection, "");
+                if parent {
+                    data = data.with("parent", "");
+                }
                 for (name, value) in [
                     ("disabled", &state.disabled),
                     ("readonly", &state.read_only),

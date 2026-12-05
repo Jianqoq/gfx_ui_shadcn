@@ -160,3 +160,45 @@ cargo build --release --locked --features dx12 --example checkbox_paint
 node reference/capture-checkbox-paint.mjs artifacts/checkbox-paint target/release/examples/checkbox_paint.exe
 python tools/compare_checkbox_paint.py artifacts/checkbox-paint
 ```
+
+## Checkbox groups
+
+The pinned shadcn wrapper forwards the Base Checkbox props. Its group
+composition previously had no native owner, so member callbacks could only
+toggle standalone checkboxes. Mount a `CheckboxGroup`, configure it with
+`CheckboxGroupState`, and pass its `context()` to descendant
+`CheckboxRender::configure_grouped` calls. Use `CheckboxGroupMember::Item`
+with each member's explicit `CheckableState::value`, or
+`CheckboxGroupMember::Parent` for the select-all control. The group root is a
+native `DynChildren` with a Group role and caller-owned layout. Authored Checkbox
+roots use the same group, form and paint path as the built-in root.
+
+- `CheckboxGroupState::new` owns its selection. `controlled` reads a caller's
+  `State<Vec<String>>` and proposes changes through `CheckboxGroupEvents`.
+  A leaf callback runs first. A veto at either level prevents the group edit.
+- `all_values` enables selection across the ordered set. The parent cycles
+  through all available items, none of the available items, and the last partial
+  child selection. It preserves checked disabled children. The parent control
+  publishes relations to its mounted descendant controls in the declared
+  order. Membership and layout changes invalidate those relations.
+- Bind each child to the existing `FormContext` with its field name. Successful
+  entries keep the form's document order. Disabled inputs are excluded, grouped
+  checkboxes suppress their standalone unchecked entry, and the parent cannot
+  submit an entry. Reset updates native hidden-input checkedness independently
+  from published group selection. The selected keys keep caller-defined order.
+- Use the surrounding native Form for aggregate validation policy. This change
+  covers the Checkbox group's native select-all and per-input form behavior.
+  Base UI's separate aggregate Field validation lifecycle still needs parity work.
+
+The [Chromium and DX12 comparison](screenshots/checkbox-group/summary.json)
+matches 60 states across Nova and Vega in light and dark mode. It compares
+bounds, accessible checkedness and disabled state, focus, control relations,
+leaf/group callback order, controlled and uncontrolled values, and actual form
+entries and input state. The 352 solid paint points are equal. The 96 full
+24 × 24 crops retain a maximum channel difference of 45 at raster edges.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_group
+node reference/capture-checkbox-group.mjs artifacts/checkbox-group target/release/examples/checkbox_group.exe
+python tools/compare_checkbox_group.py artifacts/checkbox-group
+```

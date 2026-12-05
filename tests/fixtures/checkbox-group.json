@@ -1,0 +1,84 @@
+[
+  {
+    "phase": "initial"
+  },
+  {
+    "phase": "select-all",
+    "click": "parent"
+  },
+  {
+    "phase": "clear-except-disabled",
+    "click": "parent"
+  },
+  {
+    "phase": "restore-partial",
+    "click": "parent"
+  },
+  {
+    "phase": "child-clears-beta",
+    "click": "beta"
+  },
+  {
+    "phase": "cancel-checkbox",
+    "patch": {
+      "cancelItem": true
+    },
+    "click": "alpha"
+  },
+  {
+    "phase": "cancel-group",
+    "patch": {
+      "cancelItem": false,
+      "cancelGroup": true
+    },
+    "click": "alpha"
+  },
+  {
+    "phase": "child-adds-alpha",
+    "patch": {
+      "cancelGroup": false
+    },
+    "click": "alpha"
+  },
+  {
+    "phase": "disable-group",
+    "patch": {
+      "disabled": true
+    },
+    "click": "parent"
+  },
+  {
+    "phase": "enable-group-select-all",
+    "patch": {
+      "disabled": false
+    },
+    "click": "parent"
+  },
+  {
+    "phase": "controlled-proposal",
+    "click": "two"
+  },
+  {
+    "phase": "controlled-accept",
+    "patch": {
+      "acceptPlain": true
+    },
+    "click": "two"
+  },
+  {
+    "phase": "controlled-external",
+    "patch": {
+      "plainValue": [
+        "two"
+      ]
+    }
+  },
+  {
+    "phase": "controlled-remove",
+    "click": "two"
+  },
+  {
+    "phase": "reset-native-inputs",
+    "reset": true
+  }
+]

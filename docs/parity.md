@@ -115,6 +115,8 @@ The [authored-root comparison](checkbox.md#authored-roots) adds native button, a
 custom-root keyboard, focus and associated-form contracts.
 The [selector paint comparison](checkbox.md#resolved-selection-paint) covers authored data,
 invalid border precedence and inherited ink with direct crop and stroke coverage measurements.
+The [Checkbox group comparison](checkbox.md#checkbox-groups) covers select-all and mixed
+restoration, disabled children, callback vetoes, controlled values, focus and native form reset.
 Native font metrics and the remaining component/transition cases still require comparison.
 These observations are recorded differences, not silently accepted completion claims.
 
@@ -439,7 +441,7 @@ component to verified parity.
 | card | in_progress | src/card.rs | 38 | 290 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 18 | 38 |
+| checkbox | in_progress | src/checkbox.rs | 21 | 39 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 19 | 72 |

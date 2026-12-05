@@ -296,3 +296,22 @@ fn early_public_observers_read_current_native_state_without_erasing_reset_only_s
         assert!(model.form_snapshot(None).unwrap().checked);
     });
 }
+
+#[test]
+fn checkbox_group_parent_is_unnamed_but_still_a_native_constraint() {
+    with_build_context(|ctx| {
+        let state = CheckableState::default();
+        state.required.set(true);
+        state.unchecked_value.set(Some("off".into()));
+        let (root, model) = configured(ctx, &state);
+        model
+            .configure_with_form_name(ctx, &state, StateCell::default(), Default::default(), false)
+            .unwrap();
+        let initial = model.form_snapshot(Some("master")).unwrap();
+        assert!(initial.will_validate && initial.value_missing && initial.entries.is_empty());
+        model.request(|_| Ok(ChangeDecision::Accept)).unwrap();
+        let checked = model.form_snapshot(Some("master")).unwrap();
+        assert!(checked.valid && checked.entries.is_empty());
+        ctx.validate_owner(root.id()).unwrap();
+    });
+}

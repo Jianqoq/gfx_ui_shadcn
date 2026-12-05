@@ -1,4 +1,5 @@
 //! The pinned Base Checkbox on its built-in or caller-owned native root.
+mod group;
 mod paint;
 mod root;
 
@@ -20,6 +21,10 @@ use gfx_ui::{
 };
 
 pub use crate::authored_link::AuthoredLink as CheckboxRenderLink;
+pub use group::{
+    CheckboxGroup, CheckboxGroupContext, CheckboxGroupEvents, CheckboxGroupHandler,
+    CheckboxGroupMember, CheckboxGroupState,
+};
 
 #[derive(Clone, Copy, Default)]
 pub struct CheckboxProps<'a> {

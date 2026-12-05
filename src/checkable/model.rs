@@ -40,6 +40,7 @@ struct Configuration {
     state: CheckableState,
     mixed: StateCell<bool>,
     events: CheckableEvents,
+    include_name: bool,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct Stamp {
@@ -189,6 +190,17 @@ impl Model {
         mixed: StateCell<bool>,
         events: CheckableEvents,
     ) -> anyhow::Result<()> {
+        self.configure_with_form_name(ctx, state, mixed, events, true)
+    }
+
+    pub(crate) fn configure_with_form_name(
+        &self,
+        ctx: &BuildContext,
+        state: &CheckableState,
+        mixed: StateCell<bool>,
+        events: CheckableEvents,
+        include_name: bool,
+    ) -> anyhow::Result<()> {
         self.validate(ctx)?;
         ctx.validate_owner(self.0.owner)?;
         self.0.bindings.clear();
@@ -199,6 +211,7 @@ impl Model {
             state: state.clone(),
             mixed: mixed.clone(),
             events,
+            include_name,
         }));
         self.reconcile();
         self.0
@@ -282,7 +295,7 @@ impl Model {
         let required = c.state.required.get_val();
         let missing = required && !checked;
         let mut entries = Vec::new();
-        if let Some(name) = name.filter(|n| !n.is_empty() && !input_disabled) {
+        if let Some(name) = name.filter(|n| c.include_name && !n.is_empty() && !input_disabled) {
             // The separate unchecked hidden input follows rendered ROOT checkedness. A native
             // reset may therefore temporarily leave both entries, or neither, just like HTML.
             if !c.state.checked.get_val()

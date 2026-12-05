@@ -1328,7 +1328,10 @@
         "examples/checkbox_render_root.rs",
         "src/checkbox/root.rs",
         "src/checkbox/paint.rs",
-        "examples/checkbox_paint.rs"
+        "examples/checkbox_paint.rs",
+        "src/checkbox/group/tests.rs",
+        "src/checkable/model/tests.rs",
+        "examples/checkbox_group.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -1368,7 +1371,8 @@
         "docs/screenshots/checkbox-field-opacity/summary.json",
         "docs/screenshots/checkbox-motion/summary.json",
         "docs/screenshots/checkbox-render-root/summary.json",
-        "docs/screenshots/checkbox-paint/summary.json"
+        "docs/screenshots/checkbox-paint/summary.json",
+        "docs/screenshots/checkbox-group/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
