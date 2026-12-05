@@ -1,14 +1,15 @@
 //! Checkbox/switch root state is distinct from their native hidden input state.
 mod form;
+mod hit_area;
 mod model;
 mod skin;
-use crate::{bindings::Bindings, interaction::Control};
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::Widget,
     interaction::component_event::Activated,
     scene::event_ctx::EventCtx,
     var::{State, StateCell},
 };
+pub(crate) use hit_area::HitArea;
 pub(crate) use model::Model;
 pub use model::{CheckableContext, CheckableFormSnapshot, CheckableSnapshot};
 pub(crate) use skin::colors;
@@ -84,21 +85,6 @@ impl CheckableEvents {
         }
     }
 }
-pub(crate) fn install<W: Widget>(
-    widget: &mut W,
-    ctx: &mut BuildContext,
-    bindings: &Bindings,
-    control: &Control,
-    state: &CheckableState,
-    name: &str,
-    context: CheckableContext,
-) {
-    // These are nonnative span roots. FieldSet affects their hidden inputs, not root activation.
-    control.install(widget, ctx, bindings, &state.disabled);
-    install_semantics(widget, state, name);
-    widget.on_activated(ctx, move |event| context.activate(event));
-}
-
 pub(crate) fn install_semantics(widget: &mut impl Widget, state: &CheckableState, name: &str) {
     // The source allows Label-derived names. Clear an omitted/replaced aria-label rather
     // than rejecting normal composition or leaving an old explicit name on the native root.

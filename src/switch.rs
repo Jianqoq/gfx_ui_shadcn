@@ -1,7 +1,7 @@
 //! Official Base Switch with both sizes and native keyboard/accessibility activation.
 use crate::{
     bindings::Bindings,
-    checkable::{self, CheckableEvents, CheckableState},
+    checkable::{self, CheckableEvents, CheckableState, HitArea},
     data::{Attributes, Provider},
     form::{ButtonFormProps, ButtonType, FormButton},
     interaction::{ButtonAvailability, Control},
@@ -10,7 +10,6 @@ use crate::{
         LayoutDirection, LayoutDirectionReading, use_layout_direction, use_rtl_variant,
     },
     motion,
-    native_alias::native_alias,
     style::{ControlColors, Interaction, Style},
     theme::{Mode, Theme, Tokens, alpha},
 };
@@ -24,11 +23,10 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetEventBindings},
     elements::{DynChildren, Rect},
     errors::Result,
-    hit_test::result::{BoxHitTestResult, HitTestEntry},
     input::CursorIcon,
-    interaction::{ActivationKeys, PointerEvents, spatial_index::ClipRegion},
+    interaction::{ActivationKeys, PointerEvents},
     layout::StyleExt,
-    macros::{WidgetTrace, component},
+    macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
     semantics::{AssociatedLabelPolicy, SemanticRole},
@@ -100,50 +98,6 @@ pub struct SwitchRender<W: Widget + StyleExt + 'static = DynChildren> {
     #[default(None)]
     rtl_variant: Option<LayoutDirectionReading>,
 }
-// The CSS pseudo-element uses a half-open border box. Rect's shape hit includes its
-// trailing edge, so first apply the renderer's transform-aware layout-box test.
-#[derive(WidgetTrace)]
-struct HitArea {
-    #[widget_trace]
-    inner: Box<Rect>,
-}
-native_alias!([] HitArea => Rect, build:HitArea::build_area, before:HitArea::prepare_area, hit:HitArea::hit_area);
-impl HitArea {
-    fn build_area(ctx: &mut BuildContext) -> Result<Box<Self>> {
-        Ok(Box::new(Self {
-            inner: Rect::build(ctx)?,
-        }))
-    }
-
-    fn prepare_area(&mut self, ctx: &mut BuildContext, visible: bool) -> Result<bool> {
-        self.inner.before_compute_layout(ctx, visible)
-    }
-
-    fn hit_area(
-        &self,
-        hits: &mut BoxHitTestResult,
-        point: (f32, f32),
-        clip: Option<&ClipRegion>,
-    ) -> Result<bool> {
-        if !self.inner.can_target_pointer_at(hits, point)
-            || clip.is_some_and(|clip| !clip.region.contains_point(point.0, point.1))
-            || !self.inner.box_hit_test(point)?
-        {
-            return Ok(false);
-        }
-        let base = self.inner.get_base();
-        hits.add_for_input(
-            HitTestEntry {
-                target: self.inner.id(),
-                position: point,
-                cursor: base.get_cursor(),
-            },
-            base.is_enabled(),
-        );
-        Ok(true)
-    }
-}
-
 fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> ControlColors {
     let dark = t.mode == Mode::Dark;
     ControlColors {
@@ -203,15 +157,6 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
         self.surface
             .paint_layer(-1)
             .set_pointer_events(PointerEvents::None);
-        // The artwork occupies the border box. The authored ::after starts at the inside
-        // of that one-pixel border and extends 12/8px without enlarging the semantic root.
-        self.hit_target
-            .exclude_from_semantics()
-            .position(absolute())
-            .inset_left(px(-11.0))
-            .inset_right(px(-11.0))
-            .inset_top(px(-7.0))
-            .inset_bottom(px(-7.0));
         self.root.interaction_handle().set_hover_when_disabled(true);
         self.control
             .observe_descendant_pointer(ctx, self.root.as_ref())?;

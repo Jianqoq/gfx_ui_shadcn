@@ -1317,7 +1317,9 @@
         "examples/card_form.rs",
         "checkbox_and_switch_accept_default_props_without_an_invented_explicit_name_requirement",
         "external_labels_name_both_checkable_controls_without_an_explicit_name",
-        "removing_checkable_names_clears_retired_declarations_and_keeps_label_relations"
+        "removing_checkable_names_clears_retired_declarations_and_keeps_label_relations",
+        "tests/checkbox_surface.rs",
+        "examples/checkbox_surface.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -1352,7 +1354,8 @@
         "docs/screenshots/native-card-form-vega-dark-small.png",
         "docs/screenshots/browser-card-form-vega-dark-small.png",
         "docs/screenshots/native-card-form-vega-dark-theme.png",
-        "docs/screenshots/browser-card-form-vega-dark-theme.png"
+        "docs/screenshots/browser-card-form-vega-dark-theme.png",
+        "docs/screenshots/checkbox-surface/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

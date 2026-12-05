@@ -1,0 +1,22 @@
+[
+  { "name": "initial" },
+  { "name": "left-edge", "point": [45, 40] },
+  { "name": "left-outside", "point": [44, 40] },
+  { "name": "right-edge", "point": [82, 40] },
+  { "name": "right-outside", "point": [83, 40] },
+  { "name": "top-edge", "point": [64, 25] },
+  { "name": "top-outside", "point": [64, 24] },
+  { "name": "bottom-edge", "point": [64, 54] },
+  { "name": "bottom-outside", "point": [64, 55] },
+  { "name": "corner", "point": [45, 25] },
+  { "name": "disabled", "point": [109, 40] },
+  { "name": "tab-past-disabled", "key": "Tab" },
+  { "name": "focus-disabled", "focus": "disabled" },
+  { "name": "space-disabled", "key": "Space" },
+  { "name": "read-only", "point": [173, 40] },
+  { "name": "clipped-inside", "point": [99, 100] },
+  { "name": "clipped-outside", "point": [101, 100] },
+  { "name": "focus", "point": [64, 40] },
+  { "name": "space", "key": "Space" },
+  { "name": "enter", "key": "Enter" }
+]

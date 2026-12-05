@@ -59,7 +59,9 @@ fn checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live() {
         assert_eq!(node.indeterminate, Some(false));
         assert_eq!(node.invalid, Some(false));
         assert!(node.disabled);
-        assert!(!node.focusable && !node.invokable);
+        // The aria-disabled span can receive programmatic focus without being a Tab stop.
+        assert!(node.focusable);
+        assert!(!node.invokable);
     });
 }
 

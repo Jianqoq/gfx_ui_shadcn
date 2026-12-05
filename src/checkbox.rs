@@ -1,8 +1,8 @@
 //! Official Base Checkbox, including independently controlled mixed and checked states.
 use crate::{
     bindings::Bindings,
-    checkable::{self, CheckableEvents, CheckableState},
-    interaction::Control,
+    checkable::{self, CheckableEvents, CheckableState, HitArea},
+    interaction::{ButtonAvailability, Control},
     style::{ControlColors, Interaction},
     theme::{Theme, Tokens},
 };
@@ -10,6 +10,7 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{Rect, Svg},
+    interaction::{ActivationKeys, PointerEvents},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -27,7 +28,7 @@ pub struct CheckboxProps<'a> {
     /// The containing FieldLabel's native focus-visible state suppresses the inner ring.
     pub field_label_focus: Option<&'a StateCell<bool>>,
 }
-#[component(hierarchy:root {surface {indicator} ring},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {indicator} ring hit_target},initialize:initialize,prepare:prepare)]
 pub struct Checkbox {
     #[child]
     pub root: Rect,
@@ -40,6 +41,8 @@ pub struct Checkbox {
     #[child]
     #[overlay]
     ring: Rect,
+    #[child]
+    hit_target: HitArea,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]
@@ -66,8 +69,12 @@ fn colors(
 
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.ring
-            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        self.surface.set_pointer_events(PointerEvents::None);
+        self.ring.set_pointer_events(PointerEvents::None);
+        // The child owns hit geometry. The original root still owns focus and one activation.
+        self.root
+            .interaction_handle()
+            .set_descendant_click_activation(true);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
@@ -95,20 +102,29 @@ impl Checkbox {
             .configure(ctx, state, mixed.clone(), events)?;
         self.drop_events(ctx)?;
         self.bindings.clear();
-        let context = self.context();
-        checkable::install(
-            self.root.as_mut(),
+        let model = self.model.as_ref().unwrap();
+        let availability = ButtonAvailability::new(
+            &self.bindings,
+            model.fieldset(),
+            &state.disabled,
+            false,
+            false,
+        );
+        let root = self.root.as_mut();
+        // Base Checkbox reserves Enter for its form; only Space toggles keyboard selection.
+        self.control.install_with_keys(
+            root,
             ctx,
             &self.bindings,
-            &self.control,
-            state,
-            props.accessible_name,
-            context,
+            &availability.native_disabled,
+            ActivationKeys::Space,
         );
-        // Base Checkbox reserves Enter for its form; only Space toggles keyboard selection.
-        self.root
-            .activation_keys(gfx_ui::interaction::ActivationKeys::Space)
-            .semantic_role(SemanticRole::Checkbox)
+        checkable::install_semantics(root, state, props.accessible_name);
+        let context = model.context();
+        root.on_activated(ctx, move |event| context.activate(event));
+        // The aria-disabled span keeps its pointer geometry and programmatic focus.
+        availability.install(root, &self.bindings);
+        root.semantic_role(SemanticRole::Checkbox)
             .semantic_indeterminate(&mixed)
             .width(px(16.0))
             .height(px(16.0))
@@ -133,6 +149,7 @@ impl Checkbox {
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
         let paint_mixed = mixed.clone();
+        let paint_disabled = state.disabled.clone();
         let parent_focus = props.field_label_focus.cloned().unwrap_or_default();
         let palette = self.bindings.cell(
             [
@@ -142,11 +159,14 @@ impl Checkbox {
                 mixed.dependency(),
                 invalid.dependency(),
                 parent_focus.dependency(),
+                paint_disabled.dependency(),
             ],
             move || {
+                let mut interaction = interaction.get_val();
+                interaction.disabled = paint_disabled.get_val();
                 colors(
                     tokens.get_val(),
-                    interaction.get_val(),
+                    interaction,
                     checked.get_val(),
                     paint_mixed.get_val(),
                     invalid.get_val(),

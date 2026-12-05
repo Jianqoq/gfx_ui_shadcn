@@ -1,0 +1,397 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "browserSources": {
+    "reference/checkbox-surface.html": "21dc8923d43889add31b906caafb3c41007c1627d29e0279fd49314302bb4f2c",
+    "reference/checkbox-surface.tsx": "e50d5020f191a90dfab2acbca3a2ee3d1c4fe013532a175dddf7882516e96903",
+    "reference/capture-checkbox-surface.mjs": "d596254f8140518c905ceaf9155cb1e5fafe551ebdf3f95e85a4f509ab384024",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "tests/fixtures/checkbox-surface.json": "8cec9a1da55b6343f30e278f39c05bd6b75324a15f6cce1728e3740fece8d4c9"
+  },
+  "nativeSources": {
+    "Cargo.lock": "a39b6339aeeb45f887beb60fb7aa00ef328cf79b5d500524d7f893f1df24cc70",
+    "src/checkbox.rs": "5c8ce5d008a0aa78c347aa32a63febade7789d8d6ea2f135b230702a9a3459e4",
+    "src/checkable.rs": "aa291536f89ee8cf9eed7a271a937de2e382f17f2a7953f41484852605160036",
+    "src/checkable/hit_area.rs": "09ca5e915ed7a664427b3dd2e65dafb4bcfd9c509f86a55a98754bcc02d96871",
+    "src/checkable/model.rs": "a38b0ab402a23762936526524d5e03297f4ba150150f2d30876d900c4cb6bd02",
+    "src/interaction.rs": "ac023ad7914394b7f9dd2fd0bd35e165bbe5377e5abc31091069642cdf667dd7",
+    "examples/checkbox_surface.rs": "8fe92b484d5342e5418e0d55af7e35d6d6cfabeeb802fb5c44fd617c98889b6f",
+    "tests/checkbox_surface.rs": "8c3e16dd0b1f11d52a7cc303da2eea9f482e4807abe5a8c157f2f82c8b35acf6",
+    "tests/fixtures/checkbox-surface.json": "8cec9a1da55b6343f30e278f39c05bd6b75324a15f6cce1728e3740fece8d4c9"
+  },
+  "nativeExecutable": "c53cc7b108724eb944f0da3d981dc246b0e4bbf303f6385bd8d028d4c63d8812",
+  "statePairs": 80,
+  "mismatches": [],
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light"
+    },
+    {
+      "style": "nova",
+      "mode": "dark"
+    },
+    {
+      "style": "vega",
+      "mode": "light"
+    },
+    {
+      "style": "vega",
+      "mode": "dark"
+    }
+  ],
+  "bounds": [
+    [
+      56,
+      32,
+      16,
+      16
+    ],
+    [
+      120,
+      32,
+      16,
+      16
+    ],
+    [
+      184,
+      32,
+      16,
+      16
+    ],
+    [
+      80,
+      92,
+      16,
+      16
+    ]
+  ],
+  "states": [
+    {
+      "name": "initial",
+      "checked": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "focus": null,
+      "changes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "left-edge",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "left-outside",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": null,
+      "changes": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "right-edge",
+      "checked": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "right-outside",
+      "checked": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "focus": null,
+      "changes": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "top-edge",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "top-outside",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": null,
+      "changes": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bottom-edge",
+      "checked": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bottom-outside",
+      "checked": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "focus": null,
+      "changes": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "corner",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "disabled",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "primary",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "tab-past-disabled",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "read-only",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "focus-disabled",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "disabled",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "space-disabled",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "disabled",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "read-only",
+      "checked": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "focus": "read-only",
+      "changes": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "clipped-inside",
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "focus": "clipped",
+      "changes": [
+        5,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clipped-outside",
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "focus": null,
+      "changes": [
+        5,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "focus",
+      "checked": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "focus": "primary",
+      "changes": [
+        6,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "space",
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "focus": "primary",
+      "changes": [
+        7,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "enter",
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "focus": "primary",
+      "changes": [
+        7,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

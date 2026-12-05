@@ -25,7 +25,9 @@ Checkbox, Switch and every exported Progress part now have native implementation
 semantic/edge tests and a real light/dark window acceptance scene. These entries remain
 `in_progress`. The native scenario checks pointer/Space/Enter activation, disabled Tab skipping,
 read-only state, mixed semantics, progress independence, group opacity and the uncropped outer
-validation ring. The standalone [Switch comparison](switch.md) covers the extended pointer surface,
+validation ring. The [Checkbox pointer surface](checkbox.md) covers the expansion from the
+padding edge, clipping, disabled focus preservation and a single change notification.
+The standalone [Switch comparison](switch.md) covers the extended pointer surface,
 native Motion, Vega shadow and actual Form reset in Nova and Vega across light and dark modes.
 The [FieldLabel comparison](field-label.md#descendant-focus-and-layout) covers keyboard focus across
 wrapped and bare labels, unassociated descendants, and the Switch validation ring.
@@ -431,7 +433,7 @@ component to verified parity.
 | card | in_progress | src/card.rs | 38 | 290 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 7 | 33 |
+| checkbox | in_progress | src/checkbox.rs | 9 | 34 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 19 | 72 |
