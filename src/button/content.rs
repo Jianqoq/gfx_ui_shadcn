@@ -174,7 +174,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
             ctx,
             skin::Surfaces {
                 root: &mut self.root,
-                body: self.content.button_surface_mut(),
+                body: Some(self.content.button_surface_mut()),
                 ring: &mut self.ring,
             },
             theme,
@@ -182,20 +182,84 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
                 props,
                 appearance,
                 group,
-                authored: Some(authored.icons.facts()),
+                authored: Some(authored.icon_edges()),
             },
             action,
         )?;
         self.root
             .interaction_handle()
             .set_descendant_click_activation(true);
-        let scope = &skin.bindings;
-        let direction = authored.direction.source();
+        authored.apply(
+            ctx,
+            self.root.id(),
+            self.content.as_mut(),
+            &skin.bindings,
+            applied,
+        )
+    }
+}
+
+impl<W: ButtonContentSurface> ButtonGroupMember for ButtonContent<W> {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.group = Some(item);
+    }
+    fn manages_group_focus() -> bool {
+        true
+    }
+}
+
+pub(super) struct Authored {
+    icons: Part<IconHosts>,
+    _body: Option<data::Provider>,
+    inherited: TextStyleReading,
+    direction: LayoutDirectionReading,
+    metrics: Option<StateCell<super::ButtonLayout>>,
+    applied_icon_size: Option<f32>,
+}
+impl Authored {
+    pub fn icon_edges(&self) -> StateCell<skin::IconEdges> {
+        self.icons.facts()
+    }
+
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        body: &impl Widget,
+    ) -> gfx_ui::errors::Result<Self> {
+        let id = root.id();
+        ctx.provide_svg_descendant_style(
+            id,
+            SvgDescendantStyle {
+                inherit_current_color: true,
+                ..Default::default()
+            },
+        )?;
+        Ok(Self {
+            icons: Part::new(ctx, body, ())?,
+            _body: (id != body.id())
+                .then(|| data::Provider::children_host(ctx, body))
+                .transpose()?,
+            inherited: ctx.text_style_reader(id, TextStyleScope::Ancestors)?,
+            direction: use_layout_direction(ctx, root)?,
+            metrics: None,
+            applied_icon_size: None,
+        })
+    }
+
+    pub fn apply(
+        &mut self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        surface: &mut impl StyleExt,
+        scope: &crate::bindings::Bindings,
+        applied: skin::Applied,
+    ) -> gfx_ui::errors::Result<()> {
+        let direction = self.direction.source();
         let flow = scope.cell([direction.dependency()], move || {
             direction.get_val().unwrap_or_default()
         });
-        self.content.layout_direction(&flow);
-        let parent = authored.inherited.source();
+        surface.layout_direction(&flow);
+        let parent = self.inherited.source();
         let ink = applied.ink.clone();
         let metrics = applied.metrics.clone();
         let text = scope.value(
@@ -219,7 +283,6 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
                 }
             },
         );
-        let owner = self.root.id();
         ctx.provide_default_text_style(owner, &text)?;
         let ink = applied.ink;
         let underline = applied.underline;
@@ -230,53 +293,15 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
             })
         });
         ctx.provide_text_underline(owner, underline_paint.as_state())?;
-        authored.metrics = Some(applied.metrics);
+        self.metrics = Some(applied.metrics);
         Ok(())
     }
-}
 
-impl<W: ButtonContentSurface> ButtonGroupMember for ButtonContent<W> {
-    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
-        self.group = Some(item);
-    }
-    fn manages_group_focus() -> bool {
-        true
-    }
-}
-
-struct Authored {
-    icons: Part<IconHosts>,
-    _body: data::Provider,
-    inherited: TextStyleReading,
-    direction: LayoutDirectionReading,
-    metrics: Option<StateCell<super::ButtonLayout>>,
-    applied_icon_size: Option<f32>,
-}
-impl Authored {
-    fn new(
+    pub fn prepare(
+        &mut self,
         ctx: &mut BuildContext,
-        root: &impl Widget,
-        body: &impl Widget,
-    ) -> gfx_ui::errors::Result<Self> {
-        let id = root.id();
-        ctx.provide_svg_descendant_style(
-            id,
-            SvgDescendantStyle {
-                inherit_current_color: true,
-                ..Default::default()
-            },
-        )?;
-        Ok(Self {
-            icons: Part::new(ctx, body, ())?,
-            _body: data::Provider::children_host(ctx, body)?,
-            inherited: ctx.text_style_reader(id, TextStyleScope::Ancestors)?,
-            direction: use_layout_direction(ctx, root)?,
-            metrics: None,
-            applied_icon_size: None,
-        })
-    }
-
-    fn prepare(&mut self, ctx: &mut BuildContext, owner: ElementId) -> gfx_ui::errors::Result<()> {
+        owner: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
         self.icons.prepare(ctx)?;
         self.inherited.prepare(ctx)?;
         self.direction.prepare(ctx)?;

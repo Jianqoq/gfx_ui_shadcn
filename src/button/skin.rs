@@ -1,4 +1,6 @@
 //! Shared source skin and activation for the convenience and authored Button paths.
+mod events;
+
 use super::{
     Appearance, ButtonEvents, ButtonLayout, ButtonProps, ButtonSize, ButtonVariant,
     ButtonVisualState, shadow,
@@ -14,7 +16,7 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::{Rect, SvgDocument},
     input::CursorIcon,
     layout::StyleExt,
@@ -36,7 +38,7 @@ pub(super) struct IconEdges {
 
 pub(super) struct Surfaces<'a> {
     pub root: &'a mut Rect,
-    pub body: &'a mut Rect,
+    pub body: Option<&'a mut Rect>,
     pub ring: &'a mut Rect,
 }
 
@@ -66,6 +68,7 @@ pub(super) struct Skin {
     data: crate::data::Provider,
     input_group: crate::input_group_context::Part,
     availability: crate::fieldset::Reading,
+    events: WidgetEventBindings,
 }
 
 impl Skin {
@@ -96,6 +99,7 @@ impl Skin {
             data,
             input_group,
             availability,
+            events: WidgetEventBindings::default(),
         })
     }
 
@@ -112,7 +116,13 @@ impl Skin {
         setup: Setup<'_>,
         action: Action<'_>,
     ) -> gfx_ui::errors::Result<Applied> {
-        let Surfaces { root, body, ring } = surfaces;
+        let Surfaces {
+            root,
+            mut body,
+            ring,
+        } = surfaces;
+        let owner = root.id();
+        let direct = body.is_none();
         let Setup {
             props,
             appearance,
@@ -257,10 +267,14 @@ impl Skin {
         } else {
             crate::data::SourceElement::Other
         }));
-        // Authored children own their callbacks. Reconfiguration retires only this Button.
-        root.drop_events(ctx)?;
+        // The direct root can also carry caller-owned behavior. Retire only our bindings.
+        if !direct {
+            root.drop_events(ctx)?;
+        }
         self.bindings.clear();
-        root.drop_animations(ctx)?;
+        if !direct {
+            root.drop_animations(ctx)?;
+        }
         // HTML buttons have a UA default cursor even inside a peer-disabled Label.
         // Store that declaration so ancestors never override an enabled nested button.
         root.cursor_icon(if link {
@@ -292,30 +306,34 @@ impl Skin {
             },
         );
         part.bind_scope_source(scope.as_state());
-        if link {
-            self.control
-                .install_link(root, ctx, &self.bindings, &native_disabled);
+        let events = match action {
+            Action::Button(events) => {
+                root.semantic_role(SemanticRole::Button);
+                events
+            }
+            Action::Link { href, events } => {
+                root.semantic_role(SemanticRole::Link).semantic_url(href);
+                let semantics = root.semantics_handle();
+                self.bindings.on_retire(move || semantics.clear_url());
+                events
+            }
+        };
+        let handlers = events::Handlers {
+            control: &self.control,
+            bindings: &self.bindings,
+            availability: &availability,
+            link,
+            composite: toolbar_focusable.is_some(),
+            keys: props.activation_keys,
+            focus: actual_focus.clone(),
+            events,
+        };
+        if direct {
+            let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
+            handlers.install(root, &mut writer);
         } else {
-            self.control.install_button(
-                root,
-                ctx,
-                &self.bindings,
-                &availability,
-                props.activation_keys,
-                toolbar_focusable.is_some(),
-            );
+            handlers.install(root, ctx);
         }
-        root.interaction_handle().set_enter_activation_repeats(true);
-        let focus = actual_focus.clone();
-        root.on_focused(ctx, move |_| {
-            focus.set_if_changed(true);
-            Ok(())
-        });
-        let focus = actual_focus.clone();
-        root.on_blurred(ctx, move |_| {
-            focus.set_if_changed(false);
-            Ok(())
-        });
         let tokens = theme.tokens.clone();
         let state = self.control.state.clone();
         let variant = variant_source.clone();
@@ -359,12 +377,16 @@ impl Skin {
             self.bindings
                 .value([p.dependency()], move || Brush::Solid(pick(p.get_val())))
         };
-        root.color(Color::TRANSPARENT)
-            .border_widths(BorderWidths::all(0.0));
-        shadow::bind(ctx, root.id(), &self.bindings, body, theme, &variant_source);
+        if body.is_some() {
+            root.color(Color::TRANSPARENT)
+                .border_widths(BorderWidths::all(0.0));
+        }
+        let surface = body.as_deref_mut().unwrap_or(root);
+        shadow::bind(ctx, owner, &self.bindings, surface, theme, &variant_source);
         // The source bg-clip-padding excludes the transparent border from visible fill;
         // keep the full border box for layout/focus/hit testing rather than shrinking the button.
-        body.background_clip(gfx_ui::props::BackgroundClip::PaddingBox)
+        surface
+            .background_clip(gfx_ui::props::BackgroundClip::PaddingBox)
             .color(paint(|p| p.background))
             .border_color(paint(|p| p.border));
         let p = colors.clone();
@@ -423,16 +445,19 @@ impl Skin {
         } else {
             root.width(gfx_ui::lib::taffy::Dimension::auto());
         }
-        body.height(pct(100.0))
-            .width(gfx_ui::lib::taffy::Dimension::auto())
-            .min_width(px(0.0))
-            .flex_grow(1.0)
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .justify_content(justify_center())
-            .border_widths(BorderWidths::all(1.0));
+        if let Some(body) = body.as_deref_mut() {
+            body.height(pct(100.0))
+                .width(gfx_ui::lib::taffy::Dimension::auto())
+                .min_width(px(0.0))
+                .flex_grow(1.0)
+                .flex_direction(flex_row())
+                .align_items(align_center())
+                .justify_content(justify_center());
+        }
+        let surface = body.as_deref_mut().unwrap_or(root);
+        surface.border_widths(BorderWidths::all(1.0));
         let m = metrics.clone();
-        body.gap(&self.bindings.cell([m.dependency()], move || {
+        surface.gap(&self.bindings.cell([m.dependency()], move || {
             gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().gap)
         }));
         let policy = authored.map(|edges| {
@@ -463,7 +488,7 @@ impl Skin {
             let applied = if let Some(policy) = &policy {
                 motion::bind(
                     ctx,
-                    root.id(),
+                    owner,
                     &self.bindings,
                     target.as_state(),
                     policy.as_state(),
@@ -475,9 +500,9 @@ impl Skin {
                 gfx_ui::lib::taffy::LengthPercentage::length(applied.get_val())
             });
             if leading {
-                body.pad_left(&padding);
+                surface.pad_left(&padding);
             } else {
-                body.pad_right(&padding);
+                surface.pad_right(&padding);
             }
         }
         let m = metrics.clone();
@@ -485,7 +510,7 @@ impl Skin {
             BorderRadius::all(m.get_val().radius)
         });
         let radius = if let Some(group) = group {
-            body.border_widths(&group.border_widths(&self.bindings, 1.0));
+            surface.border_widths(&group.border_widths(&self.bindings, 1.0));
             group.radius(
                 &self.bindings,
                 &radius,
@@ -497,8 +522,10 @@ impl Skin {
         } else {
             radius
         };
-        root.border_radius(&radius);
-        body.border_radius(&radius);
+        surface.border_radius(&radius);
+        if body.is_some() {
+            root.border_radius(&radius);
+        }
         let state = self.control.state.clone();
         let variant = variant_source;
         let underline = self
@@ -534,7 +561,7 @@ impl Skin {
             opacity_target.as_state(),
             &theme.motion,
         );
-        body.opacity(&opacity);
+        body.unwrap_or(root).opacity(&opacity);
         if composed {
             root.translate(gfx_ui::lib::peniko::kurbo::Affine::IDENTITY);
         } else {
@@ -565,27 +592,20 @@ impl Skin {
         } else {
             root.semantics_handle().clear_expanded();
         }
-        let events = match action {
-            Action::Button(events) => {
-                root.semantic_role(SemanticRole::Button);
-                events
-            }
-            Action::Link { href, events } => {
-                root.semantic_role(SemanticRole::Link).semantic_url(href);
-                let semantics = root.semantics_handle();
-                self.bindings.on_retire(move || semantics.clear_url());
-                events
-            }
-        };
-        root.on_activated(ctx, move |e| {
-            if let Some(callback) = &events.on_activate {
-                callback(e)?;
-            }
-            Ok(())
-        });
         if let Some(form) = form {
-            let button = FormButton::new(ctx, root.id(), form, disabled);
-            ctx.set_activation_default(root.id(), move |event| button.activate(event))?;
+            let button = FormButton::new(ctx, owner, form, disabled);
+            if direct {
+                let registration = std::rc::Rc::downgrade(&button);
+                self.bindings.on_retire(move || drop(button));
+                ctx.set_activation_default(owner, move |event| {
+                    if let Some(button) = registration.upgrade() {
+                        button.activate(event)?;
+                    }
+                    Ok(())
+                })?;
+            } else {
+                ctx.set_activation_default(owner, move |event| button.activate(event))?;
+            }
         }
         availability.install(root, &self.bindings);
         if let Some(group) = group {
@@ -600,5 +620,66 @@ impl Skin {
             leading,
             trailing,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::{
+        build::Widget,
+        macros::component,
+        testing::{settled_semantic_snapshot, with_build_context},
+    };
+
+    #[component(hierarchy:surface {ring})]
+    struct DirectButtonSurface {
+        #[child]
+        surface: Rect,
+        #[child]
+        #[overlay]
+        ring: Rect,
+    }
+
+    #[test]
+    fn shared_button_recipe_resolves_size_and_semantics_on_the_same_native_surface() {
+        with_build_context(|ctx| {
+            let mut button = DirectButtonSurface::build(ctx).unwrap();
+            let id = button.surface.id();
+            button.surface.automation_id("direct");
+            let theme = Theme::default();
+            theme.motion.set(MotionPolicy::Instant);
+            let mut skin = Skin::new(ctx, &button.surface, &mut button.ring).unwrap();
+            skin.configure(
+                ctx,
+                Surfaces {
+                    root: &mut button.surface,
+                    body: None,
+                    ring: &mut button.ring,
+                },
+                &theme,
+                Setup {
+                    props: ButtonProps {
+                        accessible_name: Some("Archive"),
+                        size: ButtonSize::IconLg,
+                        variant: ButtonVariant::Outline,
+                        ..ButtonProps::default()
+                    },
+                    appearance: Appearance::Recipe,
+                    group: None,
+                    authored: None,
+                },
+                Action::Button(ButtonEvents::default()),
+            )
+            .unwrap();
+            let snapshot = settled_semantic_snapshot(button.as_mut(), ctx, (300., 100.)).unwrap();
+            let node = snapshot.unique_node_by_automation_id("direct").unwrap();
+            assert_eq!(node.name.as_deref(), Some("Archive"));
+            assert_eq!(node.role, SemanticRole::Button);
+            let (width, height) = ctx.tree.size(id).unwrap();
+            assert_eq!(width, height);
+            assert!(width > 30.0);
+            assert_eq!(button.id(), id);
+        });
     }
 }

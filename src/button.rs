@@ -1,6 +1,7 @@
 //! Base Button: native semantic activation and official visual state recipes.
 mod appearance;
 mod content;
+mod render;
 mod shadow;
 mod skin;
 pub use crate::form::{ButtonFormProps, ButtonType};
@@ -25,6 +26,7 @@ use gfx_ui::{
     text::{TextAlign, TextWeight, TextWrap},
     var::StateCell,
 };
+pub use render::{ButtonRender, ButtonRenderProps};
 use std::rc::Rc;
 
 #[derive(Clone, Copy)]
@@ -203,7 +205,7 @@ impl Button {
             ctx,
             skin::Surfaces {
                 root: &mut self.root,
-                body: &mut self.surface,
+                body: Some(&mut self.surface),
                 ring: &mut self.ring,
             },
             theme,

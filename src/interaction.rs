@@ -4,7 +4,7 @@ pub(crate) use visual::{HoverObservers, VisualObservers};
 
 use crate::{bindings::Bindings, fieldset::Reading, style::Interaction};
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, EventHandler, Widget},
     ids::ElementId,
     input::{ElementState, Key, MouseButton, NamedKey},
     interaction::{
@@ -215,7 +215,7 @@ impl Control {
     pub(crate) fn install_link(
         &self,
         widget: &mut impl Widget,
-        ctx: &mut BuildContext,
+        ctx: &mut impl EventHandler,
         scope: &Bindings,
         disabled: &StateCell<bool>,
     ) {
@@ -240,7 +240,7 @@ impl Control {
     pub fn install_button(
         &self,
         widget: &mut impl Widget,
-        ctx: &mut BuildContext,
+        ctx: &mut impl EventHandler,
         scope: &Bindings,
         availability: &ButtonAvailability,
         keys: gfx_ui::interaction::ActivationKeys,
@@ -278,7 +278,7 @@ impl Control {
     fn install_control(
         &self,
         widget: &mut impl Widget,
-        ctx: &mut BuildContext,
+        ctx: &mut impl EventHandler,
         scope: &Bindings,
         disabled: &StateCell<bool>,
         keys: gfx_ui::interaction::ActivationKeys,

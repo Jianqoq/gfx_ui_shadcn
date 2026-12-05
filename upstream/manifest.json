@@ -781,6 +781,8 @@
         "tests/button_content.rs",
         "examples/button_content.rs",
         "examples/button_form.rs",
+        "examples/button_render_root.rs",
+        "src/button/render.rs",
         "tests/document_selection.rs",
         "examples/badge_selection_commands.rs",
         "examples/card_form.rs"

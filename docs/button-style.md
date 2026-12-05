@@ -120,6 +120,22 @@ Color and layout overrides cover the exposed Button fields. Other presentation
 details, including the shadow, opacity transition, and press translation, follow
 the component recipe.
 
+## Rendering on an authored root
+
+Use `ButtonRender<W>` when a caller-supplied widget is the painted and semantic root.
+The widget exposes its own opacity-capable Rect through `ButtonContentSurface`.
+Configure the widget's own callbacks on `render.root` before applying the recipe.
+Use `ButtonRenderProps::button` for the recipe, `attributes` for authored data keys,
+and `authored_form` for the native submitter or reset action. Typed styles are
+supported through `configure_with_style`. Set `button.native_button = false` for
+a custom element root.
+
+The authored activation callbacks run first. Calling `prevent_default` cancels the form
+action while allowing the remaining activation callbacks to complete. Reconfiguration
+replaces the component's callbacks and form association while keeping the caller's handlers
+and native ID. This uses native scoped event bindings because removing all events from the node
+would retire the caller's behavior. The recipe uses the same GFX Motion bindings as ButtonContent.
+
 ## Authored Button content
 
 Use `ButtonContent` when the control contains caller-owned native widgets. Its

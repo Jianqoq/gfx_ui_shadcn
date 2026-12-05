@@ -114,8 +114,13 @@ Chromium anchor and native link share Tab, Enter, Space and pointer expectations
 [Authored Button content](button-style.md#authored-button-content)
 [Styling a native link](button-style.md#styling-a-native-link)
 
-Button remains `in_progress`: arbitrary external render roots and native/browser font
-rasterization still need review.
+ButtonRender applies the recipe to the caller's native surface and keeps that surface's
+identity, children and activation callbacks through a recipe update. It covers native submit
+roots, custom element roots, authored attribute precedence and default cancellation. The
+[author-root scene](../examples/button_render_root.rs) compares the four Nova/Vega and theme
+combinations against the pinned [Chromium capture](../tests/fixtures/button-render-root-browser.json).
+Button remains `in_progress`. Styled anchor render roots, authored cancellation of only the
+component handler, and native/browser font rasterization still need review.
 
 ![Native button states](screenshots/native-buttons.png)
 
@@ -394,7 +399,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
-| button | in_progress | src/button.rs | 16 | 53 |
+| button | in_progress | src/button.rs | 18 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 37 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
