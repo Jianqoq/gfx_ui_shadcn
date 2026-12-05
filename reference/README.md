@@ -61,6 +61,10 @@ in four Nova/Vega Light/Dark scenes. Run the native `toggle_bidi` example with t
 `SHADCN_VEGA` and `SHADCN_DARK` switches to compare live DX12 geometry and capture window images.
 The native integration test also compares visual cluster order and left/right edges.
 
+Run `node reference/capture-rendered-button-availability.mjs` for the 14 disabled-rendering
+scenes and the `rendered_button_availability` native runner for the matching Tab, pointer,
+programmatic focus, hover, activation and FieldSet assertions.
+
 Run `node reference/capture-toggle-motion.mjs` to collect the pinned Toggle focus shadow
 and standalone size reconfiguration frames. The Release unit tests compare the retained
 native Motion tracks with those browser samples.

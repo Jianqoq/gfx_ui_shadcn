@@ -407,7 +407,10 @@ impl Item {
     }
 
     fn is_available(&self) -> bool {
-        self.0.active.get() && self.0.handle.is_enabled() && self.is_visible()
+        self.0.active.get()
+            && self.0.handle.is_enabled()
+            && self.0.handle.focus_policy() != gfx_ui::interaction::FocusPolicy::ProgrammaticOnly
+            && self.is_visible()
     }
 
     pub(crate) fn target(

@@ -5,7 +5,7 @@ pub use crate::style::{ControlColors, Size as ButtonSize, Variant as ButtonVaria
 use crate::{
     bindings::Bindings,
     button_group::{ButtonGroupItem, ButtonGroupMember, ring_radius},
-    interaction::Control,
+    interaction::{ButtonAvailability, Control},
     motion,
     style::{Interaction, Style, button_colors},
     theme::{FONT_FAMILY, Theme, Tokens},
@@ -27,7 +27,7 @@ use gfx_ui::{
 };
 use std::{cell::Cell, rc::Rc};
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ButtonProps<'a> {
     pub label: &'a str,
     pub variant: ButtonVariant,
@@ -42,7 +42,33 @@ pub struct ButtonProps<'a> {
     pub trailing_icon: Option<&'a str>,
     pub accessible_name: Option<&'a str>,
     pub has_popup: bool,
+    /// A custom nonnative root exposes aria-disabled and does not inherit HTML FieldSet disability.
+    pub native_button: bool,
+    /// Keep a disabled button eligible for Tab and programmatic focus.
+    pub focusable_when_disabled: bool,
 }
+
+impl Default for ButtonProps<'_> {
+    fn default() -> Self {
+        Self {
+            label: "",
+            variant: ButtonVariant::default(),
+            variant_source: None,
+            activation_keys: gfx_ui::interaction::ActivationKeys::default(),
+            size: ButtonSize::default(),
+            disabled: None,
+            invalid: None,
+            expanded: None,
+            leading_icon: None,
+            trailing_icon: None,
+            accessible_name: None,
+            has_popup: false,
+            native_button: true,
+            focusable_when_disabled: false,
+        }
+    }
+}
+
 pub(crate) type ButtonPalette = fn(Tokens, Interaction, bool, ControlColors) -> ControlColors;
 
 #[derive(Clone)]
@@ -304,17 +330,15 @@ impl Button {
         // HTML buttons have a UA default cursor even inside a peer-disabled Label.
         // Store that declaration so ancestors never override an enabled nested button.
         self.root.cursor_icon(gfx_ui::input::CursorIcon::Default);
-        // Button is a native button. Inherited :disabled must drive its actual activation,
-        // focus, opacity and InputGroup state; the ancestor hit gate is not sufficient.
-        let availability = self.availability.as_ref().unwrap();
-        let disabled = availability.bind_disabled(&self.bindings, &disabled);
-        // Base's aria-disabled toolbar button still takes focus and hover. A native disabled
-        // fieldset always wins, and semantic activation stays gated by effective availability.
-        let native_disabled = if toolbar_focusable == Some(true) {
-            availability.source()
-        } else {
-            disabled.clone()
-        };
+        let availability = ButtonAvailability::new(
+            &self.bindings,
+            self.availability.as_ref().unwrap(),
+            &disabled,
+            props.native_button,
+            toolbar_focusable.unwrap_or(props.focusable_when_disabled),
+        );
+        let disabled = availability.disabled.clone();
+        let native_disabled = availability.native_disabled.clone();
         let part = self.input_group.as_ref().unwrap();
         part.bindings.clear();
         let d = disabled.clone();
@@ -330,11 +354,11 @@ impl Button {
             },
         );
         part.bind_scope_source(scope.as_state());
-        self.control.install_with_keys(
+        self.control.install_button(
             self.root.as_mut(),
             ctx,
             &self.bindings,
-            &native_disabled,
+            &availability,
             props.activation_keys,
         );
         self.root
@@ -622,13 +646,7 @@ impl Button {
             }
             Ok(())
         });
-        if toolbar_focusable.is_some() {
-            self.root.semantic_disabled(&disabled);
-            let interaction = self.root.interaction_handle();
-            self.bindings.watch(&disabled, move |disabled| {
-                interaction.set_activation_target(!disabled);
-            });
-        }
+        availability.install(self.root.as_mut(), &self.bindings);
         if let Some(group) = &self.group {
             group.watch_focus(&self.bindings, &self.control.state, |state| {
                 state.focused && !state.disabled

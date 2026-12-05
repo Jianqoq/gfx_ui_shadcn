@@ -84,6 +84,7 @@ impl AttachmentAction {
                 leading_icon: props.leading_icon,
                 trailing_icon: props.trailing_icon,
                 accessible_name: props.accessible_name,
+                ..Default::default()
             },
             events,
         )?;

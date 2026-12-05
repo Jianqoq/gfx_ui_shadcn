@@ -59,6 +59,7 @@ impl Toggle {
         ctx: &mut BuildContext,
         theme: &Theme,
         state: &ToggleState,
+        native_disabled: &StateCell<bool>,
         props: ToggleProps<'_>,
         document: Option<SvgDocument>,
     ) -> gfx_ui::errors::Result<()> {
@@ -70,6 +71,7 @@ impl Toggle {
         };
         let theme = theme.clone();
         let state = state.clone();
+        let native_disabled = native_disabled.clone();
         // One input publication keeps theme, policy, props, and effective state coherent.
         let inputs = self.bindings.cell(
             [
@@ -77,7 +79,7 @@ impl Toggle {
                 theme.style.dependency(),
                 theme.motion.dependency(),
                 state.pressed.dependency(),
-                state.disabled.dependency(),
+                native_disabled.dependency(),
                 state.invalid.dependency(),
             ],
             move || Inputs {
@@ -85,7 +87,7 @@ impl Toggle {
                 style: theme.style.get_val(),
                 motion: theme.motion.get_val(),
                 pressed: state.pressed.get_val(),
-                disabled: state.disabled.get_val(),
+                disabled: native_disabled.get_val(),
                 invalid: state.invalid.get_val(),
                 recipe,
             },

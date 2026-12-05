@@ -9,7 +9,7 @@ mod state;
 pub mod style;
 use crate::{
     bindings::Bindings,
-    interaction::Control,
+    interaction::{ButtonAvailability, Control},
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     theme::Theme,
 };
@@ -29,7 +29,7 @@ pub enum ToggleIconPosition {
     InlineStart,
     InlineEnd,
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ToggleProps<'a> {
     pub label: &'a str,
     pub accessible_name: Option<&'a str>,
@@ -41,7 +41,24 @@ pub struct ToggleProps<'a> {
     /// Render authored content. A child click can activate the Toggle unless the child stops
     /// propagation or owns independent focus/activation.
     pub custom: bool,
+    /// A custom nonnative root exposes aria-disabled and does not inherit HTML FieldSet disability.
+    pub native_button: bool,
 }
+impl Default for ToggleProps<'_> {
+    fn default() -> Self {
+        Self {
+            label: "",
+            accessible_name: None,
+            variant: ToggleVariant::default(),
+            size: ToggleSize::default(),
+            icon: None,
+            icon_position: ToggleIconPosition::default(),
+            custom: false,
+            native_button: true,
+        }
+    }
+}
+
 #[component(hierarchy:root {surface {leading label trailing content}},initialize:initialize,prepare:prepare,after_prepare:prepare_layout_motion)]
 pub struct Toggle {
     #[child]
@@ -135,24 +152,37 @@ impl Toggle {
                 }
                 None => state.clone(),
             };
-            // Resolve the native availability after group binding without mutating either
-            // authored source. It also drives wrapper opacity and keyboard focus styling.
+            let availability = ButtonAvailability::new(
+                &self.bindings,
+                self.availability.as_ref().unwrap(),
+                &state.disabled,
+                props.native_button,
+                false,
+            );
             let state = ToggleState {
-                disabled: self
-                    .availability
-                    .as_ref()
-                    .unwrap()
-                    .bind_disabled(&self.bindings, &state.disabled),
+                disabled: availability.disabled.clone(),
                 ..state
             };
-            self.control
-                .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
+            self.control.install_button(
+                self.root.as_mut(),
+                ctx,
+                &self.bindings,
+                &availability,
+                gfx_ui::interaction::ActivationKeys::EnterAndSpace,
+            );
             let interaction = self.root.interaction_handle();
             interaction.set_enter_activation_repeats(true);
             // Base UI composite items activate on Space down, with keyboard provenance.
             interaction.set_space_activation_on_press(self.group.is_some());
             interaction.set_descendant_click_activation(props.custom);
-            self.configure_skin(ctx, theme, &state, props, document)?;
+            self.configure_skin(
+                ctx,
+                theme,
+                &state,
+                &availability.native_disabled,
+                props,
+                document,
+            )?;
             state::install(
                 self.root.as_mut(),
                 ctx,
@@ -162,6 +192,7 @@ impl Toggle {
                 props.accessible_name.unwrap_or(props.label),
                 events,
             );
+            availability.install(self.root.as_mut(), &self.bindings);
             Ok(())
         })
     }

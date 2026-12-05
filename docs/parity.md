@@ -727,6 +727,13 @@ failed/disabled/retired/controlled change transactions. Native window acceptance
 checks pointer/Space/Enter, cancellation, keyboard focus rings and caller-owned content event
 retention through parent reconfiguration. Its pressed automation property matches aria-pressed.
 
+Button and Toggle expose the pinned `nativeButton` choice through `native_button`.
+Disabled custom roots keep hover paint and programmatic focus, suppress pointer focus and
+activation, and skip sequential focus. Button also supports `focusable_when_disabled`,
+which keeps sequential focus when the browser applies aria-disabled. Native FieldSet
+inheritance applies to native buttons independently of those options. The former shared
+native disabled path removed all focus and hover and applied native opacity to custom roots.
+
 Custom content uses the renderer's opt-in primary-click routing. The native press owner
 receives the release cleanup and the Toggle receives pointer focus. A press and release
 within the same Toggle dispatch their click from the lowest common ancestor of the hit leaves.

@@ -1,0 +1,381 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/rendered-button-availability.html": "45557da89ff9b2fcab0987777bd457bb30e4cac35e9de6c38e43f4989fc4ba9a",
+    "reference/rendered-button-availability.tsx": "3bf9af058bac840fba72310b7ed0b6ca04ffd5bdf62ce327db42432d6a5f339e",
+    "reference/capture-rendered-button-availability.mjs": "d12ec7725e6e0eca7adffbb1a923d22f55080cc34eaf97a3fa81026d6d3e5723"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "button-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "button-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "button-focusable",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "subject",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "toggle-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "toggle-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "group-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": true,
+        "opacity": 0.5
+      },
+      "tabTarget": "peer",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "profile": "group-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "peer",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "button-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "button-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "button-focusable",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "subject",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "toggle-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "toggle-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "after",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "group-native",
+      "initial": {
+        "nativeDisabled": true,
+        "ariaDisabled": true,
+        "opacity": 0.5
+      },
+      "tabTarget": "peer",
+      "programmaticallyFocusable": false,
+      "hoverPaintChanged": false,
+      "retainedPointerFocus": false,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": true,
+        "ariaDisabled": false,
+        "opacity": 0.5
+      },
+      "fieldsetFocused": false,
+      "fieldsetCount": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "profile": "group-custom",
+      "initial": {
+        "nativeDisabled": false,
+        "ariaDisabled": true,
+        "opacity": 1
+      },
+      "tabTarget": "peer",
+      "programmaticallyFocusable": true,
+      "hoverPaintChanged": true,
+      "retainedPointerFocus": true,
+      "disabledKeyboardMoved": false,
+      "disabledKeyboardCount": 0,
+      "disabledPointerCount": 0,
+      "enabledCount": 1,
+      "enabledFocused": true,
+      "fieldset": {
+        "nativeDisabled": false,
+        "ariaDisabled": false,
+        "opacity": 1
+      },
+      "fieldsetFocused": true,
+      "fieldsetCount": 2
+    }
+  ]
+}

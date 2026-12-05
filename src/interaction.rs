@@ -2,12 +2,69 @@
 mod visual;
 pub(crate) use visual::{HoverObservers, VisualObservers};
 
-use crate::{bindings::Bindings, style::Interaction};
+use crate::{bindings::Bindings, fieldset::Reading, style::Interaction};
 use gfx_ui::{
     build::{BuildContext, Widget},
     input::{ElementState, Key, MouseButton, NamedKey},
+    interaction::FocusPolicy,
     var::StateCell,
 };
+
+pub(crate) struct ButtonAvailability {
+    pub disabled: StateCell<bool>,
+    pub native_disabled: StateCell<bool>,
+    disabled_focus: FocusPolicy,
+    native_button: bool,
+}
+
+impl ButtonAvailability {
+    pub fn new(
+        scope: &Bindings,
+        fieldset: &Reading,
+        authored_disabled: &StateCell<bool>,
+        native_button: bool,
+        focusable_when_disabled: bool,
+    ) -> Self {
+        let disabled = if native_button {
+            fieldset.bind_disabled(scope, authored_disabled)
+        } else {
+            authored_disabled.clone()
+        };
+        let native_disabled = match (native_button, focusable_when_disabled) {
+            (true, false) => disabled.clone(),
+            (true, true) => fieldset.source(),
+            (false, _) => StateCell::default(),
+        };
+        let disabled_focus = if focusable_when_disabled {
+            FocusPolicy::PreserveOnPointer
+        } else if native_button {
+            FocusPolicy::Default
+        } else {
+            FocusPolicy::ProgrammaticOnly
+        };
+        Self {
+            disabled,
+            native_disabled,
+            disabled_focus,
+            native_button,
+        }
+    }
+
+    /// Apply semantic availability after registering the control's activation handler.
+    pub fn install(&self, widget: &mut impl Widget, scope: &Bindings) {
+        widget.semantic_disabled(&self.disabled);
+        let handle = widget.interaction_handle();
+        let disabled_focus = self.disabled_focus;
+        scope.watch(&self.disabled, move |disabled| {
+            handle.set_activation_target(!disabled);
+            handle.set_focus_policy(if disabled {
+                disabled_focus
+            } else {
+                FocusPolicy::Default
+            });
+        });
+    }
+}
 
 #[derive(Clone, Default)]
 pub(crate) struct Control {
@@ -86,6 +143,44 @@ impl Control {
         disabled: &StateCell<bool>,
         keys: gfx_ui::interaction::ActivationKeys,
     ) {
+        self.install_control(widget, ctx, scope, disabled, keys, None);
+    }
+
+    pub fn install_button(
+        &self,
+        widget: &mut impl Widget,
+        ctx: &mut BuildContext,
+        scope: &Bindings,
+        availability: &ButtonAvailability,
+        keys: gfx_ui::interaction::ActivationKeys,
+    ) {
+        // Only an enabled native button has the UA's keyboard :active paint.
+        let keyboard_disabled = if !availability.native_button {
+            Some(StateCell::new(true))
+        } else if availability.disabled_focus != FocusPolicy::Default {
+            Some(availability.disabled.clone())
+        } else {
+            None
+        };
+        self.install_control(
+            widget,
+            ctx,
+            scope,
+            &availability.native_disabled,
+            keys,
+            keyboard_disabled.as_ref(),
+        );
+    }
+
+    fn install_control(
+        &self,
+        widget: &mut impl Widget,
+        ctx: &mut BuildContext,
+        scope: &Bindings,
+        disabled: &StateCell<bool>,
+        keys: gfx_ui::interaction::ActivationKeys,
+        keyboard_disabled: Option<&StateCell<bool>>,
+    ) {
         widget.activation_keys(keys);
         // Reconfiguration can replace the policy while Space is held. Retire the press whose
         // release the new policy ignores, while keeping pointer hold independent.
@@ -96,6 +191,14 @@ impl Control {
         );
         if !accepts_space {
             self.space_changed(false);
+        }
+        if let Some(gate) = keyboard_disabled {
+            let control = self.clone();
+            scope.watch(gate, move |disabled| {
+                if disabled {
+                    control.space_changed(false);
+                }
+            });
         }
         let handle = widget.interaction_handle();
         let control = self.clone();
@@ -126,10 +229,12 @@ impl Control {
             Ok(())
         });
         let control = self.clone();
+        let keyboard_disabled = keyboard_disabled.cloned();
         widget.on_passive_keyboard_input(ctx, move |e, _| {
             // Native button Enter activates immediately; Space retains the pressed visual until release.
             if accepts_space && e.event.logical_key == Key::Named(NamedKey::Space) {
-                control.space_changed(e.event.state == ElementState::Pressed);
+                let disabled = keyboard_disabled.as_ref().is_some_and(StateCell::get_val);
+                control.space_changed(!disabled && e.event.state == ElementState::Pressed);
             }
             Ok(())
         });
