@@ -41,6 +41,7 @@ function Scene() {
         <Button data-testid="clear" variant="outline" onClick={() => setOrder([])}>Clear</Button>
         <Button data-testid="reverse" variant="outline" onClick={() => setOrder(order.toReversed())}>Reverse</Button>
         <Button data-testid="remove-c" variant="outline" onClick={() => setOrder(order.filter(id => id !== "c"))}>Remove C</Button>
+        <Button data-testid="move-first-last" variant="outline" onClick={() => setOrder([...order.slice(1), ...order.slice(0, 1)])}>Move first</Button>
       </div>
       <output data-testid="selection" data-values={JSON.stringify(values)}/>
     </main>

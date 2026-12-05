@@ -84,6 +84,12 @@ impl Members {
             "remove-c" => {
                 self.group.remove(self.last.get().expect("populated C"))?;
             }
+            "move-first-last" => {
+                let children = self.group.child_ids();
+                if let Some(&first) = children.first() {
+                    self.group.move_child(first, children.len() - 1)?;
+                }
+            }
             _ => unreachable!(),
         }
         Ok(())
@@ -219,6 +225,7 @@ impl WidgetInit for Scene {
             ("clear", "Clear"),
             ("reverse", "Reverse"),
             ("remove-c", "Remove C"),
+            ("move-first-last", "Move first"),
         ];
         for (row, actions) in [
             (&self.availability, availability.as_slice()),
@@ -234,6 +241,11 @@ impl WidgetInit for Scene {
         for (id, label) in [
             ("enable-b", "Enable B without moving focus"),
             ("disable-b", "Disable B without moving focus"),
+            ("remove-c", "Remove C without moving focus"),
+            (
+                "move-first-last",
+                "Move the first item without requesting focus",
+            ),
         ] {
             let members = members.clone();
             ctx.register_command(
@@ -395,6 +407,8 @@ fn main() -> anyhow::Result<()> {
                             | "restore-entry"
                             | "resume-tab-forward"
                             | "resume-tab-reverse"
+                            | "tab-after-remove-forward"
+                            | "tab-after-move-forward"
                             | "enter-enabled"
                             | "skip-empty"
                             | "retained-index-entry"

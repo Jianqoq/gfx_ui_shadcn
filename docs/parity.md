@@ -434,7 +434,7 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 9 | 36 |
+| toggle-group | in_progress | src/toggle_group.rs | 9 | 40 |
 | toggle | in_progress | src/toggle.rs | 7 | 22 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
@@ -865,11 +865,17 @@ projects it through the current portal and scope order. A hidden or disabled anc
 for the whole pruned subtree. Re-enabling the former owner before the next Tab preserves the
 starting position. This fixes focus jumping to the window's first or last control after a blur.
 
+Removing the focused owner or moving its detached subtree leaves the Tab starting position at
+the former sibling boundary. A rejected dynamic child batch leaves that position unchanged.
+The renderer publishes the updated position with the committed layout and keeps the projected
+scope order for a former portal anchor that still occupies a node.
+
 [The availability browser oracle](../tests/fixtures/toggle-group-availability-browser.json)
-records 172 states across empty, initially all-disabled, and live-availability scenarios in
-Nova/Vega and Light/Dark. DX12 automation compares Tab and Shift+Tab, modified and unmodified
-arrows, focus loss, forward and reverse Tab after automatic blur, reenabling before Tab,
-committed order, native pressed/disabled semantics and retained identity. The control boxes match within one logical pixel.
+records 228 states across empty, initially all-disabled, live availability, and structural
+changes in Nova/Vega and Light/Dark. DX12 automation compares Tab and Shift+Tab, modified
+and unmodified arrows, focus loss, reenabling, removing the focused item, moving the former
+owner, committed order, native pressed/disabled semantics and retained identity. The control
+boxes match within one logical pixel.
 
 [Native Nova after disabling the highlighted item](screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-skip-disabled.png)
 and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-skip-disabled.png).
@@ -883,9 +889,14 @@ and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-
 [Native Vega with reverse Tab after blur](screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-resume-tab-reverse.png)
 and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-resume-tab-reverse.png).
 
+[Native Nova with forward Tab after removing the focused item](screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-tab-after-remove-forward.png)
+and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-tab-after-remove-forward.png).
+
+[Native Vega with forward Tab after moving the former owner](screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-tab-after-move-forward.png)
+and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-tab-after-move-forward.png).
+
 ToggleGroup remains in_progress pending nested toolbar composition, wider custom-child
-cases, focus transitions after removing or moving the former owner, full transition timing,
-and broader RTL/raster fidelity.
+cases, full transition timing, and broader RTL/raster fidelity.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.
 

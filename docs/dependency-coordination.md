@@ -1127,3 +1127,26 @@ standalone candidate for App-side integration and minimize/restore verification.
 The component workspace passed 1,562 Release and documentation tests with seven existing
 ignores. Formatting, strict all-target Release Clippy, the independent source-install consumer,
 113 Python evidence tests, and eight pinned-source checks passed.
+
+## Tab position across structural edits candidate
+
+Renderer 077ff49ba2f9db6e8069e9b10747f2f8ec84918c on `codex/retain-tab-gap-on-structural-edits`
+converts a detached focus origin into its former parent and sibling offset. Committed layout
+operations rebase that position, including a retained widget moving out of its old slot.
+Rejected mutation batches preserve the origin. A formerly focused portal anchor still orders
+its scope while it occupies a node. The renderer passed 2,328 Release and documentation tests
+with four existing ignores, formatting, and strict all-target Release Clippy.
+
+Sixteen DX12 comparison windows matched 228 Chromium states. The 56 new states cover direct
+removal and moving the former owner, with forward and reverse Tab. The previous 172 browser
+states reproduced exactly, and twelve additional DX12 windows passed Toggle and ToggleGroup
+regressions. The [parity evidence](parity.md#native-togglegroup) includes screenshots of each
+new focus transition.
+
+The component workspace passed 1,562 Release and documentation tests with seven existing
+ignores. Formatting, strict all-target Release Clippy, the independent source-install
+consumer, 113 Python evidence tests, and eight pinned-source checks passed.
+
+The App-accepted minimized-client revision e6d803390a64f7b0b2df900260e5d3541c2bb948 belongs
+to a separate renderer lineage. The App integration still requires the accepted combination
+and its native minimize/restore checks.

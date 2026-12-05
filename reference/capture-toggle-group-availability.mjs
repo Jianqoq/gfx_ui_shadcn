@@ -27,6 +27,22 @@ const scenarios = {
     ["reenable-before-tab", "script:disable-b"],
     ["resume-tab-after-reenable", "key:Tab"],
   ],
+  structure: [
+    ["initial"],
+    ["remove-focused-forward", "focus:c", "script:remove-c"],
+    ["tab-after-remove-forward", "key:Tab"],
+    ["reset-for-remove-reverse", "click:clear", "click:populate"],
+    ["remove-focused-reverse", "focus:c", "script:remove-c"],
+    ["tab-after-remove-reverse", "key:Shift+Tab"],
+    ["reset-for-move-forward", "click:clear", "click:populate", "script:disable-b"],
+    ["blur-before-move-forward", "focus:a", "script:enable-b"],
+    ["move-disabled-forward", "script:move-first-last"],
+    ["tab-after-move-forward", "key:Tab"],
+    ["reset-for-move-reverse", "click:clear", "click:populate", "script:disable-b"],
+    ["blur-before-move-reverse", "focus:a", "script:enable-b"],
+    ["move-disabled-reverse", "script:move-first-last"],
+    ["tab-after-move-reverse", "key:Shift+Tab"],
+  ],
   blocked: [
     ["initial"], ["skip-initially-blocked", "focus:before", "key:Tab"],
     ["enable-unhighlighted", "click:enable-b"], ["skip-enabled-unhighlighted", "focus:before", "key:Tab"],
@@ -44,14 +60,22 @@ const scenarios = {
 }
 const screenshots = {
   live: ["skip-disabled", "restore-entry", "resume-tab-forward", "resume-tab-reverse"],
+  structure: ["tab-after-remove-forward", "tab-after-move-forward"],
   blocked: ["enter-enabled"],
   empty: ["skip-empty", "retained-index-entry"],
 }
-const blurPhases = new Set(["disable-highlight-in-focus", "disable-before-reverse", "disable-before-reenable"])
+const blurPhases = new Set([
+  "disable-highlight-in-focus", "disable-before-reverse", "disable-before-reenable",
+  "remove-focused-forward", "remove-focused-reverse", "blur-before-move-forward", "blur-before-move-reverse",
+])
 const resumedFocus = {
   "resume-tab-forward": "after",
   "resume-tab-reverse": "before",
   "resume-tab-after-reenable": "after",
+  "tab-after-remove-forward": "after",
+  "tab-after-remove-reverse": "before",
+  "tab-after-move-forward": "b",
+  "tab-after-move-reverse": "before",
 }
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),

@@ -4549,7 +4549,11 @@
         "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-resume-tab-forward.png",
         "docs/screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-resume-tab-forward.png",
         "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-resume-tab-reverse.png",
-        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-resume-tab-reverse.png"
+        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-resume-tab-reverse.png",
+        "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-tab-after-remove-forward.png",
+        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-tab-after-remove-forward.png",
+        "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-tab-after-move-forward.png",
+        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-tab-after-move-forward.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

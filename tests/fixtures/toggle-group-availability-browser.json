@@ -9,8 +9,8 @@
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-group-availability.html": "9f5920fac716f6d5dcf3689ecf7b10d1a2047b012887b88f8ccfe4efdcf4545e",
-    "reference/toggle-group-availability.tsx": "047f6b1d876eb89e77e55f774ff942ca9b425ad62d48cc49a0ee2c9196b743ae",
-    "reference/capture-toggle-group-availability.mjs": "1036572c367dc08bebbbe106b7d67ea090f672a10bfcb4d917789211fb53cccb",
+    "reference/toggle-group-availability.tsx": "03dfa90f57320b8ad013dd9eed7e3fc70c9d13eea45338a4da1806220369ca4a",
+    "reference/capture-toggle-group-availability.mjs": "4f9b5016b691af200ddbd754553e899707abe13baa4b95715747ad484e06654b",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
     "reference/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs": "42c4441586b1a5b3db8b04725a6233f128587b0fc1b49a8d1091d66dac7dfc9e",
@@ -1515,6 +1515,892 @@
     {
       "style": "nova",
       "mode": "light",
+      "scenario": "structure",
+      "phases": [
+        {
+          "phase": "initial",
+          "actions": [],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-forward",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-remove-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 5
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-reverse",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-forward",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-forward",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-forward",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "b",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-reverse",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-reverse",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
       "scenario": "blocked",
       "phases": [
         {
@@ -4225,6 +5111,892 @@
               "tab": true,
               "pressed": true,
               "identity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scenario": "structure",
+      "phases": [
+        {
+          "phase": "initial",
+          "actions": [],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-forward",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-remove-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 5
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-reverse",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              186.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-forward",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-forward",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-forward",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "b",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-reverse",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "a": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "b": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-reverse",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              32
+            ],
+            "after": [
+              218.1875,
+              24,
+              54.96875,
+              32
+            ],
+            "b": [
+              106.1875,
+              24,
+              32,
+              32
+            ],
+            "c": [
+              138.1875,
+              24,
+              32,
+              32
+            ],
+            "a": [
+              170.1875,
+              24,
+              32,
+              32
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
             }
           ]
         }
@@ -6943,6 +8715,892 @@
               "tab": true,
               "pressed": true,
               "identity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scenario": "structure",
+      "phases": [
+        {
+          "phase": "initial",
+          "actions": [],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-forward",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-remove-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 5
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-reverse",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-forward",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-forward",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-forward",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "b",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-reverse",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-reverse",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
             }
           ]
         }
@@ -9661,6 +12319,892 @@
               "tab": true,
               "pressed": true,
               "identity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scenario": "structure",
+      "phases": [
+        {
+          "phase": "initial",
+          "actions": [],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 2
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-forward",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "after",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 0
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 1
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-remove-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 5
+            }
+          ]
+        },
+        {
+          "phase": "remove-focused-reverse",
+          "actions": [
+            "focus:c",
+            "script:remove-c"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-remove-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              194.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 3
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 4
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-forward",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-forward",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 6
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-forward",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-forward",
+          "actions": [
+            "key:Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "b",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 7
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 8
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 6
+            }
+          ]
+        },
+        {
+          "phase": "reset-for-move-reverse",
+          "actions": [
+            "click:clear",
+            "click:populate",
+            "script:disable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "populate",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "blur-before-move-reverse",
+          "actions": [
+            "focus:a",
+            "script:enable-b"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "a": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "b": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": true,
+              "pressed": false,
+              "identity": 9
+            },
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": false,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            }
+          ]
+        },
+        {
+          "phase": "move-disabled-reverse",
+          "actions": [
+            "script:move-first-last"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": null,
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
+            }
+          ]
+        },
+        {
+          "phase": "tab-after-move-reverse",
+          "actions": [
+            "key:Shift+Tab"
+          ],
+          "role": "group",
+          "name": "Availability",
+          "disabled": false,
+          "focus": "before",
+          "value": [],
+          "boxes": {
+            "before": [
+              24,
+              24,
+              66.1875,
+              36
+            ],
+            "after": [
+              230.1875,
+              24,
+              54.96875,
+              36
+            ],
+            "b": [
+              106.1875,
+              24,
+              36,
+              36
+            ],
+            "c": [
+              142.1875,
+              24,
+              36,
+              36
+            ],
+            "a": [
+              178.1875,
+              24,
+              36,
+              36
+            ]
+          },
+          "items": [
+            {
+              "id": "b",
+              "disabled": false,
+              "tab": true,
+              "pressed": false,
+              "identity": 10
+            },
+            {
+              "id": "c",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 11
+            },
+            {
+              "id": "a",
+              "disabled": true,
+              "tab": false,
+              "pressed": false,
+              "identity": 9
             }
           ]
         }
