@@ -88,6 +88,8 @@ try {
         activation[name][gesture] = await invoke(name, gesture)
       }
     }
+    await command("cancel-link-space")
+    activation.link.blockedSpace = await invoke("link", "Space")
     await command("toggle-disabled")
     const disabled = {
       link: await read("link"), custom: await read("custom"),
@@ -116,6 +118,7 @@ try {
     assert.deepEqual(activation.link.Space, { events: ["button:link"], hash: "" })
     assert.deepEqual(activation.link.Enter, { events: ["authored:link", "button:link"], hash: "#destination" })
     assert.deepEqual(activation.link.click, activation.link.Enter)
+    assert.deepEqual(activation.link.blockedSpace, { events: [], hash: "" })
     assert.equal(initial.custom.tag, "SPAN")
     assert.equal(initial.custom.renderDisabled, "false")
     for (const gesture of ["Space", "Enter", "click"]) {

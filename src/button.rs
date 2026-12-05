@@ -26,7 +26,7 @@ use gfx_ui::{
     text::{TextAlign, TextWeight, TextWrap},
     var::StateCell,
 };
-pub use render::{ButtonRender, ButtonRenderProps};
+pub use render::{ButtonRender, ButtonRenderLink, ButtonRenderProps};
 use std::rc::Rc;
 
 #[derive(Clone, Copy)]

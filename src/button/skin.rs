@@ -2,8 +2,8 @@
 mod events;
 
 use super::{
-    Appearance, ButtonEvents, ButtonLayout, ButtonProps, ButtonSize, ButtonVariant,
-    ButtonVisualState, shadow,
+    Appearance, ButtonEvents, ButtonLayout, ButtonProps, ButtonRenderLink, ButtonSize,
+    ButtonVariant, ButtonVisualState, shadow,
 };
 use crate::{
     bindings::Bindings,
@@ -51,7 +51,14 @@ pub(super) struct Setup<'a> {
 
 pub(super) enum Action<'a> {
     Button(ButtonEvents),
-    Link { href: &'a str, events: ButtonEvents },
+    Link {
+        href: &'a str,
+        events: ButtonEvents,
+    },
+    RenderLink {
+        link: &'a ButtonRenderLink<'a>,
+        events: ButtonEvents,
+    },
 }
 
 pub(super) struct Applied {
@@ -168,7 +175,12 @@ impl Skin {
             _ => Vec::new(),
         };
         let color_style = appearance.clone();
-        let link = matches!(action, Action::Link { .. });
+        let bare_link = matches!(action, Action::Link { .. });
+        let rendered_link = match &action {
+            Action::RenderLink { link, .. } => Some(*link),
+            _ => None,
+        };
+        let link = bare_link || rendered_link.is_some();
         let form =
             (!link && props.native_button && props.form.button_type != super::ButtonType::Button)
                 .then_some(props.form);
@@ -181,7 +193,7 @@ impl Skin {
                 let mut base = button_colors(tokens, variant, state, expanded, invalid);
                 // The bare buttonVariants recipe retains border-transparent. Button's cn removes
                 // it when Outline supplies border-border. Dark and focus selectors still win.
-                if link
+                if bare_link
                     && variant == ButtonVariant::Outline
                     && tokens.mode == Mode::Light
                     && !state.focused
@@ -254,7 +266,7 @@ impl Skin {
         let attributes = crate::data::Attributes::default();
         self.data.bind(
             ctx,
-            &gfx_ui::var::State::new(if link {
+            &gfx_ui::var::State::new(if bare_link {
                 attributes
             } else {
                 attributes.with("slot", "button")
@@ -317,22 +329,47 @@ impl Skin {
                 self.bindings.on_retire(move || semantics.clear_url());
                 events
             }
+            Action::RenderLink { link, events } => {
+                root.semantic_role(SemanticRole::Button)
+                    .semantic_url(link.href);
+                let semantics = root.semantics_handle();
+                self.bindings.on_retire(move || semantics.clear_url());
+                events
+            }
         };
         let handlers = events::Handlers {
             control: &self.control,
             bindings: &self.bindings,
             availability: &availability,
-            link,
+            bare_link,
+            rendered_link: rendered_link.is_some(),
             composite: toolbar_focusable.is_some(),
             keys: props.activation_keys,
             focus: actual_focus.clone(),
             events,
         };
+        let default_submitter =
+            form.map(|props| FormButton::new(ctx, owner, props, disabled.clone()));
         if direct {
             let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
             handlers.install(root, &mut writer);
+            if let Some(link) = rendered_link {
+                let href = link.href.to_owned();
+                let navigate = link.navigate.clone();
+                writer.set_activation_default(move |event| {
+                    if !disabled.get_val() {
+                        navigate(&href, event)?;
+                    }
+                    Ok(())
+                });
+            } else if let Some(button) = default_submitter {
+                writer.set_activation_default(move |event| button.activate(event));
+            }
         } else {
             handlers.install(root, ctx);
+            if let Some(button) = default_submitter {
+                ctx.set_activation_default(owner, move |event| button.activate(event))?;
+            }
         }
         let tokens = theme.tokens.clone();
         let state = self.control.state.clone();
@@ -591,21 +628,6 @@ impl Skin {
             root.semantic_expanded(&expanded);
         } else {
             root.semantics_handle().clear_expanded();
-        }
-        if let Some(form) = form {
-            let button = FormButton::new(ctx, owner, form, disabled);
-            if direct {
-                let registration = std::rc::Rc::downgrade(&button);
-                self.bindings.on_retire(move || drop(button));
-                ctx.set_activation_default(owner, move |event| {
-                    if let Some(button) = registration.upgrade() {
-                        button.activate(event)?;
-                    }
-                    Ok(())
-                })?;
-            } else {
-                ctx.set_activation_default(owner, move |event| button.activate(event))?;
-            }
         }
         availability.install(root, &self.bindings);
         if let Some(group) = group {

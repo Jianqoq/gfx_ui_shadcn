@@ -166,7 +166,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         }
         let group = match &action {
             skin::Action::Button(_) => self.group.as_ref(),
-            skin::Action::Link { .. } => None,
+            skin::Action::Link { .. } | skin::Action::RenderLink { .. } => None,
         };
         let skin = self.skin.as_mut().unwrap();
         let authored = self.authored.as_mut().unwrap();

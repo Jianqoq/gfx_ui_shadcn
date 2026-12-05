@@ -130,11 +130,20 @@ and `authored_form` for the native submitter or reset action. Typed styles are
 supported through `configure_with_style`. Set `button.native_button = false` for
 a custom element root.
 
-The authored activation callbacks run first. Calling `prevent_default` cancels the form
-action while allowing the remaining activation callbacks to complete. Reconfiguration
-replaces the component's callbacks and form association while keeping the caller's handlers
-and native ID. This uses native scoped event bindings because removing all events from the node
-would retire the caller's behavior. The recipe uses the same GFX Motion bindings as ButtonContent.
+The authored activation callbacks run first. Use `prevent_default` to cancel the form or
+navigation default. Use `prevent_component_action` to skip the Button callback while keeping
+the native default. Reconfiguration replaces the component's callbacks and form association
+while keeping the caller's handlers and native ID. Removing the form action restores the
+default that the widget already owned. Scoped event bindings give each layer its own lifetime.
+The recipe shares the GFX Motion bindings used by ButtonContent.
+
+For an anchor root, supply `ButtonRenderLink::new(href, navigate)` as `ButtonRenderProps::link`.
+The surface exposes Button semantics and keeps the anchor destination. Enter and primary click
+take the ordinary activation route, followed by the navigation default. Space release goes
+straight to the Button callback. An authored raw key handler can cancel this Space action with
+`prevent_keyboard_activation`. A disabled anchor can retain Tab focus and its raw pointer click
+callbacks while suppressing the Button action and navigation. The navigation callback receives
+the destination and the native activation context so the application can handle navigation.
 
 ## Authored Button content
 

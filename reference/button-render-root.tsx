@@ -15,6 +15,7 @@ function Fixture() {
   const [events, setEvents] = useState<string[]>([])
   const [policy, setPolicy] = useState<Policy>("allow")
   const [disabled, setDisabled] = useState(false)
+  const [cancelLinkSpace, setCancelLinkSpace] = useState(false)
   const [roomy, setRoomy] = useState(false)
   const authored = useRef<HTMLButtonElement>(null)
   const wrapper = useRef<HTMLElement>(null)
@@ -44,7 +45,9 @@ function Fixture() {
     </form>
     <Button nativeButton={false} disabled={disabled} focusableWhenDisabled data-testid="outer-link"
       variant="link" onClick={() => log("button:link")} render={
-        <a href="#destination" data-testid="link" onClick={() => log("authored:link")} />
+        <a href="#destination" data-testid="link" onClick={() => log("authored:link")} onKeyUp={event => {
+          if (cancelLinkSpace && event.key === " ") event.preventBaseUIHandler()
+        }} />
       }>Destination</Button>
     <Button nativeButton={false} disabled={disabled} data-testid="custom"
       onClick={() => log("button:custom")} render={(props, state) => (
@@ -52,6 +55,7 @@ function Fixture() {
       )}>Custom action</Button>
     <span id="destination">Destination target</span>
     <button hidden data-testid="reset" onClick={() => flushSync(() => setEvents([]))} />
+    <button hidden data-testid="cancel-link-space" onClick={() => flushSync(() => setCancelLinkSpace(true))} />
     <button hidden data-testid="toggle-disabled" onClick={() => flushSync(() => setDisabled(value => !value))} />
     <button hidden data-testid="toggle-size" onClick={() => flushSync(() => setRoomy(value => !value))} />
     <button hidden data-testid="check-refs"

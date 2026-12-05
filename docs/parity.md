@@ -115,12 +115,13 @@ Chromium anchor and native link share Tab, Enter, Space and pointer expectations
 [Styling a native link](button-style.md#styling-a-native-link)
 
 ButtonRender applies the recipe to the caller's native surface and keeps that surface's
-identity, children and activation callbacks through a recipe update. It covers native submit
-roots, custom element roots, authored attribute precedence and default cancellation. The
-[author-root scene](../examples/button_render_root.rs) compares the four Nova/Vega and theme
+identity, children and activation callbacks through a recipe update. The authored-root
+comparison covers submit buttons, custom elements, and anchors. It checks independent
+cancellation of the component action and native default, restores the authored default when
+a submitter retires, and verifies anchor keyboard, pointer, and disabled behavior.
+The [native scene](../examples/button_render_root.rs) compares the four Nova/Vega and theme
 combinations against the pinned [Chromium capture](../tests/fixtures/button-render-root-browser.json).
-Button remains `in_progress`. Styled anchor render roots, authored cancellation of only the
-component handler, and native/browser font rasterization still need review.
+Button remains `in_progress` pending native/browser font rasterization review.
 
 ![Native button states](screenshots/native-buttons.png)
 

@@ -5,8 +5,8 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/button-render-root.html": "d5e3bb4b1267ca6b453367ebf9c039138081be6621fba54bc8512b4f94274458",
-    "reference/button-render-root.tsx": "cbc8da20d54864e3f16877971e78255c895a8258a0cdc83bd9283ad608ef92a7",
-    "reference/capture-button-render-root.mjs": "52437808c1636fd8dad97a872120e39a733b8519b826f5184b318f5667e409af",
+    "reference/button-render-root.tsx": "e9cea2a4205f9bdc4291bb6f13cf9344b8f6613cfb239a96fe151976b9968fc0",
+    "reference/capture-button-render-root.mjs": "4f355489e9ebd57709e9b216fa74afac864167ace8614c6af0f83538ba5352ca",
     "reference/node_modules/@base-ui/react/button/Button.mjs": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
     "reference/node_modules/@base-ui/react/internals/useRenderElement.mjs": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
@@ -131,6 +131,10 @@
               "button:link"
             ],
             "hash": "#destination"
+          },
+          "blockedSpace": {
+            "events": [],
+            "hash": ""
           }
         },
         "custom": {
@@ -319,6 +323,10 @@
               "button:link"
             ],
             "hash": "#destination"
+          },
+          "blockedSpace": {
+            "events": [],
+            "hash": ""
           }
         },
         "custom": {
@@ -507,6 +515,10 @@
               "button:link"
             ],
             "hash": "#destination"
+          },
+          "blockedSpace": {
+            "events": [],
+            "hash": ""
           }
         },
         "custom": {
@@ -695,6 +707,10 @@
               "button:link"
             ],
             "hash": "#destination"
+          },
+          "blockedSpace": {
+            "events": [],
+            "hash": ""
           }
         },
         "custom": {

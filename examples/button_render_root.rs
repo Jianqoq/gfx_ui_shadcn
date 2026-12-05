@@ -1,8 +1,8 @@
 //! Real-window comparison for a native Button rendered on its supplied root.
 use gfx_ui_shadcn::{
     button::{
-        ButtonEvents, ButtonFormProps, ButtonLayout, ButtonProps, ButtonRender, ButtonRenderProps,
-        ButtonSize, ButtonStyle, ButtonType, ButtonVariant,
+        ButtonEvents, ButtonFormProps, ButtonLayout, ButtonProps, ButtonRender, ButtonRenderLink,
+        ButtonRenderProps, ButtonSize, ButtonStyle, ButtonType, ButtonVariant,
     },
     form::{Form, FormEvents, FormProps},
     gfx_ui::{
@@ -11,12 +11,12 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget, WidgetInit},
         command::Command,
         elements::{DynChildren, Text},
-        input::{Key, NamedKey},
+        input::{ElementState, Key, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         motion::MotionPolicy,
         prelude::*,
-        semantics::AutomationValue,
+        semantics::{AutomationValue, SemanticRole},
         var::{State, StateCell},
     },
     style::Style,
@@ -28,6 +28,7 @@ use std::{cell::RefCell, rc::Rc, time::Duration};
 #[derive(Clone)]
 struct Trace {
     events: Rc<RefCell<Vec<String>>>,
+    hash: Rc<RefCell<String>>,
     value: State<String>,
 }
 
@@ -37,15 +38,30 @@ impl Trace {
         self.publish();
     }
 
+    fn navigate(&self, href: &str) {
+        self.hash.borrow_mut().replace_range(.., href);
+        self.publish();
+    }
+
     fn clear(&self) {
         self.events.borrow_mut().clear();
+        self.hash.borrow_mut().clear();
         self.publish();
     }
 
     fn publish(&self) {
-        self.value
-            .set(serde_json::to_string(&*self.events.borrow()).unwrap());
+        self.value.set(
+            serde_json::json!({ "events": &*self.events.borrow(), "hash": &*self.hash.borrow() })
+                .to_string(),
+        );
     }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Cancellation {
+    Allow,
+    NativeDefault,
+    Component,
 }
 
 struct AuthoredPadding;
@@ -65,7 +81,7 @@ struct FixtureState {
     applied: Option<(bool, bool)>,
 }
 
-#[component(hierarchy:root {form native custom}, prepare:prepare)]
+#[component(hierarchy:root {form native link custom}, prepare:prepare)]
 struct Fixture {
     #[child]
     root: DynChildren,
@@ -73,6 +89,8 @@ struct Fixture {
     form: Form,
     #[child]
     native: ButtonRender,
+    #[child]
+    link: ButtonRender,
     #[child]
     custom: ButtonRender,
     #[default(None)]
@@ -165,16 +183,20 @@ impl WidgetInit for Fixture {
         theme.provide_text_style(ctx, self.root.id())?;
         let trace = Trace {
             events: Rc::default(),
-            value: State::new("[]".to_owned()),
+            hash: Rc::default(),
+            value: State::new(String::new()),
         };
+        trace.publish();
         self.root.semantic_value(&trace.value);
-        let cancel = StateCell::new(false);
+        let cancel = StateCell::new(Cancellation::Allow);
         let pointer_policy = cancel.clone();
         let authored = trace.clone();
         self.native.root.on_activated(ctx, move |event| {
             authored.push("authored:native");
-            if pointer_policy.get_val() {
-                event.prevent_default();
+            match pointer_policy.get_val() {
+                Cancellation::Allow => {}
+                Cancellation::NativeDefault => event.prevent_default(),
+                Cancellation::Component => event.prevent_component_action(),
             }
             Ok(())
         });
@@ -185,6 +207,11 @@ impl WidgetInit for Fixture {
         })?;
         let submitted = trace.clone();
         let id = self.native.root.id();
+        let fallback = trace.clone();
+        ctx.set_activation_default(id, move |_| {
+            fallback.push("authored:default");
+            Ok(())
+        })?;
         self.form.configure(
             ctx,
             FormProps::default(),
@@ -201,6 +228,60 @@ impl WidgetInit for Fixture {
             },
         )?;
         let disabled = StateCell::new(false);
+        let block_space = StateCell::new(false);
+        let key_policy = block_space.clone();
+        self.link.root.on_keyboard_input(ctx, move |event, _| {
+            if key_policy.get_val()
+                && event.event.logical_key == Key::Named(NamedKey::Space)
+                && event.event.state == ElementState::Released
+            {
+                event.prevent_keyboard_activation();
+            }
+            Ok(())
+        });
+        let authored = trace.clone();
+        self.link.root.on_activated(ctx, move |_| {
+            authored.push("authored:link");
+            Ok(())
+        });
+        let raw = trace.clone();
+        let unavailable = disabled.clone();
+        self.link.root.on_clicked(ctx, MouseButton::Left, move |_| {
+            if unavailable.get_val() {
+                raw.push("authored:link");
+            }
+            Ok(())
+        });
+        let readout = trace.clone();
+        let link = ButtonRenderLink::new("#destination", move |href, _| {
+            readout.navigate(href);
+            Ok(())
+        });
+        let action = trace.clone();
+        self.link.configure(
+            ctx,
+            &theme,
+            ButtonRenderProps {
+                button: ButtonProps {
+                    accessible_name: Some("Destination"),
+                    disabled: Some(&disabled),
+                    focusable_when_disabled: true,
+                    variant: ButtonVariant::Link,
+                    ..Default::default()
+                },
+                link: Some(&link),
+                ..Default::default()
+            },
+            ButtonEvents::new(move |_| {
+                action.push("button:link");
+                Ok(())
+            }),
+        )?;
+        self.link.root.automation_id("link");
+        self.link.root.handle().push_with::<Text, _>(|text, _| {
+            text.text("Destination".to_owned());
+            Ok(())
+        })?;
         let custom = trace.clone();
         self.custom.configure(
             ctx,
@@ -235,11 +316,24 @@ impl WidgetInit for Fixture {
                 Ok(())
             }),
         )?;
-        let cancel_default = cancel.clone();
+        for (command, choice) in [
+            ("cancel", Cancellation::NativeDefault),
+            ("prevent-base", Cancellation::Component),
+            ("allow", Cancellation::Allow),
+        ] {
+            let cancel = cancel.clone();
+            ctx.register_command(
+                command_owner,
+                &Command::new(command, command, move |_| {
+                    cancel.set(choice);
+                    Ok(())
+                }),
+            )?;
+        }
         ctx.register_command(
             command_owner,
-            &Command::new("cancel", "Cancel native default", move |_| {
-                cancel_default.set(true);
+            &Command::new("cancel-link-space", "Cancel link Space", move |_| {
+                block_space.set(true);
                 Ok(())
             }),
         )?;
@@ -255,13 +349,6 @@ impl WidgetInit for Fixture {
             command_owner,
             &Command::new("clear", "Clear events", move |_| {
                 clear.clear();
-                Ok(())
-            }),
-        )?;
-        ctx.register_command(
-            command_owner,
-            &Command::new("allow", "Allow native default", move |_| {
-                cancel.set(false);
                 Ok(())
             }),
         )?;
@@ -301,7 +388,12 @@ async fn expect(ui: &UiAutomation, expected: &Value) -> anyhow::Result<()> {
     let Some(AutomationValue::Text(events)) = &node.value else {
         anyhow::bail!("trace does not carry the event list")
     };
-    assert_eq!(&serde_json::from_str::<Value>(events)?, expected);
+    let actual: Value = serde_json::from_str(events)?;
+    if expected.is_array() {
+        assert_eq!(&actual["events"], expected);
+    } else {
+        assert_eq!(&actual, expected);
+    }
     Ok(())
 }
 
@@ -318,6 +410,7 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
         .unwrap();
     let native = ui.find_by_id("native").await?;
     let custom = ui.find_by_id("custom").await?;
+    let link = ui.find_by_id("link").await?;
     let initial = ui.semantics_snapshot().await?;
     let hosted = initial.unique_node_by_automation_id("native").unwrap();
     let id = hosted.id;
@@ -331,6 +424,10 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     native.focus().await?;
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     expect(&ui, &scene["native"]["enter"]).await?;
+    ui.invoke_command("clear").await?;
+    ui.invoke_command("prevent-base").await?;
+    native.click().await?;
+    expect(&ui, &scene["native"]["prevent-base"]).await?;
     ui.invoke_command("clear").await?;
     ui.invoke_command("cancel").await?;
     native.click().await?;
@@ -352,8 +449,33 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.invoke_command("ordinary").await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     native.click().await?;
-    // Both callbacks survive removal of the type=submit default.
-    expect(&ui, &scene["native"]["prevent-default"]).await?;
+    // Removing the submitter reveals the default that the authored widget already owned.
+    expect(
+        &ui,
+        &serde_json::json!(["authored:native", "button:native", "authored:default"]),
+    )
+    .await?;
+    let anchor = link.snapshot().await?;
+    assert_eq!(anchor.role, SemanticRole::Button);
+    assert_eq!(anchor.url.as_deref(), Some("#destination"));
+    assert_eq!(
+        f64::from(anchor.bounds.height),
+        scene["initial"]["link"]["height"].as_f64().unwrap(),
+    );
+    for (gesture, key) in [("Space", NamedKey::Space), ("Enter", NamedKey::Enter)] {
+        ui.invoke_command("clear").await?;
+        link.focus().await?;
+        ui.press_key(Key::Named(key)).await?;
+        expect(&ui, &scene["activation"]["link"][gesture]).await?;
+    }
+    ui.invoke_command("clear").await?;
+    link.click().await?;
+    expect(&ui, &scene["activation"]["link"]["click"]).await?;
+    ui.invoke_command("clear").await?;
+    ui.invoke_command("cancel-link-space").await?;
+    link.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    expect(&ui, &scene["activation"]["link"]["blockedSpace"]).await?;
     for (gesture, key) in [("Space", NamedKey::Space), ("Enter", NamedKey::Enter)] {
         ui.invoke_command("clear").await?;
         custom.focus().await?;
@@ -368,6 +490,18 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let snapshot = ui.semantics_snapshot().await?;
     let node = snapshot.unique_node_by_automation_id("custom").unwrap();
     assert!(node.disabled);
+    let disabled_link = link.snapshot().await?;
+    assert!(disabled_link.disabled && disabled_link.focusable);
+    assert!(!disabled_link.invokable);
+    native.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    assert!(link.snapshot().await?.focused);
+    ui.invoke_command("clear").await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    expect(&ui, &scene["disabled"]["linkEnter"]).await?;
+    ui.click(disabled_link.bounds.center().unwrap(), MouseButton::Left)
+        .await?;
+    expect(&ui, &scene["disabled"]["linkClick"]).await?;
     println!("Authored native Button root verified for {style}/{mode}");
     Ok(())
 }

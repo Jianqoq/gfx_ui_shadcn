@@ -1,11 +1,16 @@
 use super::{Bindings, ButtonAvailability, ButtonEvents, Control, Rect, StateCell, Widget};
-use gfx_ui::{build::EventHandler, interaction::ActivationKeys};
+use gfx_ui::{
+    build::EventHandler,
+    input::{ElementState, Key, NamedKey},
+    interaction::ActivationKeys,
+};
 
 pub(super) struct Handlers<'a> {
     pub control: &'a Control,
     pub bindings: &'a Bindings,
     pub availability: &'a ButtonAvailability,
-    pub link: bool,
+    pub bare_link: bool,
+    pub rendered_link: bool,
     pub composite: bool,
     pub keys: ActivationKeys,
     pub focus: StateCell<bool>,
@@ -14,7 +19,7 @@ pub(super) struct Handlers<'a> {
 
 impl Handlers<'_> {
     pub fn install(self, root: &mut Rect, registration: &mut impl EventHandler) {
-        if self.link {
+        if self.bare_link {
             self.control.install_link(
                 root,
                 registration,
@@ -22,12 +27,17 @@ impl Handlers<'_> {
                 &self.availability.native_disabled,
             );
         } else {
+            let keys = match (self.rendered_link, self.keys) {
+                (true, ActivationKeys::EnterAndSpace) => ActivationKeys::Enter,
+                (true, ActivationKeys::Space) => ActivationKeys::None,
+                (_, keys) => keys,
+            };
             self.control.install_button(
                 root,
                 registration,
                 self.bindings,
                 self.availability,
-                self.keys,
+                keys,
                 self.composite,
             );
         }
@@ -41,8 +51,27 @@ impl Handlers<'_> {
             self.focus.set_if_changed(false);
             Ok(())
         });
+        if self.rendered_link
+            && matches!(
+                self.keys,
+                ActivationKeys::EnterAndSpace | ActivationKeys::Space
+            )
+            && let Some(callback) = self.events.on_activate.clone()
+        {
+            let owner = root.id();
+            root.on_passive_keyboard_input(registration, move |event, _| {
+                if event.event.logical_key == Key::Named(NamedKey::Space)
+                    && event.event.state == ElementState::Released
+                {
+                    event.run_keyboard_component_action(owner, |event| callback(event))?;
+                }
+                Ok(())
+            });
+        }
         root.on_activated(registration, move |event| {
-            if let Some(callback) = &self.events.on_activate {
+            if !event.component_action_prevented()
+                && let Some(callback) = &self.events.on_activate
+            {
                 callback(event)?;
             }
             Ok(())
