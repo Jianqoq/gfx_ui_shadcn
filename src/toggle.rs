@@ -148,6 +148,7 @@ impl Toggle {
             self.control
                 .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
             let interaction = self.root.interaction_handle();
+            interaction.set_enter_activation_repeats(true);
             // Base UI composite items activate on Space down, with keyboard provenance.
             interaction.set_space_activation_on_press(self.group.is_some());
             interaction.set_descendant_click_activation(props.custom);

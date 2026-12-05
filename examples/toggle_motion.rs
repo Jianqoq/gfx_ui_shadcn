@@ -12,6 +12,8 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
+        semantics::AutomationValue,
+        var::StateCell,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -19,6 +21,15 @@ use gfx_ui_shadcn::{
     toggle_group::{ToggleGroup, ToggleGroupEvents, ToggleGroupProps, ToggleGroupState},
 };
 use std::{cell::Cell, rc::Rc, time::Duration};
+
+fn repeat_key_phases(key: NamedKey) -> [(&'static str, KeyInput); 3] {
+    let press = KeyInput::pressed(Key::Named(key));
+    [
+        ("down", press.clone()),
+        ("repeat", press.clone().repeat(true)),
+        ("up", press.released_version()),
+    ]
+}
 
 fn profile() -> (&'static str, &'static str, String) {
     (
@@ -131,6 +142,8 @@ impl WidgetInit for Scene {
             (&mut self.before, "before", "Before"),
             (&mut self.after, "after", "After"),
         ] {
+            let count = StateCell::new(0_u32);
+            let activations = count.clone();
             button.configure(
                 ctx,
                 &theme,
@@ -139,9 +152,14 @@ impl WidgetInit for Scene {
                     variant: ButtonVariant::Outline,
                     ..Default::default()
                 },
-                ButtonEvents::default(),
+                ButtonEvents::new(move |event| {
+                    assert_eq!(event.event.source, ActivationSource::Keyboard);
+                    activations.set(activations.get_val() + 1);
+                    Ok(())
+                }),
             )?;
             button.automation_id(name);
+            button.root.semantic_value(&count);
         }
         let owner = self.subject.clone();
         let subject_state = ToggleState::default();
@@ -298,6 +316,23 @@ fn main() -> anyhow::Result<()> {
                 );
                 ui.move_mouse((432.0, 110.0)).await?;
                 ui.find_by_id("before").await?.focus().await?;
+                let phases = repeat_key_phases(NamedKey::Enter)
+                    .into_iter()
+                    .chain(repeat_key_phases(NamedKey::Space));
+                let expected = frame["buttonKeyboard"].as_array().unwrap();
+                assert_eq!(expected.len(), 6);
+                for ((phase, input), count) in phases.zip(expected) {
+                    let key = input.logical_key.clone();
+                    ui.key(input).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let snapshot = ui.semantics_snapshot().await?;
+                    let button = snapshot.unique_node_by_automation_id("before").unwrap();
+                    assert_eq!(
+                        button.value,
+                        count.as_f64().map(AutomationValue::Number),
+                        "Button {key:?} {phase}"
+                    );
+                }
                 let resting = ui.screenshot_logical(strip).await?;
                 ui.press_key(Key::Named(NamedKey::Tab)).await?;
                 ui.invoke_command("seek-quarter").await?;
@@ -361,10 +396,20 @@ fn main() -> anyhow::Result<()> {
                     ui.press_key(Key::Named(NamedKey::Space)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                 }
+                let expected = frame["enter"].as_array().unwrap();
+                let phases = repeat_key_phases(NamedKey::Enter);
+                assert_eq!(expected.len(), phases.len());
+                for ((phase, input), pressed) in phases.into_iter().zip(expected) {
+                    ui.key(input).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let snapshot = ui.semantics_snapshot().await?;
+                    let toggle = snapshot.unique_node_by_automation_id("subject").unwrap();
+                    assert_eq!(toggle.pressed, pressed.as_bool(), "{variant} Enter {phase}");
+                }
                 assert_eq!(
                     ui.screenshot_logical(strip).await?.rgba8(),
                     quarter.rgba8(),
-                    "Space restarted the focus shadow"
+                    "Keyboard activation restarted the focus shadow"
                 );
                 let snapshot = ui.semantics_snapshot().await?;
                 let node = snapshot.unique_node_by_automation_id("subject").unwrap();

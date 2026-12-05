@@ -10,7 +10,7 @@
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-motion.html": "737db7c3163f5d3c8dd7fa5a748370ca79c1d741e1aa22ea68a229f1bf94240a",
     "reference/toggle-motion.tsx": "932242458513ddbd1507df7e471a9a617cc0922be5c22ab4f715ef461b1a7915",
-    "reference/capture-toggle-motion.mjs": "872e7e8b5c1409def7e81e4e736a48a3883d44f8da769d1b21620994906a384c",
+    "reference/capture-toggle-motion.mjs": "6945b95e5f075c7dad3dfafa731477ba24918095629aed4743b7fd86fd4a0abd",
     "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
     "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
@@ -77,6 +77,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -190,6 +203,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -302,6 +328,19 @@
         false,
         true,
         true
+      ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ],
       "reverse": {
         "length": 35.488084285306,
@@ -383,6 +422,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -496,6 +548,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -608,6 +673,19 @@
         false,
         true,
         true
+      ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ],
       "reverse": {
         "length": 35.488084285306,
@@ -688,6 +766,19 @@
         true,
         true,
         false
+      ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ],
       "reverse": {
         "length": 35.488084285306,
@@ -802,6 +893,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -915,6 +1019,19 @@
         true,
         true
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -994,6 +1111,19 @@
         true,
         true,
         false
+      ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ],
       "reverse": {
         "length": 35.488084285306,
@@ -1108,6 +1238,19 @@
         true,
         false
       ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
       "reverse": {
         "length": 35.488084285306,
         "samples": [
@@ -1220,6 +1363,19 @@
         false,
         true,
         true
+      ],
+      "enter": [
+        false,
+        true,
+        true
+      ],
+      "buttonKeyboard": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
       ],
       "reverse": {
         "length": 35.488084285306,

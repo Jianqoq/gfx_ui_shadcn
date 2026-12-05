@@ -337,6 +337,9 @@ impl Button {
             &native_disabled,
             props.activation_keys,
         );
+        self.root
+            .interaction_handle()
+            .set_enter_activation_repeats(true);
         let focus = actual_focus.clone();
         self.root.on_focused(ctx, move |_| {
             focus.set_if_changed(true);

@@ -778,6 +778,12 @@ same-frame disable/enable writes and Space leave its painted pixels unchanged, a
 check that blur removes the ring. Chromium retains both the animation identity and its
 37.5 ms playhead across the availability batch.
 
+Base Button and both Toggle forms activate on the first Enter down and each repeated
+down. They opt into the renderer's normal keyboard repeat dispatch. The former renderer
+default filtered repeated downs before the widget received semantic activation. The
+browser and DX12 examples compare callback counts for Button, pressed state for Toggle
+and ToggleGroup, the keyboard source, and the Space sequences in the same windows.
+
 A retained Toggle keeps its property motion tracks when `configure` replaces its theme,
 state, handlers, or recipe. The former rebind recreated every track at its final value,
 causing an in-flight focus shadow and Nova geometry to jump. The widget now reacts to one

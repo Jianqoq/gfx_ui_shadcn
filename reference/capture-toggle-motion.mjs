@@ -41,7 +41,24 @@ try {
       await id("subject").waitFor()
       await page.evaluate(() => document.fonts.ready)
 
+      await id("before").evaluate(node => {
+        node.dataset.activationCount = "0"
+        node.addEventListener("click", () => {
+          node.dataset.activationCount = String(Number(node.dataset.activationCount) + 1)
+        })
+      })
       await id("before").focus()
+      const buttonKeyboard = []
+      const buttonCount = async () => Number(await id("before").getAttribute("data-activation-count"))
+      for (const key of ["Enter", "Space"]) {
+        await page.keyboard.down(key)
+        buttonKeyboard.push(await buttonCount())
+        await page.keyboard.down(key)
+        buttonKeyboard.push(await buttonCount())
+        await page.keyboard.up(key)
+        buttonKeyboard.push(await buttonCount())
+      }
+      assert.deepEqual(buttonKeyboard, [1, 2, 2, 2, 2, 3])
       await page.keyboard.press("Tab")
       assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "subject")
       const forward = await id("subject").evaluate(node => {
@@ -120,6 +137,14 @@ try {
         : [false, true, true, true, false])
       if (!released) await page.keyboard.press("Space")
 
+      await page.keyboard.down("Enter")
+      const enterDown = await isPressed()
+      await page.keyboard.down("Enter")
+      const enterRepeat = await isPressed()
+      await page.keyboard.up("Enter")
+      const enter = [enterDown, enterRepeat, await isPressed()]
+      assert.deepEqual(enter, [false, true, true])
+
       // Compare the reversal from the same frame that survived activation.
       await page.keyboard.press("Shift+Tab")
       assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "before")
@@ -171,7 +196,7 @@ try {
         assert.ok(sizeChange.samples.every(sample => sample.shadow === sizeChange.initial.shadow))
       }
       assert.deepEqual(errors, [])
-      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, space, reverse, sizeChange })
+      cases.push({ style, mode, variant, bounds: forward.bounds, forward, availabilityBatch, pressed, space, enter, buttonKeyboard, reverse, sizeChange })
       await page.close()
     }
   }
@@ -191,7 +216,7 @@ try {
     browser: await browser.version(), sources, cases,
   }, null, 2) + "\n")
   console.log(cases.length + " Toggle motion scenes / " + cases.reduce((n, test) =>
-    n + test.forward.samples.length + 2 + test.space.length + test.reverse.samples.length + (test.sizeChange?.samples.length ?? 0), 0) + " states")
+    n + test.forward.samples.length + 2 + test.space.length + test.enter.length + test.buttonKeyboard.length + test.reverse.samples.length + (test.sizeChange?.samples.length ?? 0), 0) + " states")
 } finally {
   await browser?.close()
   await server.close()
