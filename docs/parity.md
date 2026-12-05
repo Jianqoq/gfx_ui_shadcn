@@ -121,7 +121,10 @@ cancellation of the component action and native default, restores the authored d
 a submitter retires, and verifies anchor keyboard, pointer, and disabled behavior.
 The [native scene](../examples/button_render_root.rs) compares the four Nova/Vega and theme
 combinations against the pinned [Chromium capture](../tests/fixtures/button-render-root-browser.json).
-Button remains `in_progress` pending native/browser font rasterization review.
+The [Button font raster matrix](button-font-raster.md) measures 192 labels across
+default and grayscale Chromium and three native DX12 profiles. Root and label
+geometry agree within 0.012 logical px. Dark Link ink remains about 8–11% lighter
+in native grayscale. Button remains `in_progress`.
 
 ![Native button states](screenshots/native-buttons.png)
 
@@ -400,7 +403,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
-| button | in_progress | src/button.rs | 18 | 53 |
+| button | in_progress | src/button.rs | 20 | 58 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 37 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |

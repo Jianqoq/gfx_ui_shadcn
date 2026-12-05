@@ -785,7 +785,9 @@
         "src/button/render.rs",
         "tests/document_selection.rs",
         "examples/badge_selection_commands.rs",
-        "examples/card_form.rs"
+        "examples/card_form.rs",
+        "examples/button_font_raster.rs",
+        "tools/test_button_font_raster.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -840,7 +842,12 @@
         "docs/screenshots/native-card-form-vega-dark-small.png",
         "docs/screenshots/browser-card-form-vega-dark-small.png",
         "docs/screenshots/native-card-form-vega-dark-theme.png",
-        "docs/screenshots/browser-card-form-vega-dark-theme.png"
+        "docs/screenshots/browser-card-form-vega-dark-theme.png",
+        "docs/screenshots/button-font-raster/summary.json",
+        "docs/screenshots/button-font-raster/browser-default-nova-dark.png",
+        "docs/screenshots/button-font-raster/browser-gray-nova-dark.png",
+        "docs/screenshots/button-font-raster/native-gray-nova-dark.png",
+        "docs/screenshots/button-font-raster/native-rgb-nova-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": [
