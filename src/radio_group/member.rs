@@ -182,6 +182,17 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
         let flags = self.flags();
         flags.disabled || (self.0.native_button.get() && flags.input_disabled)
     }
+    pub fn publish_disabled(
+        &self,
+        bindings: &crate::bindings::Bindings,
+        disabled: &StateCell<bool>,
+    ) {
+        self.0
+            .fieldset
+            .get()
+            .expect("mounted radio")
+            .publish_disabled(bindings, disabled);
+    }
     pub fn inherited_disabled(&self) -> StateCell<bool> {
         self.0.fieldset.get().expect("mounted radio").source()
     }

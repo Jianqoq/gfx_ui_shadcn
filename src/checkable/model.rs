@@ -186,6 +186,9 @@ impl Model {
             events,
         }));
         self.reconcile();
+        self.0
+            .fieldset
+            .bind_control_disabled(&self.0.bindings, &state.disabled);
         for source in [
             &state.checked,
             &state.disabled,

@@ -436,7 +436,7 @@ impl<W: SidebarMenuLabel> DialogAction for MenuView<W> {
             .availability
             .as_ref()
             .unwrap()
-            .bind_disabled(b, state.disabled);
+            .bind_control_disabled(b, state.disabled);
         let active = p
             .active_source
             .cloned()

@@ -208,7 +208,7 @@ impl TextControl {
             .availability
             .as_ref()
             .unwrap()
-            .bind_disabled(&self.bindings, &state.disabled);
+            .bind_control_disabled(&self.bindings, &state.disabled);
         let state = &effective;
         // A popup/factory can mount after the last resize. Seed from this frame's viewport;
         // the event below then handles actual future resizes without replaying old events.

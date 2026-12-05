@@ -1,4 +1,5 @@
 //! Native data-* attributes for structural selectors, independent of paint visibility and semantics.
+mod native_disabled;
 mod presence;
 pub(crate) mod source;
 use crate::bindings::Bindings;
@@ -10,6 +11,7 @@ use gfx_ui::{
     macros::component,
     var::State,
 };
+pub(crate) use native_disabled::{FieldOpacity, NativeDisabledControl};
 pub(crate) use presence::Presence;
 pub use source::SourceElement;
 use std::{
@@ -45,6 +47,7 @@ struct Index {
     revision: Cell<u64>,
     presence_revision: Cell<u64>,
     slot_revision: Cell<u64>,
+    disabled_fields: native_disabled::DisabledFields,
     entries: RefCell<HashMap<ElementId, BTreeMap<u64, Weak<Entry>>>>,
     redraw: Weak<Cell<bool>>,
 }
@@ -56,6 +59,7 @@ impl Index {
             revision: Cell::new(0),
             presence_revision: Cell::new(0),
             slot_revision: Cell::new(0),
+            disabled_fields: native_disabled::DisabledFields::default(),
             entries: RefCell::default(),
             redraw,
         }
@@ -195,6 +199,9 @@ impl Entry {
         self.source.borrow_mut().take();
         let had_slot = self.values.take().0.contains_key("slot");
         if let Some(index) = index {
+            if self.named_group.get() == Some(source::NamedGroup::Field) {
+                index.disabled_fields.invalidate();
+            }
             if had_slot {
                 index.slot_changed();
             }

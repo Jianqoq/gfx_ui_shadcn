@@ -87,7 +87,9 @@ impl TriggerView {
         self.root.interaction_handle().set_activation_target(true);
         // Authored disabled is ARIA-only, but the default native button still inherits
         // HTML FieldSet disability, including its first-legend exception.
-        let inherited = self.availability.as_ref().unwrap().source();
+        let availability = self.availability.as_ref().unwrap();
+        let inherited = availability.source();
+        availability.publish_disabled(&self.bindings, &inherited);
         let handle = self.root.interaction_handle();
         self.bindings
             .watch(&inherited, move |value| handle.set_enabled(!value));

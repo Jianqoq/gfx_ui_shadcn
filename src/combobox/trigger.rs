@@ -150,7 +150,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             });
         let disabled = self
             .fieldset
-            .bind_disabled(&self.bindings, disabled.as_state());
+            .bind_control_disabled(&self.bindings, disabled.as_state());
         self.control.install_with_keys(
             self.inner.root.as_mut(),
             ctx,

@@ -32,7 +32,7 @@ pub struct CheckboxProps<'a> {
 pub struct Checkbox {
     #[child]
     pub root: Rect,
-    // Keep the external status ring outside the opacity layer's bounded clip.
+
     #[child]
     #[opacity]
     pub surface: Rect,
@@ -43,6 +43,8 @@ pub struct Checkbox {
     ring: Rect,
     #[child]
     hit_target: HitArea,
+    #[default(None)]
+    field_opacity: Option<crate::data::FieldOpacity>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]
@@ -76,10 +78,15 @@ impl Checkbox {
             .interaction_handle()
             .set_descendant_click_activation(true);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
+        let field_opacity = crate::data::FieldOpacity::new(ctx, self.root.as_ref());
+        self.root
+            .bind_subtree_opacity(Some(field_opacity.opacity()))?;
+        self.field_opacity = Some(field_opacity);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.model.as_ref().unwrap().prepare(ctx)
+        self.model.as_ref().unwrap().prepare(ctx)?;
+        self.field_opacity.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> checkable::CheckableContext {
         self.model.as_ref().unwrap().context()
@@ -149,7 +156,7 @@ impl Checkbox {
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
         let paint_mixed = mixed.clone();
-        let paint_disabled = state.disabled.clone();
+
         let parent_focus = props.field_label_focus.cloned().unwrap_or_default();
         let palette = self.bindings.cell(
             [
@@ -159,14 +166,11 @@ impl Checkbox {
                 mixed.dependency(),
                 invalid.dependency(),
                 parent_focus.dependency(),
-                paint_disabled.dependency(),
             ],
             move || {
-                let mut interaction = interaction.get_val();
-                interaction.disabled = paint_disabled.get_val();
                 colors(
                     tokens.get_val(),
-                    interaction,
+                    interaction.get_val(),
                     checked.get_val(),
                     paint_mixed.get_val(),
                     invalid.get_val(),
@@ -211,11 +215,7 @@ impl Checkbox {
             .border_widths(BorderWidths::all(3.0))
             .border_radius(BorderRadius::all(7.0))
             .border_color(paint(|p| p.ring));
-        let disabled = state.disabled.clone();
-        self.surface
-            .opacity(&self.bindings.cell([disabled.dependency()], move || {
-                if disabled.get_val() { 0.5 } else { 1.0 }
-            }));
+
         Ok(())
     }
 }

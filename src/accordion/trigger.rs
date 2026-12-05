@@ -56,14 +56,12 @@ impl AccordionTrigger {
         // Validate the actual Header owner before touching hooks. A removed Header can
         // leave its button alive, and numeric IDs can coincide in a different window.
         ctx.validate_widget_owner(self.view.header.as_ref())?;
-        self.view.configure(
-            ctx,
-            theme,
-            context,
-            props,
-            &self.bindings,
-            &self.availability.source(),
-        )
+        let inherited = self.availability.source();
+        self.view
+            .configure(ctx, theme, context, props, &self.bindings, &inherited)?;
+        self.availability
+            .publish_disabled(&self.bindings, &inherited);
+        Ok(())
     }
 }
 // Style overrides belong to the source Trigger button, not its generated Header wrapper.

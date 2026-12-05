@@ -11,6 +11,7 @@ pub(crate) struct Disabled(pub bool);
 pub(crate) struct Reading {
     source: scoped::Reading<Disabled>,
     disabled: StateCell<bool>,
+    control: crate::data::NativeDisabledControl,
     _bindings: Bindings,
 }
 impl Reading {
@@ -26,6 +27,7 @@ impl Reading {
         Ok(Self {
             source,
             disabled,
+            control: crate::data::NativeDisabledControl::new(ctx, owner),
             _bindings: bindings,
         })
     }
@@ -42,6 +44,19 @@ impl Reading {
             })
             .as_state()
             .clone()
+    }
+    /// Publish effective native form state separately from a rendered root's ARIA state.
+    pub fn publish_disabled(&self, bindings: &Bindings, disabled: &StateCell<bool>) {
+        self.control.bind(bindings, disabled);
+    }
+    pub fn bind_control_disabled(
+        &self,
+        bindings: &Bindings,
+        own: &StateCell<bool>,
+    ) -> StateCell<bool> {
+        let disabled = self.bind_disabled(bindings, own);
+        self.publish_disabled(bindings, &disabled);
+        disabled
     }
     pub fn is_disabled(&self) -> bool {
         self.disabled.get_val()
@@ -73,6 +88,9 @@ impl Scope {
     }
     pub fn inherited(&self) -> StateCell<bool> {
         self.inherited.source()
+    }
+    pub fn publish_disabled(&self, bindings: &Bindings, disabled: &StateCell<bool>) {
+        self.inherited.publish_disabled(bindings, disabled);
     }
     pub fn descendants(&self) -> StateCell<Disabled> {
         self.descendants.value()

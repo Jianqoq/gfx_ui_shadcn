@@ -156,7 +156,7 @@ impl DialogAction for DialogButton {
             .availability
             .as_ref()
             .unwrap()
-            .bind_disabled(&bindings, state.disabled);
+            .bind_control_disabled(&bindings, state.disabled);
         control.install(self.as_mut(), ctx, &bindings, &disabled);
         if let Some(group) = &self.group {
             // The default source button has no shadcn border. Joining still gives its

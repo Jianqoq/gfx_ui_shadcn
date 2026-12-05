@@ -95,7 +95,7 @@ impl TraceAction {
             self.availability
                 .as_ref()
                 .unwrap()
-                .bind_disabled(b, &own_disabled)
+                .bind_control_disabled(b, &own_disabled)
         } else {
             own_disabled
         };

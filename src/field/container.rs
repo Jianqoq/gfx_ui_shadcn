@@ -105,6 +105,10 @@ impl FieldSet {
         let output = self.context.disabled.clone();
         let descendants = self.availability.as_ref().unwrap().descendants();
         let current = combined.as_state().clone();
+        self.availability
+            .as_ref()
+            .unwrap()
+            .publish_disabled(&self.bindings, &current);
         let source = current.clone();
         let active = Rc::new(Cell::new(true));
         let live = active.clone();
@@ -192,6 +196,8 @@ impl FieldContent {
 pub struct Field {
     #[child]
     pub root: Rect,
+    #[default(None)]
+    _data: Option<crate::data::Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(FieldContext::default())]
@@ -199,6 +205,9 @@ pub struct Field {
 }
 impl Field {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let data = crate::data::Provider::new(ctx, self.root.as_ref())?;
+        data.set_named_group(crate::data::source::NamedGroup::Field);
+        self._data = Some(data);
         self.bindings.attach(ctx, self.id())
     }
     pub fn context(&self) -> &FieldContext {

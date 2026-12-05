@@ -382,6 +382,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .width(px(16.))
             .height(px(16.))
             .flex_shrink(0.);
+        self.fieldset
+            .publish_disabled(&self.bindings, &availability.native_disabled);
         availability.install(self.inner.root.as_mut(), &self.bindings);
         let mut paint = view;
         paint.disabled = availability.disabled;

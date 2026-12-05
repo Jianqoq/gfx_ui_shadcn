@@ -297,6 +297,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             items: items.cloned(),
             filter,
         }));
+        self.0
+            .fieldset
+            .bind_control_disabled(&self.0.bindings, &state.disabled);
         self.0.last_value.set(Some(state.value.revision()));
         self.0.active.set(None);
         self.0.pending_navigation.set(None);

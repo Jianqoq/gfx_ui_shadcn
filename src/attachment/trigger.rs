@@ -65,7 +65,7 @@ impl AttachmentTrigger {
             .availability
             .as_ref()
             .unwrap()
-            .bind_disabled(&part.bindings, &own_disabled);
+            .bind_control_disabled(&part.bindings, &own_disabled);
         self.control
             .install(self.root.as_mut(), ctx, &part.bindings, &disabled);
         self.root.interaction_handle().set_focus_target(true);

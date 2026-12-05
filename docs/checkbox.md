@@ -27,12 +27,34 @@ and actual change callbacks. The disabled span also receives programmatic
 focus and ignores a subsequent Space. The shared Switch geometry has its
 own release and actual-window regression.
 
-The component remains in progress. In the standalone disabled fixture,
-Chromium paints the checked fill at RGB 23/23/23 in light mode and
-229/229/229 in dark mode. Native paint samples at the same spot are
-139/139/139 and 120/120/120 because the native surface always applies
-disabled opacity. Field-dependent opacity, motion and authored-root
-variations also need parity coverage.
+## Disabled fill in a Field
+
+The pinned Checkbox renders a span beside a native checkbox input. A
+disabled standalone span keeps full opacity. Inside a Field, a native
+disabled descendant makes every Checkbox in that Field half opaque,
+including enabled siblings. An authored Field data attribute and an
+aria-disabled span alone do not select that rule.
+
+The previous surface always applied half opacity when its own Checkbox
+was disabled. Checkbox now composites the whole root, including its ring
+and indicator, from the Field's source state. Native and virtual form
+inputs publish their effective disability separately from ARIA. Disabled
+sources contribute to each authored ancestor Field. The projection caches
+the result by native structure, source presence and disability revisions,
+so ordinary render frames do not walk descendants. CSS-hidden inputs
+continue to participate. Removed source nodes and portals follow their
+own physical source topology.
+
+The [Field opacity comparison](screenshots/checkbox-field-opacity/summary.json)
+samples the checked fill across 28 Nova/Vega light/dark states. It covers
+the independent disabled Checkbox, a disabled Checkbox or Switch input,
+a disabled native Button or Input, the body of a disabled FieldSet, its
+first Legend exemption and restoration. An enabled sibling fades for each
+of the four disabled sources. Release regressions also check nested Fields,
+source removal and reparenting, independent contributors and Portal boundaries.
+
+Checkbox remains in progress for authored-root variants, transitions and
+the remaining visual and interaction cases.
 
 ```powershell
 cargo test --release --locked --features dx12 --test checkbox_surface --test switch_surface

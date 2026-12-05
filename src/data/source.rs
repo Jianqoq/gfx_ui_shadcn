@@ -29,6 +29,7 @@ pub enum SourceElement {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum NamedGroup {
     Message,
+    Field,
 }
 
 /// The source Portal has no element at its logical owner; its surface starts a
@@ -79,9 +80,13 @@ impl Provider {
     }
 
     pub(crate) fn set_named_group(&self, group: NamedGroup) {
-        if self.0.named_group.replace(Some(group)) != Some(group)
+        let previous = self.0.named_group.replace(Some(group));
+        if previous != Some(group)
             && let Some(index) = self.0.index.upgrade()
         {
+            if group == NamedGroup::Field || previous == Some(NamedGroup::Field) {
+                index.disabled_fields.invalidate();
+            }
             index.changed();
         }
     }

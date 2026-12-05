@@ -161,6 +161,10 @@ impl Toggle {
                 props.native_button,
                 false,
             );
+            self.availability
+                .as_ref()
+                .unwrap()
+                .publish_disabled(&self.bindings, &availability.native_disabled);
             let state = ToggleState {
                 disabled: availability.disabled.clone(),
                 ..state

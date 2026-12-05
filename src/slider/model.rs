@@ -187,6 +187,9 @@ impl Model {
             state: state.clone(),
             events,
         }));
+        self.0
+            .fieldset
+            .bind_control_disabled(&self.0.bindings, &state.disabled);
         if state.value().is_none() {
             state.set_value(raw);
         }

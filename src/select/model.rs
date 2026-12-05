@@ -236,6 +236,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             events,
         }));
         drop(old);
+        self.0
+            .fieldset
+            .bind_control_disabled(&self.0.bindings, &state.disabled);
         let weak = self.context();
         let generation = self.0.generation.get();
         let watch = state.value.watch(move || {

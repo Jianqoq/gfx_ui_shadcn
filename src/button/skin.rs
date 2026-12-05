@@ -303,6 +303,8 @@ impl Skin {
         );
         let disabled = availability.disabled.clone();
         let native_disabled = availability.native_disabled.clone();
+        self.availability
+            .publish_disabled(&self.bindings, &native_disabled);
         let part = &self.input_group;
         part.bindings.clear();
         let d = disabled.clone();

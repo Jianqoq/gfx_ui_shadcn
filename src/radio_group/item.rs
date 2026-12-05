@@ -141,6 +141,9 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             self.bindings
                 .cell([flags.dependency()], move || pick(flags.get_val()))
         };
+        // The generated radio input is a native source sibling of the retained item.
+        self.member
+            .publish_disabled(&self.bindings, flag(|f| f.input_disabled).as_state());
         let disabled = {
             let flags = flags.clone();
             self.bindings.cell([flags.dependency()], move || {

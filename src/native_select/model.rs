@@ -214,6 +214,9 @@ impl Model {
             state: state.clone(),
             events,
         }));
+        self.0
+            .fieldset
+            .bind_control_disabled(&self.0.bindings, &state.disabled);
         self.0.published.set(state.value.revision());
         let weak = self.context();
         let value = state.value.clone();
