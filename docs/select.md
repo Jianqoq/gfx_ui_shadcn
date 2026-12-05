@@ -469,6 +469,50 @@ combobox accessibility role. The custom nonnative trigger publishes a different
 element. Disabled and CSS-hidden triggers retain their actual source type. See the
 [Bubble reaction composition](bubble.md#real-buttons-in-the-reaction-row) regression.
 
+## Rich option content
+
+Use SelectItemContent with the existing SelectItemProps to place native widgets
+inside a Select option. The label in the props is the name used by accessibility
+and typeahead. Build the visual contents through content().handle() and choose
+SelectItemRender::Default or SelectItemRender::Button when configuring the option.
+
+```rust,ignore
+item.configure(
+    ctx,
+    &theme,
+    &context,
+    SelectItemProps::new("g".to_owned(), "Green Apple"),
+    SelectItemRender::Button,
+)?;
+item.content().handle().push_with::<Text, _>(|label, _| {
+    label.text("Green Apple".to_owned());
+    Ok(())
+})?;
+```
+
+The previous option coupled its fixed Text widget to both presentation and
+the selected-item alignment calculation. It also omitted the source slot.
+Both option paths now use the same native collection node, focus, availability
+and selection controller. The rich path measures the actual ItemText host,
+retains widget IDs and child handlers during reconfiguration, and applies the
+option's typography and inherited SVG color. Explicit icon sizes take priority.
+
+The source slot and the selected, highlighted and disabled attributes on the
+item track its current collection state. The button source kind participates in
+source selectors while keeping the option accessibility role and composite
+Space-down activation. Disabled options remain reachable with arrow keys.
+
+Run `node reference/capture-select-item-content.mjs` and the Release DX12
+`select_item_content` example with `SHADCN_STYLE=nova|vega`,
+`SHADCN_MODE=light|dark`, `SHADCN_SELECT_NATIVE=0|1` and
+`SHADCN_SELECT_ALIGNED=0|1` to compare the two render choices, descendant
+geometry and interaction with the pinned browser. The sixteen windows compare
+the ItemText and its child boxes within 0.21px, selected-content alignment within
+0.25px, Space down/up, click propagation and live disabled focus. The sixteen
+focused icon interior samples have the same pixel coordinates and RGB values
+as the browser captures. A release over a different row after pressing on a
+clickable child remains a separate interaction case to validate.
+
 ## Remaining required gates
 
 - Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
@@ -480,7 +524,7 @@ element. Disabled and CSS-hidden triggers retain their actual source type. See t
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.
-- Runtime hidden items, rich/custom item composition, nullable/object values in actual windows,
+- Runtime hidden items, arbitrary item render roots, nullable/object values in actual windows,
   custom-equality interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich

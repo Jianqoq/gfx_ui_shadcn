@@ -22,7 +22,7 @@ pub use scroll::SelectScrollContext;
 mod root;
 mod skin;
 mod value;
-pub use item::{SelectItem, SelectItemProps};
+pub use item::{SelectItem, SelectItemContent, SelectItemProps, SelectItemRender};
 pub use model::SelectContext;
 pub use root::Select;
 pub use value::SelectValue;

@@ -1,0 +1,2016 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/select/item/SelectItem.mjs": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
+    "reference/node_modules/@base-ui/react/select/item-text/SelectItemText.mjs": "2665186ef3e80a0f508a1ce48f663f5af97350acf559cd410fab8e907280c331",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/select-item-content.html": "637295c7808ec316b86d9ce13254af5a469a9a8b78249e177e4a31625576e388",
+    "reference/select-item-content.tsx": "eb6dc3a90465ba607d9618c207c3effb5a51b1649a9de72ba985975e2e512529",
+    "reference/capture-select-item-content.mjs": "da7ad5a0a8197e6774e992f8e8876544ec624377385a5382e8802ce09a4ea389"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": false,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -5,
+        62
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": false,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": true,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -5,
+        62
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "native": true,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": false,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -5,
+        62
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": false,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": true,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -5,
+        62
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native": true,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          28
+        ],
+        "body": [
+          6,
+          4,
+          142,
+          20
+        ],
+        "icon": [
+          6,
+          4,
+          16,
+          16
+        ],
+        "green-label": [
+          30,
+          4,
+          82.375,
+          20
+        ],
+        "trailing": [
+          120.375,
+          4,
+          8,
+          20
+        ],
+        "compact": [
+          120.375,
+          10,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": false,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -3,
+        70
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": false,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": true,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -3,
+        70
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native": true,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": false,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -3,
+        70
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": false,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": null,
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "DIV",
+        "type": null,
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": true,
+      "aligned": false,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        -3,
+        70
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native": true,
+      "aligned": true,
+      "layout": {
+        "root": [
+          0,
+          0,
+          180,
+          32
+        ],
+        "body": [
+          8,
+          6,
+          140,
+          20
+        ],
+        "icon": [
+          8,
+          6,
+          16,
+          16
+        ],
+        "green-label": [
+          32,
+          6,
+          82.375,
+          20
+        ],
+        "trailing": [
+          122.375,
+          6,
+          8,
+          20
+        ],
+        "compact": [
+          122.375,
+          12,
+          8,
+          8
+        ]
+      },
+      "initial": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": false,
+        "flags": []
+      },
+      "focused": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "highlighted"
+        ]
+      },
+      "selected": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "false",
+        "pointerEvents": "auto",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted"
+        ]
+      },
+      "disabled": {
+        "tag": "BUTTON",
+        "type": "button",
+        "role": "option",
+        "slot": "select-item",
+        "nativeDisabled": false,
+        "ariaDisabled": "true",
+        "pointerEvents": "none",
+        "focused": true,
+        "flags": [
+          "selected",
+          "highlighted",
+          "disabled"
+        ]
+      },
+      "alignment": [
+        0,
+        0
+      ],
+      "down": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      "stopped": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "picked": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          3,
+          2
+        ]
+      }
+    }
+  ]
+}

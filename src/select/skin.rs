@@ -6,7 +6,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, Text},
+    elements::{Rect, Svg},
     props::BorderRadius,
     var::StateCell,
 };
@@ -20,12 +20,11 @@ pub(super) struct ItemPaint<'a> {
 pub(super) fn item(
     ctx: &mut BuildContext,
     root: &mut Rect,
-    label: &mut Text,
     icon: &mut Svg,
     b: &Bindings,
     theme: &Theme,
     inputs: ItemPaint<'_>,
-) -> gfx_ui::errors::Result<()> {
+) -> gfx_ui::errors::Result<StateCell<Color>> {
     let (disabled, active) = (inputs.disabled, inputs.focused);
     let tokens = theme.tokens.clone();
     let a = active.clone();
@@ -80,17 +79,11 @@ pub(super) fn item(
             t.get_val().popover_foreground
         }
     });
-    let color = fg.clone();
-    label
-        .family(FONT_FAMILY)
-        .font_size(14.)
-        .line_height(20.)
-        .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
     icon.current_color(&fg);
     let d = disabled.clone();
     root.opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
     theme.provide_text_style(ctx, root.id())?;
-    Ok(())
+    Ok(fg.as_state().clone())
 }
 
 pub(super) struct TriggerPaint<'a> {
