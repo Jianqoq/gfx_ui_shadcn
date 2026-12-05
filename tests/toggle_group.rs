@@ -187,7 +187,7 @@ fn replacing_group_sources_retires_old_values_and_availability_and_keeps_member_
     });
 }
 #[test]
-fn first_available_tab_stop_is_independent_of_selection_and_disabled_state_is_live() {
+fn disabling_the_highlighted_member_leaves_its_tab_stop_unreachable_until_reenabled() {
     use std::{cell::RefCell, rc::Rc};
     with_build_context(|ctx| {
         let theme = Theme::default();
@@ -249,19 +249,18 @@ fn first_available_tab_stop_is_independent_of_selection_and_disabled_state_is_li
                 .iter()
                 .map(|h| h.is_tab_stop())
                 .collect::<Vec<_>>(),
-            [false, true, false]
+            [true, false, false]
         );
         assert!(!handles.borrow()[0].is_enabled());
         assert!(handles.borrow()[2].is_enabled());
         state.disabled.set(true);
-        assert!(
-            handles
-                .borrow()
-                .iter()
-                .all(|h| !h.is_tab_stop() && !h.is_enabled())
-        );
+        assert!(handles.borrow().iter().all(|h| !h.is_enabled()));
         state.disabled.set(false);
-        assert!(handles.borrow()[1].is_tab_stop());
+        assert!(handles.borrow()[0].is_tab_stop());
+        assert!(!handles.borrow()[0].is_enabled());
+        disabled.set(false);
+        assert!(handles.borrow()[0].is_tab_stop());
+        assert!(handles.borrow()[0].is_enabled());
     });
 }
 #[test]

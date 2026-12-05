@@ -1077,3 +1077,29 @@ with seven existing ignores, including independent source installation. Formatti
 strict all-target Release Clippy, 113 Python evidence tests, and eight pinned source
 checks passed. See [Toggle parity](parity.md#native-toggle) for the comparisons and
 remaining timing and composition coverage.
+
+## ToggleGroup availability and focus candidate
+
+Renderer 94c06740ebca9d6265921bfce89d00564d752dbd on `codex/blur-unavailable-focus-before-recording`
+validates committed focus at the recording barrier. Explicit interaction requests settle before
+the normal blur runs for an unavailable owner. Native paint and accessibility then publish the
+same focus state without waiting for another key event. The renderer passed 2,320 Release and
+documentation tests with four existing ignores, formatting, and strict all-target Release Clippy.
+
+ToggleGroup initializes its positional highlight after descendants commit as a batch. Later
+availability, reorder, and membership changes preserve that position. Native availability controls
+whether the highlighted member can accept sequential focus, independently of selection and the raw
+Tab policy. Arrow navigation skips unavailable members and ignores modified keys.
+
+Twelve DX12 comparison windows matched 148 Chromium states. Another twelve DX12 windows
+passed established Toggle and ToggleGroup regressions. See [ToggleGroup parity](parity.md#native-togglegroup)
+for the empty, all-disabled, live disable, and retained-position captures.
+
+This renderer candidate and the App-accepted minimized-client revision
+e6d803390a64f7b0b2df900260e5d3541c2bb948 come from separate lineages. App integration
+must also validate its previously accepted minimize and restore behavior.
+
+The component workspace passed 1,562 Release and documentation tests with seven existing
+ignores, including the independent source-install consumer. Formatting, strict all-target
+Release Clippy, 113 Python evidence tests and eight pinned-source checks passed. Chromium
+reproduced all 148 recorded states and both published browser captures.

@@ -251,23 +251,26 @@ fn native_navigation_preserves_pinned_axis_rtl_loop_and_disabled_skipping() {
         let (group, state, own, a) = fixture(ctx);
         let model = &group.model;
         let b = model.items()[1].1.clone();
-        let from = a.key().unwrap();
-        assert_eq!(model.target(from, ArrowLeft), b.element());
+        assert_eq!(model.target(ArrowLeft), b.element());
         state.loop_focus.set(false);
-        assert_eq!(model.target(from, ArrowLeft), a.element());
-        assert_eq!(model.target(from, End), b.element());
-        assert_eq!(model.target(b.key().unwrap(), Home), a.element());
+        assert_eq!(model.target(ArrowLeft), None);
+        assert_eq!(model.target(End), b.element());
+        model.focus(b.key().unwrap(), true);
+        assert_eq!(model.target(Home), a.element());
+        model.focus(a.key().unwrap(), true);
         state.orientation.set(Orientation::Vertical);
-        assert_eq!(model.target(from, ArrowDown), None);
-        assert_eq!(model.target(from, ArrowRight), b.element());
+        assert_eq!(model.target(ArrowDown), None);
+        assert_eq!(model.target(ArrowRight), b.element());
         state
             .direction
             .as_ref()
             .unwrap()
             .set(crate::direction::Direction::Rtl);
-        assert_eq!(model.target(from, ArrowLeft), b.element());
+        assert_eq!(model.target(ArrowLeft), b.element());
         own.disabled.set(true);
-        assert_eq!(model.target(b.key().unwrap(), Home), b.element());
+        assert_eq!(model.target(Home), b.element());
+        model.focus(b.key().unwrap(), true);
+        assert_eq!(model.target(Home), None);
     });
 }
 

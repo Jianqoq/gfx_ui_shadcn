@@ -228,15 +228,15 @@ impl Member {
             Ok(())
         });
         let item = self.clone();
-        toggle.root.on_keyboard_input(ctx, move |e, _| {
+        toggle.root.on_keyboard_input(ctx, move |e, modifiers| {
             if e.event.state == ElementState::Pressed
+                && modifiers.is_empty()
                 && let Key::Named(key) = e.event.logical_key
-                && let Some(from) = item.key()
                 && let Some(target) = item
                     .0
                     .model
                     .upgrade()
-                    .and_then(|model| Model(model).target(from, key))
+                    .and_then(|model| Model(model).target(key))
             {
                 e.request_focus(target);
             }

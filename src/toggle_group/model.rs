@@ -31,7 +31,7 @@ pub(super) struct Inner {
     config: Cell<MemberConfig>,
     order: RefCell<Vec<DynChildId>>,
     items: RefCell<HashMap<DynChildId, Member>>,
-    tab_owner: Cell<Option<DynChildId>>,
+    highlighted: Cell<Option<usize>>,
     foreground: StateCell<Option<DynChildId>>,
     layout_direction: StateCell<LayoutDirection>,
 }
@@ -45,7 +45,7 @@ impl Default for Model {
             config: Cell::default(),
             order: RefCell::default(),
             items: RefCell::default(),
-            tab_owner: Cell::default(),
+            highlighted: Cell::default(),
             foreground: StateCell::default(),
             layout_direction: StateCell::default(),
         }))
@@ -106,6 +106,29 @@ impl Model {
             .filter_map(|id| items.get(id).cloned().map(|i| (*id, i)))
             .collect()
     }
+    pub(super) fn initialize_highlight(&self) {
+        if !self.0.alive.get() || self.0.highlighted.get().is_some() {
+            return;
+        }
+        let items = self.items();
+        if items.is_empty() {
+            return;
+        }
+        // Base UI initializes on the first nonempty composite map. Individual native
+        // insert commits can expose an incomplete order, so wait for descendant preparation.
+        let initial = if self.0.state.borrow().disabled.get_val() {
+            0
+        } else {
+            items
+                .iter()
+                .position(|(_, member)| member.available())
+                .unwrap_or(0)
+        };
+        self.0.highlighted.set(Some(initial));
+        // Native enabled/focus flags independently gate actual Tab traversal.
+        items[initial].1.set_tab_stop(true);
+    }
+
     pub(super) fn refresh(&self) {
         if !self.0.alive.get() {
             return;
@@ -113,34 +136,20 @@ impl Model {
         let state = self.0.state.borrow().clone();
         let values = state.value.get_ref().clone();
         let items = self.items();
-        let owner = self
-            .0
-            .tab_owner
-            .get()
-            .filter(|key| {
-                items
-                    .iter()
-                    .any(|(id, m)| id == key && m.available() && !state.disabled.get_val())
-            })
-            .or_else(|| {
-                items
-                    .iter()
-                    .find(|(_, m)| m.available() && !state.disabled.get_val())
-                    .map(|(id, _)| *id)
-            });
-        self.0.tab_owner.set(owner);
+        let disabled = state.disabled.get_val();
+        let highlighted = self.0.highlighted.get();
         let mut config = self.0.config.get();
         config.orientation = state.orientation.get_val();
         let count = items.len();
         let foreground = self.0.foreground.get_val();
         if !items
             .iter()
-            .any(|(id, m)| Some(*id) == foreground && m.available() && !state.disabled.get_val())
+            .any(|(id, m)| Some(*id) == foreground && m.available() && !disabled)
         {
             self.0.foreground.set_if_changed(None)
         }
         batch(|| {
-            for (index, (id, item)) in items.into_iter().enumerate() {
+            for (index, (_, item)) in items.into_iter().enumerate() {
                 item.publish(
                     MemberConfig {
                         first: index == 0,
@@ -148,32 +157,40 @@ impl Model {
                         ..config
                     },
                     values.iter().any(|v| v == item.value()),
-                    state.disabled.get_val(),
-                    owner == Some(id),
+                    disabled,
+                    highlighted == Some(index),
                 );
             }
         });
     }
     pub(super) fn focus(&self, id: DynChildId, focused: bool) {
-        if focused && self.0.alive.get() && self.0.order.borrow().contains(&id) {
-            self.0.tab_owner.set(Some(id));
-            // Focus is presentation/navigation state: it does not recompute selection, joined
-            // geometry or layout. These direct handles cannot invoke model observers.
-            {
-                let order = self.0.order.borrow();
-                let items = self.0.items.borrow();
-                for key in order.iter() {
-                    if let Some(item) = items.get(key) {
-                        item.set_tab_stop(*key == id)
-                    }
+        if !focused {
+            if self.0.foreground.get_val() == Some(id) {
+                self.0.foreground.set_if_changed(None);
+            }
+            return;
+        }
+        if !self.0.alive.get() {
+            return;
+        }
+        // Focus changes the highlighted position and paint order without republishing
+        // selection or joined geometry.
+        {
+            let order = self.0.order.borrow();
+            let items = self.0.items.borrow();
+            let members = order.iter().filter_map(|key| items.get_key_value(key));
+            let Some(index) = members.clone().position(|(key, _)| *key == id) else {
+                return;
+            };
+            if self.0.highlighted.replace(Some(index)) != Some(index) {
+                for (key, member) in members {
+                    member.set_tab_stop(*key == id);
                 }
             }
-            self.0.foreground.set_if_changed(Some(id));
-        } else if self.0.foreground.get_val() == Some(id) {
-            self.0.foreground.set_if_changed(None)
         }
+        self.0.foreground.set_if_changed(Some(id));
     }
-    pub(super) fn target(&self, from: DynChildId, key: NamedKey) -> Option<ElementId> {
+    pub(super) fn target(&self, key: NamedKey) -> Option<ElementId> {
         let state = self.0.state.borrow().clone();
         if state.disabled.get_val() {
             return None;
@@ -187,28 +204,27 @@ impl Model {
             NamedKey::ArrowRight => Some(if state.right_to_left() { -1 } else { 1 }),
             _ => return None,
         };
-        let items = self
-            .items()
-            .into_iter()
-            .filter(|(_, i)| i.available())
-            .collect::<Vec<_>>();
-        if items.is_empty() {
+        let current = self.0.highlighted.get()?;
+        let items = self.items();
+        let available = |(_, member): &(DynChildId, Member)| member.available();
+        let first = items.iter().position(available)?;
+        let last = items.iter().rposition(available)?;
+        let loop_focus = state.loop_focus.get_val();
+        let target = match step {
+            None if key == NamedKey::End => last,
+            None => first,
+            Some(1) if loop_focus && current == last => first,
+            Some(1) => {
+                let start = current + 1;
+                start + items.get(start..)?.iter().position(available)?
+            }
+            Some(_) if loop_focus && current == first => last,
+            Some(_) => items.get(..current)?.iter().rposition(available)?,
+        };
+        if target == current {
             return None;
         }
-        let index = match step {
-            None if key == NamedKey::End => items.len() - 1,
-            None => 0,
-            Some(step) => {
-                let at = items.iter().position(|(id, _)| *id == from)? as isize;
-                let next = at + step;
-                if state.loop_focus.get_val() {
-                    next.rem_euclid(items.len() as isize) as usize
-                } else {
-                    next.clamp(0, items.len() as isize - 1) as usize
-                }
-            }
-        };
-        items[index].1.element()
+        items[target].1.element()
     }
     pub(super) fn request(
         &self,

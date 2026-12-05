@@ -434,7 +434,7 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 8 | 28 |
+| toggle-group | in_progress | src/toggle_group.rs | 9 | 32 |
 | toggle | in_progress | src/toggle.rs | 7 | 22 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
@@ -846,9 +846,32 @@ DirectionProvider independently governs keyboard order. The direction capture ab
 horizontal and vertical joined outlines, physical border and corner selectors, a local LTR
 override, and focus movement under mismatched visual and keyboard directions.
 
-ToggleGroup remains in_progress pending nested toolbar composition, wider custom-child
-composition cases, full transition timing, remaining accessibility edge cases
-(including empty/all-disabled composites) and broader RTL/raster fidelity.
+The first nonempty composite map sets the highlighted position to the first enabled item.
+An initially all-disabled group keeps position zero. The native queue initializes after the
+whole batch of descendants has committed, since selecting during individual insert notifications
+can observe an incomplete group. After initialization, reorder, removal, availability changes,
+and clearing/repopulating the group preserve its positional highlight. A disabled or missing
+position makes Tab skip the group. Focusing an enabled member updates the highlight and the
+focus paint order independently. Modified arrows do not move roving focus.
+
+When a focused member becomes unavailable, the renderer runs its ordinary blur before recording
+the next frame. The former input-only check left a disabled button focused in automation until
+another key or IME event arrived.
+
+[The availability browser oracle](../tests/fixtures/toggle-group-availability-browser.json)
+records 148 states across empty, initially all-disabled, and live-availability scenarios in
+Nova/Vega and Light/Dark. DX12 automation compares Tab and Shift+Tab, modified and unmodified
+arrows, focus loss, restoration after reenabling, committed order, native pressed/disabled
+semantics and retained identity. The control boxes match within one logical pixel.
+
+[Native Nova after disabling the highlighted item](screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-skip-disabled.png)
+and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-skip-disabled.png).
+
+[Native Vega after repopulating an emptied group](screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-retained-index-entry.png)
+and [the Chromium capture](screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-retained-index-entry.png).
+
+ToggleGroup remains in_progress pending nested toolbar composition, wider custom-child and
+focus-transition cases, full transition timing, and broader RTL/raster fidelity.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.
 

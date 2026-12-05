@@ -4510,7 +4510,8 @@
         "tests/toggle_direction.rs",
         "examples/toggle_direction.rs",
         "tests/toggle_inheritance.rs",
-        "examples/toggle_inheritance.rs"
+        "examples/toggle_inheritance.rs",
+        "examples/toggle_group_availability.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggle-groups.png",
@@ -4540,7 +4541,11 @@
         "docs/screenshots/toggle-inheritance/browser-toggle-inheritance-nova-light-hover.png",
         "docs/screenshots/toggle-inheritance/native-toggle-inheritance-nova-light-hover.png",
         "docs/screenshots/toggle-inheritance/browser-toggle-inheritance-vega-dark-initial.png",
-        "docs/screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png"
+        "docs/screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png",
+        "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-nova-light-skip-disabled.png",
+        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-nova-light-skip-disabled.png",
+        "docs/screenshots/toggle-group-availability/browser-toggle-group-availability-vega-dark-retained-index-entry.png",
+        "docs/screenshots/toggle-group-availability/native-toggle-group-availability-vega-dark-retained-index-entry.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

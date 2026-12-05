@@ -45,7 +45,7 @@ impl Default for ToggleGroupProps<'_> {
         }
     }
 }
-#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {content},initialize:initialize,prepare:prepare,after_prepare:initialize_highlight)]
 pub struct ToggleGroup {
     #[child]
     pub root: Rect,
@@ -86,6 +86,11 @@ impl ToggleGroup {
         self.direction.as_ref().unwrap().prepare(ctx)?;
         self.layout_direction.as_ref().unwrap().prepare(ctx)
     }
+    fn initialize_highlight(&mut self, _: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model.initialize_highlight();
+        Ok(())
+    }
+
     pub fn handle(&self) -> ToggleGroupHandle {
         ToggleGroupHandle {
             host: self.content.handle(),
