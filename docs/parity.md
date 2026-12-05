@@ -434,8 +434,8 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 9 | 44 |
-| toggle | in_progress | src/toggle.rs | 7 | 22 |
+| toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
+| toggle | in_progress | src/toggle.rs | 9 | 24 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -750,10 +750,36 @@ native surface always used LTR, so the icon stayed on its original side after th
 across Nova and Vega in both modes. DX12 compares the root, label and icon boxes within one
 logical pixel alongside keyboard focus, pressed state and node identity. The CSS capture also
 records the 150ms transition properties and keeps the box stationary during a primary press.
-Mixed-script text and transition timing review remain open. Chromium grows the focus shadow
-from zero to three logical pixels while fading it in over 150 ms in both styles. The native
-Toggle currently fades a fixed-width border. In Chromium an intervening press keeps the
-in-flight focus shadow's progress.
+Mixed-script bidirectional text and broader cross-state transition review remain open.
+A Windows probe with Inter matched mixed-script label and icon geometry within 0.18 logical
+pixels across 16 Nova/Vega and LTR/RTL cases. Six RTL Arabic, Hebrew and symbol cases still
+followed automatic paragraph direction. Setting the pinned Cosmic Text buffer direction
+corrected their order, but its RTL no-wrap measurement reported 46.99 logical pixels for
+one mixed label with a 70.46 pixel glyph span. A direct unbounded word-wrap probe reported
+the full span. Renderer paragraph direction, no-wrap alignment and intrinsic measurement
+need to be addressed together.
+
+### Toggle focus shadow motion
+
+Nova and Vega grow the outer focus shadow from zero to three logical pixels while fading it
+in over 150 ms. The previous native overlay had a fixed-width border. The renderer now paints
+the border-box shadow directly in the Toggle surface's opacity scope, including joined items.
+The CSS box-shadow property owns the focus and outline layers together. Fill, border, text
+color and opacity have independent targets, so activation can change the palette while the
+in-flight focus shadow keeps its playhead. Vega continues to switch fill, border and opacity
+immediately. Animation uses the existing native Motion driver and preserves layout.
+
+[The Chromium motion oracle](../tests/fixtures/toggle-motion-browser.json) records 108 states
+for standalone default, standalone outline and joined outline Toggles in Nova/Vega and
+Light/Dark. Standalone focus-shadow geometry, alpha and shortened reversal timing
+are checked against the native Motion clock. Twelve DX12 windows sample the real ring after 37.5 ms, verify that
+Space leaves its painted pixels unchanged, and check that blur removes the ring.
+
+[Native Nova outline at 37.5 ms](screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png)
+and [the Chromium capture](screenshots/toggle-motion/browser-toggle-motion-nova-light-outline-quarter.png).
+
+[Native Vega joined at 37.5 ms](screenshots/toggle-motion/native-toggle-motion-vega-dark-joined-quarter.png)
+and [the Chromium capture](screenshots/toggle-motion/browser-toggle-motion-vega-dark-joined-quarter.png).
 
 [Native Nova direction comparison](screenshots/toggle-direction/native-toggle-direction-nova-light.png)
 and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-nova-light.png).
@@ -925,8 +951,9 @@ and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group
 [Native Vega vertical Toolbar](screenshots/toggle-group-toolbar/native-toggle-group-toolbar-vega-dark-vertical.png)
 and [the Chromium capture](screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-vega-dark-vertical.png).
 
-ToggleGroup remains in_progress pending wider custom-child cases, full transition timing,
-and broader RTL/raster fidelity. The Toolbar composition supplies the root, group and button
+Joined ToggleGroup items share the [Toggle focus-shadow transition](#toggle-focus-shadow-motion).
+ToggleGroup remains in_progress pending wider custom-child cases, other cross-state transition
+cases, and broader RTL/raster fidelity. The Toolbar composition supplies the root, group and button
 parts used by ToggleGroup. Other Base Toolbar parts and third-party render integrations
 still lack native/browser coverage.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group

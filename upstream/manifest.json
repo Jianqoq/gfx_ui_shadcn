@@ -4511,7 +4511,9 @@
         "examples/toggle_direction.rs",
         "tests/toggle_inheritance.rs",
         "examples/toggle_inheritance.rs",
-        "examples/toggle_group_availability.rs"
+        "examples/toggle_group_availability.rs",
+        "examples/toggle_group_toolbar.rs",
+        "examples/toggle_motion.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggle-groups.png",
@@ -4557,7 +4559,9 @@
         "docs/screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-nova-light-horizontal.png",
         "docs/screenshots/toggle-group-toolbar/native-toggle-group-toolbar-nova-light-horizontal.png",
         "docs/screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-vega-dark-vertical.png",
-        "docs/screenshots/toggle-group-toolbar/native-toggle-group-toolbar-vega-dark-vertical.png"
+        "docs/screenshots/toggle-group-toolbar/native-toggle-group-toolbar-vega-dark-vertical.png",
+        "docs/screenshots/toggle-motion/browser-toggle-motion-vega-dark-joined-quarter.png",
+        "docs/screenshots/toggle-motion/native-toggle-motion-vega-dark-joined-quarter.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -4578,7 +4582,9 @@
         "tests/toggle_direction.rs",
         "examples/toggle_direction.rs",
         "tests/toggle_inheritance.rs",
-        "examples/toggle_inheritance.rs"
+        "examples/toggle_inheritance.rs",
+        "src/toggle/motion_tests.rs",
+        "examples/toggle_motion.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggles.png",
@@ -4602,7 +4608,9 @@
         "docs/screenshots/toggle-inheritance/browser-toggle-inheritance-nova-light-hover.png",
         "docs/screenshots/toggle-inheritance/native-toggle-inheritance-nova-light-hover.png",
         "docs/screenshots/toggle-inheritance/browser-toggle-inheritance-vega-dark-initial.png",
-        "docs/screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png"
+        "docs/screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png",
+        "docs/screenshots/toggle-motion/browser-toggle-motion-nova-light-outline-quarter.png",
+        "docs/screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png"
       ],
       "status": "in_progress",
       "recipe_exports": [

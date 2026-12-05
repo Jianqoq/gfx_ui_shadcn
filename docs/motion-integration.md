@@ -50,6 +50,13 @@ cycles stop with visibility/reduced-motion policy, reconfigure without allocatin
 binding, and retire with the real owner. Dialog/Accordion completion remains isolated to
 the accepted transition and participates in the same presented-completion/idle barrier.
 
+Toggle and ToggleGroupItem project CSS paint changes through independent property targets.
+The ring and outline layers share one box-shadow transition, whose spread and alpha are sampled
+together. A Space activation can retarget fill while the focus shadow keeps its original
+playhead. Border-box knockout shadows paint directly on the retained surface and participate
+in the same opacity group as the fill, border and text. Focus motion publishes paint changes
+without updating Taffy geometry. See [the Chromium comparison](parity.md#toggle-focus-shadow-motion).
+
 This fixes the driver dependency at its source; old animation interfaces and polynomial
 aliases are not retained. Regression/semantic tests exercise real native binding output,
 CSS reversal duration, completion scheduling, owner removal, repeated cycles, instant

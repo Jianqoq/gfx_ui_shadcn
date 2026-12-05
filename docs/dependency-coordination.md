@@ -1172,3 +1172,26 @@ existing ignores. The source-install consumer, formatting, strict all-target Rel
 The App still owns adoption of a paired component and renderer revision. This candidate
 uses the earlier standalone renderer lineage and requires preserving the App's accepted
 native minimize/restore behavior when integrating its locks.
+
+## Toggle focus-shadow motion candidate
+
+This component candidate retains renderer 077ff49ba2f9db6e8069e9b10747f2f8ec84918c.
+Toggle paints the expanding focus shadow as a border-box layer in its retained opacity
+scope. Fill, border, text color, opacity, and the complete shadow list retarget
+independently through native Motion. Space can update the value while preserving an
+in-flight focus shadow. The implementation removes the decorative focus-border node
+and leaves Taffy geometry independent of motion.
+
+The browser oracle captured 108 states. Standalone tests check geometry, alpha and
+reversal duration at exact native Motion playheads. Twelve DX12 motion windows cover
+standalone and joined variants and compare the actual halo before and after Space.
+The previous 40 Toggle, ToggleGroup and Toolbar Windows scenarios passed too.
+See [the parity evidence](parity.md#toggle-focus-shadow-motion).
+
+The component workspace passed 1,566 Release and documentation tests with
+seven existing ignores, including independent project source installation.
+Formatting, strict all-target Release Clippy, 113 Python evidence tests and eight
+pinned-source checks passed.
+
+This renderer revision still belongs to the independent component candidate lineup.
+App adoption must preserve and verify the accepted native minimize/restore behavior.

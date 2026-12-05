@@ -1,5 +1,8 @@
 //! Native two-state button, translated from the pinned Base Toggle.
 mod content;
+#[cfg(test)]
+mod motion_tests;
+mod paint;
 mod skin;
 mod state;
 pub mod style;
@@ -38,7 +41,7 @@ pub struct ToggleProps<'a> {
     /// propagation or owns independent focus/activation.
     pub custom: bool,
 }
-#[component(hierarchy:root {surface {leading label trailing content} ring},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {leading label trailing content}},initialize:initialize,prepare:prepare)]
 pub struct Toggle {
     #[child]
     pub root: Rect,
@@ -53,9 +56,6 @@ pub struct Toggle {
     pub trailing: Svg,
     #[child]
     pub content: DynChildren,
-    #[child]
-    #[overlay]
-    ring: Rect,
     #[default(None)]
     pub(crate) group: Option<crate::toggle_group::Member>,
     #[default(Bindings::default())]

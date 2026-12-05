@@ -1,0 +1,124 @@
+import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
+import fs from "node:fs/promises"
+import path from "node:path"
+import { chromium } from "playwright-core"
+import { createServer } from "vite"
+import "./generate.mjs"
+
+const root = import.meta.dirname
+const repo = path.join(root, "..")
+const artifacts = path.join(repo, "artifacts")
+await fs.mkdir(artifacts, { recursive: true })
+const server = await createServer({
+  root, configFile: path.join(root, "vite.config.mjs"),
+  optimizeDeps: { entries: ["toggle-motion.html"] },
+  server: { host: "127.0.0.1", port: 4296, strictPort: true },
+})
+
+let browser
+try {
+  await server.listen()
+  browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    headless: true,
+  })
+  const cases = []
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    for (const variant of ["default", "outline", "joined"]) {
+      const page = await browser.newPage({ viewport: { width: 460, height: 130 }, deviceScaleFactor: 1 })
+      const errors = []
+      page.on("pageerror", error => errors.push(error.message))
+      await page.goto("http://127.0.0.1:4296/toggle-motion.html?" + new URLSearchParams({ style, mode, variant }))
+      const id = name => page.getByTestId(name)
+      await id("subject").waitFor()
+      await page.evaluate(() => document.fonts.ready)
+
+      await id("before").focus()
+      await page.keyboard.press("Tab")
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "subject")
+      const forward = await id("subject").evaluate(node => {
+        const css = getComputedStyle(node)
+        const rest = [...node.getAnimations()]
+        const shadow = rest.find(animation => animation.transitionProperty === "box-shadow")
+        window.activeToggleShadow = shadow
+        for (const animation of rest) animation.pause()
+        const length = Number(shadow.effect.getTiming().duration)
+        const easing = css.transitionTimingFunction
+        const samples = [0, 37.5, 75, 112.5, 150].map(time => {
+          for (const animation of rest) animation.currentTime = time
+          return { time, shadow: css.boxShadow }
+        })
+        for (const animation of rest) animation.currentTime = 37.5
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return { length, easing, samples, bounds: [x, y, width, height] }
+      })
+      assert.equal(forward.length, 150)
+      assert.equal(forward.easing, "cubic-bezier(0.4, 0, 0.2, 1)")
+
+      if ((style === "nova" && mode === "light" && variant === "outline")
+        || (style === "vega" && mode === "dark" && variant === "joined")) {
+        await page.screenshot({ path: path.join(artifacts, `browser-toggle-motion-${style}-${mode}-${variant}-quarter.png`) })
+      }
+
+      await page.keyboard.press("Space")
+      const pressed = await id("subject").evaluate(node => {
+        const css = getComputedStyle(node)
+        const sample = css.boxShadow
+        const transition = node.getAnimations().find(animation => animation.transitionProperty === "box-shadow")
+        return {
+          pressed: node.getAttribute("aria-pressed") === "true",
+          retained: transition === window.activeToggleShadow,
+          time: Number(transition.currentTime),
+          shadow: sample,
+        }
+      })
+      assert.equal(pressed.pressed, true)
+      assert.equal(pressed.retained, true)
+      assert.equal(pressed.time, 37.5)
+      assert.equal(pressed.shadow, forward.samples[1].shadow)
+
+      // Compare the reversal from the same frame that survived activation.
+      await page.keyboard.press("Shift+Tab")
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "before")
+      const reverse = await id("subject").evaluate(node => {
+        const css = getComputedStyle(node)
+        const transitions = node.getAnimations()
+        const shadow = transitions.find(animation => animation.transitionProperty === "box-shadow")
+        const length = Number(shadow.effect.getTiming().duration)
+        shadow.pause()
+        return {
+          length,
+          samples: [0, 0.5, 1].map(fraction => {
+            shadow.currentTime = fraction * length
+            return { time: Number(shadow.currentTime), shadow: css.boxShadow }
+          }),
+        }
+      })
+      assert.ok(reverse.length > 35 && reverse.length < 36, JSON.stringify(reverse))
+      assert.deepEqual(errors, [])
+      cases.push({ style, mode, variant, bounds: forward.bounds, forward, pressed, reverse })
+      await page.close()
+    }
+  }
+
+  const sources = Object.fromEntries(await Promise.all([
+    "upstream/base/button.tsx", "upstream/base/toggle.tsx", "upstream/base/toggle-group.tsx",
+    "upstream/styles/nova.css", "upstream/styles/vega.css", "reference/package-lock.json",
+    "reference/generate.mjs", "reference/toggle-motion.html", "reference/toggle-motion.tsx",
+    "reference/capture-toggle-motion.mjs",
+    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs",
+    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs",
+  ].map(async name => [name, createHash("sha256").update(await fs.readFile(path.join(repo, name))).digest("hex")])))
+
+  const parseLayers = cases.flatMap(entry => entry.forward.samples.map(el => el.shadow))
+  assert.ok(parseLayers.some(sample => sample.includes("0.709762px")))
+  await fs.writeFile(path.join(repo, "tests/fixtures/toggle-motion-browser.json"), JSON.stringify({
+    browser: await browser.version(), sources, cases,
+  }, null, 2) + "\n")
+  console.log(cases.length + " Toggle motion scenes / " + cases.reduce((n, test) =>
+    n + test.forward.samples.length + 1 + test.reverse.samples.length, 0) + " states")
+} finally {
+  await browser?.close()
+  await server.close()
+}
