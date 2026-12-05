@@ -2,7 +2,8 @@
 use crate::{
     bindings::Bindings,
     checkable::{self, CheckableEvents, CheckableState},
-    interaction::Control,
+    data::{Attributes, Provider},
+    interaction::{ButtonAvailability, Control},
     layout_direction::{
         LayoutDirection, LayoutDirectionReading, use_layout_direction, use_rtl_variant,
     },
@@ -11,19 +12,22 @@ use crate::{
     style::{ControlColors, Interaction, Style},
     theme::{Mode, Theme, Tokens, alpha},
 };
+mod attributes;
+
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
-    elements::Rect,
+    build::{BuildContext, Widget, WidgetEventBindings},
+    elements::{DynChildren, Rect},
     errors::Result,
     hit_test::result::{BoxHitTestResult, HitTestEntry},
     input::CursorIcon,
-    interaction::{PointerEvents, spatial_index::ClipRegion},
+    interaction::{ActivationKeys, PointerEvents, spatial_index::ClipRegion},
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
     semantics::SemanticRole,
+    var::{State, StateCell},
 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -45,11 +49,24 @@ pub struct SwitchProps<'a> {
     pub accessible_name: &'a str,
     pub size: SwitchSize,
 }
+/// The Switch recipe with its built-in root.
+pub type Switch = SwitchRender<Rect>;
+
+#[derive(Clone, Copy, Default)]
+pub struct SwitchRenderProps<'a> {
+    pub switch: SwitchProps<'a>,
+    /// Apply the focus, activation and fieldset rules of a native button to the authored root.
+    pub native_button: bool,
+    /// The author's data attributes take precedence over the recipe attributes.
+    pub attributes: Option<&'a State<Attributes>>,
+}
+
+/// The authored widget owns the semantics, interaction and layout of the Switch.
 #[component(hierarchy:root {surface {thumb} ring hit_target},initialize:initialize,prepare:prepare)]
-pub struct Switch {
+pub struct SwitchRender<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
-    pub root: Rect,
-    // Keep the external status ring outside the opacity layer's bounded clip.
+    pub root: W,
+    // Keep the focus ring at root level so its overflow remains visible at partial opacity.
     #[child]
     #[opacity]
     pub surface: Rect,
@@ -64,6 +81,12 @@ pub struct Switch {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(WidgetEventBindings::default())]
+    events: WidgetEventBindings,
+    #[default(None)]
+    attributes: Option<Provider>,
+    #[default(StateCell::default())]
+    disabled: StateCell<bool>,
     #[default(None)]
     model: Option<checkable::Model>,
     #[default(None)]
@@ -115,8 +138,15 @@ impl HitArea {
     }
 }
 
-fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> ControlColors {
+fn colors(
+    t: Tokens,
+    interaction: Interaction,
+    checked: bool,
+    invalid: bool,
+    disabled: bool,
+) -> ControlColors {
     let dark = t.mode == Mode::Dark;
+    let opacity = if disabled { 0.5 } else { 1.0 };
     ControlColors {
         background: if checked {
             t.primary
@@ -138,18 +168,37 @@ fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> 
             Color::TRANSPARENT
         },
         ring: if invalid {
-            alpha(
-                t.destructive,
-                (if dark { 0.4 } else { 0.2 }) * if interaction.disabled { 0.5 } else { 1.0 },
-            )
+            alpha(t.destructive, (if dark { 0.4 } else { 0.2 }) * opacity)
         } else if interaction.focused && !interaction.disabled {
-            alpha(t.ring, 0.5)
+            alpha(t.ring, 0.5 * opacity)
         } else {
             Color::TRANSPARENT
         },
     }
 }
 impl Switch {
+    pub fn configure(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CheckableState,
+        props: SwitchProps<'_>,
+        events: CheckableEvents,
+    ) -> Result<()> {
+        self.configure_render(
+            ctx,
+            theme,
+            state,
+            SwitchRenderProps {
+                switch: props,
+                ..Default::default()
+            },
+            events,
+        )
+    }
+}
+
+impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.surface.set_pointer_events(PointerEvents::None);
         self.ring.set_pointer_events(PointerEvents::None);
@@ -163,13 +212,16 @@ impl Switch {
             .inset_top(px(-7.0))
             .inset_bottom(px(-7.0));
         self.root.interaction_handle().set_hover_when_disabled(true);
+        self.control
+            .observe_descendant_pointer(ctx, self.root.as_ref())?;
+        self.attributes = Some(Provider::new(ctx, self.root.as_ref())?);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.inline_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.rtl_variant = Some(use_rtl_variant(ctx, self.thumb.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        if self.control.state.get_val().disabled {
+        if self.disabled.get_val() {
             self.hit_target.cursor_icon(CursorIcon::NotAllowed);
         } else {
             self.hit_target.clear_cursor_icon();
@@ -181,41 +233,54 @@ impl Switch {
     pub fn context(&self) -> checkable::CheckableContext {
         self.model.as_ref().unwrap().context()
     }
-    pub fn configure(
-        self: &mut Box<Self>,
+    pub fn configure_render(
+        &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         state: &CheckableState,
-        props: SwitchProps<'_>,
+        props: SwitchRenderProps<'_>,
         events: CheckableEvents,
-    ) -> gfx_ui::errors::Result<()> {
-        self.model.as_ref().unwrap().configure(
-            ctx,
-            state,
-            gfx_ui::var::StateCell::new(false),
-            events,
-        )?;
-        self.drop_events(ctx)?;
+    ) -> Result<()> {
+        let model = self.model.as_ref().unwrap();
+        let attributes = self.attributes.as_ref().unwrap();
+        attributes.validate(ctx)?;
+        model.configure(ctx, state, StateCell::new(false), events)?;
         self.bindings.clear();
-        let context = self.context();
-        checkable::install(
-            self.root.as_mut(),
-            ctx,
+        self.disabled = state.disabled.clone();
+        let availability = ButtonAvailability::new(
             &self.bindings,
-            &self.control,
-            state,
-            props.accessible_name,
-            context,
+            model.fieldset(),
+            &state.disabled,
+            props.native_button,
+            false,
         );
-        let (width, height, thumb) = props.size.metrics();
-        self.root
-            .semantic_role(SemanticRole::Switch)
-            .width(px(width))
+        let root = self.root.as_mut();
+        checkable::install_semantics(root, state, props.switch.accessible_name);
+        root.semantic_role(SemanticRole::Switch);
+        // The caller's event registrations survive a recipe rebind. Their activation handlers
+        // run before the recipe default and may cancel it.
+        let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
+        self.control.install_button(
+            root,
+            &mut writer,
+            &self.bindings,
+            &availability,
+            ActivationKeys::EnterAndSpace,
+            false,
+        );
+        let context = model.context();
+        writer.set_activation_default(move |event| context.activate(event));
+        drop(writer);
+        availability.install(root, &self.bindings);
+        root.interaction_handle()
+            .set_descendant_click_activation(true);
+        attributes::bind(ctx, attributes, &self.bindings, props, state)?;
+        let (width, height, thumb) = props.switch.size.metrics();
+        root.width(px(width))
             .height(px(height))
             .flex_shrink(0.0)
             .flex_direction(flex_row())
-            .align_items(align_center())
-            .border_radius(BorderRadius::all(height / 2.0));
+            .align_items(align_center());
         let direction = self.inline_direction.as_ref().unwrap().source();
         let flow = self.bindings.cell([direction.dependency()], move || {
             direction.get_val().unwrap_or_default()
@@ -246,12 +311,14 @@ impl Switch {
         let interaction = self.control.state.clone();
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
+        let authored_disabled = state.disabled.clone();
         let palette = self.bindings.cell(
             [
                 tokens.dependency(),
                 interaction.dependency(),
                 checked.dependency(),
                 invalid.dependency(),
+                authored_disabled.dependency(),
             ],
             move || {
                 colors(
@@ -259,6 +326,7 @@ impl Switch {
                     interaction.get_val(),
                     checked.get_val(),
                     invalid.get_val(),
+                    authored_disabled.get_val(),
                 )
             },
         );
@@ -337,7 +405,7 @@ impl Switch {
     }
 }
 
-impl Drop for Switch {
+impl<W: Widget + StyleExt + 'static> Drop for SwitchRender<W> {
     fn drop(&mut self) {
         self.bindings.clear();
         if let Some(model) = &self.model {
@@ -345,8 +413,11 @@ impl Drop for Switch {
         }
     }
 }
-impl crate::form::FormControl for Switch {
+impl<W: Widget + StyleExt + 'static> crate::form::FormControl for SwitchRender<W> {
     fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<crate::form::Control> {
         self.model.as_ref().unwrap().form_control(ctx)
     }
 }
+
+#[cfg(test)]
+mod tests;

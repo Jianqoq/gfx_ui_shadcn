@@ -95,6 +95,11 @@ pub(crate) fn install<W: Widget>(
 ) {
     // These are nonnative span roots. FieldSet affects their hidden inputs, not root activation.
     control.install(widget, ctx, bindings, &state.disabled);
+    install_semantics(widget, state, name);
+    widget.on_activated(ctx, move |event| context.activate(event));
+}
+
+pub(crate) fn install_semantics(widget: &mut impl Widget, state: &CheckableState, name: &str) {
     // The source allows Label-derived names. Clear an omitted/replaced aria-label rather
     // than rejecting normal composition or leaving an old explicit name on the native root.
     let semantics = widget.semantics_handle();
@@ -108,8 +113,4 @@ pub(crate) fn install<W: Widget>(
         .semantic_invalid(&state.invalid)
         .semantic_read_only(&state.read_only)
         .semantic_required(&state.required);
-    widget.on_activated(ctx, move |event| {
-        context.model()?.activate(event)?;
-        Ok(())
-    });
 }

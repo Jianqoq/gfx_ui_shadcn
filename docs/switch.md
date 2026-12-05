@@ -70,7 +70,53 @@ difference of 23.
 - [Nova light browser](screenshots/switch-direction/browser-nova-light-layout-rtl.png) · [Nova light native](screenshots/switch-direction/native-nova-light-layout-rtl.png)
 - [Vega dark browser](screenshots/switch-direction/browser-vega-dark-rtl-space.png) · [Vega dark native](screenshots/switch-direction/native-vega-dark-rtl-space.png)
 
-Switch remains in progress. Authored root replacement still needs parity work.
+## Authored roots
+
+Use `SwitchRender::<MyWidget>::build(ctx)` with `configure_render` to use a native
+widget as the Switch root. Its widget ID owns focus, semantics, labels and the
+change action throughout reconfiguration. The built-in `Switch::configure` uses
+the same recipe with a Rect root. Both use `CheckableState` and `CheckableEvents`.
+
+Set `SwitchRenderProps.native_button` when the authored root represents a
+button. A disabled native button cannot receive focus. A disabled nonnative
+root leaves the tab order and accepts programmatic focus without toggling.
+A disabled ancestor FieldSet gates the native button and hidden input. A
+nonnative root in that FieldSet still toggles through Base's synthetic input
+click and contributes no successful form entries until the FieldSet is enabled.
+
+The prior Switch always built a Rect and replaced all widget handlers during
+configuration. The recipe now installs a scoped native default on the actual
+root. Authored handlers can cancel it with `event.prevent_default()` and survive
+recipe reconfiguration. Use the activation source to distinguish a physical
+click from nonnative keyboard activation when modeling an authored click
+listener. The expanded hit area continues to participate in normal paint and
+hit order, so a higher painted child can receive the pointer and bubble its
+click to the root. Live recipe data attributes are available to structural
+selectors and can be overridden through `SwitchRenderProps.attributes`.
+
+A disabled nonnative root displays its focus ring when focused by code.
+The ring stays outside the fading track layer to keep its overflow visible.
+Native applies the same disabled alpha to the ring separately. Its
+antialiased join therefore differs slightly from the browser's whole-root
+opacity, which the comparison measures separately.
+
+The [authored root comparison](screenshots/switch-render-root/summary.json)
+checks both root policies in Chrome and DX12 for Nova and Vega in both modes.
+The same steps cover Enter, Space, authored child clicks, the extended hit
+area, cancellation, read-only, directly disabled and FieldSet-disabled
+states, retained identity, and actual form entries.
+
+- [Nova light browser](screenshots/switch-render-root/browser-nova-light-native-enter.png) · [Nova light native](screenshots/switch-render-root/native-nova-light-native-enter.png)
+- [Vega dark browser](screenshots/switch-render-root/browser-vega-dark-disabled-custom.png) · [Vega dark native](screenshots/switch-render-root/native-vega-dark-disabled-custom.png)
+
+Switch remains in progress. The authored anchor's destination behavior,
+alternate HTML button form types, and root-wide opacity on caller-supplied
+paint still need source parity validation.
+
+```powershell
+cargo build --release --locked --features dx12 --example switch_render_root
+python tools/capture_switch_render_root.py --exe target/release/examples/switch_render_root.exe
+```
 
 ```powershell
 cargo test --release --locked --features dx12 --test switch_surface

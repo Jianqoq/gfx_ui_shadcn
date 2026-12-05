@@ -98,6 +98,10 @@ impl CheckableContext {
             .map(Model)
             .ok_or_else(|| anyhow::anyhow!("Checkable has retired"))
     }
+    pub(crate) fn activate(&self, event: &mut EventCtx<Activated>) -> anyhow::Result<()> {
+        self.model()?.activate(event)?;
+        Ok(())
+    }
     pub fn state(&self) -> anyhow::Result<CheckableState> {
         Ok(self.model()?.configuration()?.state)
     }
@@ -137,6 +141,9 @@ impl Model {
     }
     pub fn context(&self) -> CheckableContext {
         CheckableContext(Rc::downgrade(&self.0))
+    }
+    pub(crate) fn fieldset(&self) -> &crate::fieldset::Reading {
+        &self.0.fieldset
     }
     pub fn owner(&self) -> ElementId {
         self.0.owner

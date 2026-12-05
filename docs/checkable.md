@@ -123,4 +123,7 @@ records verify native declared-name/label relations and behavior, not platform-c
 The [Switch comparison](switch.md) adds actual Form reset and subsequent
 Space/Enter behavior for both styles and modes. It also verifies the
 expanded pointer target, focus/invalid paint and the Motion travel at
-both sizes. The broader FieldSet and wrapped-label work is tracked above.
+both sizes. The [authored root comparison](switch.md#authored-roots) additionally
+verifies that FieldSet disables the hidden input while a nonnative Switch
+still accepts a synthetic toggle. With the native button root policy, the
+same FieldSet also gates the root's focus and activation.

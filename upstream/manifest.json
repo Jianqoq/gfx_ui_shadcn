@@ -4343,7 +4343,9 @@
         "examples/switch_surface.rs",
         "examples/switch_field_label.rs",
         "tests/switch_direction.rs",
-        "examples/switch_direction.rs"
+        "examples/switch_direction.rs",
+        "authored_attributes_keep_the_same_root_and_release_replaced_sources",
+        "examples/switch_render_root.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -4393,7 +4395,12 @@
         "docs/screenshots/switch-direction/browser-vega-dark-rtl-space.png",
         "docs/screenshots/switch-direction/native-nova-light-layout-rtl.png",
         "docs/screenshots/switch-direction/native-vega-dark-rtl-space.png",
-        "docs/screenshots/switch-direction/summary.json"
+        "docs/screenshots/switch-direction/summary.json",
+        "docs/screenshots/switch-render-root/browser-nova-light-native-enter.png",
+        "docs/screenshots/switch-render-root/native-nova-light-native-enter.png",
+        "docs/screenshots/switch-render-root/browser-vega-dark-disabled-custom.png",
+        "docs/screenshots/switch-render-root/native-vega-dark-disabled-custom.png",
+        "docs/screenshots/switch-render-root/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
