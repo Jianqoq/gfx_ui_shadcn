@@ -1,0 +1,2798 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/toggle-inheritance.html": "e12065ab1002101b37bbca3b0d26111172121b0755fadca57b4324d9699a7791",
+    "reference/toggle-inheritance.tsx": "ef65a48c233edcb7618714511db47b28515af724171acf05297e1640d1789c3a",
+    "reference/capture-toggle-inheritance.mjs": "5cff2931b0b54bfbca289740fb24b319476628d98aa22afa30821fdaaffbc27c",
+    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "action": "initial",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "hover",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                10,
+                10,
+                10,
+                255
+              ],
+              "iconColor": [
+                10,
+                10,
+                10,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-plain",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-end",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                29,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                11,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                10,
+                6
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "size",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-explicit",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-clear",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                101.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "action": "initial",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "hover",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                250,
+                250,
+                250,
+                255
+              ],
+              "iconColor": [
+                250,
+                250,
+                250,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-plain",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                25,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                7,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-end",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                90.359375,
+                28
+              ],
+              "label": [
+                29,
+                4,
+                54.359375,
+                20
+              ],
+              "icon": [
+                11,
+                7,
+                14,
+                14
+              ],
+              "padding": [
+                10,
+                6
+              ],
+              "font": [
+                12.8,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                68,
+                107.859375,
+                28
+              ],
+              "label": [
+                37,
+                3,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                2,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "size",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-explicit",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-clear",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                101.453125,
+                36
+              ],
+              "label": [
+                31,
+                8,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                10,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                76,
+                107.859375,
+                36
+              ],
+              "label": [
+                37,
+                7,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "action": "initial",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "hover",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                10,
+                10,
+                10,
+                255
+              ],
+              "iconColor": [
+                10,
+                10,
+                10,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-plain",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-end",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                31,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                6
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "size",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-explicit",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-clear",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                101.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "iconColor": [
+                36,
+                113,
+                106,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "iconColor": [
+                161,
+                38,
+                118,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "action": "initial",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "hover",
+          "events": [],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                250,
+                250,
+                250,
+                255
+              ],
+              "iconColor": [
+                250,
+                250,
+                250,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": false
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-plain",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                27,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                7,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                6,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-end",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                97.453125,
+                32
+              ],
+              "label": [
+                31,
+                6,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                8,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                6
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                72,
+                107.859375,
+                32
+              ],
+              "label": [
+                37,
+                5,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "size",
+          "events": [
+            "content",
+            "toggle:true"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "click-explicit",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                99.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                8
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        },
+        {
+          "action": "marker-clear",
+          "events": [
+            "content",
+            "toggle:true",
+            "explicit-svg"
+          ],
+          "boxes": [
+            {
+              "id": "plain",
+              "box": [
+                24,
+                24,
+                101.453125,
+                40
+              ],
+              "label": [
+                31,
+                10,
+                59.453125,
+                20
+              ],
+              "icon": [
+                11,
+                12,
+                16,
+                16
+              ],
+              "padding": [
+                10,
+                10
+              ],
+              "font": [
+                14,
+                20,
+                500
+              ],
+              "color": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "iconColor": [
+                99,
+                181,
+                163,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "none",
+              "pressed": true
+            },
+            {
+              "id": "explicit",
+              "box": [
+                24,
+                80,
+                107.859375,
+                40
+              ],
+              "label": [
+                37,
+                9,
+                63.859375,
+                22
+              ],
+              "icon": [
+                9,
+                8,
+                24,
+                24
+              ],
+              "padding": [
+                8,
+                6
+              ],
+              "font": [
+                18,
+                22,
+                700
+              ],
+              "color": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "iconColor": [
+                237,
+                145,
+                202,
+                255
+              ],
+              "shrink": "0",
+              "pointerEvents": "auto",
+              "pressed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

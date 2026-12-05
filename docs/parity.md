@@ -434,8 +434,8 @@ component to verified parity.
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
-| toggle-group | in_progress | src/toggle_group.rs | 6 | 24 |
-| toggle | in_progress | src/toggle.rs | 5 | 18 |
+| toggle-group | in_progress | src/toggle_group.rs | 8 | 28 |
+| toggle | in_progress | src/toggle.rs | 7 | 22 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -750,13 +750,40 @@ native surface always used LTR, so the icon stayed on its original side after th
 across Nova and Vega in both modes. DX12 compares the root, label and icon boxes within one
 logical pixel alongside keyboard focus, pressed state and node identity. The CSS capture also
 records the 150ms transition properties and keeps the box stationary during a primary press.
-Broader custom content/font inheritance, mixed-script text and transition timing review remain open.
+Mixed-script text and transition timing review remain open.
 
 [Native Nova direction comparison](screenshots/toggle-direction/native-toggle-direction-nova-light.png)
 and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-nova-light.png).
 
 [Native Vega direction comparison](screenshots/toggle-direction/native-toggle-direction-vega-dark.png)
 and [the Chromium capture](screenshots/toggle-direction/browser-toggle-direction-vega-dark.png).
+
+Toggle and ToggleGroupItem apply a live text recipe and SVG defaults to authored content.
+Previously the recipe styled the built-in label and icons alone, so an unconfigured nested
+SVG laid out at 24px even in the Nova 14px small-icon recipe. Authored content inherits
+500 weight, the size-specific font and line height, no wrap, and the active foreground
+through the render root. Current-color icons follow the nearest text color. Explicit
+descendant typography, color, SVG dimensions, shrink, and pointer policy take precedence.
+The inherited text color follows the enclosing scope at rest and the recipe changes it
+on hover. The default SVG hit policy lets a click reach the containing authored content.
+
+Source descendants with `data-icon=inline-start` and `data-icon=inline-end` control physical
+left and right padding. The structural index tracks live marker edits, and retained hidden
+custom content does not contribute. SVG layout defaults are published only when the effective
+icon size changes.
+
+[The inheritance browser oracle](../tests/fixtures/toggle-inheritance-browser.json) records
+28 settled states across Nova/Vega and Light/Dark with transitions frozen in both fixtures.
+The DX12 comparison checks retained identity, pressed state, ordinary and stopped SVG
+clicks, live marker changes, and authored font/icon sizes with geometry within one logical
+pixel. The native captures contain the measured Chromium foreground colors in the
+label and icon regions for the initial, hover and pressed states.
+
+[Native Nova hover](screenshots/toggle-inheritance/native-toggle-inheritance-nova-light-hover.png)
+and [the Chromium capture](screenshots/toggle-inheritance/browser-toggle-inheritance-nova-light-hover.png).
+
+[Native Vega dark](screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png)
+and [the Chromium capture](screenshots/toggle-inheritance/browser-toggle-inheritance-vega-dark-initial.png).
 
 ![Native Nova Toggle](screenshots/native-toggles.png)
 
@@ -819,9 +846,9 @@ DirectionProvider independently governs keyboard order. The direction capture ab
 horizontal and vertical joined outlines, physical border and corner selectors, a local LTR
 override, and focus movement under mismatched visual and keyboard directions.
 
-ToggleGroup remains in_progress: nested toolbar composition, arbitrary custom-child
-style/event inheritance, full transition timing, remaining accessibility edge
-cases (including empty/all-disabled composites) and broader RTL/raster fidelity still need review.
+ToggleGroup remains in_progress pending nested toolbar composition, wider custom-child
+composition cases, full transition timing, remaining accessibility edge cases
+(including empty/all-disabled composites) and broader RTL/raster fidelity.
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.
 

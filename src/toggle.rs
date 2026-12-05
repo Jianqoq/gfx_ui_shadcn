@@ -1,4 +1,5 @@
 //! Native two-state button, translated from the pinned Base Toggle.
+mod content;
 mod skin;
 mod state;
 pub mod style;
@@ -69,17 +70,26 @@ pub struct Toggle {
     layout_direction: Option<LayoutDirectionReading>,
     #[default(None)]
     _source_element: Option<crate::data::Provider>,
+    #[default(None)]
+    content_style: Option<content::ContentStyle>,
 }
 impl Toggle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.layout_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        self.content_style = Some(content::ContentStyle::new(
+            ctx,
+            self.root.as_ref(),
+            self.content.as_ref(),
+        )?);
         self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability.as_ref().unwrap().prepare(ctx)?;
-        self.layout_direction.as_ref().unwrap().prepare(ctx)
+        self.layout_direction.as_ref().unwrap().prepare(ctx)?;
+        let owner = self.root.id();
+        self.content_style.as_mut().unwrap().prepare(ctx, owner)
     }
     /// Stable foreground for caller-authored native SVG/text children.
     pub fn foreground(&self) -> StateCell<Color> {
@@ -126,7 +136,7 @@ impl Toggle {
         self.root
             .interaction_handle()
             .set_descendant_click_activation(props.custom);
-        self.apply_skin(ctx, theme, &state, props, document);
+        self.apply_skin(ctx, theme, &state, props, document)?;
         state::install(
             self.root.as_mut(),
             ctx,

@@ -17,7 +17,7 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow},
     semantics::SemanticRole,
-    text::{TextWeight, TextWrap},
+    text::{TextStyle, TextWeight, TextWrap},
 };
 impl Toggle {
     pub(super) fn apply_skin(
@@ -27,7 +27,9 @@ impl Toggle {
         state: &ToggleState,
         props: ToggleProps<'_>,
         document: Option<SvgDocument>,
-    ) {
+    ) -> gfx_ui::errors::Result<()> {
+        let inherited = self.content_style.as_ref().unwrap().inherited.source();
+        let ambient = inherited.clone();
         let tokens = theme.tokens.clone();
         let interaction = self.control.state.clone();
         let pressed = state.pressed.clone();
@@ -51,10 +53,11 @@ impl Toggle {
                 pressed.dependency(),
                 invalid.dependency(),
                 variant.dependency(),
+                ambient.dependency(),
             ],
             move || {
                 let i = interaction.get_val();
-                style::colors(
+                let mut colors = style::colors(
                     tokens.get_val(),
                     palette_variant.get_val(),
                     ToggleVisualState {
@@ -64,7 +67,13 @@ impl Toggle {
                         disabled: i.disabled,
                         invalid: invalid.get_val(),
                     },
-                )
+                );
+                if !i.hovered
+                    && let Some(Brush::Solid(color)) = ambient.get_ref().color.as_ref()
+                {
+                    colors.foreground = *color;
+                }
+                colors
             },
         );
         // Vega transitions color and box-shadow only; its background/border and opacity change
@@ -167,13 +176,10 @@ impl Toggle {
                         }
                     }),
             );
-        self.label.color(pick(|p| p.foreground));
         let output = self.foreground.clone();
         self.bindings.watch(colors.as_state(), move |c| {
             output.set_if_changed(c.foreground);
         });
-        self.leading.current_color(&self.foreground);
-        self.trailing.current_color(&self.foreground);
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
         let metric_size = size.clone();
@@ -187,6 +193,30 @@ impl Toggle {
                 )
             },
         );
+        self.content_style.as_mut().unwrap().metrics = Some(metrics.as_state().clone());
+        let foreground = self.foreground.clone();
+        let content_metrics = metrics.clone();
+        // The component recipe supplies text defaults through the render root. Nested authored
+        // declarations can override individual fields without reconfiguring the Toggle.
+        ctx.provide_default_text_style(
+            self.root.id(),
+            self.bindings.value(
+                [
+                    inherited.dependency(),
+                    foreground.dependency(),
+                    content_metrics.dependency(),
+                ],
+                move || TextStyle {
+                    family: inherited.get_ref().family.or(Some(FONT_FAMILY)),
+                    font_size: Some(content_metrics.get_val().font),
+                    line_height: Some(20.0.into()),
+                    weight: Some(TextWeight::MEDIUM),
+                    wrap: Some(TextWrap::None),
+                    color: Some(Brush::Solid(foreground.get_val())),
+                    ..Default::default()
+                },
+            ),
+        )?;
         let m = metrics.clone();
         let height = self.bindings.cell([m.dependency()], move || {
             Dimension::length(m.get_val().height)
@@ -236,8 +266,9 @@ impl Toggle {
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
         // The authored pl/pr markers are physical sides even when flex-inline order reverses.
+        let authored = self.content_style.as_ref().unwrap().markers();
         for leading in [true, false] {
-            let marker = props.icon.is_some()
+            let builtin = props.icon.is_some()
                 && props.icon_position
                     == if leading {
                         ToggleIconPosition::InlineStart
@@ -247,9 +278,23 @@ impl Toggle {
             let config = group.clone();
             let size = size.clone();
             let grouped = self.group.is_some();
-            let padding = self
-                .bindings
-                .cell([config.dependency(), size.dependency()], move || {
+            let authored = authored.clone();
+            let custom = props.custom;
+            let padding = self.bindings.cell(
+                [
+                    config.dependency(),
+                    size.dependency(),
+                    authored.dependency(),
+                ],
+                move || {
+                    let authored = authored.get_val();
+                    let marker = builtin
+                        || custom
+                            && if leading {
+                                authored.start
+                            } else {
+                                authored.end
+                            };
                     let joined = grouped && config.get_val().spacing == 0.0;
                     gfx_ui::lib::taffy::LengthPercentage::length(if joined {
                         if marker { 6.0 } else { 8.0 }
@@ -262,27 +307,18 @@ impl Toggle {
                     } else {
                         10.0
                     })
-                });
+                },
+            );
             if leading {
                 self.surface.pad_left(&padding);
             } else {
                 self.surface.pad_right(&padding);
             }
         }
-        let m = metrics.clone();
         self.label
             .text(props.label.to_owned())
             .visible(!props.label.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(
-                &self
-                    .bindings
-                    .cell([m.dependency()], move || m.get_val().font),
-            )
-            .line_height(20.0)
-            .weight(TextWeight::MEDIUM)
-            .flex_shrink(0.0)
-            .wrap(TextWrap::None);
+            .flex_shrink(0.0);
         self.content
             .layout_direction(&flow)
             .visible(props.custom)
@@ -382,5 +418,6 @@ impl Toggle {
                     bottom_right: c.bottom_right + 3.0,
                 }
             }));
+        Ok(())
     }
 }

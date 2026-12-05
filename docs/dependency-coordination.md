@@ -1060,3 +1060,20 @@ The component workspace passed 1,560 Release and documentation tests with seven 
 ignores, including independent source installation. Formatting, strict all-target Release
 Clippy, the three direction regressions, and the final native proof passed. The 113 Python
 evidence tests and eight pinned source checks passed. See [Toggle direction](parity.md#native-toggle).
+
+## Toggle authored content inheritance candidate
+
+With renderer c1cc2cf5557804ae58a900c8213feb0fbad6e4da, Toggle and ToggleGroupItem
+provide the recipe's live text style and SVG defaults to authored descendants.
+Explicit typography, color, SVG sizing and pointer policy take precedence. Nested
+inline-start and inline-end data markers update physical padding without recreating
+content. The renderer pin comes from the previously verified common-descendant click
+candidate.
+
+Four DX12 windows matched 28 settled Chromium states and reproduced the paired
+screenshots byte for byte. Twelve existing Toggle and ToggleGroup DX12 regressions
+passed again. The component workspace passed 1,562 Release and documentation tests
+with seven existing ignores, including independent source installation. Formatting,
+strict all-target Release Clippy, 113 Python evidence tests, and eight pinned source
+checks passed. See [Toggle parity](parity.md#native-toggle) for the comparisons and
+remaining timing and composition coverage.
