@@ -107,7 +107,8 @@ impl TriggerView {
         self.bindings
             .watch(&inherited, move |value| handle.set_enabled(!value));
         let r = reading.clone();
-        self.root.semantic_expanded(
+        // UIA expand/collapse uses the same guarded activation as the source button.
+        self.root.semantic_expandable(
             &self
                 .bindings
                 .cell([r.dependency()], move || r.get_val().snapshot.open),

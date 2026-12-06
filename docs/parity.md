@@ -489,7 +489,7 @@ component to verified parity.
 
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
-| accordion | in_progress | src/accordion.rs | 10 | 41 |
+| accordion | in_progress | src/accordion.rs | 13 | 41 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
@@ -506,7 +506,7 @@ component to verified parity.
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
-| collapsible | in_progress | src/collapsible.rs | 35 | 9 |
+| collapsible | in_progress | src/collapsible.rs | 38 | 9 |
 | combobox | in_progress | src/combobox.rs | 20 | 73 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |

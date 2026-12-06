@@ -387,6 +387,7 @@ fn trigger_disabled_override_and_expanded_relationships_follow_the_primitive() {
         let snapshot = frames::idle(&mut *scene, ctx, (300.0, 400.0)).unwrap();
         let node = snapshot.unique_node_by_automation_id("toggle").unwrap();
         assert!(node.disabled && node.focusable);
+        assert!(!node.expandable);
         assert_eq!(node.expanded, Some(true));
         assert_eq!(
             node.controls,
@@ -406,10 +407,12 @@ fn trigger_disabled_override_and_expanded_relationships_follow_the_primitive() {
             .unwrap();
         let snapshot = frames::idle(&mut *scene, ctx, (300.0, 400.0)).unwrap();
         let node = snapshot.unique_node_by_automation_id("toggle").unwrap();
-        assert!(!node.disabled);
+        assert!(!node.disabled && node.expandable);
         state.open.set(false);
         let snapshot = frames::idle(&mut *scene, ctx, (300.0, 400.0)).unwrap();
         let node = snapshot.unique_node_by_automation_id("toggle").unwrap();
+        assert_eq!(node.expanded, Some(false));
+        assert!(node.expandable);
         assert!(node.controls.is_empty());
     });
 }

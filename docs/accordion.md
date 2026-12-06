@@ -117,6 +117,10 @@ native accessibility. Trigger controls are resolved only when open and when the 
 part is present in the current semantic domain. Native Panel creation, label relationships and animation are implemented; typed rich inline
 recipes are covered by the rich-content checkpoint below. No missing part is a placeholder.
 
+The Trigger also exposes Windows UI Automation ExpandCollapse. A platform request runs the
+same Item activation transaction as the button, so Root constraints and cancellation apply
+to assistive input. [Windows disclosure comparison](collapsible.md#windows-disclosure-actions)
+
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
 composited afterward rather than being repeatedly retargeted into the color animation. A failed-first

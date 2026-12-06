@@ -64,7 +64,8 @@ impl TriggerControl {
         bindings.watch(inherited_disabled, move |value| handle.set_enabled(!value));
         let state = self.reading.clone();
         let open = bindings.cell([state.dependency()], move || state.get_val().open);
-        button.semantic_expanded(&open);
+        // This disclosure handles platform expand/collapse through its activation transaction.
+        button.semantic_expandable(&open);
         let state = self.reading.clone();
         let targets = bindings.value([state.dependency()], move || {
             let reading = state.get_val();

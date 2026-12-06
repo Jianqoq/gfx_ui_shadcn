@@ -41,6 +41,22 @@ fn source_button_relations_distinguish_content_names_authored_names_and_generic_
 }
 
 #[test]
+fn named_disclosure_buttons_offer_accessibility_expansion_while_closed() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = fixture::Fixture::build(ctx).unwrap();
+        scene.init(ctx, Theme::default()).unwrap();
+        let snapshot = frames::idle(scene.as_mut(), ctx, (540., 520.)).unwrap();
+        for id in ["collapsible", "accordion"] {
+            let control = snapshot.unique_node_by_automation_id(id).unwrap();
+            assert_eq!(control.expanded, Some(false), "{id}");
+            assert!(control.controls.is_empty(), "{id}");
+            assert!(control.expandable, "{id} needs the native expansion action");
+        }
+    });
+}
+
+#[test]
 fn reconfiguring_toggle_source_or_name_reconciles_existing_label() {
     use gfx_ui_shadcn::{
         gfx_ui::{elements::Rect, macros::component},

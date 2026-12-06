@@ -27,7 +27,10 @@
         "tests/theme_typography.rs",
         "src/prose/tests.rs",
         "src/prose/link/tests.rs",
-        "tests/accordion_direction.rs"
+        "tests/accordion_direction.rs",
+        "named_disclosure_buttons_offer_accessibility_expansion_while_closed",
+        "reference/capture-disclosure-accessibility.mjs",
+        "tools/disclosure_uia.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1500,7 +1503,10 @@
         "paired_size_tracks_return_to_layout_and_unmount_only_after_the_longer_track",
         "hidden_body_width_entry_honors_reduced_motion_without_a_stale_exit",
         "reference/capture-collapsible-width.mjs",
-        "tests/fixtures/collapsible-width-browser.json"
+        "tests/fixtures/collapsible-width-browser.json",
+        "named_disclosure_buttons_offer_accessibility_expansion_while_closed",
+        "reference/capture-disclosure-accessibility.mjs",
+        "tools/disclosure_uia.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

@@ -190,3 +190,25 @@ Motion bindings at the same points and check interruption, paired-size lifetime,
 content, and reduced motion. The native DX12 window fixture also seeks these four states and
 captures the actual frames. Set `SHADCN_CASE=width` and run the `collapsibles` example.
 [Browser width fixture](../tests/fixtures/collapsible-width-browser.json)
+
+## Windows disclosure actions
+
+Collapsible and Accordion triggers publish the native ExpandCollapse action along with their
+expanded state. They previously published the state alone, so an assistive client could read it
+but could not change it through ExpandCollapse. The renderer routes an applicable expand or
+collapse request through the same button activation as keyboard and pointer input. The trigger
+keeps its existing disabled policy and the Root can reject or delegate the request.
+[Core Accessibility API Mappings](https://www.w3.org/TR/core-aam-1.2/)
+
+The Windows comparison uses the pinned shadcn components in Chromium and the same nine named
+Nova fixtures in the native DX12 examples. It checks accessible names, focusability, enabled state,
+initially open and closed panels, retained panels, disabled override, controlled and canceled
+proposals, and retained trigger identity. A semantic regression also checks availability of the
+action and the panel relationship in closed and open state.
+For a disabled trigger, Chromium returns `ElementNotAvailableException` and the native
+provider returns `ElementNotEnabledException`. Both reject the action and leave the panel closed.
+
+```powershell
+cargo build --release --locked --features dx12 --example label_pressables --example collapsibles
+node reference/capture-disclosure-accessibility.mjs target/release/examples/label_pressables.exe target/release/examples/collapsibles.exe
+```
