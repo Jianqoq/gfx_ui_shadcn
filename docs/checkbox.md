@@ -414,11 +414,41 @@ effective names and descriptions. The comparison also covers local label
 activation, authored references, nested descriptions, removal and remount,
 and a disabled item. The 120 solid checkbox color samples match exactly.
 The 36 full checkbox crops retain a maximum channel delta of 42.
-The non-native Base Field.Label rendering mode and the vertical visual Field's
-direct-child width rule remain open.
+The vertical visual Field's direct-child width rule remains open.
 
 ```powershell
 cargo build --release --locked --features dx12 --example checkbox_field_labels
 node reference/capture-checkbox-field-labels.mjs artifacts/checkbox-field-labels/final target/release/examples/checkbox_field_labels.exe
 python tools/compare_checkbox_field_labels.py artifacts/checkbox-field-labels/final
+```
+
+## Focus-only Field labels
+
+Pass `FieldLabelMode::FocusOnly` to `FieldLabel::configure_base_with_mode` to opt
+into Base UI's non-native label behavior. The label remains the registered
+accessible name source. A pointer press holds the current focus, and release
+on the label moves focus to the available target without toggling its value.
+Use the target's keyboard actions to change its value. A disabled or missing
+target leaves focus with its current owner.
+
+A native button asks for a visible focus ring on a new focus transfer.
+Checkbox's default hidden input redirects to its visible control, so that
+path inherits the current focus's visibility. An already focused target
+keeps that visibility. The implementation uses the renderer's committed
+focus state during the existing click transaction and performs no synthetic
+pointer or key input.
+
+The [focus comparison](screenshots/field-label-focus/summary.json) matches
+152 interaction states across both root kinds and the light and dark Nova
+and Vega themes. It covers pointer down and release, keyboard focus transfer,
+Space, disabled and orphan labels, mode changes, and a nested button that
+keeps its own click without moving focus to the labeled checkbox. Chromium
+and Windows UI Automation match on the accessible name at 32 checkpoints.
+The 512 focus ring and border samples have a maximum channel delta of 1.
+The maximum channel delta across the 32 full checkbox crops is 42.
+
+```powershell
+cargo build --release --locked --features dx12 --example field_label_focus
+node reference/capture-field-label-focus.mjs artifacts/field-label-focus/final target/release/examples/field_label_focus.exe
+python tools/compare_field_label_focus.py artifacts/field-label-focus/final
 ```

@@ -13,7 +13,7 @@ pub use error::{FieldError, FieldErrorState};
 use gfx_ui::{Color, var::StateCell};
 pub use item::FieldItem;
 pub(crate) use item::ItemDisabled;
-pub use label::{FieldLabel, FieldLabelProps, LabelPlacement};
+pub use label::{FieldLabel, FieldLabelMode, FieldLabelProps, LabelPlacement};
 pub use root::FieldRoot;
 pub use separator::FieldSeparator;
 pub use text::{DescriptionPosition, FieldDescription, FieldLegend, FieldTitle, LegendVariant};

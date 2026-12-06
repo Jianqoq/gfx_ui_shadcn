@@ -2,13 +2,24 @@
 mod model;
 mod order;
 mod relations;
+use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
     input::MouseButton,
+    interaction::FocusPolicy,
     var::StateCell,
 };
 use std::{cell::RefCell, rc::Rc};
+
+/// A control resolved by the enclosing scope, with its corresponding focus behavior.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct LabelTarget {
+    pub id: ElementId,
+    pub disabled: bool,
+    pub force_focus_visible: bool,
+}
+
 /// Connect static or dynamically built native controls to their labels after commit.
 #[derive(Clone, Default)]
 pub struct LabelLink {
@@ -82,7 +93,7 @@ impl LabelLink {
         )?)
     }
 
-    pub(crate) fn set_scope_target(&self, target: Option<(ElementId, bool)>) {
+    pub(crate) fn set_scope_target(&self, target: Option<LabelTarget>) {
         self.model.set_scope_target(target);
     }
 
@@ -107,6 +118,38 @@ impl LabelLink {
             Ok(())
         });
     }
+    pub(crate) fn install_focus_only<W: Widget>(
+        &self,
+        ctx: &mut BuildContext,
+        root: &mut W,
+        bindings: &Bindings,
+    ) {
+        // Base cancels pointer down even when a nested button owns the click. The
+        // subtree policy keeps the current focus without taking the child's activation.
+        let interaction = root.interaction_handle();
+        if interaction.focus_policy() == FocusPolicy::Default {
+            interaction.set_focus_policy(FocusPolicy::PreserveOnPointer);
+            bindings.on_retire(move || {
+                if interaction.focus_policy() == FocusPolicy::PreserveOnPointer {
+                    interaction.set_focus_policy(FocusPolicy::Default);
+                }
+            });
+        }
+        let model = self.model.clone();
+        root.on_clicked(ctx, MouseButton::Left, move |event| {
+            if let Some((target, force_visible)) = model.focus_only_target()
+                && !event.is_focused(target)
+            {
+                // The Base focus call on a native button requests a visible ring. The hidden
+                // checkbox input redirects focus and inherits the previous owner's modality.
+                let visible =
+                    force_visible || event.build_context()?.focus_visible_element().is_some();
+                event.request_focus_with_visibility(target, visible);
+            }
+            Ok(())
+        });
+    }
+
     /// Whether a connected descendant is focus-visible, independently of the default target.
     pub fn focus_visible(&self) -> &StateCell<bool> {
         &self.model.focus_visible

@@ -1,5 +1,5 @@
 //! Committed labelable scopes for Base Field.Root and Field.Item.
-use crate::{bindings::Bindings, data};
+use crate::{bindings::Bindings, data, label::link::LabelTarget};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -24,7 +24,7 @@ pub(crate) enum Role {
 #[derive(Default)]
 struct Scope {
     parent: Option<ElementId>,
-    control: Option<(ElementId, bool)>,
+    control: Option<LabelTarget>,
     label: Option<ElementId>,
     messages: Vec<ElementId>,
 }
@@ -36,9 +36,10 @@ struct Entry {
     live: Cell<bool>,
     active: Cell<bool>,
     disabled: Cell<bool>,
+    force_focus_visible: Cell<bool>,
     authored_messages: State<Vec<ElementId>>,
     label: StateCell<Option<ElementId>>,
-    control: StateCell<Option<(ElementId, bool)>>,
+    control: StateCell<Option<LabelTarget>>,
     messages: State<Vec<ElementId>>,
 }
 
@@ -97,9 +98,11 @@ impl Index {
             } else if let Some(scope) = ancestor.and_then(|id| scopes.get_mut(&id)) {
                 match entry.role {
                     Role::Control => {
-                        scope
-                            .control
-                            .get_or_insert((entry.id, entry.disabled.get()));
+                        scope.control.get_or_insert(LabelTarget {
+                            id: entry.id,
+                            disabled: entry.disabled.get(),
+                            force_focus_visible: entry.force_focus_visible.get(),
+                        });
                     }
                     Role::Label => scope.label = Some(entry.id),
                     Role::Message => scope.messages.push(entry.id),
@@ -229,6 +232,7 @@ impl Member {
             live: Cell::new(true),
             active: Cell::new(active),
             disabled: Cell::new(false),
+            force_focus_visible: Cell::new(false),
             authored_messages: State::default(),
             label: StateCell::default(),
             control: StateCell::default(),
@@ -279,11 +283,21 @@ impl Member {
         &self.entry.label
     }
 
-    pub fn control(&self) -> &StateCell<Option<(ElementId, bool)>> {
+    pub fn control(&self) -> &StateCell<Option<LabelTarget>> {
         &self.entry.control
     }
 
-    pub fn bind_control_disabled(&self, bindings: &Bindings, disabled: &StateCell<bool>) {
+    pub fn bind_control(
+        &self,
+        bindings: &Bindings,
+        disabled: &StateCell<bool>,
+        force_focus_visible: bool,
+    ) {
+        if self.entry.force_focus_visible.replace(force_focus_visible) != force_focus_visible
+            && let Some(index) = self.index.upgrade()
+        {
+            index.changed();
+        }
         let entry = Rc::downgrade(&self.entry);
         let index = self.index.clone();
         bindings.watch(disabled, move |disabled| {
@@ -411,7 +425,11 @@ mod tests {
 
             assert_eq!(
                 label_a.control().get_val(),
-                Some((scene.control.id(), false))
+                Some(LabelTarget {
+                    id: scene.control.id(),
+                    disabled: false,
+                    force_focus_visible: false
+                })
             );
             assert_eq!(control.label().get_val(), Some(scene.label_a.id()));
             assert_eq!(
@@ -430,7 +448,11 @@ mod tests {
             assert_eq!(label_a.control().get_val(), None);
             assert_eq!(
                 label_b.control().get_val(),
-                Some((scene.control.id(), false))
+                Some(LabelTarget {
+                    id: scene.control.id(),
+                    disabled: false,
+                    force_focus_visible: false
+                })
             );
             assert_eq!(control.label().get_val(), Some(scene.label_b.id()));
             assert_eq!(

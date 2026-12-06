@@ -144,3 +144,75 @@ fn field_label_replaces_empty_slots_with_real_children_when_reconfigured() {
         }
     });
 }
+
+#[test]
+fn switching_base_field_label_modes_keeps_the_same_accessible_reference() {
+    use crate::{
+        checkable::CheckableState,
+        checkbox::Checkbox,
+        field::{FieldLabelMode, FieldRoot},
+    };
+    use gfx_ui::{
+        interaction::FocusPolicy,
+        testing::{settled_semantic_snapshot, with_build_context},
+    };
+
+    #[component(hierarchy: field { label checkbox })]
+    struct Scene {
+        #[child]
+        field: FieldRoot,
+        #[child]
+        label: FieldLabel,
+        #[child]
+        checkbox: Checkbox,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let field = FieldContext::default();
+        scene
+            .checkbox
+            .configure(
+                ctx,
+                &theme,
+                &CheckableState::default(),
+                Default::default(),
+                Default::default(),
+            )
+            .unwrap();
+        scene.checkbox.automation_id("checkbox");
+        scene.label.automation_id("label");
+        let props = FieldLabelProps {
+            text: "Subscription",
+            ..Default::default()
+        };
+        let mut label_identity = None;
+        for (mode, role) in [
+            (FieldLabelMode::FocusOnly, SemanticRole::Generic),
+            (FieldLabelMode::Native, SemanticRole::Label),
+            (FieldLabelMode::FocusOnly, SemanticRole::Generic),
+        ] {
+            scene
+                .label
+                .configure_base_with_mode(ctx, &theme, &field, props, mode)
+                .unwrap();
+            let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (200., 120.)).unwrap();
+            let label = snapshot.unique_node_by_automation_id("label").unwrap();
+            let control = snapshot.unique_node_by_automation_id("checkbox").unwrap();
+            assert_eq!(label.role, role);
+            assert_eq!(label.name.as_deref(), Some("Subscription"));
+            assert_eq!(label.id, *label_identity.get_or_insert(label.id));
+            assert_eq!(control.labelled_by, [label.id]);
+            assert!(!label.focusable, "Label must not create a second Tab stop");
+            assert_eq!(
+                scene.label.interaction_handle().focus_policy(),
+                match mode {
+                    FieldLabelMode::Native => FocusPolicy::Default,
+                    FieldLabelMode::FocusOnly => FocusPolicy::PreserveOnPointer,
+                },
+                "Replacing the host must retire its subtree pointer policy",
+            );
+        }
+    });
+}

@@ -1,5 +1,5 @@
 //! Native HTML-style label skin with shared, deferred control association.
-mod link;
+pub(crate) mod link;
 mod typography;
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{

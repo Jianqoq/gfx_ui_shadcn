@@ -1,0 +1,5767 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "total": 152,
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "targetKind": "span",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "497a22eba71ef3db76c3ecd8704107f11ceb060282a1f17df6a1c134c056c2ef",
+      "frames": {
+        "browser-release-label.png": "91bc9df9c517dc7cd7146e46597e031a0f56f7d87e2bf74acb7b2f082ffc303c",
+        "native-release-label.png": "fe4418a93bce81c875901c0951b57319fc0370817196ab1b4803e6c98ef3c80d",
+        "browser-disabled-label.png": "d73bb0256089c9af1835b4b9dcda7fdc9f7ded5740daac8a19156024075ad868",
+        "native-disabled-label.png": "1aa7a1f9032d1a6bbda01684141d701a64d1e188bf6d2cc0cfcc76d34b07b522",
+        "browser-native-mode.png": "ac4ec81858fddbe113187afdedb0cc73fc11d8e80032edb904561e6e93e5a0c0",
+        "native-native-mode.png": "36d5744b11ca80f0356eccf00b4a6105de514a20a693b5fc663b926e59af3152",
+        "browser-focus-only-again.png": "2c0018d26afc71f81ef53977a5098446aeaccd802486ef4a261318eec85a82d3",
+        "native-focus-only-again.png": "36d5744b11ca80f0356eccf00b4a6105de514a20a693b5fc663b926e59af3152"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "targetKind": "button",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "6f1a95ef9da8fd497626be09984ce4d7253be960d02a81529afa8d3dd711cd51",
+      "frames": {
+        "browser-release-label.png": "161a8bfc787fe907277e02d9bce918994304cb67a9ea3710bb20c5a7cbcea8fb",
+        "native-release-label.png": "2e39c128588bde0fb6aa4be92e3d4796d91de0ebe993b214f3067fcadc85ba4a",
+        "browser-disabled-label.png": "16bf4bb7d98b1749e79160f6481af8867f43fed9f66a4d399ab3c5108b27c62d",
+        "native-disabled-label.png": "63c88c79267a0f769e5f0a71a9fffc8ca98059ba180bf02e96f8476e35eb9ddd",
+        "browser-native-mode.png": "ac4ec81858fddbe113187afdedb0cc73fc11d8e80032edb904561e6e93e5a0c0",
+        "native-native-mode.png": "36d5744b11ca80f0356eccf00b4a6105de514a20a693b5fc663b926e59af3152",
+        "browser-focus-only-again.png": "2c0018d26afc71f81ef53977a5098446aeaccd802486ef4a261318eec85a82d3",
+        "native-focus-only-again.png": "36d5744b11ca80f0356eccf00b4a6105de514a20a693b5fc663b926e59af3152"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "targetKind": "span",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "497a22eba71ef3db76c3ecd8704107f11ceb060282a1f17df6a1c134c056c2ef",
+      "frames": {
+        "browser-release-label.png": "e4428038d954b450fc3d851c14051b0dd42201d65006540e77d87aff41d3d8b9",
+        "native-release-label.png": "a264343d2dd02a907a0f3b9314656e9bdee296a49af21ad7020558ca7bfc3bb1",
+        "browser-disabled-label.png": "9063325711797d9abc14516aec8d24ce8bd5d85e4d453a109e88d92f347f4f39",
+        "native-disabled-label.png": "6622b290be0e1264d8c777620a157f40c2cd8666ed8c22476de5a19f4ffcc40b",
+        "browser-native-mode.png": "f4ab0326555ec87d24836b6c120ff0fa8838dba4c33a20331b96ffc681c2240c",
+        "native-native-mode.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c",
+        "browser-focus-only-again.png": "dbf8facd0b927ee00b2751a6f52f7440aa28b68a008f1fbe3359f4523ad0bc04",
+        "native-focus-only-again.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "targetKind": "button",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "6f1a95ef9da8fd497626be09984ce4d7253be960d02a81529afa8d3dd711cd51",
+      "frames": {
+        "browser-release-label.png": "0b0ecb08321b76355c41f082cf4b9a523633153224096e31c22a5a495c204ee2",
+        "native-release-label.png": "330346d2727c7208fc297e669eb020cd0b710bdd38f8263c121ae7e0b34cc463",
+        "browser-disabled-label.png": "fbc420044ad02ef628a8dce88b11c550af4417a0ceeb008f722d5ee5e1d50ccd",
+        "native-disabled-label.png": "2cc7daf5373ff543b19fff98a8d0766b3b6d5f2daff47cb6fed018f46bc261e1",
+        "browser-native-mode.png": "f4ab0326555ec87d24836b6c120ff0fa8838dba4c33a20331b96ffc681c2240c",
+        "native-native-mode.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c",
+        "browser-focus-only-again.png": "dbf8facd0b927ee00b2751a6f52f7440aa28b68a008f1fbe3359f4523ad0bc04",
+        "native-focus-only-again.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "targetKind": "span",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "497a22eba71ef3db76c3ecd8704107f11ceb060282a1f17df6a1c134c056c2ef",
+      "frames": {
+        "browser-release-label.png": "70f1098db11d35d18305301cc59258ea155f98af6c242a7dc1eae6ac5599f353",
+        "native-release-label.png": "90a6955b28f1d5f09ce9eabbefc93598304f5b353436eed7fc63ac5fec7f80d8",
+        "browser-disabled-label.png": "cd1d268f0a07c21682c6d95d64e3c322c2a4363068e033418d1755f326e8423c",
+        "native-disabled-label.png": "ec33c8fcd08d21939ed33f8d357b38addaf7704818e262c9785c271d13f26d73",
+        "browser-native-mode.png": "3e41a930a7350bc9578b9e48f746bbed7fbe795ae05a3b850137bc2367d6c0f9",
+        "native-native-mode.png": "fc2673cfa5cbf1d2e9505389242ffba723b153caee612474df235ba3e62e5629",
+        "browser-focus-only-again.png": "4ae7e534f125393124724b811b7b01b17aeaf14cb14db641304834241da03592",
+        "native-focus-only-again.png": "fc2673cfa5cbf1d2e9505389242ffba723b153caee612474df235ba3e62e5629"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "targetKind": "button",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "6f1a95ef9da8fd497626be09984ce4d7253be960d02a81529afa8d3dd711cd51",
+      "frames": {
+        "browser-release-label.png": "960e1d86905c69a93707b380b2ebd6c7a98e6ead7a2aab38c8270b681f412481",
+        "native-release-label.png": "78f4a8c86735d4e3126cdd0fbd1e4fd47ad237e914d8db2971507e65b8df98a5",
+        "browser-disabled-label.png": "251b0c38384523fd102dbbe9aee2ee5253b27c2d76485bb9bc1aa21b6b330f2c",
+        "native-disabled-label.png": "d7bc62ac785dd58f343aa952bb5e74a4aab2ba33116d8be6331dec18f4794b99",
+        "browser-native-mode.png": "3e41a930a7350bc9578b9e48f746bbed7fbe795ae05a3b850137bc2367d6c0f9",
+        "native-native-mode.png": "fc2673cfa5cbf1d2e9505389242ffba723b153caee612474df235ba3e62e5629",
+        "browser-focus-only-again.png": "4ae7e534f125393124724b811b7b01b17aeaf14cb14db641304834241da03592",
+        "native-focus-only-again.png": "fc2673cfa5cbf1d2e9505389242ffba723b153caee612474df235ba3e62e5629"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "targetKind": "span",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "497a22eba71ef3db76c3ecd8704107f11ceb060282a1f17df6a1c134c056c2ef",
+      "frames": {
+        "browser-release-label.png": "e4428038d954b450fc3d851c14051b0dd42201d65006540e77d87aff41d3d8b9",
+        "native-release-label.png": "a264343d2dd02a907a0f3b9314656e9bdee296a49af21ad7020558ca7bfc3bb1",
+        "browser-disabled-label.png": "9063325711797d9abc14516aec8d24ce8bd5d85e4d453a109e88d92f347f4f39",
+        "native-disabled-label.png": "6622b290be0e1264d8c777620a157f40c2cd8666ed8c22476de5a19f4ffcc40b",
+        "browser-native-mode.png": "f4ab0326555ec87d24836b6c120ff0fa8838dba4c33a20331b96ffc681c2240c",
+        "native-native-mode.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c",
+        "browser-focus-only-again.png": "dbf8facd0b927ee00b2751a6f52f7440aa28b68a008f1fbe3359f4523ad0bc04",
+        "native-focus-only-again.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "targetKind": "button",
+      "states": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "press-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "release-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-on-focused",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "direct-click",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "focus-existing-target",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "orphan-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "keyboard-other",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "from-keyboard-focus",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "other-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "disabled-label",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": true,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "restore-control",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "native-mode",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": true,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "focus-only-again",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false,
+          "targetName": "Delivery notices"
+        },
+        {
+          "phase": "space-after-mode-change",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-ready",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 0,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-action",
+          "controls": [
+            {
+              "id": "target",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": true,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        },
+        {
+          "phase": "nested-label-caption",
+          "controls": [
+            {
+              "id": "target",
+              "focused": true,
+              "visibleFocus": true,
+              "checked": false,
+              "disabled": false,
+              "bounds": [
+                20,
+                24,
+                16,
+                16
+              ]
+            },
+            {
+              "id": "other",
+              "focused": false,
+              "visibleFocus": false,
+              "checked": true,
+              "disabled": false,
+              "bounds": [
+                20,
+                82,
+                16,
+                16
+              ]
+            }
+          ],
+          "labelAssociated": true,
+          "nativeLabel": false,
+          "nestedClicks": 1,
+          "nestedFocused": false
+        }
+      ],
+      "nativeStateHash": "6f1a95ef9da8fd497626be09984ce4d7253be960d02a81529afa8d3dd711cd51",
+      "frames": {
+        "browser-release-label.png": "23e2eceeac69ba48bfbbdf58fce411f8e046b6e99f5a579156c99e61c5ca6ebd",
+        "native-release-label.png": "330346d2727c7208fc297e669eb020cd0b710bdd38f8263c121ae7e0b34cc463",
+        "browser-disabled-label.png": "fbc420044ad02ef628a8dce88b11c550af4417a0ceeb008f722d5ee5e1d50ccd",
+        "native-disabled-label.png": "2cc7daf5373ff543b19fff98a8d0766b3b6d5f2daff47cb6fed018f46bc261e1",
+        "browser-native-mode.png": "f4ab0326555ec87d24836b6c120ff0fa8838dba4c33a20331b96ffc681c2240c",
+        "native-native-mode.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c",
+        "browser-focus-only-again.png": "dbf8facd0b927ee00b2751a6f52f7440aa28b68a008f1fbe3359f4523ad0bc04",
+        "native-focus-only-again.png": "d5c9a56d69074d328d82c7c7cb77f25d5c1c8e08c1b3a1638a918979a74b131c"
+      }
+    }
+  ],
+  "mismatches": [],
+  "browserSources": {
+    "reference/capture-field-label-focus.mjs": "e0da6ee6d76cbc6253a07c361da8922460cb4a11daba42b706e169b8f20d472f",
+    "reference/field-label-focus.html": "0d1325147452261d898fbfbc5b33238ebb7edc1a4fedd1ccbd531d6d773add05",
+    "reference/field-label-focus.tsx": "d44b08bdff78aa31cba74abc37271a13f598d26c53f24ac1ed1ae41055bec6b8",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "tests/fixtures/field-label-focus.json": "25b7da5fb53031c231c42b95e4efdd400861b23b110d759cd71f269642dce710",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+  },
+  "nativeSources": {
+    "Cargo.lock": "44ccefd4a13f19981a3fb00e791723a5e448c8f657522abd1ef5e85c6cb857d2",
+    "examples/field_label_focus.rs": "06d40df32fd54cbd9e7e245e2b00fd7a9ce847b326f404e0351768e9e2fb8423",
+    "src/field.rs": "866f4e4e8b397124e60c29e400b38c5009b752e4f60a64ee093304f478923b24",
+    "src/field/label.rs": "9ef06fa52215303c6b7414c144967d47972d4c6054faf1463ebc3fc8e376513e",
+    "src/field/labelable.rs": "2c7c030a03c8d0b5f3b71d788e390bd34c42358e4ca44a0b990f0e4e2e537ec6",
+    "src/label.rs": "9e076aef7fbae372b546e79eab6ab5782283b83e49601fb84ceefd59f46f8e64",
+    "src/label/link.rs": "50c046d96488400654ec47df414ee8ea486812b028c86e9f1b821b3839e34edc",
+    "src/label/link/model.rs": "37b1565c45d45e27fefee1abcf45669ed9b644957be07fb4988363b553b1df7a",
+    "src/checkbox/root.rs": "b4f835fa3f6e46598ea5240b960981986436fb4ea5078fbaa7965d3df5c41753",
+    "tools/capture_checkbox_field_uia.ps1": "3d13178dfa7cd7dd86c06fef4684d88f124b475c2059eee1262f9aa3e4f7368f",
+    "tools/windows_uia_properties.cs": "d90da4c3db000d1777b3266e97138bffe9855e50da333443e8b0dbe31ade9d6a",
+    "tests/fixtures/field-label-focus.json": "25b7da5fb53031c231c42b95e4efdd400861b23b110d759cd71f269642dce710"
+  },
+  "nativeExecutable": "a20920475476e26c57e422364788c13ed761c11782375ceb4e42552db1c60299",
+  "focusPaint": {
+    "toolSha256": "35c9ec710b7efc336a30743aa1af07f97fc7878841faf76bc3b84c8c666a4f7e",
+    "samples": 512,
+    "maxSampleDelta": 1,
+    "maxCropDelta": 42,
+    "crops": [
+      {
+        "profile": "nova-light-span",
+        "phase": "release-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light-span",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light-span",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light-span",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light-button",
+        "phase": "release-label",
+        "visibleFocus": true,
+        "maxDelta": 5,
+        "pixelsAboveTwo": 20
+      },
+      {
+        "profile": "nova-light-button",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light-button",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light-button",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-dark-span",
+        "phase": "release-label",
+        "visibleFocus": false,
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark-span",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark-span",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark-span",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark-button",
+        "phase": "release-label",
+        "visibleFocus": true,
+        "maxDelta": 6,
+        "pixelsAboveTwo": 32
+      },
+      {
+        "profile": "nova-dark-button",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 2,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-dark-button",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark-button",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-light-span",
+        "phase": "release-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light-span",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light-span",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light-span",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light-button",
+        "phase": "release-label",
+        "visibleFocus": true,
+        "maxDelta": 5,
+        "pixelsAboveTwo": 20
+      },
+      {
+        "profile": "vega-light-button",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light-button",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light-button",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-dark-span",
+        "phase": "release-label",
+        "visibleFocus": false,
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark-span",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark-span",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark-span",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark-button",
+        "phase": "release-label",
+        "visibleFocus": true,
+        "maxDelta": 6,
+        "pixelsAboveTwo": 32
+      },
+      {
+        "profile": "vega-dark-button",
+        "phase": "disabled-label",
+        "visibleFocus": false,
+        "maxDelta": 2,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-dark-button",
+        "phase": "native-mode",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark-button",
+        "phase": "focus-only-again",
+        "visibleFocus": false,
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      }
+    ],
+    "mismatches": []
+  }
+}

@@ -264,7 +264,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         let input_disabled = model
             .fieldset()
             .bind_disabled(&self.bindings, &state.disabled);
-        labelable.bind_control_disabled(&self.bindings, &input_disabled);
+        labelable.bind_control(&self.bindings, &input_disabled, native_button);
         let semantics = root.semantics_handle();
         self.bindings.watch(labelable.label(), move |label| {
             semantics.set_associated_label_policy(if native_button && label.is_none() {

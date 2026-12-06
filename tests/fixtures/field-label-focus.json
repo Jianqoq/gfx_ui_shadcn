@@ -1,0 +1,21 @@
+[
+  { "phase": "initial" },
+  { "phase": "other", "click": "other" },
+  { "phase": "press-label", "down": "label" },
+  { "phase": "release-label", "up": true },
+  { "phase": "space-on-focused", "space": true },
+  { "phase": "direct-click", "click": "target" },
+  { "phase": "focus-existing-target", "click": "label" },
+  { "phase": "orphan-label", "click": "orphan" },
+  { "phase": "keyboard-other", "tab": true },
+  { "phase": "from-keyboard-focus", "click": "label" },
+  { "phase": "other-again", "click": "other" },
+  { "phase": "disabled-label", "patch": { "disabled": true }, "click": "label" },
+  { "phase": "restore-control", "patch": { "disabled": false }, "click": "label" },
+  { "phase": "native-mode", "patch": { "native": true }, "click": "label" },
+  { "phase": "focus-only-again", "patch": { "native": false }, "click": "label" },
+  { "phase": "space-after-mode-change", "space": true },
+  { "phase": "nested-ready", "patch": { "native": false, "nested": true }, "click": "other" },
+  { "phase": "nested-action", "click": "nested" },
+  { "phase": "nested-label-caption", "click": "caption" }
+]

@@ -32,6 +32,16 @@ pub enum LabelPlacement {
     Content,
     WrappedField,
 }
+/// Click behavior and semantic host for a Base Field label.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum FieldLabelMode {
+    /// A native label focuses and activates its control.
+    #[default]
+    Native,
+    /// A custom host moves focus on click without activating the control.
+    FocusOnly,
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct FieldLabelProps<'a> {
     pub text: &'a str,
@@ -127,7 +137,19 @@ impl FieldLabel {
         field: &FieldContext,
         props: FieldLabelProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure(ctx, theme, field, props)?;
+        self.configure_base_with_mode(ctx, theme, field, props, FieldLabelMode::Native)
+    }
+
+    /// Configure Base Field.Label with an explicit native or focus-only host.
+    pub fn configure_base_with_mode(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        field: &FieldContext,
+        props: FieldLabelProps<'_>,
+        mode: FieldLabelMode,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_with_mode(ctx, theme, field, props, mode)?;
         let member = self.labelable.as_ref().unwrap();
         member.set_active(true);
         let link = self.link.clone();
@@ -146,6 +168,17 @@ impl FieldLabel {
         field: &FieldContext,
         props: FieldLabelProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_with_mode(ctx, theme, field, props, FieldLabelMode::Native)
+    }
+
+    fn configure_with_mode(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        field: &FieldContext,
+        props: FieldLabelProps<'_>,
+        mode: FieldLabelMode,
+    ) -> gfx_ui::errors::Result<()> {
         if props.target == Some(self.id()) {
             return Err(anyhow::anyhow!("A label cannot target itself").into());
         }
@@ -162,7 +195,9 @@ impl FieldLabel {
             gfx_ui::text::TextLineHeight::Multiple(1.375),
             Some(&field.invalid),
         )?;
-        self.link.rebind(props.target, props.has_custom_content);
+        let native = mode == FieldLabelMode::Native;
+        self.link
+            .rebind(props.target, native && props.has_custom_content);
         let wrapped = props.placement == LabelPlacement::WrappedField;
         let direct = props.placement == LabelPlacement::Direct;
         let horizontal = field.horizontal.clone();
@@ -170,7 +205,11 @@ impl FieldLabel {
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .align_items(align_stretch())
-            .semantic_role(SemanticRole::Label)
+            .semantic_role(if native {
+                SemanticRole::Label
+            } else {
+                SemanticRole::Generic
+            })
             .width(&self.bindings.cell([horizontal.dependency()], move || {
                 if wrapped || direct && !horizontal.get_val() {
                     Dimension::percent(1.0)
@@ -245,7 +284,12 @@ impl FieldLabel {
         // The named Field disabled selector changes opacity, not pointer or keyboard
         // availability. Keep physical hover/focus and caller-owned root state intact;
         // actual native controls resolve their own disabled flags and FieldSet scope.
-        self.link.install(ctx, self.root.as_mut());
+        if native {
+            self.link.install(ctx, self.root.as_mut());
+        } else {
+            self.link
+                .install_focus_only(ctx, self.root.as_mut(), &self.bindings);
+        }
         let t = theme.tokens.clone();
         let s = theme.style.clone();
         let radius = self

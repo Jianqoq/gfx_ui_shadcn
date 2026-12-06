@@ -307,6 +307,15 @@ mod tests {
     }
 
     #[test]
+    fn standalone_label_does_not_install_the_field_component() {
+        let registry = Registry::load().unwrap();
+        let label = registry.closure(&["label".to_owned()].into()).unwrap();
+        let field = registry.closure(&["field".to_owned()].into()).unwrap();
+        assert!(label.contains("label") && !label.contains("field"));
+        assert!(field.contains("label"));
+    }
+
+    #[test]
     fn select_scroll_geometry_does_not_install_the_scroll_area_component() {
         let registry = Registry::load().unwrap();
         let select = registry.closure(&["select".to_owned()].into()).unwrap();
