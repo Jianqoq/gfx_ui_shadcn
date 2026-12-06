@@ -1,4 +1,7 @@
-use super::CollapsibleContext;
+use super::{
+    CollapsibleContext,
+    attributes::{Part, StateAttributes},
+};
 use crate::{bindings::Bindings, native_alias::native_alias};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -32,12 +35,16 @@ struct TriggerView {
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
     #[default(None)]
-    _source_element: Option<crate::data::Provider>,
+    attributes: Option<Rc<StateAttributes>>,
 }
 impl TriggerView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
-        self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
+        self.attributes = Some(Rc::new(StateAttributes::new(
+            ctx,
+            self.root.as_ref(),
+            Part::Trigger,
+        )?));
         self.scope = Some(ctx.tree.scope().clone());
         self.bindings.attach(ctx, self.id())?;
         self.root
@@ -63,6 +70,12 @@ impl TriggerView {
         let reading = root.changes()?;
         self.bindings.clear();
         self.root.drop_events(ctx)?;
+        let attributes = self.attributes.as_ref().unwrap().clone();
+        // Base UI passes Root state to the data-attribute mapper, even when the Trigger
+        // supplies its own disabled value to the native button behavior.
+        self.bindings.watch(&reading, move |root| {
+            attributes.publish(root.open, root.disabled);
+        });
         let own = props
             .disabled_source
             .cloned()

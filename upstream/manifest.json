@@ -1479,7 +1479,12 @@
         "retained_visibility_does_not_overwrite_a_callers_hidden_body",
         "body_type_replacement_remounts_only_content_and_preserves_the_panel_identity",
         "closing_from_the_content_factory_never_publishes_a_visible_closed_body",
-        "native_collapsible_composition_matches_the_official_browser_without_geometry_offsets"
+        "native_collapsible_composition_matches_the_official_browser_without_geometry_offsets",
+        "collapsible_source_attributes_follow_root_state_and_panel_presence",
+        "collapsible_part_attributes_match_the_pinned_browser_states",
+        "trace_search_reveal_restores_auto_height_and_retained_body",
+        "reference/capture-collapsible-attributes.mjs",
+        "tests/fixtures/collapsible-attributes-browser.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

@@ -5,6 +5,7 @@ use crate::{
         CollapsibleContentProps, CollapsibleContentStatus, CollapsibleEvents, CollapsibleState,
         CollapsibleTriggerProps,
     },
+    data,
     dialog::{Dialog, DialogActionEvents, DialogTrigger},
     test_frames::idle,
     theme::Mode,
@@ -21,6 +22,7 @@ use gfx_ui::{
     text::TextColorScope,
     var::{State, StateCell},
 };
+use std::rc::Rc;
 
 #[component(hierarchy:trace {line {leading title trailing desc nested {nested_title}}})]
 struct Activity {
@@ -249,11 +251,19 @@ fn trace_search_reveal_restores_auto_height_and_retained_body() {
             .unwrap();
         let panel = scene.panel.context();
         idle(scene.as_mut(), ctx, (300.0, 220.0)).unwrap();
+        let index = data::Reading::new(ctx, Rc::downgrade(&scene.get_base().get_redraw_signal()));
+        let panel_id = scene.panel.id();
+        assert!(index.matches(ctx, scene.collapsible.id(), "slot", "trace-collapsible"));
+        assert!(index.matches(ctx, scene.trigger.id(), "slot", "trace-collapsible-trigger"));
+        assert!(index.matches(ctx, panel_id, "slot", "trace-collapsible-content"));
+        assert!(index.contains(ctx, panel_id, "closed"));
         let retained = panel.body_id().unwrap();
         assert_eq!(panel.status(), CollapsibleContentStatus::Retained);
         assert_eq!(ctx.tree.size(scene.panel.id()).unwrap().1, 0.0);
         assert!(panel.reveal().unwrap());
         idle(scene.as_mut(), ctx, (300.0, 220.0)).unwrap();
+        assert!(index.contains(ctx, scene.trigger.id(), "panel-open"));
+        assert!(index.contains(ctx, panel_id, "open"));
         assert_eq!(ctx.tree.size(scene.panel.id()).unwrap().1, 54.0);
         assert_eq!(panel.body_id(), Some(retained));
         body_height.set(gfx_ui::lib::taffy::Dimension::length(61.0));
@@ -262,6 +272,7 @@ fn trace_search_reveal_restores_auto_height_and_retained_body() {
         state.open.set(false);
         settled_semantic_snapshot(scene.as_mut(), ctx, (300.0, 220.0)).unwrap();
         assert_eq!(panel.status(), CollapsibleContentStatus::Exiting);
+        assert!(index.contains(ctx, panel_id, "closed"));
         assert_eq!(panel.body_id(), Some(retained));
         theme.motion.set(MotionPolicy::Instant);
         idle(scene.as_mut(), ctx, (300.0, 220.0)).unwrap();

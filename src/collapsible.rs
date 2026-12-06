@@ -1,4 +1,5 @@
 //! Native parts of the pinned, deliberately unstyled Base Collapsible.
+mod attributes;
 mod content;
 pub use content::{
     CollapsibleContent, CollapsibleContentContext, CollapsibleContentProps,
@@ -6,6 +7,8 @@ pub use content::{
 };
 mod model;
 mod state;
+#[cfg(test)]
+mod tests;
 mod trigger;
 use gfx_ui::{
     build::BuildContext, elements::DynChildren, layout::StyleExt, lib::taffy::Display,

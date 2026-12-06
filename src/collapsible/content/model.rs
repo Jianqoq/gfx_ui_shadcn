@@ -1,7 +1,14 @@
 mod factory;
 mod height;
 use super::CollapsibleContentStatus;
-use crate::{bindings::Bindings, collapsible::CollapsibleContext};
+use crate::{
+    bindings::Bindings,
+    collapsible::{
+        CollapsibleContext,
+        attributes::{Part, StateAttributes},
+    },
+    data::Presence,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
@@ -27,6 +34,7 @@ struct Config {
 struct Reading {
     active: bool,
     open: bool,
+    disabled: bool,
     retained: bool,
     found: bool,
 }
@@ -49,6 +57,9 @@ struct Inner {
     candidate: Cell<Option<ElementId>>,
     pending: Cell<bool>,
     status: Cell<CollapsibleContentStatus>,
+    attributes: StateAttributes,
+    _presence: Presence,
+    present: StateCell<bool>,
     visible: StateCell<bool>,
     shown: StateCell<bool>,
     height: OnceCell<Height>,
@@ -65,6 +76,7 @@ impl Drop for Retirement {
 }
 impl Panel {
     pub fn new(ctx: &mut BuildContext, root: &mut DynSlot) -> gfx_ui::errors::Result<Self> {
+        let present = StateCell::new(false);
         let panel = Self(Rc::new(Inner {
             alive: Cell::new(true),
             scope: ctx.tree.scope().clone(),
@@ -79,6 +91,9 @@ impl Panel {
             candidate: Cell::new(None),
             pending: Cell::new(false),
             status: Cell::new(CollapsibleContentStatus::Unmounted),
+            attributes: StateAttributes::new(ctx, root, Part::Panel)?,
+            _presence: Presence::new(ctx, root, &present)?,
+            present,
             visible: StateCell::new(false),
             shown: StateCell::new(false),
             height: OnceCell::new(),
@@ -135,7 +150,7 @@ impl Panel {
     fn height_frame(&self) {
         if let Some(height) = self.0.height.get() {
             height.update_layout();
-            self.update_visibility(self.reading());
+            self.publish_panel_state(self.reading());
             self.0.redraw.set(true);
         }
     }
@@ -147,17 +162,24 @@ impl Panel {
         if let Some(height) = self.0.height.get().filter(|_| state.active) {
             height.sync(state.open);
         }
-        self.update_visibility(state);
+        self.publish_panel_state(state);
         self.0.redraw.set(true);
     }
-    fn update_visibility(&self, state: Reading) {
-        let shown = state.active && (state.open || self.exiting());
+    fn publish_panel_state(&self, state: Reading) -> bool {
+        let exiting = self.exiting();
+        let shown = state.active && (state.open || exiting);
+        let present = state.needs_body(exiting);
+        self.0.attributes.publish(state.open, state.disabled);
+        // The native slot owner remains available to mount the next body. Source selectors
+        // see no such element once a non-retained Panel has left its exit lifecycle.
+        self.0.present.set_if_changed(present);
         self.0.shown.set_if_changed(shown);
         self.0.visible.set_if_changed(
             state.active
                 && (shown || state.found)
                 && self.0.status.get() != CollapsibleContentStatus::Failed,
         );
+        present
     }
     fn reading(&self) -> Reading {
         let config = self.0.config.borrow();
@@ -170,6 +192,7 @@ impl Panel {
                 Reading {
                     active: true,
                     open: root.open,
+                    disabled: root.disabled,
                     retained: config.keep.get_val() || found,
                     found,
                 }
@@ -212,8 +235,7 @@ impl Panel {
         if let Some(height) = self.0.height.get().filter(|_| state.active) {
             height.sync(state.open);
         }
-        let required = state.needs_body(self.exiting());
-        self.update_visibility(state);
+        let required = self.publish_panel_state(state);
         if !required {
             if self.0.body.get().is_some() || self.0.pending.get() {
                 self.clear()?;
@@ -247,6 +269,7 @@ impl Panel {
         if let Some(height) = self.0.height.get() {
             height.retire();
         }
+        self.0.present.set_if_changed(false);
         self.0.visible.set(false);
         self.0.shown.set(false);
         let old = self.0.config.take();

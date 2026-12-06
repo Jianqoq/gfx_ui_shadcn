@@ -2,6 +2,7 @@
 use super::{
     CollapsibleChangeEvent, CollapsibleChangeReason, CollapsibleEvents, CollapsibleSnapshot,
     CollapsibleState,
+    attributes::{Part, StateAttributes},
 };
 use crate::bindings::Bindings;
 use gfx_ui::{
@@ -30,6 +31,7 @@ pub(super) struct Inner {
     bindings: Bindings,
     panels: RefCell<Vec<(ElementId, u64)>>,
     snapshot: StateCell<CollapsibleSnapshot>,
+    attributes: StateAttributes,
     redraw: Rc<Cell<bool>>,
 }
 #[derive(Clone)]
@@ -72,6 +74,7 @@ impl Model {
             bindings: Bindings::default(),
             panels: RefCell::default(),
             snapshot: StateCell::default(),
+            attributes: StateAttributes::new(ctx, root, Part::Root)?,
             redraw: root.get_base().get_redraw_signal(),
         }));
         let retirement = Retirement(model.clone());
@@ -121,6 +124,7 @@ impl Model {
                     panel: None,
                 });
         snapshot.panel = self.0.panels.borrow().last().map(|p| p.0);
+        self.0.attributes.publish(snapshot.open, snapshot.disabled);
         self.0.snapshot.set_if_changed(snapshot);
         self.0.redraw.set(true);
     }

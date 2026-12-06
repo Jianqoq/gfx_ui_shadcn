@@ -56,6 +56,29 @@ instance. Otherwise Vite's first-load dependency reload could mix two module gen
 produce an invalid-hook error. The real browser scenario rejects all page errors and covers this
 reference-loader fix; no official component source is modified.
 
+## Native source attributes
+
+Root, Trigger and Panel register their shadcn `data-slot` on the actual native owner.
+Root and Panel publish `data-open` or `data-closed`. Trigger publishes `data-panel-open`
+while expanded. All three derive `data-disabled` from Root; a Trigger override affects
+its accessible state and activation policy independently. Outer `DataAttributes` and
+Trace slots continue to take precedence for the keys they declare.
+
+The previous implementation exposed accessibility and visibility changes without projecting
+the corresponding source attributes. It also kept the closed, non-retained Panel owner in the
+source tree. The same logical lifecycle now controls source presence and body mounting. A
+normal closed Panel drops out of structural selectors, including any caller attributes on
+its owner. `keep_mounted` and `hidden_until_found` keep the Panel present while closed.
+The mounted exit interval of styled Trace panels also keeps its source owner. Stable state
+allocates no attribute maps during panel layout or motion frames.
+
+`node reference/capture-collapsible-attributes.mjs` captures the installed Base component.
+All 68 Chromium captures agree across Nova/Vega and light/dark. The Release test replays
+the 17 distinct source states against the native nodes using
+[`collapsible-attributes-browser.json`](../tests/fixtures/collapsible-attributes-browser.json).
+Another test covers live retention, local disability overrides, attribute precedence and
+retired sources. The Trace lifecycle test checks the retained slots during exit.
+
 ## Evidence and remaining gates
 
 The shared case inputs exercise all three parts, initially open/closed, true unmount/reset,

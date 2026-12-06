@@ -1,0 +1,19 @@
+[
+  {"name":"default","step":"initial","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null},
+  {"name":"initial","step":"initial","root":{"data-slot":"collapsible","data-open":""},"trigger":{"data-slot":"collapsible-trigger","data-panel-open":"","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-open":""}},
+  {"name":"retained","step":"initial","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-closed":"","hidden":""}},
+  {"name":"found","step":"initial","root":{"data-slot":"collapsible","data-closed":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-disabled":"","aria-disabled":"true"},"panel":{"data-slot":"collapsible-content","data-closed":"","data-disabled":"","hidden":"until-found"}},
+  {"name":"disabled","step":"initial","root":{"data-slot":"collapsible","data-closed":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-disabled":"","aria-disabled":"true"},"panel":null},
+  {"name":"override","step":"initial","root":{"data-slot":"collapsible","data-closed":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-disabled":"","aria-disabled":"false"},"panel":null},
+  {"name":"controlled","step":"initial","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null},
+  {"name":"veto","step":"initial","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null},
+  {"name":"default","step":"opened","root":{"data-slot":"collapsible","data-open":""},"trigger":{"data-slot":"collapsible-trigger","data-panel-open":"","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-open":""}},
+  {"name":"default","step":"closed","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null},
+  {"name":"retained","step":"opened","root":{"data-slot":"collapsible","data-open":""},"trigger":{"data-slot":"collapsible-trigger","data-panel-open":"","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-open":""}},
+  {"name":"retained","step":"closed","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-closed":"","hidden":""}},
+  {"name":"override","step":"opened","root":{"data-slot":"collapsible","data-open":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-panel-open":"","data-disabled":"","aria-disabled":"false"},"panel":{"data-slot":"collapsible-content","data-open":"","data-disabled":""}},
+  {"name":"override","step":"closed","root":{"data-slot":"collapsible","data-closed":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-disabled":"","aria-disabled":"false"},"panel":null},
+  {"name":"found","step":"revealed","root":{"data-slot":"collapsible","data-open":"","data-disabled":""},"trigger":{"data-slot":"collapsible-trigger","data-panel-open":"","data-disabled":"","aria-disabled":"true"},"panel":{"data-slot":"collapsible-content","data-open":"","data-disabled":""}},
+  {"name":"controlled","step":"unchanged","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null},
+  {"name":"veto","step":"unchanged","root":{"data-slot":"collapsible","data-closed":""},"trigger":{"data-slot":"collapsible-trigger","aria-disabled":"false"},"panel":null}
+]
