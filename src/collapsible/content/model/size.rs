@@ -211,6 +211,10 @@ impl SizeTransition {
         self.open.get() == Some(false) && self.animating.get()
     }
 
+    pub fn owns_binding(&self, id: BindingId) -> bool {
+        self.binding == id
+    }
+
     pub fn animating(&self) -> bool {
         self.animating.get()
     }

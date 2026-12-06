@@ -1516,7 +1516,14 @@
         "authored_panel_keeps_its_body_and_surface_through_the_size_exit",
         "authored_root_and_panel_preserve_geometry_names_attributes_and_retention",
         "examples/collapsible_render/parts.rs",
-        "reference/capture-collapsible-parts.mjs"
+        "reference/capture-collapsible-parts.mjs",
+        "authored_keyframes_hold_the_panel_until_the_last_track_finishes",
+        "authored_keyframes_restart_on_reversal_and_skip_find_and_reduced_motion",
+        "keyframe_configuration_rejects_foreign_or_duplicate_tracks_without_retiring_the_previous_exit",
+        "replacing_body_during_authored_exit_does_not_mount_closed_replacement",
+        "reveal_before_keyframe_configuration_does_not_skip_a_later_normal_open",
+        "examples/collapsible_render/keyframes.rs",
+        "reference/capture-collapsible-keyframes.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1529,7 +1536,9 @@
         "docs/screenshots/browser-collapsible-nova.png",
         "docs/screenshots/browser-collapsible-vega.png",
         "docs/screenshots/native-collapsible-parts.png",
-        "docs/screenshots/browser-collapsible-parts.png"
+        "docs/screenshots/browser-collapsible-parts.png",
+        "docs/screenshots/native-collapsible-keyframes.png",
+        "docs/screenshots/browser-collapsible-keyframes.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -13,6 +13,7 @@ use gfx_ui::{
     var::{StateCell, VarCellArg},
 };
 pub use model::CollapsibleContentContext;
+pub use model::CollapsiblePanelKeyframes;
 use model::{Axis, Panel, SizeRecipe};
 pub use render::{
     CollapsibleContentRender, CollapsibleContentRenderProps, CollapsiblePanelSurface,

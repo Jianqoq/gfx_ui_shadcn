@@ -112,7 +112,7 @@ regression compares the same authored boxes with the unmodified official browser
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
 Full parity still needs physical unmount of arbitrary authored Panel roots, standard attribute and
-accessible naming edge cases, general author keyframes,
+accessible naming edge cases, measured dimension variables for authored keyframes,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
@@ -261,3 +261,25 @@ against unmodified official Chromium components.
 All nine states match. The 360 × 220 capture of the initial open state matches at every RGBA
 pixel. [Native DX12](screenshots/native-collapsible-parts.png) ·
 [Official Chromium](screenshots/browser-collapsible-parts.png)
+
+## Authored keyframe playback
+
+Build native Motion bindings on the Panel element and pass their IDs to
+`CollapsibleContentContext::configure_keyframes`. The enter and exit lists can combine independent
+numeric and brush tracks with their own timing. The supplied restore callback applies the
+underlying authored style once an animation is removed. Motion handles easing, keyframe sampling,
+delays and completion on the window's existing clock.
+
+Initially open and search-revealed panels use the settled style. Normal entry waits for the body
+to mount. Exit retains the Panel and body until every active exit binding completes or is
+cancelled. Reversal cancels the old bindings, clears their styles and starts the new bindings
+from their authored first keyframes. Reduced motion cancels active playback and applies the
+settled style. Replacing a keyframe recipe validates its bindings before changing the active exit.
+
+Run `node reference/capture-collapsible-keyframes.mjs` and the `collapsible_render` DX12 example
+with `SHADCN_CASE=parts-keyframes` to compare authored opacity and layout keyframes, early
+completion of one track, reversal, unmount and fresh entry.
+
+All eight states match. The 360 × 220 capture halfway through exit matches at every RGBA pixel.
+[Native DX12](screenshots/native-collapsible-keyframes.png) ·
+[Official Chromium](screenshots/browser-collapsible-keyframes.png)

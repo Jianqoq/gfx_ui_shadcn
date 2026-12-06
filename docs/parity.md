@@ -506,7 +506,7 @@ component to verified parity.
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
-| collapsible | in_progress | src/collapsible.rs | 48 | 11 |
+| collapsible | in_progress | src/collapsible.rs | 55 | 13 |
 | combobox | in_progress | src/combobox.rs | 20 | 73 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |

@@ -1,4 +1,6 @@
 //! Real-window comparison for the pinned Collapsible author-render contract.
+#[path = "collapsible_render/keyframes.rs"]
+mod keyframes;
 #[path = "collapsible_render/parts.rs"]
 mod parts;
 use gfx_ui_shadcn::{
@@ -297,7 +299,9 @@ fn main() -> anyhow::Result<()> {
             move |ui| {
                 let scenario = scenario.clone();
                 async move {
-                    if scenario.starts_with("parts-") {
+                    if scenario == "parts-keyframes" {
+                        keyframes::capture(ui).await
+                    } else if scenario.starts_with("parts-") {
                         parts::capture(ui, &scenario).await
                     } else {
                         capture(ui, scenario).await

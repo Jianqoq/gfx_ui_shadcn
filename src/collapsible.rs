@@ -4,7 +4,7 @@ mod content;
 pub use content::{
     CollapsibleContent, CollapsibleContentContext, CollapsibleContentDimensions,
     CollapsibleContentProps, CollapsibleContentRender, CollapsibleContentRenderProps,
-    CollapsibleContentStatus, CollapsiblePanelSurface,
+    CollapsibleContentStatus, CollapsiblePanelKeyframes, CollapsiblePanelSurface,
 };
 mod model;
 mod render;

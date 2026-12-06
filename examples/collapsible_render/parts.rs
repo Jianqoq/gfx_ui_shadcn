@@ -119,6 +119,11 @@ impl Disclosure {
                 Ok(())
             },
         )?;
+        if scenario == "parts-keyframes" {
+            let panel = self.panel.context();
+            let owner = self.id();
+            super::keyframes::configure(ctx, owner, &mut self.panel.content_mut().slot, &panel)?;
+        }
         let reveal = self.panel.context();
         ctx.register_command(
             self.id(),

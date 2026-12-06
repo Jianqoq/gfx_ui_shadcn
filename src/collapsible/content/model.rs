@@ -1,4 +1,5 @@
 mod factory;
+mod keyframes;
 mod measurement;
 mod size;
 use super::{CollapsibleContentDimensions, CollapsibleContentStatus};
@@ -18,6 +19,8 @@ use gfx_ui::{
     motion::MotionPolicy,
     var::StateCell,
 };
+pub use keyframes::CollapsiblePanelKeyframes;
+use keyframes::Keyframes;
 use measurement::Measurement;
 use size::SizeTransition;
 pub(super) use size::{Axis, SizeRecipe};
@@ -71,6 +74,7 @@ struct Inner {
     shown: StateCell<bool>,
     width: OnceCell<SizeTransition>,
     height: OnceCell<SizeTransition>,
+    keyframes: Keyframes,
 }
 #[derive(Clone)]
 pub(super) struct Panel(Rc<Inner>);
@@ -106,6 +110,7 @@ impl Panel {
             shown: StateCell::new(false),
             width: OnceCell::new(),
             height: OnceCell::new(),
+            keyframes: Keyframes::default(),
         }));
         let retirement = Retirement(panel.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -164,7 +169,7 @@ impl Panel {
             .flatten()
     }
     fn exiting(&self) -> bool {
-        self.transitions().any(SizeTransition::exiting)
+        self.0.keyframes.exiting() || self.transitions().any(SizeTransition::exiting)
     }
     fn body_status(&self, state: Reading) -> CollapsibleContentStatus {
         if state.open {
@@ -198,6 +203,7 @@ impl Panel {
         // redraw let that obsolete body paint for one frame. Visibility is immediate; actual
         // mount/unmount still uses the Core's safe mutation phase (root-cause fix, no delay).
         let state = self.reading();
+        self.0.keyframes.observe(state, self.0.body.get().is_some());
         if state.active {
             for transition in self.transitions() {
                 transition.sync(state.open);
@@ -223,7 +229,9 @@ impl Panel {
         let phase = if state.active && state.found && !shown {
             Phase::Starting
         } else if shown
-            && (!state.open || self.transitions().any(SizeTransition::uses_open_transition))
+            && (!state.open
+                || self.0.keyframes.opening()
+                || self.transitions().any(SizeTransition::uses_open_transition))
         {
             state.phase
         } else {
@@ -294,8 +302,11 @@ impl Panel {
         });
         Ok(())
     }
-    pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+    pub fn prepare(&self, ctx: &mut BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        let state = self.reading();
+        self.0.keyframes.prepare(ctx, self, state);
+        // A settled style callback can synchronously publish a new logical value.
         let state = self.reading();
         if state.active {
             for transition in self.transitions() {
@@ -335,6 +346,7 @@ impl Panel {
         }
         self.0.serial.set(self.0.serial.get().wrapping_add(1));
         self.0.bindings.clear();
+        self.0.keyframes.retire();
         for transition in self.transitions() {
             transition.retire();
         }
@@ -425,12 +437,14 @@ impl CollapsibleContentContext {
         };
         let closed = !panel.reading().open;
         if closed {
+            panel.0.keyframes.suppress_next_open(true);
             for transition in panel.transitions() {
                 transition.skip_next_open.set(true);
             }
         }
         let result = root.request_open(true);
         if closed && !matches!(result, Ok(true)) {
+            panel.0.keyframes.suppress_next_open(false);
             for transition in panel.transitions() {
                 transition.skip_next_open.set(false);
             }

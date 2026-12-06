@@ -33,6 +33,9 @@ impl Panel {
         self.0.bindings.clear();
         if self.0.pending.get() || replace_type {
             self.clear()?;
+            // The exit belongs to the body being retired. Reusing its lease can mount the
+            // replacement while the logical Panel is already closed.
+            self.0.keyframes.reset(ctx);
             for transition in self.transitions() {
                 transition.reset();
             }

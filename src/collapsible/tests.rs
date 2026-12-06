@@ -12,6 +12,7 @@ use gfx_ui::{
 use serde_json::{Value, json};
 use std::{rc::Rc, time::Duration};
 
+mod keyframes;
 mod phases;
 mod render;
 mod width;
