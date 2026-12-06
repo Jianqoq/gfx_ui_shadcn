@@ -21,7 +21,7 @@ def compare(directory):
     profiles = {(style, mode) for style in ("nova", "vega") for mode in ("light", "dark")}
     if len(source["reports"]) != 4 or set(cases) != profiles:
         raise ValueError("Incomplete source profile matrix")
-    differences, names, states = [], [], 0
+    differences, names, boxes, states = [], [], [], 0
     for (style, mode), expected in cases.items():
         path = Path(directory) / f"native-label-multiple-{style}-{mode}.json"
         native = json.loads(path.read_text(encoding="utf-8"))
@@ -35,6 +35,17 @@ def compare(directory):
             if actual != browser:
                 differences.append({"profile": [style, mode], "native": actual, "official": browser})
             states += 1
+        native_box = native["wrapped_input_box"]
+        source_box = expected["wrapped_input_box"]
+        if len(native_box) != 4 or len(source_box) != 4:
+            raise ValueError(f"Invalid wrapped input bounds in {path}")
+        maximum_error = max(abs(a - b) for a, b in zip(native_box, source_box, strict=True))
+        box = {"profile": [style, mode], "native": native_box, "official": source_box,
+               "maximum_error": maximum_error}
+        boxes.append(box)
+        # Compare the pixel-fitted native bounds with Chromium's fractional CSS coordinates.
+        if maximum_error > 1.0:
+            differences.append({"wrapped_input_box": box})
         names.append({
             "profile": [style, mode],
             "browser_computed_name": expected["browser_computed_name"],
@@ -46,9 +57,12 @@ def compare(directory):
         "differences": differences,
         "reference_sha256": reference,
         "name_boundary_observations": names,
+        "wrapped_input_boxes": boxes,
+        "max_wrapped_input_box_error": max(box["maximum_error"] for box in boxes),
         "full_component_parity": False,
         "scope": ["ordered label IDs and their names", "actual pointer/typing/Tab outcomes",
-                  "retained input and edited value", "actual responsive input font size"],
+                  "retained input and edited value", "actual responsive input font size",
+                  "wrapped input layout bounds"],
         "not_compared": ["platform-computed accessible names: native declared name is a different field",
                          "full raster equality", "arbitrary content and portal association"],
     }

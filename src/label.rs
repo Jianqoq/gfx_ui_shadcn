@@ -4,6 +4,7 @@ mod typography;
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     theme::Theme,
 };
 use gfx_ui::{
@@ -43,7 +44,7 @@ pub struct LabelProps<'a> {
     pub peer_disabled: Option<&'a StateCell<bool>>,
     pub has_custom_content: bool,
 }
-#[component(hierarchy:root {surface {text content}}, initialize:initialize, prepare:prepare)]
+#[component(hierarchy:root {surface {content {text}}}, initialize:initialize, prepare:prepare)]
 pub struct Label {
     #[child]
     pub root: Rect,
@@ -58,6 +59,8 @@ pub struct Label {
     bindings: Bindings,
     #[default(None)]
     typography: Option<Typography>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(None)]
     source_owners: Option<[Provider; 4]>,
     #[default(LabelLink::default())]
@@ -81,11 +84,17 @@ impl Label {
             Provider::children_host(ctx, self.text.as_ref())?,
             Provider::children_host(ctx, self.content.as_ref())?,
         ]);
+        // The Label already declares the convenience caption as its own semantic text.
+        self.text
+            .semantics_handle()
+            .set_excluded_from_descendant_text(true);
         self.typography = Some(Typography::new(ctx, self.id())?);
+        self.direction = Some(use_layout_direction(ctx, self.content.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.typography.as_ref().unwrap().prepare(ctx)?;
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.prepare_cursor();
         Ok(())
     }
@@ -139,19 +148,27 @@ impl Label {
             .min_width(px(0.0))
             .flex_grow(1.0)
             .flex_direction(flex_row())
-            .align_items(align_center())
-            .gap(px(8.0));
+            .align_items(align_center());
         self.text
             .text(props.text.to_owned())
             .visible(!props.text.is_empty());
-        // The convenience text is already the Label's own name contribution.
-        // Expose passive text in the authored host so related names include that content once.
+        // The static caption and caller's children share one flex containing block.
+        // A nested intrinsic-width slot gives percentage children the wrong basis.
         self.content
             .semantics_handle()
             .set_name_from_descendant_text(props.has_custom_content);
+        let direction = self.direction.as_ref().unwrap();
+        direction.prepare(ctx)?;
+        let flow = direction.source();
+        let inline = self.bindings.cell([flow.dependency()], move || {
+            flow.get_val().unwrap_or_default()
+        });
         self.content
-            .visible(props.has_custom_content)
+            .mounted_children_visible(props.has_custom_content)
+            .width(pct(100.0))
+            .min_width(px(0.0))
             .flex_direction(flex_row())
+            .layout_direction(&inline)
             .align_items(align_center())
             .gap(px(8.0));
         let group = props.group_disabled.cloned().unwrap_or_default();

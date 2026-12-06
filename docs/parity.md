@@ -499,7 +499,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 16 | 276 |
+| label | in_progress | src/label.rs | 17 | 276 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

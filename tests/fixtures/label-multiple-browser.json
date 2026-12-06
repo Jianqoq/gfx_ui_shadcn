@@ -84,7 +84,13 @@
       ],
       "browser_computed_name": "Account name Legal name",
       "browser_fragment_name": "Billing name",
-      "browser_fragment_value": "Member"
+      "browser_fragment_value": "Member",
+      "wrapped_input_box": [
+        117.4375,
+        108,
+        338.5625,
+        32
+      ]
     },
     {
       "style": "nova",
@@ -163,7 +169,13 @@
       ],
       "browser_computed_name": "Account name Legal name",
       "browser_fragment_name": "Billing name",
-      "browser_fragment_value": "Member"
+      "browser_fragment_value": "Member",
+      "wrapped_input_box": [
+        117.4375,
+        108,
+        338.5625,
+        32
+      ]
     },
     {
       "style": "vega",
@@ -242,7 +254,13 @@
       ],
       "browser_computed_name": "Account name Legal name",
       "browser_fragment_name": "Billing name",
-      "browser_fragment_value": "Member"
+      "browser_fragment_value": "Member",
+      "wrapped_input_box": [
+        117.4375,
+        112,
+        338.5625,
+        36
+      ]
     },
     {
       "style": "vega",
@@ -321,7 +339,13 @@
       ],
       "browser_computed_name": "Account name Legal name",
       "browser_fragment_name": "Billing name",
-      "browser_fragment_value": "Member"
+      "browser_fragment_value": "Member",
+      "wrapped_input_box": [
+        117.4375,
+        112,
+        338.5625,
+        36
+      ]
     }
   ]
 }

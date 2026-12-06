@@ -90,10 +90,13 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         }
     }
     let declared_name = ui.find_by_id("input").await?.snapshot().await?.name;
+    let wrapped = ui.find_by_id("other").await?.snapshot().await?.bounds;
+    let wrapped_input_box = [wrapped.x, wrapped.y, wrapped.width, wrapped.height];
     std::fs::write(
         format!("artifacts/native-label-multiple-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({"style":style,"mode":mode,"phases":phases,
          "native_declared_name":declared_name,"capture_completed":true,
+         "wrapped_input_box":wrapped_input_box,
          "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../../tests/fixtures/label-multiple-browser.json")))
         }))?,
     )?;

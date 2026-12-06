@@ -1,6 +1,6 @@
 {
-  "executable_sha256": "3ded18e2c8abd3eefada6241429b89e2d827e6d82778e7dc80883550b6de9098",
-  "browser_reference_sha256": "dc0bc6615a24259bd43c5a027ac55e078ed9220083bb083673a20815ad71f9b3",
+  "executable_sha256": "a3b7186da4d70be3dc119524ff7e40eb1ec0a28d5a38a82647bcb61c6ccd61fd",
+  "browser_reference_sha256": "b1de96941f17384787e567381afed806d199208d27dabd0d6b427798eb20de99",
   "profiles": [
     {
       "style": "nova",

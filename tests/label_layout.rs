@@ -1,0 +1,174 @@
+//! Label children share one flex row and keep their native identity through live layout changes.
+#[path = "support/frames.rs"]
+mod frames;
+
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        build::{BuildContext, Widget},
+        elements::Text,
+        layout::StyleExt,
+        prelude::*,
+        semantics::AutomationBounds,
+        testing::with_build_context,
+        var::StateCell,
+    },
+    input::{Input, InputEvents, InputProps},
+    label::{Label, LabelProps},
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
+    text_field::TextFieldState,
+    theme::{FONT_INTER, Theme},
+};
+
+fn caption(label: &mut Label, ctx: &mut BuildContext, theme: &Theme, has_custom_content: bool) {
+    label
+        .configure(
+            ctx,
+            theme,
+            LabelProps {
+                text: "Billing",
+                has_custom_content,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    label.text.automation_id("prefix");
+}
+
+fn near(actual: f32, expected: f32) {
+    assert!((actual - expected).abs() < 0.05, "{actual} != {expected}");
+}
+
+fn end(bounds: AutomationBounds) -> f32 {
+    bounds.x + bounds.width
+}
+
+#[test]
+fn authored_percentage_children_use_the_labels_single_flex_row() {
+    for percentage in [100.0, 50.0] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::default();
+            let mut label = Label::build(ctx).unwrap();
+            label.width(px(432.0));
+            caption(&mut label, ctx, &theme, true);
+            let children = label.content.handle();
+            children
+                .push_with::<Text, _>(|text, _| {
+                    text.text("name".to_owned()).automation_id("suffix");
+                    Ok(())
+                })
+                .unwrap();
+            children
+                .push_with::<Input, _>(move |input, ctx| {
+                    input.configure(
+                        ctx,
+                        &theme,
+                        &TextFieldState::new("Member"),
+                        InputProps::default(),
+                        InputEvents::default(),
+                    )?;
+                    input.width(pct(percentage)).automation_id("wrapped");
+                    Ok(())
+                })
+                .unwrap();
+            let scene = frames::idle(label.as_mut(), ctx, (600.0, 100.0)).unwrap();
+            let bounds = |id| scene.unique_node_by_automation_id(id).unwrap().bounds;
+            let (prefix, suffix, editor) = (bounds("prefix"), bounds("suffix"), bounds("wrapped"));
+            near(suffix.x - end(prefix), 8.0);
+            near(editor.x - end(suffix), 8.0);
+            let expected = (432.0 * percentage / 100.0).min(432.0 - editor.x);
+            near(editor.width, expected);
+        });
+    }
+}
+
+#[test]
+fn mixed_caption_keeps_source_order_and_visible_overflow_when_direction_changes() {
+    with_build_context(|ctx| {
+        let mut label = LayoutDirectionProvider::<Label>::build(ctx).unwrap();
+        let flow = StateCell::new(LayoutDirection::Ltr);
+        label.configure(ctx, &flow).unwrap();
+        label.root.width(px(58.0)).automation_id("label");
+        let theme = Theme::default();
+        caption(&mut label.root, ctx, &theme, true);
+        label
+            .root
+            .content
+            .handle()
+            .push_with::<Text, _>(|text, _| {
+                text.text("name".to_owned())
+                    .width(px(45.0))
+                    .flex_shrink(0.0)
+                    .automation_id("suffix");
+                Ok(())
+            })
+            .unwrap();
+        label.root.text.width(px(45.0)).flex_shrink(0.0);
+
+        let ltr = frames::idle(label.as_mut(), ctx, (200.0, 100.0)).unwrap();
+        let prefix = ltr.unique_node_by_automation_id("prefix").unwrap();
+        let suffix = ltr.unique_node_by_automation_id("suffix").unwrap();
+        near(prefix.bounds.x, 0.0);
+        near(suffix.bounds.x, 53.0);
+
+        flow.set(LayoutDirection::Rtl);
+        let rtl = frames::idle(label.as_mut(), ctx, (200.0, 100.0)).unwrap();
+        let mirrored_prefix = rtl.unique_node_by_automation_id("prefix").unwrap();
+        let mirrored_suffix = rtl.unique_node_by_automation_id("suffix").unwrap();
+        assert_eq!(
+            (prefix.id, suffix.id),
+            (mirrored_prefix.id, mirrored_suffix.id)
+        );
+        let row = rtl.unique_node_by_automation_id("label").unwrap().bounds;
+        near(end(mirrored_prefix.bounds), end(row));
+        near(end(mirrored_suffix.bounds), mirrored_prefix.bounds.x - 8.0);
+        assert!(mirrored_suffix.bounds.x < row.x);
+    });
+}
+
+#[test]
+fn deactivating_custom_content_preserves_the_caption_and_mounted_control() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut label = Label::build(ctx).unwrap();
+        caption(&mut label, ctx, &theme, true);
+        let input_theme = theme.clone();
+        label
+            .content
+            .handle()
+            .push_with::<Input, _>(move |input, ctx| {
+                input.configure(
+                    ctx,
+                    &input_theme,
+                    &TextFieldState::new("Member"),
+                    InputProps::default(),
+                    InputEvents::default(),
+                )?;
+                input.automation_id("wrapped");
+                Ok(())
+            })
+            .unwrap();
+        let initial = frames::idle(label.as_mut(), ctx, (600.0, 100.0)).unwrap();
+        let id = initial.unique_node_by_automation_id("wrapped").unwrap().id;
+
+        caption(&mut label, ctx, &theme, false);
+        let hidden = frames::idle(label.as_mut(), ctx, (600.0, 100.0)).unwrap();
+        assert!(
+            hidden
+                .unique_node_by_automation_id("prefix")
+                .unwrap()
+                .visible
+        );
+        assert!(
+            !hidden
+                .unique_node_by_automation_id("wrapped")
+                .is_some_and(|n| n.visible)
+        );
+
+        caption(&mut label, ctx, &theme, true);
+        let restored = frames::idle(label.as_mut(), ctx, (600.0, 100.0)).unwrap();
+        let input = restored.unique_node_by_automation_id("wrapped").unwrap();
+        assert!(input.visible);
+        assert_eq!(input.id, id);
+    });
+}

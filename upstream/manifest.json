@@ -2456,6 +2456,7 @@
         "tests/document_label_policy.rs",
         "tests/label_typography.rs",
         "examples/label_typography.rs",
+        "tests/label_layout.rs",
         "tests/label_association_order.rs",
         "src/label/link/tests.rs",
         "examples/label_order.rs",

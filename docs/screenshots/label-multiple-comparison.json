@@ -2,7 +2,7 @@
   "profiles": 4,
   "association_pointer_typing_tab_states": 20,
   "differences": [],
-  "reference_sha256": "dc0bc6615a24259bd43c5a027ac55e078ed9220083bb083673a20815ad71f9b3",
+  "reference_sha256": "b1de96941f17384787e567381afed806d199208d27dabd0d6b427798eb20de99",
   "name_boundary_observations": [
     {
       "profile": [
@@ -37,12 +37,92 @@
       "native_declared_name": null
     }
   ],
+  "wrapped_input_boxes": [
+    {
+      "profile": [
+        "nova",
+        "light"
+      ],
+      "native": [
+        117.4306640625,
+        108.0,
+        338.5693359375,
+        32.0
+      ],
+      "official": [
+        117.4375,
+        108,
+        338.5625,
+        32
+      ],
+      "maximum_error": 0.0068359375
+    },
+    {
+      "profile": [
+        "nova",
+        "dark"
+      ],
+      "native": [
+        117.4306640625,
+        108.0,
+        338.5693359375,
+        32.0
+      ],
+      "official": [
+        117.4375,
+        108,
+        338.5625,
+        32
+      ],
+      "maximum_error": 0.0068359375
+    },
+    {
+      "profile": [
+        "vega",
+        "light"
+      ],
+      "native": [
+        117.4306640625,
+        112.0,
+        338.5693359375,
+        36.0
+      ],
+      "official": [
+        117.4375,
+        112,
+        338.5625,
+        36
+      ],
+      "maximum_error": 0.0068359375
+    },
+    {
+      "profile": [
+        "vega",
+        "dark"
+      ],
+      "native": [
+        117.4306640625,
+        112.0,
+        338.5693359375,
+        36.0
+      ],
+      "official": [
+        117.4375,
+        112,
+        338.5625,
+        36
+      ],
+      "maximum_error": 0.0068359375
+    }
+  ],
+  "max_wrapped_input_box_error": 0.0068359375,
   "full_component_parity": false,
   "scope": [
     "ordered label IDs and their names",
     "actual pointer/typing/Tab outcomes",
     "retained input and edited value",
-    "actual responsive input font size"
+    "actual responsive input font size",
+    "wrapped input layout bounds"
   ],
   "not_compared": [
     "platform-computed accessible names: native declared name is a different field",

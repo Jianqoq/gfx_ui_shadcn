@@ -106,8 +106,9 @@ capture has identical measured rows and source hashes to the committed fixture.
 
 The later [authored caption](#authored-caption-text) and [declared target](#declared-control-targets)
 checks cover platform naming and click/focus in additional real windows.
-Narrow custom-content overflow, full RTL composition, and broader physical
-portal associations remain open.
+The [inline row regressions](#inline-layout) cover a populated Label in actual
+windows and the live narrow RTL layout. Broader physical portal associations
+and mixed-script raster review remain open.
 
 Reproduce with:
 
@@ -342,10 +343,29 @@ preserving the value, label relationship and explicit reference rules. The
 renderer regression also changes the editor value and checks that it contributes
 only when the same label is explicitly referenced by an unrelated control.
 
-The wrapped input still paints narrower than Chromium in the native Nova light
-capture. Full raster review, narrow custom-content overflow, RTL composition
-and broader portal association also remain open. Label, Input, Textarea and
-Field remain in progress.
+## Inline layout
+
+The convenience caption is a static child of the same flex row as caller-owned
+content. The previous intrinsic-width slot resolved percentages independently
+inside the Label. In the default Nova light window it produced a 246px input
+instead of Chromium's 338.5625px. The shared row now gives the native input
+338.5693359375px, with a maximum geometry difference of 0.0068359375px in all
+four default window profiles. Each adjacent child uses the source's 8px gap.
+The row follows the live layout-direction declaration without changing source
+order or remounting its children.
+
+The [focused layout regression](../tests/label_layout.rs) covers half and full
+percentage widths, an undersized row that overflows toward the source's inline
+end, live RTL and retained child visibility. The actual window comparison also
+checks the wrapped input's bounds after the five original interaction phases.
+The renderer keeps the convenience caption visible when the caller turns off
+mounted content, without overwriting a mounted child's own visible policy.
+It also omits the already-declared convenience caption from passive text
+inference. The Label's declared name is preserved and participates exactly
+once before the caller's content.
+
+Broader Portal association, mixed-script raster and application-authored
+composition remain open. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:
 

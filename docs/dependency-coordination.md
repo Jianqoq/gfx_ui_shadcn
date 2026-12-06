@@ -1331,3 +1331,18 @@ separate nonempty editable values, and the two native interaction matrices
 match 44 states across Nova and Vega in both modes. See the
 [Windows UI Automation comparison](screenshots/label-windows-uia.json).
 Label still has visual parity work. This pairing is independent of App adoption.
+
+## Label inline layout pairing
+
+The component pins renderer f7b4e85287857ccd89a6c7e89903060e24431bb2
+on codex/dynamic-child-visibility. The renderer lets the owner hide runtime
+children while retaining static children in the same layout row. It also lets
+a semantic owner preserve a declared caption and omit its painted copy from
+passive descendant-text inference.
+
+Label applies those primitives to its convenience caption and native caller
+content. The shared flex row supplies the correct percentage basis and obeys
+live layout direction. Existing control and caption identities, pointer
+behavior and names survive content updates. The actual four-theme comparison
+records a maximum wrapped-input geometry difference under 0.007 logical px.
+This pairing is independent of App adoption.

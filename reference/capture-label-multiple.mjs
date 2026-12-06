@@ -58,10 +58,13 @@ try {
   const fragment_name=await platformName("other");
   assert.equal(computed_name,"Account name Legal name");
   assert.equal(fragment_name,"Billing name");
-  const fragment_value=await page.getByTestId("other").inputValue();
+  const wrapped=page.getByTestId("other");
+  const fragment_value=await wrapped.inputValue();
   assert.equal(fragment_value,"Member");
+  const box=await wrapped.boundingBox();assert.ok(box);
   const report={style,mode,phases,browser_computed_name:computed_name,
-   browser_fragment_name:fragment_name,browser_fragment_value:fragment_value};
+   browser_fragment_name:fragment_name,browser_fragment_value:fragment_value,
+   wrapped_input_box:[box.x,box.y,box.width,box.height]};
   reports.push(report);await cdp.detach();await original.dispose();
   await fs.writeFile(path.join(artifacts,`browser-label-multiple-${style}-${mode}.json`),JSON.stringify(report,null,2)+"\n");
  }
