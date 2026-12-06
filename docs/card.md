@@ -420,9 +420,14 @@ style and can change on retained children. The [local language matrix](card-font
 compares the installed Card and DX12 with the same English window language
 and a separate language on the Card subtree.
 
-The remaining Card review covers broader arbitrary native content composition,
-locale changes inside a single inline text run, and raster cases. App migration
-and legacy retirement remain part of the registry goal.
+[Inline text spans](card-font-fallback.md#languages-in-one-card-paragraph) can
+supply their own preferred fallback locale in the same paragraph. The shared
+text flow keeps span metadata and selects each physical face before layout.
+
+Card review still covers the visual order of mixed fonts in an RTL word,
+broader arbitrary native content composition, and raster cases at additional
+display scales. App migration and legacy retirement remain part of the registry
+goal.
 
 The browser capture scopes dependency scanning to its own entry. The 20 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and

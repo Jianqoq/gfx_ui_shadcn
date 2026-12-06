@@ -10,14 +10,22 @@ const root = import.meta.dirname
 const repo = path.join(root, "..")
 const artifacts = path.join(repo, "artifacts", "card-font-fallback")
 const opticalNone = process.argv.includes("--optical-none")
+const inline = process.argv.includes("--inline-languages")
+assert.ok(!inline || !process.argv.includes("--platform-language") && !process.argv.includes("--subtree-language"))
 const scopeWindowLocale = process.argv.includes("--subtree-language") ? "en-US" : null
 assert.ok(!scopeWindowLocale || !process.argv.includes("--platform-language"))
 const platformLocale = process.argv.includes("--platform-language")
   ? JSON.parse(await fs.readFile(path.join(artifacts, "native-nova-light-latin.json"), "utf8")).locale
   : null
 if (process.argv.includes("--platform-language")) assert.ok(platformLocale, "capture the native default locale first")
-const captureName = ["browser", platformLocale && "platform", scopeWindowLocale && "subtree", opticalNone && "optical-none"].filter(Boolean).join("-")
-const cases = JSON.parse(await fs.readFile(path.join(repo, "tests/fixtures/card-font-fallback-cases.json"), "utf8"))
+const captureName = ["browser", platformLocale && "platform", scopeWindowLocale && "subtree", inline && "inline", opticalNone && "optical-none"].filter(Boolean).join("-")
+const cases = inline
+  ? [{ id: "inline-languages", lang: "en-US" }]
+  : JSON.parse(await fs.readFile(path.join(repo, "tests/fixtures/card-font-fallback-cases.json"), "utf8"))
+const explicitRuns = inline
+  ? JSON.parse(await fs.readFile(path.join(repo, "tests/fixtures/card-inline-languages.json"), "utf8"))
+    .flatMap((run, index) => run.locale ? [{ index, locale: run.locale }] : [])
+  : []
 await fs.mkdir(artifacts, { recursive: true })
 const server = await createServer({
   root,
@@ -46,8 +54,24 @@ async function capture(page, cdp, sample, style, mode) {
     range.selectNodeContents(node)
     const css = getComputedStyle(node)
     const bounds = node.getBoundingClientRect()
+    const runs = Array.from(node.querySelectorAll("[data-run]"), run => {
+      const text = document.createRange()
+      text.selectNodeContents(run)
+      const width = Array.from(text.getClientRects()).reduce((sum, rect) => sum + rect.width, 0)
+      const chars = run.firstChild
+      const value = chars.textContent
+      if (value.trim()) {
+        text.setStart(chars, value.length - value.trimStart().length)
+        text.setEnd(chars, value.trimEnd().length)
+      }
+      return { index: Number(run.dataset.run), width, left: value.trim() ? text.getBoundingClientRect().left : null }
+    })
     return {
       part,
+      ...(runs.length ? {
+        runAdvances: runs.map(({ index, width }) => [index, width]),
+        runOrder: runs.filter(run => run.left != null).sort((a, b) => a.left - b.left).map(run => run.index),
+      } : {}),
       fontSize: parseFloat(css.fontSize),
       lineHeight: parseFloat(css.lineHeight),
       weight: Number(css.fontWeight),
@@ -58,18 +82,24 @@ async function capture(page, cdp, sample, style, mode) {
   }))
 
   const { root } = await cdp.send("DOM.getDocument")
-  for (const row of rows) {
-    const { nodeId } = await cdp.send("DOM.querySelector", {
-      nodeId: root.nodeId,
-      selector: `[data-testid="${row.part}"]`,
-    })
+  async function fontsFor(selector) {
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector })
     const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId })
-    row.fonts = fonts.map(font => ({
+    assert.ok(fonts.length, `no rendered font for ${sample.id} ${selector}`)
+    return fonts.map(font => ({
       family: font.familyName,
       postscript: font.postScriptName,
       glyphs: font.glyphCount,
     })).sort((a, b) => a.postscript.localeCompare(b.postscript))
-    assert.ok(row.fonts.length, `no rendered font for ${sample.id} ${row.part}`)
+  }
+  for (const row of rows) {
+    const selector = `[data-testid="${row.part}"]`
+    row.fonts = await fontsFor(selector)
+    if (inline) {
+      row.localeRuns = await Promise.all(explicitRuns.map(async run => ({
+        ...run, fonts: await fontsFor(`${selector} [data-run="${run.index}"]`),
+      })))
+    }
   }
   await page.screenshot({ path: path.join(artifacts, `${captureName}-${style}-${mode}-${sample.id}.png`) })
   return {

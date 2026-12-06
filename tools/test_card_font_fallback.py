@@ -2,7 +2,12 @@
 
 import unittest
 
-from compare_card_font_fallback import compare_run, index_scenes, validate_fidelity
+from compare_card_font_fallback import (
+    compare_run,
+    index_scenes,
+    validate_fidelity,
+    validate_inline_fidelity,
+)
 
 
 class CardFallbackEvidenceTests(unittest.TestCase):
@@ -45,6 +50,23 @@ class CardFallbackEvidenceTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             compare_run(self.source, self.native, self.source)
 
+    def test_identical_aggregate_fonts_cannot_hide_swapped_inline_faces(self):
+        arabic = {"postscript": "SegoeUI-Semibold", "glyphs": 6}
+        english = {"postscript": "ArialMT", "glyphs": 6}
+        runs = [
+            {"index": 1, "locale": "ar", "fonts": [arabic]},
+            {"index": 3, "locale": "en-US", "fonts": [english]},
+        ]
+        self.source["localeRuns"] = runs
+        self.native["localeRuns"] = runs
+        self.assertEqual(len(compare_run(self.source, self.native, self.source)["localeRuns"]), 2)
+        self.native["localeRuns"] = [
+            {**runs[0], "fonts": [english]},
+            {**runs[1], "fonts": [arabic]},
+        ]
+        with self.assertRaisesRegex(AssertionError, "inline fallback fonts differ"):
+            compare_run(self.source, self.native, self.source)
+
     def test_incomplete_or_duplicate_matrix_cannot_pass(self):
         cases = [{"id": "latin", "lang": "en"}, {"id": "arabic", "lang": "ar"}]
         scenes = [
@@ -65,6 +87,13 @@ class CardFallbackEvidenceTests(unittest.TestCase):
         for key, value in [("maxAdvanceDelta", 6.69), ("maxInkWidthDelta", 2), ("sameFamilies", 56)]:
             with self.subTest(key=key), self.assertRaises(AssertionError):
                 validate_fidelity({**summary, key: value})
+
+    def test_inline_fidelity_rejects_displaced_ink_and_excess_advance(self):
+        summary = {"maxRunAdvanceDelta": 1 / 64, "maxInkEdgeDelta": 1, "sameFamilies": 8, "textBoxes": 8}
+        validate_inline_fidelity(summary)
+        for key, value in [("maxInkEdgeDelta", 2), ("maxRunAdvanceDelta", 3 / 64)]:
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                validate_inline_fidelity({**summary, key: value})
 
     def test_missing_glyph_is_rejected_even_with_identical_bounds(self):
         self.native["missing"] = 1

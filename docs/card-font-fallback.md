@@ -203,7 +203,56 @@ both renderers use the same 107.078125px advance for the Arabic title. The
 largest advance delta is 0.0224 logical pixels and visible ink widths differ
 by at most one physical pixel. The matching window-locale groups also pass,
 for 109 native windows across all three groups and the Japanese regional case.
-Separate locales within one inline run and broader raster coverage remain open.
+
+## Languages in one Card paragraph
+
+`TextSpanStyle::fallback_locale` selects the locale for an individual span.
+`InlineNode::styled` accepts the same declaration in a Card's `InlineText`.
+Spans with no locale continue to use the surrounding Text scope.
+
+```rust
+let arabic = InlineNode::styled("الحساب", TextSpanStyle {
+    fallback_locale: Some("ar".into()),
+    ..Default::default()
+});
+```
+
+The installed Card reference puts two copies of the same Arabic word, one
+Japanese span and one Simplified Chinese span in a single paragraph. Chromium
+uses Segoe UI, Arial, Yu Gothic and Microsoft YaHei respectively. The native
+fixture records the physical fonts on each authored span. A comparison of the
+whole paragraph's font set would miss two spans exchanging fonts.
+
+Renderer `655f68d9eb639e5c81917e3e007ab37220d37953` attaches the locale to
+source ranges without consuming the caller's inline span metadata. The failed
+baseline selected Arial for both Arabic spans. The native regressions verify
+font selection on the retained text, scope changes, CRLF edits, left-of-caret
+inheritance and restoring paragraph defaults with a full replacement.
+
+The browser and native captures report the order of the visible parts as well
+as per-span face, glyph count and advance. The locked Cosmic Text revision
+has a visual order issue when a right-to-left word includes multiple font
+runs. In the Card example, Chromium paints the slash between the two Arabic
+words. The native shaper places the slash after both words.
+
+A dependency-only reproduction uses `ShapeWord::new` with `Level::rtl()`
+and the UTF-8 word `الحساب /`. With Arial throughout, the returned glyph
+source starts are `[13, 12, 10, 8, 6, 4, 2, 0]`. Giving the slash at byte 13
+Consolas changes the order to `[12, 10, 8, 6, 4, 2, 0, 13]`. Each compatible
+font run shapes in RTL order, and the engine appends the separate runs in
+source order within the word. [Pinned Cosmic Text word shaping](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/shape.rs#L818-L907).
+
+The final DX12 run captured 113 windows. The four inline-language windows
+cover both themes and both palettes. All 32 localized spans match Chromium's
+physical PostScript faces and glyph counts. The eight text boxes coincide;
+per-span advances differ by at most 0.014649 logical pixels, and the line ink
+edges differ by at most one physical pixel each.
+
+The eight inline text boxes also reproduce the visual order issue. The browser
+run indices are `[0, 3, 2, 1, 4, 5, 6, 7]`, while native uses
+`[0, 3, 1, 2, 4, 5, 6, 7]`. The comparison always reports
+`visualOrderMismatches`. Add `--require-inline-order` to enforce this gate
+when auditing full parity. The word-order difference keeps Card in progress.
 
 ## Reproduction
 
@@ -217,7 +266,10 @@ node reference/capture-card-font-fallback.mjs --platform-language --optical-none
 python tools/capture_card_font_fallback.py --subtree-language --exe target/release/examples/card_font_fallback.exe
 node reference/capture-card-font-fallback.mjs --subtree-language
 node reference/capture-card-font-fallback.mjs --subtree-language --optical-none
-python tools/compare_card_font_fallback.py --subtree-language
+python tools/capture_card_font_fallback.py --inline-languages --exe target/release/examples/card_font_fallback.exe
+node reference/capture-card-font-fallback.mjs --inline-languages
+node reference/capture-card-font-fallback.mjs --inline-languages --optical-none
+python tools/compare_card_font_fallback.py --subtree-language --inline-languages
 ```
 
 The report in `artifacts/card-font-fallback/comparison.json` measures both

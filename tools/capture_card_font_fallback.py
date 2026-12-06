@@ -10,6 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts/card-font-fallback"
 CASES = ROOT / "tests/fixtures/card-font-fallback-cases.json"
+INLINE_CASE = ROOT / "tests/fixtures/card-inline-languages.json"
 
 
 def digest(path):
@@ -43,16 +44,21 @@ def capture(exe, style, mode, case, locale, prefix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
-    parser.add_argument("--subtree-language", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--subtree-language", action="store_true")
+    scope.add_argument("--inline-languages", action="store_true")
     args = parser.parse_args()
     exe = args.exe.resolve(strict=True)
-    before = digest(exe), digest(CASES)
-    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    fixture = INLINE_CASE if args.inline_languages else CASES
+    before = digest(exe), digest(fixture)
+    cases = [{"id": "inline-languages"}] if args.inline_languages else json.loads(fixture.read_text(encoding="utf-8"))
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    locale_modes = (
-        (("subtree", "native-subtree"),)
-        if args.subtree_language else ((None, "native"), ("case", "native-document-locale"))
-    )
+    if args.inline_languages:
+        locale_modes = (("inline", "native-inline"),)
+    elif args.subtree_language:
+        locale_modes = (("subtree", "native-subtree"),)
+    else:
+        locale_modes = ((None, "native"), ("case", "native-document-locale"))
     for style in ("nova", "vega"):
         for mode in ("light", "dark"):
             for case in cases:
@@ -60,10 +66,10 @@ def main():
                     capture(exe, style, mode, case["id"], locale, prefix)
             print(f"{style}/{mode}: {len(cases) * len(locale_modes)} language cases", flush=True)
     captures = len(cases) * len(locale_modes) * 4
-    if not args.subtree_language:
+    if not args.subtree_language and not args.inline_languages:
         capture(exe, "nova", "light", "han-ja", "ja", "native-ja-locale")
         captures += 1
-    assert before == (digest(exe), digest(CASES)), "executable or cases changed during the capture"
+    assert before == (digest(exe), digest(fixture)), "executable or cases changed during the capture"
     print(f"Verified {captures} native captures from {exe.name} ({before[0]})")
 
 

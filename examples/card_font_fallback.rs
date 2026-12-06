@@ -13,7 +13,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::AutomationValue,
-        text::TextStyle,
+        text::{RichText, TextSpan, TextSpanStyle, TextStyle},
         var::State,
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
@@ -24,6 +24,51 @@ use serde_json::{Value, json};
 use std::{collections::BTreeMap, path::Path, time::Duration};
 
 const CASES: &str = include_str!("../tests/fixtures/card-font-fallback-cases.json");
+const INLINE_CASE: &str = include_str!("../tests/fixtures/card-inline-languages.json");
+
+#[derive(Clone)]
+struct InlineRun {
+    text: String,
+    locale: Option<String>,
+}
+
+impl InlineRun {
+    fn fixture() -> anyhow::Result<Vec<Self>> {
+        serde_json::from_str::<Vec<Value>>(INLINE_CASE)?
+            .iter()
+            .map(|run| {
+                let text = run["text"]
+                    .as_str()
+                    .context("Card inline sample text")?
+                    .to_owned();
+                let locale = run
+                    .get("locale")
+                    .map(|value| {
+                        value
+                            .as_str()
+                            .context("Card inline sample locale")
+                            .map(str::to_owned)
+                    })
+                    .transpose()?;
+                Ok(Self { text, locale })
+            })
+            .collect()
+    }
+}
+
+#[derive(Clone)]
+enum SampleText {
+    Plain(String),
+    Inline(Vec<InlineRun>),
+}
+
+type GlyphFonts<'a> = BTreeMap<(&'a str, &'a str, u16), usize>;
+
+fn font_report(counts: GlyphFonts<'_>) -> Vec<Value> {
+    counts.into_iter().map(|((family, postscript, weight), glyphs)| {
+        json!({ "family": family, "postscript": postscript, "weight": weight, "glyphs": glyphs })
+    }).collect()
+}
 
 #[component(hierarchy:root { card { header { title {heading} description {copy} } } },after_prepare:record_fonts)]
 struct Scene {
@@ -43,6 +88,8 @@ struct Scene {
     copy: Text,
     #[default(State::new(String::new()))]
     metrics: State<String>,
+    #[default(Vec::new())]
+    inline_locales: Vec<(usize, String)>,
 }
 
 #[derive(Clone)]
@@ -52,7 +99,7 @@ struct Sample {
     style: String,
     mode: String,
     id: String,
-    text: String,
+    text: SampleText,
     direction: LayoutDirection,
 }
 #[derive(Clone, Copy)]
@@ -60,6 +107,7 @@ enum LocaleMode {
     Platform,
     Document,
     Subtree,
+    Inline,
     Japanese,
 }
 
@@ -68,9 +116,12 @@ impl LocaleMode {
         match std::env::var("SHADCN_CARD_FONT_NATIVE_LOCALE").as_deref() {
             Ok("case") => Ok(Self::Document),
             Ok("subtree") => Ok(Self::Subtree),
+            Ok("inline") => Ok(Self::Inline),
             Ok("ja") => Ok(Self::Japanese),
             Err(std::env::VarError::NotPresent) => Ok(Self::Platform),
-            _ => anyhow::bail!("expected case, subtree or ja for the Card font locale control"),
+            _ => anyhow::bail!(
+                "expected case, subtree, inline or ja for the Card font locale control"
+            ),
         }
     }
 
@@ -79,6 +130,7 @@ impl LocaleMode {
             Self::Platform => "native",
             Self::Document => "native-document-locale",
             Self::Subtree => "native-subtree",
+            Self::Inline => "native-inline",
             Self::Japanese => "native-ja-locale",
         }
     }
@@ -87,36 +139,50 @@ impl LocaleMode {
 impl Sample {
     fn from_environment() -> anyhow::Result<Self> {
         let id = std::env::var("SHADCN_CARD_FONT_CASE").unwrap_or_else(|_| "latin".into());
-        let cases: Vec<Value> = serde_json::from_str(CASES)?;
-        let case = cases
-            .iter()
-            .find(|case| case["id"] == id)
-            .context("known Card font sample")?;
-        Ok(Self {
-            language: case["lang"]
+        let locale_mode = LocaleMode::from_environment()?;
+        let (language, text, direction) = if matches!(locale_mode, LocaleMode::Inline) {
+            anyhow::ensure!(id == "inline-languages", "expected inline-languages sample");
+            (
+                "en-US".to_owned(),
+                SampleText::Inline(InlineRun::fixture()?),
+                LayoutDirection::Ltr,
+            )
+        } else {
+            let cases: Vec<Value> = serde_json::from_str(CASES)?;
+            let case = cases
+                .iter()
+                .find(|case| case["id"] == id)
+                .context("known Card font sample")?;
+            let language = case["lang"]
                 .as_str()
                 .context("Card font sample language")?
-                .to_owned(),
-            locale_mode: LocaleMode::from_environment()?,
-            style: std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
-            mode: std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
-            id,
-            text: case["text"]
+                .to_owned();
+            let text = case["text"]
                 .as_str()
                 .context("Card font sample text")?
-                .to_owned(),
-            direction: if case["direction"] == "rtl" {
+                .to_owned();
+            let direction = if case["direction"] == "rtl" {
                 LayoutDirection::Rtl
             } else {
                 LayoutDirection::Ltr
-            },
+            };
+            (language, SampleText::Plain(text), direction)
+        };
+        Ok(Self {
+            language,
+            locale_mode,
+            style: std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
+            mode: std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
+            id,
+            text,
+            direction,
         })
     }
 
     fn requested_locale(&self) -> Option<&str> {
         match self.locale_mode {
             LocaleMode::Platform => None,
-            LocaleMode::Document => Some(&self.language),
+            LocaleMode::Document | LocaleMode::Inline => Some(&self.language),
             LocaleMode::Subtree => Some("en-US"),
             LocaleMode::Japanese => Some("ja-JP"),
         }
@@ -169,8 +235,29 @@ impl WidgetInit for Scene {
         self.description.configure(ctx, &theme)?;
         self.title.automation_id("title");
         self.description.automation_id("description");
-        self.heading.text(sample.text.clone());
-        self.copy.text(sample.text);
+        match sample.text {
+            SampleText::Plain(text) => {
+                self.heading.text(text.clone());
+                self.copy.text(text);
+            }
+            SampleText::Inline(runs) => {
+                let rich = RichText::new(runs.into_iter().enumerate().map(|(index, run)| {
+                    if let Some(locale) = &run.locale {
+                        self.inline_locales.push((index, locale.clone()));
+                    }
+                    TextSpan {
+                        text: run.text,
+                        style: TextSpanStyle {
+                            fallback_locale: run.locale.map(Into::into),
+                            ..Default::default()
+                        },
+                        metadata: index,
+                    }
+                }))?;
+                self.heading.rich_text(rich.clone());
+                self.copy.rich_text(rich);
+            }
+        }
         Ok(())
     }
 }
@@ -180,32 +267,70 @@ impl Scene {
         let rows = [("title", &self.heading), ("description", &self.copy)].map(|(part, text)| {
             let buffer = text.get_buffer();
             let mut counts = BTreeMap::new();
+            let mut run_fonts = BTreeMap::<usize, GlyphFonts<'_>>::new();
+            let mut run_advances = BTreeMap::<usize, f32>::new();
+            let mut ink_starts = BTreeMap::<usize, f32>::new();
             let mut advance: f32 = 0.;
             let mut missing = 0;
             for run in buffer.layout_runs() {
                 advance = advance.max(run.line_w);
                 for glyph in run.glyphs {
+                    if !self.inline_locales.is_empty() {
+                        *run_advances.entry(glyph.metadata).or_default() += glyph.w;
+                        if buffer.lines[run.line_i]
+                            .text()
+                            .get(glyph.start..glyph.end)
+                            .is_some_and(|value| value.chars().any(|ch| !ch.is_whitespace()))
+                        {
+                            let left = ink_starts.entry(glyph.metadata).or_insert(glyph.x);
+                            *left = left.min(glyph.x);
+                        }
+                    }
                     if glyph.glyph_id == 0 {
                         missing += 1;
                     }
                     if let Some(face) = ctx.font_system.db().face(glyph.font_id) {
-                        *counts
-                            .entry((&face.families[0].0, &face.post_script_name, glyph.font_weight.0))
-                            .or_insert(0) += 1;
+                        let key = (
+                            face.families[0].0.as_str(),
+                            face.post_script_name.as_str(),
+                            glyph.font_weight.0,
+                        );
+                        *counts.entry(key).or_insert(0) += 1;
+                        if !self.inline_locales.is_empty() {
+                            *run_fonts
+                                .entry(glyph.metadata)
+                                .or_default()
+                                .entry(key)
+                                .or_insert(0) += 1;
+                        }
                     }
                 }
             }
-            let fonts: Vec<_> = counts.into_iter().map(|((family, postscript, weight), glyphs)| {
-                json!({ "family": family, "postscript": postscript, "weight": weight, "glyphs": glyphs })
-            }).collect();
-            json!({
+            let mut row = json!({
                 "part": part,
-                "fonts": fonts,
+                "fonts": font_report(counts),
                 "fontSize": text.get_font_size(),
                 "lineHeight": text.get_line_height(),
                 "advance": advance,
                 "missing": missing,
-            })
+            });
+            if !self.inline_locales.is_empty() {
+                row["runAdvances"] = json!(run_advances.into_iter().collect::<Vec<_>>());
+                let mut visible: Vec<_> = ink_starts.into_iter().collect();
+                visible.sort_by(|a, b| a.1.total_cmp(&b.1));
+                row["runOrder"] = json!(
+                    visible
+                        .into_iter()
+                        .map(|(index, _)| index)
+                        .collect::<Vec<_>>()
+                );
+                row["localeRuns"] =
+                    json!(self.inline_locales.iter().map(|(index, locale)| {
+                    let fonts = run_fonts.remove(index).unwrap_or_default();
+                    json!({ "index": index, "locale": locale, "fonts": font_report(fonts) })
+                }).collect::<Vec<_>>());
+            }
+            row
         });
         self.metrics.set_if_changed(
             json!({ "locale": ctx.font_system.locale(), "rows": rows }).to_string(),
