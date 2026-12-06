@@ -64,6 +64,7 @@ pub struct LabelProps<'a> {
     pub group_disabled: Option<&'a StateCell<bool>>,
     /// Native counterpart of peer-disabled: fades and changes the cursor, without disabling children.
     pub peer_disabled: Option<&'a StateCell<bool>>,
+    /// Show this root's mounted children. Static children and source associations are independent.
     pub has_custom_content: bool,
 }
 #[component(hierarchy:root {text}, initialize:initialize, prepare:prepare)]
@@ -150,8 +151,8 @@ impl Label {
             gfx_ui::text::TextLineHeight::Multiple(1.0),
             None,
         )?;
-        self.link
-            .rebind_native(props.target, props.has_custom_content)?;
+        // Presentation of the runtime children does not change the label's source tree.
+        self.link.rebind_native(props.target)?;
         self.root
             .surface_mut()
             .color(Color::TRANSPARENT)
@@ -164,7 +165,7 @@ impl Label {
         // for runtime children and the caption so they share sizing and the gap.
         self.root
             .semantics_handle()
-            .set_name_from_descendant_text(props.has_custom_content);
+            .set_name_from_descendant_text(true);
         let direction = self.direction.as_ref().unwrap();
         direction.prepare(ctx)?;
         let flow = direction.source();

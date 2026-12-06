@@ -2508,7 +2508,8 @@
         "examples/text_style.rs",
         "tests/label_sidebar.rs",
         "examples/label_sidebar.rs",
-        "examples/label_content_layout.rs"
+        "examples/label_content_layout.rs",
+        "tests/label_pointer.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-specialized-controls.json",
@@ -2825,9 +2826,14 @@
         "docs/screenshots/browser-label-content-layout-nova-light.png",
         "docs/screenshots/native-label-content-layout-nova-light.png",
         "docs/screenshots/browser-label-content-layout-vega-dark.png",
-        "docs/screenshots/native-label-content-layout-vega-dark.png"
+        "docs/screenshots/native-label-content-layout-vega-dark.png",
+        "docs/screenshots/label-acceptance.json",
+        "docs/screenshots/browser-label-content-layout-nova-light-1.25.png",
+        "docs/screenshots/native-label-content-layout-nova-light-1.25.png",
+        "docs/screenshots/browser-label-content-layout-vega-dark-2.png",
+        "docs/screenshots/native-label-content-layout-vega-dark-2.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "implemented_exports": [
         "Label"
       ],

@@ -229,7 +229,7 @@ fn a_retained_control_moved_out_of_the_label_no_longer_owns_its_association() {
 }
 
 #[test]
-fn explicit_targets_and_live_button_kind_take_precedence_over_implicit_order() {
+fn static_children_participate_without_mounted_content_and_follow_live_button_kind() {
     with_build_context(|ctx| {
         let mut scene = StaticScene::build(ctx).unwrap();
         let theme = Theme::default();
@@ -250,11 +250,12 @@ fn explicit_targets_and_live_button_kind_take_precedence_over_implicit_order() {
                 .unwrap();
             control.automation_id(name);
         }
-        for (native, explicit, target) in [
-            (true, Some(second), "Second"),
-            (true, None, "First"),
-            (false, None, "Second"),
-            (true, None, "First"),
+        for (native, explicit, show_mounted, target) in [
+            (true, Some(second), false, "Second"),
+            (true, None, false, "First"),
+            (false, None, false, "Second"),
+            (true, None, true, "First"),
+            (true, None, false, "First"),
         ] {
             scene
                 .label
@@ -263,7 +264,7 @@ fn explicit_targets_and_live_button_kind_take_precedence_over_implicit_order() {
                     &theme,
                     LabelProps {
                         text: "Choices",
-                        has_custom_content: true,
+                        has_custom_content: show_mounted,
                         target: explicit,
                         ..Default::default()
                     },

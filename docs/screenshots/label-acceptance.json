@@ -1,0 +1,348 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer_revision": "655f68d9eb639e5c81917e3e007ab37220d37953",
+  "layout": {
+    "boxes_compared": 72,
+    "maximum_delta_logical_px": 0.0166015625,
+    "source_associations_checked": 36
+  },
+  "caption_raster": {
+    "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+    "reference_sha256": "353ee7c944762e3c280c32bc45e16f2fa880625675edf5aa42f5d04885264096",
+    "capture_pairs": 16,
+    "text_lines": 144,
+    "no_ink_captions": 48,
+    "max_physical_pixel_delta": 1,
+    "profiles": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "scale": 1,
+        "image_size": [
+          380,
+          370
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "743bb3eb1d4d534d9433e6081838186d06ddef65fd010b65e92fcda9451a9bff",
+        "native_sha256": "c7667d2e343e7cfd91aaee4af4ccdcab2e7a32802d3f3030f19abd77216f944d"
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "scale": 1.25,
+        "image_size": [
+          475,
+          463
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "4116f361b9813640d6e51f0470eca03699a8f6a7be90a9e0943f815aa12b0c25",
+        "native_sha256": "ee7dbfa7144393cc65d7dc084163a891f5c6c85672c0d30eaeded4871579aaee"
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "scale": 1.5,
+        "image_size": [
+          570,
+          555
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "fc9b52060d6da49cb66901a2a75ad6075f27452235565dfa2de6d2f6126eaeae",
+        "native_sha256": "a2bcffd1e8ef125a37f47e3c341fb4c00603eecf14bb316d52d93c8783419335"
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "scale": 2,
+        "image_size": [
+          760,
+          740
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 0,
+        "browser_sha256": "1866a6fe7c0e5c951465d2ddaa5be4ee26637955f66f776a21cf92488f793e02",
+        "native_sha256": "a7ece18fd5a1861db340e640a1935f2eb20f8a8c3f9bdaf6e6538cb45e7b957f"
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "scale": 1,
+        "image_size": [
+          380,
+          370
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "40109b12951e62405899b7c7c572faf2a4888665f8cf93e22d95e88aaa0426e7",
+        "native_sha256": "99fe0333362fc5ff3075ff0ae9ddd789e108df075264f860cb724c45be31ff53"
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "scale": 1.25,
+        "image_size": [
+          475,
+          463
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "74d8e559340025bdb537916c8937eaddd6291aede46ebb514ffd16541efccc5e",
+        "native_sha256": "e4a28672a0761f0a44fc4f8d58d629f715be1360bb93802c0e431b2a4fe0b399"
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "scale": 1.5,
+        "image_size": [
+          570,
+          555
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "112a98ea2dcede86fff08949af68bde16b5c99436c55508b8e14a3c584cc5f43",
+        "native_sha256": "a2de3a08f18011446e1a8938764cb51f6be82ab1dcb444fe83cdac7fa0aba568"
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "scale": 2,
+        "image_size": [
+          760,
+          740
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "958e55a3debd97fc63293b34ca326a829cec133a4ef9b529afb4666092f9dad2",
+        "native_sha256": "24fccbd64b07caf613e8dfb410ac847266a832b9caa972aac8a0f305b761047a"
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "scale": 1,
+        "image_size": [
+          380,
+          370
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "f3af205585d10af3044bd666eac6735f84a9a31b64e765869a8787e6bff3abed",
+        "native_sha256": "3f00917b10c656ded1818345eb75c0f9f232d1f038eeb93d1d7643d7d79f8409"
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "scale": 1.25,
+        "image_size": [
+          475,
+          463
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "f8660dbdf4cfbc4beba6d0471cc1ad3b766e92e8ce4daba90a987b98851e2b7e",
+        "native_sha256": "b1c64e8bdbcdb22ac0ad8721dc5b68f4dd616a1e71225446af281a2427e025c6"
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "scale": 1.5,
+        "image_size": [
+          570,
+          555
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "074764a166f7d0e0ffcd57e3fc6de4265384553778018e1be09df6e22037eef8",
+        "native_sha256": "7c28674e9fa432d858b2a8dbaa6eebd6640f8aebd7ced66b53034ade40c3abcf"
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "scale": 2,
+        "image_size": [
+          760,
+          740
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 0,
+        "browser_sha256": "6d6542c05231f2fc365ff2bd438313e9cbcc93b88ff89bbb6a8b095d777ff3d6",
+        "native_sha256": "b111e555990efa8b2ae763f3c6e872f3c9c003909049e23d7f5b3c32f699ebba"
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "scale": 1,
+        "image_size": [
+          380,
+          370
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "40109b12951e62405899b7c7c572faf2a4888665f8cf93e22d95e88aaa0426e7",
+        "native_sha256": "99fe0333362fc5ff3075ff0ae9ddd789e108df075264f860cb724c45be31ff53"
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "scale": 1.25,
+        "image_size": [
+          475,
+          463
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "74d8e559340025bdb537916c8937eaddd6291aede46ebb514ffd16541efccc5e",
+        "native_sha256": "e4a28672a0761f0a44fc4f8d58d629f715be1360bb93802c0e431b2a4fe0b399"
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "scale": 1.5,
+        "image_size": [
+          570,
+          555
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "112a98ea2dcede86fff08949af68bde16b5c99436c55508b8e14a3c584cc5f43",
+        "native_sha256": "a2de3a08f18011446e1a8938764cb51f6be82ab1dcb444fe83cdac7fa0aba568"
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "scale": 2,
+        "image_size": [
+          760,
+          740
+        ],
+        "text_lines": 9,
+        "no_ink_captions": 3,
+        "max_physical_pixel_delta": 1,
+        "browser_sha256": "958e55a3debd97fc63293b34ca326a829cec133a4ef9b529afb4666092f9dad2",
+        "native_sha256": "24fccbd64b07caf613e8dfb410ac847266a832b9caa972aac8a0f305b761047a"
+      }
+    ],
+    "native_binary_sha256": "6aeca396eab0363eb8f153668282900e86ac6c0da4b813719dfa2deaddf3ee58"
+  },
+  "pointer": {
+    "native_scenes": 4,
+    "native_states": 36,
+    "native_pointer_attempts": 144,
+    "native_keyboard_sequences": 4,
+    "native_cursor_observations": 192,
+    "source_scenes": 4,
+    "full_matrix_complete": true,
+    "differences": [],
+    "paint_differences": [],
+    "paint_samples": 8,
+    "reference_sha256": "0141aec9eea4cfce66f1c84f625a1b5875a89b7928294fcb71c49a679b9ab579",
+    "scope": [
+      "pointer-only Label groups",
+      "explicit Auto/Inherited child overrides",
+      "native disability and peer selectors",
+      "physical portal pointer and opacity domains",
+      "actual pointer/Tab/Enter",
+      "hit-target cursor declarations and stationary peer changes"
+    ],
+    "not_compared": [
+      "full raster equality",
+      "arbitrary custom Label content"
+    ],
+    "native_binary_sha256": "08ddfa1cb19291437d7ef345ff7148160533176fa5f3768a4382ef9a1234f12e"
+  },
+  "windows_uia": {
+    "executable_sha256": "572bfcccb29a4a2f818f1fc0a44ea26645ab19cce8fcf7e387f5cc9b63301750",
+    "browser_reference_sha256": "b1de96941f17384787e567381afed806d199208d27dabd0d6b427798eb20de99",
+    "profiles": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "controls": {
+          "input": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Account name Legal name",
+            "browser_name": "Account name Legal name"
+          },
+          "other": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Billing name",
+            "browser_name": "Billing name",
+            "native_value": "Member",
+            "browser_value": "Member"
+          }
+        }
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "controls": {
+          "input": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Account name Legal name",
+            "browser_name": "Account name Legal name"
+          },
+          "other": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Billing name",
+            "browser_name": "Billing name",
+            "native_value": "Member",
+            "browser_value": "Member"
+          }
+        }
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "controls": {
+          "input": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Account name Legal name",
+            "browser_name": "Account name Legal name"
+          },
+          "other": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Billing name",
+            "browser_name": "Billing name",
+            "native_value": "Member",
+            "browser_value": "Member"
+          }
+        }
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "controls": {
+          "input": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Account name Legal name",
+            "browser_name": "Account name Legal name"
+          },
+          "other": {
+            "native_role": "ControlType.Edit",
+            "native_name": "Billing name",
+            "browser_name": "Billing name",
+            "native_value": "Member",
+            "browser_value": "Member"
+          }
+        }
+      }
+    ]
+  }
+}

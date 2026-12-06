@@ -15,8 +15,9 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Remaining foundation work includes transition cases and system reduced-motion integration,
-broader Badge typography, Card composition and raster cases, and full form and label composition.
-The standalone [Separator](separator.md) passed layout, paint and accessibility review.
+broader Badge typography, Card composition and raster cases, and full form composition.
+Standalone [Separator](separator.md) and [Label](label.md#native-acceptance) passed
+layout, paint and accessibility review.
 Other component families retain their own parity gates.
 
 ## Native checkable controls and progress
@@ -503,7 +504,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 31 | 315 |
+| label | verified | src/label.rs | 32 | 320 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

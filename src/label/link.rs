@@ -125,19 +125,15 @@ impl LabelLink {
         self.model.set_scope_target(target);
     }
 
-    pub(crate) fn rebind_native(
-        &self,
-        target: Option<ElementId>,
-        implicit_control: bool,
-    ) -> gfx_ui::errors::Result<()> {
+    pub(crate) fn rebind_native(&self, target: Option<ElementId>) -> gfx_ui::errors::Result<()> {
         let changed = self
             .relations
             .borrow()
             .as_ref()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?
-            .bind_native(target, target.is_none() && implicit_control)?;
+            .bind_native(target, target.is_none())?;
         if target.is_none() {
-            self.rebind(None, implicit_control);
+            self.rebind(None, true);
         } else if changed {
             self.model.defer_native_target();
         }

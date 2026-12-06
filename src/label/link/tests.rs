@@ -20,6 +20,11 @@ fn removing_an_explicit_target_disconnects_a_plain_label() {
     with_build_context(|ctx| {
         let mut scene = Scene::build(ctx).unwrap();
         scene.configure(ctx);
+        // A plain caption has no source descendants to discover when htmlFor is removed.
+        for control in [scene.first.id(), scene.second.id()] {
+            ctx.tree.remove_child(scene.label.id(), control).unwrap();
+            ctx.tree.add_child(scene.root.id(), control).unwrap();
+        }
         let theme = Theme::default();
         for (text, target) in [("Connected", Some(scene.first.id())), ("Plain", None)] {
             scene

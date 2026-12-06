@@ -6,10 +6,13 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
+        command::Command,
         elements::DynChildren,
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
+        rendering::capture::CaptureSize,
+        var::State,
     },
     label::{Label, LabelProps},
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
@@ -19,6 +22,13 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
+
+const WIDTH: u32 = 380;
+const HEIGHT: u32 = 370;
+const SCALES: [f32; 4] = [1.0, 1.25, 1.5, 2.0];
+const CAPTURE_SCALES: &str = "label.capture-scales";
+
+struct CaptureScales;
 
 const CASES: &str = include_str!("../tests/fixtures/label-content-layout-cases.json");
 const REFERENCE: &[u8] = include_bytes!("../tests/fixtures/label-content-layout-browser.json");
@@ -35,6 +45,8 @@ struct Row {
 struct Scene {
     #[child]
     root: DynChildren,
+    #[default(State::new(String::new()))]
+    capture_status: State<String>,
 }
 
 fn appearance() -> (String, String, Theme) {
@@ -55,10 +67,8 @@ fn appearance() -> (String, String, Theme) {
     (style, mode, theme)
 }
 
-impl WidgetInit for Scene {
-    type Args<'a> = ();
-    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let (_, _, theme) = appearance();
+impl Scene {
+    fn populate(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
         self.root
             .width(pct(100.))
             .height(pct(100.))
@@ -88,7 +98,6 @@ impl WidgetInit for Scene {
                         &theme,
                         LabelProps {
                             text: case["text"].as_str().unwrap(),
-                            has_custom_content: true,
                             ..Default::default()
                         },
                     )?;
@@ -115,6 +124,28 @@ impl WidgetInit for Scene {
     }
 }
 
+impl WidgetInit for Scene {
+    type Args<'a> = ();
+
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+        let (_, _, theme) = appearance();
+        self.populate(ctx, &theme)?;
+        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+            self.root
+                .automation_id("scale-capture")
+                .semantic_value(&self.capture_status);
+            ctx.register_command(
+                self.id(),
+                &Command::new(CAPTURE_SCALES, "Capture Label scales", |event| {
+                    event.sender().send(CaptureScales)?;
+                    Ok(())
+                }),
+            )?;
+        }
+        Ok(())
+    }
+}
+
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, _) = appearance();
     ui.wait_until_idle(Duration::from_secs(4)).await?;
@@ -127,6 +158,17 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         .find(|profile| profile["style"] == style && profile["mode"] == mode)
         .ok_or_else(|| anyhow::anyhow!("Missing Chromium profile {style}/{mode}"))?;
     let expected = expected["nodes"].as_array().unwrap();
+    for pair in expected.chunks_exact(2) {
+        let label = pair[0]["id"].as_str().unwrap();
+        let control = pair[1]["id"].as_str().unwrap();
+        let label = snapshot.unique_node_by_automation_id(label).unwrap();
+        let control = snapshot.unique_node_by_automation_id(control).unwrap();
+        anyhow::ensure!(
+            control.labelled_by == [label.id],
+            "Missing association for {}",
+            pair[1]["id"]
+        );
+    }
     let mut nodes = Vec::new();
     for box_in_source in expected {
         let id = box_in_source["id"].as_str().unwrap();
@@ -164,6 +206,8 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         differences.is_empty(),
         "{style}/{mode} layout differences: {differences:?}"
     );
+    ui.invoke_command(CAPTURE_SCALES).await?;
+    ui.wait_for_id("scale-capture").value("done").await?;
     println!(
         "{style}/{mode}: {} boxes with maximum delta {max_delta:.5}px",
         nodes.len()
@@ -179,8 +223,8 @@ struct Demo {
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui — Label content layout".into(),
-        width: 380,
-        height: 370,
+        width: WIDTH,
+        height: HEIGHT,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -188,11 +232,34 @@ fn main() -> anyhow::Result<()> {
     })
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
+        std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,
             AutomationScenario::new("label-content-layout")
                 .step("Match caption and Checkbox geometry", capture),
         );
     }
-    AppRunner::new(Demo { window }).run(())
+    let (style, mode, theme) = appearance();
+    AppRunner::new(Demo { window })
+        .on_message::<CaptureScales>(move |_, app, _| {
+            for scale in SCALES {
+                let image =
+                    app.window
+                        .capture_widget(CaptureSize::new(WIDTH, HEIGHT, scale)?, |ctx| {
+                            let mut scene = Scene::build(ctx)?;
+                            scene.populate(ctx, &theme)?;
+                            Ok(scene)
+                        })?;
+                image.save(format!(
+                    "artifacts/native-label-content-layout-{style}-{mode}-{scale}.png"
+                ))?;
+            }
+            app.window
+                .get_widget_mut()
+                .unwrap()
+                .capture_status
+                .set("done".to_owned());
+            Ok(())
+        })
+        .run(())
 }

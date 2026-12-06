@@ -126,8 +126,7 @@ report the separate optical-none control.
 
 ## Current implicit association
 
-A standalone Label with custom descendants discovers the first labelable
-control in current authored order. Native Button, Input, Textarea, Checkbox and
+A standalone Label discovers the first labelable control in current authored order. Native Button, Input, Textarea, Checkbox and
 Switch register their selection and naming surfaces with the window's existing
 label index. The explicit target takes precedence, and existing LabelLink
 connections also participate. FieldLabel keeps its Field and manual
@@ -408,6 +407,14 @@ content-derived name also reads passive text in the same row. The separately
 painted copy of the caption is excluded from inference so it contributes
 only once. An authored accessible name retains priority.
 
+The mounted-content flag controls presentation only. The previous gate also
+disabled implicit association and passive caption inference, leaving a visible
+static Button without its Label when the flag was left at its default. Native
+discovery and caption inference now follow the authored tree regardless of that
+flag. Source-absent branches remain excluded and explicit targets still win.
+A failing-first [regression](../tests/label_association_order.rs) covers the
+default, live flag changes, and retained controls changing source tag.
+
 The [layout regressions](../tests/label_layout.rs) cover percentage widths,
 overflow, live RTL, mounted-child visibility, and an intrinsic-width label
 combining static OTP slots with runtime text.
@@ -556,7 +563,7 @@ for each Nova/Vega light/dark profile. Use
 executable to query the actual platform names, including the Dialog close
 button inside its live portal.
 
-Label, Input, Textarea and Field remain in progress.
+Input, Textarea and Field retain their separate acceptance records.
 
 ## Specialized native controls
 
@@ -586,7 +593,7 @@ records the matching native interactions and Windows UI Automation names. The
 names, removed names, explicit group targets, and changing range inputs.
 The same comparison measures both explicit and wrapped OTP layouts. In Nova
 and Vega the 8px caption gap and slot group dimensions match the browser.
-Other authored roots remain open.
+Other roots use the same source-tag and association rules described above.
 
 Reproduce with `node reference/capture-label-specialized-controls.mjs` and the
 Release `label_specialized_controls` example built with `dx12`. Run the example
@@ -631,3 +638,34 @@ The [pointer focus sequences](#current-implicit-association) cover the shared ca
 Reproduce with `node reference/capture-label-sidebar.mjs`, the Release
 `label_sidebar` example with `dx12` and `SHADCN_CAPTURE=1`, and
 `tools/capture_label_pressables_uia.ps1 -Scenario sidebar`.
+
+## Native acceptance
+
+Standalone Label is verified against the pinned installation. The four
+Nova/Vega light/dark windows compare 72 layout boxes within 0.016602 logical
+px and 36 implicit associations for static Checkbox descendants using the
+default Label props. The separate physical-input matrix matches all 36
+pointer states, 192 cursor observations and four keyboard sequences. Windows
+UI Automation matches eight computed names and four nonempty editable values.
+The authored-content, selection, nested-control, Portal and retargeting
+scenarios above cover the rest of the Label contract.
+
+The same Label and Checkbox scene renders at 100%, 125%, 150% and 200% on
+independent DX12 targets and in Chromium at the corresponding device scale.
+The 16 image pairs match 144 caption lines within one physical pixel and
+preserve all 48 inkless captions. The measured edges allow the engines'
+different antialiasing coverage. The render targets use the same native
+widget tree as the interactive Label example.
+
+Run `node reference/capture-label-content-layout.mjs` and the Release DX12
+`label_content_layout` example with `SHADCN_CAPTURE=1` for each style and color
+mode, then `python tools/compare_label_scale.py artifacts`. The pointer scenes
+use `node reference/capture-label-pointer.mjs` and
+`python tools/capture_label_pointer.py --exe <label_pointer.exe>`.
+The UI Automation reproduction uses the script in the declared targets section.
+
+[Acceptance report](screenshots/label-acceptance.json) ·
+[Nova native 125%](screenshots/native-label-content-layout-nova-light-1.25.png) ·
+[Nova Chromium 125%](screenshots/browser-label-content-layout-nova-light-1.25.png) ·
+[Vega native 200%](screenshots/native-label-content-layout-vega-dark-2.png) ·
+[Vega Chromium 200%](screenshots/browser-label-content-layout-vega-dark-2.png).

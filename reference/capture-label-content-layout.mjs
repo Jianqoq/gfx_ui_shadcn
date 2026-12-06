@@ -22,24 +22,31 @@ try {
   await server.listen();
   browser = await chromium.launch({executablePath:process.env.CHROME_PATH ??
     "C:/Program Files/Google/Chrome/Application/chrome.exe", headless:true});
-  const page = await browser.newPage({viewport:{width:380,height:370}, deviceScaleFactor:1});
   const errors = [], reports = [];
-  page.on("pageerror", error => errors.push(error.message));
-  for (const style of ["nova","vega"]) for (const mode of ["light","dark"]) {
-    await page.goto("http://127.0.0.1:4383/label-content-layout.html?" + new URLSearchParams({style,mode}));
-    await page.getByTestId("empty-label").waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    const nodes = [];
-    for (const {id} of cases) {
-      for (const part of ["label","control"]) {
-        const key = id + "-" + part;
-        const box = await page.getByTestId(key).boundingBox();
-        assert.ok(box, key);
-        nodes.push({id:key,...box});
+  for (const scale of [1, 1.25, 1.5, 2]) {
+    const page = await browser.newPage({viewport:{width:380,height:370}, deviceScaleFactor:scale});
+    page.on("pageerror", error => errors.push(error.message));
+    for (const style of ["nova","vega"]) for (const mode of ["light","dark"]) {
+      await page.goto("http://127.0.0.1:4383/label-content-layout.html?" + new URLSearchParams({style,mode}));
+      await page.getByTestId("empty-label").waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const name = "browser-label-content-layout-" + style + "-" + mode;
+      const frame = await page.screenshot({path:path.join(artifacts, name + "-" + scale + ".png")});
+      if (scale !== 1) continue;
+      await fs.writeFile(path.join(artifacts, name + ".png"), frame);
+      const nodes = [];
+      for (const {id} of cases) {
+        assert.equal(await page.getByTestId(id + "-label").evaluate(label => label.contains(label.control)), true, id);
+        for (const part of ["label","control"]) {
+          const key = id + "-" + part;
+          const box = await page.getByTestId(key).boundingBox();
+          assert.ok(box, key);
+          nodes.push({id:key,...box});
+        }
       }
+      reports.push({style,mode,nodes});
     }
-    reports.push({style,mode,nodes});
-    await page.screenshot({path:path.join(artifacts,"browser-label-content-layout-"+style+"-"+mode+".png")});
+    await page.close();
   }
   assert.deepEqual(errors,[]);
   const files = [casesSource, "reference/label-content-layout.tsx", "upstream/base/label.tsx",
