@@ -111,8 +111,8 @@ factory-close safety and whole-window teardown with a retained widget. A strict 
 regression compares the same authored boxes with the unmodified official browser (0.03px bound).
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
-Full parity still needs native equivalents of unrestricted render/custom-tag/standard attribute
-composition and broader accessible naming cases, general author keyframes,
+Full parity still needs broader Root and Panel render composition, standard attribute and
+accessible naming edge cases, general author keyframes,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
@@ -212,3 +212,26 @@ provider returns `ElementNotEnabledException`. Both reject the action and leave 
 cargo build --release --locked --features dx12 --example label_pressables --example collapsibles
 node reference/capture-disclosure-accessibility.mjs target/release/examples/label_pressables.exe target/release/examples/collapsibles.exe
 ```
+
+## Authored Trigger roots
+
+`CollapsibleTriggerRender<W>` uses the caller's widget directly. Configure layout, paint,
+accessible names and authored handlers through `content_mut()`. The disclosure binds its
+state, focus and panel relation to that same element. Reactive data attributes can override
+the generated slot and state declarations.
+
+Both Trigger entry points own their event registrations. Reconfiguration replaces only
+the Trigger's callbacks, and an authored activation callback runs before the disclosure
+change. Canceling that change and canceling a native default are independent. An authored
+button can supply its form action, and an authored anchor can supply its navigation callback.
+An anchor's Space release follows the Base UI disclosure route without invoking navigation.
+
+A custom button or anchor with ARIA disability can still deliver an authored pointer callback
+while its disclosure and native default are disabled. A native button under a disabled
+fieldset follows the fieldset's stronger input restriction. The existing unstyled Trigger
+uses its built-in button surface and focus ring.
+
+Run `node reference/capture-collapsible-render.mjs` to capture the official authored roots.
+Run the `collapsible_render` DX12 example with `SHADCN_CASE` set to a case key from
+`artifacts/browser-collapsible-render.json`. The fixture compares authored geometry, focus,
+state, disabled inheritance, handler order, form entries, navigation and the panel relation.

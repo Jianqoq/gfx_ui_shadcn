@@ -21,7 +21,10 @@ pub use state::{
     CollapsibleChangeEvent, CollapsibleChangeHandler, CollapsibleChangeReason, CollapsibleEvents,
     CollapsibleSnapshot, CollapsibleState,
 };
-pub use trigger::{CollapsibleTrigger, CollapsibleTriggerProps};
+pub use trigger::{
+    CollapsibleTrigger, CollapsibleTriggerProps, CollapsibleTriggerRender,
+    CollapsibleTriggerRenderLink, CollapsibleTriggerRenderProps,
+};
 #[component(hierarchy:root,initialize:initialize)]
 pub struct Collapsible {
     #[child]

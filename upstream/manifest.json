@@ -1506,7 +1506,12 @@
         "tests/fixtures/collapsible-width-browser.json",
         "named_disclosure_buttons_offer_accessibility_expansion_while_closed",
         "reference/capture-disclosure-accessibility.mjs",
-        "tools/disclosure_uia.ps1"
+        "tools/disclosure_uia.ps1",
+        "authored_trigger_reconfiguration_keeps_identity_layout_and_live_attributes",
+        "examples/collapsible_render.rs",
+        "reference/collapsible-render.html",
+        "reference/collapsible-render.tsx",
+        "reference/capture-collapsible-render.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

@@ -13,6 +13,7 @@ use serde_json::{Value, json};
 use std::{rc::Rc, time::Duration};
 
 mod phases;
+mod render;
 mod width;
 
 #[component(hierarchy:root {trigger panel})]

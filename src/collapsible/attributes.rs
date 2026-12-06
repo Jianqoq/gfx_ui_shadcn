@@ -1,4 +1,4 @@
-use crate::data::{Attributes, Provider};
+use crate::data::{Attributes, Provider, SourceElement};
 use gfx_ui::{
     build::{BuildContext, Widget},
     var::State,
@@ -48,7 +48,7 @@ impl Part {
 }
 
 pub(super) struct StateAttributes {
-    _provider: Provider,
+    provider: Provider,
     part: Part,
     previous: Cell<(bool, bool, Phase)>,
     attributes: State<Attributes>,
@@ -68,11 +68,15 @@ impl StateAttributes {
         let attributes = State::new(part.attributes(false, false, Phase::Resting));
         provider.bind(ctx, &attributes)?;
         Ok(Self {
-            _provider: provider,
+            provider,
             part,
             previous: Cell::new((false, false, Phase::Resting)),
             attributes,
         })
+    }
+
+    pub(super) fn set_source_element(&self, element: SourceElement) {
+        self.provider.set_source_element(Some(element));
     }
 
     pub(super) fn publish(&self, open: bool, disabled: bool, phase: Phase) {
