@@ -4,6 +4,8 @@ use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
+        layout::StyleExt,
+        prelude::px,
         semantics::{AutomationValue, SemanticRole},
         testing::semantic_snapshot,
     },
@@ -115,6 +117,57 @@ fn empty_textarea_uses_top_padding_instead_of_centering_its_first_line() {
         let body = textarea.root.surface.get_base().world_bounds();
         let placeholder = textarea.root.placeholder.get_base().world_bounds();
         assert_eq!(placeholder.y0, body.y0 + 9.0);
+    });
+}
+
+#[test]
+fn textarea_field_sizing_uses_the_placeholder_only_while_empty() {
+    for (width, empty_height) in [(640.0, 114.0), (920.0, 98.0)] {
+        with_build_context(|ctx| {
+            let state = TextareaState::new("");
+            let mut textarea = Textarea::build(ctx).unwrap();
+            textarea
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &state,
+                    TextareaProps {
+                        placeholder: "One\nTwo\nThree\nFour",
+                        ..Default::default()
+                    },
+                    TextareaEvents::default(),
+                )
+                .unwrap();
+            for (value, height) in [("", empty_height), ("Short", 64.0), ("", empty_height)] {
+                state.value.set(value.to_owned());
+                semantic_snapshot(textarea.as_mut(), ctx, (width, 240.0)).unwrap();
+                assert_eq!(
+                    textarea.root.root.get_size().1,
+                    height,
+                    "{width}px: {value:?}"
+                );
+            }
+        });
+    }
+}
+
+#[test]
+fn textarea_viewport_constrains_overflow_without_shrinking_the_measured_text() {
+    with_build_context(|ctx| {
+        let mut textarea = Textarea::build(ctx).unwrap();
+        textarea
+            .configure(
+                ctx,
+                &Theme::default(),
+                &TextareaState::new("One\nTwo\nThree\nFour\nFive\nSix"),
+                TextareaProps::default(),
+                TextareaEvents::default(),
+            )
+            .unwrap();
+        textarea.root.root.height(px(70.0));
+        semantic_snapshot(textarea.as_mut(), ctx, (920.0, 240.0)).unwrap();
+        assert_eq!(textarea.root.viewport.get_size().1, 52.0);
+        assert_eq!(textarea.root.text.get_size().1, 120.0);
     });
 }
 

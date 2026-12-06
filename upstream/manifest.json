@@ -2307,7 +2307,9 @@
         "tests/password.rs",
         "src/text_field/password_tests.rs",
         "src/text_field/availability_tests.rs",
-        "src/text_field/value_tests.rs"
+        "src/text_field/value_tests.rs",
+        "examples/inputs/sizing.rs",
+        "reference/capture-text-field-sizing.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-input-columns-nova-light-520.png",
@@ -2318,6 +2320,7 @@
         "docs/screenshots/native-inputs-editing.png",
         "docs/screenshots/native-inputs-scroll.png",
         "docs/screenshots/browser-inputs.png",
+        "docs/screenshots/text-field-sizing-comparison.json",
         "tests/fixtures/label-multiple-browser.json",
         "docs/screenshots/label-multiple-comparison.json",
         "docs/screenshots/native-label-multiple-nova-light.json",
@@ -4753,13 +4756,16 @@
         "tests/inputs.rs",
         "src/text_field/tests.rs",
         "tests/input_label_names.rs",
-        "src/text_field/value_tests.rs"
+        "src/text_field/value_tests.rs",
+        "examples/inputs/sizing.rs",
+        "reference/capture-text-field-sizing.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",
         "docs/screenshots/native-inputs-editing.png",
         "docs/screenshots/native-inputs-scroll.png",
-        "docs/screenshots/browser-inputs.png"
+        "docs/screenshots/browser-inputs.png",
+        "docs/screenshots/text-field-sizing-comparison.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

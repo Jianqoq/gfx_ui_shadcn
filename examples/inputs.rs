@@ -15,6 +15,8 @@ use gfx_ui_shadcn::{
     textarea::{Textarea, TextareaEvents, TextareaProps, TextareaState},
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
+#[path = "inputs/sizing.rs"]
+mod sizing;
 #[component(hierarchy:root {heading inputs textarea})]
 struct Panel {
     #[child]
@@ -35,6 +37,9 @@ impl Panel {
     ) -> anyhow::Result<()> {
         let theme = Theme::default();
         theme.tokens.set(Tokens::neutral(mode));
+        if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
+            theme.style.set(gfx_ui_shadcn::style::Style::Vega);
+        }
         self.root
             .flex_grow(1.0)
             .flex_basis(px(0.0))
@@ -87,6 +92,10 @@ impl Panel {
                         .root
                         .viewport
                         .automation_id(format!("{prefix}-viewport-{name}"));
+                    input
+                        .root
+                        .content
+                        .automation_id(format!("{prefix}-content-{name}"));
                     Ok(())
                 })?;
         }
@@ -96,11 +105,27 @@ impl Panel {
             &TextareaState::new(""),
             TextareaProps {
                 accessible_name: "Message",
-                placeholder: "Your message",
+                placeholder: if sizing::enabled() {
+                    sizing::PLACEHOLDER
+                } else {
+                    "Your message"
+                },
             },
             TextareaEvents::default(),
         )?;
         self.textarea.automation_id(format!("{prefix}-textarea"));
+        self.textarea
+            .root
+            .viewport
+            .automation_id(format!("{prefix}-textarea-viewport"));
+        self.textarea
+            .root
+            .content
+            .automation_id(format!("{prefix}-textarea-content"));
+        self.textarea
+            .root
+            .caret
+            .automation_id(format!("{prefix}-textarea-caret"));
         Ok(())
     }
 }
@@ -133,7 +158,7 @@ struct InputsApp {
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui · Native text inputs".into(),
-        width: 920,
+        width: sizing::window_width(),
         height: 640,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
@@ -142,7 +167,10 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if sizing::enabled() {
+        std::fs::create_dir_all("artifacts")?;
+        window = window.spawn_automation_test(1, sizing::scenario());
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,

@@ -364,6 +364,13 @@ impl TextControl {
             .width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column());
+        if mode == Mode::Multiline {
+            // The control's assigned height limits the viewport. Its text keeps the full
+            // measured height so selection and scrolling use the wrapped content geometry.
+            self.surface.min_height(px(0.0));
+            self.viewport.min_height(px(0.0));
+            self.content.flex_shrink(0.0).display(grid());
+        }
         if mode == Mode::SingleLine && !unstyled && !command_input {
             // The first track gives the scrolling editor its intrinsic contribution. The
             // content spans both tracks so actual space can shrink or expand independently.
@@ -451,6 +458,17 @@ impl TextControl {
         } else {
             TextWrap::Word
         });
+        if mode == Mode::Multiline {
+            // Both layers occupy the same cell. Only an empty value contributes the
+            // placeholder's wrapped text to field-sizing: content.
+            self.placeholder.position(taffy::Position::Relative);
+            let first = || taffy::Line {
+                start: taffy::style_helpers::line(1),
+                end: taffy::style_helpers::line(2),
+            };
+            self.text.grid_column(first()).grid_row(first());
+            self.placeholder.grid_column(first()).grid_row(first());
+        }
         let model = Editor::new(
             &self.bindings,
             state,
@@ -487,11 +505,21 @@ impl TextControl {
             .selection()
             .set_visible(model.focused.get_val());
         let value = model.display.clone();
-        self.placeholder.visible(
-            &self
-                .bindings
-                .cell([value.dependency()], move || value.get_ref().is_empty()),
-        );
+        let empty = self
+            .bindings
+            .cell([value.dependency()], move || value.get_ref().is_empty());
+        self.placeholder.visible(&empty);
+        if mode == Mode::Multiline {
+            let empty = empty.as_state().clone();
+            self.placeholder
+                .display(&self.bindings.cell([empty.dependency()], move || {
+                    if empty.get_val() {
+                        taffy::Display::Flex
+                    } else {
+                        taffy::Display::None
+                    }
+                }));
+        }
         let tokens = theme.tokens.clone();
         self.placeholder
             .color(self.bindings.value([tokens.dependency()], move || {
@@ -710,6 +738,12 @@ impl TextControl {
         let geometry = Rc::new(Geometry {
             model: model.clone(),
             viewport: self.viewport.id(),
+            content: self.content.id(),
+            measure: if mode == Mode::SingleLine {
+                self.text.id()
+            } else {
+                self.content.id()
+            },
             caret: StateCell::new(Affine::IDENTITY),
             height: StateCell::new(model.handle.line_height()),
             scroll: StateCell::new(0.0),
@@ -723,8 +757,19 @@ impl TextControl {
         let scroll = geometry.scroll.clone();
         self.content
             .translate(&self.bindings.cell([scroll.dependency()], move || {
-                Affine::translate((-f64::from(scroll.get_val()), 0.0))
+                let offset = -f64::from(scroll.get_val());
+                Affine::translate(if mode == Mode::SingleLine {
+                    (offset, 0.0)
+                } else {
+                    (0.0, offset)
+                })
             }));
+        let layout = geometry.clone();
+        self.viewport
+            .on_layout_update(ctx, move |event| layout.layout(event));
+        let layout = geometry.clone();
+        self.content
+            .on_layout_update(ctx, move |event| layout.layout(event));
         if let Some(group) = &self.group {
             let focus = model.focused.clone();
             let disabled = state.disabled.clone();

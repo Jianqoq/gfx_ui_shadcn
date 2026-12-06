@@ -1,0 +1,232 @@
+{
+  "browser": "158.0.8127.108",
+  "sourceSha256": {
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/textarea.tsx": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
+    "reference/app.tsx": "e7a6ae7d8ec68f18a41e84d5203b757615ee971b39f6b2f893bbf5858512f293",
+    "reference/capture-text-field-sizing.mjs": "cb485a1e3702bd7c9a181885836a25ed7e904f17b745b070496f36b9a18d52d6",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
+    "reference/generated/nova/textarea.tsx": "24346d4aaa1af92b8137925fedd47f498fcca2b13c2f7f20828d8118148c3923",
+    "reference/generated/vega/input.tsx": "0f27109a1b61a70e4c0296e31ddc426f5aaeffbe1d945b4981efa219e23a1bb8",
+    "reference/generated/vega/textarea.tsx": "858ab48bc34fc1349ebeda0cf0672e1d9ecb15b974314c25260ef762d9b7ae2d"
+  },
+  "captureSha256": {
+    "browser-text-field-sizing.json": "f97d695342129069b20757a3505304605449de8ff98a00eeef9e538eb68d9135",
+    "native-text-field-sizing-nova-640.json": "d9655e25df510f98617edebca5da603425466df50556e4de1e932f1bdfe21281",
+    "native-text-field-sizing-nova-920.json": "25424505725b80e8aaff6d9d6a6c56460ddc03464838545b849013528aa27722",
+    "native-text-field-sizing-vega-640.json": "8f1756d5f35b241910759a66f8ca5cd42b0145abf162a80e1fcee3955ba12532",
+    "native-text-field-sizing-vega-920.json": "3beebd9c01ba1893660b349005d8fce8b0862370a2408051bbb9443b77c23679"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "width": 640,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 114.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 92.0,
+      "browserCaretScroll": [
+        10,
+        82
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        92.0
+      ],
+      "browserInputScroll": [
+        0,
+        909
+      ],
+      "nativeInputScroll": [
+        0.0,
+        910.5234375
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "width": 640,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 114.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 92.0,
+      "browserCaretScroll": [
+        10,
+        82
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        92.0
+      ],
+      "browserInputScroll": [
+        0,
+        909
+      ],
+      "nativeInputScroll": [
+        0.0,
+        910.5234375
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "width": 920,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 98.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 68.0,
+      "browserCaretScroll": [
+        9,
+        58
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        68.0
+      ],
+      "browserInputScroll": [
+        0,
+        634
+      ],
+      "nativeInputScroll": [
+        0.0,
+        635.48828125
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "width": 920,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 98.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 68.0,
+      "browserCaretScroll": [
+        9,
+        58
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        68.0
+      ],
+      "browserInputScroll": [
+        0,
+        634
+      ],
+      "nativeInputScroll": [
+        0.0,
+        635.48828125
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "width": 640,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 114.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 92.0,
+      "browserCaretScroll": [
+        10,
+        82
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        92.0
+      ],
+      "browserInputScroll": [
+        0,
+        909
+      ],
+      "nativeInputScroll": [
+        0.0,
+        910.5234375
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "width": 640,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 114.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 92.0,
+      "browserCaretScroll": [
+        10,
+        82
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        92.0
+      ],
+      "browserInputScroll": [
+        0,
+        909
+      ],
+      "nativeInputScroll": [
+        0.0,
+        910.5234375
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "width": 920,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 98.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 68.0,
+      "browserCaretScroll": [
+        9,
+        58
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        68.0
+      ],
+      "browserInputScroll": [
+        0,
+        634
+      ],
+      "nativeInputScroll": [
+        0.0,
+        635.48828125
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "width": 920,
+      "boxAndScrollRangeMaxDelta": 0.0,
+      "placeholderHeight": 98.0,
+      "constrainedHeight": 70.0,
+      "scrollRange": 68.0,
+      "browserCaretScroll": [
+        9,
+        58
+      ],
+      "nativeCaretScroll": [
+        0.0,
+        68.0
+      ],
+      "browserInputScroll": [
+        0,
+        634
+      ],
+      "nativeInputScroll": [
+        0.0,
+        635.48828125
+      ]
+    }
+  ],
+  "rendererRevision": "5f7609a0cf07b7eade251b291c648ce11f44a807",
+  "nativeExecutableSha256": "c320bd27d5a53680b6ffe69ff32cb9d46d79aa142bb54a6db9b52c581b6af431",
+  "nativeSourceSha256": {
+    "src/text_field/view.rs": "4b3119bc5b1b40a9d940d4d2a7383cbd214e39debd6ed974313186505aff4364",
+    "src/text_field/geometry.rs": "83f0afeb47e70742d344007448fa9368c073221a93f050229fb674a251d7c0a2",
+    "src/text_field/events.rs": "460fe6ce0efeee9b7f0c933fc82fa04c149f88de45d58e8c0612d5b296c30b39",
+    "examples/inputs.rs": "683204f6f98b68bf0aafbf7eee293c65b29545d4092e22d0c7e9cc838b9cdc35",
+    "examples/inputs/sizing.rs": "283943f3207ab69384094f39265af24149e64e8defec10780b95fe01a663541a"
+  }
+}

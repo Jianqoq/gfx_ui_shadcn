@@ -20,9 +20,26 @@ pub(super) fn install(
     let model = geometry.model.clone();
     let state = &model.state;
     let g = geometry.clone();
-    text.on_layout_update(ctx, move |e| g.update(e));
+    text.on_layout_update(ctx, move |e| g.layout(e));
     let g = geometry.clone();
-    text.on_pos_update(ctx, move |e| g.update(e));
+    text.on_pos_update(ctx, move |e| g.moved(e));
+    if mode == Mode::Multiline {
+        let g = geometry.clone();
+        root.on_scroll_by(ctx, move |e| {
+            let moved = g.scroll_by(e, -e.remaining_delta().1)?;
+            e.consume_delta(0.0, -moved);
+            Ok(())
+        });
+        const WHEEL_PIXELS: f32 = 40.0;
+        let g = geometry.clone();
+        root.on_wheel(ctx, move |e| {
+            if !e.event.modifiers.control_key() {
+                let moved = g.scroll_by(e, -e.remaining_delta().1 * WHEEL_PIXELS)?;
+                e.consume_delta(0.0, -moved / WHEEL_PIXELS);
+            }
+            Ok(())
+        });
+    }
     let edit = model.clone();
     let g = geometry.clone();
     root.on_focused(ctx, move |e| {

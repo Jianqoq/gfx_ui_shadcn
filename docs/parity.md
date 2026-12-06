@@ -284,9 +284,27 @@ source/form values, Unicode selection and reset privacy. Independent Input/Texta
 and grouped-undo sequences exercise the same shared editor. Default optical-sizing differences
 remain explicitly unmatched; the separate optical-none comparison does not hide that boundary.
 
+The [editor viewport comparison](screenshots/text-field-sizing-comparison.json) uses both themes
+in Nova and Vega at 640 and 920 px. Textarea's wrapped placeholder now contributes its measured
+height only while the value is empty. An explicit or user-resized height limits the viewport
+without shrinking the text. Both editors use committed content coordinates to reveal the caret
+after editing. Position updates can move the caret with a wheel-scrolled view without scrolling
+it back into view or moving the selection. A shorter value clamps the retained offset to its new
+range. The underlying fixes put the placeholder in the sizing grid and keep the editable content
+independent of the scrollport's height. The old absolute placeholder and expanding viewport
+could not model these browser cases.
+
+Run `node reference/capture-text-field-sizing.mjs` and build the `inputs` example in Release with
+`dx12`. Run it with `SHADCN_FIELD_SIZING=640` and `920` for each `SHADCN_STYLE=nova` and `vega`,
+then run `python tools/compare_text_field_sizing.py`. The comparison checks both scroll extrema,
+the constrained boxes and the single-line offset. All 56 box and scroll-range comparisons match
+and the largest Input end offset difference is 1.53 logical px. The Textarea End position differs
+by 10 px of scroll inside the same measured range. The native scrollbar appearance and additional
+constrained/wrapped inputs remain open.
+
 Both remain `in_progress`: full input types/attributes and validation/form composition, full platform
-editing/deletion/IME presentation, constrained textarea
-scrolling, exact Vega shadows/transitions, inherited styles and system caret/motion policy still
+editing/deletion/IME presentation, textarea scrollbar presentation and broader overflow behavior,
+exact Vega shadows/transitions, inherited styles and system caret/motion policy still
 need implementation or verification. A close default screenshot is not full component parity.
 
 ![Native editable baseline](screenshots/native-inputs.png)
@@ -501,7 +519,7 @@ component to verified parity.
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 4 | 13 |
-| input | in_progress | src/input.rs | 15 | 63 |
+| input | in_progress | src/input.rs | 17 | 64 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | verified | src/label.rs | 32 | 320 |
@@ -529,7 +547,7 @@ component to verified parity.
 | switch | verified | src/switch.rs | 16 | 70 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
-| textarea | in_progress | src/textarea.rs | 4 | 4 |
+| textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
 | toggle | verified | src/toggle.rs | 14 | 30 |
