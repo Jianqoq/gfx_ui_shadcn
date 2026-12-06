@@ -156,11 +156,14 @@ with their bindings; no failed list update is silently swallowed. The list marke
 16px message gutter, fixing the source of the four-pixel native/browser mismatch.
 
 Field structural roots are plain native layout containers, so external component hierarchies can
-compose them without an opaque dynamic-host layer. FieldGroup publishes its measured inline size;
-Responsive Field follows the official 448px container breakpoint, independently of window size.
-Explicit retained contexts carry the source's ancestor selectors: orientation, content placement,
-disabled/invalid state and containing-label focus. Field controls share these state cells rather
-than copying values or remounting on resize. Direct controls retain caller-specific size overrides.
+compose them without an opaque dynamic-host layer. FieldGroup contains inline size and publishes
+its content-box width. Responsive Field follows the nearest FieldGroup's 448px breakpoint unless
+the caller supplies a FieldGroup context. Field registers width declarations for its immediate
+source children in the committed layout tree, so a resize or dynamic child update can settle
+before paint. The renderer resolves explicit widget widths before the Field declaration and
+uses component defaults when a child leaves the Field. Retained contexts also carry orientation,
+content placement, disabled/invalid state and containing-label focus. Controls share these
+state cells through resize without remounting.
 
 FieldSet models the first legend outside the anonymous flex content box. Only that first legend
 escapes disabled availability; the remaining content inherits it. The legend's own margin, rather

@@ -471,7 +471,7 @@ impl Skin {
             .justify_content(justify_center());
         if custom_layout {
             let m = metrics.clone();
-            root.width(&self.bindings.cell([m.dependency()], move || {
+            root.default_width(&self.bindings.cell([m.dependency()], move || {
                 let m = m.get_val();
                 if m.square {
                     gfx_ui::lib::taffy::Dimension::length(m.height)
@@ -480,9 +480,9 @@ impl Skin {
                 }
             }));
         } else if initial_layout.square {
-            root.width(&height);
+            root.default_width(&height);
         } else {
-            root.width(gfx_ui::lib::taffy::Dimension::auto());
+            root.default_width(gfx_ui::lib::taffy::Dimension::auto());
         }
         if let Some(body) = body.as_deref_mut() {
             body.height(pct(100.0))

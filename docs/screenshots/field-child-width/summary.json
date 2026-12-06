@@ -1,0 +1,2773 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "total": 20,
+  "elementStates": 200,
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "vertical-447",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                136
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                64
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                40,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                64,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                64,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                136,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                136,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-448",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                2,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                30,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                80,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                80,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-checked",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                44,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                94,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                94,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-explicit-width",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                476,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                44,
+                16,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                81,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                81,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                472,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "return-to-column",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                136
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                64
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                40,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                64,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                64,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                136,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                136,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "fd4d910db70f964c9d7b9d3242461e3e2a3e322f252be92e3b6c16532ed47cfa",
+      "frames": {
+        "browser-vertical-447.png": "db3094c18b4e40036f10cff191c5488fad812d0281804c03a22916946d867592",
+        "native-vertical-447.png": "b2b4f4356078a324496a9595373190537d8d7a21825f6d6f5ba52bd3ea3b15e9",
+        "browser-row-448.png": "407e0d76e45fa84340828c179cd9fd51d1941c15aa09febd1c42fe3eb6363059",
+        "native-row-448.png": "02c01f80bada7c58931d85df5b9c8c476e5b508f62370a9190ad966231a77425",
+        "browser-row-checked.png": "a6d15219dbd3198cf08eed0664a566e7c8b4ebb0c09b06ffa96d2cd2747167d5",
+        "native-row-checked.png": "258fc7d860556fc9865529f7aedc7942e1e4ff127b7752632e0544a836f8c813",
+        "browser-return-to-column.png": "b8791dca55b7cd0e55eab83565d477c31dfceac7a83ff38c526da281fc1d1e40",
+        "native-return-to-column.png": "4421b7795f3abefa52abe8decf74d56dbfb7169fb90fba7f47c3a9ed73ba629c"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "vertical-447",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                136
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                64
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                40,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                64,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                64,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                136,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                136,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-448",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                2,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                30,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                80,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                80,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-checked",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                44,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                94,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                94,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-explicit-width",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                476,
+                88
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                44,
+                16,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                81,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                81,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                52,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                52,
+                472,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                88,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                88,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "return-to-column",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                136
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                64
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                40,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                64,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                64,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                100,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                136,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                136,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "fd4d910db70f964c9d7b9d3242461e3e2a3e322f252be92e3b6c16532ed47cfa",
+      "frames": {
+        "browser-vertical-447.png": "bd3422ed214f682ead0904784e6013651751c931aee77f1407e8655fc9a7f84c",
+        "native-vertical-447.png": "200dbdbcadac3112b585a84afac290c90564e9cb62faa9f7ff177298dbe493fb",
+        "browser-row-448.png": "165e40918ea8bce72477969f7e3ae7c30fd9fec4ac17d3f4dc4326aced5191f5",
+        "native-row-448.png": "2c1abd87f39585324a7f2fbe4b19e8aa6c8e066860c72dd063fc0a7bb2792aba",
+        "browser-row-checked.png": "99191e3a86a8844a9a87e2e54d64af134916d328c7bdd440f9f911f6f99b4c86",
+        "native-row-checked.png": "2427ba5a5d2f4235920c8bc72a6435ca7c160ab401e97ab313267cfc0dfdbdd3",
+        "browser-return-to-column.png": "f03abf9ae650a78fd34777dc47e89ff0c9a46e133caf61ec0aa5a61c3548bd1b",
+        "native-return-to-column.png": "4a092c425282aa340efa8472e92690bd14275bb873d0f8721db4d4161384b366"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "vertical-447",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                160
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                72
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                44,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                72,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                72,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                160,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                160,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-448",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                2,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                34,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                88,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                88,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-checked",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                48,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                102,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                102,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-explicit-width",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                476,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                48,
+                16,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                89,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                89,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                472,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "return-to-column",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                160
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                72
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                44,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                72,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                72,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                160,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                160,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "0c3657354aea17be40514b1510e53a254540e11937ca2e251dce5ca98cd8c6bd",
+      "frames": {
+        "browser-vertical-447.png": "9036478a2d13c9fdda91d353c18ed98964d96fc7f0e4a16c087dd73d9225aa19",
+        "native-vertical-447.png": "cced524b618eecf8ad938e04349bb9db02192770edf1fa81dfa01710b58ea3ae",
+        "browser-row-448.png": "523ddbec4ceb3a20e3bf4a0dd57d487576294edd9c10980b9d5fa9814909b25e",
+        "native-row-448.png": "590d2ba740d7a57b4547663e82174eb6b79d95df301545c535c23143fbfdf3a4",
+        "browser-row-checked.png": "edad52aa958cff8eaefec165759bb2194fa1f337e954de5de15ea904cb7d5e61",
+        "native-row-checked.png": "7b41550f0b895d88c180864b15141fd1de58fe9e14e33b1aa8a19fd81b1127ee",
+        "browser-return-to-column.png": "f5230908b4aa7c0ef760f5a20a93f8c263851ad4f5cc7db72e50871709c536c2",
+        "native-return-to-column.png": "c67ab1c4ccf28bf68cef5c4db8ff49b7c3dcb18bb0b9e959bafe232a1faadcd4"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "vertical-447",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                160
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                72
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                44,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                72,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                72,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                160,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                160,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-448",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                2,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                34,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                88,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                88,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-checked",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                452,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                48,
+                16,
+                42,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                102,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                102,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                448,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                448,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "row-explicit-width",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                476,
+                104
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                48,
+                16,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                89,
+                16,
+                16,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                89,
+                16,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                60,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                60,
+                472,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                104,
+                472,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                104,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        },
+        {
+          "phase": "return-to-column",
+          "entries": [
+            {
+              "id": "group",
+              "bounds": [
+                16,
+                16,
+                451,
+                160
+              ],
+              "checked": null
+            },
+            {
+              "id": "responsive",
+              "bounds": [
+                20,
+                16,
+                447,
+                72
+              ],
+              "checked": null
+            },
+            {
+              "id": "automatic",
+              "bounds": [
+                20,
+                16,
+                447,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "explicit",
+              "bounds": [
+                20,
+                44,
+                29,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "wrapper",
+              "bounds": [
+                20,
+                72,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "nested",
+              "bounds": [
+                20,
+                72,
+                16,
+                16
+              ],
+              "checked": true
+            },
+            {
+              "id": "vertical",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "vertical-default",
+              "bounds": [
+                20,
+                116,
+                447,
+                16
+              ],
+              "checked": false
+            },
+            {
+              "id": "horizontal",
+              "bounds": [
+                20,
+                160,
+                447,
+                16
+              ],
+              "checked": null
+            },
+            {
+              "id": "horizontal-default",
+              "bounds": [
+                20,
+                160,
+                16,
+                16
+              ],
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "0c3657354aea17be40514b1510e53a254540e11937ca2e251dce5ca98cd8c6bd",
+      "frames": {
+        "browser-vertical-447.png": "5ab6b3797f823a5923093a862135c67d634c1481d03e6caef4ada8d8ed550059",
+        "native-vertical-447.png": "4b9d70120877ecc4ee0a701a611ec203672f6ad0c9bc29e985d87f1baef9f8e8",
+        "browser-row-448.png": "e39b078f94c282e67800a31a764936c2b955f9c016db271065aa02a594ef4547",
+        "native-row-448.png": "8e34f3220588bec83e75ea2730a798604008f86636209befedf0760ca95a6332",
+        "browser-row-checked.png": "7588014a3db5b04abf6198e5583df0b4d57222ebee50e340c50de9c1a571e3aa",
+        "native-row-checked.png": "a17b8d6f3e2a61f82356c7920ac20d10b44adb1720d984e4272bc87a2087ad15",
+        "browser-return-to-column.png": "9960b1b7f02034a39464ac68751d30704c8754745b9089ef3823e3f04efd8d0d",
+        "native-return-to-column.png": "db154e0920451ebfba138659164354f95d480953e8248d7947d7aa4f7322a037"
+      }
+    }
+  ],
+  "mismatches": [],
+  "browserSources": {
+    "reference/capture-field-child-width.mjs": "3fb8972203e0044717d5098dcd621aebeeacf8476fa6f0cbf2d74a5fd0033899",
+    "reference/field-child-width.html": "25ac7f58117061bc1ab88f5d58af56f513f6cd2244be306205bc9f0f4d651e18",
+    "reference/field-child-width.tsx": "8f2f77e93c367e8ab2eaf54158a96b1e039bc42d25c0e1b402ace6c9a0e0666a",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "tests/fixtures/field-child-width.json": "f8063750982677eabdf06eadecc509e56498a70b1d530d7858ea9eda8fd4981c",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+  },
+  "nativeSources": {
+    "Cargo.lock": "de7e5387e352c9025a723d474643f6634fa150797d58534a54b6f57ba06013ba",
+    "examples/field_child_width.rs": "488c55249472e1397737ed0a0779f4a3b9d383c92f7f2dfcbf1677560df4fa08",
+    "src/field.rs": "6023e3602a05f0a6a83477e7adaea7b51680e08cb2d1318d0ed5ee420024ee69",
+    "src/field/container.rs": "e4720c3804a991ae65d07e0d0350afca74320377cc3203c5a6fa2e92908bb7c6",
+    "src/field/child_width.rs": "ed373356c64c3e90e457e86be8cf932df9b5d9b877ecd33f89fc6b8496470a30",
+    "src/data.rs": "f4e4a49b56b5826915b6f57efa99291e7f7bff66010a87182565e680f4e4af8f",
+    "src/scoped.rs": "81eb1c9ebd4401f6f20dbeed497dfe82844b1b7b1c8c36c9bb0546ea784650c9",
+    "src/checkbox/root.rs": "2e18fede359344cc71a73a7aaf4857d05be15fb3a0c0a269d2b19c9dff0eb9fb",
+    "src/checkbox/paint.rs": "6a5840b7e7efc52640a0c78965cf358cddc86ac10087effbddd68545e8c81c65",
+    "tests/fixtures/field-child-width.json": "f8063750982677eabdf06eadecc509e56498a70b1d530d7858ea9eda8fd4981c"
+  },
+  "nativeExecutable": "3bd47a211e3f57954eba052aa8cd0a7e42d2a480a54d9a6ac0d1191515d6eb0e",
+  "paint": {
+    "toolSha256": "6937dab23f0c5eae74c67f4f278926e676967de6202836969447be8d9a5215a4",
+    "samples": 560,
+    "maxSampleDelta": 2,
+    "maxCropDelta": 42,
+    "crops": [
+      {
+        "profile": "nova-light",
+        "phase": "vertical-447",
+        "id": "automatic",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "vertical-447",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "vertical-447",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "vertical-447",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "vertical-447",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-448",
+        "id": "automatic",
+        "maxDelta": 0,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-448",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-448",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-448",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-448",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-checked",
+        "id": "automatic",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-checked",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-checked",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-checked",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "row-checked",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "return-to-column",
+        "id": "automatic",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "return-to-column",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "return-to-column",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "nova-light",
+        "phase": "return-to-column",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-light",
+        "phase": "return-to-column",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "vertical-447",
+        "id": "automatic",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "vertical-447",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "vertical-447",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "vertical-447",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "vertical-447",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-448",
+        "id": "automatic",
+        "maxDelta": 2,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-448",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-448",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-448",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-448",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-checked",
+        "id": "automatic",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-checked",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-checked",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-checked",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "row-checked",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "return-to-column",
+        "id": "automatic",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "return-to-column",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "return-to-column",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "return-to-column",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "nova-dark",
+        "phase": "return-to-column",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-light",
+        "phase": "vertical-447",
+        "id": "automatic",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "vertical-447",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "vertical-447",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "vertical-447",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "vertical-447",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-448",
+        "id": "automatic",
+        "maxDelta": 0,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-448",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-448",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-448",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-448",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-checked",
+        "id": "automatic",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-checked",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-checked",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-checked",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "row-checked",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "return-to-column",
+        "id": "automatic",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "return-to-column",
+        "id": "explicit",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "return-to-column",
+        "id": "nested",
+        "maxDelta": 42,
+        "pixelsAboveTwo": 48
+      },
+      {
+        "profile": "vega-light",
+        "phase": "return-to-column",
+        "id": "vertical-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-light",
+        "phase": "return-to-column",
+        "id": "horizontal-default",
+        "maxDelta": 1,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "vertical-447",
+        "id": "automatic",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "vertical-447",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "vertical-447",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "vertical-447",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "vertical-447",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-448",
+        "id": "automatic",
+        "maxDelta": 2,
+        "pixelsAboveTwo": 0
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-448",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-448",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-448",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-448",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-checked",
+        "id": "automatic",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-checked",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-checked",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-checked",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "row-checked",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "return-to-column",
+        "id": "automatic",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "return-to-column",
+        "id": "explicit",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "return-to-column",
+        "id": "nested",
+        "maxDelta": 37,
+        "pixelsAboveTwo": 46
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "return-to-column",
+        "id": "vertical-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      },
+      {
+        "profile": "vega-dark",
+        "phase": "return-to-column",
+        "id": "horizontal-default",
+        "maxDelta": 3,
+        "pixelsAboveTwo": 8
+      }
+    ],
+    "mismatches": []
+  }
+}

@@ -1,4 +1,5 @@
 //! Native, independently composable parts from the pinned Base Field source.
+mod child_width;
 mod container;
 mod error;
 mod item;

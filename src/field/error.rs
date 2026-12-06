@@ -216,7 +216,7 @@ impl FieldError {
         }
         self.root
             .color(Color::TRANSPARENT)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column())
             .semantic_role(SemanticRole::Alert)

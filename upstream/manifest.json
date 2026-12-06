@@ -1311,6 +1311,7 @@
       ],
       "native_module": "src/checkbox.rs",
       "semantic_tests": [
+        "examples/field_child_width.rs",
         "examples/field_label_focus.rs",
         "switching_base_field_label_modes_keeps_the_same_accessible_reference",
         "examples/checkbox_field_labels.rs",
@@ -1347,6 +1348,7 @@
         "src/form/validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/field-child-width/summary.json",
         "docs/screenshots/field-label-focus/summary.json",
         "docs/screenshots/checkbox-field-labels/summary.json",
         "docs/screenshots/checkbox-standalone-field/summary.json",
@@ -1993,6 +1995,8 @@
       ],
       "native_module": "src/field.rs",
       "semantic_tests": [
+        "examples/field_child_width.rs",
+        "field_width_projection_preserves_inline_children_and_restores_reparented_defaults",
         "examples/field_label_focus.rs",
         "switching_base_field_label_modes_keeps_the_same_accessible_reference",
         "examples/checkbox_field_labels.rs",
@@ -2020,6 +2024,7 @@
         "examples/checkbox_async_validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/field-child-width/summary.json",
         "docs/screenshots/field-label-focus/summary.json",
         "docs/screenshots/checkbox-field-labels/summary.json",
         "docs/screenshots/checkbox-standalone-field/summary.json",

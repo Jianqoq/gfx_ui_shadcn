@@ -91,7 +91,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         self.bindings.clear();
         self.root
             .color(Color::TRANSPARENT)
-            .width(px(16.0))
+            .default_width(px(16.0))
             .height(px(16.0))
             .flex_shrink(0.0)
             .border_radius(BorderRadius::all(8.0))

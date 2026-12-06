@@ -423,7 +423,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         // authored width can win, and keep the trigger fit-sized on a vertical group's cross axis.
         self.inner
             .root
-            .width(gfx_ui::lib::taffy::Dimension::fit_content());
+            .default_width(gfx_ui::lib::taffy::Dimension::fit_content());
         self.group = Some(item);
     }
 

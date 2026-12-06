@@ -264,7 +264,7 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             .set_descendant_click_activation(true);
         attributes::bind(ctx, attributes, &self.bindings, props, state)?;
         let (width, height, thumb) = props.switch.size.metrics();
-        root.width(px(width))
+        root.default_width(px(width))
             .height(px(height))
             .flex_shrink(0.0)
             .flex_direction(flex_row())

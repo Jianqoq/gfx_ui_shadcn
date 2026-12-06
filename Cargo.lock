@@ -1011,7 +1011,7 @@ source = "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb727
 [[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=bc452b0d37f02877b23b16b8043ef5a1800af985#bc452b0d37f02877b23b16b8043ef5a1800af985"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=bb29af36ed51a4b1054f81fc0a68c747f2e7ea04#bb29af36ed51a4b1054f81fc0a68c747f2e7ea04"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -1704,7 +1704,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=bc452b0d37f02877b23b16b8043ef5a1800af985#bc452b0d37f02877b23b16b8043ef5a1800af985"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=bb29af36ed51a4b1054f81fc0a68c747f2e7ea04#bb29af36ed51a4b1054f81fc0a68c747f2e7ea04"
 dependencies = [
  "proc-macro2",
  "quote",

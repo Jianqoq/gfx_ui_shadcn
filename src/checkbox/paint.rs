@@ -53,10 +53,9 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         mixed: StateCell<bool>,
         selected: StateCell<bool>,
     ) -> gfx_ui::errors::Result<()> {
+        // The border and mounted indicator determine the control's intrinsic
+        // width when an enclosing responsive Field resolves its width to auto.
         self.surface
-            .position(absolute())
-            .inset_left(px(0.0))
-            .inset_top(px(0.0))
             .width(pct(100.0))
             .height(pct(100.0))
             .flex_direction(flex_row())
@@ -187,13 +186,17 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             .data(CHECK)?;
 
         let checked = state.checked.clone();
-        self.indicator.visible(
-            &self
-                .bindings
-                .cell([checked.dependency(), mixed.dependency()], move || {
-                    checked.get_val() || mixed.get_val()
-                }),
-        );
+        self.indicator.display(&self.bindings.cell(
+            [checked.dependency(), mixed.dependency()],
+            move || {
+                use gfx_ui::lib::taffy::Display;
+                if checked.get_val() || mixed.get_val() {
+                    Display::Flex
+                } else {
+                    Display::None
+                }
+            },
+        ));
 
         Ok(())
     }

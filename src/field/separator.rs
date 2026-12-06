@@ -37,7 +37,7 @@ impl FieldSeparator {
         self.bindings.clear();
         self.root
             .color(Color::TRANSPARENT)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
             .height(px(20.0))
             .margin_top(px(-8.0))
             .margin_bottom(px(-8.0));

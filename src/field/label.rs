@@ -210,7 +210,7 @@ impl FieldLabel {
             } else {
                 SemanticRole::Generic
             })
-            .width(&self.bindings.cell([horizontal.dependency()], move || {
+            .default_width(&self.bindings.cell([horizontal.dependency()], move || {
                 if wrapped || direct && !horizontal.get_val() {
                     Dimension::percent(1.0)
                 } else {

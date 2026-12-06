@@ -1,0 +1,7 @@
+[
+  { "phase": "vertical-447", "width": 451, "explicit": 42, "checked": false },
+  { "phase": "row-448", "width": 452, "explicit": 42, "checked": false },
+  { "phase": "row-checked", "width": 452, "explicit": 42, "checked": true },
+  { "phase": "row-explicit-width", "width": 476, "explicit": 29, "checked": true },
+  { "phase": "return-to-column", "width": 451, "explicit": 29, "checked": true }
+]

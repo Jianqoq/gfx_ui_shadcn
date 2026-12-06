@@ -254,7 +254,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
         }
         root.semantic_role(SemanticRole::Checkbox)
             .semantic_indeterminate(&mixed)
-            .width(px(16.0))
+            .default_width(px(16.0))
             .height(px(16.0))
             .flex_shrink(0.0)
             .flex_direction(flex_row())

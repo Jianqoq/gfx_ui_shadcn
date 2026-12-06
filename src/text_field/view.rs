@@ -267,7 +267,7 @@ impl TextControl {
         });
         self.root
             .color(Color::TRANSPARENT)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
             .flex_direction(flex_column());
         if mode == Mode::SingleLine {
             self.root.height(&height);

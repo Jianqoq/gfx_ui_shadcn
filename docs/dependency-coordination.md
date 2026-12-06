@@ -1195,3 +1195,27 @@ pinned-source checks passed.
 
 This renderer revision still belongs to the independent component candidate lineup.
 App adoption must preserve and verify the accepted native minimize/restore behavior.
+
+## Field responsive child width candidate
+
+This component candidate uses renderer bb29af36ed51a4b1054f81fc0a68c747f2e7ea04.
+The renderer layers normal descendant widths under explicit widget widths
+and fixed size rules. The component resolves immediate source children and
+the nearest FieldGroup content-box threshold before layout. Current defaults
+restore when children are reparented. Checkbox contributes the border and
+mounted indicator to its intrinsic width.
+
+The renderer passed 2,356 Release and documentation tests, with four existing
+ignores, formatting, and strict all-target Release Clippy. Twenty actual
+Chromium and DX12 Field layouts match across Nova and Vega in light and dark
+mode. See the [Field evidence](screenshots/field-child-width/summary.json).
+
+The component workspace passed 1,626 Release and documentation tests with
+seven existing ignores. A separate source-install consumer preserves authored
+widths. The Windows comparison also passed 52 label-association states, 152
+label-focus states, 300 standalone Checkbox validation states and the authored
+Checkbox paint profiles. The composed native Field windows passed in both
+themes. The pinned browser reference checks and evidence-tool tests passed.
+
+The App-accepted minimize and restore pairing is recorded independently.
+App integration follows the paired revision and acceptance process above.

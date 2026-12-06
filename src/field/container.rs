@@ -1,9 +1,11 @@
 //! Structural parts retain arbitrary children and react to the actual container width.
 use super::{
     ControlKind, FieldContext, FieldGroupContext, FieldLegend, FieldProps, FieldSetContext,
-    FieldState, GroupKind, Orientation,
+    FieldState, GroupKind, Orientation, child_width::ChildWidths,
 };
-use crate::{bindings::Bindings, style::Style, text_field::TextControl, theme::Theme};
+use crate::{
+    bindings::Bindings, data, scoped, style::Style, text_field::TextControl, theme::Theme,
+};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -125,6 +127,11 @@ impl FieldSet {
         });
     }
 }
+const RESPONSIVE_ROW_WIDTH: f32 = 448.0;
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+struct ResponsiveRow(bool);
+
 #[component(hierarchy:root,initialize:initialize)]
 pub struct FieldGroup {
     #[child]
@@ -133,9 +140,12 @@ pub struct FieldGroup {
     bindings: Bindings,
     #[default(FieldGroupContext::default())]
     context: FieldGroupContext,
+    #[default(None)]
+    row: Option<scoped::Provider<ResponsiveRow>>,
 }
 impl FieldGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.row = Some(scoped::Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn context(&self) -> &FieldGroupContext {
@@ -159,13 +169,17 @@ impl FieldGroup {
         };
         self.root
             .color(Color::TRANSPARENT)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
+            .contain_inline_size(true)
             .flex_direction(flex_column())
             .gap(&gap(&self.bindings, theme, nova, vega));
         let width = self.context.inline_size.clone();
+        let row = self.row.as_ref().unwrap().value();
         let id = self.id();
         self.root.on_layout_update(ctx, move |e| {
-            width.set_if_changed(e.size(id)?.0);
+            let size = e.taffy_layout(id)?.content_box_width();
+            width.set_if_changed(size);
+            row.set_if_changed(ResponsiveRow(size >= RESPONSIVE_ROW_WIDTH));
             Ok(())
         });
         Ok(())
@@ -192,7 +206,7 @@ impl FieldContent {
             .gap(&gap(&self.bindings, theme, 2.0, 4.0));
     }
 }
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct Field {
     #[child]
     pub root: Rect,
@@ -202,13 +216,30 @@ pub struct Field {
     bindings: Bindings,
     #[default(FieldContext::default())]
     context: FieldContext,
+    #[default(StateCell::default())]
+    orientation: StateCell<Option<Orientation>>,
+    #[default(None)]
+    child_widths: Option<ChildWidths>,
+    #[default(None)]
+    nearest_row: Option<scoped::Reading<ResponsiveRow>>,
 }
 impl Field {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let data = crate::data::Provider::new(ctx, self.root.as_ref())?;
-        data.set_named_group(crate::data::source::NamedGroup::Field);
-        self._data = Some(data);
+        let root = self.root.as_ref();
+        let provider = data::Provider::new(ctx, root)?;
+        provider.set_named_group(data::source::NamedGroup::Field);
+        self._data = Some(provider);
+        self.nearest_row = Some(scoped::Reading::new_source_ancestor(ctx, root)?);
+
+        self.child_widths = Some(ChildWidths::new(ctx, root, &self.context.horizontal)?);
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if self.orientation.get_val() == Some(Orientation::Responsive) {
+            self.nearest_row.as_ref().unwrap().prepare(ctx)?;
+        }
+        self.child_widths.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &FieldContext {
         &self.context
@@ -236,18 +267,25 @@ impl Field {
         self.bindings
             .watch(&state.invalid, move |v| output.set_if_changed(v));
         self.context.has_content.set_if_changed(props.has_content);
-        let width = props
-            .group
-            .map(|g| g.inline_size.clone())
-            .unwrap_or_default();
         let orientation = props.orientation;
-        let horizontal = self
-            .bindings
-            .cell([width.dependency()], move || match orientation {
-                Orientation::Horizontal => true,
-                Orientation::Responsive => width.get_val() >= 448.0,
-                Orientation::Vertical => false,
-            });
+        self.orientation.set_if_changed(Some(orientation));
+        self.child_widths.as_ref().unwrap().configure(orientation);
+        let horizontal = match orientation {
+            Orientation::Horizontal => self.bindings.cell([], || true),
+            Orientation::Vertical => self.bindings.cell([], || false),
+            Orientation::Responsive => {
+                if let Some(group) = props.group {
+                    let width = group.inline_size.clone();
+                    self.bindings.cell([width.dependency()], move || {
+                        width.get_val() >= RESPONSIVE_ROW_WIDTH
+                    })
+                } else {
+                    let nearest = self.nearest_row.as_ref().unwrap().value();
+                    self.bindings
+                        .cell([nearest.dependency()], move || nearest.get_val().0)
+                }
+            }
+        };
         let output = self.context.horizontal.clone();
         self.bindings
             .watch(horizontal.as_state(), move |v| output.set_if_changed(v));
@@ -272,7 +310,7 @@ impl Field {
         });
         self.root
             .color(Color::TRANSPARENT)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
             .flex_direction(&direction)
             .align_items(&alignment)
             .gap(&gap(&self.bindings, theme, 8.0, 12.0))
@@ -303,7 +341,7 @@ impl Field {
     pub fn style_control<W: Widget + StyleExt>(&self, control: &mut W, kind: ControlKind) {
         let checkable = matches!(kind, ControlKind::Checkbox | ControlKind::Radio);
         let h = self.context.horizontal.clone();
-        control.width(&self.bindings.cell([h.dependency()], move || {
+        control.default_width(&self.bindings.cell([h.dependency()], move || {
             if !h.get_val() {
                 Dimension::percent(1.0)
             } else if checkable {

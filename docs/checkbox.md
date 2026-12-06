@@ -368,10 +368,11 @@ matches 300 states across all three validation modes with Nova and Vega in
 light and dark mode. Error-driven focus keeps the committed focus visibility.
 The comparison measures pointer and keyboard submissions, 216 solid samples
 with a maximum channel delta of 1, and 60 complete checkbox crops with a
-maximum edge delta of 42. The scenario uses a horizontal visual Field. The direct-child width rule of the
-vertical web Field remains open. See [automatic labels and descriptions](#automatic-checkbox-labels-and-descriptions) for label lookup. The recorded
-difference between React whole-form rerenders after reset and native local
-state updates also remains open.
+maximum edge delta of 42. The scenario uses a horizontal visual Field. The
+separate [Field child width comparison](#field-child-widths) covers vertical
+and responsive Field layouts. See [automatic labels and descriptions](#automatic-checkbox-labels-and-descriptions)
+for label lookup. The recorded difference between React whole-form rerenders
+after reset and native local state updates remains open.
 
 ```powershell
 cargo build --release --locked --features dx12 --example checkbox_standalone_field
@@ -414,7 +415,6 @@ effective names and descriptions. The comparison also covers local label
 activation, authored references, nested descriptions, removal and remount,
 and a disabled item. The 120 solid checkbox color samples match exactly.
 The 36 full checkbox crops retain a maximum channel delta of 42.
-The vertical visual Field's direct-child width rule remains open.
 
 ```powershell
 cargo build --release --locked --features dx12 --example checkbox_field_labels
@@ -451,4 +451,32 @@ The maximum channel delta across the 32 full checkbox crops is 42.
 cargo build --release --locked --features dx12 --example field_label_focus
 node reference/capture-field-label-focus.mjs artifacts/field-label-focus/final target/release/examples/field_label_focus.exe
 python tools/compare_field_label_focus.py artifacts/field-label-focus/final
+```
+
+## Field child widths
+
+A vertical Field gives each immediate source child a full-width declaration.
+A responsive Field uses that declaration below the nearest FieldGroup's 448 px
+content-box breakpoint. The row uses automatic widths. Horizontal Field uses
+its children's regular width declarations. Explicit widget widths take
+precedence and remain live across both responsive layouts.
+
+Component widths are native defaults. The layout tree applies the Field rule
+to the same child identities after source-tree resolution and restores their
+current defaults on reparenting. The checkpoint corrects the former reliance
+on per-control styling, which missed arbitrary immediate children and replaced
+the source responsive auto width with a fixed checkbox width. The checkbox's
+border and mounted indicator contribute its intrinsic width.
+
+The [Chromium and DX12 field comparison](screenshots/field-child-width/summary.json)
+matches 20 layouts and 200 component states across Nova and Vega in light and
+dark mode. The matrix crosses the 448 px content-box breakpoint in both
+directions, updates explicitly sized children, and exercises both intrinsic
+checkbox widths. The 560 paint samples differ by at most two channel levels.
+The 80 checkbox crops retain a maximum channel difference of 42 on edges.
+
+```powershell
+cargo build --release --locked --features dx12 --example field_child_width
+node reference/capture-field-child-width.mjs artifacts/field-responsive-width/final target/release/examples/field_child_width.exe
+python tools/compare_field_child_width.py artifacts/field-responsive-width/final
 ```

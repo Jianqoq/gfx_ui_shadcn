@@ -58,7 +58,7 @@ impl FieldLegend {
         self.root
             .color(Color::TRANSPARENT)
             .visible(!text.is_empty() || props.custom)
-            .width(gfx_ui::lib::taffy::Dimension::fit_content())
+            .default_width(gfx_ui::lib::taffy::Dimension::fit_content())
             .flex_direction(flex_row())
             .semantic_role(SemanticRole::Label)
             .accessible_name(text)
@@ -122,7 +122,7 @@ impl FieldTitle {
         self.bindings.clear();
         self.root
             .color(Color::TRANSPARENT)
-            .width(gfx_ui::lib::taffy::Dimension::fit_content())
+            .default_width(gfx_ui::lib::taffy::Dimension::fit_content())
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(8.0))
@@ -222,7 +222,7 @@ impl FieldDescription {
             .font_size(14.0)
             .line_height(21.0)
             .weight(TextWeight::NORMAL)
-            .width(pct(100.0))
+            .default_width(pct(100.0))
             .min_width(px(0.0));
         let t = theme.tokens.clone();
         self.text

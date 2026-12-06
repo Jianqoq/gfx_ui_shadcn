@@ -441,3 +441,96 @@ fn absolute_field_separator_keeps_the_official_one_pixel_rule() {
         }
     });
 }
+
+#[component(hierarchy:group { field { default_child explicit_child wrapper { nested } } other })]
+struct AutomaticWidths {
+    #[child]
+    group: FieldGroup,
+    #[child]
+    field: Field,
+    #[child]
+    default_child: Rect,
+    #[child]
+    explicit_child: Rect,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    nested: Rect,
+    #[child]
+    other: Rect,
+}
+
+#[test]
+fn field_width_projection_preserves_inline_children_and_restores_reparented_defaults() {
+    use gfx_ui_shadcn::gfx_ui::{
+        lib::taffy::Dimension, testing::settled_semantic_snapshot, var::StateCell,
+    };
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut scene = AutomaticWidths::build(ctx).unwrap();
+        let group_width = StateCell::new(Dimension::length(451.));
+        let measured = FieldGroupContext::default();
+        scene
+            .group
+            .configure(ctx, &theme, GroupKind::Default, false)
+            .unwrap();
+        scene.group.width(&group_width).pad_left(px(4.));
+        scene.field.configure(
+            &theme,
+            &FieldState::default(),
+            FieldProps {
+                orientation: Orientation::Responsive,
+                group: Some(&measured),
+                ..Default::default()
+            },
+        );
+        scene.default_child.default_width(px(16.)).height(px(20.));
+        scene
+            .explicit_child
+            .width(px(42.))
+            .default_width(px(16.))
+            .height(px(20.));
+        scene.wrapper.default_width(px(18.)).height(px(20.));
+        scene.nested.default_width(px(12.)).height(px(10.));
+        let (field, natural, explicit, wrapper, nested, other) = (
+            scene.field.id(),
+            scene.default_child.id(),
+            scene.explicit_child.id(),
+            scene.wrapper.id(),
+            scene.nested.id(),
+            scene.other.id(),
+        );
+        let current_width = |ctx: &gfx_ui_shadcn::gfx_ui::build::BuildContext, id| {
+            ctx.tree.taffy_style(id).unwrap().size.width
+        };
+
+        for (outer_width, row, child_rule) in [
+            (451., false, Dimension::percent(1.)),
+            (452., true, Dimension::auto()),
+            (450., false, Dimension::percent(1.)),
+        ] {
+            group_width.set(Dimension::length(outer_width));
+            // Headless layout does not dispatch native layout-watch callbacks. The
+            // DX12 fixture exercises automatic group discovery and measurement.
+            measured.inline_size.set(outer_width - 4.);
+            settled_semantic_snapshot(scene.as_mut(), ctx, (560., 300.)).unwrap();
+            assert_eq!(scene.field.context().horizontal.get_val(), row);
+            assert_eq!(current_width(ctx, natural), child_rule);
+            assert_eq!(current_width(ctx, explicit), Dimension::length(42.));
+            assert_eq!(current_width(ctx, wrapper), child_rule);
+            assert_eq!(current_width(ctx, nested), Dimension::length(12.));
+            assert_eq!(
+                ctx.tree.taffy_style(natural).unwrap().size.height,
+                Dimension::length(20.),
+            );
+        }
+
+        // Reparenting cannot retain the previous Field owner's preferred width.
+        ctx.tree.set_children(other, &[natural]).unwrap();
+        ctx.tree.set_children(field, &[explicit, wrapper]).unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (560., 300.)).unwrap();
+        assert_eq!(current_width(ctx, natural), Dimension::length(16.));
+        assert_eq!(current_width(ctx, explicit), Dimension::length(42.));
+    });
+}
