@@ -1,9 +1,12 @@
 //! Confirm real focus trapping, forced policies, non-closing Action and explicit Cancel.
+#[path = "../support/popup_trigger.rs"]
+mod popup_trigger;
 use gfx_ui_shadcn::gfx_ui::{
     automation::AutomationScenario,
     input::{Key, MouseButton, NamedKey},
     semantics::SemanticRole,
 };
+use popup_trigger::assert_trigger;
 use std::time::Duration;
 pub fn build(width: u32, prefix: String, kind: &'static str) -> AutomationScenario {
     AutomationScenario::new("native-alert-dialog").step(
@@ -12,6 +15,7 @@ pub fn build(width: u32, prefix: String, kind: &'static str) -> AutomationScenar
             let prefix = prefix.clone();
             async move {
                 ui.wait_for_id("trigger").visible().await?;
+                assert_trigger(&ui.semantics_snapshot().await?, "trigger", None);
                 ui.find_by_id("trigger").await?.click().await?;
                 if kind == "controlled" {
                     ui.wait_for_id("events")
@@ -24,7 +28,9 @@ pub fn build(width: u32, prefix: String, kind: &'static str) -> AutomationScenar
                             .iter()
                             .any(|n| n.role == SemanticRole::AlertDialog)
                     );
-                    record_case(&prefix, kind, &ui.semantics_snapshot().await?)?;
+                    let snapshot = ui.semantics_snapshot().await?;
+                    assert_trigger(&snapshot, "trigger", None);
+                    record_case(&prefix, kind, &snapshot)?;
                     return Ok(());
                 }
                 ui.wait_for_id("phase").value("open").await?;
@@ -39,6 +45,7 @@ pub fn build(width: u32, prefix: String, kind: &'static str) -> AutomationScenar
                 let snapshot = ui.semantics_snapshot().await?;
                 let content = snapshot.unique_node_by_automation_id("content").unwrap();
                 assert_eq!(content.role, SemanticRole::AlertDialog);
+                assert!(snapshot.unique_node_by_automation_id("trigger").is_none());
                 assert_eq!(
                     snapshot
                         .nodes
@@ -109,7 +116,9 @@ pub fn build(width: u32, prefix: String, kind: &'static str) -> AutomationScenar
                         "true:trigger-press;false:escape-key;true:trigger-press;false:close-press;",
                     )
                     .await?;
-                record_case(&prefix, kind, &ui.semantics_snapshot().await?)?;
+                let closed = ui.semantics_snapshot().await?;
+                assert_trigger(&closed, "trigger", None);
+                record_case(&prefix, kind, &closed)?;
                 Ok(())
             }
         },

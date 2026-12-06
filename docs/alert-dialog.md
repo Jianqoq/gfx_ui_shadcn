@@ -88,6 +88,10 @@ Set SHADCN_CAPTURE=1; optional SHADCN_STYLE=nova/vega, SHADCN_MODE=light/dark,
 SHADCN_SIZE=default/sm, SHADCN_MEDIA=1 and SHADCN_NARROW=1 select the matrix.
 SHADCN_KIND=controlled/veto/false-policy selects the extra interaction cases.
 
+Trigger popup kind, expanded state and the mounted popup relationship share the native
+Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
+records the Chromium and DX12 checks for this component.
+
 ## Remaining parity
 
 Richer inline content, links, render and standard attributes, broader nested focus and payload

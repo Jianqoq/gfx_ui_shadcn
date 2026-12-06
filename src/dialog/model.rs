@@ -595,6 +595,20 @@ impl<P: Clone + 'static> Model<P> {
             }
         });
     }
+    pub(super) fn trigger_popup_target(&self, trigger: ElementId) -> Option<ElementId> {
+        if !self.effective_open() {
+            return None;
+        }
+        let popup = self.0.lifecycle.popup.get()?;
+        let active = self.0.state.borrow().trigger.get_val();
+        let registered = self.0.triggers.borrow();
+        // The source gives the sole trigger a controls target for an unowned open.
+        // Several registered triggers require an explicit active owner.
+        (registered.contains_key(&trigger)
+            && (active == Some(trigger) || (active.is_none() && registered.len() == 1)))
+            .then_some(popup)
+    }
+
     pub fn register_trigger(
         &self,
         ctx: &BuildContext,

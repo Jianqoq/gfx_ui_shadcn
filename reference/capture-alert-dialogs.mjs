@@ -1,3 +1,4 @@
+import { assertTrigger } from "./popup-trigger.mjs";
 import assert from "node:assert/strict";import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,out=path.join(root,"../artifacts"),server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
@@ -68,7 +69,9 @@ try {
  const page=await browser.newPage({viewport:{width:960,height:720},deviceScaleFactor:1}),errors=[],scenes=[];page.on("pageerror",e=>errors.push(e.message));await fs.mkdir(out,{recursive:true});
  for(const style of ["nova","vega"])for(const mode of ["light","dark"])for(const size of ["default","sm"])for(const media of [false,true]) {
   await page.setViewportSize({width:960,height:720});await page.goto(`http://127.0.0.1:4185/?scene=alert-dialogs&style=${style}&mode=${mode}&size=${size}&media=${media?1:0}`);await settle(page);
+  await assertTrigger(page, "trigger");
   await page.getByTestId("trigger").click();await page.getByRole("alertdialog").waitFor();await settle(page);
+  await assertTrigger(page, "trigger", "content");
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"cancel");assert.equal(await page.evaluate(()=>document.body.style.overflow),"hidden");
   const nodes=await metrics(page),prefix=`browser-alert-dialogs-${style}-${mode}-${size}-${media?"media":"plain"}`;
   assert.equal(nodes.find(n=>n.id==="content").duration,"0.1s");
@@ -79,6 +82,7 @@ try {
   await page.mouse.move(470,700);await page.screenshot({path:path.join(out,prefix+"-narrow.png"),animations:"disabled"});
   await page.keyboard.press("Escape");await page.getByTestId("content").waitFor({state:"hidden"});assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"trigger");
   await page.getByTestId("trigger").click();await settle(page);await page.getByTestId("cancel").click();await page.getByTestId("content").waitFor({state:"hidden"});
+  await assertTrigger(page, "trigger");
   const state=await page.evaluate(()=>window.alertState);assert.deepEqual(state.events.map(e=>e.reason),["trigger-press","escape-key","trigger-press","close-press"]);
   scenes.push({style,mode,size,media,nodes,narrow,state});
  }

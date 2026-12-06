@@ -156,8 +156,8 @@ body reconstruction or repeated initial-focus callbacks implement this behavior.
 
 Remaining work includes advanced mode/focus-policy replacement, focused-target
 removal, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
-complete nativeButton/render/empty-content and inherited rich-content behavior, dialog-specific
-haspopup/controls accessibility relationships, touch interaction policy and broader raster review.
+complete nativeButton/render/empty-content and inherited rich-content behavior, touch interaction
+policy and broader raster review.
 All remain within the original full-registry objective; the current scenes do not mark Dialog
 or the full port verified.
 
@@ -177,6 +177,26 @@ invocation alone kept a retained root's context and unopened application factory
 window was destroyed. `tests/popup_lifetimes.rs` first failed on both behaviors and covers the root
 cause fix for Dialog and its anchored adapters. This is shared lifetime cleanup, not a Select-only
 workaround or an extra renderer/window cache.
+
+## Trigger accessibility
+
+Dialog, Alert Dialog, Sheet, and Popover use the same trigger relationship. The previous trigger
+already published popup kind and expanded state, but left its controls relation empty. The
+native relation now reads the live popup identity and active trigger from the window-local
+controller. The only registered trigger can control an open popup without an active owner,
+independently of its expanded state. With multiple registered triggers, the active owner gets
+the relation. Closing clears it even while the exit animation retains the popup. A reopened
+popup publishes its new element identity, and a retired controller releases its target.
+
+The shared Chromium assertions in `reference/popup-trigger.mjs` check the raw relation and
+resolve the declared target to the actual popup. The native DX12 scenes check the published
+relationship in nonmodal Dialog and Popover, including switching to a second trigger while
+keeping the same popup. A Popover with no Close part keeps its trigger in the native focus
+domain even when its modal setting consumes outside clicks. Modal Dialog, Alert Dialog, and
+Sheet keep their outer trigger outside
+the active native accessibility tree while open and expose it again after close. The retained
+native regression covers two triggers, an unowned open, and the sole-trigger fallback after
+forced unmount and remount.
 
 ## Default native action scope — 2026-11-04
 

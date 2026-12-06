@@ -1,3 +1,4 @@
+import { assertTrigger } from "./popup-trigger.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -23,6 +24,7 @@ export async function captureDialogs(page,artifacts) {
     await page.setViewportSize({width,height:720});
     await page.goto(`http://127.0.0.1:4185/?scene=dialogs&style=${style}&mode=${mode}&kind=${kind}`,{waitUntil:"networkidle"});
     await page.evaluate(()=>document.fonts.ready);
+    await assertTrigger(page, "trigger");
     await page.getByTestId("trigger").focus();await page.keyboard.press("Enter");
   }
   for(const style of ["nova","vega"])for(const mode of ["light","dark"]){
@@ -32,6 +34,8 @@ export async function captureDialogs(page,artifacts) {
     // this acceptance scene silently drop the source's enter/exit lifecycle.
     assert.equal(await content.evaluate(n=>getComputedStyle(n).animationName),"enter");
     await settle(page);assert.equal((await focus(page)).id,"name");
+    await assertTrigger(page, "trigger", "content");
+    await assertTrigger(page, "nested-trigger");
     const nodes=await read(page);
     const popup=nodes.find(n=>n.id==="content");
     assert.equal(popup.width,style==="nova"?384:448);
@@ -45,9 +49,13 @@ export async function captureDialogs(page,artifacts) {
     assert.equal(tabs[4].id,"name");
     await page.getByTestId("nested-trigger").click();await page.getByTestId("nested-content").waitFor({state:"visible"});
     await settle(page);assert.equal((await focus(page)).id,"nested-close");
+    await assertTrigger(page, "nested-trigger", "nested-content");
     await page.keyboard.press("Escape");await page.getByTestId("nested-content").waitFor({state:"hidden"});
     assert.equal((await focus(page)).id,"nested-trigger");assert.equal((await state(page)).open,true);
+    await assertTrigger(page, "nested-trigger");
+    await assertTrigger(page, "trigger", "content");
     await page.keyboard.press("Escape");await content.waitFor({state:"hidden"});
+    await assertTrigger(page, "trigger");
     assert.equal((await focus(page)).id,"trigger");
     assert.equal((await state(page)).events.at(-1).reason,"escape-key");
     await page.getByTestId("trigger").click();await content.waitFor({state:"visible"});await settle(page);

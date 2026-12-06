@@ -1,3 +1,4 @@
+import { assertTrigger } from "./popup-trigger.mjs";
 import assert from "node:assert/strict";import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,out=path.join(root,"../artifacts"),server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
@@ -8,20 +9,33 @@ try {
  const page=await browser.newPage({viewport:{width:960,height:720},deviceScaleFactor:1}),errors=[],scenes=[];page.on("pageerror",e=>errors.push(e.message));await fs.mkdir(out,{recursive:true});
  for(const style of ["nova","vega"])for(const mode of ["light","dark"]) {
   await page.setViewportSize({width:960,height:720});await page.goto(`http://127.0.0.1:4185/?scene=popovers&style=${style}&mode=${mode}`);await settle(page);
+  await assertTrigger(page, "trigger");
+  await assertTrigger(page, "second");
   await page.getByTestId("trigger").click();await page.getByRole("dialog").waitFor();await settle(page);
+  await assertTrigger(page, "trigger", "content");
+  await assertTrigger(page, "second");
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"action");
   const nodes=await metrics(page),prefix=`browser-popovers-${style}-${mode}`;
   await page.mouse.move(950,700);await page.screenshot({path:path.join(out,prefix+".png"),animations:"disabled"});
   await page.getByTestId("outside").click();await settle(page);assert.equal(await page.getByTestId("content").count(),0);assert.equal((await page.evaluate(()=>window.popoverState)).actions,1);
   await page.getByTestId("trigger").click();await settle(page);const marker=await page.getByTestId("content").evaluate(n=>{n.dataset.identity="retained";return n.dataset.identity});
   await page.getByTestId("second").click();await settle(page);assert.equal(await page.getByTestId("content").getAttribute("data-identity"),marker);
+  await assertTrigger(page, "trigger");
+  await assertTrigger(page, "second", "content");
   const switched=await metrics(page);await page.keyboard.press("Escape");await settle(page);assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"second");
+  await assertTrigger(page, "trigger");
+  await assertTrigger(page, "second");
   scenes.push({style,mode,nodes,switched,state:await page.evaluate(()=>window.popoverState)});
  }
  for(const kind of ["controlled","veto","modal"]) {
   await page.goto(`http://127.0.0.1:4185/?scene=popovers&kind=${kind}`);await settle(page);await page.getByTestId("trigger").click();await settle(page);
-  if(kind==="controlled")assert.equal(await page.getByTestId("content").count(),0);
-  else {await page.mouse.click(550,96);await settle(page);assert.equal((await page.evaluate(()=>window.popoverState)).actions,kind==="veto"?1:0);
+  if(kind==="controlled") {
+   assert.equal(await page.getByTestId("content").count(),0);
+   await assertTrigger(page, "trigger");
+  } else {
+   await assertTrigger(page, "trigger", "content");
+   await assertTrigger(page, "second");
+   await page.mouse.click(550,96);await settle(page);assert.equal((await page.evaluate(()=>window.popoverState)).actions,kind==="veto"?1:0);
    if(kind==="modal") {await page.getByTestId("trigger").click();await settle(page);await page.getByTestId("trigger").click();await settle(page);assert.equal(await page.getByTestId("content").count(),0);}
   }
   scenes.push({kind,state:await page.evaluate(()=>window.popoverState),nodes:await metrics(page)});

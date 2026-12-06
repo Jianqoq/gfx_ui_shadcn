@@ -1,8 +1,11 @@
 //! Exercise real native focus, dismissal and subtree lifetime, waiting on source completions.
+#[path = "../support/popup_trigger.rs"]
+mod popup_trigger;
 use gfx_ui_shadcn::gfx_ui::{
     automation::AutomationScenario,
     input::{Key, ModifiersState, NamedKey},
 };
+use popup_trigger::assert_trigger;
 use std::time::Duration;
 pub fn build(
     width: u32,
@@ -13,6 +16,7 @@ pub fn build(
 ) -> AutomationScenario {
     AutomationScenario::new("native-sheet").step("edge geometry and real focus/lifetime",move|ui|async move{
         ui.wait_for_id("trigger").visible().await?;
+        assert_trigger(&ui.semantics_snapshot().await?, "trigger", None);
         ui.find_by_id("trigger").await?.click().await?;
         ui.wait_for_id("name").focused(true).await?;
         // Waiting for the actual 200ms lifecycle avoids both a blinking-caret idle wait and
@@ -21,6 +25,7 @@ pub fn build(
         ui.move_mouse((width as f32-10.0,710.0)).await?;
         ui.render_frame().await?;
         let snapshot=ui.semantics_snapshot().await?;
+        assert!(snapshot.unique_node_by_automation_id("trigger").is_none());
         let first=snapshot.unique_node_by_automation_id("name").unwrap().id;
         let prefix=format!("artifacts/native-sheets-{style}-{mode}-{side}{suffix}");
         let mut metrics=super::capture::metrics(&snapshot);
@@ -48,6 +53,7 @@ pub fn build(
         ui.wait_until_idle(Duration::from_secs(2)).await?;
         ui.wait_for_id("trigger").focused(true).await?;
         ui.wait_for_id("events").value("true:trigger-press;false:escape-key;true:trigger-press;false:close-press;").await?;
+        assert_trigger(&ui.semantics_snapshot().await?, "trigger", None);
         Ok(())
     })
 }

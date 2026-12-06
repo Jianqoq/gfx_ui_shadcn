@@ -10,7 +10,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     macros::component,
-    semantics::SemanticPopup,
+    semantics::{SemanticPopup, SemanticTargets},
     var::StateCell,
 };
 
@@ -97,6 +97,15 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
         )?;
         // Base Dialog and Popover triggers declare their popup on the caller-owned root.
         self.semantic_has_popup(SemanticPopup::Dialog);
+        let popup = context.clone();
+        self.semantic_controls(SemanticTargets::computed(move || {
+            popup
+                .model()
+                .ok()
+                .and_then(|model| model.trigger_popup_target(id))
+                .into_iter()
+                .collect()
+        }));
         self.bindings.clear();
         model.register_trigger(ctx, id, payload, disabled, &self.bindings, expanded);
         Ok(())

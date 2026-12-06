@@ -1,4 +1,6 @@
 //! Real native interaction scenarios, separate from the scene's authored form and layout.
+#[path = "../support/popup_trigger.rs"]
+mod popup_trigger;
 use gfx_ui_shadcn::{
     dialog::DialogModal,
     gfx_ui::{
@@ -6,6 +8,7 @@ use gfx_ui_shadcn::{
         input::{Key, ModifiersState, MouseButton, NamedKey},
     },
 };
+use popup_trigger::assert_trigger;
 use std::time::Duration;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Case {
@@ -124,6 +127,7 @@ async fn run(
     case: Case,
 ) -> anyhow::Result<()> {
     ui.wait_for_id("trigger").visible().await?;
+    assert_trigger(&ui.semantics_snapshot().await?, "trigger", None);
     ui.find_by_id("trigger").await?.focus().await?;
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     if matches!(case, Case::Controlled | Case::Reentrant) {
@@ -133,6 +137,7 @@ async fn run(
         ui.wait_until_idle(Duration::from_secs(2)).await?;
         let snapshot = ui.semantics_snapshot().await?;
         assert!(snapshot.unique_node_by_automation_id("content").is_none());
+        assert_trigger(&snapshot, "trigger", None);
         ui.wait_for_id("trigger").focused(true).await?;
         return record(ui, case).await;
     }
@@ -147,6 +152,12 @@ async fn run(
     }
     let mut expected = "open:trigger-press;complete:true;".to_owned();
     ui.wait_for_id("inside-log").value(expected.clone()).await?;
+    let opened = ui.semantics_snapshot().await?;
+    if case.modal() == DialogModal::NonModal {
+        assert_trigger(&opened, "trigger", Some("content"));
+    } else {
+        assert!(opened.unique_node_by_automation_id("trigger").is_none());
+    }
     if !matches!(case, Case::Modal | Case::Held) {
         return matrix(ui, case, expected).await;
     }
@@ -232,12 +243,9 @@ async fn run(
     ui.wait_for_id("outside-log")
         .value(expected.clone())
         .await?;
-    assert!(
-        ui.semantics_snapshot()
-            .await?
-            .unique_node_by_automation_id("name")
-            .is_none()
-    );
+    let closed = ui.semantics_snapshot().await?;
+    assert!(closed.unique_node_by_automation_id("name").is_none());
+    assert_trigger(&closed, "trigger", None);
     ui.find_by_id("trigger").await?.click().await?;
     ui.wait_for_id("name").focused(true).await?;
     expected.push_str("open:trigger-press;complete:true;");
@@ -384,6 +392,7 @@ async fn matrix(ui: &UiAutomation, case: Case, mut expected: String) -> anyhow::
     ui.wait_for_id("outside-log").value(expected).await?;
     let snapshot = ui.semantics_snapshot().await?;
     assert!(snapshot.unique_node_by_automation_id("content").is_none());
+    assert_trigger(&snapshot, "trigger", None);
     if case == Case::NoFinal {
         assert!(snapshot.nodes.iter().all(|n| !n.focused));
     } else {

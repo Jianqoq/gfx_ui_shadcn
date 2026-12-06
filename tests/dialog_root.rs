@@ -4,13 +4,18 @@ use gfx_ui_shadcn::{
     dialog::*,
     gfx_ui::{
         build::Widget,
-        elements::Text,
+        elements::{Rect, Text},
         macros::component,
+        motion::MotionPolicy,
+        semantics::SemanticPopup,
         testing::{layout_node_count, semantic_snapshot, with_build_context},
     },
     theme::Theme,
 };
 use std::{cell::Cell, rc::Rc};
+
+#[path = "support/frames.rs"]
+mod frames;
 
 #[test]
 fn each_committed_open_constructs_fresh_content_and_closed_owners_do_not_keep_it() {
@@ -236,6 +241,7 @@ fn forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true() 
     with_build_context(|ctx| {
         let mut host = TriggerHost::build(ctx).unwrap();
         let state = DialogState::new(false);
+        state.modal.set(DialogModal::NonModal);
         let theme = Theme::default();
         host.dialog
             .configure::<Text, _>(
@@ -244,8 +250,12 @@ fn forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true() 
                 &state,
                 DialogProps::default(),
                 DialogEvents::default(),
-                |body, _, _| {
+                |body, _, dialog| {
                     body.text("Content".to_owned());
+                    dialog
+                        .popup_semantics()
+                        .unwrap()
+                        .set_automation_id("popup".to_owned());
                     Ok(())
                 },
             )
@@ -281,15 +291,13 @@ fn forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true() 
             None,
             "actual unmount retires the managed active trigger"
         );
-        assert_eq!(
-            snapshot
-                .nodes
-                .iter()
-                .find(|n| n.name.as_deref() == Some("Open"))
-                .unwrap()
-                .expanded,
-            Some(false)
-        );
+        let trigger = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Open"))
+            .unwrap();
+        assert_eq!(trigger.expanded, Some(false));
+        assert!(trigger.controls.is_empty());
         for _ in 0..2 {
             semantic_snapshot(host.as_mut(), ctx, (960.0, 720.0)).unwrap();
         }
@@ -298,6 +306,131 @@ fn forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true() 
             "an unchanged open=true source must remount fresh content"
         );
         assert_ne!(context.popup_id(), Some(first_popup));
+        let remounted = frames::idle(host.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let popup = remounted.unique_node_by_automation_id("popup").unwrap();
+        let trigger = remounted
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Open"))
+            .unwrap();
+        assert_eq!(trigger.controls, [popup.id]);
+        assert_eq!(trigger.expanded, Some(false));
         assert_eq!(state.trigger.get_val(), None);
+    });
+}
+
+#[component(hierarchy:root { primary secondary dialog })]
+struct TriggerRelations {
+    #[child]
+    root: Rect,
+    #[child]
+    primary: DialogTrigger<Button>,
+    #[child]
+    secondary: DialogTrigger<Button>,
+    #[child]
+    dialog: Dialog,
+}
+
+#[test]
+fn only_the_active_open_dialog_trigger_controls_the_current_popup() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let state = DialogState::default();
+        state.modal.set(DialogModal::NonModal);
+        let mut root: Box<TriggerRelations> = TriggerRelations::build(ctx).unwrap();
+        root.dialog
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                DialogProps::default(),
+                DialogEvents::default(),
+                |body, _, dialog| {
+                    body.text("Confirmation".to_owned());
+                    dialog
+                        .popup_semantics()
+                        .unwrap()
+                        .set_automation_id("popup".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let dialog = root.dialog.context();
+        for (trigger, name) in [
+            (&mut root.primary, "primary"),
+            (&mut root.secondary, "secondary"),
+        ] {
+            trigger
+                .configure(
+                    ctx,
+                    &theme,
+                    &dialog,
+                    ButtonProps {
+                        label: name,
+                        ..Default::default()
+                    },
+                    None,
+                    DialogActionEvents::default(),
+                )
+                .unwrap();
+            trigger.automation_id(name);
+        }
+        let trigger_ids = [root.primary.id(), root.secondary.id()];
+        let closed = frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        for name in ["primary", "secondary"] {
+            let trigger = closed.unique_node_by_automation_id(name).unwrap();
+            assert_eq!(trigger.has_popup, Some(SemanticPopup::Dialog));
+            assert!(trigger.controls.is_empty());
+        }
+        assert!(dialog.open(Some(trigger_ids[0])).unwrap());
+        let mut first_popup = None;
+        for (index, owner) in trigger_ids.into_iter().enumerate() {
+            state.trigger.set(Some(owner));
+            let opened = frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+            let popup = opened.unique_node_by_automation_id("popup").unwrap().id;
+            assert_eq!(*first_popup.get_or_insert(popup), popup);
+            for (candidate, name) in ["primary", "secondary"].into_iter().enumerate() {
+                let trigger = opened.unique_node_by_automation_id(name).unwrap();
+                if index == candidate {
+                    assert_eq!(trigger.controls.as_slice(), &[popup]);
+                } else {
+                    assert!(trigger.controls.is_empty());
+                }
+            }
+        }
+        state.trigger.set(None);
+        let unowned = frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert_eq!(
+            unowned.unique_node_by_automation_id("popup").map(|n| n.id),
+            first_popup
+        );
+        for name in ["primary", "secondary"] {
+            let trigger = unowned.unique_node_by_automation_id(name).unwrap();
+            assert_eq!(trigger.expanded, Some(false));
+            assert!(trigger.controls.is_empty());
+        }
+        assert!(dialog.close().unwrap());
+        let closed = frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        for name in ["primary", "secondary"] {
+            assert!(
+                closed
+                    .unique_node_by_automation_id(name)
+                    .unwrap()
+                    .controls
+                    .is_empty()
+            );
+        }
+        assert!(dialog.open(Some(trigger_ids[1])).unwrap());
+        let reopened = frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let replacement = reopened.unique_node_by_automation_id("popup").unwrap().id;
+        assert_ne!(Some(replacement), first_popup);
+        assert_eq!(
+            reopened
+                .unique_node_by_automation_id("secondary")
+                .unwrap()
+                .controls,
+            [replacement]
+        );
     });
 }

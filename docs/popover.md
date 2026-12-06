@@ -118,6 +118,10 @@ SHADCN_HOVER_DELAY and SHADCN_HOVER_CLOSE_DELAY, then python tools/compare_popov
 The build links only pinned private Git gfx_ui/macros revisions. This checkpoint passed all 316
 release tests, formatting, strict all-target release Clippy and the 28 real DX12 window scenarios.
 
+Trigger popup kind, expanded state and the mounted popup relationship share the native
+Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
+records the Chromium and DX12 checks for this component.
+
 ## Remaining completion gates
 
 The entry remains in_progress. Clipping-ancestor hide beyond the viewport and late/unavailable anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating

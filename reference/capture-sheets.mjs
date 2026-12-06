@@ -1,3 +1,4 @@
+import { assertTrigger } from "./popup-trigger.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
@@ -10,7 +11,9 @@ try {
  await fs.mkdir(out,{recursive:true});
  for(const style of ["nova","vega"])for(const mode of ["light","dark"])for(const side of ["top","right","bottom","left"]) {
   await page.setViewportSize({width:960,height:720});await page.goto(`http://127.0.0.1:4185/?scene=sheets&style=${style}&mode=${mode}&side=${side}`);await settle(page);
+  await assertTrigger(page, "trigger");
   await page.getByTestId("trigger").click();await page.getByTestId("content").waitFor({state:"visible"});await settle(page);
+  await assertTrigger(page, "trigger", "content");
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"name");
   const nodes=await read(page);const popup=nodes.find(n=>n.id==="content");assert.equal(popup.background,mode==="light"?"255,255,255":"23,23,23");assert.equal(popup.duration,"0.2s");assert.equal(popup.easing,"cubic-bezier(0.4, 0, 0.2, 1)");
   assert.equal(popup.box.width,side==="left"||side==="right"?384:960);
@@ -21,6 +24,7 @@ try {
   assert.equal(tabs.at(-1),"name");
   await page.keyboard.press("Escape");await page.getByTestId("content").waitFor({state:"hidden"});assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"trigger");
   await page.getByTestId("trigger").click();await settle(page);assert.equal(await page.getByTestId("name").inputValue(),"Ada Lovelace");await page.getByTestId("cancel").click();await page.getByTestId("content").waitFor({state:"hidden"});
+  await assertTrigger(page, "trigger");
   const events=await page.evaluate(()=>window.sheetEvents);assert.deepEqual(events.map(e=>e.reason),["trigger-press","escape-key","trigger-press","close-press"]);
   scenes.push({style,mode,side,nodes,narrow,tabs,events});
  }

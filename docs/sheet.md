@@ -101,6 +101,10 @@ colored layer order, transparent interiors and disjoint opacity extents, includi
 captures at 1x/1.25x/2x DPI. A failed-first Core regression also fixes clear_shadow not requesting a
 frame; clearing/replacing/removing a source now retires all scalar/list observers correctly.
 
+Trigger popup kind, expanded state and the mounted popup relationship share the native
+Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
+records the Chromium and DX12 checks for this component.
+
 ## Remaining parity
 
 Both official shadow layers now paint through Core's generic retained shadow stack. Broad
