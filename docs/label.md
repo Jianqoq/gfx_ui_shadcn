@@ -107,8 +107,8 @@ capture has identical measured rows and source hashes to the committed fixture.
 The later [authored caption](#authored-caption-text) and [declared target](#declared-control-targets)
 checks cover platform naming and click/focus in additional real windows.
 The [inline row regressions](#inline-layout) cover a populated Label in actual
-windows and the live narrow RTL layout. Broader physical portal associations
-and mixed-script raster review remain open.
+windows and the live narrow RTL layout. [Mixed-script captures](#mixed-script-ink)
+also compare the actual glyph order and ink for both directions.
 
 Reproduce with:
 
@@ -364,8 +364,52 @@ It also omits the already-declared convenience caption from passive text
 inference. The Label's declared name is preserved and participates exactly
 once before the caller's content.
 
-Broader Portal association, mixed-script raster and application-authored
-composition remain open. Label, Input, Textarea and Field remain in progress.
+## Label clicks across physical Portals
+
+Implicit association follows the physical source subtree. Explicit targets can
+cross a Portal to a mounted control in the same window document. On a shared
+layout-preparation pass, the registry resolves both accessible naming and
+caption activation against the currently committed target. Registered roots
+that opt out of native labelability stay out of automatic association;
+an authored native widget can still use an explicit target or a manual
+LabelLink. Missing explicit targets never fall back to another wrapped control.
+
+The old click handler asked for visible-only activation and used the raw
+requested ID before checking membership. As a result, a mounted but CSS-hidden
+button ignored the caption, whereas a nonnative root could receive an HTML
+label's click even with no matching naming relationship. The native handler
+now uses the renderer's associated-control activation policy. That preserves
+visibility-independent source association and checks attachment, disabled
+ancestry and modal availability before dispatch. Unclassified caller widgets
+retain ordinary visibility-gated activation, verified in the same window.
+
+The [native Portal window](../examples/label_portal.rs) and
+[Chromium capture](../reference/capture-label-portal.mjs) cover 36 cases across
+four themes. The same caption click follows implicit and explicit targets,
+including a hidden control and a newly mounted replacement. The disabled,
+detached and nonnative cases deliver no extra activation. Direct clicking
+the portaled button never activates the local implicit target. The scene
+updates its explicit reference after the replacement factory commits.
+[Portal comparison](screenshots/label-portal-comparison.json).
+
+## Mixed-script ink
+
+The [prepared text regression](../tests/label_bidi.rs) compares visual
+grapheme order and horizontal cluster edges in 32 captions against Chromium.
+It includes Arabic and Hebrew mixed with Latin words and digits, Chinese
+with a Latin ticker, and numbers with punctuation. Both LTR and RTL use the
+same Label row and source theme. The unmodified browser default thresholds
+are 0.25 logical px for the measured cluster edges.
+
+The [native window](../examples/label_bidi.rs) and
+[browser scene](../reference/label-bidi.tsx) compare 32 actual caption
+rectangles and their painted ink. The maximum box difference is 0.171875
+logical px and the maximum individual ink-edge difference is one pixel.
+[Mixed-script comparison](screenshots/label-bidi-comparison.json).
+
+Additional source-labelable controls such as NativeSelect and native
+button wrappers still need automatic registration and live composition
+coverage. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:
 

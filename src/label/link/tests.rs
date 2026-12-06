@@ -18,11 +18,12 @@ use gfx_ui::{
 #[test]
 fn removing_an_explicit_target_disconnects_a_plain_label() {
     with_build_context(|ctx| {
-        let target = Rect::build(ctx).unwrap();
-        let mut label = Label::build(ctx).unwrap();
+        let mut scene = Scene::build(ctx).unwrap();
+        scene.configure(ctx);
         let theme = Theme::default();
-        for (text, target) in [("Connected", Some(target.id())), ("Plain", None)] {
-            label
+        for (text, target) in [("Connected", Some(scene.first.id())), ("Plain", None)] {
+            scene
+                .label
                 .configure(
                     ctx,
                     &theme,
@@ -33,8 +34,59 @@ fn removing_an_explicit_target_disconnects_a_plain_label() {
                     },
                 )
                 .unwrap();
-            assert_eq!(label.link.model.target.get_val(), target);
+            assert_eq!(scene.target(ctx), target);
         }
+    });
+}
+
+#[test]
+fn absent_explicit_targets_do_not_fall_back_to_wrapped_controls() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        scene.configure(ctx);
+        let first = scene.first.id();
+        let present = StateCell::new(true);
+        let _presence = Presence::new(ctx, scene.first.as_ref(), &present).unwrap();
+        let props = LabelProps {
+            text: "Choices",
+            target: Some(first),
+            has_custom_content: true,
+            ..Default::default()
+        };
+        scene
+            .label
+            .configure(ctx, &Theme::default(), props)
+            .unwrap();
+        assert_eq!(scene.target(ctx), Some(first));
+        scene
+            .label
+            .configure(ctx, &Theme::default(), props)
+            .unwrap();
+        assert_eq!(scene.target(ctx), Some(first));
+        present.set(false);
+        assert_eq!(scene.target(ctx), None);
+        present.set(true);
+        assert_eq!(scene.target(ctx), Some(first));
+    });
+}
+
+#[test]
+fn an_unclassified_native_widget_remains_an_explicit_only_target() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        scene.configure(ctx);
+        let custom = scene.root.id();
+        let props = LabelProps {
+            text: "Choices",
+            target: Some(custom),
+            has_custom_content: true,
+            ..Default::default()
+        };
+        scene
+            .label
+            .configure(ctx, &Theme::default(), props)
+            .unwrap();
+        assert_eq!(scene.target(ctx), Some(custom));
     });
 }
 

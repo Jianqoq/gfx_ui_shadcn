@@ -2450,6 +2450,9 @@
       ],
       "native_module": "src/label.rs",
       "semantic_tests": [
+        "examples/label_portal.rs",
+        "tests/label_bidi.rs",
+        "examples/label_bidi.rs",
         "tests/labels.rs",
         "src/label/link.rs",
         "examples/labels.rs",
@@ -2469,6 +2472,18 @@
         "examples/text_style.rs"
       ],
       "visual_captures": [
+        "tests/fixtures/label-portal-browser.json",
+        "tests/fixtures/label-bidi-browser.json",
+        "docs/screenshots/label-portal-comparison.json",
+        "docs/screenshots/label-bidi-comparison.json",
+        "docs/screenshots/browser-label-portal-nova-light.png",
+        "docs/screenshots/native-label-portal-nova-light.png",
+        "docs/screenshots/browser-label-portal-vega-dark.png",
+        "docs/screenshots/native-label-portal-vega-dark.png",
+        "docs/screenshots/browser-label-bidi-nova-light.png",
+        "docs/screenshots/native-label-bidi-nova-light.png",
+        "docs/screenshots/browser-label-bidi-vega-dark.png",
+        "docs/screenshots/native-label-bidi-vega-dark.png",
         "docs/screenshots/native-labels.png",
         "docs/screenshots/native-labels-enabled.png",
         "docs/screenshots/native-labels-vega.png",

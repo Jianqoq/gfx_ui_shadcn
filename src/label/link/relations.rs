@@ -64,8 +64,15 @@ struct Connection {
 pub(super) enum ReferenceKind {
     #[default]
     Manual,
+    Nonlabelable,
     Native,
     Generated,
+}
+
+impl ReferenceKind {
+    fn is_labelable(self) -> bool {
+        matches!(self, Self::Native | Self::Generated)
+    }
 }
 
 #[derive(Default)]
@@ -167,12 +174,7 @@ impl Index {
                     ctx,
                     entry.id,
                     discover.then(|| self.native_revision.get()),
-                    |id| {
-                        discover
-                            && controls
-                                .get(&id)
-                                .is_some_and(|c| c.kind != ReferenceKind::Manual)
-                    },
+                    |id| discover && controls.get(&id).is_some_and(|c| c.kind.is_labelable()),
                 )?
             };
             if changed {
@@ -187,48 +189,72 @@ impl Index {
         }
 
         let mut controls = self.controls.borrow_mut();
-        for control in controls.values_mut() {
+        for (&id, control) in controls.iter_mut() {
             control.labels.retain(|connection| {
                 connection.observe_focus.is_some() && connection.label.strong_count() != 0
             });
-        }
-        for entry in entries {
-            entry
-                .position
-                .borrow_mut()
-                .prepare(ctx, entry.id, &self.source)?;
-            let target = if entry.native_implicit.get() {
-                entry
-                    .model
-                    .upgrade()
-                    .and_then(|model| model.target.get_val())
-            } else {
-                entry.native_target.get()
-            };
-            if let Some(control) = target
-                .and_then(|id| controls.get_mut(&id))
-                .filter(|control| control.kind != ReferenceKind::Manual)
-            {
-                let label = Rc::downgrade(&entry);
-                if !control
-                    .labels
-                    .iter()
-                    .any(|connection| connection.label.ptr_eq(&label))
-                {
-                    control.labels.push(Connection {
-                        label,
-                        observe_focus: None,
-                    });
-                }
-            }
-        }
-        let mut parents = HashSet::new();
-        for (&id, control) in controls.iter_mut() {
             control.root = if self.source.is_mounted(ctx, id) {
                 ctx.tree.node(id)?.ancestors().last().map(|node| node.id())
             } else {
                 None
             };
+        }
+        drop(controls);
+        for entry in entries {
+            let Some(model) = entry.model.upgrade() else {
+                continue;
+            };
+            entry
+                .position
+                .borrow_mut()
+                .prepare(ctx, entry.id, &self.source)?;
+            let label = Rc::downgrade(&entry);
+            let request = entry.native_target.get();
+            if let Some(requested) = request {
+                // Source Portals share the document/window for explicit associations. Use
+                // the same mounted, labelable control for activation and accessible naming.
+                let root = entry.position.borrow().root;
+                let controls = self.controls.borrow();
+                let target = root.is_some()
+                    && match controls.get(&requested) {
+                        Some(control) => {
+                            control.root == root
+                                && (control.kind != ReferenceKind::Nonlabelable
+                                    || control.labels.iter().any(|link| link.label.ptr_eq(&label)))
+                        }
+                        // A caller can explicitly point at a custom native widget without
+                        // giving it implicit HTML labelability. It still needs source presence.
+                        None => {
+                            self.source.is_mounted(ctx, requested)
+                                && ctx
+                                    .tree
+                                    .node(requested)?
+                                    .ancestors()
+                                    .last()
+                                    .map(|node| node.id())
+                                    == root
+                        }
+                    };
+                drop(controls);
+                model.resolve_native_target(target.then_some(requested));
+            }
+            if (entry.native_implicit.get() || request.is_some())
+                && let Some(id) = model.target.get_val()
+                && let Some(control) = self.controls.borrow_mut().get_mut(&id)
+                && !control
+                    .labels
+                    .iter()
+                    .any(|connection| connection.label.ptr_eq(&label))
+            {
+                control.labels.push(Connection {
+                    label,
+                    observe_focus: None,
+                });
+            }
+        }
+        let mut controls = self.controls.borrow_mut();
+        let mut parents = HashSet::new();
+        for (&id, control) in controls.iter_mut() {
             control.labels.sort_by(|a, b| {
                 // No callbacks run while sorting; the just-pruned weak entries are still live.
                 let a = a.label.upgrade().unwrap();
@@ -260,6 +286,13 @@ impl Index {
         self.prepared.set(Some(key));
         Ok(())
     }
+    pub(super) fn is_native_labelable(&self, id: ElementId) -> bool {
+        self.controls
+            .borrow()
+            .get(&id)
+            .is_some_and(|control| control.kind.is_labelable())
+    }
+
     fn labels(&self, id: ElementId) -> Vec<ElementId> {
         let controls = self.controls.borrow();
         let Some(control) = controls.get(&id).filter(|control| control.root.is_some()) else {
@@ -333,7 +366,7 @@ impl Index {
             .controls
             .borrow_mut()
             .remove(&id)
-            .is_some_and(|c| c.kind != ReferenceKind::Manual)
+            .is_some_and(|c| c.kind.is_labelable())
         {
             self.native_revision
                 .set(self.native_revision.get().wrapping_add(1));
@@ -375,9 +408,6 @@ pub(super) fn use_reference(
         .upgrade()
         .expect("window owns native label relationships");
     let id = owner.id();
-    if kind == ReferenceKind::Manual && !shared.controls.borrow().contains_key(&id) {
-        return Ok(());
-    }
     shared.register_control(ctx, id)?;
     let mut controls = shared.controls.borrow_mut();
     let control = controls.get_mut(&id).unwrap();
@@ -428,17 +458,18 @@ impl Relation {
         &self,
         target: Option<ElementId>,
         implicit: bool,
-    ) -> anyhow::Result<()> {
+    ) -> anyhow::Result<bool> {
         let index = self
             .index
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?;
         let changed_target = self.entry.native_target.replace(target) != target;
         let changed_discovery = self.entry.native_implicit.replace(implicit) != implicit;
-        if changed_target || changed_discovery {
+        let changed = changed_target || changed_discovery;
+        if changed {
             index.changed();
         }
-        Ok(())
+        Ok(changed)
     }
     pub(super) fn connect(
         &self,

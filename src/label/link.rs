@@ -73,7 +73,7 @@ impl LabelLink {
             if labelable {
                 ReferenceKind::Native
             } else {
-                ReferenceKind::Manual
+                ReferenceKind::Nonlabelable
             },
             None,
             authored_name,
@@ -126,12 +126,17 @@ impl LabelLink {
         target: Option<ElementId>,
         implicit_control: bool,
     ) -> gfx_ui::errors::Result<()> {
-        self.relations
+        let changed = self
+            .relations
             .borrow()
             .as_ref()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?
             .bind_native(target, target.is_none() && implicit_control)?;
-        self.rebind(target, implicit_control);
+        if target.is_none() {
+            self.rebind(None, implicit_control);
+        } else if changed {
+            self.model.defer_native_target();
+        }
         Ok(())
     }
 
@@ -141,13 +146,28 @@ impl LabelLink {
     pub(crate) fn install<W: Widget>(&self, ctx: &mut BuildContext, root: &mut W) {
         root.preserve_focus_on_pointer();
         let model = self.model.clone();
+        let index = self
+            .relations
+            .borrow()
+            .as_ref()
+            .map(|relation| relation.index.clone());
         root.on_clicked(ctx, MouseButton::Left, move |event| {
             if model.active.get_val() {
                 if let Some(target) = model.target.get_val() {
                     if !event.request_focus_with_visibility(target, false) {
                         event.request_clear_focus();
                     }
-                    event.request_activation(target);
+                    // HTML permits a caption click on an attached, hidden control. Native
+                    // custom targets retain their ordinary visibility-gated action.
+                    if index
+                        .as_ref()
+                        .and_then(std::rc::Weak::upgrade)
+                        .is_some_and(|index| index.is_native_labelable(target))
+                    {
+                        event.request_associated_activation(target);
+                    } else {
+                        event.request_activation(target);
+                    }
                 } else {
                     // Preserve focus only while bridging a deferred association. Plain labels blur.
                     event.request_clear_focus();

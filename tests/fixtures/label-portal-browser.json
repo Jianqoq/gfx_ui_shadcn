@@ -1,0 +1,311 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "reference/label-portal.tsx": "2f25d9afa813f194ac64f6aed10261938850c0c16c31ed50788d1f5722ead1b7"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "implicit",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        },
+        {
+          "phase": "direct",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "explicit",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "hidden",
+          "targets": [],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "detached",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "returned",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "targets": [
+            "Remote"
+          ],
+          "activated": []
+        },
+        {
+          "phase": "generic",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "implicit_again",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "implicit",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        },
+        {
+          "phase": "direct",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "explicit",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "hidden",
+          "targets": [],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "detached",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "returned",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "targets": [
+            "Remote"
+          ],
+          "activated": []
+        },
+        {
+          "phase": "generic",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "implicit_again",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "implicit",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        },
+        {
+          "phase": "direct",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "explicit",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "hidden",
+          "targets": [],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "detached",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "returned",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "targets": [
+            "Remote"
+          ],
+          "activated": []
+        },
+        {
+          "phase": "generic",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "implicit_again",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "implicit",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        },
+        {
+          "phase": "direct",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "explicit",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "hidden",
+          "targets": [],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "detached",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "returned",
+          "targets": [
+            "Remote"
+          ],
+          "activated": [
+            "Remote"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "targets": [
+            "Remote"
+          ],
+          "activated": []
+        },
+        {
+          "phase": "generic",
+          "targets": [],
+          "activated": []
+        },
+        {
+          "phase": "implicit_again",
+          "targets": [
+            "Local"
+          ],
+          "activated": [
+            "Local"
+          ]
+        }
+      ]
+    }
+  ]
+}

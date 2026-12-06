@@ -1,0 +1,2126 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/label-bidi.html": "5e56eacc833787e5c93255fcd361fda39642ff8f5abda294a42d56a14f3a2d58",
+    "reference/label-bidi.tsx": "35469887809b1b09d281b371e145b3246081ec73f2e0d44b62fa2ac8410206d2",
+    "reference/capture-label-bidi.mjs": "cc79e7171b29a898a00ab4808b1cdbe4bd6114bf9a629b0f52a1f54ccc181ca4"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "ltr-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "ltr",
+          "box": [
+            24,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "U",
+              "x": 0,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 10.359375,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 19.40625,
+              "width": 10.109375
+            },
+            {
+              "segment": ")",
+              "x": 33.25,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 38.421875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 44.21875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 52.859375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 56.9375,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 65.390625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 74.28125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 81.125,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 86.640625,
+              "width": 7.4375
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "rtl",
+          "box": [
+            406.75,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 142.75,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "rtl",
+          "box": [
+            398.671875,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 134.671875,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "direction": "rtl",
+          "box": [
+            390.1875,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 126.1875,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "rtl-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "rtl",
+          "box": [
+            385.921875,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 121.921875,
+          "clusters": [
+            {
+              "segment": ")",
+              "x": 0,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 5.171875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 10.96875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 19.609375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 23.6875,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 32.140625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 41.03125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 47.875,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 53.390625,
+              "width": 7.4375
+            },
+            {
+              "segment": "U",
+              "x": 64.5625,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 74.921875,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 83.96875,
+              "width": 10.109375
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "ltr-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "ltr",
+          "box": [
+            24,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "U",
+              "x": 0,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 10.359375,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 19.40625,
+              "width": 10.109375
+            },
+            {
+              "segment": ")",
+              "x": 33.25,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 38.421875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 44.21875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 52.859375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 56.9375,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 65.390625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 74.28125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 81.125,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 86.640625,
+              "width": 7.4375
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "rtl",
+          "box": [
+            406.75,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 142.75,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "rtl",
+          "box": [
+            398.671875,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 134.671875,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "direction": "rtl",
+          "box": [
+            390.1875,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 126.1875,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "rtl-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "rtl",
+          "box": [
+            385.921875,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 121.921875,
+          "clusters": [
+            {
+              "segment": ")",
+              "x": 0,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 5.171875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 10.96875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 19.609375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 23.6875,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 32.140625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 41.03125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 47.875,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 53.390625,
+              "width": 7.4375
+            },
+            {
+              "segment": "U",
+              "x": 64.5625,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 74.921875,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 83.96875,
+              "width": 10.109375
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "ltr-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "ltr",
+          "box": [
+            24,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "U",
+              "x": 0,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 10.359375,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 19.40625,
+              "width": 10.109375
+            },
+            {
+              "segment": ")",
+              "x": 33.25,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 38.421875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 44.21875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 52.859375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 56.9375,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 65.390625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 74.28125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 81.125,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 86.640625,
+              "width": 7.4375
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "rtl",
+          "box": [
+            406.75,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 142.75,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "rtl",
+          "box": [
+            398.671875,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 134.671875,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "direction": "rtl",
+          "box": [
+            390.1875,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 126.1875,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "rtl-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "rtl",
+          "box": [
+            385.921875,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 121.921875,
+          "clusters": [
+            {
+              "segment": ")",
+              "x": 0,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 5.171875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 10.96875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 19.609375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 23.6875,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 32.140625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 41.03125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 47.875,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 53.390625,
+              "width": 7.4375
+            },
+            {
+              "segment": "U",
+              "x": 64.5625,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 74.921875,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 83.96875,
+              "width": 10.109375
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": [
+        {
+          "id": "ltr-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 47.921875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 60.09375,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 66.40625,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 69.828125,
+              "width": 3.421875
+            }
+          ]
+        },
+        {
+          "id": "ltr-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "B",
+              "x": 0,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 9.1875,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 17.609375,
+              "width": 8.0625
+            },
+            {
+              "segment": "1",
+              "x": 29.40625,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 35.203125,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 43.84375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 48.078125,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 60.25,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 68.6875,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 73.625,
+              "width": 7.703125
+            }
+          ]
+        },
+        {
+          "id": "ltr-han",
+          "text": "买入 BTC 12.5",
+          "direction": "ltr",
+          "box": [
+            24,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "ltr-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "ltr",
+          "box": [
+            24,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 0,
+          "clusters": [
+            {
+              "segment": "U",
+              "x": 0,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 10.359375,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 19.40625,
+              "width": 10.109375
+            },
+            {
+              "segment": ")",
+              "x": 33.25,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 38.421875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 44.21875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 52.859375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 56.9375,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 65.390625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 74.28125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 81.125,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 86.640625,
+              "width": 7.4375
+            }
+          ]
+        },
+        {
+          "id": "rtl-arabic",
+          "text": "Buy بيع 12.5",
+          "direction": "rtl",
+          "box": [
+            406.75,
+            24,
+            73.25,
+            14
+          ],
+          "relative_x": 142.75,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 18.515625,
+              "width": 8.453125
+            },
+            {
+              "segment": "ع",
+              "x": 30.6875,
+              "width": 6.328125
+            },
+            {
+              "segment": "ي",
+              "x": 37,
+              "width": 3.421875
+            },
+            {
+              "segment": "ب",
+              "x": 40.421875,
+              "width": 3.421875
+            },
+            {
+              "segment": "B",
+              "x": 47.578125,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 56.765625,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 65.1875,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-hebrew",
+          "text": "Buy קנה 12.5",
+          "direction": "rtl",
+          "box": [
+            398.671875,
+            50,
+            81.328125,
+            14
+          ],
+          "relative_x": 134.671875,
+          "clusters": [
+            {
+              "segment": "1",
+              "x": 0,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 5.796875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 14.4375,
+              "width": 4.25
+            },
+            {
+              "segment": "5",
+              "x": 18.671875,
+              "width": 8.453125
+            },
+            {
+              "segment": "ה",
+              "x": 30.84375,
+              "width": 8.453125
+            },
+            {
+              "segment": "נ",
+              "x": 39.28125,
+              "width": 4.953125
+            },
+            {
+              "segment": "ק",
+              "x": 44.21875,
+              "width": 7.703125
+            },
+            {
+              "segment": "B",
+              "x": 55.65625,
+              "width": 9.203125
+            },
+            {
+              "segment": "u",
+              "x": 64.84375,
+              "width": 8.4375
+            },
+            {
+              "segment": "y",
+              "x": 73.265625,
+              "width": 8.0625
+            }
+          ]
+        },
+        {
+          "id": "rtl-han",
+          "text": "买入 BTC 12.5",
+          "direction": "rtl",
+          "box": [
+            390.1875,
+            76,
+            89.8125,
+            14
+          ],
+          "relative_x": 126.1875,
+          "clusters": [
+            {
+              "segment": "买",
+              "x": 0,
+              "width": 14
+            },
+            {
+              "segment": "入",
+              "x": 14,
+              "width": 14
+            },
+            {
+              "segment": "B",
+              "x": 31.71875,
+              "width": 8.421875
+            },
+            {
+              "segment": "T",
+              "x": 40.125,
+              "width": 8.734375
+            },
+            {
+              "segment": "C",
+              "x": 48.84375,
+              "width": 10.28125
+            },
+            {
+              "segment": "1",
+              "x": 62.84375,
+              "width": 5.828125
+            },
+            {
+              "segment": "2",
+              "x": 68.65625,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 77.28125,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 81.359375,
+              "width": 8.453125
+            }
+          ]
+        },
+        {
+          "id": "rtl-punctuation",
+          "text": "USD سعر (12.5)",
+          "direction": "rtl",
+          "box": [
+            385.921875,
+            102,
+            94.078125,
+            14
+          ],
+          "relative_x": 121.921875,
+          "clusters": [
+            {
+              "segment": ")",
+              "x": 0,
+              "width": 5.171875
+            },
+            {
+              "segment": "1",
+              "x": 5.171875,
+              "width": 5.8125
+            },
+            {
+              "segment": "2",
+              "x": 10.96875,
+              "width": 8.640625
+            },
+            {
+              "segment": ".",
+              "x": 19.609375,
+              "width": 4.09375
+            },
+            {
+              "segment": "5",
+              "x": 23.6875,
+              "width": 8.453125
+            },
+            {
+              "segment": "(",
+              "x": 32.140625,
+              "width": 5.171875
+            },
+            {
+              "segment": "ر",
+              "x": 41.03125,
+              "width": 6.859375
+            },
+            {
+              "segment": "ع",
+              "x": 47.875,
+              "width": 5.53125
+            },
+            {
+              "segment": "س",
+              "x": 53.390625,
+              "width": 7.4375
+            },
+            {
+              "segment": "U",
+              "x": 64.5625,
+              "width": 10.375
+            },
+            {
+              "segment": "S",
+              "x": 74.921875,
+              "width": 9.0625
+            },
+            {
+              "segment": "D",
+              "x": 83.96875,
+              "width": 10.109375
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,8 +17,21 @@ pub(super) struct Model {
 }
 impl Model {
     pub fn rebind(&self, target: Option<ElementId>, implicit_control: bool) {
+        self.configure_target(target.is_some(), target, implicit_control);
+    }
+
+    pub fn defer_native_target(&self) {
+        self.configure_target(true, None, false);
+    }
+
+    pub fn resolve_native_target(&self, target: Option<ElementId>) {
+        self.requested_target.set_if_changed(target);
+        self.refresh_target();
+    }
+
+    fn configure_target(&self, explicit: bool, target: Option<ElementId>, implicit_control: bool) {
         self.active.set(true);
-        self.explicit_target.set(target.is_some());
+        self.explicit_target.set(explicit);
         self.requested_target.set(target);
         self.implicit_allowed.set(implicit_control);
         self.refresh_target();
