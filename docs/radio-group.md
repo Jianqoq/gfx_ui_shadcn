@@ -67,6 +67,14 @@ window allocations, the rejected configuration and continued original bindings.
 The shared scoped reader exposes its existing ownership validator; no duplicate
 window registry or component-specific ownership workaround was added.
 
+## Label association
+
+Default items associate with their generated input and use its disabled scope.
+Native-button items use native label naming and activation. The comparison
+includes caption focus on read-only items, one change on selection, and
+author names reached through a wrapping group.
+[Specialized native controls](label.md#specialized-native-controls)
+
 ## Evidence and remaining gates
 
 The independent browser host uses untouched pinned generated RadioGroup,

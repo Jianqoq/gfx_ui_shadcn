@@ -495,11 +495,11 @@ component to verified parity.
 | field | in_progress | src/field.rs | 32 | 84 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
-| input-otp | in_progress | src/input_otp.rs | 2 | 8 |
+| input-otp | in_progress | src/input_otp.rs | 4 | 13 |
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 26 | 299 |
+| label | in_progress | src/label.rs | 28 | 304 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -510,7 +510,7 @@ component to verified parity.
 | popover | in_progress | src/popover.rs | 12 | 10 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
-| radio-group | in_progress | src/radio_group.rs | 5 | 6 |
+| radio-group | in_progress | src/radio_group.rs | 7 | 11 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 26 | 193 |
@@ -518,7 +518,7 @@ component to verified parity.
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
-| slider | in_progress | src/slider.rs | 15 | 21 |
+| slider | in_progress | src/slider.rs | 17 | 26 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | in_progress | src/switch.rs | 16 | 64 |

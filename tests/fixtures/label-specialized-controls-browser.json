@@ -1,0 +1,946 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/radio-group.tsx": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa",
+    "upstream/base/slider.tsx": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712",
+    "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
+    "reference/label-specialized-controls.tsx": "15e2ea86d41775312030e9a88f5315c34a7ec8ddcf4760187d76ca46b442374c",
+    "reference/input-otp-deps/package-lock.json": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "radio-explicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-implicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-disabled",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-readonly",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-native",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "range-explicit",
+          "kind": "range",
+          "labelable": false,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          }
+        },
+        {
+          "id": "range-implicit",
+          "kind": "range",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "26",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-explicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-implicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        }
+      ],
+      "names": [
+        {
+          "id": "radio-explicit",
+          "name": "radio-explicit",
+          "range": false
+        },
+        {
+          "id": "radio-implicit",
+          "name": "radio-implicit Second option",
+          "range": false
+        },
+        {
+          "id": "radio-disabled",
+          "name": "radio-disabled",
+          "range": false
+        },
+        {
+          "id": "radio-readonly",
+          "name": "radio-readonly",
+          "range": false
+        },
+        {
+          "id": "radio-native",
+          "name": "radio-native",
+          "range": false
+        },
+        {
+          "id": "range-explicit",
+          "name": "",
+          "range": true
+        },
+        {
+          "id": "range-implicit",
+          "name": "range-implicit",
+          "range": true
+        },
+        {
+          "id": "otp-explicit",
+          "name": "otp-explicit",
+          "range": false
+        },
+        {
+          "id": "otp-implicit",
+          "name": "otp-implicit",
+          "range": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "radio-explicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-implicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-disabled",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-readonly",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-native",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "range-explicit",
+          "kind": "range",
+          "labelable": false,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          }
+        },
+        {
+          "id": "range-implicit",
+          "kind": "range",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "26",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-explicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-implicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        }
+      ],
+      "names": [
+        {
+          "id": "radio-explicit",
+          "name": "radio-explicit",
+          "range": false
+        },
+        {
+          "id": "radio-implicit",
+          "name": "radio-implicit Second option",
+          "range": false
+        },
+        {
+          "id": "radio-disabled",
+          "name": "radio-disabled",
+          "range": false
+        },
+        {
+          "id": "radio-readonly",
+          "name": "radio-readonly",
+          "range": false
+        },
+        {
+          "id": "radio-native",
+          "name": "radio-native",
+          "range": false
+        },
+        {
+          "id": "range-explicit",
+          "name": "",
+          "range": true
+        },
+        {
+          "id": "range-implicit",
+          "name": "range-implicit",
+          "range": true
+        },
+        {
+          "id": "otp-explicit",
+          "name": "otp-explicit",
+          "range": false
+        },
+        {
+          "id": "otp-implicit",
+          "name": "otp-implicit",
+          "range": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "radio-explicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-implicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-disabled",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-readonly",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-native",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "range-explicit",
+          "kind": "range",
+          "labelable": false,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          }
+        },
+        {
+          "id": "range-implicit",
+          "kind": "range",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "26",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-explicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-implicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        }
+      ],
+      "names": [
+        {
+          "id": "radio-explicit",
+          "name": "radio-explicit",
+          "range": false
+        },
+        {
+          "id": "radio-implicit",
+          "name": "radio-implicit Second option",
+          "range": false
+        },
+        {
+          "id": "radio-disabled",
+          "name": "radio-disabled",
+          "range": false
+        },
+        {
+          "id": "radio-readonly",
+          "name": "radio-readonly",
+          "range": false
+        },
+        {
+          "id": "radio-native",
+          "name": "radio-native",
+          "range": false
+        },
+        {
+          "id": "range-explicit",
+          "name": "",
+          "range": true
+        },
+        {
+          "id": "range-implicit",
+          "name": "range-implicit",
+          "range": true
+        },
+        {
+          "id": "otp-explicit",
+          "name": "otp-explicit",
+          "range": false
+        },
+        {
+          "id": "otp-implicit",
+          "name": "otp-implicit",
+          "range": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "radio-explicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-implicit",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "radio-disabled",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-readonly",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": false,
+            "changes": 0
+          }
+        },
+        {
+          "id": "radio-native",
+          "kind": "radio",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": false,
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          },
+          "after": {
+            "focused": true,
+            "value": true,
+            "changes": 1
+          }
+        },
+        {
+          "id": "range-explicit",
+          "kind": "range",
+          "labelable": false,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          }
+        },
+        {
+          "id": "range-implicit",
+          "kind": "range",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "25",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "25",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "26",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-explicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        },
+        {
+          "id": "otp-implicit",
+          "kind": "otp",
+          "labelable": true,
+          "before": {
+            "focused": false,
+            "value": "",
+            "changes": 0
+          },
+          "click": {
+            "focused": true,
+            "value": "",
+            "changes": 0
+          },
+          "after": {
+            "focused": true,
+            "value": "7",
+            "changes": 0
+          }
+        }
+      ],
+      "names": [
+        {
+          "id": "radio-explicit",
+          "name": "radio-explicit",
+          "range": false
+        },
+        {
+          "id": "radio-implicit",
+          "name": "radio-implicit Second option",
+          "range": false
+        },
+        {
+          "id": "radio-disabled",
+          "name": "radio-disabled",
+          "range": false
+        },
+        {
+          "id": "radio-readonly",
+          "name": "radio-readonly",
+          "range": false
+        },
+        {
+          "id": "radio-native",
+          "name": "radio-native",
+          "range": false
+        },
+        {
+          "id": "range-explicit",
+          "name": "",
+          "range": true
+        },
+        {
+          "id": "range-implicit",
+          "name": "range-implicit",
+          "range": true
+        },
+        {
+          "id": "otp-explicit",
+          "name": "otp-explicit",
+          "range": false
+        },
+        {
+          "id": "otp-implicit",
+          "name": "otp-implicit",
+          "range": false
+        }
+      ]
+    }
+  ]
+}

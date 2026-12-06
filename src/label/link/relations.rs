@@ -82,6 +82,7 @@ struct Control {
     source_labelable: bool,
     authored_name: bool,
     field_label: Option<StateCell<Option<ElementId>>>,
+    action_disabled: Option<StateCell<bool>>,
     source_parent: Option<ElementId>,
     source_next: Option<ElementId>,
     labels: Vec<Connection>,
@@ -309,11 +310,17 @@ impl Index {
         self.prepared.set(Some(key));
         Ok(())
     }
-    pub(super) fn is_native_labelable(&self, id: ElementId) -> bool {
+    pub(super) fn native_action_enabled(&self, id: ElementId) -> Option<bool> {
         self.controls
             .borrow()
             .get(&id)
-            .is_some_and(|control| control.kind.is_labelable() && control.source_labelable)
+            .filter(|control| control.kind.is_labelable() && control.source_labelable)
+            .map(|control| {
+                !control
+                    .action_disabled
+                    .as_ref()
+                    .is_some_and(StateCell::get_val)
+            })
     }
 
     fn labels(&self, id: ElementId) -> Vec<ElementId> {
@@ -425,6 +432,7 @@ pub(super) fn use_reference(
     kind: ReferenceKind,
     field_label: Option<StateCell<Option<ElementId>>>,
     authored_name: bool,
+    action_disabled: Option<StateCell<bool>>,
 ) -> anyhow::Result<()> {
     let index = Index::shared(ctx, owner);
     let shared = index
@@ -442,6 +450,7 @@ pub(super) fn use_reference(
         shared.changed();
     }
     control.field_label = field_label;
+    control.action_disabled = action_disabled;
     // A caller's authored name takes precedence over automatic native Label targets.
     // Explicit connections retain the existing LabelLink naming policy.
     control.authored_name = authored_name;

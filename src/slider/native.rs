@@ -9,6 +9,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     direction::{Direction, DirectionReading, DirectionTarget, use_direction},
+    label::LabelLink,
     native_alias::native_alias,
     style::Style,
     theme::Theme,
@@ -79,6 +80,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
     bindings.attach(ctx, inner.id())?;
     let direction = use_direction(ctx, inner.control.as_ref())?;
     let model = Model::new(ctx, inner.root.as_ref(), direction.source())?;
+    LabelLink::use_native_reference(ctx, inner.root.as_mut(), false, false)?;
     let parts = Rc::new(RefCell::new(Vec::new()));
     let pointer = pointer::Pointer::new(parts.clone(), inner.root.get_base().get_redraw_signal());
     Ok(Box::new(Slider {

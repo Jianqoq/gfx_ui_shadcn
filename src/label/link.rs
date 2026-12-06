@@ -77,6 +77,7 @@ impl LabelLink {
             },
             None,
             authored_name,
+            None,
         )?)
     }
 
@@ -84,6 +85,7 @@ impl LabelLink {
         ctx: &mut BuildContext,
         owner: &mut impl Widget,
         generated: bool,
+        disabled: Option<StateCell<bool>>,
     ) -> gfx_ui::errors::Result<()> {
         Ok(relations::use_reference(
             ctx,
@@ -95,6 +97,7 @@ impl LabelLink {
             },
             None,
             false,
+            disabled,
         )?)
     }
 
@@ -114,6 +117,7 @@ impl LabelLink {
             },
             Some(label),
             false,
+            None,
         )?)
     }
 
@@ -154,19 +158,22 @@ impl LabelLink {
         root.on_clicked(ctx, MouseButton::Left, move |event| {
             if model.active.get_val() {
                 if let Some(target) = model.target.get_val() {
-                    if !event.request_focus_with_visibility(target, false) {
-                        event.request_clear_focus();
-                    }
-                    // HTML permits a caption click on an attached, hidden control. Native
-                    // custom targets retain their ordinary visibility-gated action.
-                    if index
+                    let native_action = index
                         .as_ref()
                         .and_then(std::rc::Weak::upgrade)
-                        .is_some_and(|index| index.is_native_labelable(target))
-                    {
-                        event.request_associated_activation(target);
+                        .and_then(|index| index.native_action_enabled(target));
+                    if native_action == Some(false) {
+                        event.request_clear_focus();
                     } else {
-                        event.request_activation(target);
+                        if !event.request_focus_with_visibility(target, false) {
+                            event.request_clear_focus();
+                        }
+                        // An attached HTML control can receive a caption click while hidden.
+                        if native_action.is_some() {
+                            event.request_associated_activation(target);
+                        } else {
+                            event.request_activation(target);
+                        }
                     }
                 } else {
                     // Preserve focus only while bridging a deferred association. Plain labels blur.

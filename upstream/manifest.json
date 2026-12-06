@@ -2245,10 +2245,17 @@
       ],
       "native_module": "src/input_otp.rs",
       "semantic_tests": [
+        "tests/label_specialized_controls.rs",
+        "examples/label_specialized_controls.rs",
         "src/input_otp/tests.rs",
         "cli/tests/source_install.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-specialized-controls.json",
+        "docs/screenshots/native-label-specialized-controls-nova-light.png",
+        "docs/screenshots/browser-label-specialized-controls-nova-light.png",
+        "docs/screenshots/native-label-specialized-controls-vega-dark.png",
+        "docs/screenshots/browser-label-specialized-controls-vega-dark.png",
         "docs/screenshots/browser-input-otp-nova-light-partial.png",
         "docs/screenshots/native-input-otp-nova-light-partial.png",
         "docs/screenshots/browser-input-otp-nova-dark-partial.png",
@@ -2470,6 +2477,8 @@
       ],
       "native_module": "src/label.rs",
       "semantic_tests": [
+        "tests/label_specialized_controls.rs",
+        "examples/label_specialized_controls.rs",
         "examples/label_popups.rs",
         "tests/label_source_tags.rs",
         "tests/label_pressables.rs",
@@ -2498,6 +2507,11 @@
         "examples/text_style.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-specialized-controls.json",
+        "docs/screenshots/native-label-specialized-controls-nova-light.png",
+        "docs/screenshots/browser-label-specialized-controls-nova-light.png",
+        "docs/screenshots/native-label-specialized-controls-vega-dark.png",
+        "docs/screenshots/browser-label-specialized-controls-vega-dark.png",
         "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/label-pressables-comparison.json",
         "docs/screenshots/native-label-pressables-nova-light.png",
@@ -3727,6 +3741,8 @@
       ],
       "native_module": "src/radio_group.rs",
       "semantic_tests": [
+        "tests/label_specialized_controls.rs",
+        "examples/label_specialized_controls.rs",
         "tests/radio_group.rs",
         "src/radio_group/state.rs",
         "src/radio_group/item.rs",
@@ -3734,6 +3750,11 @@
         "examples/radio_groups.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-specialized-controls.json",
+        "docs/screenshots/native-label-specialized-controls-nova-light.png",
+        "docs/screenshots/browser-label-specialized-controls-nova-light.png",
+        "docs/screenshots/native-label-specialized-controls-vega-dark.png",
+        "docs/screenshots/browser-label-specialized-controls-vega-dark.png",
         "docs/screenshots/native-radio-groups-nova.png",
         "docs/screenshots/native-radio-groups-nova-disabled-focus.png",
         "docs/screenshots/browser-radio-groups-nova.png",
@@ -4325,6 +4346,8 @@
       ],
       "native_module": "src/slider.rs",
       "semantic_tests": [
+        "tests/label_specialized_controls.rs",
+        "examples/label_specialized_controls.rs",
         "src/slider/math/tests.rs",
         "src/slider/model/tests.rs",
         "src/slider/native/tests.rs",
@@ -4342,6 +4365,11 @@
         "examples/slider_direction.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-specialized-controls.json",
+        "docs/screenshots/native-label-specialized-controls-nova-light.png",
+        "docs/screenshots/browser-label-specialized-controls-nova-light.png",
+        "docs/screenshots/native-label-specialized-controls-vega-dark.png",
+        "docs/screenshots/browser-label-specialized-controls-vega-dark.png",
         "docs/screenshots/slider-format/native-slider-format-nova-light-currency-accounting-initial.png",
         "docs/screenshots/slider-format/native-slider-format-nova-dark-negative-zero-initial.png",
         "docs/screenshots/slider-format/native-slider-format-vega-light-vertical-range-initial.png",

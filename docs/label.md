@@ -487,8 +487,41 @@ for each Nova/Vega light/dark profile. Use
 executable to query the actual platform names, including the Dialog close
 button inside its live portal.
 
-Remaining automatic associations include specialized controls and arbitrary
-authored composition. Label, Input, Textarea and Field remain in progress.
+Label, Input, Textarea and Field remain in progress.
+
+## Specialized native controls
+
+A default Radio's ID belongs to its generated radio input. That input forwards
+focus to the visible item and requests one ordinary selection. A native-button
+Radio takes the ID itself and uses the button's native accessible-name fallback.
+Read-only radios accept caption focus without selection. Disabled generated
+inputs block caption focus and selection according to their own FieldSet
+availability, independently of the visible span. An unnamed RadioGroup leaves
+its children available to the enclosing Label's accessible-name traversal.
+
+A Slider Root is a group. An explicit caption targeting the group's ID leaves its thumbs untouched. An implicit caption discovers the first retained
+range input in source order and focuses it without changing either value.
+Arrow Right then applies that input's normal keyboard step. Authored label
+references continue to take precedence, and removing or rebuilding thumbs
+reconciles the existing relation.
+
+Input OTP inherits the same native Label association as other TextControl
+editors. The caption focuses the single editor, whose next digit updates the
+ordinary slot projection. The decorative slots share that single editable target.
+
+The [browser oracle](../tests/fixtures/label-specialized-controls-browser.json)
+records the exact source, Nova/Vega light/dark pointer and keyboard cases, and
+Chromium's computed names. The [Windows receipt](screenshots/label-specialized-controls.json)
+records the matching native interactions and Windows UI Automation names. The
+[semantic regressions](../tests/label_specialized_controls.rs) check authored
+names, removed names, explicit group targets, and changing range inputs.
+The native implicit OTP capture also shows a wider gap before its slots than the
+browser capture. Composition spacing and other authored roots remain open.
+
+Reproduce with `node reference/capture-label-specialized-controls.mjs` and the
+Release `label_specialized_controls` example built with `dx12`. Run the example
+with `SHADCN_CAPTURE=1` for each profile, then run
+`tools/capture_label_pressables_uia.ps1 -Scenario specialized-controls`.
 
 Reproduce with:
 

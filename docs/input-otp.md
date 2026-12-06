@@ -40,6 +40,10 @@ observes application value updates from a shorter value to the requested length.
   visibility-gated one-second Motion timeline with the source's ease-out opacity
   segments. The transparent editor does not also animate a visible caret.
 
+A Label names and focuses the retained editor. The normal input transaction
+updates its slots after the next digit.
+[Specialized native controls](label.md#specialized-native-controls)
+
 ## Verification
 
 Install the isolated reference dependency with

@@ -208,11 +208,14 @@ impl Thumb {
         );
         // The window observer owns physical :active. A secondary button pressed after an
         // outside first button is not a new PointerDown, even if native MouseDown hits us.
-        self.inner
-            .numeric
-            .surface_mut()
-            .semantic_role(SemanticRole::Slider);
-        part.install_semantics(self.inner.numeric.semantics_handle());
+        let range = self.inner.numeric.surface_mut();
+        range.semantic_role(SemanticRole::Slider);
+        // Only the retained range input participates in HTML Label discovery and focus.
+        LabelLink::use_native_reference(ctx, range, true, false)?;
+        range
+            .semantics_handle()
+            .set_associated_label_policy(gfx_ui::semantics::AssociatedLabelPolicy::NativeFallback);
+        part.install_semantics(range.semantics_handle());
         let hover = part.hover.clone();
         self.inner.visual.on_hovered(ctx, move |_| {
             hover.set_if_changed(true);

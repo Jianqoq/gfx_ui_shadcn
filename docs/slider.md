@@ -922,6 +922,12 @@ scope. The 48-scene / 432-state new fieldset projection is a native semantic tes
 it does not replace the still-required physical Field/label/track window sequence.
 
 
+## Label association
+
+The Root remains a nonlabelable group. An implicit Label focuses the first
+nested range input in source order, without proposing a value change.
+[Specialized native controls](label.md#specialized-native-controls)
+
 ## Public Root native platform follow-up
 
 [Platform names and descriptions](slider-platform.md) binds the common SDK correction,

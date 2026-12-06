@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Executable,
     [Parameter(Mandatory = $true)][string]$Output,
-    [ValidateSet('pressables', 'popups')][string]$Scenario = 'pressables'
+    [ValidateSet('pressables', 'popups', 'specialized-controls')][string]$Scenario = 'pressables'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -15,7 +15,11 @@ $element = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
 
 $reports = foreach ($profile in $oracle.reports) {
-    $expected = @($profile.phases | Where-Object { !$_.direct })
+    $expected = if ($Scenario -eq 'specialized-controls') {
+        @($profile.names)
+    } else {
+        @($profile.phases | Where-Object { !$_.direct })
+    }
     $groups = @(
         @{ modal = $false; controls = @($expected | Where-Object id -ne 'dialog-close') }
     )
@@ -48,6 +52,12 @@ $reports = foreach ($profile in $oracle.reports) {
                             $element::AutomationIdProperty, $case.id
                         )
                         $owner = $window.FindFirst($scope, $condition)
+                        if ($owner -and $case.range) {
+                            $range = [System.Windows.Automation.PropertyCondition]::new(
+                                $element::ControlTypeProperty, [System.Windows.Automation.ControlType]::Slider
+                            )
+                            $owner = $owner.FindFirst($scope, $range)
+                        }
                         if ($owner -and $owner.Current.ProcessId -eq $process.Id) {
                             $observed[$case.id] = [ordered]@{
                                 id = $case.id

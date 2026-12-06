@@ -4,7 +4,7 @@ mod item;
 mod member;
 mod model;
 mod state;
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use crate::{bindings::Bindings, label::LabelLink, style::Style, theme::Theme};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -45,6 +45,7 @@ pub struct RadioGroup<T: Clone + PartialEq + 'static = String> {
 impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        LabelLink::use_native_reference(ctx, self.root.as_mut(), false, false)?;
         self.direction = Some(crate::direction::use_direction(ctx, self.root.as_ref())?);
         self.model.mount(self.id(), ctx);
         let model = self.model.clone();
@@ -88,11 +89,17 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
             .semantic_role(SemanticRole::RadioGroup)
-            .accessible_name(props.accessible_name.unwrap_or(""))
             .semantic_disabled(&state.disabled)
             .semantic_read_only(&state.read_only)
             .semantic_required(&state.required)
             .semantic_invalid(&state.invalid);
+        // An omitted name leaves the group's children available to a surrounding Label.
+        let semantics = self.root.semantics_handle();
+        if let Some(name) = props.accessible_name.filter(|name| !name.trim().is_empty()) {
+            semantics.set_name(name);
+        } else {
+            semantics.clear_name();
+        }
         let style = theme.style.clone();
         self.content
             .width(pct(100.0))

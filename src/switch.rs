@@ -223,7 +223,7 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             } else {
                 AssociatedLabelPolicy::GeneratedReference
             });
-        LabelLink::use_generated_reference(ctx, root, !native_button)?;
+        LabelLink::use_generated_reference(ctx, root, !native_button, None)?;
         if let Some(link) = props.link {
             root.semantic_url(link.href);
             let semantics = root.semantics_handle();

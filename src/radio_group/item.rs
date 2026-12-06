@@ -3,6 +3,7 @@ use super::{RadioGroupContext, RadioGroupItemState, member::Member};
 use crate::{
     bindings::Bindings,
     checkable,
+    label::LabelLink,
     style::{ControlColors, Interaction},
     theme::Theme,
 };
@@ -15,7 +16,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    semantics::SemanticRole,
+    semantics::{AssociatedLabelPolicy, SemanticRole},
     var::StateCell,
 };
 
@@ -141,9 +142,24 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             self.bindings
                 .cell([flags.dependency()], move || pick(flags.get_val()))
         };
-        // The generated radio input is a native source sibling of the retained item.
+        let input_disabled = flag(|f| f.input_disabled);
         self.member
-            .publish_disabled(&self.bindings, flag(|f| f.input_disabled).as_state());
+            .publish_disabled(&self.bindings, input_disabled.as_state());
+        // A caption invokes the generated input, whose disabled FieldSet ancestry can
+        // differ from the visible span's pointer and keyboard routes.
+        LabelLink::use_generated_reference(
+            ctx,
+            self.root.as_mut(),
+            !native,
+            Some(input_disabled.as_state().clone()),
+        )?;
+        self.root
+            .semantics_handle()
+            .set_associated_label_policy(if native {
+                AssociatedLabelPolicy::NativeFallback
+            } else {
+                AssociatedLabelPolicy::GeneratedReference
+            });
         let disabled = {
             let flags = flags.clone();
             self.bindings.cell([flags.dependency()], move || {
