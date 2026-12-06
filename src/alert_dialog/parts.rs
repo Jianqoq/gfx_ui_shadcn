@@ -6,16 +6,16 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynChildren, Text},
+    elements::{DynChildren, SvgChildPlacement, Text},
     macros::component,
-    var::StateCell,
+    var::{DerivedCell, StateCell},
 };
 #[derive(Clone, Copy, Default)]
 pub struct AlertDialogPartProps<'a> {
     pub viewport_width: Option<&'a StateCell<f32>>,
 }
 macro_rules! container {
-    ($name:ident,$kind:ident) => {
+    ($name:ident,$kind:ident $(, $svg_placement:ident)?) => {
         #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
         pub struct $name {
             #[child]
@@ -24,6 +24,8 @@ macro_rules! container {
             part: Option<Part>,
             #[default(StateCell::new(960.0))]
             viewport: StateCell<f32>,
+            $(#[default(None)]
+            $svg_placement: Option<DerivedCell<SvgChildPlacement>>,)?
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -32,6 +34,9 @@ macro_rules! container {
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                $(if let Some(placement) = &self.$svg_placement {
+                    ctx.provide_svg_child_placement(self.id(), placement.get_val())?;
+                })?
                 self.part.as_ref().unwrap().prepare(ctx)
             }
             pub fn configure(
@@ -44,14 +49,16 @@ macro_rules! container {
                 part.validate(ctx)?;
                 part.bindings.clear();
                 popup_parts::bind_part(part, props.viewport_width.unwrap_or(&self.viewport));
-                super::skin::container(ctx, &mut self.root, part, theme)
+                super::skin::container(ctx, &mut self.root, part, theme)?;
+                $(self.$svg_placement = Some(super::skin::media_svg(ctx, self.id(), part, theme)?);)?
+                Ok(())
             }
         }
     };
 }
 container!(AlertDialogHeader, Header);
 container!(AlertDialogFooter, Footer);
-container!(AlertDialogMedia, Media);
+container!(AlertDialogMedia, Media, svg_placement);
 macro_rules! text_part {
     ($name:ident,$kind:ident,$title:literal) => {
         #[component(hierarchy:root,initialize:initialize,prepare:prepare)]

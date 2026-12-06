@@ -5,12 +5,9 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
         elements::{Rect, Svg},
-        layout::StyleExt,
         macros::component,
-        prelude::*,
         var::{State, StateCell},
     },
-    style::Style,
 };
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>"#;
 macro_rules! form {
@@ -44,10 +41,7 @@ macro_rules! form {
                     self.$media.configure(ctx, &theme, AlertDialogPartProps::default())?;
                     self.$media.automation_id("media");
                     self.$icon.data(ICON)?;
-                    // Explicit caller sizing is separate from the still-pending automatic SVG defaults.
-                    let size = if theme.style.get_val() == Style::Nova { 24.0 } else { 32.0 };
-                    self.$icon.width(px(size)).height(px(size))
-                        .current_color(theme.tokens.get_val().popover_foreground).automation_id("icon");
+                    self.$icon.automation_id("icon");
                 )?
                 self.title.configure_in(ctx, &theme, "Are you absolutely sure?", context)?;
                 self.title.automation_id("title");

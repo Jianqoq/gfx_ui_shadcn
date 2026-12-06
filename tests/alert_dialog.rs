@@ -2,8 +2,9 @@ use gfx_ui_shadcn::{
     alert_dialog::*,
     gfx_ui::{
         build::Widget,
-        elements::Text,
+        elements::{Rect, Svg, Text},
         layout::StyleExt,
+        macros::component,
         motion::MotionPolicy,
         prelude::px,
         semantics::SemanticRole,
@@ -416,4 +417,56 @@ fn alert_dialog_description_fits_available_column_only_when_wrapped() {
             }
         });
     }
+}
+
+#[component(hierarchy:root { media { automatic } custom { authored } nested_media { wrapper { nested } } })]
+struct MediaSizing {
+    #[child]
+    root: Rect,
+    #[child]
+    media: AlertDialogMedia,
+    #[child]
+    custom: AlertDialogMedia,
+    #[child]
+    nested_media: AlertDialogMedia,
+    #[child]
+    automatic: Svg,
+    #[child]
+    authored: Svg,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    nested: Svg,
+}
+
+#[test]
+fn alert_dialog_media_defaults_only_unsized_direct_svg_children() {
+    with_build_context(|ctx| {
+        const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h14v14H1z"/></svg>"#;
+        let theme = Theme::default();
+        let mut root: Box<MediaSizing> = MediaSizing::build(ctx).unwrap();
+        for media in [&mut root.media, &mut root.custom, &mut root.nested_media] {
+            media
+                .configure(ctx, &theme, AlertDialogPartProps::default())
+                .unwrap();
+        }
+        root.automatic.data(SVG).unwrap();
+        root.authored.data(SVG).unwrap();
+        root.authored.width(px(18.0)).height(px(12.0));
+        root.nested.data(SVG).unwrap();
+        let automatic = root.automatic.id();
+        let authored = root.authored.id();
+        let nested = root.nested.id();
+        for (style, size) in [
+            (Style::Nova, 24.0),
+            (Style::Vega, 32.0),
+            (Style::Nova, 24.0),
+        ] {
+            theme.style.set(style);
+            frames::idle(root.as_mut(), ctx, (960.0, 720.0)).unwrap();
+            assert_eq!(ctx.tree.size(automatic).unwrap(), (size, size));
+            assert_eq!(ctx.tree.size(authored).unwrap(), (18.0, 12.0));
+            assert_eq!(ctx.tree.size(nested).unwrap(), (16.0, 16.0));
+        }
+    });
 }

@@ -40,6 +40,11 @@ still matches the structural selector. Each Content is a physical-portal boundar
 nested ordinary Dialog, so outer Alert groups cannot style an inner popup. Default wide content
 with Media uses left/start placement and a two-row Media span. Other headers remain centered.
 Media is 40px Nova / 64px Vega, with the source muted surface, rounding and bottom margin.
+An unsized SVG directly inside it takes the source default of 24px Nova / 32px Vega. Explicit
+SVG sizing remains authoritative, and nested SVGs keep their own sizing. SVGs using current color
+follow the nearest authored text color. These declarations reuse the existing native SVG scope
+and direct-child placement. Theme changes retain the original widgets and stable frames reuse
+the resolved layout.
 Title is 16px/24px Nova or 18px/28px Vega, weight 500. Description is 14px/20px muted text.
 Its default wrapping follows the owning viewport, using balanced lines below 768px and pretty
 wrapping from 768px, independently of the header's 640px breakpoint. An application-authored wrap
@@ -73,6 +78,9 @@ boxes** have identical positions and sizes. The **32 title boxes** differ by at 
 the shared Inter optical sizing now active. The comparator checks all four text box coordinates.
 The Chromium breakpoint fixture adds **28 checks** for intrinsic versus wrapped widths,
 matching line breaks, and retained descriptions in both styles and contrast modes.
+The 16 Media cases use default SVG size and inherited ink in the native fixture. Their icon boxes
+match Chromium, and their icon pixels exactly match the prior explicitly sized native captures.
+The retained native regression also checks custom sizes, nested SVGs and live theme changes.
 
 Run cargo test --release --features dx12 -- --test-threads=1, the alert_dialogs native example,
 node reference/capture-alert-dialogs.mjs and python tools/compare_alert_dialogs.py docs/screenshots.
@@ -82,8 +90,6 @@ SHADCN_KIND=controlled/veto/false-policy selects the extra interaction cases.
 
 ## Remaining parity
 
-Automatic Media descendant SVG sizing/color defaults, richer inline/links/render/standard
-attributes, broader nested/focus/payload relationships and transition reversal matrices still
-need complete native parity. The fixture's explicitly authored SVG dimensions do not prove the
-automatic descendant rule. Full registry verification, App migration and legacy retirement remain
-unfinished. Text clarity's separate root-cause fix is documented in [Text clarity](text-clarity.md).
+Richer inline content, links, render and standard attributes, broader nested focus and payload
+relationships, and transition reversals still need complete native parity. Full registry
+verification, App migration and legacy retirement remain unfinished. Text clarity's separate root-cause fix is documented in [Text clarity](text-clarity.md).

@@ -8,14 +8,15 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Text},
+    elements::{DynChildren, SvgChildPlacement, SvgDescendantStyle, Text},
+    ids::ElementId,
     layout::StyleExt,
     lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
     text::{TextAlign, TextStyle, TextWeight, TextWrap},
-    var::StateCell,
+    var::{DerivedCell, StateCell},
 };
 fn track(fraction: bool) -> GridTemplateComponent<String> {
     GridTemplateComponent::Single(taffy::TrackSizingFunction {
@@ -213,6 +214,34 @@ pub(super) fn container(
     }
     Ok(())
 }
+pub(super) fn media_svg(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    part: &Part,
+    theme: &Theme,
+) -> gfx_ui::errors::Result<DerivedCell<SvgChildPlacement>> {
+    ctx.provide_svg_descendant_style(
+        owner,
+        SvgDescendantStyle {
+            inherit_current_color: true,
+            ..Default::default()
+        },
+    )?;
+    let style = theme.style.clone();
+    Ok(part.bindings.cell([style.dependency()], move || {
+        let size = if style.get_val() == Style::Nova {
+            24.0
+        } else {
+            32.0
+        };
+        // Match the direct unsized SVG selector without changing a caller's dimensions.
+        SvgChildPlacement {
+            fallback_size: Some([size, size]),
+            ..Default::default()
+        }
+    }))
+}
+
 pub(super) fn text(
     ctx: &mut BuildContext,
     root: &mut Box<Text>,
