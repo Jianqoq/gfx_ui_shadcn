@@ -1,15 +1,18 @@
 //! Actual Marker parts, retained geometry and native custom-root activation.
 use gfx_ui_shadcn::{
     gfx_ui::{
+        Color,
         build::{BuildContext, Widget},
-        elements::{DynChildren, GeometryHandle, Rect},
+        elements::{DynChildren, GeometryHandle, Rect, Svg, SvgDocument},
         layout::StyleExt,
         macros::component,
         prelude::*,
         semantics::SemanticRole,
         var::{State, StateCell},
     },
-    marker::{Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerVariant},
+    marker::{
+        Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerRender, MarkerSurface, MarkerVariant,
+    },
     prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents},
     theme::Theme,
 };
@@ -47,7 +50,12 @@ impl Fixture {
             .push((name.to_owned(), widget.geometry_handle(ctx)?));
         Ok(())
     }
-    fn lines(&self, ctx: &mut BuildContext, name: &str, marker: &mut Marker) -> anyhow::Result<()> {
+    fn lines(
+        &self,
+        ctx: &mut BuildContext,
+        name: &str,
+        marker: &mut MarkerRender<impl MarkerSurface>,
+    ) -> anyhow::Result<()> {
         for (side, line) in [("before", &mut marker.before), ("after", &mut marker.after)] {
             self.lines
                 .borrow_mut()
@@ -242,7 +250,18 @@ struct Nested {
     #[child]
     content: MarkerContent,
 }
-#[component(hierarchy:root {page {rows live {live_icon live_content} links button standalone outer}})]
+#[component(hierarchy:root { content })]
+struct AuthoredButton {
+    #[child]
+    root: MarkerRender<Rect>,
+    #[child]
+    content: MarkerContent,
+}
+
+#[component(hierarchy:root {page {
+    rows live {live_icon live_content} links button standalone outer
+    icons { icons_marker { icon_wrapper { automatic_icon sized_icon } } standalone_icon { standalone_glyph } }
+}})]
 pub struct Case {
     #[child]
     pub root: Rect,
@@ -259,17 +278,65 @@ pub struct Case {
     #[child]
     links: Plain,
     #[child]
-    button: Plain,
+    button: AuthoredButton,
     #[child]
     standalone: MarkerContent,
     #[child]
     outer: Nested,
+    #[child]
+    icons: Rect,
+    #[child]
+    icons_marker: Marker,
+    #[child]
+    icon_wrapper: Rect,
+    #[child]
+    automatic_icon: Svg,
+    #[child]
+    sized_icon: Svg,
+    #[child]
+    standalone_icon: MarkerIcon,
+    #[child]
+    standalone_glyph: Svg,
     #[default(Fixture::default())]
     pub fixture: Fixture,
     #[default(State::new(String::new()))]
     readout: State<String>,
 }
 impl Case {
+    fn configure_icons(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
+        const BOX_ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>"#;
+        self.icons
+            .color(Color::TRANSPARENT)
+            .flex_direction(flex_column())
+            .align_items(align_start())
+            .gap(px(12.));
+        self.icons_marker
+            .configure(ctx, theme, MarkerProps::default())?;
+        self.icons_marker.width(px(320.));
+        self.icon_wrapper.color(Color::TRANSPARENT);
+        self.standalone_icon.configure(ctx, None)?;
+        let document = SvgDocument::parse(BOX_ICON, Color::BLACK)?;
+        self.automatic_icon.document(document.clone());
+        self.sized_icon
+            .document(document.clone())
+            .width(px(22.))
+            .height(px(10.));
+        self.standalone_glyph.document(document);
+        self.fixture
+            .record(ctx, "authored-icons", self.icons_marker.as_mut())?;
+        self.fixture
+            .lines(ctx, "authored-icons", self.icons_marker.as_mut())?;
+        self.fixture
+            .record(ctx, "automatic-icon", self.automatic_icon.as_mut())?;
+        self.fixture
+            .record(ctx, "sized-icon", self.sized_icon.as_mut())?;
+        self.fixture
+            .record(ctx, "standalone-icon", self.standalone_icon.as_mut())?;
+        self.fixture
+            .record(ctx, "standalone-icon-glyph", self.standalone_glyph.as_mut())?;
+        Ok(())
+    }
+
     pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
         self.root
             .width(pct(100.))
@@ -352,23 +419,33 @@ impl Case {
                 }),
             ],
         )?;
-        self.button.configure(
+        self.button.root.configure(
             ctx,
             theme,
-            &self.fixture,
-            "button",
-            MarkerVariant::Border,
+            MarkerProps {
+                variant: MarkerVariant::Border,
+                ..Default::default()
+            },
+        )?;
+        self.button.root.width(px(320.));
+        text(
+            &mut self.button.content,
+            ctx,
+            theme,
             vec![InlineNode::text("Interactive marker")],
         )?;
-        self.button
-            .root
+        self.fixture
+            .record(ctx, "button", self.button.root.root.as_mut())?;
+        self.fixture
+            .lines(ctx, "button", self.button.root.as_mut())?;
+        self.fixture
+            .record(ctx, "button-content", self.button.content.as_mut())?;
+        let button = self.button.root.root.as_mut();
+        button
             .semantic_role(SemanticRole::Button)
             .accessible_name("Interactive marker");
-        self.button
-            .root
-            .cursor_icon(gfx_ui_shadcn::gfx_ui::input::CursorIcon::Default);
         let presses = self.fixture.presses.clone();
-        self.button.root.on_activated(ctx, move |_| {
+        button.on_activated(ctx, move |_| {
             presses.set(presses.get_val() + 1);
             Ok(())
         });
@@ -410,6 +487,7 @@ impl Case {
             .lines(ctx, "nested", self.outer.inner.as_mut())?;
         self.fixture
             .record(ctx, "nested-content", self.outer.content.as_mut())?;
+        self.configure_icons(ctx, theme)?;
         let mut commands = Vec::new();
         for variant in [
             MarkerVariant::Default,

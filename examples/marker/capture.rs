@@ -45,12 +45,15 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         button.role == SemanticRole::Button && button.focusable && button.invokable,
         "Custom Marker root lost caller semantics"
     );
+    ui.find_by_name("the details").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    ui.wait_for_id("button").focused(true).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
     let b = button.bounds;
     ui.click((b.x + b.width / 2., b.y + b.height / 2.), MouseButton::Left)
         .await?;
-    ui.find_by_id("button").await?.focus().await?;
-    ui.press_key(Key::Named(NamedKey::Space)).await?;
-    ui.move_mouse((880., 1080.)).await?;
+    ui.click((880., 1080.), MouseButton::Left).await?;
+    ui.wait_for_id("button").focused(false).await?;
     let activation = read(&ui).await?["state"].clone();
     anyhow::ensure!(
         activation["presses"] == 2 && exposed_images == 0,

@@ -60,10 +60,31 @@ pub fn marker_variants(variant: MarkerVariant) -> MarkerRecipe {
     }
 }
 
+/// A native render target whose border and background paint on the same root as its layout.
+pub trait MarkerSurface: StyleExt + 'static {
+    fn marker_surface_mut(&mut self) -> &mut Rect;
+}
+
+impl MarkerSurface for Rect {
+    fn marker_surface_mut(&mut self) -> &mut Rect {
+        self
+    }
+}
+
+impl MarkerSurface for DynChildren {
+    fn marker_surface_mut(&mut self) -> &mut Rect {
+        self.surface_mut()
+    }
+}
+
+/// Marker with a dynamic authored child host.
+pub type Marker = MarkerRender<DynChildren>;
+
+/// The source render slot represented by one retained caller-supplied native root.
 #[component(hierarchy:root {before after},initialize:initialize,prepare:prepare)]
-pub struct Marker {
+pub struct MarkerRender<W: MarkerSurface = DynChildren> {
     #[child]
-    pub root: DynChildren,
+    pub root: W,
     /// Native generated before-box; ordered independently of authored children.
     #[child]
     pub before: Rect,
@@ -75,11 +96,11 @@ pub struct Marker {
     #[default(None)]
     data: Option<data::Provider>,
 }
-impl Marker {
+impl<W: MarkerSurface> MarkerRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Marker)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
-        Ok(())
+        skin::provide_icons(ctx, self.root.as_ref())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.as_ref().unwrap().prepare(ctx)
@@ -110,7 +131,7 @@ impl Marker {
                     .with("variant", v.as_str()),
             );
         });
-        skin::root(ctx, &mut self.root, part, theme, variant.clone())?;
+        skin::root(ctx, self.root.as_mut(), part, theme, variant.clone())?;
         skin::line(&mut self.before, part, theme, variant.clone(), true);
         skin::line(&mut self.after, part, theme, variant, false);
         Ok(())
@@ -133,6 +154,7 @@ impl MarkerIcon {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Icon)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+        skin::provide_icons(ctx, self.root.as_ref())?;
         self.glyph.visible(false);
         Ok(())
     }

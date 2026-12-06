@@ -25,6 +25,17 @@ function Scene(){
   <Marker variant="border" data-testid="button" render={<button type="button"/>} onClick={()=>setPresses(v=>v+1)} style={{width:320}}><MarkerContent data-testid="button-content">Interactive marker</MarkerContent></Marker>
   <MarkerContent data-testid="standalone" style={{width:112}}>Standalone content without a Marker ancestor.</MarkerContent>
   <Marker variant="separator" data-testid="outer" style={{width:320}}><Marker variant="default" data-testid="nested"><MarkerContent data-testid="nested-content">Nested marker</MarkerContent></Marker></Marker>
+  <div style={{display:'flex',flexDirection:'column',alignItems:'start',gap:12}}>
+   <Marker data-testid="authored-icons" style={{width:320}}>
+    <div style={{display:'flex'}}>
+     <svg data-testid="automatic-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+     <svg data-testid="sized-icon" aria-hidden="true" className="size-authored" style={{width:22,height:10}} viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+    </div>
+   </Marker>
+   <MarkerIcon data-testid="standalone-icon">
+    <svg data-testid="standalone-icon-glyph" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+   </MarkerIcon>
+  </div>
   <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses})}</output>
  </main>;
 }

@@ -45,7 +45,7 @@ fn marker_reference_keeps_all_styles_variants_edge_compositions_and_hash_verifie
             ["separator", "border", "default", "separator"]
         );
         for phase in report["phases"].as_array().unwrap() {
-            assert_eq!(phase["snapshot"]["boxes"].as_array().unwrap().len(), 65);
+            assert_eq!(phase["snapshot"]["boxes"].as_array().unwrap().len(), 70);
         }
         assert_eq!(report["exposedImages"], 0);
         assert_eq!(report["activation"]["presses"], 2);
@@ -78,7 +78,7 @@ fn all_marker_parts_keep_native_geometry_identity_and_caller_host_metrics_across
                 assert_eq!(standalone.bounds.width, 112.);
                 assert_eq!(standalone.bounds.height, 80.);
                 let state = scene.fixture.read(ctx).unwrap();
-                assert_eq!(state["boxes"].as_array().unwrap().len(), 65);
+                assert_eq!(state["boxes"].as_array().unwrap().len(), 70);
                 assert_eq!(state["state"]["variant"], variant.as_str());
                 let button = snapshot.unique_node_by_automation_id("button").unwrap();
                 assert!(button.focusable && button.invokable);

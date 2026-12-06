@@ -14,6 +14,18 @@ caller children, native semantics and activation callbacks remain caller-owned. 
 variant data participate in the common native data cascade; reconfiguration retires old bindings.
 Foreign owner/window rejection happens before mutating current declarations.
 
+Use `MarkerRender<W>` for the source's `render` slot. `MarkerSurface` exposes the
+painted Rect of the caller's actual widget. The layout, data attributes, generated separator
+boxes, border and caller-owned focus and activation all use that root. `Marker` still uses
+a DynChildren root and its existing child handle. Caller width, color and other style overrides
+can be applied to the configured root through ordinary native styling.
+
+Marker and standalone MarkerIcon both provide a 16px fallback and inherited currentColor to
+descendant SVGs. The previous convenience glyph was sized correctly, but a caller-authored
+SVG inside a wrapper used its own intrinsic 24px viewbox. The fallback now resolves through
+the shared SVG ancestry rules. Explicit SVG dimensions retain precedence, and sizing and paint
+stay on the actual SVG.
+
 Root owns source 14px/20px, muted foreground and left alignment, while family/weight remain
 inherited. Root has full width, 16px minimum height, center alignment and an 8px gap. Border adds
 only the source 1px bottom border and 8px bottom padding. Nova and Vega share this recipe.
@@ -52,8 +64,16 @@ pointer and Space activation count twice; decorative SVG descendants expose no i
 `tools/capture_marker.py --exe <release marker binary>` runs the matching native windows.
 `tools/compare_marker.py` verifies input hashes, complete/nonduplicate scenes, live phase order,
 actual committed geometry, generated line widths/heights, activation, semantic exclusion and
-line paint samples. Current matrix: 4 scenes, 16 states, 1,040 part boxes, 336 generated lines,
-8 paint samples; no differences beyond CSS quantization (maximum 0.013671875px).
+paint samples. The latest matrix uses a caller-authored Rect as the interactive root and Tab
+from the inline link into the button. In Windows UI Automation the root exposes ControlType.Button,
+InvokePattern and keyboard focusability. The inline link exposes ControlType.Hyperlink, and
+decorative image nodes are absent. Both engines leave button focus before sampling the resting
+border, because Chromium's UA outline crosses that edge.
+
+The 4 scenes and 16 states cover 1,120 part boxes, 336 generated-line checks and 24 solid
+paint samples. Maximum raw geometry difference is 0.013671875px. All solid samples match
+within two RGB levels. The additional samples cover the authored root's bottom border and
+three inherited SVG colors, including the explicitly sized and standalone icons.
 
 The independent scene must supply its browser body's 14px/20px font context. An initial native
 fixture inherited default 16px/24px for standalone Content and wrapped into a different height.
@@ -78,13 +98,14 @@ rewritten to silence stale-input failures.
 
 ## Remaining acceptance
 
-Arbitrary custom render hosts, standalone inline-formatting combinations, all data/class override
-precedence, additional physical DPI and full raster/UA focus-outline fidelity remain unverified.
+The authored button root, its Tab entry and activation are covered. Additional host layouts,
+standalone inline-formatting combinations, broader override precedence, additional physical DPI
+and raster/UA focus-outline fidelity remain unverified.
 The geometry/interaction checkpoint does not waive those gates or certify full component parity.
 There is no Marker animation in the pinned source; this change does not invent one.
 
 
-## Final checkpoint validation
+## Initial checkpoint validation
 
 The release workspace run passes 791 tests across 80 suites, with three pre-existing ignored
 checks and no failures. It includes installing every available component's owned source into an

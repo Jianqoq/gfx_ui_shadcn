@@ -296,3 +296,46 @@ fn retained_marker_content_link_context_survives_reconfiguration_until_owner_ret
         );
     });
 }
+
+#[test]
+fn marker_uses_svg_fallback_through_wrappers_without_replacing_authored_sizes() {
+    #[component(hierarchy:root { marker { wrapper { automatic authored } } icon { standalone } })]
+    struct Icons {
+        #[child]
+        root: Rect,
+        #[child]
+        marker: Marker,
+        #[child]
+        wrapper: Rect,
+        #[child]
+        automatic: Svg,
+        #[child]
+        authored: Svg,
+        #[child]
+        icon: MarkerIcon,
+        #[child]
+        standalone: Svg,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = Icons::build(ctx).unwrap();
+        scene
+            .marker
+            .configure(ctx, &Theme::default(), MarkerProps::default())
+            .unwrap();
+        scene.icon.configure(ctx, None).unwrap();
+        let document = SvgDocument::parse(SVG, Color::BLACK).unwrap();
+        scene.automatic.document(document.clone());
+        scene
+            .authored
+            .document(document.clone())
+            .width(px(22.))
+            .height(px(10.));
+        scene.standalone.document(document);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (400., 96.)).unwrap();
+
+        assert_eq!(scene.automatic.get_base().get_size(), (16., 16.));
+        assert_eq!(scene.authored.get_base().get_size(), (22., 10.));
+        assert_eq!(scene.standalone.get_base().get_size(), (16., 16.));
+    });
+}

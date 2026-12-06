@@ -1,9 +1,9 @@
-use super::{MarkerVariant, context::Part, marker_variants};
+use super::{MarkerSurface, MarkerVariant, context::Part, marker_variants};
 use crate::theme::Theme;
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Svg},
+    elements::{DynChildren, Rect, Svg, SvgDescendantStyle},
     interaction::PointerEvents,
     layout::{LayoutSlot, StyleExt},
     lib::taffy::{Display, LengthPercentage},
@@ -14,7 +14,7 @@ use gfx_ui::{
 };
 pub(super) fn root(
     ctx: &mut BuildContext,
-    root: &mut DynChildren,
+    root: &mut impl MarkerSurface,
     part: &Part,
     theme: &Theme,
     variant: StateCell<MarkerVariant>,
@@ -26,7 +26,6 @@ pub(super) fn root(
         .min_height(px(16.))
         .align_items(align_center())
         .gap(px(8.));
-    root.surface_mut().color(Color::TRANSPARENT);
     let v = variant.clone();
     root.pad_bottom(&b.cell([v.dependency()], move || {
         LengthPercentage::length(marker_variants(v.get_val()).padding_bottom)
@@ -36,7 +35,9 @@ pub(super) fn root(
         LengthPercentage::length(marker_variants(v.get_val()).border_bottom)
     }));
     let v = variant.clone();
-    root.surface_mut()
+    let surface = root.marker_surface_mut();
+    surface
+        .color(Color::TRANSPARENT)
         .border_widths(&b.cell([v.dependency()], move || BorderWidths {
             top: 0.,
             left: 0.,
@@ -44,8 +45,7 @@ pub(super) fn root(
             bottom: marker_variants(v.get_val()).border_bottom,
         }));
     let t = theme.tokens.clone();
-    root.surface_mut()
-        .border_color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
+    surface.border_color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
     let t = theme.tokens.clone();
     ctx.provide_default_text_style(
         root.id(),
@@ -59,6 +59,24 @@ pub(super) fn root(
     )?;
     Ok(())
 }
+
+/// The source supplies size/currentColor on SVG descendants, including through authored wrappers.
+/// Install on the owning root so explicit sizes on the real SVG keep priority.
+pub(super) fn provide_icons(
+    ctx: &mut BuildContext,
+    root: &impl Widget,
+) -> gfx_ui::errors::Result<()> {
+    ctx.provide_svg_descendant_size(root.id(), Some([16., 16.]))?;
+    ctx.provide_svg_descendant_style(
+        root.id(),
+        SvgDescendantStyle {
+            inherit_current_color: true,
+            ..Default::default()
+        },
+    )?;
+    Ok(())
+}
+
 pub(super) fn line(
     line: &mut Rect,
     part: &Part,

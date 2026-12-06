@@ -2,19 +2,19 @@
   "native_scenes": 4,
   "source_scenes": 4,
   "native_states": 16,
-  "box_comparisons": 1040,
+  "box_comparisons": 1120,
   "generated_line_comparisons": 336,
-  "paint_samples": 8,
+  "paint_samples": 24,
   "maximum_geometry_error": 0.013671875,
   "full_matrix_complete": true,
-  "reference_sha256": "6e44f69e7dd65df88f4f44f51176cbd14aa1d883a745d2c83070b07d342a0bc4",
+  "reference_sha256": "029043960510bd5b17a383cdb85aad5eb62af67f2a88bd48397dbc5b8fd20cb9",
   "differences": [],
   "paint_differences": [],
   "full_component_parity": false,
   "not_compared": [
-    "arbitrary custom render hosts",
+    "alternate root layouts",
     "browser UA focus paint",
     "full raster parity"
   ],
-  "native_binary_sha256": "4a50d961095f6bc8b09fbe55b73b91c20c90fe123dc896bdd346ffafea4275dc"
+  "native_binary_sha256": "cbfbcab4b3a6f554d2f05d8a714c570287f6873c71d1c261becf1fac89828dd8"
 }

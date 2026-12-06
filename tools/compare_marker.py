@@ -1,6 +1,6 @@
 """Compare committed native Marker boxes, generated lines, decoration semantics and activation.
 
-This does not certify arbitrary render hosts, browser UA focus paint or full raster parity.
+Generated lines, custom-root border and inherited SVG ink are sampled away from contour edges.
 """
 import argparse
 import hashlib
@@ -97,6 +97,21 @@ def compare(paths, complete):
                 if max(abs(a-b) for a,b in zip(value,target,strict=True))>2:
                     paint.append({"case":key,"part":side,"native":value,"official":target})
                 samples += 1
+            expected_boxes = {box["name"]: box for box in expected["boxes"]}
+            actual_boxes = {box["name"]: box for box in phase["boxes"]}
+            # The new SVGs use a filled center, away from fractional stroke contours.
+            # The authored button is sampled on its actual bottom border.
+            for part in ("automatic-icon", "sized-icon", "standalone-icon-glyph", "button"):
+                def pixel_point(box):
+                    if part == "button":
+                        return int(box["x"] + box["width"] - 10), int(box["y"] + box["height"] - 1)
+                    return int(box["x"] + box["width"] / 2), int(box["y"] + box["height"] / 2)
+
+                target = browser_image.getpixel(pixel_point(expected_boxes[part]))[:3]
+                value = image.getpixel(pixel_point(actual_boxes[part]))[:3]
+                if max(abs(a-b) for a,b in zip(value, target, strict=True)) > 2:
+                    paint.append({"case":key,"part":part,"native":value,"official":target})
+                samples += 1
     if complete and seen != set(cases):
         raise ValueError(f"Incomplete native matrix {set(cases)-seen}")
     return {"native_scenes":len(seen),"source_scenes":len(cases),"native_states":states,
@@ -104,7 +119,7 @@ def compare(paths, complete):
             "paint_samples":samples,"maximum_geometry_error":max_error,
             "full_matrix_complete":seen==set(cases),"reference_sha256":reference,
             "differences":differences,"paint_differences":paint,"full_component_parity":False,
-            "not_compared":["arbitrary custom render hosts","browser UA focus paint","full raster parity"]}
+            "not_compared":["alternate root layouts","browser UA focus paint","full raster parity"]}
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)

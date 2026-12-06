@@ -19,7 +19,12 @@ try{
   await page.goto(`http://127.0.0.1:4198/marker.html?style=${style}&mode=${mode}`);await page.waitForFunction(()=>typeof window.updateMarker==='function');await settle(page);
   const phases=[];for(const variant of ['separator','border','default','separator']){await page.evaluate(v=>window.updateMarker(v),variant);await settle(page);phases.push({variant,snapshot:await read(page)});}
   const exposedImages=await page.getByRole('img',{name:'Decorative marker icon'}).count();
-  await page.getByTestId('button').click();await page.getByTestId('button').focus();await page.keyboard.press('Space');await settle(page);
+  const button=page.getByRole('button',{name:'Interactive marker',exact:true});
+  await page.getByTestId('details-link').focus();await page.keyboard.press('Tab');
+  if(!(await button.evaluate(el=>document.activeElement===el)))throw Error('Authored Marker root missing from Tab order');
+  await page.keyboard.press('Space');
+  await button.click();
+  await settle(page);
   const activation=await page.getByTestId('state').evaluate(el=>JSON.parse(el.textContent));
   if(activation.presses!==2||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
   const nestedOverride=await page.evaluate(()=>{
@@ -30,7 +35,10 @@ try{
    outer.style.width='320px';content.style.removeProperty('width');outer.dataset.variant='separator';
    return {separator,overridden};
   });await settle(page);
-  await page.mouse.move(880,1080);const frame=`artifacts/browser-marker-${style}-${mode}-default.png`;await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});await page.screenshot({path:path.join(repo,frame)});
+  // Color sampling uses the resting recipe. The UA focus overlay intersects the bottom border.
+  await page.mouse.click(880,1080);await settle(page);
+  if(await button.evaluate(el=>document.activeElement===el))throw Error('Marker still focused in the resting capture');
+  const frame=`artifacts/browser-marker-${style}-${mode}-default.png`;await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});await page.screenshot({path:path.join(repo,frame)});
   if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,name:'default',phases,activation,exposedImages,nestedOverride,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}: captured`,phases[0].snapshot.boxes.length,'boxes');
  }
  const paths=['upstream/base/marker.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/marker.html','reference/marker.tsx','reference/capture-marker.mjs','reference/package-lock.json','reference/generated/reference.css','reference/generated/nova/marker.tsx','reference/generated/vega/marker.tsx','upstream/build/create-style-map.ts','upstream/build/transform-style-map.ts','upstream/build/base-registry.ts','upstream/build/shadcn-tailwind-4.23.0.css','assets/Inter.ttf'];
