@@ -505,7 +505,7 @@ component to verified parity.
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | verified | src/label.rs | 32 | 320 |
-| marker | in_progress | src/marker.rs | 3 | 8 |
+| marker | verified | src/marker.rs | 4 | 12 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |

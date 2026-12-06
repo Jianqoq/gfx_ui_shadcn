@@ -4,7 +4,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         Color,
         build::{BuildContext, Widget},
-        elements::{DynChildren, GeometryHandle, Rect, Svg, SvgDocument},
+        elements::{DynChildren, GeometryHandle, Rect, Svg, SvgDocument, Text},
         layout::StyleExt,
         macros::component,
         prelude::*,
@@ -17,7 +17,8 @@ use gfx_ui_shadcn::{
         Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerRender, MarkerSurface, MarkerVariant,
     },
     prose::{
-        InlineContent, InlineLink, InlineNode, InlineText, TextLink, TextLinkEvents, TextLinkProps,
+        InlineContent, InlineLink, InlineNode, InlineText, InlineWidget, TextLink, TextLinkEvents,
+        TextLinkProps,
     },
     theme::Theme,
 };
@@ -31,6 +32,7 @@ pub struct Fixture {
     direction: StateCell<LayoutDirection>,
     pub presses: StateCell<u32>,
     link_presses: StateCell<u32>,
+    inline_presses: StateCell<u32>,
     boxes: NamedGeometry,
     lines: NamedGeometry,
 }
@@ -41,6 +43,7 @@ impl Default for Fixture {
             direction: StateCell::new(LayoutDirection::Ltr),
             presses: StateCell::new(0),
             link_presses: StateCell::new(0),
+            inline_presses: StateCell::new(0),
             boxes: Default::default(),
             lines: Default::default(),
         }
@@ -97,6 +100,7 @@ impl Fixture {
                 "variant": self.variant.get_val().as_str(),
                 "presses": self.presses.get_val(),
                 "linkPresses": self.link_presses.get_val(),
+                "inlinePresses": self.inline_presses.get_val(),
                 "direction": match self.direction.get_val() {
                     LayoutDirection::Ltr => "ltr",
                     LayoutDirection::Rtl => "rtl",
@@ -105,11 +109,29 @@ impl Fixture {
         }))
     }
 }
+#[component(hierarchy:root { label })]
+struct InlineButton {
+    #[child]
+    root: Rect,
+    #[child]
+    label: Text,
+}
+
 fn text(
     content: &mut MarkerContent,
     ctx: &mut BuildContext,
     theme: &Theme,
     nodes: Vec<InlineNode>,
+) -> anyhow::Result<()> {
+    text_with_widgets(content, ctx, theme, nodes, [])
+}
+
+fn text_with_widgets(
+    content: &mut MarkerContent,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    nodes: Vec<InlineNode>,
+    widgets: impl IntoIterator<Item = InlineWidget> + 'static,
 ) -> anyhow::Result<()> {
     content.configure(ctx)?;
     let t = theme.clone();
@@ -118,12 +140,13 @@ fn text(
         .root
         .handle()
         .push_with::<InlineText, _>(move |text, ctx| {
-            text.configure(
+            text.configure_with_widgets(
                 ctx,
                 &t,
                 scope.as_ref(),
                 InlineContent::new(nodes)?,
                 TextLinkEvents::new(|_, _| Ok(())),
+                widgets,
             )?;
             Ok(())
         })?;
@@ -582,7 +605,35 @@ impl Case {
                 children: vec![InlineNode::text(label)],
             })
         };
-        text(
+        let inline_fixture = self.fixture.clone();
+        let tokens = theme.tokens.get_val();
+        let inline_button = InlineWidget::with_text_baseline::<InlineButton, _>(
+            "inline-button",
+            move |button, ctx| {
+                button
+                    .root
+                    .width(px(40.))
+                    .height(px(20.))
+                    .align_items(align_center())
+                    .justify_content(justify_center())
+                    .color(tokens.muted)
+                    .semantic_role(SemanticRole::Button)
+                    .accessible_name("Info");
+                button
+                    .label
+                    .text("Info".to_owned())
+                    .color(gfx_ui_shadcn::gfx_ui::Brush::Solid(tokens.foreground));
+                inline_fixture.record(ctx, "inline-button", button.as_mut())?;
+                let presses = inline_fixture.inline_presses.clone();
+                button.root.on_activated(ctx, move |_| {
+                    presses.set(presses.get_val() + 1);
+                    Ok(())
+                });
+                Ok(())
+            },
+            |button| Some(button.label.as_ref()),
+        );
+        text_with_widgets(
             &mut self.mixed_content,
             ctx,
             theme,
@@ -598,9 +649,12 @@ impl Case {
                 link("open-summary", "Open summary"),
                 InlineNode::Break,
                 InlineNode::text("See "),
+                InlineNode::Widget("inline-button".to_owned()),
+                InlineNode::text(" "),
                 InlineNode::Group(vec![link("release-notes", "release notes")]),
                 InlineNode::text(" next."),
             ],
+            [inline_button],
         )?;
         self.fixture
             .record(ctx, "mixed-content", self.mixed_content.as_mut())?;

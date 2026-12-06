@@ -514,3 +514,66 @@ fn marker_link_keeps_its_recipe_when_the_authored_host_rebinds() {
         }
     });
 }
+
+#[test]
+fn marker_separator_selector_stops_at_a_physical_portal_boundary() {
+    #[component(hierarchy:root { marker { content portal_owner { portal_surface { detached } } } })]
+    struct PortalCase {
+        #[child]
+        root: Rect,
+        #[child]
+        marker: Marker,
+        #[child]
+        content: MarkerContent,
+        #[child]
+        portal_owner: Rect,
+        #[child]
+        portal_surface: Rect,
+        #[child]
+        detached: MarkerContent,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = PortalCase::build(ctx).unwrap();
+        scene
+            .marker
+            .configure(
+                ctx,
+                &Theme::default(),
+                MarkerProps {
+                    variant: MarkerVariant::Separator,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.content.configure(ctx).unwrap();
+        scene.detached.configure(ctx).unwrap();
+        let _portal = crate::data::source::Portal::new(
+            ctx,
+            scene.portal_owner.as_ref(),
+            scene.portal_surface.as_ref(),
+        )
+        .unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (160., 120.)).unwrap();
+        assert!(
+            scene
+                .content
+                .part
+                .as_ref()
+                .unwrap()
+                .facts()
+                .get_val()
+                .separator
+        );
+        assert!(
+            !scene
+                .detached
+                .part
+                .as_ref()
+                .unwrap()
+                .facts()
+                .get_val()
+                .separator
+        );
+    });
+}

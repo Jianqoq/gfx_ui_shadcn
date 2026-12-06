@@ -1,0 +1,987 @@
+{
+  "reference_sha256": "96ad30d4e5f041db1016f67fb09e1f927477c7bb6d59d19e76dc9b370b2c10f9",
+  "comparisons": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "reference_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "maximum_channel_difference": 9,
+        "mean_difference_in_outline": 0.2369
+      },
+      "focus_sha256": "c5ea79a72c2452eb6dec8d252508e1d0313f0371413e19e1f6307f6941b560c2"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1,
+      "method": "keyboard",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "reference_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "maximum_channel_difference": 9,
+        "mean_difference_in_outline": 0.2369
+      },
+      "focus_sha256": "c5ea79a72c2452eb6dec8d252508e1d0313f0371413e19e1f6307f6941b560c2"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.25,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          33,
+          41,
+          318,
+          72
+        ],
+        "reference_bounds": [
+          33,
+          41,
+          318,
+          72
+        ],
+        "maximum_channel_difference": 27,
+        "mean_difference_in_outline": 0.4021
+      },
+      "focus_sha256": "c7b0467a3662375e9130e2a6dc6c8759da1d00e3192b9a6e010d3c09a29feed1"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.5,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          40,
+          49,
+          381,
+          86
+        ],
+        "reference_bounds": [
+          40,
+          49,
+          381,
+          86
+        ],
+        "maximum_channel_difference": 17,
+        "mean_difference_in_outline": 0.1455
+      },
+      "focus_sha256": "3d53b6a827f889f9c67e8b37e02d31ee73a89c0a14672e460bb15d512ff68531"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 2,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          54,
+          66,
+          508,
+          114
+        ],
+        "reference_bounds": [
+          54,
+          66,
+          508,
+          114
+        ],
+        "maximum_channel_difference": 25,
+        "mean_difference_in_outline": 0.1744
+      },
+      "focus_sha256": "6b33ce2e83bd59be53d549004879170aeae338036ed315a5ed03e01cfe7234de"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "reference_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "maximum_channel_difference": 33,
+        "mean_difference_in_outline": 1.1671
+      },
+      "focus_sha256": "27a9adcf0d07aca67b2f87c29d138e0bccfbcc3e993fe465f3f84e461b67cb3d"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1,
+      "method": "keyboard",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "reference_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "maximum_channel_difference": 33,
+        "mean_difference_in_outline": 1.1671
+      },
+      "focus_sha256": "27a9adcf0d07aca67b2f87c29d138e0bccfbcc3e993fe465f3f84e461b67cb3d"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.25,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2
+        },
+        "bottom": {
+          "actual_peak": 227,
+          "reference_peak": 227,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        },
+        "left": {
+          "actual_peak": 227,
+          "reference_peak": 227,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        },
+        "right": {
+          "actual_peak": 210,
+          "reference_peak": 210,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          32,
+          40,
+          319,
+          73
+        ],
+        "reference_bounds": [
+          32,
+          40,
+          319,
+          73
+        ],
+        "maximum_channel_difference": 47,
+        "mean_difference_in_outline": 1.0278
+      },
+      "focus_sha256": "3c89bba5e29804480f685ab00e13ba219dc889a0c4ac956015c239400ad40124"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.5,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          39,
+          48,
+          383,
+          87
+        ],
+        "reference_bounds": [
+          39,
+          48,
+          383,
+          87
+        ],
+        "maximum_channel_difference": 55,
+        "mean_difference_in_outline": 1.0019
+      },
+      "focus_sha256": "d192ceb0890fd770df2cf45d9d50f83296376810a6d67d040f26d8f1324c38ec"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 2,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1333
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          52,
+          64,
+          510,
+          116
+        ],
+        "reference_bounds": [
+          52,
+          64,
+          510,
+          116
+        ],
+        "maximum_channel_difference": 68,
+        "mean_difference_in_outline": 0.963
+      },
+      "focus_sha256": "6b930571b1c13f72a6774f27d8c30873057617295a7a5cd4b0b75576e469931a"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "reference_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "maximum_channel_difference": 9,
+        "mean_difference_in_outline": 0.2369
+      },
+      "focus_sha256": "c5ea79a72c2452eb6dec8d252508e1d0313f0371413e19e1f6307f6941b560c2"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1,
+      "method": "keyboard",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "reference_bounds": [
+          27,
+          33,
+          254,
+          57
+        ],
+        "maximum_channel_difference": 9,
+        "mean_difference_in_outline": 0.2369
+      },
+      "focus_sha256": "c5ea79a72c2452eb6dec8d252508e1d0313f0371413e19e1f6307f6941b560c2"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.25,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          33,
+          41,
+          318,
+          72
+        ],
+        "reference_bounds": [
+          33,
+          41,
+          318,
+          72
+        ],
+        "maximum_channel_difference": 27,
+        "mean_difference_in_outline": 0.4021
+      },
+      "focus_sha256": "c7b0467a3662375e9130e2a6dc6c8759da1d00e3192b9a6e010d3c09a29feed1"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.5,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          40,
+          49,
+          381,
+          86
+        ],
+        "reference_bounds": [
+          40,
+          49,
+          381,
+          86
+        ],
+        "maximum_channel_difference": 17,
+        "mean_difference_in_outline": 0.1455
+      },
+      "focus_sha256": "3d53b6a827f889f9c67e8b37e02d31ee73a89c0a14672e460bb15d512ff68531"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 2,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "bottom": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "left": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        },
+        "right": {
+          "actual_peak": 47,
+          "reference_peak": 47,
+          "maximum_channel_difference": 0,
+          "mean_absolute_channel_difference": 0.0
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          54,
+          66,
+          508,
+          114
+        ],
+        "reference_bounds": [
+          54,
+          66,
+          508,
+          114
+        ],
+        "maximum_channel_difference": 25,
+        "mean_difference_in_outline": 0.1744
+      },
+      "focus_sha256": "6b33ce2e83bd59be53d549004879170aeae338036ed315a5ed03e01cfe7234de"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "reference_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "maximum_channel_difference": 33,
+        "mean_difference_in_outline": 1.1671
+      },
+      "focus_sha256": "27a9adcf0d07aca67b2f87c29d138e0bccfbcc3e993fe465f3f84e461b67cb3d"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1,
+      "method": "keyboard",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.125
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "reference_bounds": [
+          26,
+          32,
+          255,
+          58
+        ],
+        "maximum_channel_difference": 33,
+        "mean_difference_in_outline": 1.1671
+      },
+      "focus_sha256": "27a9adcf0d07aca67b2f87c29d138e0bccfbcc3e993fe465f3f84e461b67cb3d"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.25,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2
+        },
+        "bottom": {
+          "actual_peak": 227,
+          "reference_peak": 227,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        },
+        "left": {
+          "actual_peak": 227,
+          "reference_peak": 227,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        },
+        "right": {
+          "actual_peak": 210,
+          "reference_peak": 210,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.2222
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          32,
+          40,
+          319,
+          73
+        ],
+        "reference_bounds": [
+          32,
+          40,
+          319,
+          73
+        ],
+        "maximum_channel_difference": 47,
+        "mean_difference_in_outline": 1.0278
+      },
+      "focus_sha256": "3c89bba5e29804480f685ab00e13ba219dc889a0c4ac956015c239400ad40124"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.5,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1818
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          39,
+          48,
+          383,
+          87
+        ],
+        "reference_bounds": [
+          39,
+          48,
+          383,
+          87
+        ],
+        "maximum_channel_difference": 55,
+        "mean_difference_in_outline": 1.0019
+      },
+      "focus_sha256": "d192ceb0890fd770df2cf45d9d50f83296376810a6d67d040f26d8f1324c38ec"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 2,
+      "method": "explicit_scale",
+      "edges": {
+        "top": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "bottom": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "left": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1429
+        },
+        "right": {
+          "actual_peak": 245,
+          "reference_peak": 245,
+          "maximum_channel_difference": 1,
+          "mean_absolute_channel_difference": 0.1333
+        }
+      },
+      "raster": {
+        "actual_bounds": [
+          52,
+          64,
+          510,
+          116
+        ],
+        "reference_bounds": [
+          52,
+          64,
+          510,
+          116
+        ],
+        "maximum_channel_difference": 68,
+        "mean_difference_in_outline": 0.963
+      },
+      "focus_sha256": "6b930571b1c13f72a6774f27d8c30873057617295a7a5cd4b0b75576e469931a"
+    }
+  ],
+  "failures": [],
+  "native_binary_sha256": "8cb0ea1ce02b8be18ae228eb92f3614d59eee34a290a13ac93b2a020f57788aa"
+}

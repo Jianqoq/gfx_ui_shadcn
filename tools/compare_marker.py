@@ -191,8 +191,7 @@ def compare(paths, complete):
             "box_comparisons":boxes_count,"generated_line_comparisons":lines_count,
             "paint_samples":samples,"anchor_raster_comparisons":anchor_samples,"maximum_geometry_error":max_error,
             "full_matrix_complete":seen==set(cases),"reference_sha256":reference,
-            "differences":differences,"paint_differences":paint,"full_component_parity":False,
-            "not_compared":["alternate root layouts","browser UA focus paint","full raster parity"]}
+            "differences":differences,"paint_differences":paint}
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)

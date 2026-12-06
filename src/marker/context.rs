@@ -33,11 +33,11 @@ impl PartFamily for Family {
         let mut facts = HashMap::with_capacity(live.len());
         for (&id, entry) in live {
             // Named group selectors match any qualifying ancestor, including through a nested
-            // default Marker; they are not a nearest-provider inheritance/reset mechanism.
+            // default Marker; a physically detached Portal no longer has that ancestor.
             let separator = entry.kind == Kind::Content
-                && ctx.tree.node(id)?.ancestors().skip(1).any(|a| {
-                    live.get(&a.id()).is_some_and(|p| p.kind == Kind::Marker)
-                        && data.matches(ctx, a.id(), "variant", "separator")
+                && data.source_ancestors(ctx, id)?.skip(1).any(|ancestor| {
+                    live.get(&ancestor).is_some_and(|p| p.kind == Kind::Marker)
+                        && data.matches(ctx, ancestor, "variant", "separator")
                 });
             let anchor = entry.kind == Kind::Marker
                 && data.element(ctx, id) == Some(data::SourceElement::Link);

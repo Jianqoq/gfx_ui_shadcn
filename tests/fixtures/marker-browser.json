@@ -7,8 +7,8 @@
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/marker.html": "1d7b681437c37cbe8058ae4506a5f3d6d2e989f4ccad0d4ab91f05f0bc82a366",
-    "reference/marker.tsx": "8767daa41f411fab6c408ca1af944bad1457b0ba3e875641b6221d5eb3c147a7",
-    "reference/capture-marker.mjs": "5177c0ca765f23f94f55cd9cbfe6706b2f4f7890d5e3df9e525d0dae409b83ab",
+    "reference/marker.tsx": "0f51b08137b8fd6cd434bea1025a183aa97a5841e7b962ab81b2a203cb4aa883",
+    "reference/capture-marker.mjs": "d3f37d723bbae9d96a744150ca3e845725733b8eb7e5000a64516182e3497944",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/generated/nova/marker.tsx": "2ce79f487552ce49aed2af8151c23d1345cd7ca2df9954491749d0e95dfc77d5",
@@ -1309,6 +1309,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -1984,7 +2002,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -3272,6 +3291,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1070,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -3947,7 +3984,8 @@
               "variant": "border",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -5235,6 +5273,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -5910,7 +5966,8 @@
               "variant": "default",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -7198,6 +7255,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -7873,7 +7948,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -9161,6 +9237,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -9836,7 +9930,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         }
@@ -9845,7 +9940,8 @@
         "variant": "separator",
         "presses": 2,
         "direction": "ltr",
-        "linkPresses": 1
+        "linkPresses": 1,
+        "inlinePresses": 1
       },
       "exposedImages": 0,
       "nestedOverride": {
@@ -9856,10 +9952,15 @@
         "overridden": {
           "width": 120,
           "shrink": "1"
+        },
+        "portaled": {
+          "width": 120,
+          "shrink": "1"
         }
       },
       "tabLinks": [
         "Open summary",
+        "Info",
         "release notes"
       ],
       "underlined": [
@@ -9911,7 +10012,7 @@
         }
       },
       "frame": "artifacts/browser-marker-nova-light-default.png",
-      "frameSha256": "f18e1dc5f21d92cf1367bd7782aaad2051d9fa0f5c58f067aa412ccd45966f76"
+      "frameSha256": "2ad20b5d19752ed89487490da266eff9ed04e2a286f11493b5474af744daeaac"
     },
     {
       "style": "nova",
@@ -11202,6 +11303,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -11877,7 +11996,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -13165,6 +13285,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1070,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -13840,7 +13978,8 @@
               "variant": "border",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -15128,6 +15267,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -15803,7 +15960,8 @@
               "variant": "default",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -17091,6 +17249,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -17766,7 +17942,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -19054,6 +19231,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -19729,7 +19924,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         }
@@ -19738,7 +19934,8 @@
         "variant": "separator",
         "presses": 2,
         "direction": "ltr",
-        "linkPresses": 1
+        "linkPresses": 1,
+        "inlinePresses": 1
       },
       "exposedImages": 0,
       "nestedOverride": {
@@ -19749,10 +19946,15 @@
         "overridden": {
           "width": 120,
           "shrink": "1"
+        },
+        "portaled": {
+          "width": 120,
+          "shrink": "1"
         }
       },
       "tabLinks": [
         "Open summary",
+        "Info",
         "release notes"
       ],
       "underlined": [
@@ -19804,7 +20006,7 @@
         }
       },
       "frame": "artifacts/browser-marker-nova-dark-default.png",
-      "frameSha256": "6580b5ab49b75a7a3086b290b0450d821a8bd075bd602847be6f89f6ef77fc50"
+      "frameSha256": "1d7c802a32043f8e73a319affb47869c8c6f96061e56200ee8497a2d21291317"
     },
     {
       "style": "vega",
@@ -21095,6 +21297,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -21770,7 +21990,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -23058,6 +23279,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1070,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -23733,7 +23972,8 @@
               "variant": "border",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -25021,6 +25261,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -25696,7 +25954,8 @@
               "variant": "default",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -26984,6 +27243,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -27659,7 +27936,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -28947,6 +29225,24 @@
                 "color": "oklch(0.145 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.145 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -29622,7 +29918,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         }
@@ -29631,7 +29928,8 @@
         "variant": "separator",
         "presses": 2,
         "direction": "ltr",
-        "linkPresses": 1
+        "linkPresses": 1,
+        "inlinePresses": 1
       },
       "exposedImages": 0,
       "nestedOverride": {
@@ -29642,10 +29940,15 @@
         "overridden": {
           "width": 120,
           "shrink": "1"
+        },
+        "portaled": {
+          "width": 120,
+          "shrink": "1"
         }
       },
       "tabLinks": [
         "Open summary",
+        "Info",
         "release notes"
       ],
       "underlined": [
@@ -29697,7 +30000,7 @@
         }
       },
       "frame": "artifacts/browser-marker-vega-light-default.png",
-      "frameSha256": "f18e1dc5f21d92cf1367bd7782aaad2051d9fa0f5c58f067aa412ccd45966f76"
+      "frameSha256": "2ad20b5d19752ed89487490da266eff9ed04e2a286f11493b5474af744daeaac"
     },
     {
       "style": "vega",
@@ -30988,6 +31291,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -31663,7 +31984,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -32951,6 +33273,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1070,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -33626,7 +33966,8 @@
               "variant": "border",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -34914,6 +35255,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -35589,7 +35948,8 @@
               "variant": "default",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -36877,6 +37237,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -37552,7 +37930,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "rtl",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         },
@@ -38840,6 +39219,24 @@
                 "color": "oklch(0.985 0 0)"
               },
               {
+                "name": "inline-button",
+                "tag": "button",
+                "slot": null,
+                "variant": null,
+                "ariaHidden": null,
+                "x": 53.25,
+                "y": 1061,
+                "width": 40,
+                "height": 20,
+                "display": "inline-flex",
+                "flexGrow": "0",
+                "flexShrink": "1",
+                "fontSize": "14px",
+                "lineHeight": "20px",
+                "fontWeight": "400",
+                "color": "oklch(0.985 0 0)"
+              },
+              {
                 "name": "anchor-root",
                 "tag": "a",
                 "slot": "marker",
@@ -39515,7 +39912,8 @@
               "variant": "separator",
               "presses": 0,
               "direction": "ltr",
-              "linkPresses": 0
+              "linkPresses": 0,
+              "inlinePresses": 0
             }
           }
         }
@@ -39524,7 +39922,8 @@
         "variant": "separator",
         "presses": 2,
         "direction": "ltr",
-        "linkPresses": 1
+        "linkPresses": 1,
+        "inlinePresses": 1
       },
       "exposedImages": 0,
       "nestedOverride": {
@@ -39535,10 +39934,15 @@
         "overridden": {
           "width": 120,
           "shrink": "1"
+        },
+        "portaled": {
+          "width": 120,
+          "shrink": "1"
         }
       },
       "tabLinks": [
         "Open summary",
+        "Info",
         "release notes"
       ],
       "underlined": [
@@ -39590,7 +39994,7 @@
         }
       },
       "frame": "artifacts/browser-marker-vega-dark-default.png",
-      "frameSha256": "6580b5ab49b75a7a3086b290b0450d821a8bd075bd602847be6f89f6ef77fc50"
+      "frameSha256": "1d7c802a32043f8e73a319affb47869c8c6f96061e56200ee8497a2d21291317"
     }
   ]
 }

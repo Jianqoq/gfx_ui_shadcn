@@ -37,7 +37,7 @@ pub mod dropdown_menu;
 pub mod empty;
 pub mod field;
 mod fieldset;
-mod focus_outline;
+pub mod focus_outline;
 pub mod form;
 pub mod hover_card;
 mod hover_corridor;

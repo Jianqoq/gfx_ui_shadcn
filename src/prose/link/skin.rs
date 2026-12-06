@@ -1,36 +1,19 @@
 //! Source prose decoration and native auto-focus paint, separate from routing/input policy.
 use super::TextLink;
-use crate::theme::{Theme, alpha};
+use crate::theme::Theme;
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     layout::StyleExt,
     prelude::*,
-    props::{BorderRadius, BorderWidths},
     text::{TextStyle, TextUnderline},
 };
 impl TextLink {
     pub(super) fn initialize_skin(&mut self) {
-        self.ring
-            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.root
             .color(Color::TRANSPARENT)
             .min_width(px(0.0))
             .flex_direction(flex_row());
-        // The source auto outline paints a device-fitted 2px stroke around its 1px offset
-        // path. Fit only the focus cue: the link's layout and Text stay fractional.
-        self.ring
-            .pixel_snap(true)
-            .color(Color::TRANSPARENT)
-            .position(absolute())
-            .inset_left(px(-2.0))
-            .inset_right(px(-2.0))
-            .inset_top(px(-2.0))
-            .inset_bottom(px(-2.0))
-            .border_widths(BorderWidths::all(2.0))
-            .border_radius(BorderRadius::all(4.0))
-            .visible(false)
-            .exclude_from_semantics();
     }
     pub(super) fn bind_skin(
         &mut self,
@@ -69,18 +52,13 @@ impl TextLink {
         )?;
         let state = self.control.state.clone();
         let external = self.external_outline.clone();
-        self.ring.visible(
-            &self
-                .bindings
-                .cell([state.dependency(), external.dependency()], move || {
-                    actionable && state.get_val().focused && !external.get_val()
-                }),
-        );
-        let tokens = theme.tokens.clone();
+        let visible = self
+            .bindings
+            .cell([state.dependency(), external.dependency()], move || {
+                actionable && state.get_val().focused && !external.get_val()
+            });
         self.ring
-            .border_color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(alpha(tokens.get_val().ring, 0.5))
-            }));
+            .configure(theme, self.geometry.as_ref().unwrap().clone(), &visible);
         Ok(())
     }
 }

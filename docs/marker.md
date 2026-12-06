@@ -3,8 +3,8 @@
 Pinned source: shadcn/ui Base `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
 `upstream/base/marker.tsx`, including `Marker`, `MarkerIcon`, `MarkerContent` and `markerVariants`.
 Native implementation uses gfx_ui primitives directly. It neither reads nor wraps gfx_components.
-The entry is **in_progress**; the complete registry, App migration and old-library retirement remain
-required. Browser source installation is an acceptance tool only, not the implementation runtime.
+The native Marker contract is verified on Nova and Vega in light and dark. Browser source
+installation is used to capture the reference.
 
 ## Native composition
 
@@ -60,9 +60,9 @@ alignment. An explicit LTR scope inside an RTL scope retains its direction.
 
 Use the shared InlineText host for text, styled spans, line breaks and links within
 MarkerContent. The standalone comparison combines a bold span, plain text, an explicit line
-break and two links. The direct link uses the MarkerContent decoration. A link inside an
-inline group keeps its own authored decoration, and both links enter the regular native Tab
-order.
+break, an embedded button and two links. The direct link uses the MarkerContent decoration.
+A link inside an inline group keeps its own authored decoration. The native Tab order follows
+the text sequence, and Space activates the embedded button.
 
 `MarkerIcon` is 16px square and does not shrink. Its ordinary SVG convenience child inherits
 currentColor. The entire icon subtree is excluded from accessibility, including custom semantic
@@ -74,7 +74,10 @@ with data-variant=separator supplies flex-none and center alignment; an interven
 does not reset that selector. Native data overrides affect selectors independently of variant
 classes. Browser and native edge cases agree: a 300px content inside a 120px nested group shrinks
 to 120px after overriding the outer data variant, not 96px, because the inner root retains its
-source automatic minimum width. No component-local min-width correction is introduced.
+source automatic minimum width. A physically detached Portal cuts off the named group selector.
+Marker originally inspected logical ancestry, so a detached Content still received flex-none.
+It now uses shared physical source ancestry. The regression compares nested and detached
+Content in the same retained tree.
 
 Content's `prose()` supplies the source direct-child link rule: 3px underline offset and foreground
 on hover. Direct ancestry is independent of underline/color choice. The common Prose recipe was
@@ -97,11 +100,11 @@ InvokePattern and keyboard focusability. The inline link exposes ControlType.Hyp
 decorative image nodes are absent. Both engines leave button focus before sampling the resting
 border, because Chromium's UA outline crosses that edge.
 
-The 4 scenes and 20 states cover 1,540 part boxes, 424 generated-line checks and 24 solid
+The 4 scenes and 20 states cover 1,560 part boxes, 424 generated-line checks and 24 solid
 paint samples. Maximum raw geometry difference is 0.013671875px. All solid samples match
 within two RGB levels. The matrix includes live LTR → RTL → LTR and all three variants.
 It checks both separator edges against the browser's physical margins and verifies Tab
-onto the two standalone links. The 900 × 1140 viewport gives the extra two lines room to
+through both standalone links and the button. The 900 × 1140 viewport gives the extra two lines room to
 fit without shrinking earlier flex items.
 
 The authored-root capture adds 24 raster comparisons across resting and hovered anchors,
@@ -136,23 +139,27 @@ manually maintained list. This removes an unnecessary generator edit for every n
 component. The affected official browser oracles are rerun; their source hashes are not simply
 rewritten to silence stale-input failures.
 
-## Remaining acceptance
+## Keyboard focus outline
 
-The authored button root, direction changes, styled inline spans and links are covered.
-Additional authored root and inline embedded-widget layouts, broader override precedence,
-additional physical DPI and raster/UA focus-outline fidelity remain unverified.
-The geometry/interaction checkpoint does not waive those gates or certify full component parity.
-There is no Marker animation in the pinned source; this change does not invent one.
+TextLink previously painted a single translucent ring. The Chromium reference has an additional
+white contrast stroke, visible on dark backgrounds. TextLink now projects the shared
+`AutoOutline` around its committed border box and uses the same keyboard focus state. The
+projection follows the target transform, contributing neither layout size nor a hit or
+accessibility target. Caller-provided roots still own focus behavior. Marker has no source animation.
 
+`reference/capture-marker-focus.mjs` captures the official anchor before and after Tab.
+The native `marker_focus` example captures actual Tab and blur at 100% on the Windows display.
+The same production outline is also rendered offscreen at 100%, 125%, 150% and 200%. Run
+`tools/compare_marker_focus.py` after the four Nova/Vega light/dark runs to compare all
+20 native/reference pairs. Focus bounds match and the maximum straight-edge RGB delta
+is one channel level. DX12 and Chromium anti-alias rounded corners differently. The report
+records the full contour error as well as the four straight transects.
 
-## Initial checkpoint validation
+[Chromium keyboard focus at 100%](screenshots/browser-marker-focus-nova-dark-100-focus.png) ·
+[DX12 keyboard focus at 100%](screenshots/native-marker-focus-nova-dark-live-focus.png) ·
+[Chromium focus at 125%](screenshots/browser-marker-focus-vega-dark-125-focus.png) ·
+[DX12 focus at 125%](screenshots/native-marker-focus-vega-dark-125-focus.png) ·
+[Focus comparison](screenshots/marker-focus-comparison.json)
 
-The release workspace run passes 791 tests across 80 suites, with three pre-existing ignored
-checks and no failures. It includes installing every available component's owned source into an
-independent Cargo workspace, compiling it with warnings denied and running its native semantics.
-Formatting and strict all-target release Clippy pass. Eight reference-generator/source-integrity
-tests and the full 64-component/387-export source check pass. All 30 browser source fixtures have
-valid input hashes after actual recaptures in dependency order. The native Marker matrix is rerun
-against the final release binary after those checks; its comparison and representative native and
-browser images are saved under docs/screenshots. These are checkpoint results, not full registry
-or App replacement acceptance.
+The release native matrix is paired with the
+[geometry and interaction report](screenshots/native-marker-comparison.json).

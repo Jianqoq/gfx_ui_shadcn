@@ -4,10 +4,13 @@ use super::{
     ProseContext,
     context::{Descendants, LinkRecipe},
 };
-use crate::{bindings::Bindings, data::Provider, interaction::Control, theme::Theme};
+use crate::{
+    bindings::Bindings, data::Provider, focus_outline::FocusOutline, interaction::Control,
+    theme::Theme,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{Rect, Text},
+    elements::{GeometryHandle, Rect, Text},
     input::CursorIcon,
     interaction::{ActivationKeys, component_event::Activated},
     layout::LayoutTreeScope,
@@ -51,7 +54,9 @@ pub struct TextLink {
     pub label: Text,
     #[child]
     #[overlay]
-    ring: Rect,
+    ring: FocusOutline,
+    #[default(None)]
+    geometry: Option<GeometryHandle>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]
@@ -84,6 +89,7 @@ impl TextLink {
         self.descendants = Descendants::new(ctx, self.root.as_ref());
         self._source_element = Some(Provider::link(ctx, self.root.as_ref())?);
         self.initialize_skin();
+        self.geometry = Some(self.root.geometry_handle(ctx)?);
         self.bindings.attach(ctx, self.id())
     }
     fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {

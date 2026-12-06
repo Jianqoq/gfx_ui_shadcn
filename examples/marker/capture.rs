@@ -80,11 +80,18 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.click((b.x + b.width / 2., b.y + b.height / 2.), MouseButton::Left)
         .await?;
     let mut tab_links = Vec::new();
-    for name in ["Open summary", "release notes"] {
+    for (role, name) in [
+        (SemanticRole::Link, "Open summary"),
+        (SemanticRole::Button, "Info"),
+        (SemanticRole::Link, "release notes"),
+    ] {
         ui.press_key(Key::Named(NamedKey::Tab)).await?;
         ui.wait_for_name(name).focused(true).await?;
         let node = ui.find_by_name(name).await?.snapshot().await?;
-        anyhow::ensure!(node.role == SemanticRole::Link && node.invokable);
+        anyhow::ensure!(node.role == role && node.invokable);
+        if role == SemanticRole::Button {
+            ui.press_key(Key::Named(NamedKey::Space)).await?;
+        }
         tab_links.push(name);
     }
     ui.press_key(Key::Named(NamedKey::Tab)).await?;
@@ -98,7 +105,10 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("button").focused(false).await?;
     let activation = read(&ui).await?["state"].clone();
     anyhow::ensure!(
-        activation["presses"] == 2 && activation["linkPresses"] == 1 && exposed_images == 0,
+        activation["presses"] == 2
+            && activation["linkPresses"] == 1
+            && activation["inlinePresses"] == 1
+            && exposed_images == 0,
         "Marker activation or decoration semantics differ"
     );
     let frame = format!("artifacts/native-marker-{style}-{mode}-default.png");
@@ -109,8 +119,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"name":"default","phases":phases,
             "activation":activation,"anchors":anchor_frames,"tabLinks":tab_links,"exposedImages":exposed_images,"frame":frame,
-            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(reference)),
-            "full_component_parity":false
+            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(reference))
         }))?,
     )?;
     Ok(())

@@ -12,6 +12,7 @@ function Scene(){
  const [variant,setVariant]=React.useState<typeof variants[number]>('separator'),[presses,setPresses]=React.useState(0);
  const [direction,setDirection]=React.useState<'ltr'|'rtl'>('ltr');
  const [linkPresses,setLinkPresses]=React.useState(0);
+ const [inlinePresses,setInlinePresses]=React.useState(0);
  React.useLayoutEffect(()=>{
   (window as any).updateMarker=([next,flow]:[typeof variant,typeof direction])=>{
    setVariant(next);
@@ -52,7 +53,10 @@ function Scene(){
    <span style={{fontWeight:700}}>Ready</span>{' '}for review.{' '}
    <a href="#open-summary" data-testid="summary-link">Open summary</a>
    <br />
-   {'See '}<span><a href="#release-notes" data-testid="release-link">release notes</a></span>{' next.'}
+   {'See '}<button type="button" data-testid="inline-button" onClick={()=>setInlinePresses(value=>value+1)}
+    style={{display:'inline-flex',width:40,height:20,alignItems:'center',justifyContent:'center',
+      color:'var(--foreground)',background:'var(--muted)'}}>Info</button>{' '}
+   <span><a href="#release-notes" data-testid="release-link">release notes</a></span>{' next.'}
   </MarkerContent>
   <div style={{position:'absolute',left:560,top:36,width:260,display:'flex',flexDirection:'column',gap:12}}>
    <Marker data-testid="anchor-root" render={<a href="#files"/>} onClick={event=>{
@@ -66,7 +70,7 @@ function Scene(){
     <MarkerContent data-testid="semantic-link-label">Role label</MarkerContent>
    </Marker>
   </div>
-  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses,direction,linkPresses})}</output>
+  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses,direction,linkPresses,inlinePresses})}</output>
  </main>;
 }
 createRoot(document.getElementById('root')!).render(<Scene/>);

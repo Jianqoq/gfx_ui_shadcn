@@ -2853,19 +2853,24 @@
       "semantic_tests": [
         "src/marker/tests.rs",
         "tests/marker.rs",
-        "src/prose/inline/body/tests.rs"
+        "src/prose/inline/body/tests.rs",
+        "src/focus_outline/surface.rs"
       ],
       "visual_captures": [
-        "artifacts/browser-marker-nova-light-default.png",
-        "artifacts/browser-marker-nova-dark-default.png",
-        "artifacts/browser-marker-vega-light-default.png",
-        "artifacts/browser-marker-vega-dark-default.png",
-        "artifacts/native-marker-nova-light-default.png",
-        "artifacts/native-marker-nova-dark-default.png",
-        "artifacts/native-marker-vega-light-default.png",
-        "artifacts/native-marker-vega-dark-default.png"
+        "docs/screenshots/browser-marker-nova-light-default.png",
+        "docs/screenshots/browser-marker-nova-dark-default.png",
+        "docs/screenshots/browser-marker-vega-light-default.png",
+        "docs/screenshots/browser-marker-vega-dark-default.png",
+        "docs/screenshots/native-marker-nova-light-default.png",
+        "docs/screenshots/native-marker-nova-dark-default.png",
+        "docs/screenshots/native-marker-vega-light-default.png",
+        "docs/screenshots/native-marker-vega-dark-default.png",
+        "docs/screenshots/browser-marker-focus-nova-dark-100-focus.png",
+        "docs/screenshots/native-marker-focus-nova-dark-live-focus.png",
+        "docs/screenshots/browser-marker-focus-vega-dark-125-focus.png",
+        "docs/screenshots/native-marker-focus-vega-dark-125-focus.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "markerVariants"
       ]

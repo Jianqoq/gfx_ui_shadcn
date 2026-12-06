@@ -57,11 +57,12 @@ try{
   await page.keyboard.press('Space');
   await button.click();
   const tabLinks=[];
-  for(const name of ['Open summary','release notes']){
+  for(const [role,name] of [['link','Open summary'],['button','Info'],['link','release notes']]){
    await page.keyboard.press('Tab');
-   if(!(await page.getByRole('link',{name,exact:true}).evaluate(el=>document.activeElement===el))){
-    throw Error('Unexpected inline link order after the authored Marker button');
+   if(!(await page.getByRole(role,{name,exact:true}).evaluate(el=>document.activeElement===el))){
+    throw Error('Unexpected inline control order after the authored Marker button');
    }
+   if(role==='button')await page.keyboard.press('Space');
    tabLinks.push(name);
   }
   const anchor=page.getByRole('link',{name:'View files',exact:true});
@@ -79,14 +80,23 @@ try{
   if(underlined[0]!==true || underlined[1]!==false)throw Error('Unexpected standalone link rule');
   await settle(page);
   const activation=await page.getByTestId('state').evaluate(el=>JSON.parse(el.textContent));
-  if(activation.presses!==2||activation.linkPresses!==1||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
+  if(activation.presses!==2||activation.linkPresses!==1||activation.inlinePresses!==1||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
   const nestedOverride=await page.evaluate(()=>{
    const outer=document.querySelector('[data-testid=outer]'),content=document.querySelector('[data-testid=nested-content]');
    outer.style.width='120px';content.style.width='300px';
    const read=()=>({width:content.getBoundingClientRect().width,shrink:getComputedStyle(content).flexShrink});
    const separator=read();outer.dataset.variant='default';const overridden=read();
-   outer.style.width='320px';content.style.removeProperty('width');outer.dataset.variant='separator';
-   return {separator,overridden};
+   outer.dataset.variant='separator';
+   const previousParent=content.parentElement;
+   const portal=document.createElement('div');
+   Object.assign(portal.style,{display:'flex',width:'120px'});
+   outer.closest('main').append(portal);
+   portal.append(content);
+   const portaled=read();
+   previousParent.append(content);
+   portal.remove();
+   outer.style.width='320px';content.style.removeProperty('width');
+   return {separator,overridden,portaled};
   });await settle(page);
   // Color sampling uses the resting recipe. The UA focus overlay intersects the bottom border.
   await page.mouse.click(880,1080);await settle(page);

@@ -1,0 +1,463 @@
+{
+  "sources": {
+    "reference/marker.html": "1d7b681437c37cbe8058ae4506a5f3d6d2e989f4ccad0d4ab91f05f0bc82a366",
+    "reference/marker.tsx": "0f51b08137b8fd6cd434bea1025a183aa97a5841e7b962ab81b2a203cb4aa883",
+    "reference/capture-marker-focus.mjs": "d2891e2369528e844715f7ee2bdc4edb6e8706646235f30c37c79668490eb34d",
+    "upstream/base/marker.tsx": "f7daf3c6f9ae5eee31820cd9576d6df3d30b7f348beb9fe4372704812e76384e",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-100-rest.png",
+      "sha256": "9b13e7640a8804f5e8febaf6ae085472822949e6fe71319fbec48362a618f6ca"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-100-focus.png",
+      "sha256": "0d8fdea1b1ab4cbd4ca82d5b9d916eb0ad448c316509d52d5bc03330a0c8e1a0"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-100-rest.png",
+      "sha256": "3c95a2d309a403d6a1b95ecf29520e5f80b59d8d2f2f01d93de1b8cbbacaad6b"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-100-focus.png",
+      "sha256": "7267c12ea89b0df89c4d4c5fef25baa2a2f88d217e0a35b66e7841b913115df8"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-100-rest.png",
+      "sha256": "9b13e7640a8804f5e8febaf6ae085472822949e6fe71319fbec48362a618f6ca"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-100-focus.png",
+      "sha256": "0d8fdea1b1ab4cbd4ca82d5b9d916eb0ad448c316509d52d5bc03330a0c8e1a0"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-100-rest.png",
+      "sha256": "3c95a2d309a403d6a1b95ecf29520e5f80b59d8d2f2f01d93de1b8cbbacaad6b"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-100-focus.png",
+      "sha256": "7267c12ea89b0df89c4d4c5fef25baa2a2f88d217e0a35b66e7841b913115df8"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.25,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-125-rest.png",
+      "sha256": "53abf55f591679a17101f96c5680abf4f8f80bd2abc1b96f340bc854b8cdaa38"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.25,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-125-focus.png",
+      "sha256": "58bd196b4ca9e303da3b451bc87e5bd8dc65f95fc40eedee4dfd6fcbe1d0e25a"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.25,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-125-rest.png",
+      "sha256": "bd9d95311613257131c874df7182ed32536ddea982b698a57aaa26a9830c3caf"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.25,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-125-focus.png",
+      "sha256": "dbb1f639718106db6f5221d2f212d3886bf652a6a5655ac21d1117453fbffe70"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.25,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-125-rest.png",
+      "sha256": "53abf55f591679a17101f96c5680abf4f8f80bd2abc1b96f340bc854b8cdaa38"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.25,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-125-focus.png",
+      "sha256": "58bd196b4ca9e303da3b451bc87e5bd8dc65f95fc40eedee4dfd6fcbe1d0e25a"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.25,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-125-rest.png",
+      "sha256": "bd9d95311613257131c874df7182ed32536ddea982b698a57aaa26a9830c3caf"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.25,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-125-focus.png",
+      "sha256": "dbb1f639718106db6f5221d2f212d3886bf652a6a5655ac21d1117453fbffe70"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.5,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-150-rest.png",
+      "sha256": "bb9ffc1ae8054cd7c3334e6b1f48459d7a2eac524c57fa18422d138076ff78bb"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 1.5,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-150-focus.png",
+      "sha256": "e5b1d7607fc2e4afe1ec94b4cde804b3eb9e0246679e5e287a6de949d5c85fcd"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.5,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-150-rest.png",
+      "sha256": "497bc9d0f0e358b17f5c777332db6808bbef882f3437b7c18c078dfefb62c05d"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 1.5,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-150-focus.png",
+      "sha256": "afb1cb6d98e428158057a539c65bec794cc2abc092cab760f08b43786502abf6"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.5,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-150-rest.png",
+      "sha256": "bb9ffc1ae8054cd7c3334e6b1f48459d7a2eac524c57fa18422d138076ff78bb"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 1.5,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-150-focus.png",
+      "sha256": "e5b1d7607fc2e4afe1ec94b4cde804b3eb9e0246679e5e287a6de949d5c85fcd"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.5,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-150-rest.png",
+      "sha256": "497bc9d0f0e358b17f5c777332db6808bbef882f3437b7c18c078dfefb62c05d"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 1.5,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-150-focus.png",
+      "sha256": "afb1cb6d98e428158057a539c65bec794cc2abc092cab760f08b43786502abf6"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 2,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-200-rest.png",
+      "sha256": "76bfe08ac38590144e6650c31152ae031d03f8dd099a7df1f42d538172e07867"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scale": 2,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-light-200-focus.png",
+      "sha256": "d0573db11480f4a002e12c846b67bf4330e279acf035810502cd321f1933b382"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 2,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-200-rest.png",
+      "sha256": "ae5650114cdc9a2131ed2ffd39a64fd8cba0dacb3e6037dd677881476ac640a9"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scale": 2,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-nova-dark-200-focus.png",
+      "sha256": "2981daac172bfcb4acca2b7f08994dda006e62238025648bb3ac1fa431a78ef7"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 2,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-200-rest.png",
+      "sha256": "76bfe08ac38590144e6650c31152ae031d03f8dd099a7df1f42d538172e07867"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scale": 2,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-light-200-focus.png",
+      "sha256": "d0573db11480f4a002e12c846b67bf4330e279acf035810502cd321f1933b382"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 2,
+      "phase": "rest",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-200-rest.png",
+      "sha256": "ae5650114cdc9a2131ed2ffd39a64fd8cba0dacb3e6037dd677881476ac640a9"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scale": 2,
+      "phase": "focus",
+      "bounds": {
+        "x": 29.25,
+        "y": 34.5,
+        "width": 222.5,
+        "height": 20
+      },
+      "frame": "browser-marker-focus-vega-dark-200-focus.png",
+      "sha256": "2981daac172bfcb4acca2b7f08994dda006e62238025648bb3ac1fa431a78ef7"
+    }
+  ]
+}
