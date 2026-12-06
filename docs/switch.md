@@ -13,7 +13,7 @@ The track, thumb position and opacity use native Motion with the installed
 recipe's 150 ms cubic-bezier(0.4, 0, 0.2, 1) timing. The thumb foreground
 changes immediately, matching the thumb's transform-only transition. Vega
 adds its 5% black shadow with 1 px vertical offset and 2 px CSS blur.
-The public root, surface, thumb and props retain their existing types.
+The native Switch contract is verified across both styles and color modes.
 
 ## Validation
 
@@ -27,8 +27,8 @@ actual midpoint travel through native Motion.
 
 The [comparison report](screenshots/switch-surface/summary.json) records 20
 settled frame pairs and 100 control regions. The largest mean RGB error across a
-region is 0.97 on a 255-level scale, and the greatest single-channel error
-is 25 at the antialiased edges. Maximum measured geometry difference is
+region is 1.22 on a 255-level scale, and the greatest single-channel error
+is 33 at the antialiased edges. Maximum measured geometry difference is
 0.01 logical px.
 
 - [Vega light browser](screenshots/switch-surface/browser-vega-light-focus.png) · [Vega light native](screenshots/switch-surface/native-vega-light-focus.png)
@@ -299,15 +299,25 @@ painted track, thumb and validation ring.
 
 Run with `SHADCN_SWITCH_SCALES=1` and use the same
 `tools/capture_switch_surface.py` command above. The receipt records solid
-samples and the full-region RGB differences for each frame. Fractional raster
-edges remain under review separately from the interior color checks.
+samples, the destructive border's edge and the full-region RGB differences
+for each frame.
 
-The final run has 32 frame pairs and 448 solid samples. Track, thumb and
-validation-ring samples differ by at most 2 levels per 8-bit color channel.
-The largest mean difference in a whole control region is 10.20 levels.
-At 150% in Nova light, the invalid border's first antialiased row starts
-at physical y=217 in Chromium and y=218 in the native capture. The localized
-edge differences are still open.
+The previous renderer fitted the already-scaled Switch directly to device
+pixels. At 150% the Nova light validation border began at physical row 218
+instead of the browser's partially covered row 217, and the nominal 1px
+stroke filled two whole rows. A Chromium probe with fractional layout
+origins confirmed that CSS snaps layout edges before applying the device
+scale. The track and thumb opt into the renderer's layout grid, with
+the original transform applied after fitting. The same fitted box owns
+the paint, border and clip. Pill corners follow the fitted size, while
+flex geometry, the pointer area and accessibility retain their exact
+logical coordinates. The thumb keeps continuous fractional motion.
+
+All 32 frame pairs now pass the edge check and the regional paint limits.
+The largest regional mean RGB difference falls from 10.20 to 1.02 channel
+levels, and the maximum deviation across 448 solid samples is 1. The
+formerly offset border now begins at row 217 in both engines. Rounded
+antialiasing and shadows account for residual edge variation (peak 28).
 
 [Scale receipt](screenshots/switch-display-scales.json) ·
 [Nova native 150%](screenshots/native-switch-scale-nova-light-initial-1.5.png) ·

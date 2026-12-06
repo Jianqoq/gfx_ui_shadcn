@@ -1,10 +1,11 @@
 {
+  "rendererRevision": "8f1bf35589840bd182461ea0ce44c4ee96b5994d",
   "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
   "browser": "158.0.8127.108",
   "browserSources": {
     "reference/switch-surface.html": "03bc36ea733aa9761dc9a9532e2eac4384e795e4ce82c9a6ebaac77ceab464d0",
     "reference/switch-surface.tsx": "a1b587b0450f632d13ea6427d464ef7334fe76eb09f187a5cbd0366ba681e6d3",
-    "reference/capture-switch-surface.mjs": "f8287f74a151b883a6f3174a98a2d1504841049396ad45cc0654f9c350bf859f",
+    "reference/capture-switch-surface.mjs": "c8ceeecb8b088ca8ad401fd4b11f8ea631c52483c922fbe95b2b499ba057667a",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
@@ -17,24 +18,25 @@
   "framePairs": 20,
   "controlRegions": 100,
   "pixelSamples": 94240,
-  "maxRegionMeanRgbDelta": 0.9685185185185186,
-  "maxRgbDelta": 25,
+  "maxRegionMeanRgbDelta": 1.2222222222222223,
+  "maxRgbDelta": 33,
   "maxGeometryDelta": 0.009374618530273438,
-  "nativeBinarySha256": "d1bc1a3a58048cb5019d3efc9977b7ae145021393efc05650c0106335a999b5c",
+  "nativeBinarySha256": "7f4b86e45cd16af57837d574b9ea743ceec00e50a34fa2a4e7ff84d525a3fadf",
   "nativeSources": {
-    "Cargo.lock": "fed964b18b3be2443d0169a5455c320a3c1ef23d22a02f4ac84a0b7e70babcbb",
-    "src/switch.rs": "5f40fba3d386ce1c841ab2ec2a9bafa4f5afe27dcf6e8d96141d7cb4795f485f",
-    "src/checkable.rs": "4345c259b8c08e397e147c6c2e010dd9a828f1955cfeff95d13c37b6a0424d32",
-    "src/checkable/model.rs": "0d588875be5895722294f06bb574e0a58d0e132826d4b91d7e1a757c075b623b",
-    "src/motion.rs": "c7f53f36545036e9b2b9efdb545f383327c01ae70e66e7593be461ae3ab01ce1",
-    "examples/switch_surface.rs": "60bf9611d2319b3029ef106fc3a97711a5cd97e6d19173bbf28eeec1e5bfc490",
+    "Cargo.lock": "c1cbc13f25e6ca58f8fa75e9781f595d59f63b326b5e32fe8f4ab5fddff9aaa9",
+    "src/switch.rs": "488991f0555b700ebfcaf7212a1116eaa4bcc805843ccc4367d0ca8827cfac36",
+    "src/checkable.rs": "092c0bc0a7e99ee86d5f1cb5235bada99a6c7d35847a0c372e300b26e2bbf067",
+    "src/checkable/model.rs": "9a1c84e95a65fab3eabaa585cb178bab45a0e4c919aeb633dfa87a8d0000b837",
+    "src/motion.rs": "bf4f2975a08e2398207c72a1cf581f5f8b122c46cf1804f0f5c42c3cb90dbb01",
+    "examples/switch_surface.rs": "38eb8eda053a18d5b5aa400936ace780186591b5d6eb147bd160d64b8405786b",
     "tests/switch_surface.rs": "f356c643d2608f036339991eeab3c8089576c398b1cde4754150d9930b8b7c82",
-    "tools/capture_switch_surface.py": "736ec6298bd876c5a6ebd6c9a6fb0ccd6bdc873956cc38bc093edd1d3870e9f4"
+    "tools/capture_switch_surface.py": "fe0cb79166c0eef7f933c7bacb73073f9c6f5b9d364605ab641c77769ecad730",
+    "tools/switch_paint.py": "8b918048cf5f24782030b3b5ef8dcc6e5609786a6d23892cd18d98b20dafcc07"
   },
   "reviewCaptureSha256": {
     "browser-vega-light-focus.png": "4861dbde3953bd1f0d4a11d88965b75081c0c6ea62a632ced262f7d5b3d4ef8f",
     "browser-vega-dark-focus.png": "090df59ccd797449ed301e5ed308ff2becb79e1e26f3aa32812497dc69de522a",
-    "native-vega-light-focus.png": "ace561cf4deaf9c51a5f1ea3555197481b3e73f803a7782f5ee1f1dcb48d59f5",
-    "native-vega-dark-focus.png": "96fa0d7d4e090cc6e41761ec594545bbaf0347aeabe3d08ffb6ceb8c2eef7de1"
+    "native-vega-light-focus.png": "8454dc25e5cfee5c11b20251e65e774514d265f0ef686a3956ba638377545ec3",
+    "native-vega-dark-focus.png": "cf9f7bdaf5d973378297217bac713076c645a4852320fb43b5da840f19a92ab6"
   }
 }

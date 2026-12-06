@@ -526,7 +526,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 17 | 26 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 16 | 70 |
+| switch | verified | src/switch.rs | 16 | 70 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |

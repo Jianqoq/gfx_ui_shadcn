@@ -21,14 +21,14 @@ pub use crate::authored_link::AuthoredLink as SwitchRenderLink;
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget, WidgetEventBindings},
-    elements::{DynChildren, Rect},
+    elements::{DynChildren, Rect, RectPixelSnapGrid},
     errors::Result,
     input::CursorIcon,
     interaction::{ActivationKeys, PointerEvents},
     layout::StyleExt,
     macros::component,
     prelude::*,
-    props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
+    props::{BorderWidths, RectShadow, RectShadowLayer},
     semantics::{AssociatedLabelPolicy, SemanticRole},
     var::{State, StateCell},
 };
@@ -282,7 +282,8 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             .height(pct(100.0))
             .flex_direction(flex_row())
             .align_items(align_center())
-            .border_radius(BorderRadius::all(height / 2.0))
+            .pixel_snap_grid(RectPixelSnapGrid::Layout)
+            .pill_border_radius()
             .border_widths(BorderWidths::all(1.0));
         let style = theme.style.clone();
         self.surface.shadows(self.bindings.value(
@@ -345,7 +346,8 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             .width(px(thumb))
             .height(px(thumb))
             .flex_shrink(0.0)
-            .border_radius(BorderRadius::all(thumb / 2.0))
+            .pixel_snap_grid(RectPixelSnapGrid::Layout)
+            .pill_border_radius()
             .color(self.bindings.value([palette.dependency()], move || {
                 Brush::Solid(palette.get_val().foreground)
             }));

@@ -67,19 +67,31 @@ def compare_scales(directory):
                 mid_x = x + width / 2
                 points += [(mid_x, y - 2), (mid_x, y + height + 1),
                            (x - 2, mid_y), (x + width + 1, mid_y)]
+                if mode == "light":
+                    # A neutral light destructive border has lower green than the ring and track.
+                    # Solid samples miss the half-device-pixel row lost by physical fitting.
+                    column = round(mid_x * scale)
+                    search = range(floor((y - 2) * scale), ceil((y + 2) * scale))
+                    source_edge = next((row for row in search if source(column, row)[1] < 150), None)
+                    native_edge = next((row for row in search if native(column, row)[1] < 150), None)
+                    assert source_edge is not None and source_edge == native_edge, (
+                        frame, "invalid border start", source_edge, native_edge,
+                    )
             for logical_x, logical_y in points:
                 px, py = round(logical_x * scale), round(logical_y * scale)
                 delta = max(abs(a - b) for a, b in zip(source(px, py), native(px, py), strict=True))
                 assert delta <= 2, (frame, index, (px, py), delta)
                 samples.append(delta)
-            # Retain the full-region comparison as a diagnostic for fractional edge coverage.
-            # Different edge ramps can disagree sharply even when both solids are correct.
+            # Cover rounded edges and shadows as well as solid colors. Allow the small
+            # coverage differences between the Chromium and DX12 anti-aliasing kernels.
             pixels = [
                 max(abs(a - b) for a, b in zip(source(i, j), native(i, j), strict=True))
                 for j in range(floor((y - 4) * scale), ceil((y + height + 4) * scale))
                 for i in range(floor((x - 4) * scale), ceil((x + width + 4) * scale))
             ]
-            edge_differences.append({"mean": sum(pixels) / len(pixels), "peak": max(pixels)})
+            mean, peak = sum(pixels) / len(pixels), max(pixels)
+            assert mean <= 1.25 and peak <= 32, (frame, index, mean, peak)
+            edge_differences.append({"mean": mean, "peak": peak})
         cases.append({
             "style": style, "mode": mode, "scale": scale, "phase": phase,
             "solidSamples": len(samples), "maxSolidChannelDelta": max(samples),
