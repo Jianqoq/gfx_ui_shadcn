@@ -8,22 +8,46 @@ const root=import.meta.dirname,repo=path.resolve(root,'..');
 const server=await createServer({root,configFile:path.join(root,'vite.config.mjs'),server:{port:4198,strictPort:true}});let browser;
 async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});}
 async function read(page){return page.evaluate(()=>{
- const boxes=[...document.querySelectorAll('[data-testid]')].filter(el=>!['state','details-link'].includes(el.dataset.testid)).map(el=>{const b=el.getBoundingClientRect(),s=getComputedStyle(el);return {name:el.dataset.testid,tag:el.tagName.toLowerCase(),slot:el.dataset.slot??null,variant:el.dataset.variant??null,ariaHidden:el.getAttribute('aria-hidden'),x:b.x,y:b.y,width:b.width,height:b.height,display:s.display,flexGrow:s.flexGrow,flexShrink:s.flexShrink,fontSize:s.fontSize,lineHeight:s.lineHeight,fontWeight:s.fontWeight,color:s.color};});
+ const boxes=[...document.querySelectorAll('[data-testid]')].filter(el=>!['state','details-link','summary-link','release-link'].includes(el.dataset.testid)).map(el=>{const b=el.getBoundingClientRect(),s=getComputedStyle(el);return {name:el.dataset.testid,tag:el.tagName.toLowerCase(),slot:el.dataset.slot??null,variant:el.dataset.variant??null,ariaHidden:el.getAttribute('aria-hidden'),x:b.x,y:b.y,width:b.width,height:b.height,display:s.display,flexGrow:s.flexGrow,flexShrink:s.flexShrink,fontSize:s.fontSize,lineHeight:s.lineHeight,fontWeight:s.fontWeight,color:s.color};});
  const lines=[...document.querySelectorAll('[data-slot=marker]')].map(el=>{const before=getComputedStyle(el,'::before'),after=getComputedStyle(el,'::after');return {name:el.dataset.testid,before:{content:before.content,width:before.width,height:before.height,marginRight:before.marginRight,color:before.backgroundColor},after:{content:after.content,width:after.width,height:after.height,marginLeft:after.marginLeft,color:after.backgroundColor}};});
  return {boxes,lines,state:JSON.parse(document.querySelector('[data-testid=state]').textContent)};
 });}
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const reports=[];
  for(const style of ['nova','vega'])for(const mode of ['light','dark']){
-  const page=await browser.newPage({viewport:{width:900,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({viewport:{width:900,height:1140}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`http://127.0.0.1:4198/marker.html?style=${style}&mode=${mode}`);await page.waitForFunction(()=>typeof window.updateMarker==='function');await settle(page);
-  const phases=[];for(const variant of ['separator','border','default','separator']){await page.evaluate(v=>window.updateMarker(v),variant);await settle(page);phases.push({variant,snapshot:await read(page)});}
+  const phases=[];
+  const liveRoot=await page.getByTestId('live').elementHandle();
+  for(const [variant,direction] of [['separator','ltr'],['border','rtl'],['default','rtl'],['separator','rtl'],['separator','ltr']]){
+   await page.evaluate(state=>window.updateMarker(state),[variant,direction]);
+   await settle(page);
+   const snapshot=await read(page);
+   const icon=snapshot.boxes.find(box=>box.name==='live-icon');
+   const content=snapshot.boxes.find(box=>box.name==='live-content');
+   if ((icon.x>content.x)!==(direction==='rtl') || !(await liveRoot.evaluate(el=>el.isConnected))){
+    throw Error('Marker direction or retained root changed unexpectedly');
+   }
+   phases.push({variant,direction,snapshot});
+  }
   const exposedImages=await page.getByRole('img',{name:'Decorative marker icon'}).count();
   const button=page.getByRole('button',{name:'Interactive marker',exact:true});
   await page.getByTestId('details-link').focus();await page.keyboard.press('Tab');
   if(!(await button.evaluate(el=>document.activeElement===el)))throw Error('Authored Marker root missing from Tab order');
   await page.keyboard.press('Space');
   await button.click();
+  const tabLinks=[];
+  for(const name of ['Open summary','release notes']){
+   await page.keyboard.press('Tab');
+   if(!(await page.getByRole('link',{name,exact:true}).evaluate(el=>document.activeElement===el))){
+    throw Error('Unexpected inline link order after the authored Marker button');
+   }
+   tabLinks.push(name);
+  }
+  const underlined=await page.evaluate(()=>['summary-link','release-link'].map(id=>
+   getComputedStyle(document.querySelector('a[data-testid='+id+']')).textDecorationLine.includes('underline')
+  ));
+  if(underlined[0]!==true || underlined[1]!==false)throw Error('Unexpected standalone link rule');
   await settle(page);
   const activation=await page.getByTestId('state').evaluate(el=>JSON.parse(el.textContent));
   if(activation.presses!==2||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
@@ -39,7 +63,7 @@ try{
   await page.mouse.click(880,1080);await settle(page);
   if(await button.evaluate(el=>document.activeElement===el))throw Error('Marker still focused in the resting capture');
   const frame=`artifacts/browser-marker-${style}-${mode}-default.png`;await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});await page.screenshot({path:path.join(repo,frame)});
-  if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,name:'default',phases,activation,exposedImages,nestedOverride,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}: captured`,phases[0].snapshot.boxes.length,'boxes');
+  if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,name:'default',phases,activation,exposedImages,nestedOverride,tabLinks,underlined,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}: captured`,phases[0].snapshot.boxes.length,'boxes');
  }
  const paths=['upstream/base/marker.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/marker.html','reference/marker.tsx','reference/capture-marker.mjs','reference/package-lock.json','reference/generated/reference.css','reference/generated/nova/marker.tsx','reference/generated/vega/marker.tsx','upstream/build/create-style-map.ts','upstream/build/transform-style-map.ts','upstream/build/base-registry.ts','upstream/build/shadcn-tailwind-4.23.0.css','assets/Inter.ttf'];
  const sources=Object.fromEntries(await Promise.all(paths.map(async file=>[file,createHash('sha256').update(await fs.readFile(path.join(repo,file))).digest('hex')])));

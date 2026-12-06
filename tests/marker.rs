@@ -40,15 +40,29 @@ fn marker_reference_keeps_all_styles_variants_edge_compositions_and_hash_verifie
                 .as_array()
                 .unwrap()
                 .iter()
-                .map(|p| p["variant"].as_str().unwrap())
+                .map(|p| (
+                    p["variant"].as_str().unwrap(),
+                    p["direction"].as_str().unwrap()
+                ))
                 .collect::<Vec<_>>(),
-            ["separator", "border", "default", "separator"]
+            [
+                ("separator", "ltr"),
+                ("border", "rtl"),
+                ("default", "rtl"),
+                ("separator", "rtl"),
+                ("separator", "ltr"),
+            ]
         );
         for phase in report["phases"].as_array().unwrap() {
-            assert_eq!(phase["snapshot"]["boxes"].as_array().unwrap().len(), 70);
+            assert_eq!(phase["snapshot"]["boxes"].as_array().unwrap().len(), 71);
         }
         assert_eq!(report["exposedImages"], 0);
         assert_eq!(report["activation"]["presses"], 2);
+        assert_eq!(
+            report["tabLinks"],
+            serde_json::json!(["Open summary", "release notes"])
+        );
+        assert_eq!(report["underlined"], serde_json::json!([true, false]));
         assert_eq!(report["nestedOverride"]["separator"]["width"], 300);
         assert_eq!(report["nestedOverride"]["overridden"]["width"], 120);
         assert_eq!(report["nestedOverride"]["overridden"]["shrink"], "1");
@@ -70,7 +84,7 @@ fn all_marker_parts_keep_native_geometry_identity_and_caller_host_metrics_across
                 MarkerVariant::Separator,
             ] {
                 scene.fixture.apply(variant);
-                let snapshot = frames::idle(scene.as_mut(), ctx, (900., 1100.)).unwrap();
+                let snapshot = frames::idle(scene.as_mut(), ctx, (900., 1140.)).unwrap();
                 assert_eq!(scene.id(), identity);
                 let standalone = snapshot.unique_node_by_automation_id("standalone").unwrap();
                 // Standalone MarkerContent has no text-sm recipe: it inherits the host's 14/20
@@ -78,7 +92,7 @@ fn all_marker_parts_keep_native_geometry_identity_and_caller_host_metrics_across
                 assert_eq!(standalone.bounds.width, 112.);
                 assert_eq!(standalone.bounds.height, 80.);
                 let state = scene.fixture.read(ctx).unwrap();
-                assert_eq!(state["boxes"].as_array().unwrap().len(), 70);
+                assert_eq!(state["boxes"].as_array().unwrap().len(), 71);
                 assert_eq!(state["state"]["variant"], variant.as_str());
                 let button = snapshot.unique_node_by_automation_id("button").unwrap();
                 assert!(button.focusable && button.invokable);

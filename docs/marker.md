@@ -37,6 +37,20 @@ changing official Taffy or compensating computed coordinates. Lines flex from ze
 high, use theme border color and retain the source 4px inner margins. Hidden variants release
 slots and display no line boxes. They never become accessibility or pointer targets.
 
+Marker reads the nearest authored layout direction through the shared direction scope. Before
+this change the underlying flex row retained its local LTR default when a parent switched to
+RTL. The actual root now consumes the inherited declaration and retains the same element and
+handlers across direction changes. Taffy places the same children and generated boxes in inline
+order. The separator margins remain physical left/right declarations, so they sit on the
+outside of the generated lines in RTL. Marker text still has the source's physical left
+alignment. An explicit LTR scope inside an RTL scope retains its direction.
+
+Use the shared InlineText host for text, styled spans, line breaks and links within
+MarkerContent. The standalone comparison combines a bold span, plain text, an explicit line
+break and two links. The direct link uses the MarkerContent decoration. A link inside an
+inline group keeps its own authored decoration, and both links enter the regular native Tab
+order.
+
 `MarkerIcon` is 16px square and does not shrink. Its ordinary SVG convenience child inherits
 currentColor. The entire icon subtree is excluded from accessibility, including custom semantic
 children, matching aria-hidden. This does not disable caller input. Invalid SVG configuration is
@@ -70,10 +84,12 @@ InvokePattern and keyboard focusability. The inline link exposes ControlType.Hyp
 decorative image nodes are absent. Both engines leave button focus before sampling the resting
 border, because Chromium's UA outline crosses that edge.
 
-The 4 scenes and 16 states cover 1,120 part boxes, 336 generated-line checks and 24 solid
+The 4 scenes and 20 states cover 1,420 part boxes, 424 generated-line checks and 24 solid
 paint samples. Maximum raw geometry difference is 0.013671875px. All solid samples match
-within two RGB levels. The additional samples cover the authored root's bottom border and
-three inherited SVG colors, including the explicitly sized and standalone icons.
+within two RGB levels. The matrix includes live LTR → RTL → LTR and all three variants.
+It checks both separator edges against the browser's physical margins and verifies Tab
+onto the two standalone links. The 900 × 1140 viewport gives the extra two lines room to
+fit without shrinking earlier flex items.
 
 The independent scene must supply its browser body's 14px/20px font context. An initial native
 fixture inherited default 16px/24px for standalone Content and wrapped into a different height.
@@ -98,9 +114,9 @@ rewritten to silence stale-input failures.
 
 ## Remaining acceptance
 
-The authored button root, its Tab entry and activation are covered. Additional host layouts,
-standalone inline-formatting combinations, broader override precedence, additional physical DPI
-and raster/UA focus-outline fidelity remain unverified.
+The authored button root, direction changes, styled inline spans and links are covered.
+Additional authored root and inline embedded-widget layouts, broader override precedence,
+additional physical DPI and raster/UA focus-outline fidelity remain unverified.
 The geometry/interaction checkpoint does not waive those gates or certify full component parity.
 There is no Marker animation in the pinned source; this change does not invent one.
 

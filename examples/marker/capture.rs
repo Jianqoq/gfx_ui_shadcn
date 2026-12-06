@@ -26,9 +26,22 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     ui.wait_for_id("button").visible().await?;
     let mut phases = Vec::new();
-    for variant in ["separator", "border", "default", "separator"] {
+    let live = ui.find_by_id("live").await?.snapshot().await?.id;
+    for (variant, direction) in [
+        ("separator", "ltr"),
+        ("border", "rtl"),
+        ("default", "rtl"),
+        ("separator", "rtl"),
+        ("separator", "ltr"),
+    ] {
+        ui.invoke_command(format!("marker.{direction}")).await?;
         ui.invoke_command(format!("marker.{variant}")).await?;
-        phases.push(json!({"variant":variant,"snapshot":read(&ui).await?}));
+        let snapshot = read(&ui).await?;
+        anyhow::ensure!(
+            ui.find_by_id("live").await?.snapshot().await?.id == live,
+            "Direction or variant changes replaced the Marker root"
+        );
+        phases.push(json!({"variant":variant,"direction":direction,"snapshot":snapshot}));
     }
     let snapshot = ui.semantics_snapshot().await?;
     let exposed_images = snapshot
@@ -52,7 +65,16 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let b = button.bounds;
     ui.click((b.x + b.width / 2., b.y + b.height / 2.), MouseButton::Left)
         .await?;
+    let mut tab_links = Vec::new();
+    for name in ["Open summary", "release notes"] {
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+        ui.wait_for_name(name).focused(true).await?;
+        let node = ui.find_by_name(name).await?.snapshot().await?;
+        anyhow::ensure!(node.role == SemanticRole::Link && node.invokable);
+        tab_links.push(name);
+    }
     ui.click((880., 1080.), MouseButton::Left).await?;
+    ui.wait_for_name("release notes").focused(false).await?;
     ui.wait_for_id("button").focused(false).await?;
     let activation = read(&ui).await?["state"].clone();
     anyhow::ensure!(
@@ -66,7 +88,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-marker-{style}-{mode}-default.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"name":"default","phases":phases,
-            "activation":activation,"exposedImages":exposed_images,"frame":frame,
+            "activation":activation,"tabLinks":tab_links,"exposedImages":exposed_images,"frame":frame,
             "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(reference)),
             "full_component_parity":false
         }))?,

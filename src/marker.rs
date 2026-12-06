@@ -3,6 +3,7 @@ mod context;
 mod skin;
 use crate::{
     data,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     prose::{ProseContext, ProseScope},
     theme::Theme,
 };
@@ -95,14 +96,18 @@ pub struct MarkerRender<W: MarkerSurface = DynChildren> {
     part: Option<Part>,
     #[default(None)]
     data: Option<data::Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl<W: MarkerSurface> MarkerRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Marker)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         skin::provide_icons(ctx, self.root.as_ref())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -132,6 +137,13 @@ impl<W: MarkerSurface> MarkerRender<W> {
             );
         });
         skin::root(ctx, self.root.as_mut(), part, theme, variant.clone())?;
+        // Taffy's flex direction is a local declaration. Resolve the authored
+        // direction through the same window scope as other native flex recipes.
+        let flow = self.direction.as_ref().unwrap().source();
+        self.root
+            .layout_direction(&part.bindings.cell([flow.dependency()], move || {
+                flow.get_val().unwrap_or_default()
+            }));
         skin::line(&mut self.before, part, theme, variant.clone(), true);
         skin::line(&mut self.after, part, theme, variant, false);
         Ok(())

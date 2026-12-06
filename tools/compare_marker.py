@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/fixtures/marker-browser.json"
 TOLERANCE = 0.06  # CSS 1/64px quantization plus native floating-point layout.
 
+def css_pixels(style, field="width"):
+    return float(style[field].removesuffix("px"))
+
+
 def compare(paths, complete):
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     for name, expected in source["sources"].items():
@@ -30,8 +34,11 @@ def compare(paths, complete):
         browser = cases[key]
         if not native.get("capture_completed") or native.get("reference_sha256") != reference:
             raise ValueError(f"Stale/incomplete native capture {key}")
-        if [p["variant"] for p in native["phases"]] != [p["variant"] for p in browser["phases"]]:
-            raise ValueError(f"Wrong live variant sequence {key}")
+        def phase_keys(report):
+            return [(phase["variant"], phase["direction"]) for phase in report["phases"]]
+
+        if phase_keys(native) != phase_keys(browser):
+            raise ValueError(f"Wrong live variant or direction sequence {key}")
         for actual, expected in zip(native["phases"], browser["phases"], strict=True):
             a, b = actual["snapshot"], expected["snapshot"]
             if a["state"] != b["state"]:
@@ -65,22 +72,39 @@ def compare(paths, complete):
                         differences.append({"case":key,"part":name,"missing_native_line":True})
                         continue
                     for field in ["width", "height"]:
-                        target = float(expected_line[field].removesuffix("px"))
+                        target = css_pixels(expected_line, field)
                         delta = abs(line[field]-target)
                         max_error = max(max_error, delta)
                         if delta > TOLERANCE:
                             differences.append({"case":key,"variant":actual["variant"],"part":name,
                                                 "field":field,"native":line[field],"official":target})
+                    if pair["name"] == "live":
+                        # The margins are physical CSS properties. The generated first
+                        # and last flex items reverse under RTL, so those margins end
+                        # up on the outside instead of beside the content.
+                        root = browser_boxes["live"]
+                        if expected["direction"] == "ltr":
+                            x = root["x"] if side == "before" else root["x"] + root["width"] - css_pixels(expected_line)
+                        elif side == "before":
+                            x = (root["x"] + root["width"] - css_pixels(expected_line)
+                                 - css_pixels(expected_line, "marginRight"))
+                        else:
+                            x = root["x"] + css_pixels(expected_line, "marginLeft")
+                        delta = abs(x - line["x"])
+                        max_error = max(max_error, delta)
+                        if delta > TOLERANCE:
+                            differences.append({"case":key,"part":name,"direction":expected["direction"],
+                                                "field":"x","native":line["x"],"official":x})
                     lines_count += 1
             states += 1
-        for field in ["activation", "exposedImages"]:
+        for field in ["activation", "exposedImages", "tabLinks"]:
             if native[field] != browser[field]:
                 differences.append({"case":key,"field":field,"native":native[field],"official":browser[field]})
         source_frame = ROOT/browser["frame"]
         if hashlib.sha256(source_frame.read_bytes()).hexdigest() != browser["frameSha256"]:
             raise ValueError(f"Changed browser raster {key}")
         with Image.open(ROOT/native["frame"]) as image, Image.open(source_frame) as browser_image:
-            if image.size != (900,1100) or image.convert("RGBA").getchannel("A").getextrema() != (255,255):
+            if image.size != (900,1140) or image.convert("RGBA").getchannel("A").getextrema() != (255,255):
                 raise ValueError(f"Incomplete native frame {key}")
             # Sample the two generated lines of a plain, wide separator away from glyphs.
             phase = native["phases"][-1]["snapshot"]

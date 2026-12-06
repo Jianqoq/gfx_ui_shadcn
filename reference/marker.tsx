@@ -10,7 +10,13 @@ const icon=<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidt
 const variants=['default','separator','border'] as const;
 function Scene(){
  const [variant,setVariant]=React.useState<typeof variants[number]>('separator'),[presses,setPresses]=React.useState(0);
- React.useLayoutEffect(()=>{(window as any).updateMarker=(next:typeof variant)=>setVariant(next);},[]);
+ const [direction,setDirection]=React.useState<'ltr'|'rtl'>('ltr');
+ React.useLayoutEffect(()=>{
+  (window as any).updateMarker=([next,flow]:[typeof variant,typeof direction])=>{
+   setVariant(next);
+   setDirection(flow);
+  };
+ },[]);
  return <main className={`style-${style}${mode==='dark'?' dark':''}`} style={{...theme,width:900,minHeight:1000,padding:24,display:'flex',flexDirection:'column',gap:20,background:'var(--background)',color:'var(--foreground)'}}>
   {variants.map(value=><section key={value} style={{display:'flex',gap:24,alignItems:'flex-start'}}>
    {[320,112].map(width=><div key={width} style={{width,display:'flex',flexDirection:'column',gap:12}}>
@@ -20,7 +26,12 @@ function Scene(){
     </Marker>)}
    </div>)}
   </section>)}
-  <Marker variant={variant} data-testid="live" style={{width:320}}><MarkerIcon data-testid="live-icon">{icon}</MarkerIcon><MarkerContent data-testid="live-content">Live marker</MarkerContent></Marker>
+  <section dir={direction} style={{width:320}}>
+   <Marker variant={variant} data-testid="live">
+    <MarkerIcon data-testid="live-icon">{icon}</MarkerIcon>
+    <MarkerContent data-testid="live-content">Live marker</MarkerContent>
+   </Marker>
+  </section>
   <Marker variant="separator" data-testid="links" style={{width:320}}><MarkerContent data-testid="links-content">Read <a href="#details" data-testid="details-link">the details</a></MarkerContent></Marker>
   <Marker variant="border" data-testid="button" render={<button type="button"/>} onClick={()=>setPresses(v=>v+1)} style={{width:320}}><MarkerContent data-testid="button-content">Interactive marker</MarkerContent></Marker>
   <MarkerContent data-testid="standalone" style={{width:112}}>Standalone content without a Marker ancestor.</MarkerContent>
@@ -36,7 +47,13 @@ function Scene(){
     <svg data-testid="standalone-icon-glyph" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
    </MarkerIcon>
   </div>
-  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses})}</output>
+  <MarkerContent data-testid="mixed-content" style={{display:'block',width:248}}>
+   <span style={{fontWeight:700}}>Ready</span>{' '}for review.{' '}
+   <a href="#open-summary" data-testid="summary-link">Open summary</a>
+   <br />
+   {'See '}<span><a href="#release-notes" data-testid="release-link">release notes</a></span>{' next.'}
+  </MarkerContent>
+  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses,direction})}</output>
  </main>;
 }
 createRoot(document.getElementById('root')!).render(<Scene/>);

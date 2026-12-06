@@ -8,8 +8,10 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::*,
         semantics::SemanticRole,
+        text::{TextSpanStyle, TextWeight},
         var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     marker::{
         Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerRender, MarkerSurface, MarkerVariant,
     },
@@ -23,6 +25,7 @@ type NamedGeometry = Rc<RefCell<Vec<(String, GeometryHandle)>>>;
 #[derive(Clone)]
 pub struct Fixture {
     pub variant: StateCell<MarkerVariant>,
+    direction: StateCell<LayoutDirection>,
     pub presses: StateCell<u32>,
     boxes: NamedGeometry,
     lines: NamedGeometry,
@@ -31,6 +34,7 @@ impl Default for Fixture {
     fn default() -> Self {
         Self {
             variant: StateCell::new(MarkerVariant::Separator),
+            direction: StateCell::new(LayoutDirection::Ltr),
             presses: StateCell::new(0),
             boxes: Default::default(),
             lines: Default::default(),
@@ -81,9 +85,18 @@ impl Fixture {
                 })
                 .collect()
         };
-        Ok(
-            json!({"boxes":read(&self.boxes,true)?,"lines":read(&self.lines,false)?,"state":{"variant":self.variant.get_val().as_str(),"presses":self.presses.get_val()}}),
-        )
+        Ok(json!({
+            "boxes": read(&self.boxes, true)?,
+            "lines": read(&self.lines, false)?,
+            "state": {
+                "variant": self.variant.get_val().as_str(),
+                "presses": self.presses.get_val(),
+                "direction": match self.direction.get_val() {
+                    LayoutDirection::Ltr => "ltr",
+                    LayoutDirection::Rtl => "rtl",
+                },
+            },
+        }))
     }
 }
 fn text(
@@ -259,8 +272,9 @@ struct AuthoredButton {
 }
 
 #[component(hierarchy:root {page {
-    rows live {live_icon live_content} links button standalone outer
+    rows live_direction { live {live_icon live_content} } links button standalone outer
     icons { icons_marker { icon_wrapper { automatic_icon sized_icon } } standalone_icon { standalone_glyph } }
+    mixed_content
 }})]
 pub struct Case {
     #[child]
@@ -269,6 +283,8 @@ pub struct Case {
     page: Rect,
     #[child]
     rows: DynChildren,
+    #[child]
+    live_direction: LayoutDirectionProvider<Rect>,
     #[child]
     live: Marker,
     #[child]
@@ -297,6 +313,8 @@ pub struct Case {
     standalone_icon: MarkerIcon,
     #[child]
     standalone_glyph: Svg,
+    #[child]
+    mixed_content: MarkerContent,
     #[default(Fixture::default())]
     pub fixture: Fixture,
     #[default(State::new(String::new()))]
@@ -377,6 +395,13 @@ impl Case {
                 Ok(())
             })?;
         }
+        self.live_direction
+            .configure(ctx, &self.fixture.direction)?;
+        self.live_direction
+            .root
+            .width(px(320.))
+            .flex_direction(flex_column())
+            .color(Color::TRANSPARENT);
         self.live.configure(
             ctx,
             theme,
@@ -385,7 +410,6 @@ impl Case {
                 ..Default::default()
             },
         )?;
-        self.live.width(px(320.));
         self.live_icon.configure(ctx, Some(SVG))?;
         self.live_icon
             .glyph
@@ -488,7 +512,50 @@ impl Case {
         self.fixture
             .record(ctx, "nested-content", self.outer.content.as_mut())?;
         self.configure_icons(ctx, theme)?;
+        self.mixed_content.width(px(248.));
+        let link = |id: &str, label| {
+            InlineNode::Link(InlineLink {
+                id: id.into(),
+                href: Some(format!("#{id}")),
+                accessible_name: None,
+                children: vec![InlineNode::text(label)],
+            })
+        };
+        text(
+            &mut self.mixed_content,
+            ctx,
+            theme,
+            vec![
+                InlineNode::styled(
+                    "Ready",
+                    TextSpanStyle {
+                        weight: Some(TextWeight::BOLD),
+                        ..Default::default()
+                    },
+                ),
+                InlineNode::text(" for review. "),
+                link("open-summary", "Open summary"),
+                InlineNode::Break,
+                InlineNode::text("See "),
+                InlineNode::Group(vec![link("release-notes", "release notes")]),
+                InlineNode::text(" next."),
+            ],
+        )?;
+        self.fixture
+            .record(ctx, "mixed-content", self.mixed_content.as_mut())?;
+
         let mut commands = Vec::new();
+        for (name, direction) in [("ltr", LayoutDirection::Ltr), ("rtl", LayoutDirection::Rtl)] {
+            let source = self.fixture.direction.clone();
+            commands.push(gfx_ui_shadcn::gfx_ui::Command::new(
+                format!("marker.{name}"),
+                "Change Marker direction",
+                move |_| {
+                    source.set_if_changed(direction);
+                    Ok(())
+                },
+            ));
+        }
         for variant in [
             MarkerVariant::Default,
             MarkerVariant::Separator,

@@ -339,3 +339,92 @@ fn marker_uses_svg_fallback_through_wrappers_without_replacing_authored_sizes() 
         assert_eq!(scene.standalone.get_base().get_size(), (16., 16.));
     });
 }
+
+#[test]
+fn marker_tracks_inherited_inline_direction_without_remounting_its_authored_root() {
+    use crate::layout_direction::{LayoutDirection, LayoutDirectionProvider};
+
+    #[component(hierarchy:root { marker { icon content } reset { fixed { fixed_icon fixed_content } } })]
+    struct Directional {
+        #[child]
+        root: LayoutDirectionProvider<Rect>,
+        #[child]
+        marker: MarkerRender<Rect>,
+        #[child]
+        icon: MarkerIcon,
+        #[child]
+        content: MarkerContent,
+        #[child]
+        reset: LayoutDirectionProvider<Rect>,
+        #[child]
+        fixed: Marker,
+        #[child]
+        fixed_icon: MarkerIcon,
+        #[child]
+        fixed_content: MarkerContent,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = Directional::build(ctx).unwrap();
+        let direction = StateCell::new(LayoutDirection::Ltr);
+        scene.root.configure(ctx, &direction).unwrap();
+        scene
+            .root
+            .width(px(120.))
+            .height(px(100.))
+            .flex_direction(flex_column());
+        scene
+            .marker
+            .configure(
+                ctx,
+                &Theme::default(),
+                MarkerProps {
+                    variant: MarkerVariant::Separator,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.icon.configure(ctx, None).unwrap();
+        scene.content.configure(ctx).unwrap();
+        scene.content.width(px(20.)).height(px(20.));
+
+        scene.reset.configure(ctx, LayoutDirection::Ltr).unwrap();
+        scene
+            .fixed
+            .configure(ctx, &Theme::default(), MarkerProps::default())
+            .unwrap();
+        scene.fixed_icon.configure(ctx, None).unwrap();
+        scene.fixed_content.configure(ctx).unwrap();
+        scene.fixed_content.width(px(20.)).height(px(20.));
+
+        let marker_id = scene.marker.root.id();
+        for rtl in [false, true, false] {
+            direction.set(if rtl {
+                LayoutDirection::Rtl
+            } else {
+                LayoutDirection::Ltr
+            });
+            settled_semantic_snapshot(scene.as_mut(), ctx, (120., 100.)).unwrap();
+            let content_x = scene.content.get_base().get_global_pos().0;
+            let icon_x = scene.icon.get_base().get_global_pos().0;
+            let before_x = scene.marker.before.get_base().get_global_pos().0;
+            let after_x = scene.marker.after.get_base().get_global_pos().0;
+            assert_eq!(
+                icon_x > content_x,
+                rtl,
+                "RTL should move the icon to inline start"
+            );
+            assert_eq!(
+                before_x > after_x,
+                rtl,
+                "generated lines follow inline order"
+            );
+            assert_eq!(scene.marker.root.id(), marker_id);
+            assert!(
+                scene.fixed_icon.get_base().get_global_pos().0
+                    < scene.fixed_content.get_base().get_global_pos().0,
+                "an explicit nested LTR scope should keep its inline flow",
+            );
+        }
+    });
+}
