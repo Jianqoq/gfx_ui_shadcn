@@ -104,9 +104,10 @@ fits within three units. All 312 ink checks and all retained-owner actions
 pass. The optical-none control differs by up to 2.509766px. The fresh Chromium
 capture has identical measured rows and source hashes to the committed fixture.
 
-Arbitrary-content geometry/overflow, complete label naming, general portal association,
-pointer/focus timing and broader raster review remain open;
-Label and Field remain in progress.
+The later [authored caption](#authored-caption-text) and [declared target](#declared-control-targets)
+checks cover platform naming and click/focus in additional real windows.
+Narrow custom-content overflow, full RTL composition, and broader physical
+portal associations remain open.
 
 Reproduce with:
 
@@ -124,11 +125,17 @@ report the separate optical-none control.
 
 ## Current implicit association
 
-The implicit target is the first connected native control in current authored
-descendant order, including disabled or CSS-hidden controls. Source render-null
-absence removes a subtree from that order. A control moved outside the Label is
-no longer an implicit candidate; moving it back uses its new position. Explicit
-targets retain their separate policy. FieldLabel shares the same implementation.
+A standalone Label with custom descendants discovers the first labelable
+control in current authored order. Native Button, Input, Textarea, Checkbox and
+Switch register their selection and naming surfaces with the window's existing
+label index. The explicit target takes precedence, and existing LabelLink
+connections also participate. FieldLabel keeps its Field and manual
+association policies.
+
+Disabled and CSS-hidden controls retain their authored position. Source-absent
+subtrees and physical Portal branches are skipped. Reparented controls follow
+their new source position. A retained Button that changes to a custom
+nonnative root withdraws its native labelability on that frame.
 
 The previous implementation added descendants in on_mounted callbacks. Such an
 event could precede attachment, could occur before Label configuration, and did
@@ -138,10 +145,10 @@ identities immediately and projects their current topology in the native
 layout-input preparation phase, after dynamic candidate commit or rollback.
 Failed candidates retain the existing ownership check and cleanup path.
 
-The projection is cached by topology, registration and source-presence revisions.
-It reuses one traversal stack and retained output vector, and reads the native
-authored child iterator directly. Stable layout, hover, unrelated theme changes
-and painting do not rebuild the descendant order or allocate child vectors.
+The window publishes all committed targets and naming relationships in a single
+projection. Each Label caches its authored order by topology, labelability,
+registration and source-presence revisions and reuses the traversal stack.
+Stable layout, hover, unrelated theme changes and painting reuse this state.
 There is no extra layout pass or independent animation clock. Removing the Label
 retires the link; a retired or foreign-window link rejects new connections before
 replacing an existing control's accessible relationship.
@@ -156,8 +163,9 @@ presence. This fixes the aggregate native name concatenating every connected
 Label where Base UI chooses one.
 
 [Order regressions](../tests/label_association_order.rs) cover retained reordering
-and identity, insertion/removal, pre-configuration registration, a disabled first
-control, reparenting out/back, and FieldLabel's shared path. Three additional
+and identity, insertion/removal, controls configured before the label, disabled
+first controls, reparenting, explicit target priority, and live native
+eligibility changes. FieldLabel's existing path is also exercised. Three additional
 [boundary regressions](../src/label/link/tests.rs) cover live source absence versus
 CSS visibility, retired links and foreign-window links.
 
@@ -188,10 +196,27 @@ and SHADCN_MODE=light/dark pair, then:
 python tools/compare_label_order.py artifacts
 ```
 
-These results cover the listed source topology and interaction cases. They do
-not establish multi-label naming, arbitrary physical portal association, full
-custom-content overflow, pointer-down timing or complete component parity.
+The current DX12 rerun matches the same 24 states using automatic discovery
+in the fixture. [Portal boundary and root slot regressions](../src/label/link/tests.rs)
+exercise native source boundaries and default metadata.
 
+
+## Authored caption text
+
+The retained Label root publishes the default `data-slot="label"`. Its text
+seed contributes the visible convenience caption. Passive Text descendants
+inside the custom content host contribute their displayed strings, including
+text queued after initial composition. The prefix and custom children therefore
+appear together in the associated control's name. A caller-authored accessible
+name retains precedence.
+
+The native naming projection previously exposed the convenience caption only.
+The custom host now opts into inherited descendant text using the renderer's
+existing naming machinery. The ordinary Label text retains its separate
+contribution, so it appears once. The mixed convenience and custom caption in
+the acceptance scene now produces Billing name in both Chromium and Windows
+UI Automation across the four theme profiles. See the
+[platform name receipt](screenshots/label-windows-uia.json).
 
 ## Declared control targets
 
@@ -226,8 +251,8 @@ their existing focus-observation and naming behavior.
 [Checkable controls](../tests/checkable_label_names.rs)
 
 The actual multi-label window now exercises this declaration directly. In
-Nova and Vega, light and dark, Windows UI Automation reports the same composed
-Name as Chromium across all four profiles. The separate window comparison
+Nova and Vega, light and dark, Windows UI Automation matches Chromium for
+both multi-label naming and a mixed convenience/custom caption. The separate window comparison
 covers 20 retaining click, type and Tab states. The unchanged typography
 comparison also passes 168 geometry observations with a maximum difference of
 0.02636719 logical px and 312 ink checks. The refreshed pointer matrix
@@ -312,8 +337,8 @@ AutomationSnapshot.name is the authored declaration, which is absent in this
 scene; labelled_by separately carries both named Label nodes. Those are different
 fields. The [declared target verification](#declared-control-targets) now
 captures the actual Windows UI Automation Name separately. Full raster review,
-arbitrary-content naming and overflow, implicit discovery and broader portal
-association are pending. Label, Input, Textarea and Field remain in progress.
+narrow custom-content overflow, RTL composition and broader portal association
+are pending. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:
 

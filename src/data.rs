@@ -386,6 +386,12 @@ impl Reading {
         Ok(())
     }
 
+    pub(crate) fn is_source_child(&self, ctx: &BuildContext, id: ElementId) -> bool {
+        self.0.upgrade().is_some_and(|index| {
+            index.mounted(ctx, id) && index.boundary(id) == source::Boundary::None
+        })
+    }
+
     pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
         self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))
     }

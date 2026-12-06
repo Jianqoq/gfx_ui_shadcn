@@ -50,7 +50,9 @@ impl Position {
 struct Entry {
     id: ElementId,
     model: Weak<Model>,
-    explicit_target: Cell<Option<ElementId>>,
+    native_target: Cell<Option<ElementId>>,
+    native_implicit: Cell<bool>,
+    redraw: Weak<Cell<bool>>,
     position: RefCell<Position>,
 }
 struct Connection {
@@ -58,10 +60,18 @@ struct Connection {
     // A declared Label target supplies a relationship without extra focus observers.
     observe_focus: Option<bool>,
 }
+#[derive(Clone, Copy, Default, Eq, PartialEq)]
+pub(super) enum ReferenceKind {
+    #[default]
+    Manual,
+    Native,
+    Generated,
+}
+
 #[derive(Default)]
 struct Control {
     root: Option<ElementId>,
-    generated_reference: bool,
+    kind: ReferenceKind,
     authored_name: bool,
     field_label: Option<StateCell<Option<ElementId>>>,
     source_parent: Option<ElementId>,
@@ -70,11 +80,12 @@ struct Control {
     focus: HandlerScope,
     blur: HandlerScope,
 }
-struct Index {
+pub(super) struct Index {
     scope: LayoutTreeScope,
     entries: RefCell<HashMap<ElementId, Weak<Entry>>>,
     controls: RefCell<HashMap<ElementId, Control>>,
     revision: Cell<u64>,
+    native_revision: Cell<u64>,
     prepared: Cell<Option<(u64, u64, u64)>>,
     source: data::Reading,
 }
@@ -87,6 +98,7 @@ impl Index {
             entries: RefCell::default(),
             controls: RefCell::default(),
             revision: Cell::new(0),
+            native_revision: Cell::new(0),
             prepared: Cell::new(None),
             source,
         })
@@ -123,7 +135,7 @@ impl Index {
     fn changed(&self) {
         self.revision.set(self.revision.get().wrapping_add(1));
     }
-    fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+    pub(super) fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.scope == *ctx.tree.scope(),
             "Label relationships belong to another window"
@@ -136,23 +148,66 @@ impl Index {
         if self.prepared.get() == Some(key) {
             return Ok(());
         }
+        let entries: Vec<_> = self
+            .entries
+            .borrow()
+            .values()
+            .filter_map(Weak::upgrade)
+            .collect();
+        // Discover targets once for the whole window after native candidates commit.
+        // Release registry borrows before publishing targets to application observers.
+        for entry in &entries {
+            let Some(model) = entry.model.upgrade() else {
+                continue;
+            };
+            let discover = entry.native_implicit.get();
+            let changed = {
+                let controls = self.controls.borrow();
+                model.order.borrow_mut().prepare(
+                    ctx,
+                    entry.id,
+                    discover.then(|| self.native_revision.get()),
+                    |id| {
+                        discover
+                            && controls
+                                .get(&id)
+                                .is_some_and(|c| c.kind != ReferenceKind::Manual)
+                    },
+                )?
+            };
+            if changed {
+                let previous = model.target.get_val();
+                model.refresh_target();
+                if previous != model.target.get_val()
+                    && let Some(redraw) = entry.redraw.upgrade()
+                {
+                    redraw.set(true);
+                }
+            }
+        }
+
         let mut controls = self.controls.borrow_mut();
         for control in controls.values_mut() {
             control.labels.retain(|connection| {
                 connection.observe_focus.is_some() && connection.label.strong_count() != 0
             });
         }
-        // Resolve only after native candidates commit. A newly built Label can name
-        // an editor outside its own candidate without mutating that external owner.
-        for entry in self.entries.borrow().values().filter_map(Weak::upgrade) {
+        for entry in entries {
             entry
                 .position
                 .borrow_mut()
                 .prepare(ctx, entry.id, &self.source)?;
-            if let Some(control) = entry
-                .explicit_target
-                .get()
+            let target = if entry.native_implicit.get() {
+                entry
+                    .model
+                    .upgrade()
+                    .and_then(|model| model.target.get_val())
+            } else {
+                entry.native_target.get()
+            };
+            if let Some(control) = target
                 .and_then(|id| controls.get_mut(&id))
+                .filter(|control| control.kind != ReferenceKind::Manual)
             {
                 let label = Rc::downgrade(&entry);
                 if !control
@@ -182,7 +237,7 @@ impl Index {
             });
             control.source_parent = None;
             control.source_next = None;
-            if control.generated_reference && control.root.is_some() {
+            if control.kind == ReferenceKind::Generated && control.root.is_some() {
                 control.source_parent = self.source.source_parent(ctx, id)?;
                 if let Some(parent) = control.source_parent
                     && control.labels.len() > 1
@@ -213,7 +268,7 @@ impl Index {
         if let Some(label) = control.field_label.as_ref().and_then(StateCell::get_val) {
             return vec![label];
         }
-        if control.generated_reference
+        if control.kind == ReferenceKind::Generated
             && let Some(parent) = control.source_parent
             && let Some(entry) = self.entries.borrow().get(&parent).and_then(Weak::upgrade)
             && entry
@@ -237,7 +292,7 @@ impl Index {
                 && position.root == control.root)
                 .then(|| (entry.id, model.has_explicit_target()))
         });
-        if control.generated_reference {
+        if control.kind == ReferenceKind::Generated {
             let Some((first, _)) = labels.next() else {
                 return Vec::new();
             };
@@ -274,7 +329,15 @@ impl Index {
     fn remove_control(&self, id: ElementId) {
         // Release the registry borrow before publishing focus or association state.
         let models = self.models(id);
-        self.controls.borrow_mut().remove(&id);
+        if self
+            .controls
+            .borrow_mut()
+            .remove(&id)
+            .is_some_and(|c| c.kind != ReferenceKind::Manual)
+        {
+            self.native_revision
+                .set(self.native_revision.get().wrapping_add(1));
+        }
         self.changed();
         for (model, _) in models {
             model.remove_control(id);
@@ -303,7 +366,7 @@ impl Index {
 pub(super) fn use_reference(
     ctx: &mut BuildContext,
     owner: &mut impl Widget,
-    generated: bool,
+    kind: ReferenceKind,
     field_label: Option<StateCell<Option<ElementId>>>,
     authored_name: bool,
 ) -> anyhow::Result<()> {
@@ -312,11 +375,17 @@ pub(super) fn use_reference(
         .upgrade()
         .expect("window owns native label relationships");
     let id = owner.id();
+    if kind == ReferenceKind::Manual && !shared.controls.borrow().contains_key(&id) {
+        return Ok(());
+    }
     shared.register_control(ctx, id)?;
     let mut controls = shared.controls.borrow_mut();
     let control = controls.get_mut(&id).unwrap();
-    if control.generated_reference != generated {
-        control.generated_reference = generated;
+    if control.kind != kind {
+        control.kind = kind;
+        shared
+            .native_revision
+            .set(shared.native_revision.get().wrapping_add(1));
         shared.changed();
     }
     control.field_label = field_label;
@@ -332,7 +401,7 @@ pub(super) fn use_reference(
 
 pub(super) struct Relation {
     entry: Rc<Entry>,
-    index: Weak<Index>,
+    pub(super) index: Weak<Index>,
 }
 impl Relation {
     pub(super) fn new(ctx: &mut BuildContext, root: &impl Widget, model: &Rc<Model>) -> Self {
@@ -340,7 +409,9 @@ impl Relation {
         let entry = Rc::new(Entry {
             id: root.id(),
             model: Rc::downgrade(model),
-            explicit_target: Cell::new(None),
+            native_target: Cell::new(None),
+            native_implicit: Cell::new(false),
+            redraw: Rc::downgrade(&root.get_base().get_redraw_signal()),
             position: RefCell::default(),
         });
         let shared = index
@@ -353,12 +424,18 @@ impl Relation {
         shared.changed();
         Self { entry, index }
     }
-    pub(super) fn bind_explicit(&self, target: Option<ElementId>) -> anyhow::Result<()> {
+    pub(super) fn bind_native(
+        &self,
+        target: Option<ElementId>,
+        implicit: bool,
+    ) -> anyhow::Result<()> {
         let index = self
             .index
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?;
-        if self.entry.explicit_target.replace(target) != target {
+        let changed_target = self.entry.native_target.replace(target) != target;
+        let changed_discovery = self.entry.native_implicit.replace(implicit) != implicit;
+        if changed_target || changed_discovery {
             index.changed();
         }
         Ok(())
@@ -383,7 +460,9 @@ impl Relation {
                 .iter_mut()
                 .find(|connection| connection.label.ptr_eq(&entry))
             {
-                connection.observe_focus = Some(text_input);
+                if connection.observe_focus.replace(text_input).is_none() {
+                    index.changed();
+                }
             } else {
                 control.labels.push(Connection {
                     label: entry,
@@ -421,12 +500,6 @@ impl Relation {
             }
         }
         Ok(Index::targets(&self.index, id))
-    }
-    pub(super) fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
-        self.index
-            .upgrade()
-            .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?
-            .prepare(ctx)
     }
 }
 impl Drop for Relation {

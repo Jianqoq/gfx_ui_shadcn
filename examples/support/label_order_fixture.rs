@@ -22,7 +22,6 @@ pub struct Scene {
 }
 pub fn add(
     content: &DynChildrenHandle,
-    link: gfx_ui_shadcn::label::LabelLink,
     theme: Theme,
     name: &'static str,
     first: bool,
@@ -40,7 +39,6 @@ pub fn add(
             ButtonEvents::default(),
         )?;
         button.automation_id(name);
-        link.connect(ctx, button.as_mut())?;
         Ok(())
     };
     Ok(if first {
@@ -71,17 +69,9 @@ impl Scene {
         self.label.text.automation_id("caption");
         let disabled = StateCell::new(false);
         let content = self.label.content.handle();
-        let first = add(
-            &content,
-            self.label.link(),
-            theme.clone(),
-            "First",
-            false,
-            disabled.clone(),
-        )?;
+        let first = add(&content, theme.clone(), "First", false, disabled.clone())?;
         let second = add(
             &content,
-            self.label.link(),
             theme.clone(),
             "Second",
             false,
@@ -116,7 +106,6 @@ impl Scene {
         )?;
         let inserted = StateCell::new(None);
         let added = inserted.clone();
-        let link = self.label.link();
         let theme = theme.clone();
         let create = content.clone();
         ctx.register_command(
@@ -124,7 +113,6 @@ impl Scene {
             &Command::new("label.insert", "Insert a new first control", move |_| {
                 let id = add(
                     &create,
-                    link.clone(),
                     theme.clone(),
                     "Inserted",
                     true,

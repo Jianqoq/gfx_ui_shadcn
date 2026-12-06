@@ -10,6 +10,7 @@ use crate::{
     button_group::{ButtonGroupItem, ring_radius},
     form::FormButton,
     interaction::{ButtonAvailability, Control},
+    label::LabelLink,
     motion,
     style::{Interaction, Style, button_colors},
     theme::{Mode, Theme, Tokens},
@@ -140,10 +141,9 @@ impl Skin {
             group,
             authored,
         } = setup;
-        let name = props
-            .accessible_name
-            .filter(|name| !name.trim().is_empty())
-            .or_else(|| (!props.label.trim().is_empty()).then_some(props.label));
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        let name =
+            authored_name.or_else(|| (!props.label.trim().is_empty()).then_some(props.label));
         let authored_content = authored.is_some();
         if !authored_content && name.is_none() {
             return Err(anyhow::anyhow!("An icon-only Button requires an accessible name").into());
@@ -646,6 +646,12 @@ impl Skin {
         }
         // Authored content can supply the name without copying its text into ButtonProps.
         // Only the convenience Button has a fixed child set and requires a declared name.
+        LabelLink::use_native_reference(
+            ctx,
+            root,
+            !link && props.native_button,
+            authored_name.is_some(),
+        )?;
         let semantics = root.semantics_handle();
         semantics.set_name_from_descendant_text(authored_content);
         if let Some(name) = name {

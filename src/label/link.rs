@@ -10,6 +10,7 @@ use gfx_ui::{
     interaction::FocusPolicy,
     var::StateCell,
 };
+use relations::ReferenceKind;
 use std::{cell::RefCell, rc::Rc};
 
 /// A control resolved by the enclosing scope, with its corresponding focus behavior.
@@ -43,28 +44,19 @@ impl LabelLink {
             },
         )?;
         self.model.label.set(Some(id));
-        self.relations
-            .replace(Some(relations::Relation::new(ctx, root, &self.model)));
+        let relation = relations::Relation::new(ctx, root, &self.model);
+        let index = relation.index.clone();
+        self.relations.replace(Some(relation));
         let link = self.clone();
         ctx.on_unmount(id, move |_| {
             link.model.retire();
             link.relations.borrow_mut().take();
             Ok(())
         })?;
-        let link = self.clone();
-        let redraw = root.get_base().get_redraw_signal();
         ctx.on_layout_inputs_prepared(id, move |ctx| {
-            // Project only after candidate commit/rollback. Mount chronology cannot describe
-            // initial attachment, retained reorders, reparenting or source-null descendants.
-            let changed = link.model.order.borrow_mut().prepare(ctx, id)?;
-            if changed {
-                let previous = link.model.target.get_val();
-                link.model.refresh_target();
-                if previous != link.model.target.get_val() {
-                    redraw.set(true);
-                }
+            if let Some(index) = index.upgrade() {
+                index.prepare(ctx)?;
             }
-            link.relations.borrow().as_ref().unwrap().prepare(ctx)?;
             Ok(false)
         })?;
         Ok(())
@@ -72,12 +64,17 @@ impl LabelLink {
     pub(crate) fn use_native_reference(
         ctx: &mut BuildContext,
         owner: &mut impl Widget,
+        labelable: bool,
         authored_name: bool,
     ) -> gfx_ui::errors::Result<()> {
         Ok(relations::use_reference(
             ctx,
             owner,
-            false,
+            if labelable {
+                ReferenceKind::Native
+            } else {
+                ReferenceKind::Manual
+            },
             None,
             authored_name,
         )?)
@@ -89,7 +86,15 @@ impl LabelLink {
         generated: bool,
     ) -> gfx_ui::errors::Result<()> {
         Ok(relations::use_reference(
-            ctx, owner, generated, None, false,
+            ctx,
+            owner,
+            if generated {
+                ReferenceKind::Generated
+            } else {
+                ReferenceKind::Native
+            },
+            None,
+            false,
         )?)
     }
 
@@ -102,7 +107,11 @@ impl LabelLink {
         Ok(relations::use_reference(
             ctx,
             owner,
-            generated,
+            if generated {
+                ReferenceKind::Generated
+            } else {
+                ReferenceKind::Native
+            },
             Some(label),
             false,
         )?)
@@ -121,7 +130,7 @@ impl LabelLink {
             .borrow()
             .as_ref()
             .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?
-            .bind_explicit(target)?;
+            .bind_native(target, target.is_none() && implicit_control)?;
         self.rebind(target, implicit_control);
         Ok(())
     }

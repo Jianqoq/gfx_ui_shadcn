@@ -157,3 +157,106 @@ fn a_foreign_window_link_is_rejected_before_changing_a_live_control() {
         });
     });
 }
+
+#[component(hierarchy:root {label {portal {surface {ported}} local}})]
+struct PhysicalLabelScene {
+    #[child]
+    root: Rect,
+    #[child]
+    label: Label,
+    #[child]
+    portal: Rect,
+    #[child]
+    surface: Rect,
+    #[child]
+    ported: Button,
+    #[child]
+    local: Button,
+}
+
+#[test]
+fn implicit_discovery_excludes_contained_portal_surfaces() {
+    with_build_context(|ctx| {
+        let mut scene = PhysicalLabelScene::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.root.width(px(300.)).height(px(160.));
+        scene
+            .label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Choices",
+                    has_custom_content: true,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.label.automation_id("label");
+        for (button, name) in [(&mut scene.ported, "ported"), (&mut scene.local, "local")] {
+            button
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: name,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+            button.automation_id(name);
+        }
+
+        let boundary =
+            crate::data::source::Portal::new(ctx, &*scene.portal, &*scene.surface).unwrap();
+        let bounded = settled_semantic_snapshot(scene.as_mut(), ctx, (300., 160.)).unwrap();
+        let label = bounded.unique_node_by_automation_id("label").unwrap().id;
+        assert_eq!(
+            bounded
+                .unique_node_by_automation_id("local")
+                .unwrap()
+                .labelled_by,
+            [label]
+        );
+        assert!(
+            bounded
+                .unique_node_by_automation_id("ported")
+                .unwrap()
+                .labelled_by
+                .is_empty()
+        );
+        drop(boundary);
+        let joined = settled_semantic_snapshot(scene.as_mut(), ctx, (300., 160.)).unwrap();
+        assert_eq!(
+            joined
+                .unique_node_by_automation_id("ported")
+                .unwrap()
+                .labelled_by,
+            [label]
+        );
+        assert!(
+            joined
+                .unique_node_by_automation_id("local")
+                .unwrap()
+                .labelled_by
+                .is_empty()
+        );
+    });
+}
+
+#[test]
+fn label_registers_its_default_slot_on_the_retained_root() {
+    with_build_context(|ctx| {
+        let mut label = Label::build(ctx).unwrap();
+        let root = label.id();
+        let reading =
+            crate::data::Reading::new(ctx, Rc::downgrade(&label.get_base().get_redraw_signal()));
+        label
+            .configure(ctx, &Theme::default(), LabelProps::default())
+            .unwrap();
+        settled_semantic_snapshot(label.as_mut(), ctx, (240., 80.)).unwrap();
+        assert_eq!(label.root.id(), root);
+        assert_eq!(reading.value(ctx, root, "slot").as_deref(), Some("label"));
+    });
+}

@@ -13,7 +13,10 @@ function Scene() {
   <Label data-testid="first" htmlFor="input">Account name</Label>
   <Label data-testid="second" htmlFor="input">Legal name</Label>
   <Input data-testid="input" id="input" placeholder="Name"/>
-  <Input data-testid="other" placeholder="Other input"/>
+  <Label htmlFor="other">
+   <span>Billing</span><span>name</span>
+  </Label>
+  <Input data-testid="other" id="other" placeholder="Other input"/>
  </main>;
 }
 createRoot(document.getElementById("root")!).render(<Scene/>);

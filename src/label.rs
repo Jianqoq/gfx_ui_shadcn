@@ -1,7 +1,11 @@
 //! Native HTML-style label skin with shared, deferred control association.
 pub(crate) mod link;
 mod typography;
-use crate::{bindings::Bindings, data::Provider, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Provider},
+    theme::Theme,
+};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -13,7 +17,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
 pub use link::LabelLink;
 pub(crate) use typography::Typography;
@@ -55,7 +59,7 @@ pub struct Label {
     #[default(None)]
     typography: Option<Typography>,
     #[default(None)]
-    source_hosts: Option<[Provider; 3]>,
+    source_owners: Option<[Provider; 4]>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(StateCell::new(false))]
@@ -66,7 +70,13 @@ pub struct Label {
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.root.as_ref())?;
-        self.source_hosts = Some([
+        let source = Provider::new(ctx, self.root.as_ref())?;
+        source.bind(
+            ctx,
+            &State::new(Attributes::default().with("slot", "label")),
+        )?;
+        self.source_owners = Some([
+            source,
             Provider::children_host(ctx, self.surface.as_ref())?,
             Provider::children_host(ctx, self.text.as_ref())?,
             Provider::children_host(ctx, self.content.as_ref())?,
@@ -134,6 +144,11 @@ impl Label {
         self.text
             .text(props.text.to_owned())
             .visible(!props.text.is_empty());
+        // The convenience text is already the Label's own name contribution.
+        // Expose passive text in the authored host so related names include that content once.
+        self.content
+            .semantics_handle()
+            .set_name_from_descendant_text(props.has_custom_content);
         self.content
             .visible(props.has_custom_content)
             .flex_direction(flex_row())

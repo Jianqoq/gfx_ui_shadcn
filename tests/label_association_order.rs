@@ -30,7 +30,6 @@ fn configure(label: &mut Label, ctx: &mut BuildContext) {
     label.automation_id("label");
 }
 fn child(label: &Label, ctx_theme: Theme, name: &'static str, index: Option<usize>) -> DynChildId {
-    let link = label.link();
     let setup = move |button: &mut Box<Button>, ctx: &mut BuildContext| {
         button.configure(
             ctx,
@@ -42,7 +41,6 @@ fn child(label: &Label, ctx_theme: Theme, name: &'static str, index: Option<usiz
             ButtonEvents::default(),
         )?;
         button.automation_id(name);
-        link.connect(ctx, button.as_mut())?;
         Ok(())
     };
     let handle = label.content.handle();
@@ -129,7 +127,7 @@ fn removing_the_current_implicit_target_selects_the_next_committed_control() {
     });
 }
 #[test]
-fn connecting_before_label_configuration_does_not_lose_committed_candidates() {
+fn controls_committed_before_label_configuration_are_discovered() {
     with_build_context(|ctx| {
         let (mut label, _, _) = fixture(ctx, false);
         settled_semantic_snapshot(label.as_mut(), ctx, (640., 200.)).unwrap();
@@ -143,7 +141,6 @@ fn disabled_first_control_remains_the_associated_control() {
     with_build_context(|ctx| {
         let (mut label, _, _) = fixture(ctx, true);
         let theme = Theme::default();
-        let link = label.link();
         label
             .content
             .handle()
@@ -159,7 +156,6 @@ fn disabled_first_control_remains_the_associated_control() {
                     ButtonEvents::default(),
                 )?;
                 button.automation_id("Inserted");
-                link.connect(ctx, button.as_mut())?;
                 Ok(())
             })
             .unwrap();
@@ -197,7 +193,6 @@ fn a_retained_control_moved_out_of_the_label_no_longer_owns_its_association() {
             .height(px(240.))
             .flex_direction(flex_column());
         configure(&mut scene.label, ctx);
-        let link = scene.label.link();
         for (control, name) in [(&mut scene.first, "First"), (&mut scene.second, "Second")] {
             control
                 .configure(
@@ -211,7 +206,6 @@ fn a_retained_control_moved_out_of_the_label_no_longer_owns_its_association() {
                 )
                 .unwrap();
             control.automation_id(name);
-            link.connect(ctx, control.as_mut()).unwrap();
         }
         let before = settled_semantic_snapshot(scene.as_mut(), ctx, (640., 240.)).unwrap();
         check(&before, "First");
@@ -231,6 +225,66 @@ fn a_retained_control_moved_out_of_the_label_no_longer_owns_its_association() {
             .unwrap();
         let restored = settled_semantic_snapshot(scene.as_mut(), ctx, (640., 240.)).unwrap();
         check(&restored, "Second");
+    });
+}
+
+#[test]
+fn explicit_targets_and_live_button_kind_take_precedence_over_implicit_order() {
+    with_build_context(|ctx| {
+        let mut scene = StaticScene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let second = scene.second.id();
+        scene.root.width(px(640.)).height(px(240.));
+        scene.label.automation_id("label");
+        for (control, name) in [(&mut scene.first, "First"), (&mut scene.second, "Second")] {
+            control
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: name,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+            control.automation_id(name);
+        }
+        for (native, explicit, target) in [
+            (true, Some(second), "Second"),
+            (true, None, "First"),
+            (false, None, "Second"),
+            (true, None, "First"),
+        ] {
+            scene
+                .label
+                .configure(
+                    ctx,
+                    &theme,
+                    LabelProps {
+                        text: "Choices",
+                        has_custom_content: true,
+                        target: explicit,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            scene
+                .first
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: "First",
+                        native_button: native,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+            let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (640., 240.)).unwrap();
+            check(&snapshot, target);
+        }
     });
 }
 

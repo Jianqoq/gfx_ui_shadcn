@@ -49,16 +49,21 @@ try {
   }
   const cdp=await page.context().newCDPSession(page);
   const {root:dom}=await cdp.send("DOM.getDocument");
-  const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:dom.nodeId,selector:'[data-testid="input"]'});
-  const {nodes}=await cdp.send("Accessibility.getPartialAXTree",{nodeId,fetchRelatives:false});
-  const computed_name=nodes.find(node=>node.role?.value==="textbox")?.name?.value??null;
+  async function platformName(id) {
+   const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:dom.nodeId,selector:`[data-testid="${id}"]`});
+   const {nodes}=await cdp.send("Accessibility.getPartialAXTree",{nodeId,fetchRelatives:false});
+   return nodes.find(node=>node.role?.value==="textbox")?.name?.value??null;
+  }
+  const computed_name=await platformName("input");
+  const fragment_name=await platformName("other");
   assert.equal(computed_name,"Account name Legal name");
-  const report={style,mode,phases,browser_computed_name:computed_name};
+  assert.equal(fragment_name,"Billing name");
+  const report={style,mode,phases,browser_computed_name:computed_name,browser_fragment_name:fragment_name};
   reports.push(report);await cdp.detach();await original.dispose();
   await fs.writeFile(path.join(artifacts,`browser-label-multiple-${style}-${mode}.json`),JSON.stringify(report,null,2)+"\n");
  }
  assert.deepEqual(errors,[]);
- const sources=Object.fromEntries(await Promise.all(["upstream/base/label.tsx","upstream/base/input.tsx"]
+ const sources=Object.fromEntries(await Promise.all(["upstream/base/label.tsx","upstream/base/input.tsx","reference/label-multiple.tsx"]
   .map(async file=>[file,createHash("sha256").update(await fs.readFile(path.join(repo,file))).digest("hex")])));
  const {commit}=JSON.parse(await fs.readFile(path.join(repo,"upstream/manifest.json"),"utf8"));
  await fs.writeFile(path.join(repo,"tests/fixtures/label-multiple-browser.json"),

@@ -14,7 +14,7 @@ pub(super) struct Order {
     pub(super) descendants: Vec<ElementId>,
     pending: Vec<ElementId>,
     revision: u64,
-    prepared: Option<(u64, u64, u64)>,
+    prepared: Option<(u64, u64, u64, Option<u64>)>,
 }
 impl Order {
     pub(super) fn attach(
@@ -58,6 +58,8 @@ impl Order {
         &mut self,
         ctx: &BuildContext,
         root: ElementId,
+        native_revision: Option<u64>,
+        labelable: impl Fn(ElementId) -> bool,
     ) -> gfx_ui::errors::Result<bool> {
         self.validate(ctx)?;
         let source = self.source.as_ref().unwrap();
@@ -65,19 +67,25 @@ impl Order {
             ctx.tree.structure_generation(),
             self.revision,
             source.presence_revision(),
+            native_revision,
         );
         if self.prepared == Some(key) {
             return Ok(false);
         }
         self.descendants.clear();
         self.pending.clear();
-        if !self.connected.is_empty() {
+        if native_revision.is_some() || !self.connected.is_empty() {
             self.pending.push(root);
             while let Some(id) = self.pending.pop() {
-                if !source.is_mounted(ctx, id) {
+                let mounted = if native_revision.is_some() && id != root {
+                    source.is_source_child(ctx, id)
+                } else {
+                    source.is_mounted(ctx, id)
+                };
+                if !mounted {
                     continue;
                 }
-                if id != root && self.connected.contains(&id) {
+                if id != root && (self.connected.contains(&id) || labelable(id)) {
                     self.descendants.push(id);
                 }
                 let start = self.pending.len();

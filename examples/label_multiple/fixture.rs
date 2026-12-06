@@ -1,7 +1,7 @@
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
-        elements::Rect,
+        elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
         prelude::*,
@@ -13,7 +13,7 @@ use gfx_ui_shadcn::{
     text_field::TextFieldState,
     theme::Theme,
 };
-#[component(hierarchy:root {first second input other}, prepare:record_metrics)]
+#[component(hierarchy:root {first second input fragments other}, prepare:record_metrics)]
 pub struct Scene {
     #[child]
     pub root: Rect,
@@ -23,6 +23,8 @@ pub struct Scene {
     pub second: Label,
     #[child]
     pub input: Input,
+    #[child]
+    fragments: Label,
     #[child]
     pub other: Input,
     #[default(StateCell::new(0.0_f32))]
@@ -83,6 +85,23 @@ impl Scene {
             )?;
             label.automation_id(name);
         }
+        self.fragments.configure(
+            ctx,
+            theme,
+            LabelProps {
+                text: "Billing",
+                target: Some(self.other.id()),
+                has_custom_content: true,
+                ..Default::default()
+            },
+        )?;
+        self.fragments
+            .content
+            .handle()
+            .push_with::<Text, _>(|text, _| {
+                text.text("name".to_owned());
+                Ok(())
+            })?;
         Ok(())
     }
 }
