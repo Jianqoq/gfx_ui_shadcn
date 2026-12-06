@@ -89,7 +89,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         self.authored.as_mut().unwrap().prepare(ctx, self.root.id())
     }
 
-    /// Configure the button. Use `accessible_name` or `label` to name the authored content.
+    /// Configure the button. Visible authored text supplies its default accessible name.
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,

@@ -136,9 +136,12 @@ impl Skin {
             group,
             authored,
         } = setup;
-        if props.label.trim().is_empty()
-            && props.accessible_name.is_none_or(|s| s.trim().is_empty())
-        {
+        let name = props
+            .accessible_name
+            .filter(|name| !name.trim().is_empty())
+            .or_else(|| (!props.label.trim().is_empty()).then_some(props.label));
+        let authored_content = authored.is_some();
+        if !authored_content && name.is_none() {
             return Err(anyhow::anyhow!("An icon-only Button requires an accessible name").into());
         }
         let disabled = props
@@ -624,8 +627,16 @@ impl Skin {
                 gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, f64::from(shift.get_val())))
             }));
         }
-        root.accessible_name(props.accessible_name.unwrap_or(props.label))
-            .semantic_invalid(&invalid);
+        // Authored content can supply the name without copying its text into ButtonProps.
+        // Only the convenience Button has a fixed child set and requires a declared name.
+        let semantics = root.semantics_handle();
+        semantics.set_name_from_descendant_text(authored_content);
+        if let Some(name) = name {
+            semantics.set_name(name);
+        } else {
+            semantics.clear_name();
+        }
+        root.semantic_invalid(&invalid);
         if props.expanded.is_some() {
             root.semantic_expanded(&expanded);
         } else {

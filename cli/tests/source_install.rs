@@ -339,6 +339,24 @@ struct NativeAccordionParts {
     #[child] root: Rect,
     #[child] panel: widgets::accordion::AccordionContent,
 }
+fn verify_authored_button_name(ctx: &mut BuildContext, theme: &Theme) {
+    use gfx_ui::elements::{DynChildren, Text};
+    use widgets::button::{ButtonContent, ButtonProps};
+
+    let mut button = ButtonContent::<DynChildren>::build(ctx).unwrap();
+    button.automation_id("installed-authored-button");
+    button.content.handle().push_with::<Text, _>(|caption, _| {
+        caption.text("Archive selection".to_owned()).automation_id("installed-authored-caption");
+        Ok(())
+    }).unwrap();
+    button.configure(ctx, theme, ButtonProps::default(), ButtonEvents::default()).unwrap();
+    let snapshot = settled_semantic_snapshot(button.as_mut(), ctx, (260., 100.)).unwrap();
+    let action = snapshot.unique_node_by_automation_id("installed-authored-button").unwrap();
+    let label = snapshot.unique_node_by_automation_id("installed-authored-caption").unwrap();
+    assert_eq!(label.name.as_deref(), Some("Archive selection"));
+    assert_eq!(label.parent, Some(action.id));
+}
+
 fn verify_standalone_toggle(ctx: &mut BuildContext, theme: &Theme) {
     use gfx_ui::elements::Text;
     use widgets::toggle::{Toggle, ToggleEvents, ToggleProps, ToggleState};
@@ -616,6 +634,7 @@ fn main() {
         verify_palette(ctx, &theme);
         verify_accordion_inner(ctx, &theme);
         verify_standalone_toggle(ctx, &theme);
+        verify_authored_button_name(ctx, &theme);
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);

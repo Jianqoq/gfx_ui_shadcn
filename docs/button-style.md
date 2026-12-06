@@ -157,7 +157,6 @@ button.configure(
     ctx,
     &theme,
     ButtonProps {
-        accessible_name: Some("New message"),
         variant: ButtonVariant::Outline,
         ..Default::default()
     },
@@ -171,8 +170,10 @@ button.content.handle().push_with::<Text, _>(|text, _| {
 
 The authored children are direct flex items of the painted surface. The
 convenience Button and ButtonContent share the same recipe, disabled rules,
-Motion, keyboard activation, focus ring and ButtonGroup behavior. ButtonContent
-uses the supplied label or accessible name for its logical root. Set
+Motion, keyboard activation, focus ring and ButtonGroup behavior. The logical
+root uses an explicit accessible name or label when supplied. Visible
+authored text provides the fallback for ButtonContent and ButtonRender, including
+styled links. Use `accessible_name` for an icon-only authored control. Set
 `native_button: false` for a nonnative source root.
 
 Use `DataAttributes` to mark `icon=inline-start` or `icon=inline-end` on a native

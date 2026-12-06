@@ -157,11 +157,20 @@ a submitter retires, and verifies anchor keyboard, pointer, and disabled behavio
 The [native scene](../examples/button_render_root.rs) compares the four Nova/Vega and theme
 combinations against the pinned [Chromium capture](../tests/fixtures/button-render-root-browser.json).
 The [Button font raster matrix](button-font-raster.md) measures 192 labels across
-default and grayscale Chromium and three native DX12 profiles. Root and label
+stock, grayscale and raw Chromium output and three native DX12 profiles. Root and label
 geometry agree within 0.012 logical px. The renderer now keeps the horizontal
 glyph phase, reducing median grayscale ink-centroid movement error from 0.499px
-to 0.037px. Dark Link ink remains about 8–11% lighter in native grayscale.
-Button remains `in_progress`.
+to 0.037px. Raw glyph coverage agrees within 1.1% after platform text corrections
+are disabled. The remaining grayscale weight difference follows the measured
+browser luminance bins and native continuous coverage policy.
+
+Authored plain text supplies a Button name when an explicit name is absent.
+Earlier validation rejected the unnamed properties before considering visible
+children. Applying the shared renderer's name fallback closes the gap for
+ButtonContent, rendered roots and styled links. Windows UI Automation and
+Chromium agree on 12 name and role readings in the four supported profiles.
+The source-install consumer verifies the copied component's fallback as well.
+[Native platform names](screenshots/button-uia-names.json)
 
 ![Native button states](screenshots/native-buttons.png)
 
@@ -467,7 +476,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | in_progress | src/button_group.rs | 53 | 75 |
-| button | in_progress | src/button.rs | 20 | 58 |
+| button | verified | src/button.rs | 22 | 59 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 38 | 290 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |

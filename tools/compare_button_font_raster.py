@@ -13,7 +13,7 @@ MODES = ("light", "dark")
 SIZES = ("xs", "sm", "default", "lg")
 VARIANTS = ("default", "outline", "secondary", "ghost", "destructive", "link")
 ORIGINS = ("integral", "fractional")
-PROFILES = ("browser-default", "browser-gray", "native-gray", "native-rgb", "native-raw")
+PROFILES = ("browser-default", "browser-gray", "browser-raw", "native-gray", "native-rgb", "native-raw")
 CASES = {f"{origin}-{size}-{variant}"
          for origin in ORIGINS for size in SIZES for variant in VARIANTS}
 RECT_FIELDS = ("x", "y", "width", "height")
@@ -94,7 +94,7 @@ def measure_case(style, mode, case, scenes):
     assert browser["family"].startswith("Inter") and browser["weight"] == 500
     assert browser["text"] == "Archive 12:45"
     assert browser["size"] in (12, 12.8, 14)
-    assert browser == all_rows["browser-gray"], case
+    assert browser == all_rows["browser-gray"] == all_rows["browser-raw"], case
     geometry = {}
     coverage = {}
     metrics = {}
@@ -146,7 +146,7 @@ def summarize(rows):
     neutral = [row for row in rows if row["paint"]["native-gray"]["colorEdges"] is not None]
     colored = {profile: sum(row["paint"][profile]["colorEdges"] for row in neutral)
                for profile in PROFILES}
-    for profile in ("browser-gray", "native-gray", "native-raw"):
+    for profile in ("browser-gray", "browser-raw", "native-gray", "native-raw"):
         assert colored[profile] == 0, (profile, colored)
     for profile in ("browser-default", "native-rgb"):
         assert colored[profile] > 0, (profile, colored)
@@ -159,6 +159,7 @@ def summarize(rows):
                 "nativeGrayToBrowserGrayInk": ratio_range(matching, "native-gray", "browser-gray"),
                 "nativeGrayToBrowserDefaultInk": ratio_range(matching, "native-gray", "browser-default"),
                 "nativeRgbToBrowserDefaultInk": ratio_range(matching, "native-rgb", "browser-default"),
+                "nativeRawToBrowserRawInk": ratio_range(matching, "native-raw", "browser-raw"),
             }
     mean_error = max(row["grayModelMeanAbsoluteError"] for row in rows)
     pixel_error = max(row["grayModelMaximumAbsoluteError"] for row in rows)
@@ -175,6 +176,8 @@ def summarize(rows):
         "maximumGrayModelMeanError": mean_error,
         "maximumGrayModelPixelError": pixel_error,
         "nativeGrayToBrowserGrayEdge": edges,
+        "nativeRawToBrowserRawInk": ratio_range(rows, "native-raw", "browser-raw"),
+        "nativeRawToBrowserRawEdge": ratio_range(rows, "native-raw", "browser-raw", "edge"),
         "horizontalInkMovementDifference": phase,
         "variants": groups,
     }
@@ -184,6 +187,9 @@ def compare_matrix(directory):
     metadata = read_json(directory / "browser-provenance.json")
     assert metadata["versions"]["browser-default"]["args"] == []
     assert metadata["versions"]["browser-gray"]["args"] == ["--disable-lcd-text"]
+    assert metadata["versions"]["browser-raw"]["args"] == [
+        "--disable-lcd-text", "--text-gamma=1.0", "--text-contrast=0.0",
+    ]
     for name, expected in metadata["sources"].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
     rows = []

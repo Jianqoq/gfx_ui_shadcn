@@ -75,7 +75,12 @@ try {
   await server.listen()
   await fs.mkdir(artifacts, { recursive: true })
   const versions = {}
-  for (const [profile, args] of [["browser-default", []], ["browser-gray", ["--disable-lcd-text"]]]) {
+  const profiles = [
+    ["browser-default", []],
+    ["browser-gray", ["--disable-lcd-text"]],
+    ["browser-raw", ["--disable-lcd-text", "--text-gamma=1.0", "--text-contrast=0.0"]],
+  ]
+  for (const [profile, args] of profiles) {
     const browser = await chromium.launch({
       executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
       args,
@@ -91,13 +96,13 @@ try {
       await browser.close()
     }
   }
-  assert.equal(versions["browser-default"].version, versions["browser-gray"].version)
+  assert.equal(new Set(Object.values(versions).map(profile => profile.version)).size, 1)
   const sources = Object.fromEntries(await Promise.all(files.map(async file => [
     file, createHash("sha256").update(await fs.readFile(path.join(repo, file))).digest("hex"),
   ])))
   const metadata = { versions, sources }
   await fs.writeFile(path.join(artifacts, "browser-provenance.json"), JSON.stringify(metadata, null, 2) + "\n")
-  console.log("384 stock and grayscale Chromium Button labels captured")
+  console.log("576 stock, grayscale and raw-mask Chromium Button labels captured")
 } finally {
   await server.close()
 }

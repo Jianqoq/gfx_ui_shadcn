@@ -114,7 +114,6 @@ impl Fixture {
             &state.theme,
             ButtonRenderProps {
                 button: ButtonProps {
-                    accessible_name: Some("Archive"),
                     variant: if roomy {
                         ButtonVariant::Secondary
                     } else {
@@ -263,7 +262,6 @@ impl WidgetInit for Fixture {
             &theme,
             ButtonRenderProps {
                 button: ButtonProps {
-                    accessible_name: Some("Destination"),
                     disabled: Some(&disabled),
                     focusable_when_disabled: true,
                     variant: ButtonVariant::Link,
@@ -288,7 +286,6 @@ impl WidgetInit for Fixture {
             &theme,
             ButtonRenderProps {
                 button: ButtonProps {
-                    accessible_name: Some("Custom action"),
                     native_button: false,
                     disabled: Some(&disabled),
                     ..Default::default()
@@ -512,7 +509,7 @@ struct App {
 }
 
 fn main() -> anyhow::Result<()> {
-    let window = Window::new(WindowConfig {
+    let mut window = Window::new(WindowConfig {
         title: "Button authored root behavior".into(),
         width: 480,
         height: 360,
@@ -520,10 +517,12 @@ fn main() -> anyhow::Result<()> {
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()
     })
-    .load_fonts(&[FONT_INTER])
-    .spawn_automation_test(
-        1,
-        AutomationScenario::new("button-render-root").step("authored root", verify),
-    );
+    .load_fonts(&[FONT_INTER]);
+    if std::env::var_os("SHADCN_BUTTON_UIA").is_none() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("button-render-root").step("authored root", verify),
+        );
+    }
     AppRunner::new(App { window }).run(())
 }

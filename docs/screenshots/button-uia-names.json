@@ -1,0 +1,96 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/button-render-root.html": "d5e3bb4b1267ca6b453367ebf9c039138081be6621fba54bc8512b4f94274458",
+    "reference/button-render-root.tsx": "e9cea2a4205f9bdc4291bb6f13cf9344b8f6613cfb239a96fe151976b9968fc0",
+    "reference/capture-button-render-root.mjs": "02953b90d50d13e7e7c8d18c61e1f4034bd93f4edffbad185867e710d6c78d08",
+    "reference/node_modules/@base-ui/react/button/Button.mjs": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
+    "reference/node_modules/@base-ui/react/internals/useRenderElement.mjs": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
+  },
+  "nativeSources": {
+    "Cargo.lock": "245ef01a84875348857d2c0cd993de29167e89087d91dc4a6e92f68e919775f1",
+    "examples/button_render_root.rs": "be64e959bd7de2d49f7f3c3e780805f7a30c507ad22482768dd2008a198ab51d",
+    "src/button/skin.rs": "3a821e955a3048ed8495f04f90ad6f3785e2d85306a290d74c4951e41a808b04",
+    "tools/capture_button_uia_names.ps1": "a2a2ad8cb00ba48e4ddb35daa85b9d1e6d3a662b16debe9cc43e2ef94e0e603e"
+  },
+  "nativeExecutable": "9fdcea60a6b430c51da49c4b7c062bf700a55049ca11cdaea4a4d48318a1567d",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "nodes": {
+        "native": {
+          "name": "Archive",
+          "role": "ControlType.Button"
+        },
+        "link": {
+          "name": "Destination",
+          "role": "ControlType.Button"
+        },
+        "custom": {
+          "name": "Custom action",
+          "role": "ControlType.Button"
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "nodes": {
+        "native": {
+          "name": "Archive",
+          "role": "ControlType.Button"
+        },
+        "link": {
+          "name": "Destination",
+          "role": "ControlType.Button"
+        },
+        "custom": {
+          "name": "Custom action",
+          "role": "ControlType.Button"
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "nodes": {
+        "native": {
+          "name": "Archive",
+          "role": "ControlType.Button"
+        },
+        "link": {
+          "name": "Destination",
+          "role": "ControlType.Button"
+        },
+        "custom": {
+          "name": "Custom action",
+          "role": "ControlType.Button"
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "nodes": {
+        "native": {
+          "name": "Archive",
+          "role": "ControlType.Button"
+        },
+        "link": {
+          "name": "Destination",
+          "role": "ControlType.Button"
+        },
+        "custom": {
+          "name": "Custom action",
+          "role": "ControlType.Button"
+        }
+      }
+    }
+  ]
+}

@@ -125,7 +125,6 @@ fn styled_link_reconfigures_in_place_and_clears_the_destination_when_it_becomes_
             .unwrap();
         let theme = Theme::default();
         let first = ButtonLinkProps {
-            label: "Details",
             href: "",
             variant: ButtonVariant::Outline,
             ..Default::default()
@@ -137,6 +136,8 @@ fn styled_link_reconfigures_in_place_and_clears_the_destination_when_it_becomes_
         let root = original.unique_node_by_automation_id("action").unwrap();
         let child = original.unique_node_by_automation_id("label").unwrap();
         assert_eq!(root.role, SemanticRole::Link);
+        assert_eq!(child.role, SemanticRole::Label);
+        assert_eq!(child.name.as_deref(), Some("Details"));
         assert_eq!(root.url.as_deref(), Some(""));
         assert!(root.focusable && root.invokable);
 
@@ -147,15 +148,15 @@ fn styled_link_reconfigures_in_place_and_clears_the_destination_when_it_becomes_
         };
         assert!(
             action
-                .configure_link(
+                .configure(
                     ctx,
                     &theme,
-                    ButtonLinkProps {
-                        label: "",
-                        accessible_name: None,
-                        ..next
+                    ButtonProps {
+                        label: "Rejected",
+                        leading_icon: Some("<svg/>"),
+                        ..Default::default()
                     },
-                    |_, _| Ok(()),
+                    ButtonEvents::default(),
                 )
                 .is_err()
         );
@@ -194,5 +195,117 @@ fn styled_link_reconfigures_in_place_and_clears_the_destination_when_it_becomes_
         assert_eq!(button.id, root.id);
         assert_eq!(button.role, SemanticRole::Button);
         assert_eq!(button.url, None);
+    });
+}
+
+#[test]
+fn authored_button_names_follow_plain_text_and_restore_fallback_on_reconfiguration() {
+    use gfx_ui_shadcn::{
+        button::{ButtonRender, ButtonRenderProps},
+        gfx_ui::var::State,
+    };
+
+    context::with_fonts(|ctx| {
+        let theme = Theme::default();
+        let caption = State::new("Archive".to_owned());
+        let mut content = ButtonContent::<DynChildren>::build(ctx).unwrap();
+        content.automation_id("action");
+        let text_source = caption.clone();
+        content
+            .content
+            .handle()
+            .push_with::<Text, _>(move |text, _| {
+                text.text(&text_source).automation_id("caption");
+                Ok(())
+            })
+            .unwrap();
+        content
+            .configure(ctx, &theme, ButtonProps::default(), ButtonEvents::default())
+            .unwrap();
+        let initial = settled_semantic_snapshot(content.as_mut(), ctx, (240., 80.)).unwrap();
+        let id = initial.unique_node_by_automation_id("action").unwrap().id;
+        let label = initial.unique_node_by_automation_id("caption").unwrap();
+        assert_eq!(label.role, SemanticRole::Label);
+        assert_eq!(label.name.as_deref(), Some("Archive"));
+        assert_eq!(label.parent, Some(id));
+
+        content
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    accessible_name: Some("Archive selected file"),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let named = settled_semantic_snapshot(content.as_mut(), ctx, (240., 80.)).unwrap();
+        assert_eq!(
+            named
+                .unique_node_by_automation_id("action")
+                .unwrap()
+                .name
+                .as_deref(),
+            Some("Archive selected file")
+        );
+
+        caption.set("Restore".to_owned());
+        content
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    accessible_name: Some("  "),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let restored = settled_semantic_snapshot(content.as_mut(), ctx, (240., 80.)).unwrap();
+        assert_eq!(
+            restored.unique_node_by_automation_id("action").unwrap().id,
+            id
+        );
+        let restored_label = restored.unique_node_by_automation_id("caption").unwrap();
+        assert_eq!(restored_label.id, label.id);
+        assert_eq!(restored_label.role, SemanticRole::Label);
+        assert_eq!(restored_label.name.as_deref(), Some("Restore"));
+
+        let mut render = ButtonRender::<DynChildren>::build(ctx).unwrap();
+        render.automation_id("render");
+        render
+            .root
+            .handle()
+            .push_with::<Text, _>(|text, _| {
+                text.text("Destination".to_owned())
+                    .automation_id("render-caption");
+                Ok(())
+            })
+            .unwrap();
+        render
+            .configure(
+                ctx,
+                &theme,
+                ButtonRenderProps::default(),
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let authored = settled_semantic_snapshot(render.as_mut(), ctx, (240., 80.)).unwrap();
+        assert_eq!(
+            authored
+                .unique_node_by_automation_id("render")
+                .unwrap()
+                .role,
+            SemanticRole::Button
+        );
+        assert_eq!(
+            authored
+                .unique_node_by_automation_id("render-caption")
+                .unwrap()
+                .name
+                .as_deref(),
+            Some("Destination")
+        );
     });
 }

@@ -10,6 +10,7 @@ difference is 0.012 logical px.
 |---|---|---:|
 | Chromium default | Browser-selected LCD output | 74,816 |
 | Chromium grayscale | `--disable-lcd-text` | 0 |
+| Chromium raw | Grayscale with unit text gamma and zero contrast boost | 0 |
 | gfx_ui grayscale | Normal Windows UI configuration | 0 |
 | gfx_ui RGB | Explicitly requested LCD output | 76,886 |
 | gfx_ui raw | Grayscale with direct sRGB coverage | 0 |
@@ -21,21 +22,30 @@ matrix. Matching grayscale modes puts it within 4.0%. The dark Link remains
 have a lower normalized fraction of partial coverage for these cases. The ink
 and edge measurements describe this fixture and measure different properties.
 
-The raw native capture isolates composition. Applying the pinned shader's
-single coverage transfer predicts the rendered grayscale samples within 0.00046
-mean and 0.00625 maximum coverage error. This bounds any extra transfer in this
-scene. The remaining grayscale difference can involve both the glyph mask and
-each renderer's foreground-dependent coverage. Button remains in progress while
-that difference is investigated.
+## Isolating the text transfer
 
-Before the phase change, an offline calculation fed native raw masks through
-the same transfer with
-luminance computed in linear light, encoded as sRGB and quantized into eight
-bins based on Skia's grayscale correction. It reduced the dark Link gap to
-4.9–7.6% and
-increased the light Destructive gap from about 1.7–2.5% to 7.1–8.6%. Dark Link,
-Ghost, Outline and Secondary still had about 5–8% less ink with the same
-predicted transfer. [Skia mask correction source](https://skia.googlesource.com/skia/+/4135cf0b57c2ef71b60ecf973d93eab37032f4f7/src/core/SkMaskGamma.h)
+The Windows and Chromium platforms apply different text coverage corrections to
+the same component colors. Native raw coverage predicts the rendered native
+grayscale samples within 0.00046 mean and 0.00625 maximum error when the pinned
+shader transfer is applied once. Against browser raw output, native integrated
+glyph coverage is 99.55–101.05% over all 192 labels. The two raw profiles retain
+the same Inter, geometry and paint as their respective default profiles.
+
+A fixed dark Link label was also measured with only its foreground channel
+changed. Chromium's grayscale profile returned about 339 units of normalized
+ink at 191, 364 at both 192 and 223, and 390 from 224 through 255. With unit text
+gamma and zero contrast boost it returned about 291 for all seven colors.
+The browser bins luminance for mask pre-blending, so a one-channel-step change
+can select a different coverage table. The observed 229 and 250 foregrounds
+share a browser table, while the native transfer evaluates their luminance
+continuously. The darker Link therefore has an additional grayscale weight
+difference even though its CSS paint and layout agree and its raw glyph
+coverage differs by at most 1.0% in this matrix.
+[Skia mask tables](https://skia.googlesource.com/skia/+/4135cf0b57c2ef71b60ecf973d93eab37032f4f7/src/core/SkMaskGamma.h)
+
+The dark Link retains its authored palette and uses the shared native text
+policy. Button acceptance includes the measured raster difference between the
+platforms alongside the matching geometry, authored colors and control behavior.
 
 ## Horizontal placement
 
@@ -77,5 +87,5 @@ cargo build --release --locked --features dx12 --example button_font_raster
 python tools/capture_button_font_raster.py --exe target/release/examples/button_font_raster.exe
 ```
 
-The runner prints the new artifact directory. It contains 20 raw window captures
+The runner prints the new artifact directory. It contains 24 window captures
 and `comparison.json` with the per-label geometry, ink and model residuals.

@@ -1284,3 +1284,17 @@ Clippy. On the exact Git pairing, the new
 matches 40 Chromium states and 200 Windows UI Automation nodes across Nova
 and Vega in both modes. Native mouse, Space and Enter tests pass in all four
 profiles. This pairing is independent of App adoption.
+
+## Button acceptance pairing
+
+The Button candidate continues to pin renderer ccf6d7cf77906ae93c7f7729602f3914f6bef2cd.
+ButtonContent and ButtonRender now use the existing renderer fallback for visible
+authored captions. Explicit names continue to take precedence. A convenience
+Button with only an icon still requires an accessible name. The native and
+Chromium rendered-root scenarios include retained identity, pointer and key input,
+form defaults, cancellation, disabled state and native accessible names.
+
+The Button typography report separates measured layer geometry, authored colors
+and text coverage transfer. Its stock, grayscale and raw matrix includes 192
+labels and documents the remaining platform gray weight difference.
+[Button measurements](screenshots/button-font-raster/summary.json)

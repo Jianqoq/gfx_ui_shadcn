@@ -10,6 +10,14 @@
         "args": [
           "--disable-lcd-text"
         ]
+      },
+      "browser-raw": {
+        "version": "158.0.8127.108",
+        "args": [
+          "--disable-lcd-text",
+          "--text-gamma=1.0",
+          "--text-contrast=0.0"
+        ]
       }
     },
     "sources": {
@@ -21,7 +29,7 @@
       "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
       "reference/button-font-raster.html": "09c0b3545fcf6eae09a44946aceae16fbce1ebebceeecaa40083cccd14b9078e",
       "reference/button-font-raster.tsx": "75ea9a74c4b7a56432e5bd4ed1252ef991438f3cbed81286fb92c3cf4977c447",
-      "reference/capture-button-font-raster.mjs": "e0a19aa158276a493aa9b3cc6c3d43c545123d60f8f3efd1e152df8d60e4c693",
+      "reference/capture-button-font-raster.mjs": "d122c1afbf576d9cf6c02a788a791cfd025730819db46e5eb56f4aea5bf9290a",
       "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
       "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5"
     }
@@ -32,6 +40,7 @@
     "coloredNeutralPixels": {
       "browser-default": 74816,
       "browser-gray": 0,
+      "browser-raw": 0,
       "native-gray": 0,
       "native-rgb": 76886,
       "native-raw": 0
@@ -42,6 +51,14 @@
     "nativeGrayToBrowserGrayEdge": [
       0.76167,
       0.923464
+    ],
+    "nativeRawToBrowserRawInk": [
+      0.995486,
+      1.010452
+    ],
+    "nativeRawToBrowserRawEdge": [
+      0.780417,
+      0.896322
     ],
     "horizontalInkMovementDifference": {
       "pairedSamples": 96,
@@ -71,6 +88,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.987797,
           0.99003
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999572,
+          1.010194
         ]
       },
       "light/outline": {
@@ -85,6 +106,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.989446,
           0.993429
+        ],
+        "nativeRawToBrowserRawInk": [
+          1.000257,
+          1.010452
         ]
       },
       "light/secondary": {
@@ -99,6 +124,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.98735,
           0.99154
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.99963,
+          1.009524
         ]
       },
       "light/ghost": {
@@ -113,6 +142,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.989446,
           0.993429
+        ],
+        "nativeRawToBrowserRawInk": [
+          1.000257,
+          1.010452
         ]
       },
       "light/destructive": {
@@ -127,6 +160,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.993595,
           0.997235
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.99979,
+          1.009603
         ]
       },
       "light/link": {
@@ -141,6 +178,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.987947,
           0.992025
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999274,
+          1.009288
         ]
       },
       "dark/default": {
@@ -155,6 +196,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.988228,
           0.992583
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999422,
+          1.009362
         ]
       },
       "dark/outline": {
@@ -169,6 +214,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.988956,
           0.991123
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.99869,
+          1.009219
         ]
       },
       "dark/secondary": {
@@ -183,6 +232,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.988294,
           0.990446
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999205,
+          1.009764
         ]
       },
       "dark/ghost": {
@@ -197,6 +250,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.988352,
           0.990276
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999435,
+          1.010114
         ]
       },
       "dark/destructive": {
@@ -211,6 +268,10 @@
         "nativeRgbToBrowserDefaultInk": [
           0.989942,
           0.993115
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.995486,
+          1.005278
         ]
       },
       "dark/link": {
@@ -225,22 +286,65 @@
         "nativeRgbToBrowserDefaultInk": [
           0.955058,
           0.959684
+        ],
+        "nativeRawToBrowserRawInk": [
+          0.999962,
+          1.009871
         ]
       }
     }
   },
-  "nativeBinarySha256": "ba6916ca99eb8bceb009df89c5c78453330d32a43214f6540ea308586d58daf8",
+  "nativeBinarySha256": "01f6dfb3a53abfb636a98412fef9e450bcd52016b7dc6cc0e6440bcbf81a2274",
   "nativeSources": {
-    "Cargo.lock": "fed964b18b3be2443d0169a5455c320a3c1ef23d22a02f4ac84a0b7e70babcbb",
+    "Cargo.lock": "245ef01a84875348857d2c0cd993de29167e89087d91dc4a6e92f68e919775f1",
     "examples/button_font_raster.rs": "c299cbfef69af008a1afb99e5a97579694fc5d19e0c6c0bcab485225bdcb75d6",
-    "src/button.rs": "e656b5cfa1e76c18f40db821c25a24d9a7c45bad4e6afb62a501b69fed457f30",
-    "src/button/skin.rs": "2ee9fb06477117defd0dbfe29a2916437fde2862070ba58a2c4eda77f5359d18",
+    "src/button.rs": "414ed111127435877283908477da36d8fc88b1658e81c52e2efb315a966bb06c",
+    "src/button/skin.rs": "3a821e955a3048ed8495f04f90ad6f3785e2d85306a290d74c4951e41a808b04",
     "src/theme.rs": "0bd96d9c3dfc798e96a591bbee15fcd0a7f856d4a07e5bc495de814fb5007ddb",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
     "assets/Shadcn-Optical.ttc": "f2f3e7b49dc77b67779d16e386c31f71fa17bb39492b0330d2c52e5400508be8"
   },
-  "rendererRevision": "cd631fbd0fbb5af505aa1dc0a624c3e1c0fd5132",
-  "reviewCaptureSha256": {
+  "grayTransferIsolation": {
+    "style": "nova",
+    "mode": "dark",
+    "control": "integral-default-link",
+    "changed": "label grayscale foreground",
+    "profiles": {
+      "gray": {
+        "args": [
+          "--disable-lcd-text"
+        ],
+        "version": "158.0.8127.108",
+        "ink": {
+          "191": 338.5525,
+          "192": 364.3242,
+          "223": 364.4178,
+          "224": 390.1355,
+          "229": 390.032,
+          "250": 390.0208,
+          "255": 390.1673
+        }
+      },
+      "linear-gray": {
+        "args": [
+          "--disable-lcd-text",
+          "--text-gamma=1.0",
+          "--text-contrast=0.0"
+        ],
+        "version": "158.0.8127.108",
+        "ink": {
+          "191": 291.011,
+          "192": 291.1044,
+          "223": 291.1878,
+          "224": 291.0888,
+          "229": 291.2557,
+          "250": 291.1333,
+          "255": 291.2367
+        }
+      }
+    }
+  },
+  "captures": {
     "browser-default-nova-dark.png": "d7ba8b876a8c23882c487702619238add41dc4eacae4ddff79091e99de23217b",
     "browser-gray-nova-dark.png": "a1c8dff20ff770ef47285a05956e84f6ea85c1029316937bd85b1c5d93e1b61e",
     "native-gray-nova-dark.png": "bab3e6a3bd538c4050a3e1249991be942532d256f5cc9d46161390a29cb69606",

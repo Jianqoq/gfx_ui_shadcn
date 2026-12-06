@@ -1,12 +1,17 @@
 import assert from "node:assert/strict"
+import { execFile } from "node:child_process"
 import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import { chromium } from "playwright-core"
 import { createServer } from "vite"
 import path from "node:path"
+import { promisify } from "node:util"
 import "./generate.mjs"
 
 const root = import.meta.dirname
+const executable = process.argv[2] && path.resolve(process.argv[2])
+const uia = []
+const captureUiAutomation = promisify(execFile)
 const port = 4350
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
@@ -54,6 +59,22 @@ try {
     })
     const initial = {}
     for (const name of ["native", "link", "custom"]) initial[name] = await read(name)
+    const names = { native: "Archive", link: "Destination", custom: "Custom action" }
+    for (const [id, name] of Object.entries(names)) {
+      assert.equal(await page.getByRole("button", { name, exact: true }).getAttribute("data-testid"), id)
+      initial[id].accessibleName = name
+    }
+    if (executable) {
+      const { stdout } = await captureUiAutomation("pwsh.exe", [
+        "-NoProfile", "-NonInteractive", "-File",
+        path.join(root, "../tools/capture_button_uia_names.ps1"), "-Executable", executable,
+      ], { timeout: 20000, windowsHide: true, env: { ...process.env, SHADCN_STYLE: style, SHADCN_MODE: mode } })
+      const nodes = JSON.parse(stdout)
+      for (const [id, name] of Object.entries(names)) {
+        assert.deepEqual(nodes[id], { name, role: "ControlType.Button" }, style + "/" + mode + "/" + id)
+      }
+      uia.push({ style, mode, nodes })
+    }
     await command("check-refs")
     initial.events = await history()
     const native = {}
@@ -146,6 +167,18 @@ try {
   ])))
   await fs.writeFile(path.join(root, "../tests/fixtures/button-render-root-browser.json"),
     JSON.stringify({ browser: await browser.version(), sources, scenarios }, null, 2) + "\n")
+  if (executable) {
+    const nativeFiles = [
+      "Cargo.lock", "examples/button_render_root.rs", "src/button/skin.rs", "tools/capture_button_uia_names.ps1",
+    ]
+    const nativeSources = Object.fromEntries(await Promise.all(nativeFiles.map(async file => [
+      file, createHash("sha256").update(await fs.readFile(path.join(root, "..", file))).digest("hex"),
+    ])))
+    const nativeExecutable = createHash("sha256").update(await fs.readFile(executable)).digest("hex")
+    await fs.writeFile(path.join(root, "../artifacts/button-uia-names.json"),
+      JSON.stringify({ browser: browser.version(), sources, nativeSources, nativeExecutable, profiles: uia }, null, 2) + "\n")
+    console.log("12 authored Button names agree with Windows UI Automation")
+  }
   console.log("Official Button authored roots captured")
 } finally {
   await browser?.close()

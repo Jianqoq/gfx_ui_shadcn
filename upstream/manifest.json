@@ -787,7 +787,9 @@
         "examples/badge_selection_commands.rs",
         "examples/card_form.rs",
         "examples/button_font_raster.rs",
-        "tools/test_button_font_raster.py"
+        "tools/test_button_font_raster.py",
+        "tools/capture_button_uia_names.ps1",
+        "cli/tests/source_install.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -847,9 +849,10 @@
         "docs/screenshots/button-font-raster/browser-default-nova-dark.png",
         "docs/screenshots/button-font-raster/browser-gray-nova-dark.png",
         "docs/screenshots/button-font-raster/native-gray-nova-dark.png",
-        "docs/screenshots/button-font-raster/native-rgb-nova-dark.png"
+        "docs/screenshots/button-font-raster/native-rgb-nova-dark.png",
+        "docs/screenshots/button-uia-names.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "buttonVariants"
       ]
