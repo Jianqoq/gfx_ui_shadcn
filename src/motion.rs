@@ -54,6 +54,15 @@ impl Value for f32 {
             as f32
     }
 }
+impl Value for (f32, f32) {
+    type Ramp = (<f32 as Value>::Ramp, <f32 as Value>::Ramp);
+    fn prepare(start: Self, end: Self) -> Self::Ramp {
+        (f32::prepare(start.0, end.0), f32::prepare(start.1, end.1))
+    }
+    fn sample((x, y): Self::Ramp, progress: f32) -> Self {
+        (f32::sample(x, progress), f32::sample(y, progress))
+    }
+}
 #[derive(Clone, Copy)]
 pub(crate) struct ColorRamp {
     start: Color,
@@ -167,6 +176,9 @@ impl<T: Value> Track<T> {
             },
             None => NumberMotionUpdate::Cancel,
         }
+    }
+    pub(crate) fn target(&self) -> T {
+        self.target.get()
     }
     pub(crate) fn sample(&self, progress: f32) {
         self.progress.set(progress);

@@ -22,6 +22,7 @@ pub(super) struct Sources<'a> {
     pub presentation: &'a StateCell<Presentation>,
     pub layout: DialogLayout,
     pub movement: Option<&'a Movement>,
+    pub sheet_translation: Option<&'a StateCell<(f32, f32)>>,
 }
 pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface: &mut DialogSurface<W>,
@@ -37,6 +38,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         presentation,
         layout,
         movement,
+        sheet_translation,
     } = sources;
     surface.close.position(absolute());
     let (style, p) = (theme.style.clone(), presentation.clone());
@@ -241,30 +243,32 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     });
     let movement = movement.cloned();
     let viewport = viewport.clone();
+    let translation = sheet_translation.cloned();
+    let translation_dependency = sheet_translation.map(StateCell::dependency);
     surface.popup.translate(
         &scope.cell(
             [paint.dependency(), size.dependency(), p.dependency()]
                 .into_iter()
-                .chain(movement_dependencies.into_iter().flatten()),
+                .chain(movement_dependencies.into_iter().flatten())
+                .chain(translation_dependency),
             move || {
-                let remaining = f64::from(1.0 - paint.get_val());
                 let presentation = p.get_val();
-                let transform = match presentation {
-                    Presentation::Top => Affine::translate((0.0, -40.0 * remaining)),
-                    Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
-                    Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
-                    Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
-                    Presentation::Dialog
-                    | Presentation::Command
-                    | Presentation::Alert { .. }
-                    | Presentation::Tooltip
-                    | Presentation::Drawer { .. } => {
-                        let scale = 0.95 + 0.05 * paint.get_val();
-                        let (w, h) = size.get_val();
-                        Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))
-                            * Affine::scale(f64::from(scale))
-                            * Affine::translate((-f64::from(w) * 0.5, -f64::from(h) * 0.5))
-                    }
+                let transform = if presentation.is_sheet() {
+                    let (x, y) = translation.as_ref().map_or_else(
+                        || {
+                            let (x, y) = presentation.sheet_offset();
+                            let remaining = 1.0 - paint.get_val();
+                            (x * remaining, y * remaining)
+                        },
+                        StateCell::get_val,
+                    );
+                    Affine::translate((f64::from(x), f64::from(y)))
+                } else {
+                    let scale = 0.95 + 0.05 * paint.get_val();
+                    let (w, h) = size.get_val();
+                    Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))
+                        * Affine::scale(f64::from(scale))
+                        * Affine::translate((-f64::from(w) * 0.5, -f64::from(h) * 0.5))
                 };
                 if presentation == Presentation::Dialog
                     && let Some(movement) = &movement

@@ -1,4 +1,4 @@
-import {checkSheetReversal} from "./check-sheet-reversal.mjs";
+import {checkSheetReversal, checkSheetSideChanges} from "./check-sheet-reversal.mjs";
 import { assertTrigger } from "./popup-trigger.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";import path from "node:path";
@@ -30,5 +30,6 @@ try {
   scenes.push({style,mode,side,nodes,narrow,tabs,events});
  }
  await checkSheetReversal(page, "http://127.0.0.1:4185");
+ await checkSheetSideChanges(page, "http://127.0.0.1:4185");
  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,"browser-sheets.json"),JSON.stringify(scenes,null,2)+"\n");console.log(`Official Sheet: ${scenes.length} edge/style/mode scenes, responsive widths, initial focus, Tab cycle, Escape/close restoration and events passed`);
 }finally{await browser?.close();await server.close();}

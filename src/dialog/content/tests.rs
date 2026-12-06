@@ -211,13 +211,14 @@ fn movable_popup_paints_at_the_clamped_position_without_moving_the_centered_layo
                 },
                 ButtonEvents::default(),
                 &StateCell::new(Presentation::Dialog),
-                (
-                    DialogLayout {
+                super::Placement {
+                    layout: DialogLayout {
                         max_width: Some(440.0),
                         padding: Some(0.0),
                     },
-                    Some(&movement),
-                ),
+                    movement: Some(&movement),
+                    ..Default::default()
+                },
             )
             .unwrap();
         content.root.content.body.height(px(360.0));

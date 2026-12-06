@@ -89,6 +89,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
             .position
             .as_ref()
             .map(|position| Movement::new(self.popup_id(), position.clone()));
+        let model = context.model()?;
         self.configure_placement(
             ctx,
             theme,
@@ -100,9 +101,13 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
             },
             context.close_events(),
             sources.presentation,
-            (config.layout, movement.as_ref()),
+            super::content::Placement {
+                layout: config.layout,
+                movement: movement.as_ref(),
+                sheet_translation: Some(&model.0.lifecycle.sheet_translation),
+            },
         )?;
-        context.model()?.0.lifecycle.movement.replace(movement);
+        model.0.lifecycle.movement.replace(movement);
         Ok(())
     }
     fn panel(&mut self) -> &mut Rect {

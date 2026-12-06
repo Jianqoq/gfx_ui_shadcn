@@ -25,6 +25,15 @@ impl Presentation {
     pub fn is_sheet(self) -> bool {
         matches!(self, Self::Top | Self::Right | Self::Bottom | Self::Left)
     }
+    pub(super) fn sheet_offset(self) -> (f32, f32) {
+        match self {
+            Self::Top => (0.0, -40.0),
+            Self::Right => (40.0, 0.0),
+            Self::Bottom => (0.0, 40.0),
+            Self::Left => (-40.0, 0.0),
+            _ => (0.0, 0.0),
+        }
+    }
     pub fn is_alert(self) -> bool {
         matches!(self, Self::Alert { .. })
     }

@@ -146,7 +146,17 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
         presentation: &StateCell<super::Presentation>,
         layout: DialogLayout,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_placement(ctx, theme, props, close, presentation, (layout, None))
+        self.configure_placement(
+            ctx,
+            theme,
+            props,
+            close,
+            presentation,
+            Placement {
+                layout,
+                ..Default::default()
+            },
+        )
     }
     pub(super) fn configure_placement(
         self: &mut Box<Self>,
@@ -155,7 +165,7 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
         props: DialogContentProps<'_>,
         close: ButtonEvents,
         presentation: &StateCell<super::Presentation>,
-        (layout, movement): (DialogLayout, Option<&Movement>),
+        placement: Placement<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let progress = props
@@ -218,12 +228,20 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
                 size: &self.popup_size,
                 progress: &progress,
                 presentation,
-                layout,
-                movement,
+                layout: placement.layout,
+                movement: placement.movement,
+                sheet_translation: placement.sheet_translation,
             },
         )?;
         Ok(())
     }
+}
+
+#[derive(Default)]
+pub(super) struct Placement<'a> {
+    pub layout: DialogLayout,
+    pub movement: Option<&'a Movement>,
+    pub sheet_translation: Option<&'a StateCell<(f32, f32)>>,
 }
 
 impl DialogContent<DynChildren> {

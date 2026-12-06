@@ -45,10 +45,9 @@ to the native window frame phase. No component clock or alternate easing solver 
 Authored CSS curves are explicit `Ease::CubicBezier` values. Tailwind's standard curve is
 (.4,0,.2,1); CSS ease is (.25,.1,.25,1); Accordion uses (0,0,.58,1). The shared transition
 adapter retains CSS reversal shortening, displayed-value retargeting and premultiplied
-OKLab interpolation. Sheet applies that same adapter to two retained numeric bindings, keeping
-the panel and backdrop durations independent during reversal. The panel owns popup completion.
-Repeating
-cycles stop with visibility/reduced-motion policy, reconfigure without allocating another
+OKLab interpolation. Sheet applies that adapter to opacity, translation and backdrop bindings.
+A side change during exit retargets the translation vector while both opacity tracks continue,
+and popup completion follows the later of the two panel properties. Repeating cycles stop with visibility/reduced-motion policy, reconfigure without allocating another
 binding, and retire with the real owner. Dialog/Accordion completion remains isolated to
 the accepted transition and participates in the same presented-completion/idle barrier.
 

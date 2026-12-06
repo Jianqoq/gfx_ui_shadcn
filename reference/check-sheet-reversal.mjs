@@ -34,6 +34,7 @@ async function change(page, next, elapsed) {
       samePanel: previous === panel, x, y,
       panelOpacity: Number(getComputedStyle(panel).opacity),
       backdropOpacity: Number(getComputedStyle(backdrop).opacity),
+      translate: getComputedStyle(panel).translate,
       durations: Object.fromEntries(tracks.flatMap((group, index) => group.map(animation => [
         (index === 0 ? "panel-" : "backdrop-") + animation.transitionProperty,
         animation.effect.getTiming().duration,
@@ -90,4 +91,86 @@ export async function checkSheetReversal(page, origin) {
   assert.equal(await page.locator(backdropSelector).count(), 0);
   assert.deepEqual(await page.evaluate(() => window.sheetComplete), [false]);
   console.log(`Official Sheet: ${scenes} retained panel/backdrop reversal profiles and exit completion passed`);
+}
+
+
+export async function checkSheetSideChanges(page, origin) {
+  let scenes = 0;
+  for (const style of ["nova", "vega"]) for (const width of [960, 480]) for (const [from, to] of [
+    ["right", "top"], ["top", "left"], ["left", "bottom"], ["bottom", "right"],
+  ]) for (const exiting of [false, true]) {
+    await page.setViewportSize({width, height:720});
+    await page.goto(`${origin}/?scene=sheets&style=${style}&side=${from}&motion=1`);
+    await page.waitForFunction(() => typeof window.setSheetSide === "function");
+    let before = await change(page, true, 50);
+    if (exiting) {
+      await page.evaluate(selectors => {
+        for (const selector of selectors) {
+          for (const animation of document.querySelector(selector).getAnimations()) animation.finish();
+        }
+      }, [panelSelector, backdropSelector]);
+      await page.waitForFunction(() => window.sheetComplete?.includes(true));
+      before = await change(page, false, 50);
+    }
+    const after = await page.evaluate(async ({to, exiting, panelSelector, backdropSelector}) => {
+      const panel = document.querySelector(panelSelector);
+      const backdrop = document.querySelector(backdropSelector);
+      const original = panel.getAnimations();
+      const originalBackdrop = backdrop.getAnimations()[0];
+      const nextFrame = () => new Promise(requestAnimationFrame);
+      window.setSheetSide(to);
+      let changed = [];
+      for (let frame = 0; frame < (exiting ? 14 : 2); frame++) {
+        await nextFrame();
+        changed = panel.getAnimations().filter(animation => !original.includes(animation));
+        if (changed.length) break;
+      }
+      for (const animation of changed) {
+        animation.pause();
+        animation.currentTime = 0;
+      }
+      const {x, y, width, height} = panel.getBoundingClientRect();
+      const css = getComputedStyle(panel);
+      return {
+        samePanel: panel === document.querySelector(panelSelector),
+        sameOpacity: panel.getAnimations().find(animation => animation.transitionProperty === "opacity")
+          === original.find(animation => animation.transitionProperty === "opacity"),
+        sameBackdrop: backdrop.getAnimations()[0] === originalBackdrop,
+        changed: changed.map(animation => animation.transitionProperty),
+        duration: changed[0]?.effect.getTiming().duration,
+        translate: css.translate,
+        panelOpacity: Number(css.opacity),
+        backdropOpacity: Number(getComputedStyle(backdrop).opacity),
+        x, y, width, height,
+      };
+    }, {to, exiting, panelSelector, backdropSelector});
+    assert.ok(after.samePanel && after.sameOpacity && after.sameBackdrop);
+    assert.deepEqual(after.changed, exiting ? ["translate"] : []);
+    assert.equal(after.duration, exiting ? 200 : undefined);
+    const [dx = 0, dy = 0] = before.translate.split(" ").map(value => Number.parseFloat(value));
+    const [x = 0, y = 0] = after.translate.split(" ").map(value => Number.parseFloat(value));
+    near(x, dx, 0.001);
+    near(y, dy, 0.001);
+    near(after.x, (to === "right" ? width - after.width : 0) + dx, 0.001);
+    near(after.y, (to === "bottom" ? 720 - after.height : 0) + dy, 0.001);
+    near(after.panelOpacity, before.panelOpacity, 0.000002);
+    near(after.backdropOpacity, before.backdropOpacity, 0.000002);
+
+    if (exiting) {
+      await page.locator(panelSelector).evaluate(async panel => {
+        panel.getAnimations().find(animation => animation.transitionProperty === "opacity").finish();
+        for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+      });
+      assert.equal(await page.locator(panelSelector).count(), 1);
+      assert.deepEqual(await page.evaluate(() => window.sheetComplete), [true]);
+      await page.locator(panelSelector).evaluate(panel => {
+        panel.getAnimations().find(animation => animation.transitionProperty === "translate").finish();
+      });
+      await page.locator(panelSelector).waitFor({state:"detached"});
+      assert.equal(await page.locator(backdropSelector).count(), 0);
+      assert.deepEqual(await page.evaluate(() => window.sheetComplete), [true, false]);
+    }
+    scenes++;
+  }
+  console.log(`Official Sheet: ${scenes} live edge changes preserve paint and panel completion`);
 }

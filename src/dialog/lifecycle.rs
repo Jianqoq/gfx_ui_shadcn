@@ -20,7 +20,7 @@ use std::{
 mod sheet_motion;
 #[cfg(test)]
 mod sheet_tests;
-use sheet_motion::SheetMotion;
+use sheet_motion::{PanelTrack, SheetMotion};
 
 pub(super) type Factory<P> =
     Rc<dyn Fn(&DynSlotHandle, DialogContext<P>, u64) -> anyhow::Result<DynMutationTicket>>;
@@ -47,6 +47,7 @@ pub(super) struct Lifecycle {
     pub serial: Cell<u64>,
     pub progress: gfx_ui::var::StateCell<f32>,
     pub overlay_progress: gfx_ui::var::StateCell<f32>,
+    pub sheet_translation: StateCell<(f32, f32)>,
     drawer_start: Cell<(f32, f32)>,
     pub instant_source: RefCell<Option<gfx_ui::var::StateCell<bool>>>,
     pub show_close: gfx_ui::var::StateCell<bool>,
@@ -78,6 +79,7 @@ impl Default for Lifecycle {
             serial: Cell::new(0),
             progress: gfx_ui::var::StateCell::new(0.0),
             overlay_progress: gfx_ui::var::StateCell::new(0.0),
+            sheet_translation: StateCell::new((0.0, 0.0)),
             drawer_start: Cell::new((0.0, 0.0)),
             instant_source: RefCell::default(),
             show_close: gfx_ui::var::StateCell::new(true),
@@ -128,10 +130,11 @@ impl<P: Clone + 'static> Model<P> {
             )
             .on_complete(move || {
                 if let Ok(m) = done.model() {
-                    m.0.lifecycle
-                        .animation_done
-                        .set(Some(m.0.lifecycle.animation_serial.get()));
-                    m.invalidate();
+                    if m.0.presentation.get_val().is_sheet() {
+                        m.complete_sheet_track(PanelTrack::Opacity);
+                    } else {
+                        m.mark_animation_done();
+                    }
                 }
             })
             .build_with_trigger();
@@ -144,21 +147,35 @@ impl<P: Clone + 'static> Model<P> {
         owner: ElementId,
         was_sheet: bool,
     ) {
-        let is_sheet = self.0.presentation.get_val().is_sheet();
+        let presentation = self.0.presentation.get_val();
+        let is_sheet = presentation.is_sheet();
         if was_sheet == is_sheet {
             return;
         }
         let l = &self.0.lifecycle;
         {
             let mut sheet = l.sheet_motion.borrow_mut();
+            let (x, y) = presentation.sheet_offset();
+            let remaining = 1.0 - l.progress.get_val();
+            let offset = (x * remaining, y * remaining);
             match sheet.as_ref() {
-                Some(sheet) => sheet.reset(l.progress.get_val(), l.overlay_progress.get_val()),
+                Some(sheet) => {
+                    sheet.reset(l.progress.get_val(), l.overlay_progress.get_val(), offset)
+                }
                 None if is_sheet => {
+                    l.sheet_translation.set_if_changed(offset);
+                    let weak = self.context();
                     *sheet = Some(SheetMotion::new(
                         ctx,
                         owner,
                         l.progress.clone(),
                         l.overlay_progress.clone(),
+                        l.sheet_translation.clone(),
+                        move || {
+                            if let Ok(model) = weak.model() {
+                                model.complete_sheet_track(PanelTrack::Translation);
+                            }
+                        },
                     ));
                 }
                 None => {}
@@ -177,7 +194,7 @@ impl<P: Clone + 'static> Model<P> {
             track.cancel();
         }
         if let Some(sheet) = l.sheet_motion.borrow().as_ref() {
-            sheet.cancel_backdrop();
+            sheet.cancel_auxiliary();
         }
     }
     fn sample_progress(&self, value: f32) {
@@ -208,6 +225,57 @@ impl<P: Clone + 'static> Model<P> {
             l.overlay_progress.set_if_changed(overlay);
         });
     }
+    fn mark_animation_done(&self) {
+        let l = &self.0.lifecycle;
+        l.animation_done.set(Some(l.animation_serial.get()));
+        self.invalidate();
+    }
+    fn complete_sheet_track(&self, track: PanelTrack) {
+        if self.0.presentation.get_val().is_sheet()
+            && self
+                .0
+                .lifecycle
+                .sheet_motion
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .complete(track)
+        {
+            self.mark_animation_done();
+        }
+    }
+    fn sync_sheet_exit_translation(&self) {
+        let l = &self.0.lifecycle;
+        let presentation = self.0.presentation.get_val();
+        if !presentation.is_sheet()
+            || !matches!(l.phase.get(), DialogStatus::Exiting | DialogStatus::Held)
+        {
+            return;
+        }
+        // During entry the translate target remains zero even when the layout anchor changes.
+        // During exit CSS computes a new vector, leaving opacity and backdrop untouched.
+        if let Some(done) = l
+            .sheet_motion
+            .borrow()
+            .as_ref()
+            .unwrap()
+            .retarget_exit_translation(presentation.sheet_offset(), self.use_instant_motion(false))
+        {
+            l.animation_done.set(done.then(|| l.animation_serial.get()));
+            self.invalidate();
+        }
+    }
+    fn use_instant_motion(&self, open: bool) -> bool {
+        let l = &self.0.lifecycle;
+        self.0.theme.motion.get_val() == MotionPolicy::Instant
+            || l.instant_source
+                .borrow()
+                .as_ref()
+                .is_some_and(StateCell::get_val)
+            || (self.0.kind.get() == super::PopupKind::Tooltip
+                && (self.0.passive.instant.get()
+                    || (!open && l.reason.get() == DialogChangeReason::None)))
+    }
     fn transition(&self, open: bool) {
         let l = &self.0.lifecycle;
         l.animation_serial
@@ -218,22 +286,21 @@ impl<P: Clone + 'static> Model<P> {
         } else {
             DialogStatus::Exiting
         });
-        let instant = self.0.theme.motion.get_val() == MotionPolicy::Instant
-            || l.instant_source
-                .borrow()
-                .as_ref()
-                .is_some_and(StateCell::get_val)
-            || (self.0.kind.get() == super::PopupKind::Tooltip
-                && (self.0.passive.instant.get()
-                    || (!open && l.reason.get() == DialogChangeReason::None)));
+        let instant = self.use_instant_motion(open);
+        let presentation = self.0.presentation.get_val();
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
-        if self.0.presentation.get_val().is_sheet() {
+        if presentation.is_sheet() {
+            let offset = if open {
+                (0.0, 0.0)
+            } else {
+                presentation.sheet_offset()
+            };
             let sheet = l.sheet_motion.borrow();
             let track = l.animation.borrow();
             if sheet
                 .as_ref()
                 .unwrap()
-                .transition(track.as_ref(), to, instant)
+                .transition(track.as_ref(), to, offset, instant)
             {
                 l.animation_done.set(Some(l.animation_serial.get()));
             }
@@ -254,7 +321,7 @@ impl<P: Clone + 'static> Model<P> {
                 } else {
                     crate::motion::CSS_EASE
                 },
-                self.0.presentation.get_val().duration(!open),
+                presentation.duration(!open),
                 Duration::ZERO,
                 [
                     Keyframe {
@@ -289,6 +356,15 @@ impl<P: Clone + 'static> Model<P> {
                 l.scope_options.set(Some(options));
             }
             l.opened.set(true);
+            let presentation = self.0.presentation.get_val();
+            if presentation.is_sheet() {
+                // The first physical entry uses the current anchor, even after queued side changes.
+                l.sheet_motion.borrow().as_ref().unwrap().reset(
+                    0.0,
+                    0.0,
+                    presentation.sheet_offset(),
+                );
+            }
             self.transition(true);
         }
     }
@@ -370,7 +446,11 @@ impl<P: Clone + 'static> Model<P> {
             DialogStatus::Closed if open => {
                 let presentation = self.0.presentation.get_val();
                 if presentation.is_sheet() {
-                    l.sheet_motion.borrow().as_ref().unwrap().reset(0.0, 0.0);
+                    l.sheet_motion.borrow().as_ref().unwrap().reset(
+                        0.0,
+                        0.0,
+                        presentation.sheet_offset(),
+                    );
                 } else if matches!(presentation, super::Presentation::Drawer { .. }) {
                     l.progress.set_if_changed(0.0);
                     l.overlay_progress.set_if_changed(0.0);
@@ -436,6 +516,7 @@ impl<P: Clone + 'static> Model<P> {
             DialogStatus::Failed if !open => l.phase.set(DialogStatus::Closed),
             _ => {}
         }
+        self.sync_sheet_exit_translation();
         if open && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open) {
             if self.is_passive() {
                 if l.scope_pending.replace(false)

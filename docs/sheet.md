@@ -35,18 +35,25 @@ Title is 16/24px in Nova and 14/20px in Vega, with weight 500. Close offsets are
 The existing retained body host receives the available height, so auto Footer placement follows
 actual remaining space rather than a fixed offset or a placeholder spacer.
 
-Two retained gfx_motion bindings share the window's frame clock. The panel animates opacity
-and a 40px edge translation over 200ms. The backdrop animates opacity over 150ms. Both use
+Three retained gfx_motion bindings share the window's frame clock. Panel opacity and
+40px edge translation each run for 200ms. Backdrop opacity runs for 150ms. All three use
 the installed Tailwind cubic-bezier(.4,0,.2,1). The generic CSS transition adapter retargets
 each from its displayed value and applies its own reversal shortening factor.
 
 The previous Sheet path restarted full keyframes on each target change. At 50ms into opening,
 closing reset panel and backdrop progress from (0.236587, 0.457252) to (1, 1). The revised
 bindings keep those displayed values. With the same input, Chromium shortens the panel exit to
-47.317ms and the backdrop exit to 68.588ms. The panel's completion controls subtree removal even
-when the backdrop is still moving. A retained exit lets the backdrop finish, and physical
-removal retires both tracks. Instant motion advances the existing lifecycle to its endpoint.
-The animated properties leave the actual layout size and content identity stable.
+47.317ms and the backdrop exit to 68.588ms. Completion of both panel properties controls
+subtree removal. A retained exit lets the backdrop finish, and physical removal cancels the
+remaining motion. Instant motion advances the existing lifecycle to its endpoint.
+
+Changing the side updates the layout anchor immediately. On entry the translation still moves
+toward zero, so the retained vector keeps its original direction. On exit the new edge changes
+the translation target and that binding starts from the displayed vector. Both opacity bindings
+continue on their existing playheads. The old scalar projection multiplied the displayed
+opacity by the latest edge, rotating the translation immediately. The rooted Sheet now projects
+the vector independently. Standalone SheetContent still uses its caller-owned progress to
+place the panel along its selected edge.
 
 ## Actual acceptance evidence
 
@@ -57,6 +64,10 @@ at exact times. It verifies both styles and all four directions, including repea
 and panel-driven removal while the backdrop is paused. Native Release tests seek the retained
 Motion bindings at the same times and compare paint values and shortened durations. They also
 verify the panel completion with an in-progress backdrop and the instant-motion endpoint.
+The additional browser matrix checks 32 side changes across both recipes, four edge pairs,
+two window widths and both directions of motion. The native regression compares the retained
+panel's actual headless geometry after changing the layout anchor. It also verifies that the
+exit waits for translation when opacity finishes first.
 
 Nova/Vega x Light/Dark x four edges x wide/narrow gives **32 native windows**. Actual input
 checks initial focus, a four-control Tab cycle, text editing, Escape/Close restoration, physical
@@ -119,12 +130,6 @@ records the Chromium and DX12 checks for this component.
 
 Both official shadow layers now paint through Core's generic retained shadow stack. Broad
 raster review remains open; the profile checks below are evidence for these actual cases.
-Live side changes during active motion still need full parity. In Chromium, a right-to-top
-change 50ms into entry moves the layout anchor and keeps the pending horizontal translation.
-During exit, changing the side retargets translation from the displayed vector to the new
-direction while the original opacity transition continues. The native side source currently
-maps a single animated progress to the latest edge.
-
 Broader nested, nonmodal, focus-policy and trigger relationships, pre-root handles, arbitrary
 render and standard attributes, and unrestricted rich inline composition also remain open. Shared Dialog's documented remaining cases also apply.
 Native variable-font optical sizing and broad text/platform raster review remain independent
