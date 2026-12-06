@@ -7,6 +7,7 @@ use crate::{
     animation_cycle,
     bindings::Bindings,
     button_group::{ButtonGroupItem, ring_radius},
+    label::LabelLink,
     motion,
     style::{ControlColors, Style},
     theme::{FONT_FAMILY, Mode as ThemeMode, Theme, Tokens, alpha},
@@ -625,11 +626,13 @@ impl TextControl {
         ));
         // The official controls allow omitted aria-label, including ordinary Label composition.
         // Clear a retired explicit declaration instead of rejecting or manufacturing a field name.
+        let authored_name = !props.accessible_name.trim().is_empty();
+        LabelLink::use_native_reference(ctx, self.root.as_mut(), authored_name)?;
         let semantics = self.root.semantics_handle();
-        if props.accessible_name.trim().is_empty() {
-            semantics.clear_name();
-        } else {
+        if authored_name {
             semantics.set_name(props.accessible_name);
+        } else {
+            semantics.clear_name();
         }
         self.root
             .semantic_role(SemanticRole::TextField)

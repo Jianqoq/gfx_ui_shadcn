@@ -475,7 +475,7 @@ component to verified parity.
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
-| button-group | in_progress | src/button_group.rs | 53 | 75 |
+| button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 38 | 290 |

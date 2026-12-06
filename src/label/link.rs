@@ -69,13 +69,27 @@ impl LabelLink {
         })?;
         Ok(())
     }
+    pub(crate) fn use_native_reference(
+        ctx: &mut BuildContext,
+        owner: &mut impl Widget,
+        authored_name: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        Ok(relations::use_reference(
+            ctx,
+            owner,
+            false,
+            None,
+            authored_name,
+        )?)
+    }
+
     pub(crate) fn use_generated_reference(
         ctx: &mut BuildContext,
         owner: &mut impl Widget,
         generated: bool,
     ) -> gfx_ui::errors::Result<()> {
-        Ok(relations::use_generated_reference(
-            ctx, owner, generated, None,
+        Ok(relations::use_reference(
+            ctx, owner, generated, None, false,
         )?)
     }
 
@@ -85,16 +99,31 @@ impl LabelLink {
         generated: bool,
         label: StateCell<Option<ElementId>>,
     ) -> gfx_ui::errors::Result<()> {
-        Ok(relations::use_generated_reference(
+        Ok(relations::use_reference(
             ctx,
             owner,
             generated,
             Some(label),
+            false,
         )?)
     }
 
     pub(crate) fn set_scope_target(&self, target: Option<LabelTarget>) {
         self.model.set_scope_target(target);
+    }
+
+    pub(crate) fn rebind_native(
+        &self,
+        target: Option<ElementId>,
+        implicit_control: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        self.relations
+            .borrow()
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?
+            .bind_explicit(target)?;
+        self.rebind(target, implicit_control);
+        Ok(())
     }
 
     pub(crate) fn rebind(&self, target: Option<ElementId>, implicit_control: bool) {

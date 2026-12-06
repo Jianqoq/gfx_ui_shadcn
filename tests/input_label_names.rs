@@ -115,6 +115,118 @@ fn an_input_can_use_an_associated_label_without_an_explicit_name() {
     });
 }
 #[test]
+fn explicit_label_targets_name_editors_and_retarget_without_manual_connections() {
+    with_build_context(|ctx| {
+        let mut scene = setup(ctx);
+        let theme = Theme::default();
+        let input = scene.input.id();
+        let area = scene.textarea.id();
+        let mut previous = None;
+        for (target, named_control) in [
+            (Some(input), Some("input")),
+            (Some(area), Some("textarea")),
+            (None, None),
+        ] {
+            scene
+                .label
+                .configure(
+                    ctx,
+                    &theme,
+                    LabelProps {
+                        text: "Account name",
+                        target,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            if previous.is_none() {
+                // A Label can reference a control whose native editor is configured afterwards.
+                scene
+                    .input
+                    .configure(
+                        ctx,
+                        &theme,
+                        &TextFieldState::default(),
+                        InputProps::default(),
+                        InputEvents::default(),
+                    )
+                    .unwrap();
+                scene
+                    .textarea
+                    .configure(
+                        ctx,
+                        &theme,
+                        &TextFieldState::default(),
+                        TextareaProps::default(),
+                        TextareaEvents::default(),
+                    )
+                    .unwrap();
+            }
+            let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (400., 220.)).unwrap();
+            let label = snapshot.unique_node_by_automation_id("label").unwrap();
+            assert_eq!(label.name.as_deref(), Some("Account name"));
+            for name in ["input", "textarea"] {
+                let control = snapshot.unique_node_by_automation_id(name).unwrap();
+                assert_eq!(
+                    control.labelled_by,
+                    if named_control == Some(name) {
+                        vec![label.id]
+                    } else {
+                        vec![]
+                    },
+                    "Unexpected association for {name}"
+                );
+            }
+            previous = Some(label.id);
+        }
+    });
+}
+
+#[test]
+fn an_authored_editor_name_overrides_a_declared_label_until_cleared() {
+    with_build_context(|ctx| {
+        let mut scene = setup(ctx);
+        let theme = Theme::default();
+        scene
+            .label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Account name",
+                    target: Some(scene.input.id()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        for name in ["Account identifier", ""] {
+            scene
+                .input
+                .configure(
+                    ctx,
+                    &theme,
+                    &TextFieldState::default(),
+                    InputProps {
+                        accessible_name: name,
+                        ..Default::default()
+                    },
+                    InputEvents::default(),
+                )
+                .unwrap();
+            let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (400., 220.)).unwrap();
+            let label = snapshot.unique_node_by_automation_id("label").unwrap();
+            let input = snapshot.unique_node_by_automation_id("input").unwrap();
+            if name.is_empty() {
+                assert_eq!(input.labelled_by, [label.id]);
+            } else {
+                assert_eq!(input.name.as_deref(), Some(name));
+                assert!(input.labelled_by.is_empty());
+            }
+        }
+    });
+}
+
+#[test]
 fn removing_an_authored_name_clears_stale_metadata_on_both_editor_types() {
     with_build_context(|ctx| {
         let mut scene = setup(ctx);

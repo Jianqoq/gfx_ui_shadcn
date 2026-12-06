@@ -13,11 +13,10 @@ use gfx_ui_shadcn::{
         testing::settled_semantic_snapshot,
     },
     input::{Input, InputEvents, InputProps},
-    label::{Label, LabelLink, LabelProps},
+    label::{Label, LabelProps},
     text_field::TextFieldState,
     theme::Theme,
 };
-use std::{cell::RefCell, rc::Rc};
 
 fn configure_label(
     label: &mut Label,
@@ -193,7 +192,7 @@ struct DynamicScene {
     input: Input,
 }
 #[test]
-fn removing_one_label_preserves_the_other_live_relation() {
+fn retained_labels_automatically_name_an_external_input_and_retire_independently() {
     with_build_context(|ctx| {
         let mut scene = DynamicScene::build(ctx).unwrap();
         scene
@@ -202,12 +201,20 @@ fn removing_one_label_preserves_the_other_live_relation() {
             .height(px(200.))
             .flex_direction(flex_column());
         scene.labels.flex_direction(flex_column());
-        input(&mut scene.input, ctx, "input");
+        scene
+            .input
+            .configure(
+                ctx,
+                &Theme::default(),
+                &TextFieldState::default(),
+                InputProps::default(),
+                InputEvents::default(),
+            )
+            .unwrap();
+        scene.input.automation_id("input");
         let target = scene.input.id();
-        let links = Rc::new(RefCell::new(Vec::<LabelLink>::new()));
         let mut ids = Vec::new();
         for name in ["first", "second"] {
-            let output = links.clone();
             ids.push(
                 scene
                     .labels
@@ -223,16 +230,11 @@ fn removing_one_label_preserves_the_other_live_relation() {
                             },
                         )?;
                         label.automation_id(name);
-                        output.borrow_mut().push(label.link());
                         Ok(())
                     })
                     .unwrap()
                     .0,
             );
-        }
-        settled_semantic_snapshot(scene.as_mut(), ctx, (400., 200.)).unwrap();
-        for link in links.borrow().iter() {
-            link.connect_text_input(ctx, scene.input.as_mut()).unwrap();
         }
         let before = settled_semantic_snapshot(scene.as_mut(), ctx, (400., 200.)).unwrap();
         check(&before, "input", &["first", "second"]);

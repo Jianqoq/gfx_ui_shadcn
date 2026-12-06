@@ -193,6 +193,52 @@ not establish multi-label naming, arbitrary physical portal association, full
 custom-content overflow, pointer-down timing or complete component parity.
 
 
+## Declared control targets
+
+Set `LabelProps::target` to the native control's element ID. Input, Textarea,
+Checkbox and Switch resolve that declaration for activation and accessible naming.
+This is the native counterpart of the
+[official Label documentation's htmlFor example](https://ui.shadcn.com/docs/components/base/label#usage).
+
+```rust
+label.configure(ctx, &theme, LabelProps {
+    text: "Account name",
+    target: Some(input.id()),
+    ..Default::default()
+})?;
+```
+
+The earlier implementation recorded the target for clicks while leaving the naming
+relationship dependent on a separate LabelLink connection. The window-local
+index now resolves declared targets after native candidate commit, alongside
+manual connections. This lets an inserted Label name an existing sibling control
+and keeps the same label/control identities across reconfiguration. The target
+may be configured later. An authored editor name has precedence over automatic
+association; clearing that name restores the declared label.
+
+Each declared target contributes one weak relationship and reuses the current
+tree-order and presence projection. Stable layout continues to reuse the cached
+relationships. Manual connections deduplicate against declared targets and retain
+their existing focus-observation and naming behavior.
+
+[Editor naming and retargeting](../tests/input_label_names.rs) ·
+[Dynamic labels](../tests/label_multiple.rs) ·
+[Checkable controls](../tests/checkable_label_names.rs)
+
+The actual multi-label window now exercises this declaration directly. In
+Nova and Vega, light and dark, Windows UI Automation reports the same composed
+Name as Chromium across all four profiles. The separate window comparison
+covers 20 retaining click, type and Tab states. The unchanged typography
+comparison also passes 168 geometry observations with a maximum difference of
+0.02636719 logical px and 312 ink checks. The refreshed pointer matrix
+also passes all 36 states, including Portal and peer-disabled behavior.
+
+[Windows UI Automation receipt](screenshots/label-windows-uia.json) ·
+[Name verification script](../tools/capture_label_uia.ps1) ·
+[Window behavior report](screenshots/label-multiple-comparison.json) ·
+[Typography report](screenshots/label-typography-current.json) ·
+[Pointer behavior report](screenshots/label-pointer-current.json)
+
 ## Composed label relationships
 
 Several labels may describe one editable control. Connect each label to that
@@ -264,10 +310,10 @@ The existing 24-state retained-order window matrix is rerun after the model refa
 The browser also records its computed name, Account name Legal name. Native
 AutomationSnapshot.name is the authored declaration, which is absent in this
 scene; labelled_by separately carries both named Label nodes. Those are different
-fields. This checkpoint does not verify platform-computed accessible-name
-equivalence, full raster equality, arbitrary-content naming/overflow, automatic
-association discovery or general portal behavior. Label, Input, Textarea and Field
-remain in progress.
+fields. The [declared target verification](#declared-control-targets) now
+captures the actual Windows UI Automation Name separately. Full raster review,
+arbitrary-content naming and overflow, implicit discovery and broader portal
+association are pending. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:
 

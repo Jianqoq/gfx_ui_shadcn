@@ -50,16 +50,19 @@ impl Position {
 struct Entry {
     id: ElementId,
     model: Weak<Model>,
+    explicit_target: Cell<Option<ElementId>>,
     position: RefCell<Position>,
 }
 struct Connection {
     label: Weak<Entry>,
-    text_input: bool,
+    // A declared Label target supplies a relationship without extra focus observers.
+    observe_focus: Option<bool>,
 }
 #[derive(Default)]
 struct Control {
     root: Option<ElementId>,
     generated_reference: bool,
+    authored_name: bool,
     field_label: Option<StateCell<Option<ElementId>>>,
     source_parent: Option<ElementId>,
     source_next: Option<ElementId>,
@@ -103,6 +106,7 @@ impl Index {
                 Ok(())
             })?;
             self.controls.borrow_mut().insert(id, Control::default());
+            self.changed();
         }
         Ok(())
     }
@@ -132,23 +136,44 @@ impl Index {
         if self.prepared.get() == Some(key) {
             return Ok(());
         }
+        let mut controls = self.controls.borrow_mut();
+        for control in controls.values_mut() {
+            control.labels.retain(|connection| {
+                connection.observe_focus.is_some() && connection.label.strong_count() != 0
+            });
+        }
+        // Resolve only after native candidates commit. A newly built Label can name
+        // an editor outside its own candidate without mutating that external owner.
         for entry in self.entries.borrow().values().filter_map(Weak::upgrade) {
             entry
                 .position
                 .borrow_mut()
                 .prepare(ctx, entry.id, &self.source)?;
+            if let Some(control) = entry
+                .explicit_target
+                .get()
+                .and_then(|id| controls.get_mut(&id))
+            {
+                let label = Rc::downgrade(&entry);
+                if !control
+                    .labels
+                    .iter()
+                    .any(|connection| connection.label.ptr_eq(&label))
+                {
+                    control.labels.push(Connection {
+                        label,
+                        observe_focus: None,
+                    });
+                }
+            }
         }
         let mut parents = HashSet::new();
-        let mut controls = self.controls.borrow_mut();
         for (&id, control) in controls.iter_mut() {
             control.root = if self.source.is_mounted(ctx, id) {
                 ctx.tree.node(id)?.ancestors().last().map(|node| node.id())
             } else {
                 None
             };
-            control
-                .labels
-                .retain(|connection| connection.label.strong_count() != 0);
             control.labels.sort_by(|a, b| {
                 // No callbacks run while sorting; the just-pruned weak entries are still live.
                 let a = a.label.upgrade().unwrap();
@@ -206,6 +231,7 @@ impl Index {
             let model = entry.model.upgrade()?;
             let position = entry.position.borrow();
             (model.active.get_val()
+                && (!control.authored_name || connection.observe_focus.is_some())
                 && model.target.get_val() == Some(id)
                 && position.present
                 && position.root == control.root)
@@ -228,7 +254,7 @@ impl Index {
             labels.map(|(id, _)| id).collect()
         }
     }
-    fn models(&self, id: ElementId) -> Vec<(Rc<Model>, bool)> {
+    fn models(&self, id: ElementId) -> Vec<(Rc<Model>, Option<bool>)> {
         self.controls
             .borrow()
             .get(&id)
@@ -239,7 +265,7 @@ impl Index {
                     .filter_map(|connection| {
                         Some((
                             connection.label.upgrade()?.model.upgrade()?,
-                            connection.text_input,
+                            connection.observe_focus,
                         ))
                     })
                     .collect()
@@ -274,20 +300,18 @@ impl Index {
         self.changed();
     }
 }
-pub(super) fn use_generated_reference(
+pub(super) fn use_reference(
     ctx: &mut BuildContext,
     owner: &mut impl Widget,
     generated: bool,
     field_label: Option<StateCell<Option<ElementId>>>,
+    authored_name: bool,
 ) -> anyhow::Result<()> {
     let index = Index::shared(ctx, owner);
     let shared = index
         .upgrade()
         .expect("window owns native label relationships");
     let id = owner.id();
-    if !generated && field_label.is_none() && !shared.controls.borrow().contains_key(&id) {
-        return Ok(());
-    }
     shared.register_control(ctx, id)?;
     let mut controls = shared.controls.borrow_mut();
     let control = controls.get_mut(&id).unwrap();
@@ -295,14 +319,14 @@ pub(super) fn use_generated_reference(
         control.generated_reference = generated;
         shared.changed();
     }
-    let associated = generated || field_label.is_some();
     control.field_label = field_label;
+    // An editor's authored name takes precedence over automatic native Label targets.
+    // Explicit connections retain the existing LabelLink naming policy.
+    control.authored_name = authored_name;
     drop(controls);
-    if associated {
-        owner
-            .semantics_handle()
-            .set_associated_labels(Index::targets(&index, id));
-    }
+    owner
+        .semantics_handle()
+        .set_associated_labels(Index::targets(&index, id));
     Ok(())
 }
 
@@ -316,6 +340,7 @@ impl Relation {
         let entry = Rc::new(Entry {
             id: root.id(),
             model: Rc::downgrade(model),
+            explicit_target: Cell::new(None),
             position: RefCell::default(),
         });
         let shared = index
@@ -327,6 +352,16 @@ impl Relation {
             .insert(root.id(), Rc::downgrade(&entry));
         shared.changed();
         Self { entry, index }
+    }
+    pub(super) fn bind_explicit(&self, target: Option<ElementId>) -> anyhow::Result<()> {
+        let index = self
+            .index
+            .upgrade()
+            .ok_or_else(|| anyhow::anyhow!("Label relationships have retired"))?;
+        if self.entry.explicit_target.replace(target) != target {
+            index.changed();
+        }
+        Ok(())
     }
     pub(super) fn connect(
         &self,
@@ -348,11 +383,11 @@ impl Relation {
                 .iter_mut()
                 .find(|connection| connection.label.ptr_eq(&entry))
             {
-                connection.text_input = text_input;
+                connection.observe_focus = Some(text_input);
             } else {
                 control.labels.push(Connection {
                     label: entry,
-                    text_input,
+                    observe_focus: Some(text_input),
                 });
                 index.changed();
             }
@@ -363,7 +398,9 @@ impl Relation {
                 control.focus = ctx.observe_focused(id, move |event| {
                     if let Some(index) = index.upgrade() {
                         for (model, text_input) in index.models(id) {
-                            model.focused(id, event.event.focus_visible, text_input);
+                            if let Some(text_input) = text_input {
+                                model.focused(id, event.event.focus_visible, text_input);
+                            }
                         }
                     }
                     Ok(())
@@ -373,8 +410,10 @@ impl Relation {
                 let index = self.index.clone();
                 control.blur = ctx.observe_blurred(id, move |_| {
                     if let Some(index) = index.upgrade() {
-                        for (model, _) in index.models(id) {
-                            model.blurred(id);
+                        for (model, observe_focus) in index.models(id) {
+                            if observe_focus.is_some() {
+                                model.blurred(id);
+                            }
                         }
                     }
                     Ok(())

@@ -29,7 +29,11 @@ use gfx_ui_shadcn::{
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
 use serde_json::Value;
-use std::{cell::RefCell, rc::Rc, time::Duration};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
 
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" fill="currentColor"/></svg>"#;
 
@@ -132,7 +136,7 @@ impl WidgetInit for Scene {
             },
         );
         let account = self.account.handle();
-        let editor = Rc::new(RefCell::new(None));
+        let editor = Rc::new(Cell::new(None));
         let mounted_editor = editor.clone();
         let skin = theme.clone();
         account.push_with::<Input, _>(move |input, ctx| {
@@ -144,27 +148,25 @@ impl WidgetInit for Scene {
                 Default::default(),
             )?;
             input.width(px(136.)).automation_id("account-input");
-            *mounted_editor.borrow_mut() = Some((input.id(), input.semantics_handle()));
+            mounted_editor.set(Some(input.id()));
             Ok(())
         })?;
         let skin = theme.clone();
         account.insert_with::<ButtonGroupTextRender<Label>, _>(0, move |part, ctx| {
-            let editor = editor.borrow();
-            let (target, semantics) = editor
-                .as_ref()
+            let target = editor
+                .get()
                 .ok_or_else(|| anyhow::anyhow!("Account editor is not mounted"))?;
             part.root.configure(
                 ctx,
                 &skin,
                 LabelProps {
                     text: "Account",
-                    target: Some(*target),
+                    target: Some(target),
                     ..Default::default()
                 },
             )?;
             part.automation_id("account-label");
             part.root.text.automation_id("account-caption");
-            semantics.set_labelled_by([part.id()]);
             part.configure_render(ctx, &skin, Default::default())
         })?;
         children.push_with::<Button, _>(move |button, ctx| {

@@ -31,6 +31,7 @@ pub(crate) fn set_label_name(root: &mut impl Widget, explicit: Option<&str>, tex
 pub struct LabelProps<'a> {
     pub text: &'a str,
     pub accessible_name: Option<&'a str>,
+    /// An explicit native control in the same tree, equivalent to the source label's htmlFor.
     pub target: Option<ElementId>,
     /// Native counterpart of the source's group-data-[disabled=true] ancestor selector.
     pub group_disabled: Option<&'a StateCell<bool>>,
@@ -114,7 +115,8 @@ impl Label {
             gfx_ui::text::TextLineHeight::Multiple(1.0),
             None,
         )?;
-        self.link.rebind(props.target, props.has_custom_content);
+        self.link
+            .rebind_native(props.target, props.has_custom_content)?;
         self.root
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())

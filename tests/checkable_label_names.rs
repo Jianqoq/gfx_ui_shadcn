@@ -117,16 +117,6 @@ fn external_labels_name_both_checkable_controls_without_an_explicit_name() {
                 },
             )
             .unwrap();
-        scene
-            .check_label
-            .link()
-            .connect(ctx, scene.check.as_mut())
-            .unwrap();
-        scene
-            .switch_label
-            .link()
-            .connect(ctx, scene.toggle.as_mut())
-            .unwrap();
         let snapshot = frames::idle(scene.as_mut(), ctx, (360., 240.)).unwrap();
         for (control, label) in [("check", "check-label"), ("toggle", "switch-label")] {
             let node = snapshot.unique_node_by_automation_id(control).unwrap();

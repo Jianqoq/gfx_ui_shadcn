@@ -1,0 +1,34 @@
+{
+  "executable_sha256": "89b5d313bca9f8dacb6657a684dcb54465dfd5a0b2a903ed56d2b7864d73399b",
+  "browser_reference_sha256": "a68ca092a3c1e32bfc011aea26ac8e81a81cda033d0029839db14d46d1bd8a22",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "native_role": "ControlType.Edit",
+      "native_name": "Account name Legal name",
+      "browser_name": "Account name Legal name"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native_role": "ControlType.Edit",
+      "native_name": "Account name Legal name",
+      "browser_name": "Account name Legal name"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native_role": "ControlType.Edit",
+      "native_name": "Account name Legal name",
+      "browser_name": "Account name Legal name"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native_role": "ControlType.Edit",
+      "native_name": "Account name Legal name",
+      "browser_name": "Account name Legal name"
+    }
+  ]
+}

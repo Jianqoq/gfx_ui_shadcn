@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
     "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
@@ -737,7 +737,7 @@
             "height": 16
           }
         },
-        "frameSha256": "2870c4ddd9bdb5a24ebf3d219109002f43950e2f7dfb3dca4ba3bcc0f046a4f7"
+        "frameSha256": "5f068895d074ed50dce867eead18f1fca7026ae45d7a4702550c97907d4d123f"
       },
       "stationary": [
         {
@@ -1471,7 +1471,7 @@
             "height": 16
           }
         },
-        "frameSha256": "8fb5e569608d7670eb215a3ccfcccd340dc518c10ae828ff93975c03cedd7ec2"
+        "frameSha256": "438450c5548c1f3f7f14650c6e0a94f3634ab9c146a05bdd73433aa78daee166"
       },
       "stationary": [
         {
@@ -2205,7 +2205,7 @@
             "height": 16
           }
         },
-        "frameSha256": "6c44cdb71e8cbbc9a11e680798b0b0382acd4f76bb31de2937e4847d6179049e"
+        "frameSha256": "9b008317094e66865443516e5436618026ca0b1257f1af51016515ca1c20c1ac"
       },
       "stationary": [
         {
@@ -2939,7 +2939,7 @@
             "height": 16
           }
         },
-        "frameSha256": "6ca86630dde2fcd1d18905e621ee684a61017d551b25d6e4aa15a8ea7cb27187"
+        "frameSha256": "c48257fdb16917eb7d9e985105647c0511dc414d50248466fb1038f1f17b3473"
       },
       "stationary": [
         {

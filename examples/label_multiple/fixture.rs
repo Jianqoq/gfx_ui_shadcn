@@ -83,13 +83,6 @@ impl Scene {
             )?;
             label.automation_id(name);
         }
-        // Reverse registration still publishes source-authored first/second order.
-        self.second
-            .link()
-            .connect_text_input(ctx, self.input.as_mut())?;
-        self.first
-            .link()
-            .connect_text_input(ctx, self.input.as_mut())?;
         Ok(())
     }
 }
