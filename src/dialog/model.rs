@@ -697,9 +697,7 @@ impl<P: Clone + 'static> Model<P> {
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
-        if let Some(track) = self.0.lifecycle.animation.borrow().as_ref() {
-            track.cancel();
-        }
+        self.cancel_timeline();
         self.0.triggers.borrow_mut().clear();
         self.0.factory.borrow_mut().take();
         self.0.events.replace(DialogEvents::default());

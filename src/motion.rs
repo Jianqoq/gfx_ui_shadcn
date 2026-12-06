@@ -22,6 +22,7 @@ pub(crate) use shadows::RingShadows;
 /// Authored CSS curves, executed by Motion's f64 easing implementation.
 pub(crate) const STANDARD: Ease = Ease::CubicBezier(0.4, 0.0, 0.2, 1.0);
 pub(crate) const CSS_EASE: Ease = Ease::CubicBezier(0.25, 0.1, 0.25, 1.0);
+#[cfg(test)]
 pub(crate) fn standard(time: f32) -> f32 {
     sample_curve(STANDARD, time)
 }
@@ -120,7 +121,7 @@ struct PendingTarget<T> {
     snapped: bool,
 }
 
-struct Track<T: Value> {
+pub(crate) struct Track<T: Value> {
     value: StateCell<T>,
     target: Cell<T>,
     adjusted_start: Cell<T>,
@@ -131,13 +132,17 @@ struct Track<T: Value> {
 }
 impl<T: Value> Track<T> {
     fn new(value: T) -> Self {
+        Self::for_value(StateCell::new(value))
+    }
+    pub(crate) fn for_value(value: StateCell<T>) -> Self {
+        let start = value.get_val();
         Self {
-            value: StateCell::new(value),
-            target: Cell::new(value),
-            adjusted_start: Cell::new(value),
+            value,
+            target: Cell::new(start),
+            adjusted_start: Cell::new(start),
             factor: Cell::new(1.0),
             progress: Cell::new(1.0),
-            ramp: Cell::new(T::prepare(value, value)),
+            ramp: Cell::new(T::prepare(start, start)),
             pending: Cell::new(None),
         }
     }
@@ -163,12 +168,12 @@ impl<T: Value> Track<T> {
             None => NumberMotionUpdate::Cancel,
         }
     }
-    fn sample(&self, progress: f32) {
+    pub(crate) fn sample(&self, progress: f32) {
         self.progress.set(progress);
         self.value
             .set_if_changed(T::sample(self.ramp.get(), progress));
     }
-    fn retarget(&self, next: T, transition: MotionPolicy) -> Option<Duration> {
+    pub(crate) fn retarget(&self, next: T, transition: MotionPolicy) -> Option<Duration> {
         let current = self.value.get_val();
         let factor = if next == self.adjusted_start.get() {
             (self.progress.get() * self.factor.get() + 1.0 - self.factor.get())

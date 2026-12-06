@@ -275,6 +275,7 @@ impl<P: Clone + 'static> Dialog<P> {
         if behavior.passive() {
             self.model.init_passive_focus(ctx, self.id())?;
         }
+        let was_sheet = self.model.0.presentation.get_val().is_sheet();
         self.model.0.presentation.set_if_changed(presentation);
         self.bindings.clear();
         self.model
@@ -318,6 +319,7 @@ impl<P: Clone + 'static> Dialog<P> {
         let output = self.model.0.theme.motion.clone();
         self.bindings
             .watch(&theme.motion, move |v| output.set_if_changed(v));
+        self.model.rebind_sheet_motion(ctx, self.id(), was_sheet);
         let factory = Rc::new(factory);
         self.model
             .0

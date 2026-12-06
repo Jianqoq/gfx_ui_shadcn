@@ -1,4 +1,4 @@
-//! One native timeline and one real dynamic slot per Root; exit never leaves a hidden form cache.
+//! Native popup timelines and the root's dynamic slot share the open and exit lifecycle.
 use super::{DialogChangeReason, DialogContext, model::Model, movement::Movement};
 use gfx_ui::{
     build::BuildContext,
@@ -16,6 +16,11 @@ use std::{
     rc::Rc,
     time::Duration,
 };
+
+mod sheet_motion;
+#[cfg(test)]
+mod sheet_tests;
+use sheet_motion::SheetMotion;
 
 pub(super) type Factory<P> =
     Rc<dyn Fn(&DynSlotHandle, DialogContext<P>, u64) -> anyhow::Result<DynMutationTicket>>;
@@ -46,7 +51,8 @@ pub(super) struct Lifecycle {
     pub instant_source: RefCell<Option<gfx_ui::var::StateCell<bool>>>,
     pub show_close: gfx_ui::var::StateCell<bool>,
     pub present: gfx_ui::var::StateCell<bool>,
-    pub animation: RefCell<Option<NumberMotion>>,
+    animation: RefCell<Option<NumberMotion>>,
+    sheet_motion: RefCell<Option<SheetMotion>>,
     animation_serial: Cell<u64>,
     animation_done: Cell<Option<u64>>,
     completion: Cell<Option<bool>>,
@@ -77,6 +83,7 @@ impl Default for Lifecycle {
             show_close: gfx_ui::var::StateCell::new(true),
             present: gfx_ui::var::StateCell::new(false),
             animation: RefCell::default(),
+            sheet_motion: RefCell::default(),
             animation_serial: Cell::new(0),
             animation_done: Cell::new(None),
             completion: Cell::new(None),
@@ -131,9 +138,59 @@ impl<P: Clone + 'static> Model<P> {
         ctx.motion_manager.pause_animation(id);
         self.0.lifecycle.animation.replace(Some(trigger));
     }
+    pub(super) fn rebind_sheet_motion(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        was_sheet: bool,
+    ) {
+        let is_sheet = self.0.presentation.get_val().is_sheet();
+        if was_sheet == is_sheet {
+            return;
+        }
+        let l = &self.0.lifecycle;
+        {
+            let mut sheet = l.sheet_motion.borrow_mut();
+            match sheet.as_ref() {
+                Some(sheet) => sheet.reset(l.progress.get_val(), l.overlay_progress.get_val()),
+                None if is_sheet => {
+                    *sheet = Some(SheetMotion::new(
+                        ctx,
+                        owner,
+                        l.progress.clone(),
+                        l.overlay_progress.clone(),
+                    ));
+                }
+                None => {}
+            }
+        }
+        // Reusing the public root with another recipe preserves the existing lifecycle owner.
+        match l.phase.get() {
+            DialogStatus::Entering => self.transition(true),
+            DialogStatus::Exiting => self.transition(false),
+            _ => {}
+        }
+    }
+    pub(super) fn cancel_timeline(&self) {
+        let l = &self.0.lifecycle;
+        if let Some(track) = l.animation.borrow().as_ref() {
+            track.cancel();
+        }
+        if let Some(sheet) = l.sheet_motion.borrow().as_ref() {
+            sheet.cancel_backdrop();
+        }
+    }
     fn sample_progress(&self, value: f32) {
         let l = &self.0.lifecycle;
         let presentation = self.0.presentation.get_val();
+        if presentation.is_sheet() {
+            l.sheet_motion
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .sample_panel(value);
+            return;
+        }
         let exiting = l.phase.get() == DialogStatus::Exiting;
         let (mut popup, mut overlay) = presentation.sample(value, exiting);
         if matches!(presentation, super::Presentation::Drawer { .. }) {
@@ -161,22 +218,33 @@ impl<P: Clone + 'static> Model<P> {
         } else {
             DialogStatus::Exiting
         });
-        let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
-        l.drawer_start
-            .set((l.progress.get_val(), l.overlay_progress.get_val()));
-        self.sample_progress(from);
-        if self.0.theme.motion.get_val() == MotionPolicy::Instant
+        let instant = self.0.theme.motion.get_val() == MotionPolicy::Instant
             || l.instant_source
                 .borrow()
                 .as_ref()
                 .is_some_and(StateCell::get_val)
             || (self.0.kind.get() == super::PopupKind::Tooltip
                 && (self.0.passive.instant.get()
-                    || (!open && l.reason.get() == DialogChangeReason::None)))
-        {
-            if let Some(track) = l.animation.borrow().as_ref() {
-                track.cancel();
+                    || (!open && l.reason.get() == DialogChangeReason::None)));
+        let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
+        if self.0.presentation.get_val().is_sheet() {
+            let sheet = l.sheet_motion.borrow();
+            let track = l.animation.borrow();
+            if sheet
+                .as_ref()
+                .unwrap()
+                .transition(track.as_ref(), to, instant)
+            {
+                l.animation_done.set(Some(l.animation_serial.get()));
             }
+            self.invalidate();
+            return;
+        }
+        l.drawer_start
+            .set((l.progress.get_val(), l.overlay_progress.get_val()));
+        self.sample_progress(from);
+        if instant {
+            self.cancel_timeline();
             self.sample_progress(to);
             l.animation_done.set(Some(l.animation_serial.get()));
         } else if let Some(track) = l.animation.borrow().as_ref() {
@@ -230,6 +298,9 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         l.popup.set(None);
+        if self.0.presentation.get_val().is_sheet() {
+            self.cancel_timeline();
+        }
         self.clear_movement();
         l.dismiss_options.set(None);
         l.scope_options.set(None);
@@ -269,9 +340,7 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     pub fn force_unmount(&self) -> anyhow::Result<()> {
-        if let Some(track) = self.0.lifecycle.animation.borrow().as_ref() {
-            track.cancel();
-        }
+        self.cancel_timeline();
         self.remove()
     }
     pub fn requires_document_scroll_lock(&self) -> bool {
@@ -299,10 +368,10 @@ impl<P: Clone + 'static> Model<P> {
         }
         match l.phase.get() {
             DialogStatus::Closed if open => {
-                if matches!(
-                    self.0.presentation.get_val(),
-                    super::Presentation::Drawer { .. }
-                ) {
+                let presentation = self.0.presentation.get_val();
+                if presentation.is_sheet() {
+                    l.sheet_motion.borrow().as_ref().unwrap().reset(0.0, 0.0);
+                } else if matches!(presentation, super::Presentation::Drawer { .. }) {
                     l.progress.set_if_changed(0.0);
                     l.overlay_progress.set_if_changed(0.0);
                 }

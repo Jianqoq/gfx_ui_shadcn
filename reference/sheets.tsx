@@ -1,10 +1,12 @@
 import * as React from "react";
+import {flushSync} from "react-dom";
 import {Sheet,SheetTrigger,SheetClose,SheetContent,SheetHeader,SheetFooter,SheetTitle,SheetDescription} from "./generated/components/sheet";
 import {Button} from "./generated/components/button";
 import {Input} from "./generated/components/input";
 export function Sheets({style,theme}) {
  const p=new URLSearchParams(location.search),mode=p.get("mode")||"light",side=p.get("side")||"right",[open,setOpen]=React.useState(false);
  const events=React.useRef([]);window.sheetEvents=events.current;
+ if (p.get("motion")==="1") window.setSheetOpen = value => flushSync(() => setOpen(value));
  React.useLayoutEffect(()=>{Object.entries(theme(mode)).forEach(([key,value])=>document.documentElement.style.setProperty(key,value as string));document.documentElement.classList.toggle("dark",mode==="dark");document.body.style.background="var(--background)";},[mode]);
  return <main className={`style-${style}`} style={{...theme(mode),width:"100vw",height:"100vh",padding:24,color:"var(--foreground)",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16}}>
  <h1 style={{fontSize:20,lineHeight:"28px",fontWeight:600}} data-testid="heading">Sheet</h1>

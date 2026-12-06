@@ -35,19 +35,29 @@ Title is 16/24px in Nova and 14/20px in Vega, with weight 500. Close offsets are
 The existing retained body host receives the available height, so auto Footer placement follows
 actual remaining space rather than a fixed offset or a placeholder spacer.
 
-The component library declares animation rules and lifetime, while **gfx_ui still owns native
-animation scheduling, interpolation and repainting**. Sheet uses one retained native timeline:
-200ms popup opacity/40px edge translation and 150ms backdrop opacity. Both use the pinned
-Tailwind cubic-bezier(.4,0,.2,1), independently sampled from elapsed time. The popup's longer
-track owns exit completion/unmount. Instant motion still honors actual subtree removal. No
-animation frame reconstructs the form or changes its layout size.
-The curve regression failed first with CSS keyword ease-in-out (.42,0,.58,1); the fix uses the
-actual installed Tailwind curve, addressing the translation error rather than a timing offset.
+Two retained gfx_motion bindings share the window's frame clock. The panel animates opacity
+and a 40px edge translation over 200ms. The backdrop animates opacity over 150ms. Both use
+the installed Tailwind cubic-bezier(.4,0,.2,1). The generic CSS transition adapter retargets
+each from its displayed value and applies its own reversal shortening factor.
+
+The previous Sheet path restarted full keyframes on each target change. At 50ms into opening,
+closing reset panel and backdrop progress from (0.236587, 0.457252) to (1, 1). The revised
+bindings keep those displayed values. With the same input, Chromium shortens the panel exit to
+47.317ms and the backdrop exit to 68.588ms. The panel's completion controls subtree removal even
+when the backdrop is still moving. A retained exit lets the backdrop finish, and physical
+removal retires both tracks. Instant motion advances the existing lifecycle to its endpoint.
+The animated properties leave the actual layout size and content identity stable.
 
 ## Actual acceptance evidence
 
 `examples/sheets.rs` and its scenario run real native windows, not browser content. The pinned
 browser scene installs the official source through the existing immutable style transform.
+The browser reversal fixture pauses and seeks the actual opacity and translation transitions
+at exact times. It verifies both styles and all four directions, including repeated retargeting
+and panel-driven removal while the backdrop is paused. Native Release tests seek the retained
+Motion bindings at the same times and compare paint values and shortened durations. They also
+verify the panel completion with an in-progress backdrop and the instant-motion endpoint.
+
 Nova/Vega x Light/Dark x four edges x wide/narrow gives **32 native windows**. Actual input
 checks initial focus, a four-control Tab cycle, text editing, Escape/Close restoration, physical
 unmount, fresh input identity/default value, and proposal order. Automation waits on the real
@@ -109,9 +119,14 @@ records the Chromium and DX12 checks for this component.
 
 Both official shadow layers now paint through Core's generic retained shadow stack. Broad
 raster review remains open; the profile checks below are evidence for these actual cases.
-Rapid mid-transition reversal/retargeting and side changes, more nested/nonmodal/focus-policy/trigger relationships,
-pre-root handles, arbitrary render/standard attributes and unrestricted rich inline composition
-still need the full parity matrices. Shared Dialog's documented remaining cases also apply.
+Live side changes during active motion still need full parity. In Chromium, a right-to-top
+change 50ms into entry moves the layout anchor and keeps the pending horizontal translation.
+During exit, changing the side retargets translation from the displayed vector to the new
+direction while the original opacity transition continues. The native side source currently
+maps a single animated progress to the latest edge.
+
+Broader nested, nonmodal, focus-policy and trigger relationships, pre-root handles, arbitrary
+render and standard attributes, and unrestricted rich inline composition also remain open. Shared Dialog's documented remaining cases also apply.
 Native variable-font optical sizing and broad text/platform raster review remain independent
 foundation work. No remaining gap is an exception to the requested full port. App migration and
 legacy retirement have not happened yet.
