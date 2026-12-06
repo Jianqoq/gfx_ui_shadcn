@@ -7,10 +7,10 @@ page sequence, add/remove pages, or retain an existing subtree. Dynamic insertio
 queued safe-phase mutation protocol; a queued reservation is not a committed child.
 
 Configure numbered links with `PaginationLinkProps { label: "2", is_active: Some(&active),
-..Default::default() }` and `ButtonEvents` for application navigation. Link size defaults to Icon;
-Previous/Next default to Default and accept custom `text`. `ButtonSize` includes all eight official
-sizes. Active is controlled by the caller; activation never implicitly overwrites it. Disabled
-availability, focus and keyboard activation use the shared native control.
+..Default::default() }` and `ButtonEvents` for application navigation. Link size defaults to Icon. Previous
+and Next default to Default and accept custom
+`text`. `ButtonSize` includes all eight official sizes. The caller controls the active page and
+can update it without replacing the focus owner.
 
 The navigation landmark defaults to the accessible name `pagination`; provide another name to
 `Pagination::configure` for multiple independent paginations. Current-page state is published with
@@ -29,10 +29,35 @@ same bundled Inter asset. No React/browser runtime is shipped by the crate.
 ## Source element identity
 
 PaginationLink, PaginationPrevious and PaginationNext keep the source anchor tag.
-The actual native root still uses Button's visual recipe and publishes pagination-link
-with the caller's live data-active declaration. Reaction rows apply their anchor
-padding case. The Chromium composition test verifies numbered and directional links
-across four palettes.
+The native root publishes `pagination-link` and the caller's live `data-active` declaration.
+Its accessible role is Button, matching Base UI's explicit `role="button"`. The previous
+implementation accidentally enabled native form-button behavior. A disabled FieldSet could
+block Pagination and a native Label could treat its anchor as a control. Pagination now uses
+nonnative Button availability on the same source anchor. An explicitly disabled Pagination
+control skips sequential focus, retains programmatic focus and blocks activation.
+
+`PaginationDestination::Application` sends Enter and pointer activation to the application's
+`ButtonEvents`. `PaginationDestination::Placeholder` keeps normal focus and pointer clicks,
+matching an `<a>` without `href`. To publish a destination, pass `PaginationDestination::Link`
+with a `ButtonRenderLink` providing the href and host navigation callback. A pointer click or
+Enter runs the supplied handler before the navigation default. The handler can cancel that
+default using `event.prevent_default()`. Reconfiguring the destination retires the old URL
+and default on the retained root. Space leaves all three modes without activation.
+
+Use `PaginationLinkRender<W>` for authored content. The caller's root supplies its retained
+children as direct items of the Button layout and may derive the accessible name from them.
+Its typed props accept live `data-*` overrides and an explicit current-page state independent
+of the active outline recipe. `Pagination`, `PaginationContent`, `PaginationItem`, and
+`PaginationEllipsis` publish their official slots on their own surfaces, and a
+`DataAttributes` wrapper can override them without inserting a layout node.
+
+The browser capture exercises linked and placeholder activation in a disabled FieldSet,
+label exclusion, keyboard navigation and the full accessible names of the compact links.
+The native regressions check FieldSet behavior, source slots, current-page overrides, and
+replacement of a destination on a retained owner. The DX12 scene also exercises an authored
+placeholder and default-navigation cancellation on the real keyboard and pointer path. Windows
+UI Automation reports the authored child caption as the Button name. Previous, Next and the
+current page also retain their expected names in each of the four style and palette combinations.
 
 
 ## RTL installation styles

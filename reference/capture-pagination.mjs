@@ -19,6 +19,39 @@ export async function capturePagination(page,artifacts) {
     await page.setViewportSize({width:600,height:440});await page.mouse.move(590,430);await page.screenshot({path:path.join(artifacts,`browser-pagination-narrow${suffix}.png`),animations:"disabled"});
     assert.equal(await page.getByTestId("light-pages-previous").locator("span").evaluate(n=>getComputedStyle(n).display),"none");
     await page.setViewportSize({width:640,height:440});assert.equal(await page.getByTestId("light-pages-previous").locator("span").evaluate(n=>getComputedStyle(n).display),"block");
+
+    const insideFieldset=page.getByTestId("light-pages-3");
+    await insideFieldset.evaluate(node=>{
+      const nav=node.closest("nav");
+      const fieldset=document.createElement("fieldset");
+      fieldset.disabled=true;
+      nav.before(fieldset);
+      fieldset.append(nav);
+      node.id="within-disabled-fieldset";
+      const label=document.createElement("label");
+      label.htmlFor=node.id;
+      label.textContent="Outside label";
+      fieldset.before(label);
+    });
+    await page.getByText("Outside label",{exact:true}).click();
+    assert.equal(await page.getByTestId("light-status").textContent(),"Page 3 / 2 activations");
+    await insideFieldset.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getByTestId("light-status").textContent(),"Page 3 / 3 activations");
+    await insideFieldset.evaluate(node=>node.removeAttribute("href"));
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getByTestId("light-status").textContent(),"Page 3 / 3 activations");
+    await insideFieldset.click();
+    assert.equal(await page.getByTestId("light-status").textContent(),"Page 3 / 4 activations");
+
+    const custom=page.getByRole("navigation",{name:"Custom labels",exact:true}).first();
+    const previous=custom.getByRole("button",{name:"Go to previous page",exact:true});
+    await previous.focus();
+    await page.keyboard.press("Space");
+    assert.equal(new URL(page.url()).hash,"");
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).hash,"#custom");
   }
 }
 if(process.argv[1]===import.meta.filename) {

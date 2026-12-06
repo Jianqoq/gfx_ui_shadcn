@@ -1,8 +1,9 @@
 use gfx_ui_shadcn::{
-    button::{ButtonEvents, ButtonSize},
+    button::{ButtonEvents, ButtonRenderLink, ButtonSize},
+    field::{FieldSet, GroupKind},
     gfx_ui::{
         build::Widget,
-        elements::Rect,
+        elements::{DynChildren, Rect, Text},
         layout::StyleExt,
         macros::component,
         prelude::px,
@@ -48,7 +49,10 @@ fn links_publish_live_current_page_without_selection_or_identity_changes() {
             assert_eq!(n.current_page, Some(current));
             assert_eq!(n.selected, None);
             assert_eq!(n.disabled, unavailable);
-            assert_eq!(n.focusable, !unavailable);
+            assert!(
+                n.focusable,
+                "an aria-disabled anchor retains programmatic focus"
+            );
             assert_eq!(link.id(), id);
         }
         let next = StateCell::new(true);
@@ -75,6 +79,142 @@ fn links_publish_live_current_page_without_selection_or_identity_changes() {
         assert!(!n.disabled);
     });
 }
+#[test]
+fn pagination_anchors_stay_available_inside_a_disabled_fieldset() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let disabled = StateCell::new(false);
+        let mut fieldset = FieldSet::build(ctx).unwrap();
+        fieldset.configure(&theme, Some(&disabled), GroupKind::Default);
+        fieldset
+            .content
+            .handle()
+            .push_with::<PaginationLink, _>(move |link, ctx| {
+                link.configure(
+                    ctx,
+                    &theme,
+                    PaginationLinkProps {
+                        label: "Page 2",
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+            })
+            .unwrap();
+        for state in [false, true, false] {
+            disabled.set(state);
+            let snapshot = semantic_snapshot(fieldset.as_mut(), ctx, (200.0, 100.0)).unwrap();
+            let link = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.role == SemanticRole::Button)
+                .unwrap();
+            assert_eq!(link.name.as_deref(), Some("Page 2"));
+            assert!(
+                !link.disabled,
+                "pagination anchors do not inherit FieldSet disability"
+            );
+            assert!(link.focusable);
+        }
+    });
+}
+
+#[test]
+fn replacing_a_destination_retires_the_url_without_replacing_the_control() {
+    with_build_context(|ctx| {
+        let mut link = PaginationLink::build(ctx).unwrap();
+        let theme = Theme::default();
+        let first = ButtonRenderLink::new("#page-1", |_, _| Ok(()));
+        let second = ButtonRenderLink::new("#page-2", |_, _| Ok(()));
+        let id = link.id();
+        let mut native_id = None;
+        for (destination, url) in [
+            (PaginationDestination::Link(&first), Some("#page-1")),
+            (PaginationDestination::Link(&second), Some("#page-2")),
+            (PaginationDestination::Placeholder, None),
+            (PaginationDestination::Application, None),
+        ] {
+            link.configure(
+                ctx,
+                &theme,
+                PaginationLinkProps {
+                    label: "Page",
+                    destination,
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+            let snapshot = semantic_snapshot(link.as_mut(), ctx, (200.0, 100.0)).unwrap();
+            let node = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.role == SemanticRole::Button)
+                .unwrap();
+            assert_eq!(link.id(), id);
+            assert_eq!(node.id, *native_id.get_or_insert(node.id));
+            assert_eq!(node.url.as_deref(), url);
+            assert!(node.focusable);
+        }
+    });
+}
+
+#[test]
+fn rendered_anchor_keeps_authored_children_and_an_independent_current_page_override() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let active = StateCell::new(true);
+        let current = StateCell::new(false);
+        let mut page = PaginationLinkRender::<DynChildren>::build(ctx).unwrap();
+        let (child, _) = page
+            .root
+            .root
+            .handle()
+            .push_with::<Text, _>(|text, _| {
+                text.text("Page 4".to_owned())
+                    .automation_id("authored-page-text");
+                Ok(())
+            })
+            .unwrap();
+        let target = ButtonRenderLink::new("#4", |_, _| Ok(()));
+        for (destination, expected_url) in [
+            (PaginationDestination::Link(&target), Some("#4")),
+            (PaginationDestination::Placeholder, None),
+        ] {
+            page.configure(
+                ctx,
+                &theme,
+                PaginationLinkRenderProps {
+                    is_active: Some(&active),
+                    current_page: Some(&current),
+                    destination,
+                    size: ButtonSize::Default,
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+            for value in [false, true] {
+                current.set(value);
+                let snapshot = semantic_snapshot(page.as_mut(), ctx, (200.0, 100.0)).unwrap();
+                let node = snapshot
+                    .nodes
+                    .iter()
+                    .find(|node| node.role == SemanticRole::Button)
+                    .unwrap();
+                let caption = snapshot
+                    .unique_node_by_automation_id("authored-page-text")
+                    .unwrap();
+                assert_eq!(caption.name.as_deref(), Some("Page 4"));
+                assert_eq!(caption.parent, Some(node.id));
+                assert_eq!(node.current_page, Some(value));
+                assert_eq!(node.url.as_deref(), expected_url);
+                assert!(page.root.root.contains(child));
+            }
+        }
+    });
+}
+
 #[test]
 fn all_sizes_follow_the_shared_button_recipe_and_ellipsis_is_decorative() {
     with_build_context(|ctx| {

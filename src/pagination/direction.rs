@@ -1,5 +1,5 @@
 //! Directional links share Button's recipes and model both shadcn install styles.
-use super::{PaginationLink, PaginationLinkProps, bind_layout_flow};
+use super::{PaginationDestination, PaginationLink, PaginationLinkProps, bind_layout_flow};
 use crate::{
     bindings::Bindings,
     button::{ButtonEvents, ButtonLayout, ButtonSize, ButtonStyle},
@@ -21,6 +21,7 @@ const RIGHT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height
 #[derive(Clone, Copy, Default)]
 pub struct PaginationDirectionProps<'a> {
     pub text: Option<&'a str>,
+    pub destination: PaginationDestination<'a>,
     pub is_active: Option<&'a StateCell<bool>>,
     pub disabled: Option<&'a StateCell<bool>>,
     pub size: ButtonSize,
@@ -191,6 +192,7 @@ macro_rules! direction_part {
                     theme,
                     PaginationLinkProps {
                         label: text,
+                        destination: props.destination,
                         size: props.size,
                         is_active: props.is_active,
                         disabled: props.disabled,

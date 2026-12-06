@@ -371,7 +371,7 @@ impl Skin {
         };
         let default_submitter =
             form.map(|props| FormButton::new(ctx, owner, props, disabled.clone()));
-        if direct {
+        {
             let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
             handlers.install(root, &mut writer);
             if let Some(link) = rendered_link {
@@ -385,11 +385,6 @@ impl Skin {
                 });
             } else if let Some(button) = default_submitter {
                 writer.set_activation_default(move |event| button.activate(event));
-            }
-        } else {
-            handlers.install(root, ctx);
-            if let Some(button) = default_submitter {
-                ctx.set_activation_default(owner, move |event| button.activate(event))?;
             }
         }
         let tokens = theme.tokens.clone();

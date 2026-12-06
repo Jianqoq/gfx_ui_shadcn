@@ -1,12 +1,17 @@
 //! Composable native parts from the official Base Pagination. Applications own navigation.
+mod authored;
 mod direction;
 use crate::{
     bindings::Bindings,
-    button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    button::{
+        Button, ButtonEvents, ButtonProps, ButtonRenderLink, ButtonSize, ButtonStyle, ButtonVariant,
+    },
+    data::{Attributes, Provider},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     style::Style,
     theme::Theme,
 };
+pub use authored::{PaginationLinkRender, PaginationLinkRenderProps};
 use direction::SidePadding;
 pub use direction::{PaginationDirectionProps, PaginationNext, PaginationPrevious};
 use gfx_ui::{
@@ -17,17 +22,34 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
+use std::rc::Rc;
 
 const MORE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>"#;
 
-#[component(hierarchy:root)]
+fn source_slot(
+    ctx: &mut BuildContext,
+    root: &impl Widget,
+    slot: &str,
+) -> gfx_ui::errors::Result<Provider> {
+    let provider = Provider::new(ctx, root)?;
+    provider.bind(ctx, &State::new(Attributes::default().with("slot", slot)))?;
+    Ok(provider)
+}
+
+#[component(hierarchy:root,initialize:initialize)]
 pub struct Pagination {
     #[child]
     pub root: DynChildren,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl Pagination {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination")?);
+        Ok(())
+    }
     pub fn configure(&mut self, accessible_name: Option<&str>) {
         self.root
             .width(pct(100.0))
@@ -45,10 +67,13 @@ pub struct PaginationContent {
     bindings: Bindings,
     #[default(None)]
     direction: Option<LayoutDirectionReading>,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl PaginationContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-content")?);
         self.bindings.attach(ctx, self.id())
     }
 
@@ -74,20 +99,113 @@ impl PaginationContent {
         self.root.flex_direction(flex_row()).layout_direction(&flow);
     }
 }
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct PaginationItem {
     #[child]
     pub root: DynChildren,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl PaginationItem {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-item")?);
+        Ok(())
+    }
     pub fn configure(&mut self) {
         self.root.semantic_role(SemanticRole::ListItem);
+    }
+}
+
+/// How a pagination anchor obtains its destination.
+#[derive(Clone, Copy, Default)]
+pub enum PaginationDestination<'a> {
+    /// The application handles page navigation in ButtonEvents.
+    #[default]
+    Application,
+    /// An anchor without href: pointer clicks are delivered, Enter and Space do not click it.
+    Placeholder,
+    /// An authored href with a host-provided navigation default.
+    Link(&'a ButtonRenderLink<'a>),
+}
+impl<'a> PaginationDestination<'a> {
+    fn activation_keys(self) -> ActivationKeys {
+        match self {
+            Self::Placeholder => ActivationKeys::None,
+            _ => ActivationKeys::Enter,
+        }
+    }
+
+    fn link(self) -> Option<&'a ButtonRenderLink<'a>> {
+        match self {
+            Self::Link(link) => Some(link),
+            _ => None,
+        }
+    }
+}
+
+struct LinkState {
+    active: StateCell<bool>,
+    declared: bool,
+    variant: StateCell<ButtonVariant>,
+}
+impl LinkState {
+    fn new(active: Option<&StateCell<bool>>) -> Self {
+        let declared = active.is_some();
+        let active = active.cloned().unwrap_or_default();
+        let variant = StateCell::new(Self::variant(active.get_val()));
+        Self {
+            active,
+            declared,
+            variant,
+        }
+    }
+
+    fn variant(active: bool) -> ButtonVariant {
+        if active {
+            ButtonVariant::Outline
+        } else {
+            ButtonVariant::Ghost
+        }
+    }
+
+    fn bind(
+        &self,
+        ctx: &BuildContext,
+        scope: &Bindings,
+        provider: &Provider,
+        authored: Option<&State<Attributes>>,
+    ) -> gfx_ui::errors::Result<()> {
+        let variant = self.variant.clone();
+        scope.watch(&self.active, move |value| {
+            variant.set_if_changed(Self::variant(value))
+        });
+        let active = self.active.clone();
+        let declared = self.declared;
+        let authored = authored.cloned();
+        let dependencies = [active.dependency()]
+            .into_iter()
+            .chain(authored.iter().map(State::dependency))
+            .collect::<Vec<_>>();
+        let attributes = scope.value(dependencies, move || {
+            let mut attributes = Attributes::default().with("slot", "pagination-link");
+            if declared {
+                attributes =
+                    attributes.with("active", if active.get_val() { "true" } else { "false" });
+            }
+            if let Some(authored) = &authored {
+                attributes.overlay(&authored.get_ref());
+            }
+            attributes
+        });
+        provider.bind(ctx, attributes.as_state())?;
+        Ok(())
     }
 }
 
 #[derive(Clone, Copy)]
 pub struct PaginationLinkProps<'a> {
     pub label: &'a str,
+    pub destination: PaginationDestination<'a>,
     pub is_active: Option<&'a StateCell<bool>>,
     pub disabled: Option<&'a StateCell<bool>>,
     pub size: ButtonSize,
@@ -99,6 +217,7 @@ impl Default for PaginationLinkProps<'_> {
     fn default() -> Self {
         Self {
             label: "",
+            destination: PaginationDestination::Application,
             is_active: None,
             disabled: None,
             size: ButtonSize::Icon,
@@ -150,15 +269,7 @@ impl PaginationLink {
         events: ButtonEvents,
         sides: Option<SidePadding>,
     ) -> gfx_ui::errors::Result<()> {
-        let active = props
-            .is_active
-            .cloned()
-            .unwrap_or_else(|| StateCell::new(false));
-        let variant = StateCell::new(if active.get_val() {
-            ButtonVariant::Outline
-        } else {
-            ButtonVariant::Ghost
-        });
+        let state = LinkState::new(props.is_active);
         let button = ButtonProps {
             label: props.label,
             size: props.size,
@@ -166,19 +277,16 @@ impl PaginationLink {
             leading_icon: props.leading_icon,
             trailing_icon: props.trailing_icon,
             accessible_name: props.accessible_name,
-            variant_source: Some(&variant),
-            activation_keys: ActivationKeys::Enter,
+            variant_source: Some(&state.variant),
+            activation_keys: props.destination.activation_keys(),
             ..Default::default()
         };
-        let flow = if let Some(sides) = sides {
-            let flow = sides.flow.clone();
-            self.root
-                .configure_with_style(ctx, theme, button, events, sides)?;
-            Some(flow)
-        } else {
-            self.root.configure(ctx, theme, button, events)?;
-            None
-        };
+        let flow = sides.as_ref().map(|sides| sides.flow.clone());
+        let style = sides.map(|sides| Rc::new(sides) as Rc<dyn ButtonStyle>);
+        // The styled anchor has a Button accessibility role, but is neither a native form
+        // button nor a label target. Its href, if present, is an independent default action.
+        self.root
+            .configure_anchor(ctx, theme, button, props.destination.link(), events, style)?;
         self.bindings.clear();
         let flow = flow.unwrap_or_else(|| {
             let flow = StateCell::default();
@@ -191,28 +299,13 @@ impl PaginationLink {
             flow
         });
         self.root.surface.layout_direction(&flow);
-        self.bindings.watch(&active, move |value| {
-            variant.set_if_changed(if value {
-                ButtonVariant::Outline
-            } else {
-                ButtonVariant::Ghost
-            })
-        });
-        let declared_active = props.is_active.is_some();
-        let source = active.clone();
-        let attributes = self.bindings.value([source.dependency()], move || {
-            let attributes = crate::data::Attributes::default().with("slot", "pagination-link");
-            if declared_active {
-                attributes.with("active", if source.get_val() { "true" } else { "false" })
-            } else {
-                attributes
-            }
-        });
-        self.source_element
-            .as_ref()
-            .unwrap()
-            .bind(ctx, attributes.as_state())?;
-        self.root.root.semantic_current_page(&active);
+        state.bind(
+            ctx,
+            &self.bindings,
+            self.source_element.as_ref().unwrap(),
+            None,
+        )?;
+        self.root.root.semantic_current_page(&state.active);
         Ok(())
     }
 }
@@ -247,9 +340,12 @@ pub struct PaginationEllipsis {
     pub icon: Svg,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl PaginationEllipsis {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-ellipsis")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme) -> gfx_ui::errors::Result<()> {
@@ -282,5 +378,46 @@ impl PaginationEllipsis {
                     .cell([tokens.dependency()], move || tokens.get_val().foreground),
             );
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::{DataAttributes, Reading};
+    use gfx_ui::testing::with_build_context;
+
+    #[test]
+    fn source_slots_live_on_the_actual_structural_roots() {
+        with_build_context(|ctx| {
+            let nav = DataAttributes::<Pagination>::build(ctx).unwrap();
+            let list = PaginationContent::build(ctx).unwrap();
+            let item = PaginationItem::build(ctx).unwrap();
+            let ellipsis = PaginationEllipsis::build(ctx).unwrap();
+            let redraw = nav.get_base().get_redraw_signal();
+            let reader = Reading::new(ctx, Rc::downgrade(&redraw));
+            for (id, expected) in [
+                (nav.id(), "pagination"),
+                (list.id(), "pagination-content"),
+                (item.id(), "pagination-item"),
+                (ellipsis.id(), "pagination-ellipsis"),
+            ] {
+                assert_eq!(
+                    reader.read(ctx, id, "slot", str::to_owned).as_deref(),
+                    Some(expected)
+                );
+            }
+            let authored = State::new(Attributes::default().with("slot", "custom"));
+            nav.configure(ctx, &authored).unwrap();
+            assert_eq!(
+                reader.read(ctx, nav.id(), "slot", str::to_owned).as_deref(),
+                Some("custom")
+            );
+            authored.set(Attributes::default());
+            assert_eq!(
+                reader.read(ctx, nav.id(), "slot", str::to_owned).as_deref(),
+                Some("pagination")
+            );
+        });
     }
 }

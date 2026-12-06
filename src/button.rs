@@ -132,8 +132,14 @@ impl Button {
         props: ButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(ctx, theme, props, events, Appearance::Recipe)
-            .map(|_| ())
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            skin::Action::Button(events),
+            Appearance::Recipe,
+        )
+        .map(|_| ())
     }
 
     /// Configure a custom style while retaining native activation, focus and Motion.
@@ -149,8 +155,32 @@ impl Button {
             ctx,
             theme,
             props,
-            events,
+            skin::Action::Button(events),
             Appearance::Custom(Rc::new(style)),
+        )
+        .map(|_| ())
+    }
+
+    pub(crate) fn configure_anchor(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        mut props: ButtonProps<'_>,
+        link: Option<&ButtonRenderLink<'_>>,
+        events: ButtonEvents,
+        style: Option<Rc<dyn ButtonStyle>>,
+    ) -> gfx_ui::errors::Result<()> {
+        props.native_button = false;
+        let action = match link {
+            Some(link) => skin::Action::RenderLink { link, events },
+            None => skin::Action::Button(events),
+        };
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            action,
+            style.map_or(Appearance::Recipe, Appearance::Custom),
         )
         .map(|_| ())
     }
@@ -168,7 +198,7 @@ impl Button {
             ctx,
             theme,
             props,
-            events,
+            skin::Action::Button(events),
             palette.map_or(Appearance::Recipe, Appearance::Composed),
         )
     }
@@ -185,7 +215,7 @@ impl Button {
             ctx,
             theme,
             props,
-            events,
+            skin::Action::Button(events),
             Appearance::Toolbar {
                 focusable_when_disabled,
             },
@@ -198,7 +228,7 @@ impl Button {
         ctx: &mut BuildContext,
         theme: &Theme,
         props: ButtonProps<'_>,
-        events: ButtonEvents,
+        action: skin::Action<'_>,
         appearance: Appearance,
     ) -> gfx_ui::errors::Result<Control> {
         let skin = self.skin.as_mut().unwrap();
@@ -216,7 +246,7 @@ impl Button {
                 group: self.group.as_ref(),
                 authored: None,
             },
-            skin::Action::Button(events),
+            action,
         )?;
         let scope = &skin.bindings;
         let metric = |pick: fn(ButtonLayout) -> f32| {

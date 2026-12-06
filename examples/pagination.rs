@@ -1,11 +1,11 @@
 //! Native/browser paired Pagination composition and real keyboard/resizing acceptance.
 use gfx_ui_shadcn::{
-    button::{ButtonEvents, ButtonSize},
+    button::{ButtonEvents, ButtonRenderLink, ButtonSize},
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, FrameWidget, Widget, WidgetInit},
-        elements::{Rect, Text},
+        elements::{DynChildren, Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
         macros::{app, component},
@@ -191,6 +191,8 @@ impl Panel {
         self.sizes.configure(Some("Page size examples"));
         let t = theme.clone();
         let prefix = prefix.to_owned();
+        let id_prefix = prefix.clone();
+        let placeholder_status = pages.status.clone();
         self.sizes
             .root
             .handle()
@@ -207,21 +209,49 @@ impl Panel {
                     (ButtonSize::IconLg, "icon-lg"),
                 ] {
                     let t = t.clone();
-                    let id = format!("{prefix}-size-{name}");
-                    item::<PaginationLink>(content, move |link, ctx| {
-                        link.configure(
-                            ctx,
-                            &t,
-                            PaginationLinkProps {
-                                label: "8",
-                                size,
-                                ..Default::default()
-                            },
-                            ButtonEvents::default(),
-                        )?;
-                        link.automation_id(id);
-                        Ok(())
-                    })?;
+                    let id = format!("{id_prefix}-size-{name}");
+                    if size == ButtonSize::Icon {
+                        let status = placeholder_status.clone();
+                        item::<PaginationLinkRender<DynChildren>>(content, move |link, ctx| {
+                            link.configure(
+                                ctx,
+                                &t,
+                                PaginationLinkRenderProps {
+                                    destination: PaginationDestination::Placeholder,
+                                    ..Default::default()
+                                },
+                                ButtonEvents::new(move |_| {
+                                    status.set("Placeholder clicked".to_owned());
+                                    Ok(())
+                                }),
+                            )?;
+                            link.root
+                                .root
+                                .handle()
+                                .push_with::<Text, _>(|text, _| {
+                                    text.text("8".to_owned());
+                                    Ok(())
+                                })
+                                .map_err(anyhow::Error::new)?;
+                            link.automation_id(id);
+                            Ok(())
+                        })?;
+                    } else {
+                        item::<PaginationLink>(content, move |link, ctx| {
+                            link.configure(
+                                ctx,
+                                &t,
+                                PaginationLinkProps {
+                                    label: "8",
+                                    size,
+                                    ..Default::default()
+                                },
+                                ButtonEvents::default(),
+                            )?;
+                            link.automation_id(id);
+                            Ok(())
+                        })?;
+                    }
                 }
                 Ok(())
             })?;
@@ -233,27 +263,50 @@ impl Panel {
             .push_with::<PaginationContent, _>(move |content, _| {
                 content.configure(&t, None);
                 let theme = t.clone();
+                let status = pages.status.clone();
+                let previous_id = format!("{prefix}-custom-previous");
                 item::<PaginationPrevious>(content, move |link, ctx| {
+                    let target = ButtonRenderLink::new("#previous", move |href, _| {
+                        status.set(format!("Navigated {href}"));
+                        Ok(())
+                    });
                     link.configure(
                         ctx,
                         &theme,
                         PaginationDirectionProps {
                             text: Some("Back"),
+                            destination: PaginationDestination::Link(&target),
                             ..Default::default()
                         },
                         ButtonEvents::default(),
-                    )
+                    )?;
+                    link.automation_id(previous_id);
+                    Ok(())
                 })?;
                 item::<PaginationNext>(content, move |link, ctx| {
+                    let status = pages.status.clone();
+                    let target = ButtonRenderLink::new("#next", move |href, _| {
+                        status.set(format!("Navigated {href}"));
+                        Ok(())
+                    });
                     link.configure(
                         ctx,
                         &t,
                         PaginationDirectionProps {
                             text: Some("Forward"),
+                            destination: PaginationDestination::Link(&target),
                             ..Default::default()
                         },
-                        ButtonEvents::default(),
-                    )
+                        ButtonEvents::new(move |event| {
+                            event.prevent_default();
+                            pages
+                                .status
+                                .set("Next handler canceled navigation".to_owned());
+                            Ok(())
+                        }),
+                    )?;
+                    link.automation_id(format!("{prefix}-custom-next"));
+                    Ok(())
                 })?;
                 Ok(())
             })?;
@@ -392,6 +445,29 @@ fn main() -> anyhow::Result<()> {
                             .width
                             > 90.0
                     );
+                    let status = ui.find_by_id("light-status").await?;
+                    let placeholder = ui.find_by_id("light-size-icon").await?;
+                    placeholder.focus().await?;
+                    for key in [NamedKey::Space, NamedKey::Enter] {
+                        ui.press_key(Key::Named(key)).await?;
+                    }
+                    ui.wait_until_idle(timeout).await?;
+                    assert_eq!(status.snapshot().await?.name.as_deref(), Some("Page 3 / 2 activations"));
+                    placeholder.click().await?;
+                    ui.wait_until_idle(timeout).await?;
+                    assert_eq!(status.snapshot().await?.name.as_deref(), Some("Placeholder clicked"));
+                    let previous = ui.find_by_id("light-custom-previous").await?;
+                    assert_eq!(previous.snapshot().await?.name.as_deref(), Some("Go to previous page"));
+                    previous.focus().await?;
+                    ui.press_key(Key::Named(NamedKey::Space)).await?;
+                    assert_eq!(status.snapshot().await?.name.as_deref(), Some("Placeholder clicked"));
+                    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+                    ui.wait_until_idle(timeout).await?;
+                    assert_eq!(status.snapshot().await?.name.as_deref(), Some("Navigated #previous"));
+                    let next = ui.find_by_id("light-custom-next").await?;
+                    next.click().await?;
+                    ui.wait_until_idle(timeout).await?;
+                    assert_eq!(status.snapshot().await?.name.as_deref(), Some("Next handler canceled navigation"));
                     Ok(())
                 },
             ),

@@ -1202,23 +1202,21 @@ browser screenshots/metrics accompany this audit. These checks do not mark all c
 
 ## Native Pagination parts
 
-All seven Pagination exports have native parts, six release semantic/edge tests and paired
-Nova/Vega light/dark captures at wide and narrow viewport sizes. Real native and pinned browser
-scenarios verify Enter-only activation for the href-backed reference, nonactivating Space,
-current-page replacement, Tab/Shift+Tab, preserved focus and the exact 640px text breakpoint.
-The source's accessible next/previous names survive hidden text; ellipsis is not exposed.
+All seven Pagination exports have native parts and paired Nova/Vega light/dark scenes at wide
+and narrow viewport sizes. The source's accessible next/previous names survive hidden text and
+the decorative ellipsis is excluded from accessibility. Source slots live on their actual roots.
 
-The checkpoint has 129 passing native release tests. Thirteen corresponding links in each style
-cover all eight Button sizes plus previous/numbered/next parts. Their measured position and size
-differences are below 0.01 logical px; `node reference/compare-pagination.mjs` independently checks
-the saved native/browser evidence. This measurement is geometry evidence, not a claim of matching
-all font antialiasing pixels or every composition case. See [Pagination usage](pagination.md).
+The [Pagination anchor contract](pagination.md#source-element-identity) covers nonnative FieldSet
+availability, native href defaults, cancellation, URL replacement, and href-less placeholders.
+The authored root retains arbitrary native children, caller-provided data attributes and a
+current-page override. The same Button recipe supplies visual and interactive states.
 
-Pagination now matches inherited direction in both the physical recipe and the logical
-RTL installation. A live direction change keeps link identity and current-page state.
-The direction matrix covers 80 browser states with native geometry checks for both
-chevrons, compact labels and padding. Complete anchor/render attributes and arbitrary
-link content with inherited typography are still open. The component remains `in_progress`.
+The physical and logical RTL installations share an 80-state browser/native geometry matrix for
+padding, both chevrons and compact labels. Live direction changes retain identity and active
+state. `node reference/compare-pagination.mjs` checks 26 paired link boxes within 0.009766 logical
+px. The Windows UI Automation review matched 16 accessible names and Button roles, including
+names derived from authored content. Additional inherited foreground cases for the ellipsis
+remain open. The component remains `in_progress`.
 
 ![Native Pagination](screenshots/native-pagination.png)
 
