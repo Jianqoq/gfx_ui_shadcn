@@ -29,9 +29,9 @@ function FindFixtureElement($window, [string]$id) {
 
 function Snapshot($window) {
     $nodes = [ordered]@{}
-    $automationRoles = @{}
+    $platformProperties = @{}
     foreach($native in [ShadcnPlatformUia.Reader]::Read($taskProcess.MainWindowHandle, $taskProcess.Id)) {
-        if($ids -contains $native['id']) { $automationRoles[$native['id']] = $native['aria_role'] }
+        if($ids -contains $native['id']) { $platformProperties[$native['id']] = $native }
     }
     foreach($id in $ids) {
         $node = FindFixtureElement $window $id
@@ -43,7 +43,8 @@ function Snapshot($window) {
             name = $node.Current.Name
             role = $node.Current.ControlType.ProgrammaticName
             localizedRole = $node.Current.LocalizedControlType
-            ariaRole = $automationRoles[$id]
+            ariaRole = $platformProperties[$id]['aria_role']
+            ariaProperties = $platformProperties[$id]['aria_properties']
             enabled = $node.Current.IsEnabled
             focusable = $node.Current.IsKeyboardFocusable
             required = $node.Current.IsRequiredForForm

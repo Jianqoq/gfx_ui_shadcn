@@ -4,6 +4,7 @@ use gfx_ui_shadcn::{
     checkable::{ChangeDecision, CheckableEvents, CheckableState},
     form::{ButtonFormProps, ButtonType, FieldProps, Form, FormEvents, FormProps},
     gfx_ui::{
+        Command,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
@@ -12,7 +13,9 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
+        rendering::capture::CaptureSize,
         semantics::{AutomationValue, SemanticRole, SemanticValue},
+        var::State,
     },
     style::Style,
     switch::{Switch, SwitchProps, SwitchSize},
@@ -27,12 +30,21 @@ use std::{
     time::Duration,
 };
 
+const WIDTH: u32 = 288;
+const HEIGHT: u32 = 190;
+const SCALES: [f32; 4] = [1., 1.25, 1.5, 2.];
+const CAPTURE_SCALES: &str = "switch.capture-scales";
+
+struct CaptureScales;
+
 #[component(hierarchy:root {form})]
 struct Scene {
     #[child]
     root: Rect,
     #[child]
     form: Form,
+    #[default(State::new(String::new()))]
+    capture_status: State<String>,
 }
 
 fn appearance() -> (Style, Mode) {
@@ -54,12 +66,13 @@ fn at(widget: &mut impl StyleExt, (left, top): (f32, f32)) {
         .inset_top(px(top));
 }
 
-impl WidgetInit for Scene {
-    type Args<'a> = ();
-
-    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let (style, mode) = appearance();
-        let theme = Theme::new(mode, style);
+impl Scene {
+    fn populate(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        checked_alerts: bool,
+    ) -> anyhow::Result<()> {
         self.root
             .width(pct(100.))
             .height(pct(100.))
@@ -123,7 +136,7 @@ impl WidgetInit for Scene {
                 alerts.clone(),
             );
             children.push_with::<Switch, _>(move |switch, ctx| {
-                let state = CheckableState::new(initial);
+                let state = CheckableState::new(initial || (checked_alerts && id == "alerts"));
                 state.disabled.set(id == "disabled");
                 state.read_only.set(id == "read-only");
                 state.invalid.set(id == "invalid");
@@ -176,6 +189,34 @@ impl WidgetInit for Scene {
     }
 }
 
+impl WidgetInit for Scene {
+    type Args<'a> = ();
+
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+        let (style, mode) = appearance();
+        self.populate(ctx, &Theme::new(mode, style), false)?;
+        if std::env::var_os("SHADCN_SWITCH_SCALES").is_some() {
+            self.form
+                .automation_id("scale-capture")
+                .semantic_value(&self.capture_status);
+            ctx.register_command(
+                self.id(),
+                &Command::new(CAPTURE_SCALES, "Capture Switch scales", |event| {
+                    event.sender().send(CaptureScales)?;
+                    Ok(())
+                }),
+            )?;
+        }
+        Ok(())
+    }
+}
+
+fn directory() -> PathBuf {
+    std::env::var_os("SHADCN_SWITCH_ARTIFACTS")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| "artifacts/switch-surface".into())
+}
+
 #[app(hierarchy:window,args:())]
 struct Demo {
     window: Window<Scene>,
@@ -185,9 +226,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = appearance();
     let style = if style == Style::Vega { "vega" } else { "nova" };
     let mode = if mode == Mode::Dark { "dark" } else { "light" };
-    let directory = std::env::var_os("SHADCN_SWITCH_ARTIFACTS")
-        .map(PathBuf::from)
-        .unwrap_or_else(|| "artifacts/switch-surface".into());
+    let directory = directory();
     std::fs::create_dir_all(&directory)?;
     let timeout = Duration::from_secs(3);
     ui.wait_for_id("alerts").visible().await?;
@@ -253,14 +292,18 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             &json!({"style":style, "mode":mode, "states":states, "bounds":bounds}),
         )?,
     )?;
+    if std::env::var_os("SHADCN_SWITCH_SCALES").is_some() {
+        ui.invoke_command(CAPTURE_SCALES).await?;
+        ui.wait_for_id("scale-capture").value("done").await?;
+    }
     Ok(())
 }
 
 fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Switch surface".into(),
-        width: 288,
-        height: 190,
+        width: WIDTH,
+        height: HEIGHT,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()
@@ -270,5 +313,34 @@ fn main() -> anyhow::Result<()> {
         1,
         AutomationScenario::new("switch-surface").step("native surface and form", capture),
     );
-    AppRunner::new(Demo { window }).run(())
+    AppRunner::new(Demo { window })
+        .on_message::<CaptureScales>(|_, app, _| {
+            let (style, mode) = appearance();
+            let theme = Theme::new(mode, style);
+            let style = if style == Style::Vega { "vega" } else { "nova" };
+            let mode = if mode == Mode::Dark { "dark" } else { "light" };
+            let directory = directory();
+            for scale in SCALES {
+                for (phase, checked) in [("initial", false), ("expanded", true)] {
+                    let image = app.window.capture_widget(
+                        CaptureSize::new(WIDTH, HEIGHT, scale)?,
+                        |ctx| {
+                            let mut scene = Scene::build(ctx)?;
+                            scene.populate(ctx, &theme, checked)?;
+                            Ok(scene)
+                        },
+                    )?;
+                    image.save(
+                        directory.join(format!("native-{style}-{mode}-{phase}-{scale}.png")),
+                    )?;
+                }
+            }
+            app.window
+                .get_widget_mut()
+                .unwrap()
+                .capture_status
+                .set("done".to_owned());
+            Ok(())
+        })
+        .run(())
 }

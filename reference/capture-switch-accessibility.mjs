@@ -86,6 +86,7 @@ async function browserStates(page) {
         name: ax.name.value, role: ax.role.value, enabled: !props.disabled,
         checked: props.checked === "true", focusable: props.focusable === true,
         required: await page.locator(selector(id)).getAttribute("aria-required") === "true",
+        readOnly: await page.locator(selector(id)).getAttribute("aria-readonly") === "true",
         axRequired: props.required ?? null, identity: ax.nodeId,
       }
     }
@@ -162,7 +163,7 @@ try {
       "src/data.rs", "src/field/label.rs", "src/label.rs", "src/label/link.rs",
       "src/label/link/model.rs", "src/label/link/relations.rs", "examples/switch_accessibility.rs",
       "tools/capture_switch_uia.ps1", "tools/windows_uia_properties.cs"])
-    const mismatches = []
+    const mismatches = [], readOnlyProjection = []
 
     for (const phase of phases) for (const id of ids) {
       const observed = native.phases[phase][id]
@@ -173,6 +174,10 @@ try {
         if (observed[prop] === expected[prop]) continue
         mismatches.push({ phase, id, property: prop, native: observed[prop], browser: expected[prop] })
       }
+      if (expected.readOnly) {
+        const uiAutomation = observed.ariaProperties.split(";").includes("readonly=true")
+        readOnlyProjection.push({phase, id, chromium: expected.readOnly, uiAutomation})
+      }
       assert.equal(observed.role, "ControlType.Button", phase + "/" + id)
       assert.equal(observed.ariaRole, expected.role, phase + "/" + id)
       assert.ok(observed.identity, phase + "/" + id)
@@ -181,12 +186,15 @@ try {
     assert.deepEqual(native.actions, expectedActions)
     assert.deepEqual(native.labelActivation, labelActivation)
     await fs.writeFile(path.join(output, "comparison.json"), JSON.stringify({
-      ...report, native, nativeExecutable, nativeSources, mismatches,
+      ...report, native, nativeExecutable, nativeSources, mismatches, readOnlyProjection,
     }, null, 2) + "\n")
     assert.deepEqual(mismatches, [])
     assert.deepEqual(native.labelVisibility, labelVisibility)
     assert.deepEqual(native.explicitLabelReferences, explicitLabelReferences)
     console.log(`${phases.length * ids.length} Windows UIA and Chromium AX state pairs match`)
+    if (readOnlyProjection.some(state => !state.uiAutomation)) {
+      console.log("Open platform difference: Windows UIA AriaProperties omits readonly=true")
+    }
   } else {
     console.log(`${phases.length * ids.length} Chromium AX states captured`)
   }

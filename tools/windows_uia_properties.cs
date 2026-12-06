@@ -62,6 +62,7 @@ namespace ShadcnPlatformUia {
                     ["name"] = Text(node, 30005),
                     ["help"] = Text(node, 30013),
                     ["aria_role"] = Text(node, 30101),
+                    ["aria_properties"] = Text(node, 30102),
                     ["full_description"] = Text(node, 30159)
                 });
             }

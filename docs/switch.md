@@ -197,11 +197,17 @@ readonly Switch through UIA.
 
 The Windows provider audit has one open read-only property difference. Query
 `UIA_AriaPropertiesPropertyId` on the fixture's “Send receipts” Switch.
-Chrome's Windows provider includes `readonly=true`. The locked AccessKit
-Windows provider returns an empty property string for the same native
-control, even though the renderer publishes read-only metadata and Toggle
-leaves the value intact. This is a platform projection gap.
-[UIA read-only mapping](https://www.w3.org/TR/core-aam-1.2/#ariaReadonlyTrue)
+Chrome's Windows provider includes `readonly=true`. The fresh capture records
+the difference directly in all four phases. AccessKit 0.35.2 has no branch for
+this property in its UIA serializer, and the upstream main serializer also
+omits it. The native semantic tree publishes read-only metadata and UIA Toggle
+leaves the value intact. This missing projection remains an acceptance gap.
+The remaining 36 platform state comparisons pass on the new renderer, and
+the separate Label fixture also retains its eight matched names and four
+editable values.
+[UIA read-only mapping](https://www.w3.org/TR/core-aam-1.2/#ariaReadonlyTrue) ·
+[Locked AccessKit serializer](https://github.com/AccessKit/accesskit/blob/f3026222559c7f5f46d8f25cb7404de68eb149f0/adapters/windows/src/node.rs#L437-L529) ·
+[Current platform receipt](screenshots/switch-generated-label-uia.json).
 
 Label and FieldLabel publish their visible text as the first piece of their
 semantic content. A generated Switch reference can then read the enclosed control
@@ -217,6 +223,15 @@ then the first association in authored order. The input is a source sibling of
 the Switch root. Native layout hosts inside Label and FieldLabel preserve the
 authored parent and sibling topology. Native buttons still combine their
 ordered fallback labels. Every associated Label keeps its activation route.
+
+The renderer now carries the selected association policy through native text
+resolution. A generated reference reads the wrapped Switch's own authored name
+in source order, including the adjacent caption text. The former shared
+fallback exclusion dropped that authored name even though it was present in
+the semantic snapshot. Native-button fallback still excludes the enclosed
+control's subtree, and authored references retain their existing precedence.
+The renderer regression compares generated, authored and native fallback
+routes on the same retained nodes.
 
 An authored label reference suppresses the generated reference on nonnative
 roots. The explicit targets contribute text in declaration order. An empty
@@ -272,3 +287,30 @@ cargo test --release --locked --features dx12 --test switch_direction
 cargo build --release --locked --features dx12 --example switch_direction
 python tools/capture_switch_direction.py --exe target/release/examples/switch_direction.exe
 ```
+
+## Display-scale comparison
+
+The existing browser and DX12 scene also compares the initial and checked
+states at 100%, 125%, 150% and 200% across Nova and Vega in both color modes.
+The native captures use independent physical targets with the same logical
+layout. The real-window sequence covers the keyboard focus ring, activation,
+disabled/read-only behavior and form reset. The explicit-scale surfaces cover
+painted track, thumb and validation ring.
+
+Run with `SHADCN_SWITCH_SCALES=1` and use the same
+`tools/capture_switch_surface.py` command above. The receipt records solid
+samples and the full-region RGB differences for each frame. Fractional raster
+edges remain under review separately from the interior color checks.
+
+The final run has 32 frame pairs and 448 solid samples. Track, thumb and
+validation-ring samples differ by at most 2 levels per 8-bit color channel.
+The largest mean difference in a whole control region is 10.20 levels.
+At 150% in Nova light, the invalid border's first antialiased row starts
+at physical y=217 in Chromium and y=218 in the native capture. The localized
+edge differences are still open.
+
+[Scale receipt](screenshots/switch-display-scales.json) ·
+[Nova native 150%](screenshots/native-switch-scale-nova-light-initial-1.5.png) ·
+[Nova Chromium 150%](screenshots/browser-switch-scale-nova-light-initial-1.5.png) ·
+[Vega native 200%](screenshots/native-switch-scale-vega-dark-expanded-2.png) ·
+[Vega Chromium 200%](screenshots/browser-switch-scale-vega-dark-expanded-2.png).

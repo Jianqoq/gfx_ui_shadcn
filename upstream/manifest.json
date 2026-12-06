@@ -4629,7 +4629,13 @@
         "docs/screenshots/switch-opacity/browser-vega-dark-disabled.png",
         "docs/screenshots/switch-opacity/native-vega-dark-disabled.png",
         "docs/screenshots/switch-opacity/summary.json",
-        "docs/screenshots/switch-accessibility/summary.json"
+        "docs/screenshots/switch-accessibility/summary.json",
+        "docs/screenshots/switch-generated-label-uia.json",
+        "docs/screenshots/switch-display-scales.json",
+        "docs/screenshots/native-switch-scale-nova-light-initial-1.5.png",
+        "docs/screenshots/browser-switch-scale-nova-light-initial-1.5.png",
+        "docs/screenshots/native-switch-scale-vega-dark-expanded-2.png",
+        "docs/screenshots/browser-switch-scale-vega-dark-expanded-2.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

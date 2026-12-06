@@ -1,7 +1,9 @@
 """Compare pinned browser Switch interactions and native DX12 paint."""
 import argparse
 from hashlib import sha256
+from itertools import product
 import json
+from math import ceil, floor
 import os
 from pathlib import Path
 import subprocess
@@ -43,6 +45,56 @@ def compare_paint(directory, stem, focused_phases):
             )
             reports.append((len(deltas), mean, peak))
     return reports
+
+
+def compare_scales(directory):
+    cases = []
+    for style, mode, phase, scale in product(STYLES, MODES, ("initial", "expanded"), (1, 1.25, 1.5, 2)):
+        frame = f"{style}-{mode}-{phase}-{scale}.png"
+        browser_path = directory / f"browser-{frame}"
+        native_path = directory / f"native-{frame}"
+        source_size, source = read_png(browser_path)
+        native_size, native = read_png(native_path)
+        assert source_size == native_size == (ceil(288 * scale), ceil(190 * scale)), frame
+        samples = []
+        edge_differences = []
+        for index, (x, y, width, height) in enumerate(BOXES):
+            # A 4px inset reaches the stable thumb and track pixels without using the edge ramp.
+            mid_y = y + height / 2
+            points = [(x + 4, mid_y), (x + width - 5, mid_y)]
+            if index == 3:
+                # The invalid ring is intrinsic to this state and appears at every device scale.
+                mid_x = x + width / 2
+                points += [(mid_x, y - 2), (mid_x, y + height + 1),
+                           (x - 2, mid_y), (x + width + 1, mid_y)]
+            for logical_x, logical_y in points:
+                px, py = round(logical_x * scale), round(logical_y * scale)
+                delta = max(abs(a - b) for a, b in zip(source(px, py), native(px, py), strict=True))
+                assert delta <= 2, (frame, index, (px, py), delta)
+                samples.append(delta)
+            # Retain the full-region comparison as a diagnostic for fractional edge coverage.
+            # Different edge ramps can disagree sharply even when both solids are correct.
+            pixels = [
+                max(abs(a - b) for a, b in zip(source(i, j), native(i, j), strict=True))
+                for j in range(floor((y - 4) * scale), ceil((y + height + 4) * scale))
+                for i in range(floor((x - 4) * scale), ceil((x + width + 4) * scale))
+            ]
+            edge_differences.append({"mean": sum(pixels) / len(pixels), "peak": max(pixels)})
+        cases.append({
+            "style": style, "mode": mode, "scale": scale, "phase": phase,
+            "solidSamples": len(samples), "maxSolidChannelDelta": max(samples),
+            "maxRegionMeanDelta": max(region["mean"] for region in edge_differences),
+            "maxRegionChannelDelta": max(region["peak"] for region in edge_differences),
+            "browserSha256": binary_hash(browser_path), "nativeSha256": binary_hash(native_path),
+        })
+    return {
+        "framePairs": len(cases),
+        "solidSamples": sum(case["solidSamples"] for case in cases),
+        "maxSolidChannelDelta": max(case["maxSolidChannelDelta"] for case in cases),
+        "maxRegionMeanDelta": max(case["maxRegionMeanDelta"] for case in cases),
+        "maxRegionChannelDelta": max(case["maxRegionChannelDelta"] for case in cases),
+        "profiles": cases,
+    }
 
 
 def compare(directory):
@@ -113,6 +165,8 @@ def run(executable, directory):
             print(f"{style}/{mode} native scene captured", flush=True)
     assert binary_hash(executable) == before
     report = compare(directory)
+    if os.environ.get("SHADCN_SWITCH_SCALES"):
+        report["displayScales"] = compare_scales(directory)
     report["nativeBinarySha256"] = before
     report["nativeSources"] = {
         name: sha256((ROOT / name).read_bytes()).hexdigest()
@@ -122,7 +176,10 @@ def run(executable, directory):
     }
     (directory / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Switch comparison passed in {directory}")
-    print(json.dumps(report, indent=2))
+    if "displayScales" in report:
+        print(json.dumps({k: v for k, v in report["displayScales"].items() if k != "profiles"}, indent=2))
+    else:
+        print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

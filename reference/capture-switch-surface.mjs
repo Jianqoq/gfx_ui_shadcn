@@ -17,7 +17,7 @@ const server = await createServer({
   server: { host: "127.0.0.1", port, strictPort: true },
 })
 
-async function capture(page, style, mode) {
+async function capture(page, style, mode, scale) {
   const errors = []
   page.on("pageerror", error => errors.push(error.message))
   await page.goto(`http://127.0.0.1:${port}/switch-surface.html?style=${style}&mode=${mode}`)
@@ -67,7 +67,12 @@ async function capture(page, style, mode) {
         focusVisible: node("alerts").matches(":focus-visible"),
       }
     })
-    if (screenshot) await page.screenshot({ path: path.join(artifacts, `browser-${style}-${mode}-${phase}.png`) })
+    if (screenshot && scale === 1) {
+      await page.screenshot({ path: path.join(artifacts, `browser-${style}-${mode}-${phase}.png`) })
+    }
+    if (process.env.SHADCN_SWITCH_SCALES && (phase === "initial" || phase === "expanded")) {
+      await page.screenshot({ path: path.join(artifacts, `browser-${style}-${mode}-${phase}-${scale}.png`) })
+    }
     states.push({ phase, ...data })
   }
   await state("initial", true)
@@ -108,9 +113,13 @@ try {
   const reports = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
-      const page = await browser.newPage({ viewport: { width: 288, height: 190 }, deviceScaleFactor: 1 })
-      reports.push(await capture(page, style, mode))
-      await page.close()
+      const scales = process.env.SHADCN_SWITCH_SCALES ? [1, 1.25, 1.5, 2] : [1]
+      for (const scale of scales) {
+        const page = await browser.newPage({ viewport: { width: 288, height: 190 }, deviceScaleFactor: scale })
+        const report = await capture(page, style, mode, scale)
+        if (scale === 1) reports.push(report)
+        await page.close()
+      }
     }
   }
   const inputs = ["reference/switch-surface.html", "reference/switch-surface.tsx",

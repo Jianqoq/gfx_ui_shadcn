@@ -1360,3 +1360,15 @@ The paired Label root is the flex row and mounts runtime and static content.
 This restores intrinsic Input OTP editor width and the 8px caption gap.
 Use `label.root.handle()` for runtime children and `label.root.surface_mut()`
 for the surface. [Native comparison](screenshots/label-specialized-controls.json)
+
+## Generated label content pairing
+
+The component candidate pins renderer `1ebd5eb690270f781ed00526a7053547e6b2490f`
+on `codex/generated-label-content`. Generated accessibility references retain
+the authored names of contained controls. Native fallback excludes the named
+control's subtree as before. The registry records this shared fix separately
+from the AccessKit Windows read-only property gap.
+
+Renderer validation passed 2,367 Release tests across 44 suites, three existing
+ignores, four documentation tests, formatting and strict all-target DX12 Clippy.
+See [Switch Windows accessibility](switch.md#windows-accessibility).
