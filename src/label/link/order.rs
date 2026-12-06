@@ -6,6 +6,14 @@ use gfx_ui::{
 };
 use std::{collections::HashSet, rc::Rc};
 
+#[derive(PartialEq, Eq)]
+struct PreparedOrder {
+    topology: u64,
+    connections: u64,
+    presence: u64,
+    native_sources: Option<(u64, u64)>,
+}
+
 #[derive(Default)]
 pub(super) struct Order {
     owner: Option<Owner>,
@@ -14,7 +22,7 @@ pub(super) struct Order {
     pub(super) descendants: Vec<ElementId>,
     pending: Vec<ElementId>,
     revision: u64,
-    prepared: Option<(u64, u64, u64, Option<u64>)>,
+    prepared: Option<PreparedOrder>,
 }
 impl Order {
     pub(super) fn attach(
@@ -58,18 +66,18 @@ impl Order {
         &mut self,
         ctx: &BuildContext,
         root: ElementId,
-        native_revision: Option<u64>,
+        native_revision: Option<(u64, u64)>,
         labelable: impl Fn(ElementId) -> bool,
     ) -> gfx_ui::errors::Result<bool> {
         self.validate(ctx)?;
         let source = self.source.as_ref().unwrap();
-        let key = (
-            ctx.tree.structure_generation(),
-            self.revision,
-            source.presence_revision(),
-            native_revision,
-        );
-        if self.prepared == Some(key) {
+        let key = PreparedOrder {
+            topology: ctx.tree.structure_generation(),
+            connections: self.revision,
+            presence: source.presence_revision(),
+            native_sources: native_revision,
+        };
+        if self.prepared.as_ref() == Some(&key) {
             return Ok(false);
         }
         self.descendants.clear();

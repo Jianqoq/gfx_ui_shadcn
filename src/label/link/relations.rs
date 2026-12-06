@@ -79,6 +79,7 @@ impl ReferenceKind {
 struct Control {
     root: Option<ElementId>,
     kind: ReferenceKind,
+    source_labelable: bool,
     authored_name: bool,
     field_label: Option<StateCell<Option<ElementId>>>,
     source_parent: Option<ElementId>,
@@ -93,7 +94,7 @@ pub(super) struct Index {
     controls: RefCell<HashMap<ElementId, Control>>,
     revision: Cell<u64>,
     native_revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64, u64)>>,
+    prepared: Cell<Option<(u64, u64, u64, u64)>>,
     source: data::Reading,
 }
 impl Index {
@@ -142,15 +143,25 @@ impl Index {
     fn changed(&self) {
         self.revision.set(self.revision.get().wrapping_add(1));
     }
+    fn source_labelable(&self, ctx: &BuildContext, id: ElementId) -> bool {
+        use data::SourceElement;
+        !matches!(
+            self.source.element(ctx, id),
+            Some(SourceElement::Other | SourceElement::Link | SourceElement::Image)
+        )
+    }
+
     pub(super) fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.scope == *ctx.tree.scope(),
             "Label relationships belong to another window"
         );
+        let element_revision = self.source.element_revision();
         let key = (
             ctx.tree.structure_generation(),
             self.revision.get(),
             self.source.presence_revision(),
+            element_revision,
         );
         if self.prepared.get() == Some(key) {
             return Ok(());
@@ -161,6 +172,22 @@ impl Index {
             .values()
             .filter_map(Weak::upgrade)
             .collect();
+        let mut controls = self.controls.borrow_mut();
+        for (&id, control) in controls.iter_mut() {
+            control.labels.retain(|connection| {
+                connection.observe_focus.is_some() && connection.label.strong_count() != 0
+            });
+            control.root = if self.source.is_mounted(ctx, id) {
+                ctx.tree.node(id)?.ancestors().last().map(|node| node.id())
+            } else {
+                None
+            };
+            // A generated input is a separate source node from its styled widget.
+            // Native button wrappers instead follow their effective rendered tag.
+            control.source_labelable = control.root.is_some()
+                && (control.kind == ReferenceKind::Generated || self.source_labelable(ctx, id));
+        }
+        drop(controls);
         // Discover targets once for the whole window after native candidates commit.
         // Release registry borrows before publishing targets to application observers.
         for entry in &entries {
@@ -173,8 +200,13 @@ impl Index {
                 model.order.borrow_mut().prepare(
                     ctx,
                     entry.id,
-                    discover.then(|| self.native_revision.get()),
-                    |id| discover && controls.get(&id).is_some_and(|c| c.kind.is_labelable()),
+                    discover.then(|| (self.native_revision.get(), element_revision)),
+                    |id| {
+                        discover
+                            && controls
+                                .get(&id)
+                                .is_some_and(|c| c.kind.is_labelable() && c.source_labelable)
+                    },
                 )?
             };
             if changed {
@@ -188,18 +220,6 @@ impl Index {
             }
         }
 
-        let mut controls = self.controls.borrow_mut();
-        for (&id, control) in controls.iter_mut() {
-            control.labels.retain(|connection| {
-                connection.observe_focus.is_some() && connection.label.strong_count() != 0
-            });
-            control.root = if self.source.is_mounted(ctx, id) {
-                ctx.tree.node(id)?.ancestors().last().map(|node| node.id())
-            } else {
-                None
-            };
-        }
-        drop(controls);
         for entry in entries {
             let Some(model) = entry.model.upgrade() else {
                 continue;
@@ -219,13 +239,16 @@ impl Index {
                     && match controls.get(&requested) {
                         Some(control) => {
                             control.root == root
-                                && (control.kind != ReferenceKind::Nonlabelable
+                                && (control.source_labelable
+                                    && control.kind != ReferenceKind::Nonlabelable
                                     || control.labels.iter().any(|link| link.label.ptr_eq(&label)))
                         }
                         // A caller can explicitly point at a custom native widget without
-                        // giving it implicit HTML labelability. It still needs source presence.
+                        // giving it implicit HTML labelability. A declared nonlabelable tag
+                        // must use a manual connection instead of an HTML association.
                         None => {
                             self.source.is_mounted(ctx, requested)
+                                && self.source_labelable(ctx, requested)
                                 && ctx
                                     .tree
                                     .node(requested)?
@@ -290,7 +313,7 @@ impl Index {
         self.controls
             .borrow()
             .get(&id)
-            .is_some_and(|control| control.kind.is_labelable())
+            .is_some_and(|control| control.kind.is_labelable() && control.source_labelable)
     }
 
     fn labels(&self, id: ElementId) -> Vec<ElementId> {

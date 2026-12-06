@@ -1,0 +1,363 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/dialog.tsx": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff",
+    "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
+    "upstream/base/navigation-menu.tsx": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
+    "upstream/base/attachment.tsx": "8990c8ba1b1737acdbaf847aae6360ae544700beac7f3f53e559a57b04a48bfe",
+    "reference/label-popups.tsx": "22d16fb085437b93cfeeff4959989c665593c16ea0760c733dec80bda0e3a2d4",
+    "reference/capture-label-popups.mjs": "080c56f9c094003f5b3eee1daf61c273f6f1a84af33ebf9f18e9feb7bf16ff8f"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "dialog-open",
+          "name": "Label for dialog-open",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-close",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-close",
+          "name": "Label for dialog-close",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-open",
+          "open": false,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-generic",
+          "name": "Generic dialog",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": false,
+          "clicks": 0
+        },
+        {
+          "id": "combobox",
+          "name": "Label for combobox",
+          "native": true,
+          "direct": false,
+          "focus": "combobox",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "combobox-popup",
+          "name": "Label for combobox-popup",
+          "native": true,
+          "direct": false,
+          "focus": "combobox-popup-input",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "navigation",
+          "name": "Label for navigation",
+          "native": true,
+          "direct": false,
+          "focus": "navigation",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "attachment",
+          "name": "Label for attachment",
+          "native": true,
+          "direct": false,
+          "focus": "attachment",
+          "open": null,
+          "clicks": 1
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": null,
+          "clicks": 0
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": true,
+          "focus": "anchor",
+          "open": null,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "dialog-open",
+          "name": "Label for dialog-open",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-close",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-close",
+          "name": "Label for dialog-close",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-open",
+          "open": false,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-generic",
+          "name": "Generic dialog",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": false,
+          "clicks": 0
+        },
+        {
+          "id": "combobox",
+          "name": "Label for combobox",
+          "native": true,
+          "direct": false,
+          "focus": "combobox",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "combobox-popup",
+          "name": "Label for combobox-popup",
+          "native": true,
+          "direct": false,
+          "focus": "combobox-popup-input",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "navigation",
+          "name": "Label for navigation",
+          "native": true,
+          "direct": false,
+          "focus": "navigation",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "attachment",
+          "name": "Label for attachment",
+          "native": true,
+          "direct": false,
+          "focus": "attachment",
+          "open": null,
+          "clicks": 1
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": null,
+          "clicks": 0
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": true,
+          "focus": "anchor",
+          "open": null,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "dialog-open",
+          "name": "Label for dialog-open",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-close",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-close",
+          "name": "Label for dialog-close",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-open",
+          "open": false,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-generic",
+          "name": "Generic dialog",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": false,
+          "clicks": 0
+        },
+        {
+          "id": "combobox",
+          "name": "Label for combobox",
+          "native": true,
+          "direct": false,
+          "focus": "combobox",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "combobox-popup",
+          "name": "Label for combobox-popup",
+          "native": true,
+          "direct": false,
+          "focus": "combobox-popup-input",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "navigation",
+          "name": "Label for navigation",
+          "native": true,
+          "direct": false,
+          "focus": "navigation",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "attachment",
+          "name": "Label for attachment",
+          "native": true,
+          "direct": false,
+          "focus": "attachment",
+          "open": null,
+          "clicks": 1
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": null,
+          "clicks": 0
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": true,
+          "focus": "anchor",
+          "open": null,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "dialog-open",
+          "name": "Label for dialog-open",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-close",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-close",
+          "name": "Label for dialog-close",
+          "native": true,
+          "direct": false,
+          "focus": "dialog-open",
+          "open": false,
+          "clicks": 1
+        },
+        {
+          "id": "dialog-generic",
+          "name": "Generic dialog",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": false,
+          "clicks": 0
+        },
+        {
+          "id": "combobox",
+          "name": "Label for combobox",
+          "native": true,
+          "direct": false,
+          "focus": "combobox",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "combobox-popup",
+          "name": "Label for combobox-popup",
+          "native": true,
+          "direct": false,
+          "focus": "combobox-popup-input",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "navigation",
+          "name": "Label for navigation",
+          "native": true,
+          "direct": false,
+          "focus": "navigation",
+          "open": true,
+          "clicks": 1
+        },
+        {
+          "id": "attachment",
+          "name": "Label for attachment",
+          "native": true,
+          "direct": false,
+          "focus": "attachment",
+          "open": null,
+          "clicks": 1
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": false,
+          "focus": null,
+          "open": null,
+          "clicks": 0
+        },
+        {
+          "id": "anchor",
+          "name": "Anchor",
+          "native": false,
+          "direct": true,
+          "focus": "anchor",
+          "open": null,
+          "clicks": 1
+        }
+      ]
+    }
+  ]
+}

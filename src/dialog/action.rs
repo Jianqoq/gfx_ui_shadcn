@@ -118,11 +118,15 @@ impl DialogAction for DialogButton {
         state: DialogActionState<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        if props.label.is_empty() && props.accessible_name.is_none() {
-            return Err(anyhow::anyhow!("A Dialog button requires an accessible name").into());
-        }
         self.availability.as_ref().unwrap().validate(ctx)?;
         self.bindings.clear();
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.root.as_mut(),
+            true,
+            authored_name.is_some(),
+        )?;
         self.root
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
@@ -131,7 +135,7 @@ impl DialogAction for DialogButton {
             // Preserve that default in the native action; later explicit caller alignment still wins.
             .justify_content(justify_center())
             .semantic_role(SemanticRole::Button)
-            .accessible_name(props.accessible_name.unwrap_or(props.label).to_owned());
+            .accessible_name(authored_name.unwrap_or(props.label));
         if let Some(expanded) = state.expanded {
             self.root.semantic_expanded(expanded);
         } else {

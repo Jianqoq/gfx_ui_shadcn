@@ -127,7 +127,20 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         let id = self.id();
         self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
-        self.inner.root.accessible_name(props.accessible_name);
+        let authored_name = !props.accessible_name.trim().is_empty();
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.inner.root.as_mut(),
+            true,
+            authored_name,
+        )?;
+        let semantics = self.inner.root.semantics_handle();
+        semantics.set_name_from_descendant_text(true);
+        if authored_name {
+            semantics.set_name(props.accessible_name);
+        } else {
+            semantics.clear_name();
+        }
         let disabled = props.disabled.cloned().unwrap_or_default();
         model.register_member(
             ctx,

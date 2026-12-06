@@ -75,6 +75,7 @@ impl Provider {
         if self.0.source_element.replace(element) != element
             && let Some(index) = self.0.index.upgrade()
         {
+            index.element_changed();
             index.changed();
         }
     }
@@ -116,6 +117,11 @@ fn effective_element(
 }
 
 impl Reading {
+    pub(crate) fn element_revision(&self) -> u64 {
+        self.0
+            .upgrade()
+            .map_or(0, |index| index.element_revision.get())
+    }
     pub(crate) fn element(&self, ctx: &BuildContext, id: ElementId) -> Option<SourceElement> {
         let index = self.0.upgrade()?;
         if !index.mounted(ctx, id) {

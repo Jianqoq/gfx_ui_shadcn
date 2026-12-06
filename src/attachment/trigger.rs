@@ -59,7 +59,20 @@ impl AttachmentTrigger {
         self.root.position(absolute()).inset(px(0.));
         self.root.surface_mut().color(Color::TRANSPARENT);
         self.root.semantics_handle().set_role(SemanticRole::Button);
-        self.root.semantics_handle().set_name(props.accessible_name);
+        let authored_name = !props.accessible_name.trim().is_empty();
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.root.as_mut(),
+            true,
+            authored_name,
+        )?;
+        let semantics = self.root.semantics_handle();
+        semantics.set_name_from_descendant_text(true);
+        if authored_name {
+            semantics.set_name(props.accessible_name);
+        } else {
+            semantics.clear_name();
+        }
         let own_disabled = props.disabled.cloned().unwrap_or_default();
         let disabled = self
             .availability

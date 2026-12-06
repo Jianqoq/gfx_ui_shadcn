@@ -470,7 +470,7 @@ component to verified parity.
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
-| attachment | in_progress | src/attachment.rs | 5 | 12 |
+| attachment | in_progress | src/attachment.rs | 6 | 13 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
@@ -484,10 +484,10 @@ component to verified parity.
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 14 | 9 |
-| combobox | in_progress | src/combobox.rs | 19 | 72 |
+| combobox | in_progress | src/combobox.rs | 20 | 73 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
-| dialog | in_progress | src/dialog.rs | 11 | 21 |
+| dialog | in_progress | src/dialog.rs | 12 | 22 |
 | direction | verified | src/direction.rs | 5 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
@@ -499,13 +499,13 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 24 | 298 |
+| label | in_progress | src/label.rs | 26 | 299 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 16 | 39 |
-| navigation-menu | in_progress | src/navigation_menu.rs | 7 | 16 |
+| navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
 | pagination | in_progress | src/pagination.rs | 3 | 8 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
 | progress | in_progress | src/progress.rs | 98 | 400 |

@@ -174,7 +174,13 @@ fn change_open<T: Clone + PartialEq + 'static>(
 ) -> anyhow::Result<()> {
     let generation = model.generation();
     if model.request_open(next, reason, Some(source))? && model.valid(generation) && next {
-        model.queue_focus(true, origin, visible);
+        // Synthetic button clicks (including a Label) leave an external editor's
+        // current focus alone. For a popup editor its entry focus still applies.
+        let external_editor =
+            model.0.input.get().is_some() && !model.0.input_inside_popup.get_val();
+        if !matches!(source, ActivationSource::Programmatic) || !external_editor {
+            model.queue_focus(true, origin, visible);
+        }
     }
     Ok(())
 }

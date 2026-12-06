@@ -164,8 +164,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .align_items(align_center());
-        if let Some(name) = props.accessible_name {
-            self.inner.root.accessible_name(name.to_owned());
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.inner.root.as_mut(),
+            true,
+            authored_name.is_some(),
+        )?;
+        let semantics = self.inner.root.semantics_handle();
+        semantics.set_name_from_descendant_text(true);
+        if let Some(name) = authored_name {
+            semantics.set_name(name);
+        } else {
+            semantics.clear_name();
         }
         bind_trigger_semantics(
             &mut self.inner.root,

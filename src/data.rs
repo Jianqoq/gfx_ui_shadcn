@@ -47,6 +47,7 @@ struct Index {
     revision: Cell<u64>,
     presence_revision: Cell<u64>,
     slot_revision: Cell<u64>,
+    element_revision: Cell<u64>,
     disabled_fields: native_disabled::DisabledFields,
     entries: RefCell<HashMap<ElementId, BTreeMap<u64, Weak<Entry>>>>,
     redraw: Weak<Cell<bool>>,
@@ -59,6 +60,7 @@ impl Index {
             revision: Cell::new(0),
             presence_revision: Cell::new(0),
             slot_revision: Cell::new(0),
+            element_revision: Cell::new(0),
             disabled_fields: native_disabled::DisabledFields::default(),
             entries: RefCell::default(),
             redraw,
@@ -120,6 +122,10 @@ impl Index {
         self.presence_revision
             .set(self.presence_revision.get().wrapping_add(1));
         self.changed();
+    }
+    fn element_changed(&self) {
+        self.element_revision
+            .set(self.element_revision.get().wrapping_add(1));
     }
     fn slot_changed(&self) {
         self.slot_revision
@@ -199,6 +205,9 @@ impl Entry {
         self.source.borrow_mut().take();
         let had_slot = self.values.take().0.contains_key("slot");
         if let Some(index) = index {
+            if self.source_element.get().is_some() {
+                index.element_changed();
+            }
             if self.named_group.get() == Some(source::NamedGroup::Field) {
                 index.disabled_fields.invalidate();
             }
@@ -514,7 +523,7 @@ impl<W: Widget + StyleExt> DataAttributes<W> {
         self.provider = Some(Provider::new(ctx, self.root.as_ref())?);
         Ok(())
     }
-    /// Describe the source element a custom native part represents for structural CSS selectors.
+    /// Describe the source element for structural selectors and native label association.
     /// Passing None removes this wrapper's declaration and preserves any underlying declaration.
     pub fn set_source_element(
         &self,

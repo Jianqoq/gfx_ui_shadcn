@@ -454,7 +454,40 @@ Run `node reference/capture-label-pressables.mjs`, build the Release
 for each Nova/Vega light/dark profile. Use the UIA capture script with the
 same executable.
 
-Remaining automatic associations include other button parts and arbitrary
+## Popup actions and authored source tags
+
+Dialog's default Trigger and Close, ComboboxTrigger, NavigationMenuTrigger,
+and AttachmentTrigger register their actual native buttons. Explicit labels
+share each button's normal activation transaction. The modal scopes still
+move focus to the Dialog's first action and restore it to the trigger on
+close. A Combobox label click preserves focus on the trigger when its
+editor lives outside the popup. The popup editor receives entry focus when
+it is inside the popup, including when its body mounts during opening.
+
+The shared Label index now checks the effective source tag. A control
+reconfigured from button to link, generic root or image stops participating
+in HTML-style association. The source-tag revision invalidates explicit
+and implicit associations together, independently of ordinary data
+attribute updates. Existing manual connections and separate generated
+source inputs keep their established behavior.
+
+The [native window scenario](../examples/label_popups.rs) compares actual
+caption clicks and focus with the [pinned browser scene](../reference/label-popups.tsx).
+It includes a generic Dialog action, a label explicitly targeting an
+anchor, and the anchor's real direct click. The
+[source-tag regression](../tests/label_source_tags.rs) changes the rendered
+tag on a retained widget and checks both label associations as they retire
+and return. The [comparison receipt](screenshots/label-popups-comparison.json)
+includes the independent Windows UI Automation name captures.
+
+Run `node reference/capture-label-popups.mjs`, build the Release
+`label_popups` example with `dx12`, and run it with `SHADCN_CAPTURE=1`
+for each Nova/Vega light/dark profile. Use
+`tools/capture_label_pressables_uia.ps1 -Scenario popups` with that
+executable to query the actual platform names, including the Dialog close
+button inside its live portal.
+
+Remaining automatic associations include specialized controls and arbitrary
 authored composition. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:

@@ -244,6 +244,7 @@
       ],
       "native_module": "src/attachment.rs",
       "semantic_tests": [
+        "examples/label_popups.rs",
         "src/attachment/tests.rs",
         "tests/attachment.rs",
         "reference/check-attachment-snap.mjs",
@@ -251,6 +252,7 @@
         "src/attachment/group/snap.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/attachment-native-nova-light.png",
         "docs/screenshots/attachment-native-nova-dark.png",
         "docs/screenshots/attachment-native-vega-light.png",
@@ -1516,6 +1518,7 @@
       ],
       "native_module": "src/combobox.rs",
       "semantic_tests": [
+        "examples/label_popups.rs",
         "src/combobox/tests.rs",
         "src/combobox/model/tests.rs",
         "src/combobox/form.rs",
@@ -1537,6 +1540,7 @@
         "tests/bubble_control_source_tags.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/browser-combobox-nova-light-selected.png",
         "docs/screenshots/native-combobox-nova-light-selected.png",
         "docs/screenshots/native-combobox-nova-light-selected-filtered.png",
@@ -1774,6 +1778,7 @@
       ],
       "native_module": "src/dialog.rs",
       "semantic_tests": [
+        "examples/label_popups.rs",
         "tests/dialog_parts.rs",
         "tests/dialog_root.rs",
         "src/dialog/state.rs",
@@ -1787,6 +1792,7 @@
         "tests/portal_css_boundaries.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
         "docs/screenshots/native-dialog-parts-nova-dark.png",
         "docs/screenshots/native-dialog-parts-nova-light-narrow.png",
@@ -2464,6 +2470,8 @@
       ],
       "native_module": "src/label.rs",
       "semantic_tests": [
+        "examples/label_popups.rs",
+        "tests/label_source_tags.rs",
         "tests/label_pressables.rs",
         "examples/label_pressables.rs",
         "tests/label_native_select.rs",
@@ -2490,6 +2498,7 @@
         "examples/text_style.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/label-pressables-comparison.json",
         "docs/screenshots/native-label-pressables-nova-light.png",
         "docs/screenshots/browser-label-pressables-nova-light.png",
@@ -3040,6 +3049,7 @@
       ],
       "native_module": "src/navigation_menu.rs",
       "semantic_tests": [
+        "examples/label_popups.rs",
         "tests/navigation_menu.rs",
         "examples/navigation_menu/capture.rs",
         "reference/capture-navigation-menu.mjs",
@@ -3049,6 +3059,7 @@
         "src/bubble/tests/navigation_source_tags.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/browser-navigation-menu-nova-light-keyboard-open.png",
         "docs/screenshots/browser-navigation-menu-nova-light-hover-switch.png",
         "docs/screenshots/browser-navigation-menu-nova-dark-keyboard-open.png",
