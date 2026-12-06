@@ -4,7 +4,7 @@
   "sources": {
     "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
     "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
-    "reference/label-multiple.tsx": "78bf3ba838e7b24babb5500cacc14b2f815e269192f428121a7537eac21d3a59"
+    "reference/label-multiple.tsx": "bdc4876ed8afb159ce778aa4bb9d9ef849db8751e5ba27a0b9372bcf49c2c16f"
   },
   "reports": [
     {
@@ -83,7 +83,8 @@
         }
       ],
       "browser_computed_name": "Account name Legal name",
-      "browser_fragment_name": "Billing name"
+      "browser_fragment_name": "Billing name",
+      "browser_fragment_value": "Member"
     },
     {
       "style": "nova",
@@ -161,7 +162,8 @@
         }
       ],
       "browser_computed_name": "Account name Legal name",
-      "browser_fragment_name": "Billing name"
+      "browser_fragment_name": "Billing name",
+      "browser_fragment_value": "Member"
     },
     {
       "style": "vega",
@@ -239,7 +241,8 @@
         }
       ],
       "browser_computed_name": "Account name Legal name",
-      "browser_fragment_name": "Billing name"
+      "browser_fragment_name": "Billing name",
+      "browser_fragment_value": "Member"
     },
     {
       "style": "vega",
@@ -317,7 +320,8 @@
         }
       ],
       "browser_computed_name": "Account name Legal name",
-      "browser_fragment_name": "Billing name"
+      "browser_fragment_name": "Billing name",
+      "browser_fragment_value": "Member"
     }
   ]
 }

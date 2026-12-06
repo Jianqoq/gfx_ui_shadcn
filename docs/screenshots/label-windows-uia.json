@@ -1,6 +1,6 @@
 {
-  "executable_sha256": "3aac1dc51b02cdf46f9f9ebeeab78429ad3f482a91f61dda136ef839c5ae8a03",
-  "browser_reference_sha256": "3e6c07c7d92c8a84a1ec2ea46ede39a1ef7528544a5d22bdeac0f3fc0d2ee2c9",
+  "executable_sha256": "3ded18e2c8abd3eefada6241429b89e2d827e6d82778e7dc80883550b6de9098",
+  "browser_reference_sha256": "dc0bc6615a24259bd43c5a027ac55e078ed9220083bb083673a20815ad71f9b3",
   "profiles": [
     {
       "style": "nova",
@@ -14,7 +14,9 @@
         "other": {
           "native_role": "ControlType.Edit",
           "native_name": "Billing name",
-          "browser_name": "Billing name"
+          "browser_name": "Billing name",
+          "native_value": "Member",
+          "browser_value": "Member"
         }
       }
     },
@@ -30,7 +32,9 @@
         "other": {
           "native_role": "ControlType.Edit",
           "native_name": "Billing name",
-          "browser_name": "Billing name"
+          "browser_name": "Billing name",
+          "native_value": "Member",
+          "browser_value": "Member"
         }
       }
     },
@@ -46,7 +50,9 @@
         "other": {
           "native_role": "ControlType.Edit",
           "native_name": "Billing name",
-          "browser_name": "Billing name"
+          "browser_name": "Billing name",
+          "native_value": "Member",
+          "browser_value": "Member"
         }
       }
     },
@@ -62,7 +68,9 @@
         "other": {
           "native_role": "ControlType.Edit",
           "native_name": "Billing name",
-          "browser_name": "Billing name"
+          "browser_name": "Billing name",
+          "native_value": "Member",
+          "browser_value": "Member"
         }
       }
     }

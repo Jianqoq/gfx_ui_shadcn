@@ -332,13 +332,20 @@ The existing 24-state retained-order window matrix is rerun after the model refa
 [Official typed state](screenshots/browser-label-multiple-nova-light-typed.png) ·
 [Behavior report](screenshots/label-multiple-comparison.json).
 
-The browser also records its computed name, Account name Legal name. Native
-AutomationSnapshot.name is the authored declaration, which is absent in this
-scene; labelled_by separately carries both named Label nodes. Those are different
-fields. The [declared target verification](#declared-control-targets) now
-captures the actual Windows UI Automation Name separately. Full raster review,
-narrow custom-content overflow, RTL composition and broader portal association
-are pending. Label, Input, Textarea and Field remain in progress.
+Chromium and Windows UI Automation also compare the named Edit nodes. The first
+input takes the ordered names of its two explicit labels. The other input is
+implicitly associated through a composed, wrapping label. Its Name is
+"Billing name" and its Value is "Member", independently. The renderer previously
+read the enclosed editor's current value while computing its associated name.
+It now omits the named control for component-managed label traversal while
+preserving the value, label relationship and explicit reference rules. The
+renderer regression also changes the editor value and checks that it contributes
+only when the same label is explicitly referenced by an unrelated control.
+
+The wrapped input still paints narrower than Chromium in the native Nova light
+capture. Full raster review, narrow custom-content overflow, RTL composition
+and broader portal association also remain open. Label, Input, Textarea and
+Field remain in progress.
 
 Reproduce with:
 

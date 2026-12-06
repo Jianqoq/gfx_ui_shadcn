@@ -1314,3 +1314,20 @@ Label render root. See [optical sizing](cosmic-text-optical-sizing.md) and
 Renderer validation passed 2,329 Release tests in 41 suites with three existing
 ignores and four documentation tests with one existing ignore, plus formatting
 and strict Release Clippy.
+
+## Implicit Label and native name pairing
+
+The component pins renderer 0a5f2cceb98deff3890c69b3ea7f627d7edb1e71.
+An implicit Label follows the first labelable native control in its current
+authored subtree. Reordering, insertion and removal keep the current control
+and focus relationship in sync. Separate portal roots stay outside implicit
+discovery.
+
+When the associated control is physically inside the Label, the renderer reads
+the caption without folding that control's current value into its own Name.
+Explicit label references keep their precedence and their ordinary text
+traversal. The Windows matrix matches Chromium for eight names and four
+separate nonempty editable values, and the two native interaction matrices
+match 44 states across Nova and Vega in both modes. See the
+[Windows UI Automation comparison](screenshots/label-windows-uia.json).
+Label still has visual parity work. This pairing is independent of App adoption.

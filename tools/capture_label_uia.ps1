@@ -53,11 +53,22 @@ $reports = foreach ($profile in $source.reports) {
                     if ($inputNode -and $inputNode.Current.ProcessId -eq $process.Id) {
                         $role = $inputNode.Current.ControlType.ProgrammaticName
                         if ($role -ne 'ControlType.Edit') { throw "Unexpected input role: $role" }
-                        $observed[$selector] = [ordered]@{
+                        $record = [ordered]@{
                             native_role = $role
                             native_name = $inputNode.Current.Name
                             browser_name = $profile.($selectors[$selector])
                         }
+                        if ($selector -eq 'other') {
+                            $pattern = [System.Windows.Automation.ValuePattern]
+                            $value = $inputNode.GetCurrentPattern($pattern::Pattern)
+                            $record.native_value = $value.Current.Value
+                            $record.browser_value = $profile.browser_fragment_value
+                            if ([string]::IsNullOrEmpty($record.browser_value) -or
+                                $record.native_value -cne $record.browser_value) {
+                                throw "Wrapped input value was '$($record.native_value)', expected '$($record.browser_value)'"
+                            }
+                        }
+                        $observed[$selector] = $record
                     }
                 }
                 $matching = @($observed.Values | Where-Object { $_.native_name -ceq $_.browser_name })
