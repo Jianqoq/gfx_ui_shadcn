@@ -4724,7 +4724,9 @@
         "tests/toggle_inheritance.rs",
         "examples/toggle_inheritance.rs",
         "src/toggle/motion_tests.rs",
-        "examples/toggle_motion.rs"
+        "examples/toggle_motion.rs",
+        "examples/toggle_standalone.rs",
+        "tools/capture_toggle_uia.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggles.png",
@@ -4750,7 +4752,8 @@
         "docs/screenshots/toggle-inheritance/browser-toggle-inheritance-vega-dark-initial.png",
         "docs/screenshots/toggle-inheritance/native-toggle-inheritance-vega-dark-initial.png",
         "docs/screenshots/toggle-motion/browser-toggle-motion-nova-light-outline-quarter.png",
-        "docs/screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png"
+        "docs/screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png",
+        "docs/screenshots/toggle-standalone/summary.json"
       ],
       "status": "in_progress",
       "recipe_exports": [

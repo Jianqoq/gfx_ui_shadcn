@@ -6,6 +6,12 @@ use gfx_ui::{
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc};
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum PressedOwner {
+    Toggle,
+    Application,
+}
 #[derive(Clone, Default)]
 pub struct ToggleState {
     pub pressed: StateCell<bool>,
@@ -21,6 +27,7 @@ impl ToggleState {
     }
     fn request(
         &self,
+        pressed_owner: PressedOwner,
         owner: impl Fn() -> bool,
         accept: impl FnOnce(bool) -> anyhow::Result<ChangeDecision>,
     ) -> anyhow::Result<bool> {
@@ -34,9 +41,9 @@ impl ToggleState {
         if accept(next)? != ChangeDecision::Accept || !owner() {
             return Ok(false);
         }
-        // A callback may publish a controlled/group value. That newer source owns the outcome;
-        // do not overwrite it with the older proposal or publish an already-committed value again.
-        if self.pressed.revision() == revision {
+        // A controlled press only proposes a value. An application may also publish inside an
+        // uncontrolled callback; its newer revision still supersedes the pending local commit.
+        if pressed_owner == PressedOwner::Toggle && self.pressed.revision() == revision {
             self.pressed.set_if_changed(next);
         }
         Ok(true)
@@ -61,13 +68,12 @@ pub(super) fn install<W: Widget>(
     widget: &mut W,
     ctx: &mut BuildContext,
     scope: &Bindings,
+    pressed_owner: PressedOwner,
     state: &ToggleState,
     group: Option<crate::toggle_group::Member>,
-    name: &str,
     events: ToggleEvents,
 ) {
     widget
-        .accessible_name(name)
         .semantic_pressed(&state.pressed)
         .semantic_invalid(&state.invalid);
     let active = Rc::new(Cell::new(true));
@@ -80,6 +86,7 @@ pub(super) fn install<W: Widget>(
             return Ok(());
         }
         state.request(
+            pressed_owner,
             || active.get(),
             |next| match &events.on_pressed_change {
                 Some(callback) => callback(next, event),
@@ -93,11 +100,37 @@ pub(super) fn install<W: Widget>(
 mod tests {
     use super::*;
     #[test]
+    fn controlled_requests_leave_the_pressed_value_to_the_application() {
+        let state = ToggleState::default();
+        for current in [false, true] {
+            state.pressed.set(current);
+            let revision = state.pressed.revision();
+            for _ in 0..2 {
+                assert!(
+                    state
+                        .request(
+                            PressedOwner::Application,
+                            || true,
+                            |next| {
+                                assert_eq!(next, !current);
+                                Ok(ChangeDecision::Accept)
+                            }
+                        )
+                        .unwrap()
+                );
+                assert_eq!(state.pressed.get_val(), current);
+                assert_eq!(state.pressed.revision(), revision);
+            }
+        }
+    }
+
+    #[test]
     fn accepts_or_cancels_before_committing_and_keeps_errors_uncommitted() {
         let state = ToggleState::default();
         assert!(
             state
                 .request(
+                    PressedOwner::Toggle,
                     || true,
                     |next| {
                         assert!(next);
@@ -110,6 +143,7 @@ mod tests {
         assert!(
             !state
                 .request(
+                    PressedOwner::Toggle,
                     || true,
                     |next| {
                         assert!(!next);
@@ -121,14 +155,22 @@ mod tests {
         assert!(state.pressed.get_val());
         assert!(
             state
-                .request(|| true, |_| Err(anyhow::anyhow!("rejected")))
+                .request(
+                    PressedOwner::Toggle,
+                    || true,
+                    |_| Err(anyhow::anyhow!("rejected"))
+                )
                 .is_err()
         );
         assert!(state.pressed.get_val());
         state.disabled.set(true);
         assert!(
             !state
-                .request(|| true, |_| panic!("disabled callback"))
+                .request(
+                    PressedOwner::Toggle,
+                    || true,
+                    |_| panic!("disabled callback")
+                )
                 .unwrap()
         );
     }
@@ -139,6 +181,7 @@ mod tests {
         assert!(
             !state
                 .request(
+                    PressedOwner::Toggle,
                     || active.get(),
                     |_| {
                         active.set(false);
@@ -156,6 +199,7 @@ mod tests {
         assert!(
             state
                 .request(
+                    PressedOwner::Toggle,
                     || true,
                     |_| {
                         state.disabled.set(true);
@@ -172,6 +216,7 @@ mod tests {
         assert!(
             state
                 .request(
+                    PressedOwner::Toggle,
                     || true,
                     |_| {
                         state.pressed.set(false);
@@ -185,6 +230,7 @@ mod tests {
         assert!(
             state
                 .request(
+                    PressedOwner::Toggle,
                     || true,
                     |next| {
                         state.pressed.set(next);

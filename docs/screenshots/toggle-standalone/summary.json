@@ -1,0 +1,104 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "nativeExecutable": "5a58d57570c53922e26851d926c1ac99b70960f1a2e2a2724c7addeff6667bca",
+  "browserSources": {
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/toggle-standalone.html": "c2936871f3137c9e266942779780582d5901f6fbc93047e99d8d4fadc7de7e5f",
+    "reference/toggle-standalone.tsx": "02eaf1fbf6740e886424035c4e5af3bf83e7278433c9407407d91208fda15cad",
+    "reference/capture-toggle-standalone.mjs": "3f5e35c5ef9df177b4c9626cc198165bbba01239786636f03c2cc0362c3fb07e"
+  },
+  "nativeSources": {
+    "Cargo.lock": "de7e5387e352c9025a723d474643f6634fa150797d58534a54b6f57ba06013ba",
+    "src/toggle.rs": "bd3ed74cce6a63e4ba0796640c006056d0b68f1a479b7805be8415b55200ba58",
+    "src/toggle/state.rs": "aa2380b84fb15bad933e32d7ece0ce7fb891ffd36a431167ffe36044f1641fdd",
+    "examples/toggle_standalone.rs": "e08184c74b91cd0ac2281cf472d698cd13f9692770717c5c0e291ffbd43c66cd",
+    "tools/capture_toggle_uia.ps1": "0b79ed715bcbdf193a509b2b7b5cc4ddad2b9522ce56218a943a48ca0d40c5c8"
+  },
+  "knownGap": {
+    "description": "Plain gfx_ui Text nested in an unnamed Toggle does not supply a platform accessible name",
+    "samples": 40,
+    "nativeName": "",
+    "browserName": "Custom underline"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": 10,
+      "platformNodes": 50,
+      "nativeKeyboardScenario": "passed",
+      "proposals": [
+        "Ready",
+        "controlled:1",
+        "controlled:1 controlled:1",
+        "controlled:1 controlled:1 uncontrolled:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0"
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": 10,
+      "platformNodes": 50,
+      "nativeKeyboardScenario": "passed",
+      "proposals": [
+        "Ready",
+        "controlled:1",
+        "controlled:1 controlled:1",
+        "controlled:1 controlled:1 uncontrolled:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": 10,
+      "platformNodes": 50,
+      "nativeKeyboardScenario": "passed",
+      "proposals": [
+        "Ready",
+        "controlled:1",
+        "controlled:1 controlled:1",
+        "controlled:1 controlled:1 uncontrolled:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": 10,
+      "platformNodes": 50,
+      "nativeKeyboardScenario": "passed",
+      "proposals": [
+        "Ready",
+        "controlled:1",
+        "controlled:1 controlled:1",
+        "controlled:1 controlled:1 uncontrolled:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0",
+        "controlled:1 controlled:1 uncontrolled:1 custom:1 veto:1 controlled:0"
+      ]
+    }
+  ],
+  "unexpectedMismatches": 0
+}

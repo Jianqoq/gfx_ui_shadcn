@@ -136,6 +136,46 @@ impl Toggle {
         props: ToggleProps<'_>,
         events: ToggleEvents,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_with_owner(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            state::PressedOwner::Toggle,
+        )
+    }
+
+    /// Bind a pressed value owned by the application. Each eligible activation calls
+    /// on_pressed_change with a proposal; publish to state.pressed to apply it.
+    /// A ToggleGroup still owns the pressed value of its members.
+    pub fn configure_controlled(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &ToggleState,
+        props: ToggleProps<'_>,
+        events: ToggleEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_with_owner(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            state::PressedOwner::Application,
+        )
+    }
+
+    fn configure_with_owner(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &ToggleState,
+        props: ToggleProps<'_>,
+        events: ToggleEvents,
+        pressed_owner: state::PressedOwner,
+    ) -> gfx_ui::errors::Result<()> {
         // Parse first so malformed replacements preserve the previous live model and handlers.
         let document = props
             .icon
@@ -188,13 +228,19 @@ impl Toggle {
                 props,
                 document,
             )?;
+            let name = props.accessible_name.unwrap_or(props.label);
+            if name.trim().is_empty() {
+                self.root.semantics_handle().clear_name();
+            } else {
+                self.root.accessible_name(name);
+            }
             state::install(
                 self.root.as_mut(),
                 ctx,
                 &self.bindings,
+                pressed_owner,
                 &state,
                 self.group.clone(),
-                props.accessible_name.unwrap_or(props.label),
                 events,
             );
             availability.install(self.root.as_mut(), &self.bindings);

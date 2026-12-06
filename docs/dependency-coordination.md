@@ -1254,3 +1254,17 @@ See the [comparison receipt](screenshots/field-part-typography/summary.json).
 The final workspace passed 1,630 Release and documentation tests with
 seven existing ignores. Formatting, strict all-target Release Clippy,
 the browser reference checks and evidence-tool tests also passed.
+
+## Standalone Toggle state ownership candidate
+
+This revision pins renderer bb29af36ed51a4b1054f81fc0a68c747f2e7ea04.
+Toggle::configure_controlled lets the application publish the authoritative
+pressed value. Existing local state ownership and group-owned state still use
+the same availability and activation transaction.
+
+The real native keyboard scenario and 40 Chromium/UI Automation phases cover
+both Nova and Vega in both modes. Authored semantic Text supplies an unnamed
+custom Toggle's accessible name. Bare visual Text still has no automatic
+name projection on this renderer revision, so the strict audit keeps Toggle
+in progress. The [matching and remaining cases](screenshots/toggle-standalone/summary.json)
+are tied to the same Release executable.

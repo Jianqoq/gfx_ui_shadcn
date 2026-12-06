@@ -518,7 +518,7 @@ component to verified parity.
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
-| toggle | in_progress | src/toggle.rs | 9 | 24 |
+| toggle | in_progress | src/toggle.rs | 11 | 25 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -863,6 +863,31 @@ flex layout. The renderer repairs Cosmic Text's incomplete inline advance for an
 unellipsized no-wrap row with an opposite-direction first word, using the shared shaped
 glyphs and preserving the logical source. Live direction changes retain control and icon
 identity. Broader cross-state transition review remains open.
+
+### Standalone Toggle ownership and platform names
+
+Use `Toggle::configure_controlled` when the application owns pressed state. Click,
+Space, Enter and UI Automation propose the inverse of the current published value.
+Only publishing to `ToggleState::pressed` changes it. The shared transaction still
+honors cancellation, disability and retained owner lifetime. Existing
+`Toggle::configure` commits accepted changes locally and grouped Toggles use their
+group's owner. This fixes the standalone callback path that always committed accepted
+proposals. It requires no second event or paint path.
+
+The [comparison receipt](screenshots/toggle-standalone/summary.json) covers 40 phases
+and 200 Windows UI Automation nodes against pinned Chromium across Nova/Vega in both
+modes. It covers accepted and vetoed proposals, independent application publication,
+disabled action rejection, and stable platform IDs. A native window runs real pointer,
+Space and Enter inputs separately as well.
+
+An unnamed custom root now leaves platform name fallback available to semantic descendants.
+The comparison passes when the authored Text supplies its Label role and value.
+Plain Text still lacks automatic accessibility metadata in the pinned renderer. Chromium
+derives the custom Toggle name from the same visible string while UI Automation returns
+an empty name. Set SHADCN_TOGGLE_PLAIN_TEXT=1 and run
+reference/capture-toggle-standalone.mjs with the built example to reproduce the
+strict comparison failure. Keep Toggle in progress until that case and the remaining
+component-level review close.
 
 ### Toggle focus shadow motion
 
