@@ -160,13 +160,20 @@ impl Disclosure {
 pub(super) async fn capture(ui: UiAutomation, scenario: &str) -> anyhow::Result<()> {
     let browser: Value =
         serde_json::from_slice(&std::fs::read("artifacts/browser-collapsible-parts.json")?)?;
-    let expected = browser[scenario].as_array().unwrap();
+    let reference = match scenario {
+        "parts-mounted" => "parts-unmount",
+        "parts-mounted-retained" => "parts-retained",
+        "parts-mounted-found" => "parts-found",
+        other => other,
+    };
+    let expected = browser[reference].as_array().unwrap();
     ui.wait_for_id("panel").visible().await?;
     let trigger = ui.find_by_id("toggle").await?;
     let identity = ui.find_by_id("root").await?.snapshot().await?.id;
+    let first_panel = ui.find_by_id("panel").await?.snapshot().await?.id;
     for step in expected {
         let action = step["action"].as_str().unwrap();
-        if action == "reopen" && scenario == "parts-found" {
+        if action == "reopen" && reference == "parts-found" {
             ui.invoke_command("collapsible.reveal").await?;
         } else if action != "open" {
             let position = trigger.snapshot().await?.bounds.center().unwrap();
@@ -181,9 +188,19 @@ pub(super) async fn capture(ui: UiAutomation, scenario: &str) -> anyhow::Result<
                 && root.name.as_deref() == Some("Disclosure")
         );
         let owner = snapshot.unique_node_by_automation_id("toggle").unwrap();
-        let panel = snapshot
-            .unique_node_by_automation_id("panel")
-            .filter(|node| node.visible);
+        let panel = snapshot.unique_node_by_automation_id("panel");
+        if scenario.starts_with("parts-mounted") {
+            if action == "close" && reference == "parts-unmount" {
+                anyhow::ensure!(panel.is_none(), "The old Panel survived full unmount");
+            }
+            if action == "reopen" {
+                anyhow::ensure!(
+                    (panel.unwrap().id == first_panel) == (reference != "parts-unmount"),
+                    "Unexpected surface identity after reopening {scenario}"
+                );
+            }
+        }
+        let panel = panel.filter(|node| node.visible);
         if let Some(panel) = panel {
             anyhow::ensure!(
                 panel.parent == Some(root.id)
@@ -224,6 +241,11 @@ pub(super) async fn capture(ui: UiAutomation, scenario: &str) -> anyhow::Result<
             ui.screenshot_full()
                 .await?
                 .save("artifacts/native-collapsible-parts.png")?;
+        }
+        if action == "open" && scenario == "parts-mounted" {
+            ui.screenshot_full()
+                .await?
+                .save("artifacts/native-collapsible-presence.png")?;
         }
     }
     println!(

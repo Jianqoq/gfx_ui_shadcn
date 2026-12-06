@@ -1528,7 +1528,15 @@
         "authored_dimension_snapshot_includes_scroll_overflow_and_the_client_viewport",
         "zero_duration_exit_releases_its_measurement_before_the_frame_is_presented",
         "examples/collapsible_render/dimensions.rs",
-        "reference/capture-collapsible-keyframe-dimensions.mjs"
+        "reference/capture-collapsible-keyframe-dimensions.mjs",
+        "authored_presence_unmounts_the_actual_surface_and_remounts_at_the_same_position",
+        "authored_presence_respects_live_retention_and_disclosure_search",
+        "authored_presence_holds_the_surface_through_exit_and_animates_a_fresh_open",
+        "rejected_authored_presence_factory_never_publishes_the_candidate_as_the_panel",
+        "rejected_authored_replacement_preserves_the_committed_panel_and_recipe",
+        "closing_in_the_surface_factory_does_not_publish_or_mount_a_stale_panel",
+        "replacing_the_hosted_recipe_retires_its_old_surface_and_control_lease",
+        "examples/collapsible_render/presence.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1545,7 +1553,8 @@
         "docs/screenshots/native-collapsible-keyframes.png",
         "docs/screenshots/browser-collapsible-keyframes.png",
         "docs/screenshots/native-collapsible-keyframe-dimensions.png",
-        "docs/screenshots/browser-collapsible-keyframe-dimensions.png"
+        "docs/screenshots/browser-collapsible-keyframe-dimensions.png",
+        "docs/screenshots/native-collapsible-presence.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

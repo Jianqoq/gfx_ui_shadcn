@@ -1,5 +1,6 @@
 //! Unstyled Panel with a retained actual root and independently mounted caller content.
 mod model;
+mod presence;
 mod render;
 mod scope;
 use super::CollapsibleContext;
@@ -15,6 +16,7 @@ use gfx_ui::{
 pub use model::CollapsibleContentContext;
 pub use model::CollapsiblePanelKeyframes;
 use model::{Axis, Panel, SizeRecipe};
+pub use presence::CollapsibleContentPresence;
 pub use render::{
     CollapsibleContentRender, CollapsibleContentRenderProps, CollapsiblePanelSurface,
 };

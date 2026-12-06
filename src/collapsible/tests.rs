@@ -15,6 +15,7 @@ use std::{rc::Rc, time::Duration};
 mod keyframe_dimensions;
 mod keyframes;
 mod phases;
+mod presence;
 mod render;
 mod width;
 

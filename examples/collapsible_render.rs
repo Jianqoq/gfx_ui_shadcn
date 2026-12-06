@@ -5,6 +5,8 @@ mod dimensions;
 mod keyframes;
 #[path = "collapsible_render/parts.rs"]
 mod parts;
+#[path = "collapsible_render/presence.rs"]
+mod presence;
 use gfx_ui_shadcn::{
     collapsible::{
         Collapsible, CollapsibleContent, CollapsibleEvents, CollapsibleState,
@@ -193,10 +195,17 @@ impl WidgetInit for Scene {
         if scenario.starts_with("parts-") {
             self.form.width(pct(100.0)).height(pct(100.0));
             self.form.root.surface_mut().color(Color::WHITE);
-            content.push_with::<parts::Disclosure, _>(move |body, ctx| {
-                body.configure(ctx, &scenario)?;
-                Ok(())
-            })?;
+            if scenario.starts_with("parts-mounted") {
+                content.push_with::<presence::Disclosure, _>(move |body, ctx| {
+                    body.configure(ctx, &scenario)?;
+                    Ok(())
+                })?;
+            } else {
+                content.push_with::<parts::Disclosure, _>(move |body, ctx| {
+                    body.configure(ctx, &scenario)?;
+                    Ok(())
+                })?;
+            }
         } else {
             content.push_with::<Disclosure, _>(move |body, ctx| {
                 body.configure(ctx, &scenario, &log)?;

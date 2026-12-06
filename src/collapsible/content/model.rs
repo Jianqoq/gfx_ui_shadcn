@@ -33,7 +33,8 @@ type Factory =
     Rc<dyn Fn(&DynSlotHandle, CollapsibleContentContext, u64) -> anyhow::Result<DynMutationTicket>>;
 struct Config {
     root: CollapsibleContext,
-    registration: u64,
+    registration: Option<u64>,
+    staged: bool,
     keep: StateCell<bool>,
     found: StateCell<bool>,
     body_type: TypeId,
@@ -124,6 +125,9 @@ impl Panel {
     }
     pub fn visibility(&self) -> &StateCell<bool> {
         &self.0.visible
+    }
+    pub(super) fn present(&self) -> bool {
+        self.0.present.get_val()
     }
     fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
@@ -222,7 +226,7 @@ impl Panel {
                 .config
                 .borrow()
                 .as_ref()
-                .map(|c| (c.root.clone(), c.registration))
+                .and_then(|c| c.registration.map(|serial| (c.root.clone(), serial)))
         } else {
             None
         };
@@ -257,6 +261,9 @@ impl Panel {
         let Some(config) = config.as_ref() else {
             return Reading::default();
         };
+        if config.staged {
+            return Reading::default();
+        }
         match config.root.view() {
             Ok(root) => {
                 let found = config.found.get_val();
@@ -303,6 +310,11 @@ impl Panel {
         Ok(())
     }
     pub fn prepare(&self, ctx: &mut BuildContext) -> anyhow::Result<()> {
+        if !self.0.alive.get() {
+            // A replacement can retire the Panel before its presence host removes the whole
+            // subtree. A separate slot clear would race that structural removal.
+            return Ok(());
+        }
         self.validate(ctx)?;
         let state = self.reading();
         self.0.keyframes.prepare(ctx, self, state)?;
@@ -340,7 +352,7 @@ impl Panel {
         }
         Ok(())
     }
-    fn retire(&self) {
+    pub(super) fn retire(&self) {
         if !self.0.alive.replace(false) {
             return;
         }

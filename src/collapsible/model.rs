@@ -142,7 +142,7 @@ impl Model {
         // Drop resources after publishing the replacement: destructors can inspect/reconfigure us.
         drop(old);
     }
-    fn publish(&self) {
+    pub(super) fn publish(&self) {
         let mut snapshot =
             self.0
                 .config
@@ -182,7 +182,6 @@ impl Model {
         let lease = self.0.next_lease.get().wrapping_add(1);
         self.0.next_lease.set(lease);
         self.0.panels.borrow_mut().push((id, lease));
-        self.publish();
         PanelLease {
             root: self.context(),
             id,
@@ -263,6 +262,12 @@ impl CollapsibleContext {
         let Ok(model) = self.model() else { return };
         let registered = model.0.panels.borrow().contains(&(id, serial));
         if registered && model.0.transition.finish_closed_panel() {
+            model.publish();
+        }
+    }
+    pub(super) fn finish_close_without_panel(&self) {
+        let Ok(model) = self.model() else { return };
+        if model.0.panels.borrow().is_empty() && model.0.transition.finish_closed_panel() {
             model.publish();
         }
     }

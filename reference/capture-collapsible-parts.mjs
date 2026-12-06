@@ -30,6 +30,7 @@ try {
     const root = page.getByRole("region", { name: "Disclosure" })
     const original = await root.elementHandle()
     await page.getByRole("region", { name: "Panel" }).waitFor()
+    const originalPanel = await page.getByTestId("panel").elementHandle()
     const read = async action => {
       assert(await original.evaluate(element => element.isConnected))
       return await page.evaluate(action => {
@@ -63,6 +64,7 @@ try {
     await toggle.click()
     await page.waitForFunction(() => document.querySelector('[data-testid="toggle"]').getAttribute("aria-expanded") === "false")
     if (scenario === "parts-unmount") await page.getByTestId("panel").waitFor({ state: "detached" })
+    assert.equal(await originalPanel.evaluate(node => node.isConnected), scenario !== "parts-unmount")
     states.push(await read("close"))
     if (scenario === "parts-found") {
       await page.getByTestId("panel").dispatchEvent("beforematch")
@@ -70,6 +72,8 @@ try {
       await toggle.click()
     }
     await page.getByRole("region", { name: "Panel" }).waitFor()
+    assert.equal(await originalPanel.evaluate(node => node === document.querySelector('[data-testid="panel"]')),
+      scenario !== "parts-unmount")
     states.push(await read("reopen"))
     reports[scenario] = states
   }

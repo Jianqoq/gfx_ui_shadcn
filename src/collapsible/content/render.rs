@@ -46,7 +46,7 @@ pub struct CollapsibleContentRenderProps<'a> {
 pub struct CollapsibleContentRender<W: CollapsiblePanelSurface = DynSlot> {
     #[widget_trace]
     inner: Box<W>,
-    panel: Panel,
+    pub(super) panel: Panel,
     attributes: Provider,
 }
 
@@ -96,9 +96,24 @@ impl<W: CollapsiblePanelSurface> CollapsibleContentRender<W> {
         C: Widget + StyleExt + WidgetTraceNode + 'static,
         F: Fn(&mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
     {
+        self.configure_factory(ctx, root, props, factory, false)
+    }
+
+    pub(super) fn configure_factory<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        root: &CollapsibleContext,
+        props: CollapsibleContentRenderProps<'_>,
+        factory: F,
+        staged: bool,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + WidgetTraceNode + 'static,
+        F: Fn(&mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
+    {
         self.attributes.validate(ctx)?;
         self.panel
-            .configure::<C, F>(ctx, root, props.panel, factory)?;
+            .configure_factory::<C, F>(ctx, root, props.panel, factory, staged)?;
         let empty = State::new(Attributes::default());
         self.attributes
             .bind(ctx, props.attributes.unwrap_or(&empty))?;

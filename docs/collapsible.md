@@ -111,8 +111,8 @@ factory-close safety and whole-window teardown with a retained widget. A strict 
 regression compares the same authored boxes with the unmodified official browser (0.03px bound).
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
-Full parity still needs physical unmount of arbitrary authored Panel roots, standard attribute and
-accessible naming edge cases,
+Full parity still needs broader authored Panel roots outside the native slot contract, standard
+attribute and accessible naming edge cases,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
@@ -307,3 +307,34 @@ All six measured and displayed states match. The exit screenshot differs at four
 pixels because the native and browser renderers apply different edge coverage there.
 [Native DX12](screenshots/native-collapsible-keyframe-dimensions.png) ·
 [Official Chromium](screenshots/browser-collapsible-keyframe-dimensions.png)
+
+## Fully mounted and unmounted authored surfaces
+
+Use `CollapsibleRender<CollapsibleContentPresence>` when the intended Panel parent is also the
+Collapsible Root. The presence host can also be the Panel's intended nested layout parent. It
+mounts `CollapsibleContentRender<W>` directly as a keyed native child with the authored surface's
+identity, so the default close releases both `W` and its body. A later open constructs both
+again. The static authored siblings keep their order, and the next Panel occupies the same
+dynamic position.
+
+`CollapsibleContentPresence::configure` accepts the authored surface setup and body factory.
+Both run for each mount. Reactive retention inputs can preserve the original surface or reveal
+it through native find-in-page. Changing the factory recipe replaces its current subtree.
+The sized and authored Motion transitions use the same Panel lifecycle as the static
+`CollapsibleContentRender<W>` surface.
+
+The Trigger's control relation is published after the native host commits the Panel. The
+same lease is released at physical removal. The keyed host waits on the Panel's existing
+exit state, and a reversal preserves its native identity while that exit is active. Surface
+setup failures leave the previous committed subtree, body, and control relationship active.
+The host holds the old recipe until the candidate commits because the native layout transaction
+can reject a replacement after configuration. The old recipe can still remount on a later open.
+On success, the host retires Panel state before removing the subtree as one structural mutation.
+The retired Panel stops queuing child changes while its parent removes it.
+
+Run `node reference/capture-collapsible-parts.mjs` and the `collapsible_render` DX12 example with
+`SHADCN_CASE=parts-mounted`, `parts-mounted-retained` and `parts-mounted-found`. The shared
+reference checks the layout, control relation, retained identity and replacement after close.
+All nine states match. The 360 × 220 initial open frame also matches Chromium pixel for pixel.
+[Native DX12](screenshots/native-collapsible-presence.png) ·
+[Official Chromium](screenshots/browser-collapsible-parts.png)
