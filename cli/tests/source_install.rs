@@ -383,6 +383,57 @@ fn verify_standalone_toggle(ctx: &mut BuildContext, theme: &Theme) {
     assert_eq!(changed.unique_node_by_automation_id("installed-toggle").unwrap().pressed, Some(true));
 }
 
+fn verify_copied_button_group(ctx: &mut BuildContext, theme: &Theme) {
+    use gfx_ui::semantics::{SemanticOrientation, SemanticRole};
+    use widgets::button_group::{
+        ButtonGroup, ButtonGroupProps, ButtonGroupSeparator, ButtonGroupState,
+        ButtonGroupText, ButtonGroupTextProps, Orientation, button_group_variants,
+    };
+
+    let mut group = ButtonGroup::build(ctx).unwrap();
+    let state = ButtonGroupState::default();
+    group.configure(theme, &state, ButtonGroupProps { accessible_name: Some("Archive controls") });
+    group.automation_id("installed-group");
+    let children = group.handle();
+    let skin = theme.clone();
+    children.push_with::<ButtonGroupText, _>(move |part, _| {
+        part.configure(&skin, ButtonGroupTextProps { text: "Archive", ..Default::default() })?;
+        part.automation_id("installed-group-prefix");
+        Ok(())
+    }).unwrap();
+    let skin = theme.clone();
+    children.push_with::<ButtonGroupSeparator, _>(move |part, _| {
+        part.configure(&skin, Default::default());
+        part.automation_id("installed-group-separator");
+        Ok(())
+    }).unwrap();
+    let skin = theme.clone();
+    children.push_with::<Button, _>(move |part, ctx| {
+        part.configure(ctx, &skin, ButtonProps { label: "Browse", ..Default::default() }, Default::default())?;
+        part.automation_id("installed-group-action");
+        Ok(())
+    }).unwrap();
+
+    let horizontal = settled_semantic_snapshot(group.as_mut(), ctx, (320., 120.)).unwrap();
+    let root = horizontal.unique_node_by_automation_id("installed-group").unwrap();
+    let prefix = horizontal.unique_node_by_automation_id("installed-group-prefix").unwrap();
+    let separator = horizontal.unique_node_by_automation_id("installed-group-separator").unwrap();
+    let button = horizontal.unique_node_by_automation_id("installed-group-action").unwrap();
+    assert_eq!((root.role, root.name.as_deref()), (SemanticRole::Group, Some("Archive controls")));
+    assert_eq!(separator.orientation, Some(SemanticOrientation::Vertical));
+    assert!(prefix.bounds.x < separator.bounds.x && separator.bounds.x < button.bounds.x);
+
+    state.orientation.set(Orientation::Vertical);
+    let vertical = settled_semantic_snapshot(group.as_mut(), ctx, (320., 120.)).unwrap();
+    let updated_prefix = vertical.unique_node_by_automation_id("installed-group-prefix").unwrap();
+    let updated_button = vertical.unique_node_by_automation_id("installed-group-action").unwrap();
+    assert_eq!((updated_prefix.id, updated_button.id), (prefix.id, button.id));
+    assert!(updated_prefix.bounds.y < updated_button.bounds.y);
+    let recipe = button_group_variants(Orientation::Vertical, theme.style.get_val(), theme.tokens.get_val());
+    let geometry = recipe.member_geometry(Some((0, 3)));
+    assert!(geometry.joined && geometry.first && !geometry.last);
+}
+
 fn verify_accordion_inner(ctx: &mut BuildContext, theme: &Theme) {
     use widgets::accordion::*;
     let mut root=Accordion::build(ctx).unwrap();
@@ -635,6 +686,7 @@ fn main() {
         verify_accordion_inner(ctx, &theme);
         verify_standalone_toggle(ctx, &theme);
         verify_authored_button_name(ctx, &theme);
+        verify_copied_button_group(ctx, &theme);
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);

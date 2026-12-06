@@ -1298,3 +1298,19 @@ The Button typography report separates measured layer geometry, authored colors
 and text coverage transfer. Its stock, grayscale and raw matrix includes 192
 labels and documents the remaining platform gray weight difference.
 [Button measurements](screenshots/button-font-raster/summary.json)
+
+## Sampled Inter and ButtonGroup pairing
+
+The component candidate pins renderer `66fc74e26dad0fd5e560690654e0893073dab32c`.
+The renderer gains opt-in size sampling for prepared optical families. Its exact
+matching policy remains the default for existing asset providers. The bundled
+Inter collection shares the original glyph tables and covers the whole optical
+range. The official Cosmic Text and Taffy dependencies are retained.
+
+This pairing addresses the default browser sizing gap in an authored group
+caption, the inherited ink of resting Outline and Ghost Buttons, and the native
+Label render root. See [optical sizing](cosmic-text-optical-sizing.md) and
+[ButtonGroup acceptance](parity.md#native-buttongroup-and-connected-parts).
+Renderer validation passed 2,329 Release tests in 41 suites with three existing
+ignores and four documentation tests with one existing ignore, plus formatting
+and strict Release Clippy.

@@ -627,7 +627,7 @@
         "examples/button_group_slots.rs",
         "reference/check-button-group-slots.mjs",
         "tests/fixtures/button-group-slots-browser.json",
-        "group_separator_publishes_its_default_slot_on_its_actual_root",
+        "src/button_group/parts.rs",
         "tests/button_group_separator.rs",
         "examples/button_group_separator.rs",
         "reference/check-button-group-separator.mjs",
@@ -674,7 +674,9 @@
         "reference/button-group-input-group.html",
         "reference/button-group-input-group.tsx",
         "reference/check-button-group-input-group.mjs",
-        "tests/fixtures/button-group-input-group-browser.json"
+        "tests/fixtures/button-group-input-group-browser.json",
+        "cli/tests/source_install.rs",
+        "src/button/skin.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-button-group-slots-nova-light-horizontal-1.png",
@@ -751,9 +753,13 @@
         "docs/screenshots/native-button-group-text-vega-dark-authored.png",
         "docs/screenshots/native-button-group-text-vega-dark-late.png",
         "docs/screenshots/native-button-group-text-vega-light-authored.png",
-        "docs/screenshots/native-button-group-text-vega-light-late.png"
+        "docs/screenshots/native-button-group-text-vega-light-late.png",
+        "docs/screenshots/browser-button-group-text-vega-dark-fractional.png",
+        "docs/screenshots/browser-button-group-text-nova-light-off-grid.png",
+        "docs/screenshots/native-button-group-text-vega-dark-fractional.png",
+        "docs/screenshots/native-button-group-text-nova-light-off-grid.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "buttonGroupVariants"
       ]

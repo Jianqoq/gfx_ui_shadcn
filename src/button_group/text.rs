@@ -3,6 +3,7 @@ use super::{ButtonGroupItem, ButtonGroupMember, recipe::group_end_radius};
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider, SourceElement},
+    label::Label,
     style::Style,
     theme::{FONT_FAMILY, Theme},
 };
@@ -95,6 +96,12 @@ impl ButtonGroupMember for ButtonGroupText {
 /// A caller-owned widget whose Rect owns the same native root as the widget itself.
 pub trait ButtonGroupTextSurface: Widget + StyleExt + 'static {
     fn group_text_surface_mut(&mut self) -> &mut Rect;
+}
+
+impl ButtonGroupTextSurface for Label {
+    fn group_text_surface_mut(&mut self) -> &mut Rect {
+        self.root.as_mut()
+    }
 }
 
 impl ButtonGroupTextSurface for Rect {

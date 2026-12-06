@@ -2,31 +2,44 @@
 
 ## Default window integration
 
-The bundled theme's `FONT_FAMILY` now selects pre-generated optical Inter
-faces at 16, 18, 20, 24, 28 and 32 logical px. Use that family as
-`WindowConfig.default_font` and load `FONT_INTER` as usual. The original
-Inter handles sizes below the font's optical minimum of 14px. The 32px
-instance covers sizes above the maximum. Unlisted in-range coordinates use
-the original face. `Family::Name("Inter")` also selects the original face
-directly when the caller chooses to opt out.
+The bundled theme's `FONT_FAMILY` selects prepared optical Inter faces on a grid
+of 64 samples per logical pixel. Use that family as `WindowConfig.default_font`
+and load `FONT_INTER` as usual. The original face covers the 14px optical minimum
+and smaller sizes. The 32px face covers sizes above Inter's optical maximum.
+In-range values resolve to the nearest grid sample with a maximum size-coordinate
+error of 1/128 logical px. This bound is on the optical size coordinate. Layout
+and line height continue to use the caller's exact font size. An explicit
+`Family::Name("Inter")` selects the original face.
 
-The renderer registers the collection at window initialization and excludes
-the aliases from ordinary font fallback. Plain and rich text, edits,
-intrinsic measurement and glyph drawing use the selected face. The shared
-collection is 3,584,744 bytes. With those bytes already resident, an isolated
-release-mode FontDB benchmark registered six faces in 0.0066ms median and
-0.0068ms p95 over 100 measurements on the Windows test host. That measures
-only registration of the six already-resident faces. Instance construction takes
-place during asset generation.
+Cosmic Text supplies weight as the only runtime variation axis. Each prepared
+face uses an [OpenType avar v2 table](https://learn.microsoft.com/en-us/typography/opentype/spec/avar)
+to encode its optical coordinate while sharing the original outlines, glyph
+variation, metrics and layout tables with the other faces. The renderer's
+ordinary shape and paint paths consume the selected face with the caller's
+weight. Measurement, inline runs, editing and glyph drawing use the same face
+identity. No per-layout font instantiation or dependency fork is needed.
 
-Regenerate `assets/Shadcn-Optical.ttc` with FontTools 4.63.0 and
-`python tools/generate_inter_optical.py`. Two generations produced the
-same SHA-256 `f2f3e7b49dc77b67779d16e386c31f71fa17bb39492b0330d2c52e5400508be8`.
-The input remains `assets/Inter.ttf`, and the renamed instances retain the
-weight axis, full character mapping, original glyph IDs and bundled OFL.
-Rust builds and CLI source installation use the embedded collection.
+The renderer registers the collection when initializing the window's font system
+and excludes its aliases from ordinary fallback. The 1,152-face collection
+occupies 4,480,068 bytes, versus 3,584,744 bytes for the earlier six-face asset.
+In an isolated release FontDB benchmark on Windows with resident font bytes,
+registration took 0.8802ms median and 1.0389ms p95 over 80 samples. Repeated face
+queries averaged 1.674µs over 20,000 queries. The six-face control measured
+0.0037ms, 0.0045ms and 0.075µs respectively in the same run. These measurements
+exclude file access, shaping and window startup.
 
-On the integrated DX12 candidate, all 288 measured typography boxes match
+Regenerate `assets/Shadcn-Optical.ttc` and the Rust face index with
+FontTools 4.63.0 and `python tools/generate_inter_optical.py`.
+The collection SHA-256 is
+`a392ddfaa6ab3767c93d656ed55d964464dab15555cf5ac71fb24700cecad4e1`.
+The generator checks shared glyph table offsets and original normalized variation
+coordinates at four weights. Both the Git crate and CLI-installed source embed
+the same asset. The original font, weight axis, character mapping, glyph IDs
+and bundled OFL are preserved.
+
+### Prior six-face validation
+
+With the earlier six-face DX12 release, all 288 measured typography boxes match
 the unmodified Chromium reference. The 96 text rows have at most 1 physical
 pixel of horizontal ink-width difference. The 30 actual Card states match
 all vertical coordinates and reduce the maximum Badge horizontal offset
@@ -36,9 +49,6 @@ maximum differences of 0.013672, 0.033211 and 0.041016 logical px
 respectively. Another 24 physical Portal states pass the original 0.02px
 threshold with a maximum difference of 0.008789px. Scope is the shipped
 size set and tested Windows scenes.
-Other in-range optical coordinates, per-pixel raster parity and the
-remaining component acceptance work stay open.
-
 ## Original fidelity gap
 
 Pinned Cosmic Text: `5ea7aae78611652a6c88ba84d8ef3e3099fb32cf`.

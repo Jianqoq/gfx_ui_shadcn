@@ -602,16 +602,20 @@ the installed source uses 20px. The fix also preserves nested inherited family
 and live currentColor, plus explicit SVG dimensions and same-root text overrides.
 The authored root keeps the existing native identity and action.
 
-The retained-content Chromium oracle measures both the default optical sizing
-and a separate optical-none control for the 17px authored caption. Default Chromium
-measures 52.6875px, while the native width is 53.21631px. The optical-none control
-measures 53.21875px. Default optical-size parity remains open at the shaping
-boundary recorded in [Cosmic Text optical sizing](cosmic-text-optical-sizing.md).
+The authored caption originally measured 53.21631px in native at 17px, compared
+with 52.6875px in Chromium. Turning off only the browser's optical sizing yielded
+53.21875px and isolated the cause. [Prepared optical Inter](cosmic-text-optical-sizing.md)
+brings the native glyph metrics onto the browser's default path, including
+fractional sizes and both ends of the optical axis. The acceptance compares the
+unchanged browser setting for every phase. The optical-none measurement remains
+an independent control.
 
-Four native windows match the pinned source's 12 retained text-composition states,
-including keyboard activation, stable identity and inherited SVG ink. The independent
-optical-none width control matches strictly. Paired screenshots preserve default
-Chromium optical sizing.
+The browser and DX12 scenes also paint the neighboring Outline Button against a
+changing inherited color. The shared Button recipe now resolves inherited ink on
+resting Outline and Ghost surfaces, with the existing hover and expanded colors.
+A rendered native Label keeps its own role, input focus behavior and name
+association while taking ButtonGroupText's geometry, foreground and 20px line
+height. The installed Chromium Label and Input composition supplies the reference.
 
 A direct SelectTrigger joins the same committed slots as buttons and inputs. It uses Select's
 existing owner, native keyboard target, popup anchor and form value projection. The installed
@@ -712,9 +716,25 @@ show paint order at the two joined seams. [Browser Vega menu](screenshots/browse
 and [native Vega menu](screenshots/native-button-group-popup-vega-dark-vertical-open.png)
 show the opened menu and the selected item.
 
-ButtonGroup stays in_progress. The input column count now supplies the natural width of
-joined editors. The narrow fit-content case remains upstream. Additional slotted adapters
-and broader raster fidelity still require review.
+The [official ButtonGroup compositions](https://ui.shadcn.com/docs/components/base/button-group)
+are covered by the native Button, nested group, separator, input, InputGroup,
+DropdownMenu, Select, Popover and authored Label scenarios. All three native
+parts and the exported orientation recipe run in a standalone source consumer.
+The default-source caption comparison exercises seven retained phases across
+Nova and Vega in both modes. The glyph widths and line heights stay within
+0.08 logical px, and real clicks on the Label focus the associated editor.
+
+The Windows acceptance matrix covers 62 native DX12 runs across the eight
+scenarios and the two painter-order demonstrations. The isolated narrow
+fit-content grid-in-flex discrepancy remains a documented Taffy 0.15.1 case.
+It is recorded in the [layout regression](../tests/button_group_input_group.rs),
+alongside the supported natural-width and fixed-width input compositions.
+
+[Browser Nova authored caption](screenshots/browser-button-group-text-nova-light-authored.png)
+and [native Nova authored caption](screenshots/native-button-group-text-nova-light-authored.png)
+show the rendered Label and the inherited Outline ink. [Browser Vega fractional caption](screenshots/browser-button-group-text-vega-dark-fractional.png)
+and [native Vega fractional caption](screenshots/native-button-group-text-vega-dark-fractional.png)
+show the same composition with authored fractional typography.
 
 ![Native Nova ButtonGroup](screenshots/native-groups.png)
 

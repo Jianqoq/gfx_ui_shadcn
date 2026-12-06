@@ -1,11 +1,12 @@
 //! Semantic color tokens from the pinned official Neutral theme.
 #[cfg(windows)]
 mod font_fallback;
+mod optical_inter;
 mod typography;
 use crate::style::Style;
 use gfx_ui::{
     Color,
-    text::{Family, OpticalFont, OpticalFontFamily},
+    text::{Family, OpticalFontFamily},
     var::StateCell,
 };
 pub(crate) use typography::ui_monospace_family;
@@ -14,17 +15,11 @@ pub const FONT_INTER: &[u8] = include_bytes!("../assets/Inter.ttf");
 static INTER_OPTICAL: OpticalFontFamily = {
     let family = OpticalFontFamily::new(
         "Inter",
-        32.,
-        &[
-            OpticalFont::new(16., "Shadcn Optical 16"),
-            OpticalFont::new(18., "Shadcn Optical 18"),
-            OpticalFont::new(20., "Shadcn Optical 20"),
-            OpticalFont::new(24., "Shadcn Optical 24"),
-            OpticalFont::new(28., "Shadcn Optical 28"),
-            OpticalFont::new(32., "Shadcn Optical 32"),
-        ],
+        optical_inter::MAXIMUM_SIZE,
+        optical_inter::FACES,
         &[include_bytes!("../assets/Shadcn-Optical.ttc")],
-    );
+    )
+    .with_size_resolution(optical_inter::SIZE_RESOLUTION);
     #[cfg(windows)]
     let family = family.with_preferred_fallbacks(&font_fallback::WindowsFallback);
     family

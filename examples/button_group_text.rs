@@ -16,13 +16,15 @@ use gfx_ui_shadcn::{
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
         elements::{DynChildrenHandle, Rect, Svg, Text},
-        input::{Key, NamedKey},
+        input::{Key, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
         text::{TextStyle, TextWeight},
         var::{State, StateCell},
     },
+    input::{Input, InputState},
+    label::{Label, LabelProps},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -31,12 +33,14 @@ use std::{cell::RefCell, rc::Rc, time::Duration};
 
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" fill="currentColor"/></svg>"#;
 
-#[component(hierarchy:root {group presses})]
+#[component(hierarchy:root {group account presses})]
 struct Scene {
     #[child]
     root: Rect,
     #[child]
     group: ButtonGroup,
+    #[child]
+    account: ButtonGroup,
     #[child]
     presses: Text,
 }
@@ -120,6 +124,49 @@ impl WidgetInit for Scene {
                 },
             )
         })?;
+        self.account.configure(
+            &theme,
+            &ButtonGroupState::default(),
+            ButtonGroupProps {
+                accessible_name: Some("Account controls"),
+            },
+        );
+        let account = self.account.handle();
+        let editor = Rc::new(RefCell::new(None));
+        let mounted_editor = editor.clone();
+        let skin = theme.clone();
+        account.push_with::<Input, _>(move |input, ctx| {
+            input.configure(
+                ctx,
+                &skin,
+                &InputState::default(),
+                Default::default(),
+                Default::default(),
+            )?;
+            input.width(px(136.)).automation_id("account-input");
+            *mounted_editor.borrow_mut() = Some((input.id(), input.semantics_handle()));
+            Ok(())
+        })?;
+        let skin = theme.clone();
+        account.insert_with::<ButtonGroupTextRender<Label>, _>(0, move |part, ctx| {
+            let editor = editor.borrow();
+            let (target, semantics) = editor
+                .as_ref()
+                .ok_or_else(|| anyhow::anyhow!("Account editor is not mounted"))?;
+            part.root.configure(
+                ctx,
+                &skin,
+                LabelProps {
+                    text: "Account",
+                    target: Some(*target),
+                    ..Default::default()
+                },
+            )?;
+            part.automation_id("account-label");
+            part.root.text.automation_id("account-caption");
+            semantics.set_labelled_by([part.id()]);
+            part.configure_render(ctx, &skin, Default::default())
+        })?;
         children.push_with::<Button, _>(move |button, ctx| {
             button.configure(
                 ctx,
@@ -132,6 +179,7 @@ impl WidgetInit for Scene {
                 ButtonEvents::default(),
             )?;
             button.automation_id("after");
+            button.label.automation_id("after-label");
             Ok(())
         })?;
 
@@ -160,22 +208,34 @@ impl WidgetInit for Scene {
             ink.set(next);
             Ok(())
         });
-        let override_style =
-            Command::new("group-text.authored", "Apply authored style", move |_| {
-                authored.set(TextStyle {
-                    color: Some(Brush::Solid(Color::rgb(71, 105, 31))),
-                    font_size: Some(17.),
-                    line_height: Some(24.0.into()),
-                    weight: Some(TextWeight(600)),
-                    ..Default::default()
-                });
-                Ok(())
-            });
         let owner = self.root.id();
         self.root.on_mounted(ctx, move |event| {
             let mut ctx = event.build_context()?;
             ctx.register_command(owner, &late)?;
-            ctx.register_command(owner, &override_style)?;
+            for (phase, font_size, line_height) in [
+                ("authored", 17., 24.),
+                ("fractional", 17.375, 24.),
+                ("off-grid", 22.37, 32.),
+                ("capped", 34., 42.),
+                ("below-minimum", 13.75, 20.),
+            ] {
+                let authored = authored.clone();
+                let command = Command::new(
+                    format!("group-text.{phase}"),
+                    "Apply authored style",
+                    move |_| {
+                        authored.set(TextStyle {
+                            color: Some(Brush::Solid(Color::rgb(71, 105, 31))),
+                            font_size: Some(font_size),
+                            line_height: Some(line_height.into()),
+                            weight: Some(TextWeight(600)),
+                            ..Default::default()
+                        });
+                        Ok(())
+                    },
+                );
+                ctx.register_command(owner, &command)?;
+            }
             Ok(())
         });
         Ok(())
@@ -204,6 +264,7 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
         .find(|p| p["style"] == style && p["mode"] == mode)
         .unwrap();
     ui.wait_for_id("rendered").visible().await?;
+    ui.move_mouse((8., 8.)).await?;
     let original = ui.find_by_id("rendered").await?.snapshot().await?;
     anyhow::ensure!(
         original.focusable && original.invokable,
@@ -211,7 +272,8 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     );
     let idle = Duration::from_secs(2);
     std::fs::create_dir_all("artifacts")?;
-    for state in expected["states"].as_array().unwrap() {
+    let states = expected["states"].as_array().unwrap();
+    for state in states {
         let phase = state["phase"].as_str().unwrap();
         if phase != "initial" {
             ui.invoke_command(format!("group-text.{phase}")).await?;
@@ -225,6 +287,9 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
             "render-label",
             "default-icon",
             "authored-icon",
+            "account-caption",
+            "account-label",
+            "account-input",
         ] {
             let case = &state["actual"][id];
             if case.is_null() {
@@ -232,25 +297,9 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
             }
             let node = ui.find_by_id(id).await?.snapshot().await?;
             let [_, _, w, h]: [f32; 4] = serde_json::from_value(case["box"].clone())?;
-            let expected_width = if id == "render-label"
-                && phase == "authored"
-                && (node.bounds.width - w).abs() > 0.08
-            {
-                // Preserve the untouched default evidence separately. Cosmic Text currently
-                // shapes this variable Inter face at the default optical-size axis.
-                let control: f32 = serde_json::from_value(state["opticalControl"].clone())?;
-                println!(
-                    "{style}/{mode} authored 17px: Chromium auto {w}, optical-none {control}, native {}",
-                    node.bounds.width
-                );
-                control
-            } else {
-                w
-            };
             anyhow::ensure!(
-                (node.bounds.width - expected_width).abs() <= 0.08
-                    && (node.bounds.height - h).abs() <= 0.08,
-                "{style}/{mode}/{phase} {id}: native {:?}, expected {expected_width}x{h}",
+                (node.bounds.width - w).abs() <= 0.08 && (node.bounds.height - h).abs() <= 0.08,
+                "{style}/{mode}/{phase} {id}: native {:?}, expected {w}x{h}",
                 node.bounds
             );
             if id.ends_with("-icon") {
@@ -266,6 +315,29 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
                 );
             }
         }
+        let label = ui.find_by_id("after-label").await?.snapshot().await?.bounds;
+        let cap = ui
+            .screenshot_logical((
+                label.x.floor() as u32,
+                label.y.floor() as u32,
+                label.width.ceil() as u32,
+                label.height.ceil() as u32,
+            ))
+            .await?;
+        let expected_ink: [u8; 3] = if phase == "initial" {
+            [174, 25, 57]
+        } else {
+            [23, 75, 171]
+        };
+        anyhow::ensure!(
+            cap.rgba8().chunks_exact(4).any(|pixel| {
+                pixel
+                    .iter()
+                    .zip(expected_ink)
+                    .all(|(actual, expected)| actual.abs_diff(expected) <= 36)
+            }),
+            "{style}/{mode}/{phase}: Outline label did not paint with the inherited foreground"
+        );
         if phase != "initial" {
             ui.screenshot_full().await?.save(format!(
                 "artifacts/native-button-group-text-{style}-{mode}-{phase}.png"
@@ -276,7 +348,21 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("rendered").focused(true).await?;
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     ui.wait_for_id("presses").value("1").await?;
-    println!("{style}/{mode}: three text composition states and authored focus match");
+    let label = ui.find_by_id("account-label").await?.snapshot().await?;
+    let editor = ui.find_by_id("account-input").await?.snapshot().await?;
+    anyhow::ensure!(label.role == gfx_ui::semantics::SemanticRole::Label && !label.focusable);
+    anyhow::ensure!(label.name.as_deref() == Some("Account"));
+    anyhow::ensure!(editor.labelled_by == [label.id]);
+    let caption = ui.find_by_id("account-caption").await?.snapshot().await?;
+    ui.click(caption.bounds.center().unwrap(), MouseButton::Left)
+        .await?;
+    ui.wait_for_id("account-input").focused(true).await?;
+    ui.type_text("archive").await?;
+    ui.wait_for_id("account-input").value("archive").await?;
+    println!(
+        "{style}/{mode}: {} text composition states, authored focus, and label activation match",
+        states.len()
+    );
     Ok(())
 }
 

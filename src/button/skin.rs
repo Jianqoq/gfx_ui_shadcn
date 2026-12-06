@@ -24,7 +24,7 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
-    text::TextUnderline,
+    text::{TextColorReading, TextColorScope, TextUnderline},
     var::StateCell,
 };
 use std::cell::Cell;
@@ -75,6 +75,7 @@ pub(super) struct Skin {
     data: crate::data::Provider,
     input_group: crate::input_group_context::Part,
     availability: crate::fieldset::Reading,
+    inherited_ink: TextColorReading,
     events: WidgetEventBindings,
 }
 
@@ -90,6 +91,7 @@ impl Skin {
             Some(gfx_ui::elements::TextSelectionHost::Button),
         )?;
         let availability = crate::fieldset::Reading::new(ctx, root)?;
+        let inherited_ink = ctx.text_color_reader(root.id(), TextColorScope::Ancestors)?;
         let data = crate::data::Provider::button(ctx, root)?;
         let input_group = crate::input_group_context::Part::new(
             ctx,
@@ -106,12 +108,14 @@ impl Skin {
             data,
             input_group,
             availability,
+            inherited_ink,
             events: WidgetEventBindings::default(),
         })
     }
 
     pub fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.availability.prepare(ctx)?;
+        self.inherited_ink.prepare(ctx)?;
         self.input_group.prepare(ctx)
     }
 
@@ -161,6 +165,7 @@ impl Skin {
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.variant));
         ctx.validate_owner(root.id())?;
+        self.inherited_ink.prepare(ctx)?;
         let size = props.size;
         let composed = matches!(appearance, Appearance::Composed(_));
         let toolbar_focusable = match appearance {
@@ -191,9 +196,20 @@ impl Skin {
             form.validate(ctx)?;
         }
         let actual_focus = StateCell::new(ctx.scene.is_focused(root.id()));
+        let ink_source = self.inherited_ink.source();
+        let inherited = ink_source.clone();
         let map_colors =
             move |tokens: Tokens, variant, state: Interaction, focused, expanded, invalid| {
                 let mut base = button_colors(tokens, variant, state, expanded, invalid);
+                // Resting Outline and Ghost have no declared foreground. Their hover and
+                // expanded classes explicitly select the theme foreground.
+                if matches!(variant, ButtonVariant::Outline | ButtonVariant::Ghost)
+                    && !expanded
+                    && (!state.hovered || state.disabled)
+                    && let Some(Brush::Solid(ink)) = inherited.get_ref().as_ref()
+                {
+                    base.foreground = *ink;
+                }
                 // The bare buttonVariants recipe retains border-transparent. Button's cn removes
                 // it when Outline supplies border-border. Dark and focus selectors still win.
                 if bare_link
@@ -389,6 +405,7 @@ impl Skin {
                 invalid.dependency(),
                 expanded.dependency(),
                 actual_focus.dependency(),
+                ink_source.dependency(),
             ]
             .into_iter()
             .chain(custom_colors),
@@ -674,6 +691,87 @@ mod tests {
         #[child]
         #[overlay]
         ring: Rect,
+    }
+
+    #[component(hierarchy:parent {button})]
+    struct AmbientButton {
+        #[child]
+        parent: Rect,
+        #[child]
+        button: DirectButtonSurface,
+    }
+
+    #[test]
+    fn only_resting_outline_and_ghost_inherit_the_live_ancestor_ink() {
+        use gfx_ui::text::TextStyle;
+        use gfx_ui::var::State;
+
+        with_build_context(|ctx| {
+            let mut scene = AmbientButton::build(ctx).unwrap();
+            let theme = Theme::default();
+            theme.motion.set(MotionPolicy::Instant);
+            let variant = StateCell::new(ButtonVariant::Outline);
+            let expanded = StateCell::new(false);
+            let red = Color::rgb(174, 25, 57);
+            let blue = Color::rgb(23, 75, 171);
+            let style = |color| TextStyle {
+                color: Some(Brush::Solid(color)),
+                ..Default::default()
+            };
+            let ink = State::new(style(red));
+            ctx.provide_text_style(scene.parent.id(), &ink).unwrap();
+            let mut skin = Skin::new(ctx, &scene.button.surface, &mut scene.button.ring).unwrap();
+            let applied = skin
+                .configure(
+                    ctx,
+                    Surfaces {
+                        root: &mut scene.button.surface,
+                        body: None,
+                        ring: &mut scene.button.ring,
+                    },
+                    &theme,
+                    Setup {
+                        props: ButtonProps {
+                            label: "Browse",
+                            variant_source: Some(&variant),
+                            expanded: Some(&expanded),
+                            ..Default::default()
+                        },
+                        appearance: Appearance::Recipe,
+                        group: None,
+                        authored: None,
+                    },
+                    Action::Button(ButtonEvents::default()),
+                )
+                .unwrap();
+            let foreground = theme.tokens.get_val().foreground;
+            let primary = theme.tokens.get_val().primary_foreground;
+            for (recipe, ancestor, hovered, open, expected) in [
+                (ButtonVariant::Outline, red, false, false, red),
+                (ButtonVariant::Outline, blue, false, false, blue),
+                (ButtonVariant::Outline, blue, true, false, foreground),
+                (ButtonVariant::Outline, blue, false, true, foreground),
+                (ButtonVariant::Ghost, red, false, false, red),
+                (ButtonVariant::Ghost, red, true, false, foreground),
+                (ButtonVariant::Ghost, red, false, true, foreground),
+                (ButtonVariant::Default, blue, false, false, primary),
+            ] {
+                variant.set(recipe);
+                ink.set(style(ancestor));
+                expanded.set(open);
+                skin.control.state.set(Interaction {
+                    hovered,
+                    ..Default::default()
+                });
+                skin.prepare(ctx).unwrap();
+                settled_semantic_snapshot(scene.as_mut(), ctx, (300., 100.)).unwrap();
+                assert_eq!(
+                    applied.ink.get_val(),
+                    expected,
+                    "{recipe:?} hover={hovered} expanded={open}"
+                );
+            }
+        });
     }
 
     #[test]

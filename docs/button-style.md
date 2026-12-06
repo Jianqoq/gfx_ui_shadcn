@@ -299,3 +299,17 @@ The [native example](../examples/composed_trigger_style.rs) checks painted
 hover/press/expanded/keyboard-focus states, pointer/keyboard activation, canceled
 activation, live paint, Popover hover and disabled input. Run it in Release with
 `SHADCN_CAPTURE=1` to execute its automated scenario.
+
+## Inherited resting ink
+
+The source Outline and Ghost styles inherit the foreground from their ancestors
+until hover or expansion supplies the theme foreground. The shared native skin
+previously used the theme foreground for every state. It now observes the
+ancestor color before resolving the base recipe and passes the result to the
+existing Motion binding for text and SVG. Explicit variant and custom palette
+colors keep their priority.
+
+The ButtonGroupText reference scene changes the parent's color on a retained
+group and checks actual native label pixels against the original Chromium
+recipe. The Button regression covers live inheritance, hover, expansion and the
+explicit Default variant through the shared paint source.
