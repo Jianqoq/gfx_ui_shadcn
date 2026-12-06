@@ -87,7 +87,7 @@ impl Accessory {
         slot: &'static str,
     ) -> gfx_ui::errors::Result<()> {
         let part = Part::new(ctx, self.root.as_ref(), kind, slot)?;
-        part.native_button();
+        part.set_source_element(crate::data::SourceElement::Button);
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         if kind == Kind::MenuAction {
             let (hovered, facts) = (self.hovered.clone(), part.facts());

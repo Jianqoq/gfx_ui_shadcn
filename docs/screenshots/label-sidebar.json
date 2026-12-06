@@ -1,6 +1,6 @@
 {
-  "browser_reference_sha256": "b55c6cb0bb983b47ddf9fe5163c114fbf43e18daf71dd89af826f53f85cb9b68",
-  "executable_sha256": "8166102047d17676aa205168cbba0ef85ba789ce962ad71344e4b04c8c034141",
+  "browser_reference_sha256": "c948a370057f0e7c82ade21bfe3116d01e9800ef67f1b0b115ff37bbc7e37431",
+  "executable_sha256": "c7e22b2f1f8cffcf159dd78d1f3f489825b06389a9f5edce06a5d9df1a0dd205",
   "renderer_revision": "046dee5dd5823f0abe43e8feb516e913f9908365",
   "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
   "profiles": [
@@ -44,6 +44,27 @@
           "open": true
         },
         {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "primary",
+          "id": "primary",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "primary-link",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "sub-link",
+          "open": true
+        },
+        {
           "clicks": 0,
           "disabled": false,
           "focus": "rail",
@@ -83,6 +104,21 @@
           "id": "fieldset",
           "native_name": "FieldSet action",
           "browser_name": "FieldSet action"
+        },
+        {
+          "id": "primary",
+          "native_name": "Project settings",
+          "browser_name": "Project settings"
+        },
+        {
+          "id": "primary-link",
+          "native_name": "Project page",
+          "browser_name": "Project page"
+        },
+        {
+          "id": "sub-link",
+          "native_name": "Child page",
+          "browser_name": "Child page"
         },
         {
           "id": "rail",
@@ -136,6 +172,27 @@
           "open": true
         },
         {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "primary",
+          "id": "primary",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "primary-link",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "sub-link",
+          "open": true
+        },
+        {
           "clicks": 0,
           "disabled": false,
           "focus": "rail",
@@ -175,6 +232,21 @@
           "id": "fieldset",
           "native_name": "FieldSet action",
           "browser_name": "FieldSet action"
+        },
+        {
+          "id": "primary",
+          "native_name": "Project settings",
+          "browser_name": "Project settings"
+        },
+        {
+          "id": "primary-link",
+          "native_name": "Project page",
+          "browser_name": "Project page"
+        },
+        {
+          "id": "sub-link",
+          "native_name": "Child page",
+          "browser_name": "Child page"
         },
         {
           "id": "rail",
@@ -228,6 +300,27 @@
           "open": true
         },
         {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "primary",
+          "id": "primary",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "primary-link",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "sub-link",
+          "open": true
+        },
+        {
           "clicks": 0,
           "disabled": false,
           "focus": "rail",
@@ -267,6 +360,21 @@
           "id": "fieldset",
           "native_name": "FieldSet action",
           "browser_name": "FieldSet action"
+        },
+        {
+          "id": "primary",
+          "native_name": "Project settings",
+          "browser_name": "Project settings"
+        },
+        {
+          "id": "primary-link",
+          "native_name": "Project page",
+          "browser_name": "Project page"
+        },
+        {
+          "id": "sub-link",
+          "native_name": "Child page",
+          "browser_name": "Child page"
         },
         {
           "id": "rail",
@@ -320,6 +428,27 @@
           "open": true
         },
         {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "primary",
+          "id": "primary",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "primary-link",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": null,
+          "id": "sub-link",
+          "open": true
+        },
+        {
           "clicks": 0,
           "disabled": false,
           "focus": "rail",
@@ -359,6 +488,21 @@
           "id": "fieldset",
           "native_name": "FieldSet action",
           "browser_name": "FieldSet action"
+        },
+        {
+          "id": "primary",
+          "native_name": "Project settings",
+          "browser_name": "Project settings"
+        },
+        {
+          "id": "primary-link",
+          "native_name": "Project page",
+          "browser_name": "Project page"
+        },
+        {
+          "id": "sub-link",
+          "native_name": "Child page",
+          "browser_name": "Child page"
         },
         {
           "id": "rail",

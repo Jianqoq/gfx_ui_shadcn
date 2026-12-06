@@ -3,7 +3,7 @@ import {Ellipsis, Plus} from "lucide-react";
 import {Label} from "./generated/components/label";
 import {
   Sidebar, SidebarProvider, SidebarRail, SidebarTrigger, SidebarGroupAction,
-  SidebarMenu, SidebarMenuAction, SidebarMenuItem, useSidebar,
+  SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarMenuSubButton, useSidebar,
 } from "./generated/components/sidebar";
 import {THEMES} from "../upstream/themes";
 import "./generated/reference.css";
@@ -45,6 +45,18 @@ function Controls() {
     <div className="relative h-8">{caption("fieldset", "FieldSet action",
       <fieldset disabled><SidebarGroupAction id="fieldset" onClick={activate("fieldset")}><Plus /></SidebarGroupAction></fieldset>
     )}</div>
+    <div className="flex gap-2 items-center">{caption("primary", "Project settings")}
+      <SidebarMenuButton id="primary" className="w-auto" tooltip="Settings help"
+        onClick={activate("primary")}>Settings</SidebarMenuButton>
+    </div>
+    <div className="flex gap-2 items-center">{caption("primary-link", "Page caption")}
+      <SidebarMenuButton id="primary-link" className="w-auto" render={<a href="#page" />}
+        onClick={activate("primary-link")}>Project page</SidebarMenuButton>
+    </div>
+    <div className="flex gap-2 items-center">{caption("sub-link", "Child caption")}
+      <SidebarMenuSubButton id="sub-link" href="#child"
+        onClick={activate("sub-link")}>Child page</SidebarMenuSubButton>
+    </div>
     <div className="flex gap-2 items-center">{caption("trigger", "Toggle projects")}
       <SidebarTrigger id="trigger" onClick={activate("trigger")} />
     </div>

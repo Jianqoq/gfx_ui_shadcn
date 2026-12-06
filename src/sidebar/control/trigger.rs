@@ -140,7 +140,7 @@ impl SidebarRail {
             Kind::Part,
             "sidebar-rail",
         )?;
-        part.native_button();
+        part.set_source_element(crate::data::SourceElement::Button);
         self.part = Some(part);
         self.root
             .content

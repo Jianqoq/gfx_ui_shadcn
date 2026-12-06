@@ -559,11 +559,28 @@ Button. The rail keeps its authored name and negative tab stop. Its
 so clicking a caption can focus and activate the rail across its native
 Portal.
 
-The [paired receipt](screenshots/label-sidebar.json) measures 28 real caption
-clicks and 28 platform names across Nova and Vega in both color modes. It
+A primary menu button remains labelable with a Tooltip attached. Its visible
+text supplies the fallback name, and an explicit accessible name takes priority.
+The old menu action root only had a platform role. In particular it could
+receive a click through the generic explicit-target fallback without reporting
+the Label relationship. The shared menu root now declares its source element
+and updates its native reference on every successful configuration. A primary
+menu item rendered as a link and a sub-menu link both retain their own names,
+and a caption never activates either link. Reconfiguring a retained primary
+menu item as a button restores the caption relationship on the same owner.
+
+The [paired receipt](screenshots/label-sidebar.json) measures 40 real caption
+clicks and 40 platform names across Nova and Vega in both color modes. It
 also verifies the existing disclosure transaction for the trigger and rail.
 The screenshots show the pointer and accessibility fixtures. Caption and
 icon positions differ between their respective layouts.
+
+A separate press/release check starts with the primary link focused. Chromium
+clears that focus on caption press. The native Label's pointer policy retains
+it until release. Releasing on the caption focuses the button on both
+platforms. Releasing outside the caption leaves Chromium unfocused and the
+native link focused. This timing case remains open.
+
 Reproduce with `node reference/capture-label-sidebar.mjs`, the Release
 `label_sidebar` example with `dx12` and `SHADCN_CAPTURE=1`, and
 `tools/capture_label_pressables_uia.ps1 -Scenario sidebar`.

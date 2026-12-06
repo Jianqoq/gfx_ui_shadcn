@@ -57,3 +57,9 @@ buttons. Group and menu actions inherit disabled FieldSet availability.
 The trigger uses its source caption as a content fallback. Use
 `SidebarRail::button_mut().id()` for an explicit target on the mounted rail.
 [Source and native behavior](label.md#sidebar-buttons)
+
+MenuButton and MenuSubButton accept an explicit `accessible_name` independently
+of their visible text. The primary button's native source kind follows its
+rendered button or link configuration. An enclosing or explicitly targeted
+standalone Label supplies the button's name and click behavior. Links use
+their own content or explicit name, regardless of a caption's target.

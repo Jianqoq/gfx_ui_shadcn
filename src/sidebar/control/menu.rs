@@ -6,8 +6,10 @@ use crate::{
     bindings::Bindings,
     button::ButtonEvents,
     checkable::ChangeDecision,
+    data::SourceElement,
     dialog::{DialogAction, DialogActionState},
     interaction::Control,
+    label::LabelLink,
     motion,
     theme::{FONT_FAMILY, Theme},
     tooltip::{
@@ -102,6 +104,8 @@ impl<'a> SidebarTooltip<'a> {
 #[derive(Clone, Copy, Default)]
 pub struct SidebarMenuButtonProps<'a> {
     pub label: &'a str,
+    /// Explicit accessible name, independent of the visible label.
+    pub accessible_name: Option<&'a str>,
     pub icon: Option<&'a str>,
     /// Uses native link semantics and Enter activation when present. The host owns routing.
     pub href: Option<&'a str>,
@@ -119,6 +123,8 @@ pub struct SidebarMenuButtonProps<'a> {
 #[derive(Clone, Copy, Default)]
 pub struct SidebarMenuSubButtonProps<'a> {
     pub label: &'a str,
+    /// Explicit accessible name, independent of the visible label.
+    pub accessible_name: Option<&'a str>,
     pub icon: Option<&'a str>,
     pub href: Option<&'a str>,
     pub disabled: Option<&'a StateCell<bool>>,
@@ -296,6 +302,7 @@ impl<W: SidebarMenuLabel> SidebarMenuSubButton<W> {
             MenuProps {
                 menu: SidebarMenuButtonProps {
                     label: props.label,
+                    accessible_name: props.accessible_name,
                     icon: props.icon,
                     href: props.href,
                     disabled: props.disabled,
@@ -462,16 +469,31 @@ impl<W: SidebarMenuLabel> DialogAction for MenuView<W> {
                 ActivationKeys::EnterAndSpace
             },
         );
+        // This retained root can change between a source button and an anchor.
+        part.set_source_element(if link {
+            SourceElement::Link
+        } else {
+            SourceElement::Button
+        });
+        let authored_name = p.accessible_name.filter(|name| !name.trim().is_empty());
+        LabelLink::use_native_reference(ctx, self.root.as_mut(), !link, authored_name.is_some())?;
         self.root
             .semantic_role(if link {
                 SemanticRole::Link
             } else {
                 SemanticRole::Button
             })
-            .accessible_name(p.label.to_owned())
             .semantic_url(p.href.unwrap_or_default().to_owned())
             .semantic_disabled(&disabled);
         let semantic = self.root.semantics_handle();
+        semantic.set_name_from_descendant_text(p.label.is_empty());
+        if let Some(name) = authored_name {
+            semantic.set_name(name);
+        } else if p.label.is_empty() {
+            semantic.clear_name();
+        } else {
+            semantic.set_name_from_content(p.label);
+        }
         if props.has_popup {
             semantic.set_has_popup(SemanticPopup::Dialog);
         } else {

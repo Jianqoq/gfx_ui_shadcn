@@ -10,12 +10,14 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::component,
         prelude::*,
+        semantics::SemanticRole,
         testing::with_build_context,
         var::StateCell,
     },
     label::{Label, LabelProps},
     sidebar::{
-        SidebarActionProps, SidebarGroupAction, SidebarMenuAction, SidebarProvider,
+        SidebarActionProps, SidebarGroupAction, SidebarMenuAction, SidebarMenuButton,
+        SidebarMenuButtonProps, SidebarMenuSubButton, SidebarMenuSubButtonProps, SidebarProvider,
         SidebarProviderEvents, SidebarProviderProps, SidebarTrigger,
     },
     theme::{FONT_INTER, Theme},
@@ -164,5 +166,112 @@ fn sidebar_labels_bind_buttons_and_restore_the_caption_when_an_authored_name_is_
             named.labelled_by,
             [changed.unique_node_by_automation_id("archive").unwrap().id]
         );
+    });
+}
+
+#[component(hierarchy:root {caption primary sub_caption sub})]
+struct MenuScene {
+    #[child]
+    root: Rect,
+    #[child]
+    caption: Label,
+    #[child]
+    primary: SidebarMenuButton,
+    #[child]
+    sub_caption: Label,
+    #[child]
+    sub: SidebarMenuSubButton,
+}
+
+#[test]
+fn sidebar_menu_label_follows_the_retained_button_but_excludes_link_roots() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut scene = MenuScene::build(ctx).unwrap();
+        scene
+            .root
+            .width(px(400.))
+            .height(px(240.))
+            .flex_direction(flex_column());
+        scene.primary.automation_id("primary");
+        scene.sub.automation_id("sub");
+        scene.caption.automation_id("menu-caption");
+        let primary = scene.primary.id();
+        let sub = scene.sub.id();
+        for (label, target) in [(&mut scene.caption, primary), (&mut scene.sub_caption, sub)] {
+            label
+                .configure(
+                    ctx,
+                    &theme,
+                    LabelProps {
+                        text: "External caption",
+                        target: Some(target),
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+        }
+        scene
+            .sub
+            .configure(
+                ctx,
+                &theme,
+                SidebarMenuSubButtonProps {
+                    label: "Child page",
+                    href: Some("#child"),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+
+        let mut primary_identity = None;
+        for (href, name) in [
+            (None, None),
+            (None, Some("Open settings")),
+            (Some("#settings"), None),
+            (None, None),
+        ] {
+            scene
+                .primary
+                .configure(
+                    ctx,
+                    &theme,
+                    SidebarMenuButtonProps {
+                        label: "Settings",
+                        accessible_name: name,
+                        href,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+            let snapshot = frames::idle(scene.as_mut(), ctx, (400., 240.)).unwrap();
+            let caption = snapshot
+                .unique_node_by_automation_id("menu-caption")
+                .unwrap();
+            let button = snapshot.unique_node_by_automation_id("primary").unwrap();
+            assert_eq!(button.id, *primary_identity.get_or_insert(button.id));
+            assert_eq!(button.name.as_deref(), name.or(Some("Settings")));
+            if href.is_some() {
+                assert_eq!(button.role, SemanticRole::Link);
+                assert!(button.labelled_by.is_empty());
+            } else {
+                assert_eq!(button.role, SemanticRole::Button);
+                assert_eq!(
+                    button.labelled_by,
+                    if name.is_some() {
+                        vec![]
+                    } else {
+                        vec![caption.id]
+                    }
+                );
+            }
+            let sub_button = snapshot.unique_node_by_automation_id("sub").unwrap();
+            assert_eq!(sub_button.name.as_deref(), Some("Child page"));
+            assert_eq!(sub_button.role, SemanticRole::Link);
+            assert!(sub_button.labelled_by.is_empty());
+        }
     });
 }

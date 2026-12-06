@@ -31,7 +31,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path:path.join(artifacts, "browser-label-sidebar-" + style + "-" + mode + ".png")});
     const phases = [], names = [];
-    for (const id of ["group","menu","authored","disabled","fieldset","rail","trigger"]) {
+    for (const id of ["group","menu","authored","disabled","fieldset","primary","primary-link","sub-link","rail","trigger"]) {
       const {root: document} = await cdp.send("DOM.getDocument");
       const {nodeId} = await cdp.send("DOM.querySelector", {nodeId:document.nodeId, selector:"#" + id});
       const {nodes} = await cdp.send("Accessibility.getPartialAXTree", {nodeId,fetchRelatives:false});
@@ -39,7 +39,8 @@ try {
       assert.ok(owner, id);
       names.push({id,name:owner.name?.value ?? ""});
       const caption = page.locator('[data-caption="' + id + '"]');
-      assert.equal(await caption.evaluate(node => node.closest("label").control?.id), id);
+      const link = id === "primary-link" || id === "sub-link";
+      assert.equal(await caption.evaluate(node => node.closest("label").control?.id), link ? undefined : id);
       const area = await caption.boundingBox();
       assert.ok(area, id);
       await page.mouse.click(area.x + area.width / 2, area.y + area.height / 2);
@@ -50,8 +51,8 @@ try {
         clicks:window.sidebarLabelCount[id] ?? 0,
         disabled:document.getElementById(id).matches(":disabled"),
       }), id);
-      assert.equal(result.focus, result.disabled ? null : id, id);
-      assert.equal(result.clicks, result.disabled || id === "rail" ? 0 : 1, id);
+      assert.equal(result.focus, result.disabled || link ? null : id, id);
+      assert.equal(result.clicks, result.disabled || link || id === "rail" ? 0 : 1, id);
       assert.equal(result.open, id !== "rail", id);
       phases.push(result);
     }
@@ -65,7 +66,7 @@ try {
   const {commit} = JSON.parse(await fs.readFile(path.join(repo,"upstream/manifest.json"),"utf8"));
   await fs.writeFile(path.join(repo,"tests/fixtures/label-sidebar-browser.json"),
     JSON.stringify({commit,browser:browser.version(),sources,reports},null,2) + "\n");
-  console.log("28 Sidebar caption activations and 28 computed names captured from Chromium.");
+  console.log("40 Sidebar caption clicks and 40 computed names captured from Chromium.");
 } finally {
   await browser?.close();
   await server.close();

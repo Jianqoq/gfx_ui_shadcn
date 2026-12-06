@@ -12,6 +12,7 @@ use gfx_ui_shadcn::{
         ids::ElementId,
         input::MouseButton,
         layout::StyleExt,
+        lib::taffy::Dimension,
         macros::{app, component},
         motion::MotionPolicy,
         prelude::*,
@@ -21,8 +22,9 @@ use gfx_ui_shadcn::{
     label::{Label, LabelProps},
     sidebar::{
         Sidebar, SidebarActionProps, SidebarCollapsible, SidebarGroupAction, SidebarMenuAction,
-        SidebarMenuItem, SidebarPanelContext, SidebarProps, SidebarProvider, SidebarProviderEvents,
-        SidebarProviderProps, SidebarRail, SidebarTrigger,
+        SidebarMenuButton, SidebarMenuButtonProps, SidebarMenuItem, SidebarMenuSubButton,
+        SidebarMenuSubButtonProps, SidebarPanelContext, SidebarProps, SidebarProvider,
+        SidebarProviderEvents, SidebarProviderProps, SidebarRail, SidebarTooltip, SidebarTrigger,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -149,7 +151,7 @@ impl Panel {
     }
 }
 
-#[component(hierarchy:root {panel controls {group menu_row {menu_label {menu}} authored disabled field_row {field_label {fieldset}} trigger_row {trigger_label trigger}}})]
+#[component(hierarchy:root {panel controls {group menu_row {menu_label {menu}} authored disabled field_row {field_label {fieldset}} primary_row {primary_label primary} link_row {link_label link} sub_row {sub_label sub} trigger_row {trigger_label trigger}}})]
 struct Body {
     #[child]
     root: Rect,
@@ -175,6 +177,24 @@ struct Body {
     field_label: Label,
     #[child]
     fieldset: FieldSet,
+    #[child]
+    primary_row: Rect,
+    #[child]
+    primary_label: Label,
+    #[child]
+    primary: SidebarMenuButton,
+    #[child]
+    link_row: Rect,
+    #[child]
+    link_label: Label,
+    #[child]
+    link: SidebarMenuButton,
+    #[child]
+    sub_row: Rect,
+    #[child]
+    sub_label: Label,
+    #[child]
+    sub: SidebarMenuSubButton,
     #[child]
     trigger_row: Rect,
     #[child]
@@ -312,10 +332,78 @@ impl WidgetInit for Scene {
             "FieldSet action",
             None,
         )?;
-        view.trigger_row
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .gap(px(8.));
+        for row in [
+            &mut view.primary_row,
+            &mut view.link_row,
+            &mut view.sub_row,
+            &mut view.trigger_row,
+        ] {
+            row.flex_direction(flex_row())
+                .align_items(align_center())
+                .gap(px(8.));
+        }
+        view.primary.configure(
+            ctx,
+            &theme,
+            SidebarMenuButtonProps {
+                label: "Settings",
+                tooltip: Some(SidebarTooltip::new("Settings help")),
+                provider: Some(&sidebar),
+                ..Default::default()
+            },
+            count("primary", &counts),
+        )?;
+        view.link.configure(
+            ctx,
+            &theme,
+            SidebarMenuButtonProps {
+                label: "Project page",
+                href: Some("#page"),
+                ..Default::default()
+            },
+            count("primary-link", &counts),
+        )?;
+        view.sub.configure(
+            ctx,
+            &theme,
+            SidebarMenuSubButtonProps {
+                label: "Child page",
+                href: Some("#child"),
+                ..Default::default()
+            },
+            count("sub-link", &counts),
+        )?;
+        view.primary
+            .width(Dimension::fit_content())
+            .automation_id("primary");
+        view.link
+            .width(Dimension::fit_content())
+            .automation_id("primary-link");
+        view.sub
+            .width(Dimension::fit_content())
+            .automation_id("sub-link");
+        for (label, id, title, target) in [
+            (
+                &mut view.primary_label,
+                "primary",
+                "Project settings",
+                view.primary.id(),
+            ),
+            (
+                &mut view.link_label,
+                "primary-link",
+                "Page caption",
+                view.link.id(),
+            ),
+            (
+                &mut view.sub_label,
+                "sub-link",
+                "Child caption",
+                view.sub.id(),
+            ),
+        ] {
+            caption(ctx, &theme, label.as_mut(), id, title, Some(target))?;
+        }
         view.trigger
             .configure(ctx, &theme, &sidebar, count("trigger", &counts))?;
         view.trigger.automation_id("trigger");
