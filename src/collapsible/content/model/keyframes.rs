@@ -1,5 +1,5 @@
 //! Authored tracks run on the real Panel's Motion owner and govern its mounted lifetime.
-use super::{CollapsibleContentContext, Panel, Phase, Reading};
+use super::{CollapsibleContentContext, CollapsibleContentDimensions, Panel, Phase, Reading};
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::BuildContext,
@@ -11,7 +11,7 @@ use gfx_ui::{
     var::StateCell,
 };
 use std::{
-    cell::{Cell, RefCell},
+    cell::{Cell, OnceCell, RefCell},
     rc::Rc,
 };
 
@@ -23,8 +23,8 @@ pub struct CollapsiblePanelKeyframes<'a> {
 }
 
 struct Recipe {
-    enter: Box<[BindingId]>,
-    exit: Box<[BindingId]>,
+    enter: Rc<[BindingId]>,
+    exit: Rc<[BindingId]>,
     policy: StateCell<MotionPolicy>,
     restore: Rc<dyn Fn(bool)>,
 }
@@ -36,7 +36,7 @@ enum Direction {
 }
 
 impl Recipe {
-    fn tracks(&self, direction: Direction) -> &[BindingId] {
+    fn tracks(&self, direction: Direction) -> &Rc<[BindingId]> {
         match direction {
             Direction::Enter => &self.enter,
             Direction::Exit => &self.exit,
@@ -51,6 +51,7 @@ struct Cycle {
     playing: Option<Direction>,
     stop: bool,
     restore: bool,
+    dimensions: Option<CollapsibleContentDimensions>,
 }
 
 #[derive(Default)]
@@ -59,45 +60,87 @@ pub(super) struct Keyframes {
     cycle: Cell<Cycle>,
     policy_watch: Bindings,
     skip_next_open: Cell<bool>,
+    dimensions_source: OnceCell<StateCell<Option<CollapsibleContentDimensions>>>,
 }
 
 impl Keyframes {
     pub(super) fn observe(&self, state: Reading, has_body: bool) {
-        let recipe = self.recipe.borrow();
-        let Some(recipe) = recipe.as_ref() else {
+        let Some((animated, enter, exit)) = self.recipe.borrow().as_ref().map(|recipe| {
+            (
+                recipe.policy.get_val().duration().is_some(),
+                !recipe.enter.is_empty(),
+                !recipe.exit.is_empty(),
+            )
+        }) else {
             return;
         };
         let mut cycle = self.cycle.get();
         let current = state.active.then_some(state.open);
         let previous = std::mem::replace(&mut cycle.open, current);
-        let animated = recipe.policy.get_val().duration().is_some();
         if previous != current {
             let skip_open = state.open && self.skip_next_open.replace(false);
             cycle.waiting = match (previous, current) {
-                (Some(false), Some(true)) if animated && !skip_open && !recipe.enter.is_empty() => {
+                (Some(false), Some(true)) if animated && !skip_open && enter => {
                     Some(Direction::Enter)
                 }
-                (Some(true), Some(false)) if animated && has_body && !recipe.exit.is_empty() => {
-                    Some(Direction::Exit)
-                }
+                (Some(true), Some(false)) if animated && has_body && exit => Some(Direction::Exit),
                 _ => None,
             };
             cycle.stop = cycle.playing.is_some();
             cycle.restore = cycle.waiting.is_none() && current.is_some();
+            cycle.dimensions = None;
         } else if !animated && (cycle.waiting.take().is_some() || cycle.playing.is_some()) {
             cycle.stop = cycle.playing.is_some();
             cycle.restore = current.is_some();
+            cycle.dimensions = None;
         }
         self.cycle.set(cycle);
     }
 
-    pub(super) fn prepare(&self, ctx: &mut BuildContext, panel: &Panel, state: Reading) {
+    pub(super) fn awaiting_measurement(&self) -> bool {
+        let cycle = self.cycle.get();
+        cycle.waiting.is_some() && cycle.dimensions.is_none()
+    }
+
+    pub(super) fn needs_measurement(&self, state: Reading) -> bool {
+        let cycle = self.cycle.get();
+        cycle.dimensions.is_none()
+            && match cycle.waiting {
+                Some(Direction::Enter) => state.open,
+                Some(Direction::Exit) => !state.open && state.phase == Phase::Ending,
+                None => false,
+            }
+    }
+
+    pub(super) fn measure(&self, dimensions: CollapsibleContentDimensions) {
+        let mut cycle = self.cycle.get();
+        cycle.dimensions = Some(dimensions);
+        self.cycle.set(cycle);
+        self.publish_dimensions();
+    }
+
+    pub(super) fn dimensions(&self) -> Option<CollapsibleContentDimensions> {
+        self.cycle.get().dimensions
+    }
+
+    fn publish_dimensions(&self) {
+        if let Some(source) = self.dimensions_source.get() {
+            source.set_if_changed(self.dimensions());
+        }
+    }
+
+    pub(super) fn prepare(
+        &self,
+        ctx: &mut BuildContext,
+        panel: &Panel,
+        state: Reading,
+    ) -> anyhow::Result<()> {
         let has_body = panel.0.body.get().is_some();
         self.observe(state, has_body);
-        let restore = {
+        let (restore, started) = {
             let recipe = self.recipe.borrow();
             let Some(recipe) = recipe.as_ref() else {
-                return;
+                return Ok(());
             };
             let mut cycle = self.cycle.get();
             if cycle.stop {
@@ -110,40 +153,73 @@ impl Keyframes {
                 cycle.stop = false;
             }
             if let Some(direction) = cycle.playing
-                && !recipe.tracks(direction).iter().any(|id| {
-                    ctx.motion_manager.get(*id).is_some_and(|track| {
-                        track.node_id == panel.0.owner
-                            && matches!(track.state(), BindingState::Running | BindingState::Paused)
-                    })
-                })
+                && !tracks_active(ctx, panel.0.owner, recipe.tracks(direction))
             {
                 cycle.playing = None;
                 cycle.restore = true;
+                cycle.dimensions = None;
             }
+            let mut started = None;
             if let Some(direction) = cycle.waiting
                 && has_body
-                && (direction == Direction::Enter || state.phase == Phase::Ending)
+                && let Some(dimensions) = cycle.dimensions
             {
                 cycle.waiting = None;
                 let displayable = direction == Direction::Enter
-                    || ctx
-                        .tree
-                        .size(panel.0.owner)
-                        .is_ok_and(|(w, h)| w > 0.0 || h > 0.0);
+                    || dimensions.width > 0.0
+                    || dimensions.height > 0.0;
                 if displayable && start(ctx, panel.0.owner, recipe.tracks(direction)) {
                     cycle.playing = Some(direction);
+                    started = Some((direction, recipe.tracks(direction).clone()));
                 } else {
                     cycle.restore = true;
+                    cycle.dimensions = None;
                 }
             }
             let apply = cycle.restore.then(|| recipe.restore.clone());
             cycle.restore = false;
             self.cycle.set(cycle);
-            apply
+            (apply, started)
         };
         if let Some(apply) = restore {
             apply(state.open);
         }
+        self.publish_dimensions();
+        if let Some((direction, ids)) = started {
+            // Only the new tracks are sampled. The renderer does not advance the clock on
+            // layout retries, so deferring this first update would expose the expanded probe.
+            for id in ids.iter().copied() {
+                if !self.active(direction) {
+                    break;
+                }
+                if let Some(mut track) = ctx.motion_manager.get_mut(id)
+                    && track.node_id == panel.0.owner
+                {
+                    track.update()?;
+                }
+            }
+            let mut cycle = self.cycle.get();
+            if cycle.playing == Some(direction)
+                && !cycle.stop
+                && !tracks_active(ctx, panel.0.owner, &ids)
+            {
+                // A zero-duration binding can finish in its first update, leaving no future
+                // animation frame to release the measurement and the mounted exit.
+                cycle.playing = None;
+                cycle.dimensions = None;
+                self.cycle.set(cycle);
+                let restore = self
+                    .recipe
+                    .borrow()
+                    .as_ref()
+                    .map(|recipe| recipe.restore.clone());
+                if let Some(apply) = restore {
+                    apply(state.open);
+                }
+                self.publish_dimensions();
+            }
+        }
+        Ok(())
     }
 
     fn active(&self, direction: Direction) -> bool {
@@ -178,6 +254,7 @@ impl Keyframes {
         self.policy_watch.clear();
         self.cycle.set(Cycle::default());
         drop(self.recipe.take());
+        self.publish_dimensions();
     }
 }
 
@@ -185,6 +262,15 @@ fn cancel(ctx: &mut BuildContext, ids: &[BindingId]) {
     for &id in ids {
         ctx.motion_manager.cancel_animation(id);
     }
+}
+
+fn tracks_active(ctx: &BuildContext, owner: ElementId, ids: &[BindingId]) -> bool {
+    ids.iter().any(|id| {
+        ctx.motion_manager.get(*id).is_some_and(|track| {
+            track.node_id == owner
+                && matches!(track.state(), BindingState::Running | BindingState::Paused)
+        })
+    })
 }
 
 fn start(ctx: &mut BuildContext, owner: ElementId, ids: &[BindingId]) -> bool {
@@ -203,6 +289,21 @@ fn start(ctx: &mut BuildContext, owner: ElementId, ids: &[BindingId]) -> bool {
 }
 
 impl CollapsibleContentContext {
+    /// The measured scroll box supplied to authored keyframes.
+    ///
+    /// A new snapshot is published before each playback. Both dimensions remain fixed during
+    /// that playback. `None` represents the settled or unmeasured `auto` value.
+    pub fn keyframe_dimensions_source(
+        &self,
+    ) -> anyhow::Result<StateCell<Option<CollapsibleContentDimensions>>> {
+        let panel = self.panel()?;
+        let authored = &panel.0.keyframes;
+        Ok(authored
+            .dimensions_source
+            .get_or_init(|| StateCell::new(authored.dimensions()))
+            .clone())
+    }
+
     /// Play caller-built Motion bindings on the Panel. The last live exit track holds the body.
     ///
     /// Bindings belong to this window and the actual Panel element. Keep playback under this
@@ -262,6 +363,7 @@ impl CollapsibleContentContext {
         if let Some(recipe) = old {
             (recipe.restore)(panel.reading().open);
         }
+        authored.publish_dimensions();
         Ok(())
     }
 }

@@ -305,7 +305,7 @@ impl Panel {
     pub fn prepare(&self, ctx: &mut BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
         let state = self.reading();
-        self.0.keyframes.prepare(ctx, self, state);
+        self.0.keyframes.prepare(ctx, self, state)?;
         // A settled style callback can synchronously publish a new logical value.
         let state = self.reading();
         if state.active {
@@ -379,14 +379,26 @@ impl CollapsibleContentContext {
         let Ok(panel) = self.panel() else {
             return Ok(false);
         };
-        let width = panel.0.width.get();
-        let height = panel.0.height.get().filter(|_| body_visible);
-        if width.is_none() && height.is_none() {
+        // Skipped factories and replaced bodies cannot publish the next target's geometry.
+        if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) {
             return Ok(false);
         }
-        // Skipped factories and replaced bodies cannot publish the next target's geometry.
+        let width = panel.0.width.get();
+        let height = panel.0.height.get().filter(|_| body_visible);
+        if width.is_none() && height.is_none() && !panel.0.keyframes.awaiting_measurement() {
+            return Ok(false);
+        }
         let state = panel.reading();
-        if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) || !state.open {
+        let body = body_visible.then_some(id);
+        if panel.0.keyframes.needs_measurement(state) {
+            panel
+                .0
+                .keyframes
+                .measure(Measurement::read_scroll(tree, panel.0.owner, body)?);
+            // The next stabilization pass starts playback with the committed snapshot.
+            return Ok(true);
+        }
+        if !state.open || (width.is_none() && height.is_none()) {
             return Ok(false);
         }
         // Mid-animation width can re-wrap descendants. Only the unpresented expanded
@@ -395,7 +407,7 @@ impl CollapsibleContentContext {
         {
             return Ok(false);
         }
-        let size = Measurement::read(tree, panel.0.owner, body_visible.then_some(id))?;
+        let size = Measurement::read(tree, panel.0.owner, body)?;
         let mut changed = false;
         for transition in [width, height].into_iter().flatten() {
             changed |= transition.measured(size);
@@ -407,12 +419,13 @@ impl CollapsibleContentContext {
         Ok(changed)
     }
 
-    /// Returns the measured panel scroll dimensions while a size transition is active.
+    /// Returns the measured panel scroll dimensions during keyframes or a size transition.
     pub fn transition_dimensions(&self) -> Option<CollapsibleContentDimensions> {
-        self.panel()
-            .ok()?
+        let panel = self.panel().ok()?;
+        panel
             .transitions()
             .find_map(SizeTransition::dimensions)
+            .or_else(|| panel.0.keyframes.dimensions())
     }
 
     pub fn status(&self) -> CollapsibleContentStatus {

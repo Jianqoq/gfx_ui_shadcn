@@ -20,6 +20,7 @@ function AuthoredBody() {
 const state = { mounts: 0 }
 Object.assign(window, { disclosurePartState: state })
 const keyframes = scenario === "parts-keyframes"
+const dimensions = scenario === "parts-dimensions"
 const animationRules = `
   @keyframes disclosure-enter {
     0% { opacity: .2 } 50% { opacity: .6 } 100% { opacity: 1 }
@@ -34,22 +35,31 @@ const animationRules = `
   .authored-keyframes[data-closed] {
     animation: disclosure-fade 2s linear both, disclosure-slide 4s linear both;
   }
+  @keyframes dimensions-enter {
+    from { height: 0 } to { height: calc(var(--collapsible-panel-height) + 4px) }
+  }
+  @keyframes dimensions-exit {
+    from { height: calc(var(--collapsible-panel-height) + 4px) } to { height: 0 }
+  }
+  .measured-keyframes[data-open] { animation: dimensions-enter 4s linear }
+  .measured-keyframes[data-closed] { animation: dimensions-exit 4s linear }
 `
 const authoredParts = (
   <div style={{ padding: 20 }}>
-    {keyframes && <style>{animationRules}</style>}
-    <Collapsible defaultOpen render={
+    {(keyframes || dimensions) && <style>{animationRules}</style>}
+    <Collapsible defaultOpen={!dimensions} render={
       <section data-testid="root" data-slot="authored-root" aria-label="Disclosure"
         style={{ display: "flex", gap: 12, alignItems: "flex-start" }} />
     }>
       <CollapsibleTrigger data-testid="toggle" aria-label="Toggle details"
         style={{ width: 108, height: 36, background: "#dce6f4" }} />
       <CollapsibleContent id="custom-panel"
-        keepMounted={scenario === "parts-retained" ? true : undefined}
+        keepMounted={scenario === "parts-retained" || dimensions ? true : undefined}
         hiddenUntilFound={scenario === "parts-found"} render={
           <article data-testid="panel" data-slot="authored-panel" role="region"
-            className={keyframes ? "authored-keyframes" : undefined}
-            aria-label="Panel" style={{ width: 176, padding: 8, background: "#dce6f4" }} />
+            className={keyframes ? "authored-keyframes" : dimensions ? "measured-keyframes" : undefined}
+            aria-label="Panel" style={{ width: 176, padding: 8, background: "#dce6f4",
+              ...(dimensions ? { border: "2px solid #52627a", overflow: "hidden" } : {}) }} />
         }>
         <AuthoredBody />
       </CollapsibleContent>

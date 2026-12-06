@@ -112,7 +112,7 @@ regression compares the same authored boxes with the unmodified official browser
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
 Full parity still needs physical unmount of arbitrary authored Panel roots, standard attribute and
-accessible naming edge cases, measured dimension variables for authored keyframes,
+accessible naming edge cases,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
@@ -283,3 +283,27 @@ completion of one track, reversal, unmount and fresh entry.
 All eight states match. The 360 × 220 capture halfway through exit matches at every RGBA pixel.
 [Native DX12](screenshots/native-collapsible-keyframes.png) ·
 [Official Chromium](screenshots/browser-collapsible-keyframes.png)
+
+## Scroll dimensions for authored keyframes
+
+`CollapsibleContentContext::keyframe_dimensions_source()` exposes the resolved scroll width and
+height as a reactive measurement output for native Motion keyframes. The value is `None` when the
+variables resolve to `auto`. With authored keyframes alone, `transition_dimensions()` also reports
+the same snapshot. The scroll box includes padding and reachable content overflow and excludes the
+Panel border. Values retain native logical-pixel precision.
+
+Entry and exit take separate snapshots of the committed layout before the first Motion sample.
+An entry probe cannot paint its expanded size before the starting keyframe. The snapshot remains
+fixed throughout a playback even if the content changes or wraps. Exit reads the layout again,
+including any resize that took place during entry or while open. Completion, cancellation and
+teardown release the published measurement. Callers animating the border box can add their
+authored border widths to the measurement, as demonstrated in the reference fixture.
+
+Run `node reference/capture-collapsible-keyframe-dimensions.mjs` and the `collapsible_render`
+DX12 example with `SHADCN_CASE=parts-dimensions` for the padded, bordered Panel and live resizing
+cases.
+
+All six measured and displayed states match. The exit screenshot differs at four border-corner
+pixels because the native and browser renderers apply different edge coverage there.
+[Native DX12](screenshots/native-collapsible-keyframe-dimensions.png) ·
+[Official Chromium](screenshots/browser-collapsible-keyframe-dimensions.png)

@@ -12,6 +12,7 @@ use gfx_ui_shadcn::{
         elements::{DynSlot, Rect},
         input::MouseButton,
         layout::StyleExt,
+        lib::taffy::Dimension,
         macros::component,
         prelude::*,
         semantics::{AutomationValue, SemanticRole, SemanticValue},
@@ -65,7 +66,7 @@ impl Disclosure {
         let attributes = State::new(Attributes::default().with("slot", "authored-root"));
         self.root.configure(
             ctx,
-            &CollapsibleState::new(true),
+            &CollapsibleState::new(scenario != "parts-dimensions"),
             Default::default(),
             Some(&attributes),
         )?;
@@ -102,12 +103,15 @@ impl Disclosure {
             .surface_mut()
             .color(Color::rgb(220, 230, 244));
         let attributes = State::new(Attributes::default().with("slot", "authored-panel"));
+        let body_height =
+            (scenario == "parts-dimensions").then(|| StateCell::new(Dimension::length(32.0)));
+        let resized = body_height.clone();
         self.panel.configure::<Rect, _>(
             ctx,
             &root,
             CollapsibleContentRenderProps {
                 panel: CollapsibleContentProps {
-                    keep_mounted: scenario == "parts-retained",
+                    keep_mounted: scenario == "parts-retained" || body_height.is_some(),
                     hidden_until_found: scenario == "parts-found",
                     ..Default::default()
                 },
@@ -116,6 +120,9 @@ impl Disclosure {
             move |body, _| {
                 mounts.set(mounts.get_val() + 1);
                 body.height(px(32.0)).color(Color::rgb(182, 208, 237));
+                if let Some(height) = &resized {
+                    body.height(height).flex_shrink(0.0);
+                }
                 Ok(())
             },
         )?;
@@ -123,6 +130,17 @@ impl Disclosure {
             let panel = self.panel.context();
             let owner = self.id();
             super::keyframes::configure(ctx, owner, &mut self.panel.content_mut().slot, &panel)?;
+        }
+        if let Some(body_height) = body_height {
+            let panel = self.panel.context();
+            let owner = self.id();
+            super::dimensions::configure(
+                ctx,
+                owner,
+                &mut self.panel.content_mut().slot,
+                &panel,
+                body_height,
+            )?;
         }
         let reveal = self.panel.context();
         ctx.register_command(

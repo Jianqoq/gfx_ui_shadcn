@@ -1523,7 +1523,12 @@
         "replacing_body_during_authored_exit_does_not_mount_closed_replacement",
         "reveal_before_keyframe_configuration_does_not_skip_a_later_normal_open",
         "examples/collapsible_render/keyframes.rs",
-        "reference/capture-collapsible-keyframes.mjs"
+        "reference/capture-collapsible-keyframes.mjs",
+        "authored_dimension_keyframes_take_a_fresh_scroll_snapshot_per_direction",
+        "authored_dimension_snapshot_includes_scroll_overflow_and_the_client_viewport",
+        "zero_duration_exit_releases_its_measurement_before_the_frame_is_presented",
+        "examples/collapsible_render/dimensions.rs",
+        "reference/capture-collapsible-keyframe-dimensions.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1538,7 +1543,9 @@
         "docs/screenshots/native-collapsible-parts.png",
         "docs/screenshots/browser-collapsible-parts.png",
         "docs/screenshots/native-collapsible-keyframes.png",
-        "docs/screenshots/browser-collapsible-keyframes.png"
+        "docs/screenshots/browser-collapsible-keyframes.png",
+        "docs/screenshots/native-collapsible-keyframe-dimensions.png",
+        "docs/screenshots/browser-collapsible-keyframe-dimensions.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
