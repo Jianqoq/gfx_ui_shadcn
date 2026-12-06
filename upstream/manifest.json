@@ -1995,6 +1995,8 @@
       ],
       "native_module": "src/field.rs",
       "semantic_tests": [
+        "examples/field_error_rows.rs",
+        "field_error_rows_keep_deduplicated_slot_identity_until_the_slot_disappears",
         "examples/field_child_width.rs",
         "field_width_projection_preserves_inline_children_and_restores_reparented_defaults",
         "examples/field_label_focus.rs",
@@ -2024,6 +2026,7 @@
         "examples/checkbox_async_validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/field-error-rows/summary.json",
         "docs/screenshots/field-child-width/summary.json",
         "docs/screenshots/field-label-focus/summary.json",
         "docs/screenshots/checkbox-field-labels/summary.json",

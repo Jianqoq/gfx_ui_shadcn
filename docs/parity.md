@@ -294,6 +294,19 @@ replacement, hidden feedback, retained custom nodes and list identity through th
 browser comparison exposed a four-pixel list-marker gutter mismatch; a layout regression verifies
 the corrected outside marker position.
 
+The [FieldError row comparison](screenshots/field-error-rows/summary.json) matches 52 states
+and 68 presented rows across Nova and Vega in light and dark mode. Chromium DOM identity
+and native accessibility identity agree when messages are deduplicated, replaced, reordered
+or filtered. A missing or empty message keeps its position in the deduplicated sequence
+even though it produces no row. Changing to scalar, custom or hidden feedback retires the
+generated list. A focused native regression also covers replacing the source bindings while
+retaining the same rows and switching to authored feedback.
+
+```powershell
+cargo build --release --locked --features dx12 --example field_error_rows
+node reference/capture-field-error-rows.mjs artifacts/field-error-retained-rows/final target/release/examples/field_error_rows.exe
+```
+
 Native Input/Textarea now publish live read-only/multiline semantics. Field feedback uses the
 renderer relationships for labels, descriptions and errors; hidden feedback drops its relationship
 without implicitly changing validation. Disabled ancestors now suppress all descendant semantic
@@ -315,8 +328,8 @@ and the pinned FieldSeparator selector quirk described in architecture.md. No up
 changed to make the reference match the native implementation.
 
 Field remains `in_progress`: inherited typography/color and overflow for arbitrary custom children,
-full static text selection, richer link/RTL/selector composition, every input/group subtype and
-FieldError index-key retention through structural/message changes still need work or verification.
+full static text selection, richer link/RTL/selector composition and every input/group subtype
+still need work or verification.
 Native/browser font rasterization differences remain under review. Having every exported part
 implemented does not establish full component parity.
 
@@ -456,7 +469,7 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
-| field | in_progress | src/field.rs | 27 | 82 |
+| field | in_progress | src/field.rs | 29 | 83 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |

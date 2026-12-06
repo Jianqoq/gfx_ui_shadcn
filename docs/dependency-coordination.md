@@ -1219,3 +1219,19 @@ themes. The pinned browser reference checks and evidence-tool tests passed.
 
 The App-accepted minimize and restore pairing is recorded independently.
 App integration follows the paired revision and acceptance process above.
+
+## FieldError retained row candidate
+
+The component continues to use renderer bb29af36ed51a4b1054f81fc0a68c747f2e7ea04.
+FieldError retains native list rows by their index in the deduplicated
+sequence. It updates text and accessible names on those rows, retires missing
+keys and removes generated rows when the feedback leaves the list branch.
+Replacing the input state preserves rows with surviving keys.
+
+The component workspace passed 1,627 Release and documentation tests with
+seven existing ignores, formatting, and strict all-target Release Clippy.
+Chromium and Windows DX12 agree across 52 feedback states and 68 list-row
+states in four themes. The independent Field source-install consumer also
+passed. Native validation regressions cover 252 grouped and 300 standalone
+Checkbox states, plus clearing and restoring Field feedback relationships.
+See the [comparison receipt](screenshots/field-error-rows/summary.json).

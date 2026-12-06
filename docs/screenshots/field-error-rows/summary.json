@@ -1,0 +1,1174 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "total": 52,
+  "rowStates": 68,
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial-dedup",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Third error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "reorder-and-replace",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "Third error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "missing-first",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "two-distinct-empty-slots",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "One visible error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "empty-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "new-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 4,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "text-over-errors",
+          "alert": true,
+          "list": false,
+          "text": "A textual override",
+          "rows": []
+        },
+        {
+          "phase": "return-from-text",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 6,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "custom-over-text",
+          "alert": true,
+          "list": false,
+          "text": "Custom feedback",
+          "rows": []
+        },
+        {
+          "phase": "return-from-custom",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 8,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "dedup-to-scalar",
+          "alert": true,
+          "list": false,
+          "text": "Only one error",
+          "rows": []
+        },
+        {
+          "phase": "hidden",
+          "alert": false,
+          "list": false,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "return-from-hidden",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 10,
+              "text": "Another error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 11,
+              "text": "Last error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "70317524af2a0dab6bf87a9e022d23d80ab255f294085c499f6a3518d74b39bc",
+      "frames": {
+        "browser-initial-dedup.png": "90879e0bd251451de96f4127943a627f29cbb09d01347a1c557db4ba60fbdcd2",
+        "native-initial-dedup.png": "b152241ac7cc62231bfbc102be3b6a7aad266f7fa3ede24aaef808432e8a48d0",
+        "browser-missing-first.png": "6123aa2c838669bf98cfea8f884e9836a0ce190427ccc6d068508a4a380ebe4b",
+        "native-missing-first.png": "7f81c15bb073280375b095eb3303f71ea6b109e9666b2ebdbac80e0db0955c32",
+        "browser-text-over-errors.png": "1c039bae89752a0583b1fa8e23c8aa74e0f56019abe585520c889d25b9ab1c99",
+        "native-text-over-errors.png": "18a6704de04d1cdf2ddf0b927bd8ef773c7e3b64ae08a3c65413060c35beebc7",
+        "browser-custom-over-text.png": "02672e0c2214b3fe21e7d718d4616c1d5d942566f72b20e5708c84c2cb2bc2a7",
+        "native-custom-over-text.png": "09af893b277dcabc10e2a99dd017834472893a4abe4090a7c213ac9e496ca839"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial-dedup",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Third error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "reorder-and-replace",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "Third error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "missing-first",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "two-distinct-empty-slots",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "One visible error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "empty-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "new-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 4,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "text-over-errors",
+          "alert": true,
+          "list": false,
+          "text": "A textual override",
+          "rows": []
+        },
+        {
+          "phase": "return-from-text",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 6,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "custom-over-text",
+          "alert": true,
+          "list": false,
+          "text": "Custom feedback",
+          "rows": []
+        },
+        {
+          "phase": "return-from-custom",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 8,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "dedup-to-scalar",
+          "alert": true,
+          "list": false,
+          "text": "Only one error",
+          "rows": []
+        },
+        {
+          "phase": "hidden",
+          "alert": false,
+          "list": false,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "return-from-hidden",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 10,
+              "text": "Another error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 11,
+              "text": "Last error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "70317524af2a0dab6bf87a9e022d23d80ab255f294085c499f6a3518d74b39bc",
+      "frames": {
+        "browser-initial-dedup.png": "5ac0d56038ca48a887bddde923c7e55a99399f8105ad3485139b11982ed81ef8",
+        "native-initial-dedup.png": "6ae883412decf341bfc4d4cebe181fedd6ae02c1b4eab3b2f67d3ad8f78354ad",
+        "browser-missing-first.png": "937a75ff562cd97c6c78ba0bc89684eb3e355692d0174c1a3af0532bb5669eff",
+        "native-missing-first.png": "ff532b6847e8a2195376d5309ff8b071af00a72fb787f192a2d083e417470637",
+        "browser-text-over-errors.png": "becf1e38427776e4ac287d20f7994a1e39b56cc1e745f00e5c7ce40adcf08b26",
+        "native-text-over-errors.png": "376633e901b43063d26a843d8e0077b72c8a0d5092a848135cd97d256b0c7433",
+        "browser-custom-over-text.png": "3859da4e1836c265c2608ecf7282e30bdf3151e2114c757b6b86815a8259a5dc",
+        "native-custom-over-text.png": "f3258e6ffff0e0ffe34a72961ea15f998e5fef0011ebd288864ea10fb01c7e9c"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial-dedup",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Third error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "reorder-and-replace",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "Third error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "missing-first",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "two-distinct-empty-slots",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "One visible error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "empty-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "new-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 4,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "text-over-errors",
+          "alert": true,
+          "list": false,
+          "text": "A textual override",
+          "rows": []
+        },
+        {
+          "phase": "return-from-text",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 6,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "custom-over-text",
+          "alert": true,
+          "list": false,
+          "text": "Custom feedback",
+          "rows": []
+        },
+        {
+          "phase": "return-from-custom",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 8,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "dedup-to-scalar",
+          "alert": true,
+          "list": false,
+          "text": "Only one error",
+          "rows": []
+        },
+        {
+          "phase": "hidden",
+          "alert": false,
+          "list": false,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "return-from-hidden",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 10,
+              "text": "Another error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 11,
+              "text": "Last error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "70317524af2a0dab6bf87a9e022d23d80ab255f294085c499f6a3518d74b39bc",
+      "frames": {
+        "browser-initial-dedup.png": "90879e0bd251451de96f4127943a627f29cbb09d01347a1c557db4ba60fbdcd2",
+        "native-initial-dedup.png": "b152241ac7cc62231bfbc102be3b6a7aad266f7fa3ede24aaef808432e8a48d0",
+        "browser-missing-first.png": "6123aa2c838669bf98cfea8f884e9836a0ce190427ccc6d068508a4a380ebe4b",
+        "native-missing-first.png": "7f81c15bb073280375b095eb3303f71ea6b109e9666b2ebdbac80e0db0955c32",
+        "browser-text-over-errors.png": "1c039bae89752a0583b1fa8e23c8aa74e0f56019abe585520c889d25b9ab1c99",
+        "native-text-over-errors.png": "18a6704de04d1cdf2ddf0b927bd8ef773c7e3b64ae08a3c65413060c35beebc7",
+        "browser-custom-over-text.png": "02672e0c2214b3fe21e7d718d4616c1d5d942566f72b20e5708c84c2cb2bc2a7",
+        "native-custom-over-text.png": "09af893b277dcabc10e2a99dd017834472893a4abe4090a7c213ac9e496ca839"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial-dedup",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Third error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "reorder-and-replace",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 1,
+              "text": "Third error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                72,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "missing-first",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Changed error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "two-distinct-empty-slots",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 2,
+              "text": "One visible error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "empty-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "new-list",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 4,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "text-over-errors",
+          "alert": true,
+          "list": false,
+          "text": "A textual override",
+          "rows": []
+        },
+        {
+          "phase": "return-from-text",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 6,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "custom-over-text",
+          "alert": true,
+          "list": false,
+          "text": "Custom feedback",
+          "rows": []
+        },
+        {
+          "phase": "return-from-custom",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 8,
+              "text": "First error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Second error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "dedup-to-scalar",
+          "alert": true,
+          "list": false,
+          "text": "Only one error",
+          "rows": []
+        },
+        {
+          "phase": "hidden",
+          "alert": false,
+          "list": false,
+          "text": null,
+          "rows": []
+        },
+        {
+          "phase": "return-from-hidden",
+          "alert": true,
+          "list": true,
+          "text": null,
+          "rows": [
+            {
+              "id": 10,
+              "text": "Another error",
+              "bounds": [
+                40,
+                24,
+                312,
+                20
+              ]
+            },
+            {
+              "id": 11,
+              "text": "Last error",
+              "bounds": [
+                40,
+                48,
+                312,
+                20
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeStateHash": "70317524af2a0dab6bf87a9e022d23d80ab255f294085c499f6a3518d74b39bc",
+      "frames": {
+        "browser-initial-dedup.png": "5ac0d56038ca48a887bddde923c7e55a99399f8105ad3485139b11982ed81ef8",
+        "native-initial-dedup.png": "6ae883412decf341bfc4d4cebe181fedd6ae02c1b4eab3b2f67d3ad8f78354ad",
+        "browser-missing-first.png": "937a75ff562cd97c6c78ba0bc89684eb3e355692d0174c1a3af0532bb5669eff",
+        "native-missing-first.png": "ff532b6847e8a2195376d5309ff8b071af00a72fb787f192a2d083e417470637",
+        "browser-text-over-errors.png": "becf1e38427776e4ac287d20f7994a1e39b56cc1e745f00e5c7ce40adcf08b26",
+        "native-text-over-errors.png": "376633e901b43063d26a843d8e0077b72c8a0d5092a848135cd97d256b0c7433",
+        "browser-custom-over-text.png": "3859da4e1836c265c2608ecf7282e30bdf3151e2114c757b6b86815a8259a5dc",
+        "native-custom-over-text.png": "f3258e6ffff0e0ffe34a72961ea15f998e5fef0011ebd288864ea10fb01c7e9c"
+      }
+    }
+  ],
+  "mismatches": [],
+  "browserSources": {
+    "reference/capture-field-error-rows.mjs": "1f777670e0ace1863abcd4cb7bbc44f8320520137dc21605b2ec7dabda54b0c9",
+    "reference/field-error-rows.html": "cdc1afd784e761498b949f96260b0db316544ae356a0b3c06b15a97386f96902",
+    "reference/field-error-rows.tsx": "1a6fc6b41f4d4bf6c84341fd05a654ce91cd592efc47a9a10dd05f08ca3c0d92",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "tests/fixtures/field-error-rows.json": "e84ccf56476c8990ad55667b71537d3bada4206944748053fbc1bd4f2ba5941c",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+  },
+  "nativeSources": {
+    "Cargo.lock": "de7e5387e352c9025a723d474643f6634fa150797d58534a54b6f57ba06013ba",
+    "examples/field_error_rows.rs": "ed02564169cd51d00c4c87a683b2bd948a91edaaad1fda3a73792901c9912ef7",
+    "src/field/error.rs": "01e22c025791fd2ba62e7b27687dc305f3bc4233ee9eca77036a80ef1a68a682",
+    "src/retained_collection.rs": "e8e5dc8e5412f3d679b1a69ca4e95444de0617fde73ddc0a0049ef6a317c1bb4",
+    "tests/fixtures/field-error-rows.json": "e84ccf56476c8990ad55667b71537d3bada4206944748053fbc1bd4f2ba5941c"
+  },
+  "nativeExecutable": "667d97e46cca6877901dc16052ab81898154f2b73a13381480d507fa4a8fed15"
+}

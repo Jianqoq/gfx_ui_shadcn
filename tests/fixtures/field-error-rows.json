@@ -1,0 +1,15 @@
+[
+  {"phase":"initial-dedup","frame":true,"errors":["First error","First error","Second error","Third error"],"ids":[1,2,3]},
+  {"phase":"reorder-and-replace","errors":["Third error","First error","Changed error"],"ids":[1,2,3]},
+  {"phase":"missing-first","frame":true,"errors":[null,"First error","Changed error"],"ids":[2,3]},
+  {"phase":"two-distinct-empty-slots","errors":["","One visible error",null],"ids":[2]},
+  {"phase":"empty-list","errors":[null,""],"ids":[]},
+  {"phase":"new-list","errors":["First error","Second error"],"ids":[4,5]},
+  {"phase":"text-over-errors","frame":true,"errors":["First error","Second error"],"children":"A textual override","ids":[]},
+  {"phase":"return-from-text","errors":["First error","Second error"],"ids":[6,7]},
+  {"phase":"custom-over-text","frame":true,"errors":["First error","Second error"],"children":"A textual override","custom":true,"ids":[]},
+  {"phase":"return-from-custom","errors":["First error","Second error"],"ids":[8,9]},
+  {"phase":"dedup-to-scalar","errors":["Only one error","Only one error"],"ids":[]},
+  {"phase":"hidden","errors":[null,null],"ids":[]},
+  {"phase":"return-from-hidden","errors":["Another error","Last error"],"ids":[10,11]}
+]

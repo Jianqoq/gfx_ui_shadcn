@@ -149,11 +149,13 @@ FieldError resolves child precedence and optional-message deduplication once for
 visual paths. Duplicate messages preserve insertion order. Missing/empty messages still count as
 unique keys before choosing scalar vs list rendering, exactly as the upstream implementation;
 a list can therefore have one or zero rendered entries. The root is Alert, multiple messages use
-List/ListItem, and no part installs focus or activation. Custom caller content is retained even
-while another branch is shown. Theme or scalar-text changes do not reconstruct list rows.
-Observer-side fallible mutations use the renderer's owner-scoped FrameErrorReporter and retire
-with their bindings; no failed list update is silently swallowed. The list marker sits outside the
-16px message gutter, fixing the source of the four-pixel native/browser mismatch.
+List/ListItem, and no part installs focus or activation. Each list row is keyed by its index in the
+deduplicated sequence before empty entries are skipped. The retained collection updates row text
+and its accessible name together, removes only keys that leave the list and keeps the remaining
+native identities through source and theme changes. Switching to scalar, custom or hidden
+feedback retires the generated rows. The caller-owned custom node stays retained.
+The collection submits structural changes through the renderer's owner-scoped mutation path.
+The list marker sits outside the 16px message gutter.
 
 Field structural roots are plain native layout containers, so external component hierarchies can
 compose them without an opaque dynamic-host layer. FieldGroup contains inline size and publishes

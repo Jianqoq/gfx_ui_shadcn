@@ -1,6 +1,7 @@
 //! Reactive validation feedback with the upstream children/deduplication/list semantics.
 use crate::{
     bindings::Bindings,
+    retained_collection::RetainedCollection,
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
@@ -13,9 +14,9 @@ use gfx_ui::{
     props::BorderRadius,
     semantics::SemanticRole,
     text::TextWeight,
-    var::{State, StateCell},
+    var::{Derived, DerivedCell, State, StateCell},
 };
-use std::collections::HashSet;
+use std::{collections::HashSet, rc::Rc};
 
 /// `None` represents a missing error/message, as in the official optional error records.
 /// A nonempty textual child or caller-owned custom content takes precedence over `errors`.
@@ -37,9 +38,22 @@ impl FieldErrorState {
 enum Content {
     Hidden,
     Text(String),
-    List(Vec<String>),
+    List(Vec<ErrorItem>),
     Custom,
 }
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct ErrorItem {
+    index: usize,
+    text: String,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct RowStyle {
+    color: Color,
+    marker: bool,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ListPresentation {
     Recipe,
@@ -71,14 +85,19 @@ fn resolve(
             .filter(|s| !s.is_empty())
             .map_or(Content::Hidden, |text| Content::Text(text.to_owned()))
     } else {
-        // Undefined/empty messages are distinct deduplication keys, but never produce list items.
-        // The official list can therefore contain one (or zero) visible messages after deduplication.
+        // The browser keys rows by their deduplicated index before it skips absent or empty
+        // messages. Visible rows keep that identity when the text changes or a gap opens.
         Content::List(
             unique
                 .into_iter()
-                .filter_map(|m| m.as_deref())
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned)
+                .enumerate()
+                .filter_map(|(index, message)| {
+                    let text = message.as_ref().filter(|text| !text.is_empty())?;
+                    Some(ErrorItem {
+                        index,
+                        text: text.clone(),
+                    })
+                })
                 .collect(),
         )
     }
@@ -98,20 +117,26 @@ impl ErrorLine {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
-    fn configure(&mut self, theme: &Theme, message: &str, list: ListPresentation) {
-        self.bindings.clear();
-        let t = theme.tokens.clone();
-        let color = self.bindings.value([t.dependency()], move || {
-            Brush::Solid(t.get_val().destructive)
+    fn configure(&mut self, item: State<ErrorItem>, style: &StateCell<RowStyle>) {
+        let text = self
+            .bindings
+            .value([item.dependency()], move || item.get_ref().text.clone());
+        let appearance = style.clone();
+        let color = self.bindings.value([appearance.dependency()], move || {
+            Brush::Solid(appearance.get_val().color)
+        });
+        let appearance = style.clone();
+        let marker = self.bindings.cell([appearance.dependency()], move || {
+            appearance.get_val().marker
         });
         self.root
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
             .min_width(px(0.0))
             .semantic_role(SemanticRole::ListItem)
-            .accessible_name(message);
+            .accessible_name(&text);
         self.bullet
-            .visible(list == ListPresentation::Recipe)
+            .visible(&marker)
             .color(&color)
             .width(px(4.0))
             .height(px(4.0))
@@ -122,7 +147,7 @@ impl ErrorLine {
             .border_radius(BorderRadius::all(2.0));
         self.bullet.exclude_from_semantics();
         self.message
-            .text(message.to_owned())
+            .text(&text)
             .family(FONT_FAMILY)
             .font_size(14.0)
             .line_height(20.0)
@@ -144,6 +169,12 @@ pub struct FieldError {
     /// Retained caller-owned content, shown when `has_custom_content` is true.
     #[child]
     pub custom: DynSlot,
+    #[default(Derived::new(Vec::new()))]
+    messages: Derived<Vec<ErrorItem>>,
+    #[default(DerivedCell::new(RowStyle { color: Color::TRANSPARENT, marker: false }))]
+    row_style: DerivedCell<RowStyle>,
+    #[default(None)]
+    collection: Option<RetainedCollection<ErrorItem>>,
     #[default(None)]
     labelable: Option<super::labelable::Member>,
     #[default(Bindings::default())]
@@ -157,29 +188,39 @@ impl FieldError {
             super::labelable::Role::Message,
             false,
         )?);
+        let style = self.row_style.as_state().clone();
+        self.collection = Some(RetainedCollection::mount::<ErrorLine>(
+            ctx,
+            &mut self.list,
+            self.messages.as_state().clone(),
+            Rc::new(|left, right| left.index == right.index),
+            move |line, _, item| {
+                line.configure(item.value, &style);
+                Ok(())
+            },
+        )?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(
         &mut self,
-        ctx: &mut BuildContext,
+        _ctx: &mut BuildContext,
         theme: &Theme,
         state: &FieldErrorState,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_list(ctx, theme, state, ListPresentation::Recipe)
+        self.configure_list(theme, state, ListPresentation::Recipe)
     }
 
     pub(crate) fn configure_messages(
         &mut self,
-        ctx: &mut BuildContext,
+        _ctx: &mut BuildContext,
         theme: &Theme,
         state: &FieldErrorState,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_list(ctx, theme, state, ListPresentation::Authored)
+        self.configure_list(theme, state, ListPresentation::Authored)
     }
 
     fn configure_list(
         &mut self,
-        ctx: &mut BuildContext,
         theme: &Theme,
         state: &FieldErrorState,
         list: ListPresentation,
@@ -243,10 +284,17 @@ impl FieldError {
             .accessible_name(&text)
             .width(pct(100.0))
             .min_width(px(0.0));
-        let t = theme.tokens.clone();
+        let row_style = self.row_style.clone();
+        self.bindings.on_retire(move || row_style.clear_bindings());
+        self.row_style
+            .bind_cell(&theme.tokens, move |tokens| RowStyle {
+                color: tokens.destructive,
+                marker: list == ListPresentation::Recipe,
+            });
+        let appearance = self.row_style.as_state().clone();
         self.text
-            .color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(t.get_val().destructive)
+            .color(self.bindings.value([appearance.dependency()], move || {
+                Brush::Solid(appearance.get_val().color)
             }));
         let source = content.clone();
         self.list
@@ -271,40 +319,14 @@ impl FieldError {
             .visible(&self.bindings.cell([source.dependency()], move || {
                 matches!(&*source.get_ref(), Content::Custom)
             }));
-        let source = content.clone();
-        let messages = self.bindings.value([source.dependency()], move || {
-            if let Content::List(messages) = &*source.get_ref() {
-                messages.clone()
-            } else {
-                Vec::new()
-            }
+        // Keep the collection and its committed identities across reconfiguration. Only the
+        // model bindings are replaced, while exiting the list branch publishes an empty range.
+        let messages = self.messages.clone();
+        self.bindings.on_retire(move || messages.clear_bindings());
+        self.messages.bind_state(&content, |content| match content {
+            Content::List(messages) => messages.clone(),
+            _ => Vec::new(),
         });
-        let handle = self.list.handle();
-        let theme = theme.clone();
-        let source = messages.as_state().clone();
-        let apply = move || -> anyhow::Result<()> {
-            let mut batch = handle.batch();
-            batch.clear()?;
-            for message in source.get_ref().iter() {
-                let message = message.clone();
-                let theme = theme.clone();
-                batch.push_with::<ErrorLine, _>(move |line, _| {
-                    line.configure(&theme, &message, list);
-                    Ok(())
-                })?;
-            }
-            handle.submit(batch)?;
-            Ok(())
-        };
-        apply()?;
-        // Text-only and theme updates never rebuild list items. Fallible observer work reaches
-        // the renderer's owner-scoped frame channel instead of being discarded.
-        let reporter = ctx.error_reporter();
-        let watcher = messages.watch(move || match apply() {
-            Ok(()) => reporter.clear(),
-            Err(error) => reporter.report(error),
-        });
-        self.bindings.on_retire(move || drop(watcher));
         Ok(())
     }
 }
@@ -324,9 +346,16 @@ mod tests {
                 false,
                 ListPresentation::Authored
             ),
-            Content::List(vec!["A".into(), "A".into()])
+            Content::List(vec![row(0, "A"), row(1, "A")])
         );
     }
+    fn row(index: usize, text: &str) -> ErrorItem {
+        ErrorItem {
+            index,
+            text: text.into(),
+        }
+    }
+
     fn messages(values: &[Option<&str>]) -> Vec<Option<String>> {
         values.iter().map(|v| v.map(str::to_owned)).collect()
     }
@@ -347,11 +376,11 @@ mod tests {
         );
         assert_eq!(
             resolve(&messages(&[Some("A"), Some("B"), Some("A")]), None, false),
-            Content::List(vec!["A".into(), "B".into()])
+            Content::List(vec![row(0, "A"), row(1, "B")])
         );
         assert_eq!(
             resolve(&messages(&[None, Some("A")]), None, false),
-            Content::List(vec!["A".into()])
+            Content::List(vec![row(1, "A")])
         );
         assert_eq!(
             resolve(&messages(&[None, Some("")]), None, false),
@@ -375,10 +404,73 @@ mod tests {
         );
     }
     #[test]
+    fn field_error_rows_keep_deduplicated_slot_identity_until_the_slot_disappears() {
+        use gfx_ui::testing::{settled_semantic_snapshot, with_build_context};
+
+        with_build_context(|ctx| {
+            let mut field = FieldError::build(ctx).unwrap();
+            let state =
+                FieldErrorState::new(messages(&[Some("A"), Some("A"), Some("B"), Some("C")]));
+            field.configure(ctx, &Theme::default(), &state).unwrap();
+            let list = |ctx: &mut BuildContext, field: &mut FieldError, expected: &[&str]| {
+                let snapshot = settled_semantic_snapshot(field, ctx, (240., 128.)).unwrap();
+                let names: Vec<_> = snapshot
+                    .nodes
+                    .iter()
+                    .filter(|node| node.role == SemanticRole::ListItem)
+                    .map(|node| node.name.as_deref().unwrap())
+                    .collect();
+                assert_eq!(names, expected);
+                field.list.child_ids().collect::<Vec<_>>()
+            };
+
+            let original = list(ctx, &mut field, &["A", "B", "C"]);
+            state
+                .errors
+                .set(messages(&[Some("C"), Some("A"), Some("B")]));
+            assert_eq!(list(ctx, &mut field, &["C", "A", "B"]), original);
+
+            state.errors.set(messages(&[None, Some("A"), Some("B")]));
+            assert_eq!(list(ctx, &mut field, &["A", "B"]), original[1..]);
+
+            state.errors.set(messages(&[Some(""), Some("C"), None]));
+            assert_eq!(list(ctx, &mut field, &["C"]), original[1..2]);
+
+            state.errors.set(messages(&[None, Some("")]));
+            assert!(list(ctx, &mut field, &[]).is_empty());
+            state.errors.set(messages(&[Some("C"), Some("D")]));
+            let restored = list(ctx, &mut field, &["C", "D"]);
+            assert!(restored.iter().all(|id| !original.contains(id)));
+
+            state.children.set(Some("Custom text".into()));
+            assert!(list(ctx, &mut field, &[]).is_empty());
+            state.children.set(None);
+            let remounted = list(ctx, &mut field, &["C", "D"]);
+            assert!(remounted.iter().all(|id| !restored.contains(id)));
+
+            let authored = FieldErrorState::new(messages(&[Some("Authored"), Some("Authored")]));
+            field
+                .configure_messages(ctx, &Theme::default(), &authored)
+                .unwrap();
+            assert_eq!(list(ctx, &mut field, &["Authored", "Authored"]), remounted);
+            state.errors.set(messages(&[Some("Retired source")]));
+            assert_eq!(list(ctx, &mut field, &["Authored", "Authored"]), remounted);
+            authored
+                .errors
+                .set(messages(&[Some("Latest"), Some("Authored")]));
+            assert_eq!(list(ctx, &mut field, &["Latest", "Authored"]), remounted);
+        });
+    }
+
+    #[test]
     fn list_markers_use_the_browser_outside_marker_gutter() {
         gfx_ui::testing::with_build_context(|ctx| {
             let mut line = ErrorLine::build(ctx).unwrap();
-            line.configure(&Theme::default(), "An error", ListPresentation::Recipe);
+            let style = StateCell::new(RowStyle {
+                color: Color::BLACK,
+                marker: true,
+            });
+            line.configure(State::new(row(0, "An error")), &style);
             gfx_ui::testing::semantic_snapshot(&mut *line, ctx, (240.0, 100.0)).unwrap();
             let row = line.root.get_base().world_bounds();
             let marker = line.bullet.get_base().world_bounds();
