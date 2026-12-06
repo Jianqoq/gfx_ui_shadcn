@@ -510,7 +510,7 @@ component to verified parity.
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 16 | 39 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
-| pagination | in_progress | src/pagination.rs | 3 | 8 |
+| pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
 | progress | in_progress | src/progress.rs | 98 | 400 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
@@ -1215,8 +1215,9 @@ The physical and logical RTL installations share an 80-state browser/native geom
 padding, both chevrons and compact labels. Live direction changes retain identity and active
 state. `node reference/compare-pagination.mjs` checks 26 paired link boxes within 0.009766 logical
 px. The Windows UI Automation review matched 16 accessible names and Button roles, including
-names derived from authored content. Additional inherited foreground cases for the ellipsis
-remain open. The component remains `in_progress`.
+names derived from authored content. The ellipsis now follows the native currentColor cascade.
+The comparison verifies all three painted dots in 24 paired foreground states with stable
+bounds and identity. Pagination passes the component-level acceptance gate.
 
 ![Native Pagination](screenshots/native-pagination.png)
 
@@ -1880,6 +1881,7 @@ within 0.002930px and 32 keyboard/selection outcomes.
 [Direction](direction.md) records the interface, source/executable hashes and captures.
 
 The two public Direction exports now pass native acceptance, including a direct
-source install in an independent Cargo project. The registry has six verified entries
-out of 64. Consumer-specific paint and typography, App migration and legacy retirement
+source install in an independent Cargo project. At this checkpoint, six of 64 entries were
+verified. Run `python tools/audit.py` for the current count. Consumer-specific paint and
+typography, App migration and legacy retirement
 remain open.

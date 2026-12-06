@@ -102,7 +102,41 @@ try {
         assert.equal(await previous.evaluate(element => element.tagName), "A")
         assert.equal(await previous.getAttribute("href"), "#previous")
         assert.equal(await page.getByTestId("current").getAttribute("aria-current"), "page")
-        profiles.push({ style, palette, recipe, width, states })
+        const colorStates = []
+        if (recipe === "physical" && width === 720) {
+          const ellipsis = page.getByTestId("ellipsis")
+          for (const [phase, parent, local] of [
+            ["fallback", "", ""],
+            ["ancestor", "#d7205b", ""],
+            ["local", "#d7205b", "#1779ea"],
+            ["ancestor-changed", "#ab481d", "#1779ea"],
+            ["revealed", "#ab481d", ""],
+            ["restored", "", ""],
+          ]) {
+            const state = await ellipsis.evaluate((element, { phase, parent, local }) => {
+              element.parentElement.style.color = parent
+              element.style.color = local
+              const svg = element.querySelector("svg")
+              const bounds = svg.getBoundingClientRect()
+              const context = document.createElement("canvas").getContext("2d")
+              context.fillStyle = getComputedStyle(svg).color
+              context.fillRect(0, 0, 1, 1)
+              const rgb = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
+              return { phase, box: [bounds.x, bounds.y, bounds.width, bounds.height], rgb }
+            }, { phase, parent, local })
+            assert.deepEqual(state.box, colorStates[0]?.box ?? state.box)
+            colorStates.push(state)
+            if (process.argv.includes("--capture")) {
+              await page.screenshot({ path: path.join(artifacts,
+                `browser-pagination-ellipsis-${style}-${palette}-${phase}.png`) })
+            }
+          }
+          assert.deepEqual(colorStates.map(({ rgb }) => rgb), [
+            colorStates[0].rgb, [215, 32, 91], [23, 121, 234],
+            [23, 121, 234], [171, 72, 29], colorStates[0].rgb,
+          ])
+        }
+        profiles.push({ style, palette, recipe, width, colorStates, states })
         console.log(style, palette, recipe, width, "directions passed")
       } finally {
         await page.close()

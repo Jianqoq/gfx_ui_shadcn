@@ -3127,7 +3127,9 @@
       "semantic_tests": [
         "tests/pagination.rs",
         "tests/pagination_directions.rs",
-        "src/bubble/tests/navigation_source_tags.rs"
+        "src/bubble/tests/navigation_source_tags.rs",
+        "reference/check-pagination-directions.mjs",
+        "tools/compare_pagination_directions.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-pagination.png",
@@ -3137,9 +3139,13 @@
         "docs/screenshots/browser-pagination.png",
         "docs/screenshots/browser-pagination-vega.png",
         "docs/screenshots/browser-pagination-narrow.png",
-        "docs/screenshots/browser-pagination-narrow-vega.png"
+        "docs/screenshots/browser-pagination-narrow-vega.png",
+        "docs/screenshots/browser-pagination-ellipsis-nova-light-ancestor.png",
+        "docs/screenshots/native-pagination-ellipsis-nova-light-ancestor.png",
+        "docs/screenshots/browser-pagination-ellipsis-vega-dark-local.png",
+        "docs/screenshots/native-pagination-ellipsis-vega-dark-local.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

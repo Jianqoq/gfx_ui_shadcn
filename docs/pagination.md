@@ -86,3 +86,26 @@ icons, label bounds and asymmetric padding. For real-window captures run the
 `SHADCN_STYLE` and `SHADCN_MODE`. Use `python tools/compare_pagination_directions.py`
 to verify both painted arrows in each inherited RTL screenshot. The 16 browser and
 16 native captures matched the expected direction for all 64 painted chevrons.
+
+## Ellipsis foreground
+
+The Lucide dots use `currentColor`. The native SVG now observes the same retained foreground
+cascade as text. The nearest solid declaration wins, including a color authored on the
+ellipsis or its icon. Clearing it reveals the parent value. A standalone ellipsis falls back
+to the theme foreground. The old token-only binding missed every authored foreground change.
+The derived value changes SVG paint while leaving the icon and list item bounds stable.
+
+The 720px physical profiles in `reference/check-pagination-directions.mjs --capture` also
+capture the fallback, parent ink, local ink, parent updates beneath a local override, and both
+levels of removal. The DX12 example captures the same sequence through live native styles.
+`tools/compare_pagination_directions.py` checks the painted ink at each dot independently.
+
+Across Nova/Vega and both palettes, the 24 paired states verify all three dots in each engine.
+The closest painted sample for each dot is within five 8-bit units per channel, including the
+native center dot's partial coverage. The layout remains stable across every color transition.
+The native color captures retain the current-page focus ring from the direction test.
+
+[Chromium Nova inherited color](screenshots/browser-pagination-ellipsis-nova-light-ancestor.png)
+· [DX12 Nova inherited color](screenshots/native-pagination-ellipsis-nova-light-ancestor.png)
+· [Chromium Vega local override](screenshots/browser-pagination-ellipsis-vega-dark-local.png)
+· [DX12 Vega local override](screenshots/native-pagination-ellipsis-vega-dark-local.png)

@@ -40,9 +40,46 @@ def points_right(pixel, box):
     return delta > 0
 
 
+def ellipsis_dots(pixel, box, expected):
+    left, top, width, height = box
+    center_y = top + height / 2
+    errors = []
+    # Lucide's three dot centers lie at x=5,12,19 in its 24-unit viewBox.
+    for source_x in (5, 12, 19):
+        center_x = left + source_x * width / 24
+        colors = {
+            pixel(x, y)
+            for x in range(floor(center_x) - 1, ceil(center_x) + 1)
+            for y in range(floor(center_y) - 1, ceil(center_y) + 1)
+        }
+        errors.append(min(max(abs(a - b) for a, b in zip(color, expected)) for color in colors))
+    return errors
+
+
+def check_ellipsis(profile):
+    if not profile["colorStates"]:
+        return 0
+    prefix = f"pagination-ellipsis-{profile['style']}-{profile['palette']}"
+    native = json.loads((ROOT / "artifacts" / f"native-{prefix}.json").read_text())
+    compared = 0
+    for source, target in zip(profile["colorStates"], native, strict=True):
+        phase = source["phase"]
+        assert target["phase"] == phase
+        for producer, state in (("browser", source), ("native", target)):
+            path = ROOT / "artifacts" / f"{producer}-{prefix}-{phase}.png"
+            dimensions, pixel = read_png(path)
+            assert dimensions == (profile["width"], 140), (path, dimensions)
+            errors = ellipsis_dots(pixel, state["box"], source["rgb"])
+            # Fractional positions can leave the native center dot slightly antialiased.
+            assert max(errors) <= 5, (producer, prefix, phase, source["rgb"], errors)
+            compared += len(errors)
+    return compared
+
+
 def main():
     reference = json.loads((ROOT / "tests/fixtures/pagination-directions-browser.json").read_text())
     compared = 0
+    ellipsis = 0
     for profile in reference["profiles"]:
         key = "-".join(str(profile[field]) for field in ("style", "palette", "recipe", "width"))
         state = next(state for state in profile["states"] if state["phase"] == "inherited")
@@ -56,8 +93,9 @@ def main():
                 result = points_right(pixel, item["icon"])
                 assert result == expected, (producer, key, name, result, expected)
                 compared += 1
+        ellipsis += check_ellipsis(profile)
         print(f"{key}: both painted chevrons match")
-    print(f"{compared} painted chevrons verified across the browser and native captures")
+    print(f"{compared} painted chevrons and {ellipsis} ellipsis dots verified across both engines")
 
 
 if __name__ == "__main__":

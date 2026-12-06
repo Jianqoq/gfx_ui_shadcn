@@ -127,6 +127,38 @@ fn main() -> anyhow::Result<()> {
                     let current = ui.find_by_id("current").await?.snapshot().await?;
                     assert!(current.focused);
                     assert_eq!(current.id, initial);
+                    if !profile.logical && profile.width == 720 {
+                        let more = ui.find_by_id("pagination-more").await?;
+                        let baseline = more.snapshot().await?;
+                        let mut states = Vec::new();
+                        for phase in [
+                            "fallback",
+                            "ancestor",
+                            "local",
+                            "ancestor-changed",
+                            "revealed",
+                            "restored",
+                        ] {
+                            ui.invoke_command(format!("pagination.color.{phase}"))
+                                .await?;
+                            ui.wait_until_idle(timeout).await?;
+                            let item = more.snapshot().await?;
+                            assert_eq!(item.id, baseline.id);
+                            assert_eq!(item.bounds, baseline.bounds);
+                            let center = item.bounds.center().unwrap();
+                            states.push(serde_json::json!({
+                                "phase": phase,
+                                "box": [center.0 - 8.0, center.1 - 8.0, 16.0, 16.0],
+                            }));
+                            ui.screenshot_full().await?.save(format!(
+                                "artifacts/native-pagination-ellipsis-{style}-{mode}-{phase}.png"
+                            ))?;
+                        }
+                        std::fs::write(
+                            format!("artifacts/native-pagination-ellipsis-{style}-{mode}.json"),
+                            serde_json::to_string_pretty(&states)?,
+                        )?;
+                    }
                     println!(
                         "{style} {mode} {recipe} {} directions passed",
                         profile.width

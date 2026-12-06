@@ -2,12 +2,14 @@ use gfx_ui_shadcn::{
     button::ButtonEvents,
     direction::{Direction, DirectionProvider},
     gfx_ui::{
+        Brush, Color,
         build::{BuildContext, Widget},
         elements::Rect,
         layout::StyleExt,
         macros::component,
         prelude::*,
-        var::StateCell,
+        text::TextStyle,
+        var::{State, StateCell},
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     pagination::{
@@ -27,6 +29,10 @@ pub struct Scene {
     outer: StateCell<LayoutDirection>,
     #[default(StateCell::default())]
     navigation: StateCell<LayoutDirection>,
+    #[default(State::default())]
+    parent_foreground: State<TextStyle>,
+    #[default(State::default())]
+    local_foreground: State<TextStyle>,
 }
 
 #[component(hierarchy:root {navigation {list {first {previous} number {current} more {ellipsis} last {next}}}})]
@@ -115,6 +121,9 @@ impl Scene {
             },
             ButtonEvents::default(),
         )?;
+        ctx.provide_text_style(pane.more.id(), &self.parent_foreground)?;
+        ctx.provide_text_style(pane.ellipsis.id(), &self.local_foreground)?;
+        pane.more.automation_id("pagination-more");
         pane.ellipsis.configure(theme)?;
         let props = PaginationDirectionProps::default();
         if logical {
@@ -163,6 +172,36 @@ impl Scene {
                 phase,
                 move |_| {
                     apply_phase(phase, &keyboard, &outer, &navigation);
+                    Ok(())
+                },
+            );
+            ctx.register_command(self.id(), &command)?;
+        }
+        let parent_ink = Color::rgb(215, 32, 91);
+        let local_ink = Color::rgb(23, 121, 234);
+        let new_parent_ink = Color::rgb(171, 72, 29);
+        for (phase, parent, local) in [
+            ("fallback", None, None),
+            ("ancestor", Some(parent_ink), None),
+            ("local", Some(parent_ink), Some(local_ink)),
+            ("ancestor-changed", Some(new_parent_ink), Some(local_ink)),
+            ("revealed", Some(new_parent_ink), None),
+            ("restored", None, None),
+        ] {
+            let parent_foreground = self.parent_foreground.clone();
+            let local_foreground = self.local_foreground.clone();
+            let command = gfx_ui_shadcn::gfx_ui::Command::new(
+                format!("pagination.color.{phase}"),
+                phase,
+                move |_| {
+                    parent_foreground.set(TextStyle {
+                        color: parent.map(Brush::Solid),
+                        ..Default::default()
+                    });
+                    local_foreground.set(TextStyle {
+                        color: local.map(Brush::Solid),
+                        ..Default::default()
+                    });
                     Ok(())
                 },
             );

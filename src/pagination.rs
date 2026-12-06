@@ -15,6 +15,7 @@ pub use authored::{PaginationLinkRender, PaginationLinkRenderProps};
 use direction::SidePadding;
 pub use direction::{PaginationDirectionProps, PaginationNext, PaginationPrevious};
 use gfx_ui::{
+    Brush,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Svg},
     interaction::ActivationKeys,
@@ -22,6 +23,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
+    text::{TextColorReading, TextColorScope},
     var::{State, StateCell},
 };
 use std::rc::Rc;
@@ -332,7 +334,7 @@ fn bind_layout_flow(
     }
 }
 
-#[component(hierarchy:root {icon},initialize:initialize)]
+#[component(hierarchy:root {icon},initialize:initialize,prepare:prepare)]
 pub struct PaginationEllipsis {
     #[child]
     pub root: Rect,
@@ -342,11 +344,20 @@ pub struct PaginationEllipsis {
     bindings: Bindings,
     #[default(None)]
     slot: Option<Provider>,
+    #[default(None)]
+    foreground: Option<TextColorReading>,
 }
 impl PaginationEllipsis {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-ellipsis")?);
+        self.foreground =
+            Some(ctx.text_color_reader(self.icon.id(), TextColorScope::SelfAndAncestors)?);
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.foreground.as_ref().unwrap().prepare(ctx)?;
+        Ok(())
     }
     pub fn configure(&mut self, theme: &Theme) -> gfx_ui::errors::Result<()> {
         let document =
@@ -367,16 +378,24 @@ impl PaginationEllipsis {
             .align_items(align_center())
             .justify_content(justify_center());
         self.root.semantics_handle().set_excluded(true);
+        // Lucide paints the dots with currentColor. Observe the local text cascade and
+        // use the theme token when the standalone component has no solid declaration.
+        let foreground = self.foreground.as_ref().unwrap().source();
         let tokens = theme.tokens.clone();
+        let color = self
+            .bindings
+            .cell(
+                [foreground.dependency(), tokens.dependency()],
+                move || match foreground.get_ref().as_ref() {
+                    Some(Brush::Solid(color)) => *color,
+                    _ => tokens.get_val().foreground,
+                },
+            );
         self.icon
             .document(document)
             .width(px(16.0))
             .height(px(16.0))
-            .current_color(
-                &self
-                    .bindings
-                    .cell([tokens.dependency()], move || tokens.get_val().foreground),
-            );
+            .current_color(&color);
         Ok(())
     }
 }
