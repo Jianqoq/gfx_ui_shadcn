@@ -193,6 +193,22 @@ disabled case, Tab during the hold can move focus to another button and
 releasing the caption keeps that new focus. Base FieldLabel's focus-only
 mode retains its separate subtree policy.
 
+The selection matrix adds 20 sequences with the standard caption policy and
+a caller-authored `user-select: text` override. After a drag that starts and
+ends on the caption, Chromium keeps the selected text and activates the
+associated control once. Releasing outside keeps the selection, and a
+disabled control receives no activation. A click on selectable caption text
+still activates the control normally.
+
+The renderer used to suppress the click whenever a document drag created a
+range. Label and native FieldLabel now declare their actual caption host
+through `TextSelectionHost::Label`. The text document keeps the click eligible
+for an accepted drag from plain caption text. The renderer's release routing
+still validates the endpoint and the Label forwards through the control's
+standard disabled and focus rules. Nested button or link text retains its
+own selection policy. The paired native scenes use renderer
+`fb94597fe11b7434fa001b6d7d331d5dce38e019`.
+
 [Native disabled state](screenshots/native-label-order-nova-light.png) ·
 [Official disabled state](screenshots/browser-label-order-nova-light.png) ·
 [Behavior report](screenshots/label-order-comparison.json).

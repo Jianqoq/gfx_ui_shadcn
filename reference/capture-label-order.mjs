@@ -34,6 +34,25 @@ try {
   await page.mouse.up();
   return {phase,before,pressed,released:await readFocus()};
  };
+ const selectionCase=async(phase,drag,releaseAway=false)=>{
+  await page.getByTestId("Second").click();
+  const before=await page.evaluate(()=>window.firstLabelClicks);
+  const b=await page.getByTestId("caption").boundingBox();
+  const y=b.y+b.height/2;
+  if(drag) {
+   await page.mouse.move(b.x+1,y);
+   await page.mouse.down();
+   await page.mouse.move(b.x+b.width-1,y,{steps:10});
+   if(releaseAway) await page.mouse.move(400,140);
+   await page.mouse.up();
+  } else {
+   await page.mouse.click(b.x+b.width/2,y);
+  }
+  return page.evaluate(({phase,before})=>({
+   phase,selection:getSelection().toString(),clicks:window.firstLabelClicks-before,
+   focus:document.activeElement?.dataset.testid??null,
+  }),{phase,before});
+ };
  page.on("pageerror",error=>errors.push(error.message));
  for(const style of ["nova","vega"]) for(const mode of ["light","dark"]) {
   await page.goto("http://127.0.0.1:4229/label-order.html?style="+style+"&mode="+mode);
@@ -45,6 +64,18 @@ try {
    await pointerCase("release-away","Second","caption","outside"),
    await pointerCase("descendant","First","Second"),
   ];
+  await page.getByTestId("First").evaluate(node=>{
+   window.firstLabelClicks=0;
+   node.addEventListener("click",()=>{window.firstLabelClicks++;});
+  });
+  const selection_activation=[await selectionCase("default-drag",true)];
+  const textPolicy=enabled=>page.getByTestId("caption").evaluate((node,active)=>{
+   node.style.userSelect=active?"text":"";
+  },enabled);
+  await textPolicy(true);
+  selection_activation.push(await selectionCase("text-drag",true),await selectionCase("text-click",false),
+   await selectionCase("text-release-away",true,true));
+  await textPolicy(false);
   const phases=[];
   for(const [phase,target] of [["initial","First"],["reordered","Second"],["inserted","Inserted"],
       ["removed","Second"],["restored","First"],["disabled","First"]]) {
@@ -74,7 +105,11 @@ try {
   }
   pointer_timing.push(await pointerCase("disabled-after-tab","Second","caption","after-tab"));
   await page.mouse.click(400,140);
-  const report={style,mode,phases,pointer_timing};
+  await textPolicy(true);
+  selection_activation.push(await selectionCase("disabled-text-drag",true));
+  await textPolicy(false);
+  await page.mouse.click(400,140);
+  const report={style,mode,phases,pointer_timing,selection_activation};
   reports.push(report);
   await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))));
   await page.screenshot({path:path.join(artifacts,`browser-label-order-${style}-${mode}.png`)});
@@ -87,5 +122,5 @@ try {
  const {commit}=JSON.parse(await fs.readFile(path.join(repo,"upstream/manifest.json"),"utf8"));
  await fs.writeFile(path.join(repo,"tests/fixtures/label-order-browser.json"),
   JSON.stringify({commit,browser:browser.version(),sources,reports},null,2)+"\n");
- console.log("24 association states and 24 pointer focus sequences captured from Chromium.");
+ console.log("24 association states, 24 pointer focus sequences, and 20 selection sequences captured from Chromium.");
 } finally {await browser?.close();await server.close();}

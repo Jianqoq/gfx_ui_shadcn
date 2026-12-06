@@ -81,6 +81,38 @@
       "released": "Second"
     }
   ],
-  "reference_sha256": "d914e255d7a25d2043b1e80a2c7a35452dd47056149cee7b47cd8e091be2053f",
+  "reference_sha256": "80cf087c530234e997e125d1494d25884b2801abc4074e62897d46a4778ec566",
+  "selection_activation": [
+    {
+      "clicks": 1,
+      "focus": "First",
+      "phase": "default-drag",
+      "selection": ""
+    },
+    {
+      "clicks": 1,
+      "focus": "First",
+      "phase": "text-drag",
+      "selection": "Choices"
+    },
+    {
+      "clicks": 1,
+      "focus": "First",
+      "phase": "text-click",
+      "selection": ""
+    },
+    {
+      "clicks": 0,
+      "focus": null,
+      "phase": "text-release-away",
+      "selection": "Choices"
+    },
+    {
+      "clicks": 0,
+      "focus": null,
+      "phase": "disabled-text-drag",
+      "selection": "Choices"
+    }
+  ],
   "style": "vega"
 }

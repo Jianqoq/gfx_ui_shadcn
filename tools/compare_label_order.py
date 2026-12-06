@@ -21,7 +21,7 @@ def compare(directory):
     expected_profiles = {(style, mode) for style in ("nova", "vega") for mode in ("light", "dark")}
     if len(source["reports"]) != 4 or set(cases) != expected_profiles:
         raise ValueError("Incomplete source profile matrix")
-    differences, states, pointer_sequences = [], 0, 0
+    differences, states, pointer_sequences, selections = [], 0, 0, 0
     for (style, mode), expected in cases.items():
         path = Path(directory) / f"native-label-order-{style}-{mode}.json"
         native = json.loads(path.read_text(encoding="utf-8"))
@@ -42,10 +42,18 @@ def compare(directory):
             if actual != browser:
                 differences.append({"profile": [style, mode], "native": actual, "official": browser})
             pointer_sequences += 1
+        selection_cases = ("default-drag", "text-drag", "text-click", "text-release-away", "disabled-text-drag")
+        if tuple(row["phase"] for row in expected["selection_activation"]) != selection_cases:
+            raise ValueError("Incomplete selection and activation matrix")
+        for actual, browser in zip(native["selection_activation"], expected["selection_activation"], strict=True):
+            if actual != browser:
+                differences.append({"profile": [style, mode], "native": actual, "official": browser})
+            selections += 1
     return {
         "profiles": len(cases),
         "association_and_focus_states": states,
         "pointer_focus_sequences": pointer_sequences,
+        "selection_activation_sequences": selections,
         "differences": differences,
         "reference_sha256": reference,
         "full_component_parity": False,
@@ -54,6 +62,7 @@ def compare(directory):
             "direct descendant click, caption click and authored Tab order",
             "disabled first control keeps association without forwarding to the second",
             "focus while the caption is held and after release over the label or outside",
+            "authored caption selection, routed activation count, and focus",
         ],
     }
 

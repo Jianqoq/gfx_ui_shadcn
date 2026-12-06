@@ -10,7 +10,7 @@ use crate::{
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Text},
+    elements::{DynChildren, Text, TextSelectionHost},
     ids::ElementId,
     input::CursorIcon,
     interaction::PointerEvents,
@@ -70,6 +70,7 @@ impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root.group_opacity(true);
         self.link.attach(ctx, self.root.as_ref())?;
+        ctx.provide_text_selection_host(self.id(), Some(TextSelectionHost::Label))?;
         let source = Provider::new(ctx, self.root.as_ref())?;
         source.bind(
             ctx,

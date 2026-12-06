@@ -13,7 +13,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Text},
+    elements::{DynChildren, Rect, Text, TextSelectionHost},
     ids::ElementId,
     layout::StyleExt,
     lib::taffy::{Dimension, Display, Position},
@@ -196,6 +196,7 @@ impl FieldLabel {
             Some(&field.invalid),
         )?;
         let native = mode == FieldLabelMode::Native;
+        ctx.provide_text_selection_host(self.id(), native.then_some(TextSelectionHost::Label))?;
         self.link
             .rebind(props.target, native && props.has_custom_content);
         let wrapped = props.placement == LabelPlacement::WrappedField;

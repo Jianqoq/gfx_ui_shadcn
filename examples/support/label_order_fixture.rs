@@ -4,10 +4,13 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         Command,
         build::{BuildContext, Widget},
-        elements::{DynChildrenHandle, Rect},
+        elements::{
+            DynChildrenHandle, Rect, TextSelectionDocument, TextSelectionStyle, TextUserSelect,
+        },
         layout::StyleExt,
         macros::component,
         prelude::*,
+        semantics::{AutomationValue, SemanticValue},
         var::StateCell,
     },
     label::{Label, LabelProps},
@@ -20,12 +23,13 @@ pub struct Scene {
     #[child]
     pub label: Label,
 }
-pub fn add(
+fn add(
     content: &DynChildrenHandle,
     theme: Theme,
     name: &'static str,
     first: bool,
     disabled: StateCell<bool>,
+    events: ButtonEvents,
 ) -> anyhow::Result<gfx_ui_shadcn::gfx_ui::elements::DynChildId> {
     let setup = move |button: &mut Box<Button>, ctx: &mut BuildContext| {
         button.configure(
@@ -36,7 +40,7 @@ pub fn add(
                 disabled: Some(&disabled),
                 ..Default::default()
             },
-            ButtonEvents::default(),
+            events,
         )?;
         button.automation_id(name);
         Ok(())
@@ -69,13 +73,56 @@ impl Scene {
         self.label.text.automation_id("caption");
         let disabled = StateCell::new(false);
         let content = self.label.root.handle();
-        let first = add(&content, theme.clone(), "First", false, disabled.clone())?;
+        let presses = StateCell::new(0_u32);
+        let clicks = presses.clone();
+        let first = add(
+            &content,
+            theme.clone(),
+            "First",
+            false,
+            disabled.clone(),
+            ButtonEvents::new(move |_| {
+                clicks.set(clicks.get_val() + 1);
+                Ok(())
+            }),
+        )?;
+        let selection = TextSelectionDocument::new(ctx, self.root.as_ref())?.selection();
+        self.root
+            .automation_id("label-document")
+            .semantic_value(SemanticValue::computed(move || {
+                AutomationValue::Text(
+                    serde_json::json!({
+                        "selection": selection.selected_text().unwrap_or_default(),
+                        "clicks": presses.get_val(),
+                    })
+                    .to_string(),
+                )
+            }));
+        let caption = self.label.text.id();
+        for (command, style) in [
+            ("label.select-text", Some(TextUserSelect::Text)),
+            ("label.select-default", None),
+        ] {
+            ctx.register_command(
+                self.id(),
+                &Command::new(command, "Change caption selection policy", move |event| {
+                    event.build_context()?.provide_text_selection_style(
+                        caption,
+                        TextSelectionStyle {
+                            user_select: style,
+                            ..Default::default()
+                        },
+                    )
+                }),
+            )?;
+        }
         let second = add(
             &content,
             theme.clone(),
             "Second",
             false,
             StateCell::new(false),
+            ButtonEvents::default(),
         )?;
         let reorder = content.clone();
         ctx.register_command(
@@ -117,6 +164,7 @@ impl Scene {
                     "Inserted",
                     true,
                     StateCell::new(false),
+                    ButtonEvents::default(),
                 )?;
                 added.set(Some(id));
                 Ok(())

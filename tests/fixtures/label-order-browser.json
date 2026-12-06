@@ -89,6 +89,38 @@
           "pressed": null,
           "released": "Second"
         }
+      ],
+      "selection_activation": [
+        {
+          "phase": "default-drag",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-drag",
+          "selection": "Choices",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-click",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-release-away",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        },
+        {
+          "phase": "disabled-text-drag",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        }
       ]
     },
     {
@@ -172,6 +204,38 @@
           "before": "Second",
           "pressed": null,
           "released": "Second"
+        }
+      ],
+      "selection_activation": [
+        {
+          "phase": "default-drag",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-drag",
+          "selection": "Choices",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-click",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-release-away",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        },
+        {
+          "phase": "disabled-text-drag",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
         }
       ]
     },
@@ -257,6 +321,38 @@
           "pressed": null,
           "released": "Second"
         }
+      ],
+      "selection_activation": [
+        {
+          "phase": "default-drag",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-drag",
+          "selection": "Choices",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-click",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-release-away",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        },
+        {
+          "phase": "disabled-text-drag",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        }
       ]
     },
     {
@@ -340,6 +436,38 @@
           "before": "Second",
           "pressed": null,
           "released": "Second"
+        }
+      ],
+      "selection_activation": [
+        {
+          "phase": "default-drag",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-drag",
+          "selection": "Choices",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-click",
+          "selection": "",
+          "clicks": 1,
+          "focus": "First"
+        },
+        {
+          "phase": "text-release-away",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
+        },
+        {
+          "phase": "disabled-text-drag",
+          "selection": "Choices",
+          "clicks": 0,
+          "focus": null
         }
       ]
     }

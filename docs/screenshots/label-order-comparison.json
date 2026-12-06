@@ -2,13 +2,15 @@
   "profiles": 4,
   "association_and_focus_states": 24,
   "pointer_focus_sequences": 24,
+  "selection_activation_sequences": 20,
   "differences": [],
-  "reference_sha256": "d914e255d7a25d2043b1e80a2c7a35452dd47056149cee7b47cd8e091be2053f",
+  "reference_sha256": "80cf087c530234e997e125d1494d25884b2801abc4074e62897d46a4778ec566",
   "full_component_parity": false,
   "scope": [
     "current implicit label target after retained reorder/insertion/removal",
     "direct descendant click, caption click and authored Tab order",
     "disabled first control keeps association without forwarding to the second",
-    "focus while the caption is held and after release over the label or outside"
+    "focus while the caption is held and after release over the label or outside",
+    "authored caption selection, routed activation count, and focus"
   ]
 }

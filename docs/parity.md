@@ -433,8 +433,8 @@ ordered multi-label relationships remain available through the renderer API; the
 that the complete HTML label/form association behavior has been ported. The common LabelLink mount
 now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
 explicit caller overrides through reconfiguration. Three document regressions include 48 actual
-source programmatic ranges. The associated-label child override's pointer/focus interaction still
-requires integration; membership parity does not imply pointer parity. Font rasterization remains
+source programmatic ranges. The same native and Chromium Label scene covers a selectable caption's
+range, routed activation count and focus after dragging and release. Font rasterization remains
 part of the full native/browser parity review.
 
 ![Native labels](screenshots/native-labels.png)
