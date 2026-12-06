@@ -77,7 +77,8 @@ The earlier source-reading evidence remains a separate checkpoint.
 Remaining gates include source transition execution through gfx_motion, locale/Intl options,
 full consumer-style coverage and DPR/text raster review. Reversed/nonfinite source domains are
 handled by the later [domain fidelity checkpoint](progress-domain.md).
-Platform accessibility-name resolution also remains outside this checkpoint. Generated/native
+The later [platform accessibility review](progress-accessibility.md) checks label text, readable
+status and the Windows numeric range. Generated/native
 root aliases still need explicit overlapping paint/hit-order acceptance; layout
 child order is not proof of painter order. Padded Tracks also retain the official Taffy overflow
 boundary (no CSS overflow:auto on the other axis); the padded case here uses an ordinary parent.

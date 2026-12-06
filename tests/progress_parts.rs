@@ -41,6 +41,42 @@ use gfx_ui_shadcn::{
     },
     progress::{Progress, ProgressIndicator, ProgressTrack, ProgressValue, ProgressValueProps},
 };
+
+#[test]
+fn progress_label_exposes_live_authored_text_to_its_registered_relationship() {
+    fonts::with_fonts(|ctx| {
+        let mut case = scene::Case::build(ctx).unwrap();
+        case.configure(
+            ctx,
+            &Theme::default(),
+            &StateCell::new(Some(40.)),
+            ProgressProps::default(),
+            "Transfer",
+            true,
+        )
+        .unwrap();
+        for content in ["Transfer", "Waiting for disk"] {
+            case.label_text.text(content.to_owned());
+            let snapshot = frames::idle(case.as_mut(), ctx, (300., 120.)).unwrap();
+            let root = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.role == SemanticRole::ProgressBar)
+                .unwrap();
+            let [label_id] = root.labelled_by.as_slice() else {
+                panic!("expected one generated label relationship: {root:?}");
+            };
+            assert!(
+                snapshot.nodes.iter().any(|node| {
+                    node.parent == Some(*label_id) && node.name.as_deref() == Some(content)
+                }),
+                "the platform label must see {content:?}"
+            );
+            assert_eq!(root.value_text.as_deref(), Some("40%"));
+        }
+    });
+}
+
 #[path = "support/frames.rs"]
 mod frames;
 #[gfx_ui::macros::component(hierarchy:progress {extra})]

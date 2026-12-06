@@ -3330,7 +3330,10 @@
         "default_content_and_scriptless_aliases_remain_available_before_prefix_truncation",
         "source_appended_track_and_indicator_win_equal_layer_hits_through_native_root_aliases",
         "caller_elevated_label_retains_pointer_priority_without_reordering_source_children",
-        "overlap_oracle_preserves_the_pinned_sources_and_complete_pointer_matrix"
+        "overlap_oracle_preserves_the_pinned_sources_and_complete_pointer_matrix",
+        "progress_label_exposes_live_authored_text_to_its_registered_relationship",
+        "reference/capture-progress-accessibility.mjs",
+        "tools/capture_progress_uia.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -3732,7 +3735,9 @@
         "docs/screenshots/native-progress-overlap-vega-light-0.png",
         "docs/screenshots/native-progress-overlap-vega-light-1.png",
         "docs/screenshots/native-progress-overlap-vega-light-2.png",
-        "docs/screenshots/native-progress-overlap-vega-light-3.png"
+        "docs/screenshots/native-progress-overlap-vega-light-3.png",
+        "docs/screenshots/progress-accessibility-browser.json",
+        "docs/screenshots/progress-accessibility-native.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

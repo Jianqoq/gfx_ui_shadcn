@@ -51,7 +51,8 @@ impl Case {
             .configure(ctx, theme, ProgressValueProps::default())?;
         Ok(())
     }
-    fn measure(&self, id: &str, output: &mut Vec<(String, ElementId)>) {
+    fn measure(&mut self, id: &str, output: &mut Vec<(String, ElementId)>) {
+        self.progress.automation_id(id.to_owned());
         output.extend([
             (id.to_owned(), self.id()),
             (format!("{id}-label"), self.label.id()),

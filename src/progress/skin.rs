@@ -29,6 +29,9 @@ pub(super) fn initialize(
         Kind::Label => {
             root.display(taffy::Display::Block)
                 .semantic_role(gfx_ui::semantics::SemanticRole::Label);
+            // The root references this native Label. Ordinary Text children have no
+            // semantic node unless the intended name source opts into descendant text.
+            root.semantics_handle().set_name_from_descendant_text(true);
             ctx.provide_default_text_style(
                 root.id(),
                 part.defaults.value([flow.dependency()], move || TextStyle {

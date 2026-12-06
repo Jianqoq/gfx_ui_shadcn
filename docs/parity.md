@@ -531,7 +531,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
-| progress | in_progress | src/progress.rs | 98 | 400 |
+| progress | in_progress | src/progress.rs | 101 | 402 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 7 | 11 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -1930,6 +1930,14 @@ numeric/data differences remain recorded and open. Four actual native/browser pr
 sparse code records falling through to parent symbols, and field-wise separator overrides
 preserve numbering systems. Unit/notation, locale matcher and full paint/AT/raster gates
 remain open. The registry remains 64 components / five verified; App adoption stays on HOLD.
+
+## Progress platform accessibility
+
+[Platform accessibility](progress-accessibility.md) covers ProgressLabel names, finite numeric
+ranges and the separate read-only string when the source has no finite value. Four Chromium and
+Windows DX12 profiles compare 64 control states and retain UI Automation identities throughout
+the updates. Native indeterminate Progress preserves the authored text and omits a numeric range.
+The report also records Chromium's 0 value on the Windows range provider for that state.
 
 ## Multi-root Direction checkpoint
 
