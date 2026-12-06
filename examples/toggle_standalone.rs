@@ -126,18 +126,11 @@ impl WidgetInit for Scene {
             record(&trace, "custom", ChangeDecision::Accept),
         )?;
         self.custom.automation_id("custom");
-        // Keep a strict reproduction of the renderer's missing automatic text semantics.
-        let plain_text = std::env::var_os("SHADCN_TOGGLE_PLAIN_TEXT").is_some();
         self.custom
             .content
             .handle()
-            .push_with::<Text, _>(move |text, _| {
-                let label = "Custom underline";
-                text.text(label.to_owned());
-                if !plain_text {
-                    text.semantic_role(SemanticRole::Label)
-                        .semantic_value(label);
-                }
+            .push_with::<Text, _>(|text, _| {
+                text.text("Custom underline".to_owned());
                 Ok(())
             })?;
 

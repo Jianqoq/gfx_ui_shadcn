@@ -228,6 +228,9 @@ impl Toggle {
                 props,
                 document,
             )?;
+            self.root
+                .semantics_handle()
+                .set_name_from_descendant_text(props.custom);
             let name = props.accessible_name.unwrap_or(props.label);
             if name.trim().is_empty() {
                 self.root.semantics_handle().clear_name();

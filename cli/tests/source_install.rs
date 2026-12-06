@@ -339,6 +339,32 @@ struct NativeAccordionParts {
     #[child] root: Rect,
     #[child] panel: widgets::accordion::AccordionContent,
 }
+fn verify_standalone_toggle(ctx: &mut BuildContext, theme: &Theme) {
+    use gfx_ui::elements::Text;
+    use widgets::toggle::{Toggle, ToggleEvents, ToggleProps, ToggleState};
+
+    let mut widget = Toggle::build(ctx).unwrap();
+    let state = ToggleState::default();
+    widget.configure_controlled(
+        ctx,
+        theme,
+        &state,
+        ToggleProps { custom: true, native_button: false, ..Default::default() },
+        ToggleEvents::default(),
+    ).unwrap();
+    widget.automation_id("installed-toggle");
+    widget.content.handle().push_with::<Text, _>(|caption, _| {
+        caption.text("Format selection".to_owned()).automation_id("installed-toggle-caption");
+        Ok(())
+    }).unwrap();
+    let initial = settled_semantic_snapshot(widget.as_mut(), ctx, (320., 120.)).unwrap();
+    assert_eq!(initial.unique_node_by_automation_id("installed-toggle-caption").unwrap().name.as_deref(), Some("Format selection"));
+    assert_eq!(initial.unique_node_by_automation_id("installed-toggle").unwrap().pressed, Some(false));
+    state.pressed.set(true);
+    let changed = settled_semantic_snapshot(widget.as_mut(), ctx, (320., 120.)).unwrap();
+    assert_eq!(changed.unique_node_by_automation_id("installed-toggle").unwrap().pressed, Some(true));
+}
+
 fn verify_accordion_inner(ctx: &mut BuildContext, theme: &Theme) {
     use widgets::accordion::*;
     let mut root=Accordion::build(ctx).unwrap();
@@ -589,6 +615,7 @@ fn main() {
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
         verify_accordion_inner(ctx, &theme);
+        verify_standalone_toggle(ctx, &theme);
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);

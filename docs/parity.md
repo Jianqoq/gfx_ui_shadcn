@@ -518,7 +518,7 @@ component to verified parity.
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
-| toggle | in_progress | src/toggle.rs | 11 | 25 |
+| toggle | verified | src/toggle.rs | 12 | 25 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
@@ -862,7 +862,7 @@ Toggle labels inherit a native paragraph direction from the same scoped value as
 flex layout. The renderer repairs Cosmic Text's incomplete inline advance for an
 unellipsized no-wrap row with an opposite-direction first word, using the shared shaped
 glyphs and preserving the logical source. Live direction changes retain control and icon
-identity. Broader cross-state transition review remains open.
+identity. The motion comparison below records the independent paint and geometry transitions.
 
 ### Standalone Toggle ownership and platform names
 
@@ -880,14 +880,15 @@ modes. It covers accepted and vetoed proposals, independent application publicat
 disabled action rejection, and stable platform IDs. A native window runs real pointer,
 Space and Enter inputs separately as well.
 
-An unnamed custom root now leaves platform name fallback available to semantic descendants.
-The comparison passes when the authored Text supplies its Label role and value.
-Plain Text still lacks automatic accessibility metadata in the pinned renderer. Chromium
-derives the custom Toggle name from the same visible string while UI Automation returns
-an empty name. Set SHADCN_TOGGLE_PLAIN_TEXT=1 and run
-reference/capture-toggle-standalone.mjs with the built example to reproduce the
-strict comparison failure. Keep Toggle in progress until that case and the remaining
-component-level review close.
+The default custom Toggle fixture nests ordinary Text without a semantic name or role.
+The pinned renderer now projects that visible text as a native label for the unnamed
+root. Previously the visible text had no semantic record and Windows returned an empty
+control name. The name updates with retained text. The renderer tests cover explicit
+name precedence and omission of hidden, excluded, obscured and out-of-scope text.
+
+The copied-source consumer configures a standalone controlled Toggle, resolves the
+plain caption, and publishes the controlled pressed state. Together with the existing
+visual, motion, direction and retained-content scenes, this closes standalone Toggle.
 
 ### Toggle focus shadow motion
 

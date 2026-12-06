@@ -4726,7 +4726,8 @@
         "src/toggle/motion_tests.rs",
         "examples/toggle_motion.rs",
         "examples/toggle_standalone.rs",
-        "tools/capture_toggle_uia.ps1"
+        "tools/capture_toggle_uia.ps1",
+        "cli/tests/source_install.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-toggles.png",
@@ -4755,7 +4756,7 @@
         "docs/screenshots/toggle-motion/native-toggle-motion-nova-light-outline-quarter.png",
         "docs/screenshots/toggle-standalone/summary.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "toggleVariants"
       ]

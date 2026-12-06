@@ -1266,5 +1266,21 @@ The real native keyboard scenario and 40 Chromium/UI Automation phases cover
 both Nova and Vega in both modes. Authored semantic Text supplies an unnamed
 custom Toggle's accessible name. Bare visual Text still has no automatic
 name projection on this renderer revision, so the strict audit keeps Toggle
-in progress. The [matching and remaining cases](screenshots/toggle-standalone/summary.json)
+in progress. The [matching and remaining cases](https://github.com/Jianqoq/gfx_ui_shadcn/blob/eed781ff57e39e16d29facb818418ce6f7f76843/docs/screenshots/toggle-standalone/summary.json)
 are tied to the same Release executable.
+
+## Standalone Toggle acceptance pairing
+
+The standalone Toggle acceptance revision pins renderer
+ccf6d7cf77906ae93c7f7729602f3914f6bef2cd. The renderer supplies name fallback
+from visible plain Text only when a control opts into that policy. Toggle opts in
+when configuring authored content. Explicit names and label references retain
+precedence, and semantic flags continue to exclude hidden or protected content.
+
+The renderer passed 2,328 Release tests with three existing ignores, four
+documentation tests with one existing ignore, formatting and strict Release
+Clippy. On the exact Git pairing, the new
+[standalone comparison](screenshots/toggle-standalone/summary.json)
+matches 40 Chromium states and 200 Windows UI Automation nodes across Nova
+and Vega in both modes. Native mouse, Space and Enter tests pass in all four
+profiles. This pairing is independent of App adoption.
