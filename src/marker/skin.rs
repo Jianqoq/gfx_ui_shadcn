@@ -9,15 +9,17 @@ use gfx_ui::{
     lib::taffy::{Display, LengthPercentage},
     prelude::*,
     props::BorderWidths,
-    text::{TextAlign, TextStyle, TextWrap},
+    text::{TextAlign, TextStyle, TextStyleOverlay, TextWrap},
     var::StateCell,
 };
 pub(super) fn root(
-    ctx: &mut BuildContext,
+    ctx: &BuildContext,
     root: &mut impl MarkerSurface,
     part: &Part,
     theme: &Theme,
     variant: StateCell<MarkerVariant>,
+    hovered: StateCell<bool>,
+    text: &TextStyleOverlay,
 ) -> gfx_ui::errors::Result<()> {
     let b = &part.bindings;
     root.display(flex())
@@ -46,16 +48,32 @@ pub(super) fn root(
         }));
     let t = theme.tokens.clone();
     surface.border_color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
-    let t = theme.tokens.clone();
-    ctx.provide_default_text_style(
-        root.id(),
-        b.value([t.dependency()], move || TextStyle {
-            font_size: Some(14.),
-            line_height: Some(20.0.into()),
-            align: Some(TextAlign::Left),
-            color: Some(Brush::Solid(t.get_val().muted_foreground)),
-            ..Default::default()
-        }),
+    let tokens = theme.tokens.clone();
+    let facts = part.facts();
+    text.set(
+        ctx,
+        b.value(
+            [
+                tokens.dependency(),
+                facts.dependency(),
+                hovered.dependency(),
+            ],
+            move || {
+                let tokens = tokens.get_val();
+                let color = if facts.get_val().anchor && hovered.get_val() {
+                    tokens.foreground
+                } else {
+                    tokens.muted_foreground
+                };
+                TextStyle {
+                    font_size: Some(14.),
+                    line_height: Some(20.0.into()),
+                    align: Some(TextAlign::Left),
+                    color: Some(Brush::Solid(color)),
+                    ..Default::default()
+                }
+            },
+        ),
     )?;
     Ok(())
 }
@@ -132,16 +150,15 @@ pub(super) fn content(
     root.display(Display::Block).min_width(px(0.));
     root.surface_mut().color(Color::TRANSPARENT);
     let facts = part.facts();
-    root.flex_shrink(&b.cell(
-        [facts.dependency()],
-        move || if facts.get_val() { 0. } else { 1. },
-    ));
+    root.flex_shrink(&b.cell([facts.dependency()], move || {
+        if facts.get_val().separator { 0. } else { 1. }
+    }));
     root.flex_grow(0.);
     let facts = part.facts();
     ctx.provide_default_text_style(
         root.id(),
         b.value([facts.dependency()], move || TextStyle {
-            align: facts.get_val().then_some(TextAlign::Center),
+            align: facts.get_val().separator.then_some(TextAlign::Center),
             wrap: Some(TextWrap::WordOrGlyph),
             ..Default::default()
         }),

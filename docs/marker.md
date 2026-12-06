@@ -20,6 +20,19 @@ boxes, border and caller-owned focus and activation all use that root. `Marker` 
 a DynChildren root and its existing child handle. Caller width, color and other style overrides
 can be applied to the configured root through ordinary native styling.
 
+The pinned anchor-only selectors act on the actual source element tag. A source anchor gets a
+3px-offset underline at rest and on hover, with foreground ink on hover. An anchor placeholder
+gets the same styling even without an href. An unrelated root with the accessibility Link role
+retains ordinary Marker colors and no underline. `MarkerRender<TextLink>` uses the authored
+link's own native focus, keyboard and navigation behavior. Custom native surfaces can declare
+their source tag through `DataAttributes::set_source_element`.
+
+The original Marker recipe installed no root decoration. The skin now resolves the root's tag
+through the shared structural index and supplies a paint-only underline at that root. The
+renderer projects the decoration into in-flow text while preserving its originating color.
+A caller's authored foreground still wins. The Marker text recipe uses its own same-root
+overlay, so rebinding a wrapped widget's default style cannot erase the Marker recipe.
+
 Marker and standalone MarkerIcon both provide a 16px fallback and inherited currentColor to
 descendant SVGs. The previous convenience glyph was sized correctly, but a caller-authored
 SVG inside a wrapper used its own intrinsic 24px viewbox. The fallback now resolves through
@@ -84,12 +97,23 @@ InvokePattern and keyboard focusability. The inline link exposes ControlType.Hyp
 decorative image nodes are absent. Both engines leave button focus before sampling the resting
 border, because Chromium's UA outline crosses that edge.
 
-The 4 scenes and 20 states cover 1,420 part boxes, 424 generated-line checks and 24 solid
+The 4 scenes and 20 states cover 1,540 part boxes, 424 generated-line checks and 24 solid
 paint samples. Maximum raw geometry difference is 0.013671875px. All solid samples match
 within two RGB levels. The matrix includes live LTR → RTL → LTR and all three variants.
 It checks both separator edges against the browser's physical margins and verifies Tab
 onto the two standalone links. The 900 × 1140 viewport gives the extra two lines room to
 fit without shrinking earlier flex items.
+
+The authored-root capture adds 24 raster comparisons across resting and hovered anchors,
+placeholders and role-only links. The paired scans verify the actual decoration row and text
+ink. Both engines activate the actionable anchor on Enter and skip the placeholder on Tab.
+Windows UI Automation publishes the authored anchor as Hyperlink with InvokePattern and the
+role-only link as Hyperlink without InvokePattern. The placeholder is nonfocusable.
+
+[Chromium actionable anchor](screenshots/browser-marker-nova-light-anchor-root-hover.png) ·
+[DX12 actionable anchor](screenshots/native-marker-nova-light-anchor-root-hover.png) ·
+[Chromium placeholder](screenshots/browser-marker-vega-dark-anchor-placeholder-hover.png) ·
+[DX12 placeholder](screenshots/native-marker-vega-dark-anchor-placeholder-hover.png)
 
 The independent scene must supply its browser body's 14px/20px font context. An initial native
 fixture inherited default 16px/24px for standalone Content and wrapped into a different height.

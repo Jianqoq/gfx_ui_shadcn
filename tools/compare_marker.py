@@ -15,6 +15,30 @@ def css_pixels(style, field="width"):
     return float(style[field].removesuffix("px"))
 
 
+def anchor_ink(image, label_width):
+    # The fixture captions have no descenders. A near-continuous row in the final
+    # quarter of the label box is decoration, independently of glyph antialiasing.
+    image = image.convert("RGB")
+    background = image.getpixel((image.width - 1, image.height - 1))
+    width = round(label_width)
+    rows = []
+    for y in range(image.height):
+        pixels = [image.getpixel((x, y)) for x in range(width)]
+        rows.append([
+            pixel for pixel in pixels
+            if max(abs(a - b) for a, b in zip(pixel, background, strict=True)) > 40
+        ])
+    ink = max((pixel for row in rows for pixel in row),
+              key=lambda pixel: sum(abs(a - b) for a, b in zip(pixel, background, strict=True)))
+    underline = any(len(row) >= width * .7 for row in rows[image.height * 3 // 4:])
+    return ink, underline
+
+
+def crop_anchor(image, box):
+    return image.crop((round(box["x"]), round(box["y"]),
+                       round(box["x"] + box["width"]), round(box["y"] + box["height"])))
+
+
 def compare(paths, complete):
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     for name, expected in source["sources"].items():
@@ -23,7 +47,7 @@ def compare(paths, complete):
     reference = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
     cases = {(r["style"], r["mode"], r["name"]): r for r in source["reports"]}
     seen, differences, paint = set(), [], []
-    boxes_count = lines_count = states = samples = 0
+    boxes_count = lines_count = states = samples = anchor_samples = 0
     max_error = 0.
     for path in paths:
         native = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -136,11 +160,36 @@ def compare(paths, complete):
                 if max(abs(a-b) for a,b in zip(value, target, strict=True)) > 2:
                     paint.append({"case":key,"part":part,"native":value,"official":target})
                 samples += 1
+            if native["anchors"].keys() != browser["anchors"].keys():
+                raise ValueError(f"Missing anchor root images {key}")
+            for part, authored in browser["anchors"].items():
+                source_hover = ROOT / authored["frame"]
+                if hashlib.sha256(source_hover.read_bytes()).hexdigest() != authored["sha256"]:
+                    raise ValueError(f"Changed browser anchor raster {key}: {part}")
+                native_hover = ROOT / native["anchors"][part]
+                with Image.open(source_hover) as hovered_browser, Image.open(native_hover) as hovered_native:
+                    for name, a, b in [
+                        ("rest", crop_anchor(image, actual_boxes[part]), crop_anchor(browser_image, expected_boxes[part])),
+                        ("hover", hovered_native, hovered_browser),
+                    ]:
+                        if a.size != b.size:
+                            raise ValueError(f"Mismatched anchor crops {key}: {part}/{name}")
+                        width = expected_boxes[part + "-label"]["width"]
+                        value, line = anchor_ink(a, width)
+                        target, browser_line = anchor_ink(b, width)
+                        selector = authored["hovered" if name == "hover" else "resting"]["underline"] == "underline"
+                        if (browser_line != selector or line != browser_line
+                                or max(abs(x - y) for x, y in zip(value, target, strict=True)) > 5):
+                            paint.append({"case":key, "part":part, "phase":name,
+                                          "native_ink":value, "official_ink":target,
+                                          "native_line":line, "official_line":browser_line,
+                                          "source_selector":selector})
+                        anchor_samples += 1
     if complete and seen != set(cases):
         raise ValueError(f"Incomplete native matrix {set(cases)-seen}")
     return {"native_scenes":len(seen),"source_scenes":len(cases),"native_states":states,
             "box_comparisons":boxes_count,"generated_line_comparisons":lines_count,
-            "paint_samples":samples,"maximum_geometry_error":max_error,
+            "paint_samples":samples,"anchor_raster_comparisons":anchor_samples,"maximum_geometry_error":max_error,
             "full_matrix_complete":seen==set(cases),"reference_sha256":reference,
             "differences":differences,"paint_differences":paint,"full_component_parity":False,
             "not_compared":["alternate root layouts","browser UA focus paint","full raster parity"]}

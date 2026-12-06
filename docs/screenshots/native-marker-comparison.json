@@ -2,12 +2,13 @@
   "native_scenes": 4,
   "source_scenes": 4,
   "native_states": 20,
-  "box_comparisons": 1420,
+  "box_comparisons": 1540,
   "generated_line_comparisons": 424,
   "paint_samples": 24,
+  "anchor_raster_comparisons": 24,
   "maximum_geometry_error": 0.013671875,
   "full_matrix_complete": true,
-  "reference_sha256": "ef0fc4a6b259af07ba38bc7e46e1af77635bccf280c397317b000f7eb17ef7e1",
+  "reference_sha256": "14ac7d321e6185ae3c0ab30adeb04d499f802d1a6ed087bee40198fadfb64f85",
   "differences": [],
   "paint_differences": [],
   "full_component_parity": false,
@@ -16,5 +17,5 @@
     "browser UA focus paint",
     "full raster parity"
   ],
-  "native_binary_sha256": "d2adc2ab796f50c119fe57f1cd4caad193e2d4762741022a355867b34cdc8cad"
+  "native_binary_sha256": "9649d0692ecbec3e29106529d3b736f328aa3f3784f0e14a764c0b401dda9bef"
 }

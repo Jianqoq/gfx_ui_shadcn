@@ -1,10 +1,11 @@
 //! Independently composable native parts of the pinned Base Marker recipe.
+mod anchor;
 mod context;
 mod skin;
 use crate::{
     data,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
-    prose::{ProseContext, ProseScope},
+    prose::{ProseContext, ProseScope, TextLink},
     theme::Theme,
 };
 use context::{Kind, Part};
@@ -14,6 +15,7 @@ use gfx_ui::{
     elements::{DynChildren, Rect, Svg, SvgDocument},
     layout::StyleExt,
     macros::component,
+    text::TextStyleOverlay,
     var::{State, StateCell},
 };
 
@@ -78,6 +80,12 @@ impl MarkerSurface for DynChildren {
     }
 }
 
+impl MarkerSurface for TextLink {
+    fn marker_surface_mut(&mut self) -> &mut Rect {
+        self.root.as_mut()
+    }
+}
+
 /// Marker with a dynamic authored child host.
 pub type Marker = MarkerRender<DynChildren>;
 
@@ -98,17 +106,25 @@ pub struct MarkerRender<W: MarkerSurface = DynChildren> {
     data: Option<data::Provider>,
     #[default(None)]
     direction: Option<LayoutDirectionReading>,
+    #[default(anchor::Anchor::default())]
+    anchor: anchor::Anchor,
+    #[default(None)]
+    text: Option<TextStyleOverlay>,
 }
 impl<W: MarkerSurface> MarkerRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Marker)?);
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
         self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        self.text = Some(ctx.text_style_overlay(self.root.as_ref())?);
         skin::provide_icons(ctx, self.root.as_ref())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.direction.as_ref().unwrap().prepare(ctx)?;
-        self.part.as_ref().unwrap().prepare(ctx)
+        let part = self.part.as_ref().unwrap();
+        part.prepare(ctx)?;
+        self.anchor
+            .prepare(ctx, self.root.as_mut(), part.facts().get_val().anchor)
     }
     pub fn configure(
         &mut self,
@@ -136,7 +152,15 @@ impl<W: MarkerSurface> MarkerRender<W> {
                     .with("variant", v.as_str()),
             );
         });
-        skin::root(ctx, self.root.as_mut(), part, theme, variant.clone())?;
+        skin::root(
+            ctx,
+            self.root.as_mut(),
+            part,
+            theme,
+            variant.clone(),
+            self.anchor.hovered(),
+            self.text.as_ref().unwrap(),
+        )?;
         // Taffy's flex direction is a local declaration. Resolve the authored
         // direction through the same window scope as other native flex recipes.
         let flow = self.direction.as_ref().unwrap().source();

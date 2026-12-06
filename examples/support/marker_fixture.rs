@@ -1,5 +1,6 @@
 //! Actual Marker parts, retained geometry and native custom-root activation.
 use gfx_ui_shadcn::{
+    data::{DataAttributes, SourceElement},
     gfx_ui::{
         Color,
         build::{BuildContext, Widget},
@@ -15,7 +16,9 @@ use gfx_ui_shadcn::{
     marker::{
         Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerRender, MarkerSurface, MarkerVariant,
     },
-    prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents},
+    prose::{
+        InlineContent, InlineLink, InlineNode, InlineText, TextLink, TextLinkEvents, TextLinkProps,
+    },
     theme::Theme,
 };
 use serde_json::{Value, json};
@@ -27,6 +30,7 @@ pub struct Fixture {
     pub variant: StateCell<MarkerVariant>,
     direction: StateCell<LayoutDirection>,
     pub presses: StateCell<u32>,
+    link_presses: StateCell<u32>,
     boxes: NamedGeometry,
     lines: NamedGeometry,
 }
@@ -36,6 +40,7 @@ impl Default for Fixture {
             variant: StateCell::new(MarkerVariant::Separator),
             direction: StateCell::new(LayoutDirection::Ltr),
             presses: StateCell::new(0),
+            link_presses: StateCell::new(0),
             boxes: Default::default(),
             lines: Default::default(),
         }
@@ -91,6 +96,7 @@ impl Fixture {
             "state": {
                 "variant": self.variant.get_val().as_str(),
                 "presses": self.presses.get_val(),
+                "linkPresses": self.link_presses.get_val(),
                 "direction": match self.direction.get_val() {
                     LayoutDirection::Ltr => "ltr",
                     LayoutDirection::Rtl => "rtl",
@@ -271,10 +277,57 @@ struct AuthoredButton {
     content: MarkerContent,
 }
 
+#[component(hierarchy:root { caption })]
+struct AuthoredLink {
+    #[child]
+    root: DataAttributes<MarkerRender<Rect>>,
+    #[child]
+    caption: MarkerContent,
+}
+
+#[derive(Clone, Copy)]
+enum LinkKind {
+    Placeholder,
+    SemanticRole,
+}
+
+impl AuthoredLink {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        fixture: &Fixture,
+        kind: LinkKind,
+    ) -> anyhow::Result<()> {
+        let (id, label, tag) = match kind {
+            LinkKind::Placeholder => ("anchor-placeholder", "Old files", SourceElement::Link),
+            LinkKind::SemanticRole => ("semantic-link", "Role label", SourceElement::Other),
+        };
+        self.root.set_source_element(ctx, Some(tag))?;
+        self.root
+            .root
+            .configure(ctx, theme, MarkerProps::default())?;
+        text(&mut self.caption, ctx, theme, vec![InlineNode::text(label)])?;
+        fixture.record(ctx, id, self.root.root.root.as_mut())?;
+        fixture.record(ctx, &format!("{id}-label"), self.caption.as_mut())?;
+        fixture.lines(ctx, id, self.root.root.as_mut())?;
+        let root = self.root.root.root.as_mut();
+        match kind {
+            LinkKind::SemanticRole => {
+                root.semantic_role(SemanticRole::Link)
+                    .accessible_name(label);
+                root.interaction_handle().set_focus_target(true);
+            }
+            LinkKind::Placeholder => {}
+        }
+        Ok(())
+    }
+}
+
 #[component(hierarchy:root {page {
     rows live_direction { live {live_icon live_content} } links button standalone outer
     icons { icons_marker { icon_wrapper { automatic_icon sized_icon } } standalone_icon { standalone_glyph } }
-    mixed_content
+    mixed_content anchor_stack { action_link anchor_placeholder semantic_link }
 }})]
 pub struct Case {
     #[child]
@@ -315,6 +368,14 @@ pub struct Case {
     standalone_glyph: Svg,
     #[child]
     mixed_content: MarkerContent,
+    #[child]
+    anchor_stack: Rect,
+    #[child]
+    action_link: MarkerRender<TextLink>,
+    #[child]
+    anchor_placeholder: AuthoredLink,
+    #[child]
+    semantic_link: AuthoredLink,
     #[default(Fixture::default())]
     pub fixture: Fixture,
     #[default(State::new(String::new()))]
@@ -543,6 +604,45 @@ impl Case {
         )?;
         self.fixture
             .record(ctx, "mixed-content", self.mixed_content.as_mut())?;
+
+        self.anchor_stack
+            .color(Color::TRANSPARENT)
+            .position(absolute())
+            .inset_left(px(560.))
+            .inset_top(px(36.))
+            .width(px(260.))
+            .flex_direction(flex_column())
+            .gap(px(12.));
+        let presses = self.fixture.link_presses.clone();
+        self.action_link.root.configure(
+            ctx,
+            theme,
+            None,
+            TextLinkProps {
+                label: "View files",
+                href: Some("#files"),
+                accessible_name: None,
+            },
+            TextLinkEvents::new(move |_, _| {
+                presses.set(presses.get_val() + 1);
+                Ok(())
+            }),
+        )?;
+        self.action_link
+            .configure(ctx, theme, MarkerProps::default())?;
+        self.fixture
+            .record(ctx, "anchor-root", self.action_link.root.root.as_mut())?;
+        self.fixture.record(
+            ctx,
+            "anchor-root-label",
+            self.action_link.root.label.as_mut(),
+        )?;
+        self.fixture
+            .lines(ctx, "anchor-root", self.action_link.as_mut())?;
+        self.anchor_placeholder
+            .configure(ctx, theme, &self.fixture, LinkKind::Placeholder)?;
+        self.semantic_link
+            .configure(ctx, theme, &self.fixture, LinkKind::SemanticRole)?;
 
         let mut commands = Vec::new();
         for (name, direction) in [("ltr", LayoutDirection::Ltr), ("rtl", LayoutDirection::Rtl)] {

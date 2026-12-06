@@ -43,6 +43,20 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         );
         phases.push(json!({"variant":variant,"direction":direction,"snapshot":snapshot}));
     }
+    let mut anchor_frames = serde_json::Map::new();
+    for id in ["anchor-root", "anchor-placeholder", "semantic-link"] {
+        let node = ui.find_by_id(id).await?.snapshot().await?;
+        let b = node.bounds;
+        ui.move_mouse((b.x + b.width - 8., b.y + b.height / 2.))
+            .await?;
+        idle(&ui).await?;
+        let frame = format!("artifacts/native-marker-{style}-{mode}-{id}-hover.png");
+        ui.screenshot_logical((b.x as u32, b.y as u32, b.width as u32, b.height as u32))
+            .await?
+            .save(&frame)?;
+        anchor_frames.insert(id.to_owned(), json!(frame));
+    }
+    ui.move_mouse((880., 1120.)).await?;
     let snapshot = ui.semantics_snapshot().await?;
     let exposed_images = snapshot
         .nodes
@@ -73,12 +87,18 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         anyhow::ensure!(node.role == SemanticRole::Link && node.invokable);
         tab_links.push(name);
     }
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    ui.wait_for_id("anchor-root").focused(true).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    ui.wait_for_id("semantic-link").focused(true).await?;
     ui.click((880., 1080.), MouseButton::Left).await?;
     ui.wait_for_name("release notes").focused(false).await?;
     ui.wait_for_id("button").focused(false).await?;
     let activation = read(&ui).await?["state"].clone();
     anyhow::ensure!(
-        activation["presses"] == 2 && exposed_images == 0,
+        activation["presses"] == 2 && activation["linkPresses"] == 1 && exposed_images == 0,
         "Marker activation or decoration semantics differ"
     );
     let frame = format!("artifacts/native-marker-{style}-{mode}-default.png");
@@ -88,7 +108,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-marker-{style}-{mode}-default.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"name":"default","phases":phases,
-            "activation":activation,"tabLinks":tab_links,"exposedImages":exposed_images,"frame":frame,
+            "activation":activation,"anchors":anchor_frames,"tabLinks":tab_links,"exposedImages":exposed_images,"frame":frame,
             "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(reference)),
             "full_component_parity":false
         }))?,

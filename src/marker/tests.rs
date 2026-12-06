@@ -428,3 +428,89 @@ fn marker_tracks_inherited_inline_direction_without_remounting_its_authored_root
         }
     });
 }
+
+#[test]
+fn marker_root_link_style_follows_source_tag_not_semantic_role() {
+    use crate::data::SourceElement;
+
+    with_build_context(|ctx| {
+        let mut marker = DataAttributes::<MarkerRender<Rect>>::build(ctx).unwrap();
+        marker
+            .root
+            .configure(ctx, &Theme::default(), MarkerProps::default())
+            .unwrap();
+        marker
+            .root
+            .root
+            .semantic_role(SemanticRole::Link)
+            .accessible_name("Authored role");
+        let owner = marker.root.root.id();
+        let ink = Color::rgb(171, 59, 81);
+        ctx.provide_text_style(
+            owner,
+            gfx_ui::text::TextStyle {
+                color: Some(gfx_ui::Brush::Solid(ink)),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+
+        for (tag, decorated) in [
+            (Some(SourceElement::Other), false),
+            (Some(SourceElement::Link), true),
+            (None, false),
+        ] {
+            marker.set_source_element(ctx, tag).unwrap();
+            settled_semantic_snapshot(marker.as_mut(), ctx, (128., 48.)).unwrap();
+            assert_eq!(marker.root.anchor.paint().is_some(), decorated);
+            if let Some(paint) = marker.root.anchor.paint() {
+                assert_eq!(paint.underline.offset(), 3.0);
+                assert_eq!(paint.color, ink);
+            }
+            assert_eq!(marker.root.root.id(), owner);
+        }
+    });
+}
+
+#[test]
+fn marker_link_keeps_its_recipe_when_the_authored_host_rebinds() {
+    use crate::prose::{TextLinkEvents, TextLinkProps};
+
+    with_build_context(|ctx| {
+        let mut marker = MarkerRender::<TextLink>::build(ctx).unwrap();
+        let theme = Theme::default();
+        marker
+            .configure(ctx, &theme, MarkerProps::default())
+            .unwrap();
+        marker.root.root.automation_id("rebound-marker");
+
+        for (label, href) in [("Link one", Some("#one")), ("Placeholder", None)] {
+            marker
+                .root
+                .configure(
+                    ctx,
+                    &theme,
+                    None,
+                    TextLinkProps {
+                        label,
+                        href,
+                        accessible_name: None,
+                    },
+                    if href.is_some() {
+                        TextLinkEvents::new(|_, _| Ok(()))
+                    } else {
+                        TextLinkEvents::default()
+                    },
+                )
+                .unwrap();
+            let tree = settled_semantic_snapshot(marker.as_mut(), ctx, (128., 48.)).unwrap();
+            let node = tree.unique_node_by_automation_id("rebound-marker").unwrap();
+            assert_eq!(node.focusable, href.is_some());
+            assert_eq!(node.invokable, href.is_some());
+            assert_eq!(
+                marker.anchor.paint().unwrap().color,
+                theme.tokens.get_val().muted_foreground
+            );
+        }
+    });
+}

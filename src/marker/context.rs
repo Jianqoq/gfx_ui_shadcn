@@ -11,6 +11,12 @@ pub(super) enum Kind {
     Icon,
     Content,
 }
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) struct Facts {
+    pub anchor: bool,
+    pub separator: bool,
+}
+
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
 impl PartFamily for Family {
@@ -18,12 +24,12 @@ impl PartFamily for Family {
     const ATTRIBUTE_SELECTORS: bool = true;
     type Kind = Kind;
     type Scope = ();
-    type Facts = bool;
+    type Facts = Facts;
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
         data: &data::Reading,
-    ) -> gfx_ui::errors::Result<HashMap<ElementId, bool>> {
+    ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts = HashMap::with_capacity(live.len());
         for (&id, entry) in live {
             // Named group selectors match any qualifying ancestor, including through a nested
@@ -33,7 +39,9 @@ impl PartFamily for Family {
                     live.get(&a.id()).is_some_and(|p| p.kind == Kind::Marker)
                         && data.matches(ctx, a.id(), "variant", "separator")
                 });
-            facts.insert(id, separator);
+            let anchor = entry.kind == Kind::Marker
+                && data.element(ctx, id) == Some(data::SourceElement::Link);
+            facts.insert(id, Facts { anchor, separator });
         }
         Ok(facts)
     }

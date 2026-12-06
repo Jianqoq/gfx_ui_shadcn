@@ -13,6 +13,7 @@ async function read(page){return page.evaluate(()=>{
  return {boxes,lines,state:JSON.parse(document.querySelector('[data-testid=state]').textContent)};
 });}
 try{
+ await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const reports=[];
  for(const style of ['nova','vega'])for(const mode of ['light','dark']){
   const page=await browser.newPage({viewport:{width:900,height:1140}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -30,6 +31,25 @@ try{
    }
    phases.push({variant,direction,snapshot});
   }
+  const anchors={};
+  for(const id of ['anchor-root','anchor-placeholder','semantic-link']){
+   const root=page.getByTestId(id);
+   const read=()=>root.evaluate(el=>{
+    const style=getComputedStyle(el);
+    return {color:style.color,underline:style.textDecorationLine,offset:style.textUnderlineOffset};
+   });
+   const resting=await read();
+   await root.hover();
+   await settle(page);
+   const hovered=await read();
+   const decorated=id!=='semantic-link';
+   if((hovered.underline==='underline')!==decorated || (hovered.color!==resting.color)!==decorated
+      || (hovered.offset==='3px')!==decorated)throw Error('Unexpected anchor selector behavior '+id);
+   const frame='artifacts/browser-marker-'+style+'-'+mode+'-'+id+'-hover.png';
+   const bytes=await root.screenshot({path:path.join(repo,frame)});
+   anchors[id]={resting,hovered,frame,sha256:createHash('sha256').update(bytes).digest('hex')};
+   await page.mouse.move(880,1120);
+  }
   const exposedImages=await page.getByRole('img',{name:'Decorative marker icon'}).count();
   const button=page.getByRole('button',{name:'Interactive marker',exact:true});
   await page.getByTestId('details-link').focus();await page.keyboard.press('Tab');
@@ -44,13 +64,22 @@ try{
    }
    tabLinks.push(name);
   }
+  const anchor=page.getByRole('link',{name:'View files',exact:true});
+  await page.keyboard.press('Tab');
+  if(!(await anchor.evaluate(el=>document.activeElement===el)))throw Error('Tab did not enter the authored anchor');
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  if(!(await page.getByRole('link',{name:'Role label',exact:true}).evaluate(el=>document.activeElement===el))){
+   throw Error('Tab did not skip the anchor placeholder');
+  }
   const underlined=await page.evaluate(()=>['summary-link','release-link'].map(id=>
    getComputedStyle(document.querySelector('a[data-testid='+id+']')).textDecorationLine.includes('underline')
   ));
   if(underlined[0]!==true || underlined[1]!==false)throw Error('Unexpected standalone link rule');
   await settle(page);
   const activation=await page.getByTestId('state').evaluate(el=>JSON.parse(el.textContent));
-  if(activation.presses!==2||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
+  if(activation.presses!==2||activation.linkPresses!==1||exposedImages!==0)throw Error(`Bad source semantics ${JSON.stringify({activation,exposedImages})}`);
   const nestedOverride=await page.evaluate(()=>{
    const outer=document.querySelector('[data-testid=outer]'),content=document.querySelector('[data-testid=nested-content]');
    outer.style.width='120px';content.style.width='300px';
@@ -63,7 +92,7 @@ try{
   await page.mouse.click(880,1080);await settle(page);
   if(await button.evaluate(el=>document.activeElement===el))throw Error('Marker still focused in the resting capture');
   const frame=`artifacts/browser-marker-${style}-${mode}-default.png`;await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});await page.screenshot({path:path.join(repo,frame)});
-  if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,name:'default',phases,activation,exposedImages,nestedOverride,tabLinks,underlined,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}: captured`,phases[0].snapshot.boxes.length,'boxes');
+  if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,name:'default',phases,activation,exposedImages,nestedOverride,tabLinks,underlined,anchors,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}: captured`,phases[0].snapshot.boxes.length,'boxes');
  }
  const paths=['upstream/base/marker.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/marker.html','reference/marker.tsx','reference/capture-marker.mjs','reference/package-lock.json','reference/generated/reference.css','reference/generated/nova/marker.tsx','reference/generated/vega/marker.tsx','upstream/build/create-style-map.ts','upstream/build/transform-style-map.ts','upstream/build/base-registry.ts','upstream/build/shadcn-tailwind-4.23.0.css','assets/Inter.ttf'];
  const sources=Object.fromEntries(await Promise.all(paths.map(async file=>[file,createHash('sha256').update(await fs.readFile(path.join(repo,file))).digest('hex')])));

@@ -11,6 +11,7 @@ const variants=['default','separator','border'] as const;
 function Scene(){
  const [variant,setVariant]=React.useState<typeof variants[number]>('separator'),[presses,setPresses]=React.useState(0);
  const [direction,setDirection]=React.useState<'ltr'|'rtl'>('ltr');
+ const [linkPresses,setLinkPresses]=React.useState(0);
  React.useLayoutEffect(()=>{
   (window as any).updateMarker=([next,flow]:[typeof variant,typeof direction])=>{
    setVariant(next);
@@ -53,7 +54,19 @@ function Scene(){
    <br />
    {'See '}<span><a href="#release-notes" data-testid="release-link">release notes</a></span>{' next.'}
   </MarkerContent>
-  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses,direction})}</output>
+  <div style={{position:'absolute',left:560,top:36,width:260,display:'flex',flexDirection:'column',gap:12}}>
+   <Marker data-testid="anchor-root" render={<a href="#files"/>} onClick={event=>{
+    event.preventDefault();
+    setLinkPresses(value=>value+1);
+   }}><MarkerContent data-testid="anchor-root-label">View files</MarkerContent></Marker>
+   <Marker data-testid="anchor-placeholder" render={<a/>}>
+    <MarkerContent data-testid="anchor-placeholder-label">Old files</MarkerContent>
+   </Marker>
+   <Marker data-testid="semantic-link" render={<div role="link" tabIndex={0} aria-label="Role label"/>}>
+    <MarkerContent data-testid="semantic-link-label">Role label</MarkerContent>
+   </Marker>
+  </div>
+  <output data-testid="state" style={{display:'none'}}>{JSON.stringify({variant,presses,direction,linkPresses})}</output>
  </main>;
 }
 createRoot(document.getElementById('root')!).render(<Scene/>);
