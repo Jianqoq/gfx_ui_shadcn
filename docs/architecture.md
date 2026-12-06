@@ -169,12 +169,24 @@ state cells through resize without remounting.
 
 FieldSet models the first legend outside the anonymous flex content box. Only that first legend
 escapes disabled availability; the remaining content inherits it. The legend's own margin, rather
-than a second root gap, separates content. FieldLabel uses the installed recipe's 19.25px snug line height; FieldTitle uses 20px after the
-official installer merges its later text-sm utility. Standalone Label keeps 14px and descriptions
-use 21px. The native
-browser comparison exposed a renderer root-alias position bug: external children of a nested
-component used an ancestor's origin. The pinned core revision propagates each component root's
-layout-global position and has a permanent multi-level composition regression.
+than a second root gap, separates content. Field typography lives on the part owners.
+FieldContent supplies unitless snug leading; FieldLabel resolves it to 19.25px at 14px.
+FieldTitle uses the installed text-sm leading, 20px at its default 14px size.
+Description uses unitless normal leading, 21px at 14px. Title and legend inherit the real
+ancestor's foreground, with theme ink for standalone instances lacking that declaration.
+An invalid Field supplies destructive ink. Description, separator captions and error
+feedback declare their own local colors. Error markers read the alert's effective color
+and the retained row text uses its normal inherited declarations.
+
+These rules reach authored hierarchy children and dynamically mounted content through
+the renderer cascade. Explicit owner and Text declarations take priority. A changed theme
+or input context updates the current declaration without rebuilding content. Empty title
+slots leave flex layout, and disabled title opacity groups the complete physical subtree,
+including externally authored descendants.
+
+A renderer root-alias position bug had put external children at an ancestor's origin.
+The pinned core revision propagates the component root's layout-global position and
+covers the fix with a permanent multi-level composition regression.
 
 Associated labels request focus before deferred activation of the target's existing transaction.
 They neither synthesize pointer input nor mutate checked values directly. The painted outer ring

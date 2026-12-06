@@ -8,6 +8,7 @@ pub(crate) mod labelable;
 mod root;
 mod separator;
 mod text;
+mod typography;
 use crate::{checkable::CheckableState, text_field::TextFieldState};
 pub use container::{Field, FieldContent, FieldGroup, FieldSet};
 pub use error::{FieldError, FieldErrorState};

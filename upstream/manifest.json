@@ -1995,6 +1995,9 @@
       ],
       "native_module": "src/field.rs",
       "semantic_tests": [
+        "examples/field_part_typography.rs",
+        "tests/field_typography.rs",
+        "tools/compare_field_part_typography.py",
         "examples/field_error_rows.rs",
         "field_error_rows_keep_deduplicated_slot_identity_until_the_slot_disappears",
         "examples/field_child_width.rs",
@@ -2026,6 +2029,7 @@
         "examples/checkbox_async_validation.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/field-part-typography/summary.json",
         "docs/screenshots/field-error-rows/summary.json",
         "docs/screenshots/field-child-width/summary.json",
         "docs/screenshots/field-label-focus/summary.json",

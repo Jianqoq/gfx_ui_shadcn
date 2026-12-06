@@ -1,8 +1,9 @@
 //! Source separator text cuts out the positioned background rule without replacing its content.
+use super::typography::{SMALL_LEADING, Typography};
 use crate::{
     bindings::Bindings,
     separator::{Orientation, Separator},
-    theme::{FONT_FAMILY, Theme},
+    theme::Theme,
 };
 use gfx_ui::{
     Brush, Color,
@@ -12,7 +13,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::TextWeight,
+    text::TextStyle,
 };
 #[component(hierarchy:root {rule content {text custom}},initialize:initialize)]
 pub struct FieldSeparator {
@@ -28,9 +29,20 @@ pub struct FieldSeparator {
     pub custom: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(Typography::default())]
+    content_typography: Typography,
 }
 impl FieldSeparator {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        ctx.provide_default_text_style(
+            self.id(),
+            TextStyle {
+                font_size: Some(14.0),
+                line_height: Some(SMALL_LEADING),
+                ..Default::default()
+            },
+        )?;
+        self.content_typography.attach(ctx, self.content.id())?;
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme, text: &str, has_custom_content: bool) {
@@ -69,17 +81,14 @@ impl FieldSeparator {
         self.text
             .text(text.to_owned())
             .visible(!text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            .line_height(20.0)
-            .weight(TextWeight::NORMAL)
             .semantic_role(SemanticRole::Label)
             .accessible_name(text);
-        let t = theme.tokens.clone();
-        self.text
-            .color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(t.get_val().muted_foreground)
-            }));
+        let tokens = theme.tokens.clone();
+        self.content_typography
+            .bind(&self.bindings, [tokens.dependency()], move || TextStyle {
+                color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
+                ..Default::default()
+            });
         self.custom
             .visible(has_custom_content)
             .flex_direction(flex_row())

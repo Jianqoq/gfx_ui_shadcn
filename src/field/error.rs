@@ -1,9 +1,6 @@
 //! Reactive validation feedback with the upstream children/deduplication/list semantics.
-use crate::{
-    bindings::Bindings,
-    retained_collection::RetainedCollection,
-    theme::{FONT_FAMILY, Theme},
-};
+use super::typography::{SMALL_LEADING, Typography};
+use crate::{bindings::Bindings, retained_collection::RetainedCollection, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -13,8 +10,8 @@ use gfx_ui::{
     prelude::*,
     props::BorderRadius,
     semantics::SemanticRole,
-    text::TextWeight,
-    var::{Derived, DerivedCell, State, StateCell},
+    text::{TextColorReading, TextColorScope, TextStyle, TextWeight},
+    var::{Derived, State, StateCell},
 };
 use std::{collections::HashSet, rc::Rc};
 
@@ -46,12 +43,6 @@ enum Content {
 struct ErrorItem {
     index: usize,
     text: String,
-}
-
-#[derive(Clone, Copy, PartialEq)]
-struct RowStyle {
-    color: Color,
-    marker: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -117,17 +108,20 @@ impl ErrorLine {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
-    fn configure(&mut self, item: State<ErrorItem>, style: &StateCell<RowStyle>) {
+    fn configure(
+        &mut self,
+        item: State<ErrorItem>,
+        marker: &StateCell<bool>,
+        color: &State<Option<Brush>>,
+    ) {
         let text = self
             .bindings
             .value([item.dependency()], move || item.get_ref().text.clone());
-        let appearance = style.clone();
-        let color = self.bindings.value([appearance.dependency()], move || {
-            Brush::Solid(appearance.get_val().color)
-        });
-        let appearance = style.clone();
-        let marker = self.bindings.cell([appearance.dependency()], move || {
-            appearance.get_val().marker
+        let ink = color.clone();
+        let color = self.bindings.value([ink.dependency()], move || {
+            ink.get_ref()
+                .clone()
+                .unwrap_or(Brush::Solid(Color::TRANSPARENT))
         });
         self.root
             .color(Color::TRANSPARENT)
@@ -136,7 +130,7 @@ impl ErrorLine {
             .semantic_role(SemanticRole::ListItem)
             .accessible_name(&text);
         self.bullet
-            .visible(&marker)
+            .visible(marker)
             .color(&color)
             .width(px(4.0))
             .height(px(4.0))
@@ -148,16 +142,11 @@ impl ErrorLine {
         self.bullet.exclude_from_semantics();
         self.message
             .text(&text)
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            .line_height(20.0)
-            .weight(TextWeight::NORMAL)
             .width(pct(100.0))
-            .min_width(px(0.0))
-            .color(&color);
+            .min_width(px(0.0));
     }
 }
-#[component(hierarchy:root {text list custom},initialize:initialize)]
+#[component(hierarchy:root {text list custom},initialize:initialize,prepare:prepare)]
 pub struct FieldError {
     #[child]
     pub root: Rect,
@@ -171,8 +160,12 @@ pub struct FieldError {
     pub custom: DynSlot,
     #[default(Derived::new(Vec::new()))]
     messages: Derived<Vec<ErrorItem>>,
-    #[default(DerivedCell::new(RowStyle { color: Color::TRANSPARENT, marker: false }))]
-    row_style: DerivedCell<RowStyle>,
+    #[default(Typography::default())]
+    typography: Typography,
+    #[default(None)]
+    marker_ink: Option<TextColorReading>,
+    #[default(StateCell::default())]
+    has_markers: StateCell<bool>,
     #[default(None)]
     collection: Option<RetainedCollection<ErrorItem>>,
     #[default(None)]
@@ -188,19 +181,29 @@ impl FieldError {
             super::labelable::Role::Message,
             false,
         )?);
-        let style = self.row_style.as_state().clone();
+        self.typography.attach(ctx, self.id())?;
+        let read_ink = ctx.text_color_reader(self.id(), TextColorScope::SelfAndAncestors)?;
+        let ink = read_ink.source();
+        self.marker_ink = Some(read_ink);
+        let markers = self.has_markers.clone();
         self.collection = Some(RetainedCollection::mount::<ErrorLine>(
             ctx,
             &mut self.list,
             self.messages.as_state().clone(),
             Rc::new(|left, right| left.index == right.index),
             move |line, _, item| {
-                line.configure(item.value, &style);
+                line.configure(item.value, &markers, &ink);
                 Ok(())
             },
         )?);
         self.bindings.attach(ctx, self.id())
     }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.marker_ink.as_ref().unwrap().prepare(ctx)?;
+        Ok(())
+    }
+
     pub fn configure(
         &mut self,
         _ctx: &mut BuildContext,
@@ -276,26 +279,21 @@ impl FieldError {
                 matches!(&*source.get_ref(), Content::Text(_))
             }))
             .text(&text)
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            .line_height(20.0)
-            .weight(TextWeight::NORMAL)
             .semantic_role(SemanticRole::Label)
             .accessible_name(&text)
             .width(pct(100.0))
             .min_width(px(0.0));
-        let row_style = self.row_style.clone();
-        self.bindings.on_retire(move || row_style.clear_bindings());
-        self.row_style
-            .bind_cell(&theme.tokens, move |tokens| RowStyle {
-                color: tokens.destructive,
-                marker: list == ListPresentation::Recipe,
+        let tokens = theme.tokens.clone();
+        self.typography
+            .bind(&self.bindings, [tokens.dependency()], move || TextStyle {
+                font_size: Some(14.0),
+                line_height: Some(SMALL_LEADING),
+                weight: Some(TextWeight::NORMAL),
+                color: Some(Brush::Solid(tokens.get_val().destructive)),
+                ..Default::default()
             });
-        let appearance = self.row_style.as_state().clone();
-        self.text
-            .color(self.bindings.value([appearance.dependency()], move || {
-                Brush::Solid(appearance.get_val().color)
-            }));
+        self.has_markers
+            .set_if_changed(list == ListPresentation::Recipe);
         let source = content.clone();
         self.list
             .visible(&self.bindings.cell([source.dependency()], move || {
@@ -466,11 +464,11 @@ mod tests {
     fn list_markers_use_the_browser_outside_marker_gutter() {
         gfx_ui::testing::with_build_context(|ctx| {
             let mut line = ErrorLine::build(ctx).unwrap();
-            let style = StateCell::new(RowStyle {
-                color: Color::BLACK,
-                marker: true,
-            });
-            line.configure(State::new(row(0, "An error")), &style);
+            line.configure(
+                State::new(row(0, "An error")),
+                &StateCell::new(true),
+                &State::new(Some(Brush::Solid(Color::BLACK))),
+            );
             gfx_ui::testing::semantic_snapshot(&mut *line, ctx, (240.0, 100.0)).unwrap();
             let row = line.root.get_base().world_bounds();
             let marker = line.bullet.get_base().world_bounds();

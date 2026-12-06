@@ -1235,3 +1235,22 @@ states in four themes. The independent Field source-install consumer also
 passed. Native validation regressions cover 252 grouped and 300 standalone
 Checkbox states, plus clearing and restoring Field feedback relationships.
 See the [comparison receipt](screenshots/field-error-rows/summary.json).
+
+## Field part typography candidate
+
+The component continues to use renderer bb29af36ed51a4b1054f81fc0a68c747f2e7ea04.
+Field text style defaults live on the actual part owners and reach both
+authored hierarchy and runtime children. FieldTitle applies disabled alpha
+over the whole subtree and gives the optional content host a layout box
+only when children are mounted. Caller type and color overrides continue
+to follow the native cascade.
+
+Chromium and DX12 match 112 text readings and ink samples across 16 states,
+including invalid color, disabled opacity, caller overrides and live theme
+changes. Existing FieldError row and composed Field scenarios passed, as
+did the independent Field source-install consumer.
+See the [comparison receipt](screenshots/field-part-typography/summary.json).
+
+The final workspace passed 1,630 Release and documentation tests with
+seven existing ignores. Formatting, strict all-target Release Clippy,
+the browser reference checks and evidence-tool tests also passed.

@@ -1,7 +1,9 @@
 //! Structural parts retain arbitrary children and react to the actual container width.
 use super::{
     ControlKind, FieldContext, FieldGroupContext, FieldLegend, FieldProps, FieldSetContext,
-    FieldState, GroupKind, Orientation, child_width::ChildWidths,
+    FieldState, GroupKind, Orientation,
+    child_width::ChildWidths,
+    typography::{SNUG_LEADING, Typography},
 };
 use crate::{
     bindings::Bindings, data, scoped, style::Style, text_field::TextControl, theme::Theme,
@@ -15,6 +17,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
+    text::TextStyle,
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc};
@@ -194,6 +197,13 @@ pub struct FieldContent {
 }
 impl FieldContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        ctx.provide_default_text_style(
+            self.id(),
+            TextStyle {
+                line_height: Some(SNUG_LEADING),
+                ..Default::default()
+            },
+        )?;
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme) {
@@ -218,6 +228,8 @@ pub struct Field {
     context: FieldContext,
     #[default(StateCell::default())]
     orientation: StateCell<Option<Orientation>>,
+    #[default(Typography::default())]
+    typography: Typography,
     #[default(None)]
     child_widths: Option<ChildWidths>,
     #[default(None)]
@@ -232,6 +244,7 @@ impl Field {
         self.nearest_row = Some(scoped::Reading::new_source_ancestor(ctx, root)?);
 
         self.child_widths = Some(ChildWidths::new(ctx, root, &self.context.horizontal)?);
+        self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
     }
 
@@ -323,18 +336,34 @@ impl Field {
         }
         let t = theme.tokens.clone();
         let invalid = self.context.invalid.clone();
-        let color = self
+        let ink = self
             .bindings
             .cell([t.dependency(), invalid.dependency()], move || {
-                if invalid.get_val() {
-                    t.get_val().destructive
-                } else {
-                    t.get_val().foreground
-                }
+                let invalid = invalid.get_val();
+                let colors = t.get_val();
+                (
+                    invalid,
+                    if invalid {
+                        colors.destructive
+                    } else {
+                        colors.foreground
+                    },
+                )
             });
         let output = self.context.foreground.clone();
-        self.bindings
-            .watch(color.as_state(), move |v| output.set_if_changed(v));
+        self.bindings.watch(ink.as_state(), move |(_, color)| {
+            output.set_if_changed(color)
+        });
+        // Only data-invalid supplies a Field declaration; valid custom content inherits
+        // the application's foreground, even when the explicit control context uses theme ink.
+        self.typography
+            .bind(&self.bindings, [ink.dependency()], move || {
+                let (invalid, color) = ink.get_val();
+                TextStyle {
+                    color: invalid.then_some(Brush::Solid(color)),
+                    ..Default::default()
+                }
+            });
     }
     /// Native equivalent of the Field's direct-control width and checkbox/radio alignment selectors.
     /// Apply caller-specific widths afterwards, just as inline styles override source classes.

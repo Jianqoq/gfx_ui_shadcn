@@ -327,9 +327,23 @@ comparison also establishes the exact label/title line heights, fieldset legend/
 and the pinned FieldSeparator selector quirk described in architecture.md. No upstream source is
 changed to make the reference match the native implementation.
 
-Field remains `in_progress`: inherited typography/color and overflow for arbitrary custom children,
-full static text selection, richer link/RTL/selector composition and every input/group subtype
-still need work or verification.
+The [Field typography comparison](screenshots/field-part-typography/summary.json) covers
+16 live states across Nova and Vega in light and dark mode. All 112 text readings match
+browser line height and sampled ink, including authored child metrics, live invalid
+color, disabled title opacity and a live theme change. The first native capture exposed
+both a fully opaque title subtree and a gap from an empty internal host. The regression
+checks title origin and spacing, checks that the correct child subtree is faded, and
+covers mounting and removing title content after the layout has settled.
+
+```powershell
+cargo build --release --locked --features dx12 --example field_part_typography
+node reference/capture-field-part-typography.mjs artifacts/field-inherited-typography/final target/release/examples/field_part_typography.exe
+python tools/compare_field_part_typography.py artifacts/field-inherited-typography/final
+```
+
+Field remains `in_progress`. Arbitrary-child overflow, full static text selection,
+richer links, RTL and selector composition, and every input/group subtype still need
+work or verification.
 Native/browser font rasterization differences remain under review. Having every exported part
 implemented does not establish full component parity.
 
@@ -469,7 +483,7 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | in_progress | src/empty.rs | 6 | 7 |
-| field | in_progress | src/field.rs | 29 | 83 |
+| field | in_progress | src/field.rs | 32 | 84 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |

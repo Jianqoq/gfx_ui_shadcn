@@ -1,20 +1,20 @@
 //! Standalone textual Field parts; custom content remains caller-owned.
-use super::{FieldContext, FieldTextProps};
-use crate::{
-    bindings::Bindings,
-    style::Style,
-    theme::{FONT_FAMILY, Theme},
+use super::{
+    FieldContext, FieldTextProps,
+    typography::{SMALL_LEADING, Typography},
 };
+use crate::{bindings::Bindings, style::Style, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
-    lib::taffy::LengthPercentageAuto,
+    lib::taffy::{Display, LengthPercentageAuto},
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::TextWeight,
+    text::{TextAlign, TextColorReading, TextColorScope, TextLineHeight, TextStyle, TextWeight},
+    var::StateCell,
 };
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LegendVariant {
@@ -29,7 +29,51 @@ pub enum DescriptionPosition {
     BeforeFinalSibling,
     AfterLegend,
 }
-#[component(hierarchy:root {text content},initialize:initialize)]
+#[derive(Default)]
+struct CaptionTypography {
+    recipe: Typography,
+    inherited: Option<TextColorReading>,
+}
+
+impl CaptionTypography {
+    fn attach(
+        &mut self,
+        ctx: &mut BuildContext,
+        owner: gfx_ui::ids::ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        self.recipe.attach(ctx, owner)?;
+        self.inherited = Some(ctx.text_color_reader(owner, TextColorScope::Ancestors)?);
+        Ok(())
+    }
+
+    fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.inherited.as_ref().unwrap().prepare(ctx)?;
+        Ok(())
+    }
+
+    fn bind(&self, bindings: &Bindings, theme: &Theme, size: f32, leading: TextLineHeight) {
+        let inherited = self.inherited.as_ref().unwrap().source();
+        let tokens = theme.tokens.clone();
+        // The browser gets its foreground from the real ancestor. Standalone native
+        // callers without a surrounding text theme still get configured theme ink.
+        self.recipe.bind(
+            bindings,
+            [inherited.dependency(), tokens.dependency()],
+            move || TextStyle {
+                font_size: Some(size),
+                line_height: Some(leading),
+                weight: Some(TextWeight::MEDIUM),
+                color: inherited
+                    .get_ref()
+                    .is_none()
+                    .then(|| Brush::Solid(tokens.get_val().foreground)),
+                ..Default::default()
+            },
+        );
+    }
+}
+
+#[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
 pub struct FieldLegend {
     #[child]
     pub root: Rect,
@@ -39,10 +83,17 @@ pub struct FieldLegend {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(CaptionTypography::default())]
+    typography: CaptionTypography,
 }
 impl FieldLegend {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.prepare(ctx)
     }
     pub fn configure<'a>(
         &mut self,
@@ -52,7 +103,11 @@ impl FieldLegend {
     ) {
         let props = props.into();
         let text = props.text;
-        self.content.visible(props.custom);
+        self.content.visible(props.custom).display(if props.custom {
+            Display::Flex
+        } else {
+            Display::None
+        });
         self.bindings.clear();
         let style = theme.style.clone();
         self.root
@@ -69,35 +124,27 @@ impl FieldLegend {
                     12.0
                 })
             }));
+        let (size, leading) = match variant {
+            LegendVariant::Legend => (16.0, TextLineHeight::Multiple(1.5)),
+            LegendVariant::Label => (14.0, SMALL_LEADING),
+        };
+        self.typography.bind(&self.bindings, theme, size, leading);
         self.text
             .text(text.to_owned())
             .visible(!text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(if variant == LegendVariant::Legend {
-                16.0
+            .display(if text.is_empty() {
+                Display::None
             } else {
-                14.0
-            })
-            .line_height(if variant == LegendVariant::Legend {
-                24.0
-            } else {
-                20.0
-            })
-            .weight(TextWeight::MEDIUM);
-        let t = theme.tokens.clone();
-        self.text
-            .color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(t.get_val().foreground)
-            }));
+                Display::Flex
+            });
         self.content
             .flex_direction(flex_row())
             .align_items(align_center());
     }
 }
-#[component(hierarchy:root {text content},initialize:initialize)]
+#[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
 pub struct FieldTitle {
     #[child]
-    #[opacity]
     pub root: Rect,
     #[child]
     pub text: Text,
@@ -105,10 +152,41 @@ pub struct FieldTitle {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(CaptionTypography::default())]
+    typography: CaptionTypography,
+    #[default(StateCell::new(1.0))]
+    opacity: StateCell<f32>,
+    #[default(StateCell::default())]
+    include_content: StateCell<bool>,
 }
 impl FieldTitle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.attach(ctx, self.id())?;
+        self.root.bind_subtree_opacity(Some(&self.opacity))?;
+        let content = self.content.id();
+        let requested = self.include_content.clone();
+        let display = StateCell::new(Display::None);
+        self.content.display(&display);
+        ctx.on_layout_inputs_prepared(self.id(), move |ctx| {
+            // A caller may compose children on the title root itself. The empty convenience
+            // host must not add a flex gap. Resolve the host after dynamic mutations commit.
+            let next =
+                if requested.get_val() && ctx.tree.node(content)?.child_ids().next().is_some() {
+                    Display::Flex
+                } else {
+                    Display::None
+                };
+            if display.get_val() == next {
+                return Ok(false);
+            }
+            display.set(next);
+            Ok(true)
+        })?;
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.prepare(ctx)
     }
     pub fn configure<'a>(
         &mut self,
@@ -118,6 +196,7 @@ impl FieldTitle {
     ) {
         let props = props.into();
         let text = props.text;
+        self.include_content.set_if_changed(props.custom);
         self.content.visible(props.custom);
         self.bindings.clear();
         self.root
@@ -128,32 +207,22 @@ impl FieldTitle {
             .gap(px(8.0))
             .semantic_role(SemanticRole::Label)
             .accessible_name(text);
-        let disabled = field.disabled.clone();
-        self.root
-            .opacity(&self.bindings.cell([disabled.dependency()], move || {
-                if disabled.get_val() { 0.5 } else { 1.0 }
-            }));
+        // Author-supplied hierarchy children share the physical title's opacity group.
+        let opacity = self.opacity.clone();
+        self.bindings.watch(&field.disabled, move |disabled| {
+            opacity.set_if_changed(if disabled { 0.5 } else { 1.0 });
+        });
+        // The installed text-sm utility wins over leading-snug on FieldTitle.
+        self.typography
+            .bind(&self.bindings, theme, 14.0, SMALL_LEADING);
         self.text
             .text(text.to_owned())
             .visible(!text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            // Official installation merges the later text-sm utility over leading-snug.
-            // FieldTitle is 20px; FieldLabel keeps its separate 19.25px recipe.
-            .line_height(20.0)
-            .weight(TextWeight::MEDIUM);
-        let t = theme.tokens.clone();
-        let invalid = field.invalid.clone();
-        self.text.color(
-            self.bindings
-                .value([t.dependency(), invalid.dependency()], move || {
-                    Brush::Solid(if invalid.get_val() {
-                        t.get_val().destructive
-                    } else {
-                        t.get_val().foreground
-                    })
-                }),
-        );
+            .display(if text.is_empty() {
+                Display::None
+            } else {
+                Display::Flex
+            });
         self.content
             .flex_direction(flex_row())
             .align_items(align_center())
@@ -172,6 +241,8 @@ pub struct FieldDescription {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(Typography::default())]
+    typography: Typography,
 }
 impl FieldDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -181,6 +252,7 @@ impl FieldDescription {
             super::labelable::Role::Message,
             false,
         )?);
+        self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
     }
 
@@ -203,7 +275,11 @@ impl FieldDescription {
         let props = props.into();
         self.labelable.as_ref().unwrap().set_active(false);
         let text = props.text;
-        self.content.visible(props.custom);
+        self.content.visible(props.custom).display(if props.custom {
+            Display::Flex
+        } else {
+            Display::None
+        });
         self.bindings.clear();
         self.root
             .color(Color::TRANSPARENT)
@@ -218,17 +294,23 @@ impl FieldDescription {
         self.text
             .text(text.to_owned())
             .visible(!text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            .line_height(21.0)
-            .weight(TextWeight::NORMAL)
+            .display(if text.is_empty() {
+                Display::None
+            } else {
+                Display::Flex
+            })
             .default_width(pct(100.0))
             .min_width(px(0.0));
-        let t = theme.tokens.clone();
-        self.text
-            .color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(t.get_val().muted_foreground)
-            }));
+        let tokens = theme.tokens.clone();
+        self.typography
+            .bind(&self.bindings, [tokens.dependency()], move || TextStyle {
+                font_size: Some(14.0),
+                line_height: Some(TextLineHeight::Multiple(1.5)),
+                weight: Some(TextWeight::NORMAL),
+                align: Some(TextAlign::Left),
+                color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
+                ..Default::default()
+            });
         self.content
             .flex_direction(flex_row())
             .flex_wrap(gfx_ui::lib::taffy::FlexWrap::Wrap);
