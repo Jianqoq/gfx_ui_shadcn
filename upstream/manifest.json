@@ -393,6 +393,7 @@
         "examples/support/breadcrumb_fixture.rs",
         "examples/breadcrumbs.rs",
         "tools/compare_breadcrumbs.py",
+        "tools/compare_breadcrumb_wrap.py",
         "src/motion/tests.rs",
         "tests/fixtures/breadcrumb-color-transitions.json",
         "reference/capture-breadcrumb-color-transitions.mjs",         "reference/breadcrumb-render-roots.html",         "reference/breadcrumb-render-roots.tsx",         "reference/check-breadcrumb-render-roots.mjs",         "tests/fixtures/breadcrumb-render-roots-browser.json",         "src/breadcrumb/link/tests.rs",         "examples/breadcrumb_render_roots.rs",
@@ -566,7 +567,7 @@
         "docs/screenshots/browser-breadcrumbs-vega-dark-320-custom.png",
         "docs/screenshots/browser-breadcrumbs-vega-dark-320-custom-hover.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

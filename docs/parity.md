@@ -477,7 +477,7 @@ component to verified parity.
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
-| breadcrumb | in_progress | src/breadcrumb.rs | 28 | 152 |
+| breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
@@ -1561,7 +1561,9 @@ that source. Default/custom separators, placeholders, retirement and node identi
 tests. Fifty-six independent browser samples verify the inherited color transition; actual
 custom-color captures verify separator/ellipsis currentColor paint. The typed Link render adapter
 retains the native root and applies the source attribute precedence. [Breadcrumb](breadcrumb.md)
-records the RTL geometry, default chevron selector and native disabled-state lifecycle, and remaining same-root text recipe and wrapped-text/DPR gates.
+records the RTL geometry, disabled-state and authored typography lifecycles, and 224 paired text
+lines across four device scales. The same locked renderer passed the native accessibility and
+source-install comparisons. Breadcrumb passes the component-level acceptance gate.
 
 
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).

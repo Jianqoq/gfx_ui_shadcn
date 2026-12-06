@@ -173,7 +173,10 @@ regression compares 640 boxes and tracks semantic order and element identity. It
 failed-first run found 112 horizontal discrepancies in the inherited RTL cases. The
 native example matched the default and custom glyph orientation, actionable-root
 geometry and Tab traversal across sixteen actual windows. Paired full-size captures
-cover the same profiles. The fixture comparisons found 64 differing pixels in light
+cover the same profiles. Run `breadcrumb_rtl` with `SHADCN_WIDTH=320` and
+`SHADCN_TRAIL_WIDTH=106`, or `SHADCN_WIDTH=640` and `SHADCN_TRAIL_WIDTH=168`.
+Set `SHADCN_DIRECTION=rtl` for the RTL capture and `ltr` for the LTR capture.
+The fixture comparisons found 64 differing pixels in light
 mode and 112 in dark mode, with the sampled differences concentrated on the chevron
 stroke and rounded-corner antialiasing.
 
@@ -205,12 +208,25 @@ The matching native layout passes all 144 cases in Release. The
 `breadcrumb_wrap` example uses the native GPU to capture the same six labels
 in an independent render tree for each of 100%, 125%, 150% and 200% device
 scale. Nova/Vega and light/dark produce sixteen paired captures at matching
-physical sizes. The comparison covered 224 text-line ink bounds; the maximum
-difference on any edge was one logical pixel. No system display setting
-changes during the capture. The full images are listed in the manifest.
+physical sizes. `python tools/compare_breadcrumb_wrap.py` checks 224 paired text
+lines using the source's line counts. The maximum ink-edge difference was one
+logical pixel. The native capture sets each scale on its independent render target.
+The full images are listed in the manifest.
 
-## Remaining completion gates
+[Chromium Nova at 100%](screenshots/browser-breadcrumb-wrap-nova-light-1.png)
+· [DX12 Nova at 100%](screenshots/native-breadcrumb-wrap-nova-light-1.png)
+· [Chromium Vega at 200%](screenshots/browser-breadcrumb-wrap-vega-dark-2.png)
+· [DX12 Vega at 200%](screenshots/native-breadcrumb-wrap-vega-dark-2.png)
 
-This entry remains in_progress until the long-label, DPI and text-ownership evidence
-is reproduced together on the same locked renderer revision.
-The full 64-component/387-export registry and App migration remain unfinished.
+## Component acceptance
+
+The locked renderer `fb94597fe11b7434fa001b6d7d331d5dce38e019` passed the wide,
+narrow, RTL, render-root and four-DPI runs together. The Windows UI Automation
+review covered both styles and both palettes. Current pages report named disabled
+Hyperlinks, the placeholder reports non-focusable text, and the separator and
+ellipsis are absent. The Rust semantic checks confirm the current-page marker
+and focus behavior.
+
+An independent project installed the seven Breadcrumb parts with
+`cargo gfx-ui-shadcn add breadcrumb`. Its imports of all seven parts passed
+`cargo check --release --offline` against the copied sources.
