@@ -179,6 +179,20 @@ click, physical caption clicks, Tab order and retained identities. The
 focus states. Source hashes and the native report's reference digest reject stale
 evidence. Browser screenshots wait for finite CSS transitions to finish.
 
+The same scene compares 24 pointer focus sequences. It samples focus before
+the press, while held, and after release. A native caption uses ordinary
+pointer focus on press. A completed caption click delegates focus and
+activation to its available control. Releasing outside does not activate the
+control. Direct presses on nested buttons follow their ordinary focus path.
+
+The old focus-preserving flag kept the previous control focused on caption
+press. The old release callback also forced a blur when the target was
+disabled or unavailable. Presses now use the renderer's default focus
+policy, and a click with no available target leaves focus alone. In the
+disabled case, Tab during the hold can move focus to another button and
+releasing the caption keeps that new focus. Base FieldLabel's focus-only
+mode retains its separate subtree policy.
+
 [Native disabled state](screenshots/native-label-order-nova-light.png) ·
 [Official disabled state](screenshots/browser-label-order-nova-light.png) ·
 [Behavior report](screenshots/label-order-comparison.json).
@@ -575,11 +589,7 @@ also verifies the existing disclosure transaction for the trigger and rail.
 The screenshots show the pointer and accessibility fixtures. Caption and
 icon positions differ between their respective layouts.
 
-A separate press/release check starts with the primary link focused. Chromium
-clears that focus on caption press. The native Label's pointer policy retains
-it until release. Releasing on the caption focuses the button on both
-platforms. Releasing outside the caption leaves Chromium unfocused and the
-native link focused. This timing case remains open.
+The [pointer focus sequences](#current-implicit-association) cover the shared caption policy.
 
 Reproduce with `node reference/capture-label-sidebar.mjs`, the Release
 `label_sidebar` example with `dx12` and `SHADCN_CAPTURE=1`, and

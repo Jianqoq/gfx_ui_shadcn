@@ -12,7 +12,7 @@ use gfx_ui_shadcn::{
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
-use serde_json::json;
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 fn appearance() -> (String, String, Theme) {
@@ -44,8 +44,65 @@ async fn caption_click(ui: &UiAutomation) -> anyhow::Result<()> {
         .await?;
     Ok(())
 }
+async fn focus_id(ui: &UiAutomation) -> anyhow::Result<Option<String>> {
+    Ok(ui
+        .semantics_snapshot()
+        .await?
+        .nodes
+        .into_iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id))
+}
+
+#[derive(Clone, Copy)]
+enum Release {
+    Origin,
+    Outside,
+    AfterTab,
+}
+
+async fn pointer_case(
+    ui: &UiAutomation,
+    phase: &str,
+    seed: &str,
+    press: &str,
+    release: Release,
+) -> anyhow::Result<Value> {
+    ui.find_by_id(seed).await?.click().await?;
+    let before = focus_id(ui).await?;
+    anyhow::ensure!(
+        before.as_deref() == Some(seed),
+        "{phase}: unable to seed focus"
+    );
+    let position = ui
+        .find_by_id(press)
+        .await?
+        .snapshot()
+        .await?
+        .bounds
+        .center()
+        .unwrap();
+    ui.mouse_down_at(position, MouseButton::Left).await?;
+    let pressed = focus_id(ui).await?;
+    if matches!(release, Release::AfterTab) {
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    }
+    match release {
+        Release::Outside => ui.mouse_up_at((400., 140.), MouseButton::Left).await?,
+        _ => ui.mouse_up(MouseButton::Left).await?,
+    }
+    Ok(json!({"phase":phase,"before":before,"pressed":pressed,"released":focus_id(ui).await?}))
+}
+
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, _) = appearance();
+    ui.wait_until_idle(Duration::from_secs(4)).await?;
+    let mut pointer_timing = vec![
+        pointer_case(&ui, "caption", "Second", "caption", Release::Origin).await?,
+        pointer_case(&ui, "already-focused", "First", "caption", Release::Origin).await?,
+        pointer_case(&ui, "release-away", "Second", "caption", Release::Outside).await?,
+        pointer_case(&ui, "descendant", "First", "Second", Release::Origin).await?,
+    ];
     let mut reports = Vec::new();
     let mut retained = None;
     for (phase, command, target) in [
@@ -113,7 +170,16 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
                 "Tab did not follow current authored order"
             );
         } else if phase == "disabled" {
-            caption_click(&ui).await?;
+            pointer_timing.push(
+                pointer_case(
+                    &ui,
+                    "disabled-caption",
+                    "Second",
+                    "caption",
+                    Release::Origin,
+                )
+                .await?,
+            );
             anyhow::ensure!(
                 !ui.find_by_id("Second").await?.snapshot().await?.focused,
                 "A disabled first control must not redirect the label to the second control"
@@ -128,19 +194,30 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             .collect::<Vec<_>>();
         reports.push(json!({"phase":phase,"target":actual,"focused":focused}));
     }
+    pointer_timing.push(
+        pointer_case(
+            &ui,
+            "disabled-after-tab",
+            "Second",
+            "caption",
+            Release::AfterTab,
+        )
+        .await?,
+    );
+    ui.click((400., 140.), MouseButton::Left).await?;
     ui.screenshot_full()
         .await?
         .save(format!("artifacts/native-label-order-{style}-{mode}.png"))?;
     std::fs::write(
         format!("artifacts/native-label-order-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
-            "style":style,"mode":mode,"phases":reports,"capture_completed":true,
+            "style":style,"mode":mode,"phases":reports,"pointer_timing":pointer_timing,"capture_completed":true,
             "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!(
                 "../tests/fixtures/label-order-browser.json")))
         }))?,
     )?;
     println!(
-        "Native implicit label order, insertion, retirement, pointer/Tab focus and disabled association verified for {style}/{mode}."
+        "Native implicit label order, insertion, retirement, and pointer focus captured for {style}/{mode}."
     );
     Ok(())
 }

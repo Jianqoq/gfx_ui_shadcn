@@ -20,11 +20,31 @@ try {
   const b=await page.getByTestId("caption").boundingBox();
   await page.mouse.click(b.x+b.width/2,b.y+b.height/2);
  };
+ const readFocus=()=>page.evaluate(()=>document.activeElement?.dataset.testid??null);
+ const pointerCase=async(phase,seed,press,release="caption")=>{
+  await page.getByTestId(seed).click();
+  const before=await readFocus();
+  assert.equal(before,seed,phase);
+  const b=await page.getByTestId(press).boundingBox();
+  await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+  await page.mouse.down();
+  const pressed=await readFocus();
+  if(release==="outside") await page.mouse.move(400,140);
+  if(release==="after-tab") await page.keyboard.press("Tab");
+  await page.mouse.up();
+  return {phase,before,pressed,released:await readFocus()};
+ };
  page.on("pageerror",error=>errors.push(error.message));
  for(const style of ["nova","vega"]) for(const mode of ["light","dark"]) {
   await page.goto("http://127.0.0.1:4229/label-order.html?style="+style+"&mode="+mode);
   await page.getByTestId("First").waitFor();await page.evaluate(()=>document.fonts.ready);
   const original=await page.getByTestId("First").elementHandle();
+  const pointer_timing=[
+   await pointerCase("caption","Second","caption"),
+   await pointerCase("already-focused","First","caption"),
+   await pointerCase("release-away","Second","caption","outside"),
+   await pointerCase("descendant","First","Second"),
+  ];
   const phases=[];
   for(const [phase,target] of [["initial","First"],["reordered","Second"],["inserted","Inserted"],
       ["removed","Second"],["restored","First"],["disabled","First"]]) {
@@ -45,13 +65,16 @@ try {
     await page.keyboard.press("Tab");
     assert.equal(await page.getByTestId("First").evaluate(n=>n===document.activeElement),true);
    } else if(phase==="disabled") {
-    await captionClick();
-    assert.equal(await page.getByTestId("Second").evaluate(n=>n===document.activeElement),false);
+    const disabled=await pointerCase("disabled-caption","Second","caption");
+    assert.equal(disabled.released,null);
+    pointer_timing.push(disabled);
    }
    const focused=await page.evaluate(()=>document.activeElement?.dataset.testid?[document.activeElement.dataset.testid]:[]);
    phases.push({phase,target:actual,focused});
   }
-  const report={style,mode,phases};
+  pointer_timing.push(await pointerCase("disabled-after-tab","Second","caption","after-tab"));
+  await page.mouse.click(400,140);
+  const report={style,mode,phases,pointer_timing};
   reports.push(report);
   await page.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))));
   await page.screenshot({path:path.join(artifacts,`browser-label-order-${style}-${mode}.png`)});
@@ -59,10 +82,10 @@ try {
   await original.dispose();
  }
  assert.deepEqual(errors,[]);
- const sources=Object.fromEntries(await Promise.all(["upstream/base/label.tsx","upstream/base/button.tsx"]
+ const sources=Object.fromEntries(await Promise.all(["upstream/base/label.tsx","upstream/base/button.tsx","reference/label-order.tsx"]
   .map(async file=>[file,createHash("sha256").update(await fs.readFile(path.join(repo,file))).digest("hex")])));
  const {commit}=JSON.parse(await fs.readFile(path.join(repo,"upstream/manifest.json"),"utf8"));
  await fs.writeFile(path.join(repo,"tests/fixtures/label-order-browser.json"),
   JSON.stringify({commit,browser:browser.version(),sources,reports},null,2)+"\n");
- console.log("24 actual source label targets and pointer/Tab focus states verified.");
+ console.log("24 association states and 24 pointer focus sequences captured from Chromium.");
 } finally {await browser?.close();await server.close();}

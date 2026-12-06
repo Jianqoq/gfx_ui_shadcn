@@ -1,9 +1,10 @@
 {
   "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
-    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487"
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "reference/label-order.tsx": "6dee17b2ac3a0d003579c0f53b2aa5dccdd22fb5e48e4f23ec19cfdd51c80c54"
   },
   "reports": [
     {
@@ -50,6 +51,44 @@
           "target": "First",
           "focused": []
         }
+      ],
+      "pointer_timing": [
+        {
+          "phase": "caption",
+          "before": "Second",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "already-focused",
+          "before": "First",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "release-away",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "descendant",
+          "before": "First",
+          "pressed": "Second",
+          "released": "Second"
+        },
+        {
+          "phase": "disabled-caption",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "disabled-after-tab",
+          "before": "Second",
+          "pressed": null,
+          "released": "Second"
+        }
       ]
     },
     {
@@ -95,6 +134,44 @@
           "phase": "disabled",
           "target": "First",
           "focused": []
+        }
+      ],
+      "pointer_timing": [
+        {
+          "phase": "caption",
+          "before": "Second",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "already-focused",
+          "before": "First",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "release-away",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "descendant",
+          "before": "First",
+          "pressed": "Second",
+          "released": "Second"
+        },
+        {
+          "phase": "disabled-caption",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "disabled-after-tab",
+          "before": "Second",
+          "pressed": null,
+          "released": "Second"
         }
       ]
     },
@@ -142,6 +219,44 @@
           "target": "First",
           "focused": []
         }
+      ],
+      "pointer_timing": [
+        {
+          "phase": "caption",
+          "before": "Second",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "already-focused",
+          "before": "First",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "release-away",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "descendant",
+          "before": "First",
+          "pressed": "Second",
+          "released": "Second"
+        },
+        {
+          "phase": "disabled-caption",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "disabled-after-tab",
+          "before": "Second",
+          "pressed": null,
+          "released": "Second"
+        }
       ]
     },
     {
@@ -187,6 +302,44 @@
           "phase": "disabled",
           "target": "First",
           "focused": []
+        }
+      ],
+      "pointer_timing": [
+        {
+          "phase": "caption",
+          "before": "Second",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "already-focused",
+          "before": "First",
+          "pressed": null,
+          "released": "First"
+        },
+        {
+          "phase": "release-away",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "descendant",
+          "before": "First",
+          "pressed": "Second",
+          "released": "Second"
+        },
+        {
+          "phase": "disabled-caption",
+          "before": "Second",
+          "pressed": null,
+          "released": null
+        },
+        {
+          "phase": "disabled-after-tab",
+          "before": "Second",
+          "pressed": null,
+          "released": "Second"
         }
       ]
     }

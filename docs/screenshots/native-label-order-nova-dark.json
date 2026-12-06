@@ -43,6 +43,44 @@
       "target": "First"
     }
   ],
-  "reference_sha256": "7568499b442b7c6b644e3be113e8e477049bd7e503e60925e636281dc0a6d1d7",
+  "pointer_timing": [
+    {
+      "before": "Second",
+      "phase": "caption",
+      "pressed": null,
+      "released": "First"
+    },
+    {
+      "before": "First",
+      "phase": "already-focused",
+      "pressed": null,
+      "released": "First"
+    },
+    {
+      "before": "Second",
+      "phase": "release-away",
+      "pressed": null,
+      "released": null
+    },
+    {
+      "before": "First",
+      "phase": "descendant",
+      "pressed": "Second",
+      "released": "Second"
+    },
+    {
+      "before": "Second",
+      "phase": "disabled-caption",
+      "pressed": null,
+      "released": null
+    },
+    {
+      "before": "Second",
+      "phase": "disabled-after-tab",
+      "pressed": null,
+      "released": "Second"
+    }
+  ],
+  "reference_sha256": "d914e255d7a25d2043b1e80a2c7a35452dd47056149cee7b47cd8e091be2053f",
   "style": "nova"
 }

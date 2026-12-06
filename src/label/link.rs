@@ -148,7 +148,8 @@ impl LabelLink {
         self.model.rebind(target, implicit_control);
     }
     pub(crate) fn install<W: Widget>(&self, ctx: &mut BuildContext, root: &mut W) {
-        root.preserve_focus_on_pointer();
+        // A native label uses ordinary pointer focus on press. Only a completed
+        // caption click delegates focus and activation to the associated control.
         let model = self.model.clone();
         let index = self
             .relations
@@ -156,28 +157,19 @@ impl LabelLink {
             .as_ref()
             .map(|relation| relation.index.clone());
         root.on_clicked(ctx, MouseButton::Left, move |event| {
-            if model.active.get_val() {
-                if let Some(target) = model.target.get_val() {
-                    let native_action = index
-                        .as_ref()
-                        .and_then(std::rc::Weak::upgrade)
-                        .and_then(|index| index.native_action_enabled(target));
-                    if native_action == Some(false) {
-                        event.request_clear_focus();
+            if let Some(target) = model.target.get_val().filter(|_| model.active.get_val()) {
+                let native_action = index
+                    .as_ref()
+                    .and_then(std::rc::Weak::upgrade)
+                    .and_then(|index| index.native_action_enabled(target));
+                if native_action != Some(false) {
+                    event.request_focus_with_visibility(target, false);
+                    // An attached HTML control can receive a caption click while hidden.
+                    if native_action.is_some() {
+                        event.request_associated_activation(target);
                     } else {
-                        if !event.request_focus_with_visibility(target, false) {
-                            event.request_clear_focus();
-                        }
-                        // An attached HTML control can receive a caption click while hidden.
-                        if native_action.is_some() {
-                            event.request_associated_activation(target);
-                        } else {
-                            event.request_activation(target);
-                        }
+                        event.request_activation(target);
                     }
-                } else {
-                    // Preserve focus only while bridging a deferred association. Plain labels blur.
-                    event.request_clear_focus();
                 }
             }
             Ok(())

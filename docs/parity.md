@@ -424,9 +424,11 @@ Nine native regressions and four actual windows cover the shared aggregate and f
 Input/textarea also accept omitted explicit names, and initial narrow viewports apply the real
 16px rule before text measurement. [Composition evidence](label.md#composed-label-relationships).
 
-Label remains `in_progress`: full arbitrary-content geometry/overflow, platform-derived naming,
-general portal association, exact pointer-down focus timing and stationary-pointer
-cursor updates still require work or verification. Explicit
+Label remains `in_progress`. Full arbitrary-content geometry and overflow, platform-derived
+naming, and additional portal and pointer combinations remain part of the review. Covered
+native-caption presses and release focus sequences now match Chromium, including a disabled
+target and keyboard focus moving during a mouse hold. The stationary-pointer cursor comparison
+is recorded in [Label pointer targeting](label-pointer.md). Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
 that the complete HTML label/form association behavior has been ported. The common LabelLink mount
 now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
