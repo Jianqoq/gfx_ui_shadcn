@@ -1,0 +1,11 @@
+[
+  {"id":"empty","text":"","width":160,"rtl":false},
+  {"id":"blank","text":" \t\n ","width":160,"rtl":false},
+  {"id":"nbsp","text":"\u00a0","width":160,"rtl":false},
+  {"id":"wide","text":"Access code","width":124,"rtl":false},
+  {"id":"repeated","text":"  Access   code  ","width":124,"rtl":false},
+  {"id":"segment","text":"Access\r\ncode","width":124,"rtl":false},
+  {"id":"wrap","text":"Access code","width":88,"rtl":false},
+  {"id":"overflow","text":"Access code","width":60,"rtl":false},
+  {"id":"rtl-overflow","text":"Access code","width":60,"rtl":true}
+]

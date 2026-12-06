@@ -412,6 +412,27 @@ The [layout regressions](../tests/label_layout.rs) cover percentage widths,
 overflow, live RTL, mounted-child visibility, and an intrinsic-width label
 combining static OTP slots with runtime text.
 
+### Convenience caption whitespace
+
+The source's anonymous flex text collapses spaces, tabs and segment breaks.
+A whitespace-only caption leaves no flex item, and a nonbreaking space keeps
+its width. Label and FieldLabel normalize the convenience caption before text
+measurement and content-derived naming. Previously a single ordinary space
+created a 3.73px text item plus the 8px child gap, and a repeated space or
+newline could force an extra line at an otherwise sufficient width.
+
+Caller-owned Text children use their own text and wrapping declarations.
+The [native and Chromium geometry receipt](screenshots/label-content-layout.json)
+covers empty and whitespace-only captions, a nonbreaking space, wide and
+wrapped text, and visible overflow in LTR and RTL. The actual Label and
+Checkbox rectangles match across four Nova/Vega light/dark profiles.
+The 72 boxes differ by at most 0.016602 logical px. Headless regressions
+also reconfigure the same Label and FieldLabel next to retained children.
+
+Reproduce with `node reference/capture-label-content-layout.mjs`, then run
+the DX12 Release `label_content_layout` example with `SHADCN_CAPTURE=1`
+for each profile.
+
 ## Label clicks across physical Portals
 
 Implicit association follows the physical source subtree. Explicit targets can

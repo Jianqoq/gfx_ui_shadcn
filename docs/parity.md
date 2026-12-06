@@ -428,7 +428,9 @@ Label remains `in_progress`. Full arbitrary-content geometry and overflow, platf
 naming, and additional portal and pointer combinations remain part of the review. Covered
 native-caption presses and release focus sequences now match Chromium, including a disabled
 target and keyboard focus moving during a mouse hold. The stationary-pointer cursor comparison
-is recorded in [Label pointer targeting](label-pointer.md). Explicit
+is recorded in [Label pointer targeting](label-pointer.md). The normal caption whitespace,
+wrap, and overflow comparison measures 72 actual Label/Checkbox boxes across both directions.
+[Layout evidence](label.md#convenience-caption-whitespace). Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
 that the complete HTML label/form association behavior has been ported. The common LabelLink mount
 now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
@@ -501,7 +503,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 30 | 309 |
+| label | in_progress | src/label.rs | 31 | 315 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

@@ -2506,7 +2506,8 @@
         "tests/root_text_overrides.rs",
         "examples/text_style.rs",
         "tests/label_sidebar.rs",
-        "examples/label_sidebar.rs"
+        "examples/label_sidebar.rs",
+        "examples/label_content_layout.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-specialized-controls.json",
@@ -2817,7 +2818,13 @@
         "docs/screenshots/browser-label-sidebar-nova-light.png",
         "docs/screenshots/native-label-sidebar-nova-light.png",
         "docs/screenshots/browser-label-sidebar-vega-dark.png",
-        "docs/screenshots/native-label-sidebar-vega-dark.png"
+        "docs/screenshots/native-label-sidebar-vega-dark.png",
+        "tests/fixtures/label-content-layout-browser.json",
+        "docs/screenshots/label-content-layout.json",
+        "docs/screenshots/browser-label-content-layout-nova-light.png",
+        "docs/screenshots/native-label-content-layout-nova-light.png",
+        "docs/screenshots/browser-label-content-layout-vega-dark.png",
+        "docs/screenshots/native-label-content-layout-vega-dark.png"
       ],
       "status": "in_progress",
       "implemented_exports": [

@@ -21,7 +21,29 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 pub use link::LabelLink;
+use std::borrow::Cow;
 pub(crate) use typography::Typography;
+
+/// Convenience captions are anonymous flex text in the source. Collapse document
+/// whitespace before measuring so it cannot introduce a gap or a hard layout break.
+pub(crate) fn caption_text(text: &str) -> Cow<'_, str> {
+    let document_space = |ch| matches!(ch, ' ' | '\t' | '\n' | '\r');
+    let text = text.trim_matches(document_space);
+    if text.bytes().all(|byte| byte.is_ascii_whitespace()) {
+        return Cow::Borrowed("");
+    }
+    if !text.contains(['\t', '\n', '\r']) && !text.contains("  ") {
+        return Cow::Borrowed(text);
+    }
+    let mut caption = String::with_capacity(text.len());
+    for word in text.split(document_space).filter(|word| !word.is_empty()) {
+        if !caption.is_empty() {
+            caption.push(' ');
+        }
+        caption.push_str(word);
+    }
+    Cow::Owned(caption)
+}
 
 pub(crate) fn set_label_name(root: &mut impl Widget, explicit: Option<&str>, text: &str) {
     let semantics = root.semantics_handle();
@@ -134,10 +156,10 @@ impl Label {
             .surface_mut()
             .color(Color::TRANSPARENT)
             .semantic_role(SemanticRole::Label);
-        set_label_name(self.root.as_mut(), props.accessible_name, props.text);
-        self.text
-            .text(props.text.to_owned())
-            .visible(!props.text.is_empty());
+        let caption = caption_text(props.text);
+        set_label_name(self.root.as_mut(), props.accessible_name, &caption);
+        let has_caption = !caption.is_empty();
+        self.text.text(caption.into_owned()).visible(has_caption);
         // Static children attach to the component root. Use that same flex row
         // for runtime children and the caption so they share sizing and the gap.
         self.root

@@ -3,7 +3,7 @@ use super::{
     FieldContext,
     labelable::{Member, Role},
 };
-use crate::label::{LabelLink, Typography, set_label_name};
+use crate::label::{LabelLink, Typography, caption_text, set_label_name};
 use crate::{
     bindings::Bindings,
     data,
@@ -218,7 +218,8 @@ impl FieldLabel {
                     Dimension::fit_content()
                 }
             }));
-        set_label_name(self.root.as_mut(), props.accessible_name, props.text);
+        let caption = caption_text(props.text);
+        set_label_name(self.root.as_mut(), props.accessible_name, &caption);
         let h = field.horizontal.clone();
         self.root
             .flex_grow(&self.bindings.cell([h.dependency()], move || {
@@ -236,10 +237,11 @@ impl FieldLabel {
         self.surface
             .border_widths(BorderWidths::all(if wrapped { 1.0 } else { 0.0 }));
         // Hidden placeholders must also leave the flex layout, as omitted source children do.
+        let has_caption = !caption.is_empty();
         self.text
-            .text(props.text.to_owned())
-            .visible(!props.text.is_empty())
-            .display(if props.text.is_empty() {
+            .text(caption.into_owned())
+            .visible(has_caption)
+            .display(if !has_caption {
                 Display::None
             } else {
                 Display::Flex

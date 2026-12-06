@@ -3,6 +3,7 @@
 mod frames;
 
 use gfx_ui_shadcn::{
+    field::{FieldContext, FieldLabel, FieldLabelProps},
     gfx_ui::{
         build::{BuildContext, Widget},
         elements::{Rect, Text},
@@ -21,7 +22,7 @@ use gfx_ui_shadcn::{
     label::{Label, LabelProps},
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     text_field::TextFieldState,
-    theme::{FONT_INTER, Theme},
+    theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
 
 fn caption(label: &mut Label, ctx: &mut BuildContext, theme: &Theme, has_custom_content: bool) {
@@ -288,5 +289,188 @@ fn intrinsic_label_keeps_otp_slots_next_to_the_caption() {
             suffix.location_in_parent().x,
             editor.location_in_parent().x + editor.layout().size.width + 8.0,
         );
+    });
+}
+
+fn label_with_marker(ctx: &mut BuildContext) -> (Box<Label>, Theme) {
+    ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+    ctx.default_font = FONT_FAMILY;
+    let theme = Theme::default();
+    let label = Label::build(ctx).unwrap();
+    label
+        .root
+        .handle()
+        .push_with::<Rect, _>(|mark, _| {
+            mark.width(px(16.))
+                .height(px(16.))
+                .flex_shrink(0.)
+                .automation_id("marker");
+            Ok(())
+        })
+        .unwrap();
+    (label, theme)
+}
+
+#[test]
+fn convenience_label_respects_word_wrap_and_preserves_visible_overflow() {
+    with_build_context(|ctx| {
+        let (mut label, theme) = label_with_marker(ctx);
+        label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Access code",
+                    has_custom_content: true,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        label.text.automation_id("caption");
+        // A flex text item stops shrinking at its longest word and can overflow the row.
+        let mut minimum = None;
+        for (width, text_height) in [(124., 14.), (88., 28.), (60., 28.), (34., 28.)] {
+            label.width(px(width));
+            let snapshot = frames::idle(label.as_mut(), ctx, (180., 90.)).unwrap();
+            let caption = snapshot
+                .unique_node_by_automation_id("caption")
+                .unwrap()
+                .bounds;
+            let marker = snapshot
+                .unique_node_by_automation_id("marker")
+                .unwrap()
+                .bounds;
+            near(caption.height, text_height);
+            near(marker.x - end(caption), 8.);
+            if width == 88. {
+                near(caption.width, 64.);
+            } else if width <= 60. {
+                assert!(end(marker) > width);
+                near(caption.width, *minimum.get_or_insert(caption.width));
+            }
+        }
+    });
+}
+
+#[test]
+fn css_document_whitespace_only_caption_does_not_create_a_flex_item() {
+    with_build_context(|ctx| {
+        let (mut label, theme) = label_with_marker(ctx);
+        label.width(px(80.));
+        for (text, empty) in [
+            ("", true),
+            (" ", true),
+            (" \t\n ", true),
+            ("\u{c}", true),
+            ("A", false),
+            ("\u{a0}", false),
+            ("", true),
+        ] {
+            label
+                .configure(
+                    ctx,
+                    &theme,
+                    LabelProps {
+                        text,
+                        has_custom_content: true,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            let snapshot = frames::idle(label.as_mut(), ctx, (180., 90.)).unwrap();
+            let marker = snapshot
+                .unique_node_by_automation_id("marker")
+                .unwrap()
+                .bounds;
+            if empty {
+                near(marker.x, 0.);
+            } else {
+                assert!(marker.x > 8.);
+            }
+        }
+    });
+}
+
+#[test]
+fn caption_whitespace_does_not_add_width_or_hard_line_breaks() {
+    with_build_context(|ctx| {
+        let (mut label, theme) = label_with_marker(ctx);
+        label.text.automation_id("caption");
+        for width in [124., 88.] {
+            label.width(px(width));
+            let mut baseline: Option<(AutomationBounds, AutomationBounds)> = None;
+            for text in [
+                "Access code",
+                "  Access   code  ",
+                "Access\ncode",
+                "Access\tcode",
+                "Access \r\n code",
+            ] {
+                label
+                    .configure(
+                        ctx,
+                        &theme,
+                        LabelProps {
+                            text,
+                            has_custom_content: true,
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                let snapshot = frames::idle(label.as_mut(), ctx, (180., 90.)).unwrap();
+                let bounds = |id| snapshot.unique_node_by_automation_id(id).unwrap().bounds;
+                let actual = (bounds("caption"), bounds("marker"));
+                assert_eq!(
+                    &actual,
+                    baseline.get_or_insert(actual),
+                    "{text:?} at {width}px"
+                );
+            }
+        }
+    });
+}
+
+#[test]
+fn field_label_uses_the_same_caption_whitespace_policy() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        ctx.default_font = FONT_FAMILY;
+        let theme = Theme::default();
+        let field = FieldContext::default();
+        let mut label = FieldLabel::build(ctx).unwrap();
+        label.width(px(180.));
+        label
+            .content
+            .handle()
+            .push_with::<Rect, _>(|mark, _| {
+                mark.width(px(16.))
+                    .height(px(16.))
+                    .flex_shrink(0.)
+                    .automation_id("marker");
+                Ok(())
+            })
+            .unwrap();
+
+        for rows in [["", " \t\n "], ["Access code", " Access \r\n code "]] {
+            let mut baseline = None;
+            for text in rows {
+                label
+                    .configure(
+                        ctx,
+                        &theme,
+                        &field,
+                        FieldLabelProps {
+                            text,
+                            has_custom_content: true,
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                let snapshot = frames::idle(label.as_mut(), ctx, (220., 90.)).unwrap();
+                let mark = snapshot.unique_node_by_automation_id("marker").unwrap();
+                let actual = (mark.id, mark.bounds);
+                assert_eq!(&actual, baseline.get_or_insert(actual));
+            }
+        }
     });
 }
