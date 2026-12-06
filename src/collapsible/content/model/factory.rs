@@ -33,8 +33,8 @@ impl Panel {
         self.0.bindings.clear();
         if self.0.pending.get() || replace_type {
             self.clear()?;
-            if let Some(height) = self.0.height.get() {
-                height.reset();
+            for transition in self.transitions() {
+                transition.reset();
             }
         }
         let registration = root_model.register_panel(self.0.owner);

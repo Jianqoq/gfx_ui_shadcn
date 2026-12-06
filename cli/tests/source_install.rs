@@ -193,7 +193,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "trace"]));
     assert!(app.join("src/widgets/trace/title.rs").is_file());
     assert!(
-        app.join("src/widgets/collapsible/content/model/height.rs")
+        app.join("src/widgets/collapsible/content/model/size.rs")
             .is_file()
     );
     assert!(app.join("src/widgets/dialog_action.rs").is_file());

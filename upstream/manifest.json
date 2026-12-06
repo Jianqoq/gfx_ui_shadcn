@@ -1494,7 +1494,13 @@
         "root_phases_respect_initial_open_unstyled_reveal_and_rejected_proposals",
         "a_retired_panel_registration_cannot_finish_the_current_exit",
         "reference/capture-collapsible-phases.mjs",
-        "tests/fixtures/collapsible-phases-browser.json"
+        "tests/fixtures/collapsible-phases-browser.json",
+        "width_transition_matches_browser_and_returns_to_container_layout",
+        "reversing_a_close_remeasures_the_expanded_width_without_remounting",
+        "paired_size_tracks_return_to_layout_and_unmount_only_after_the_longer_track",
+        "hidden_body_width_entry_honors_reduced_motion_without_a_stale_exit",
+        "reference/capture-collapsible-width.mjs",
+        "tests/fixtures/collapsible-width-browser.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

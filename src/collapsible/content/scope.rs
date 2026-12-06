@@ -30,8 +30,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> Body<C> {
     fn measure_panel(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
         if let Some((panel, serial)) = &self.panel
             && self.shown.get_val()
-            && self.inner.is_visible()
-            && panel.measure(ctx.tree, self.id(), *serial)?
+            && panel.measure(ctx.tree, self.id(), *serial, self.inner.is_visible())?
         {
             ctx.request_redraw();
         }

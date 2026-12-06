@@ -6,13 +6,13 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynSlot, Rect},
     layout::StyleExt,
-    lib::taffy::Display,
+    lib::taffy::{Dimension, Display},
     macros::component,
     motion::{Ease, MotionPolicy},
-    var::StateCell,
+    var::{StateCell, VarCellArg},
 };
 pub use model::CollapsibleContentContext;
-use model::Panel;
+use model::{Axis, Panel, SizeRecipe};
 use std::time::Duration;
 #[derive(Clone, Copy, Default)]
 pub struct CollapsibleContentProps<'a> {
@@ -74,12 +74,38 @@ impl CollapsibleContent {
         duration: Duration,
         easing: Ease,
     ) -> gfx_ui::errors::Result<()> {
-        self.panel.as_ref().unwrap().configure_height_transition(
+        self.panel.as_ref().unwrap().configure_transition(
             ctx,
             &mut self.root,
             policy,
-            duration,
-            easing,
+            SizeRecipe {
+                axis: Axis::Height,
+                expanded: Dimension::auto().into(),
+                duration,
+                easing,
+            },
+        )
+    }
+    /// Opt into an overflow-clipped width transition. Specify the normal open width as a
+    /// dimension or reactive source. Once settled the panel uses that width for normal layout.
+    pub fn configure_width_transition<'a>(
+        &mut self,
+        ctx: &mut BuildContext,
+        expanded: impl Into<VarCellArg<'a, Dimension>>,
+        policy: &StateCell<MotionPolicy>,
+        duration: Duration,
+        easing: Ease,
+    ) -> gfx_ui::errors::Result<()> {
+        self.panel.as_ref().unwrap().configure_transition(
+            ctx,
+            &mut self.root,
+            policy,
+            SizeRecipe {
+                axis: Axis::Width,
+                expanded: expanded.into(),
+                duration,
+                easing,
+            },
         )
     }
     /// The factory configures a fresh typed body per logical mount. Retained panels keep its state.

@@ -1,0 +1,26 @@
+{
+  "opening": {
+    "width": "240px",
+    "height": "64px",
+    "displayed": 120,
+    "ending": false
+  },
+  "open": {
+    "width": "auto",
+    "height": "auto",
+    "displayed": 240,
+    "ending": false
+  },
+  "resized": {
+    "width": "auto",
+    "height": "auto",
+    "displayed": 180,
+    "ending": false
+  },
+  "closing": {
+    "width": "180px",
+    "height": "64px",
+    "displayed": 90,
+    "ending": true
+  }
+}

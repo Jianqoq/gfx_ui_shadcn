@@ -154,7 +154,9 @@ def main(freeze):
         paths = [
             "src/trace.rs", "src/collapsible/model.rs", "src/collapsible/trigger.rs",
             "src/collapsible/content.rs", "src/collapsible/content/model.rs",
-            "src/collapsible/content/model/factory.rs", "src/collapsible/content/model/height.rs",
+            "src/collapsible/content/model/factory.rs", "src/collapsible/content/model/measurement.rs",
+            "src/collapsible/content/model/size.rs", "src/collapsible/content/scope.rs",
+            "src/collapsible/transition.rs",
             "src/dialog.rs", "src/dialog/action.rs", "src/dialog_action.rs", "src/lib.rs",
             "Cargo.lock", "examples/trace.rs", "cli/tests/source_install.rs", "tools/compare_trace.py",
         ]

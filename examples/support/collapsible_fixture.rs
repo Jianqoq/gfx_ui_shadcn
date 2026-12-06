@@ -1,4 +1,6 @@
 //! Authored native Collapsible cases; no component behavior is implemented in this fixture.
+#[path = "collapsible_width.rs"]
+pub mod width;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize},
     collapsible::{
@@ -142,6 +144,9 @@ impl Case {
             .pad(px(4.0))
             .surface_mut()
             .color(theme.tokens.get_val().muted);
+        if id == "light-default" && width::enabled() {
+            return width::configure(ctx, &mut self.root, &mut self.panel);
+        }
         let mounts = Arc::new(AtomicU32::new(0));
         story
             .mounts

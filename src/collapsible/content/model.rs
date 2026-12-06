@@ -1,6 +1,6 @@
 mod factory;
-mod height;
 mod measurement;
+mod size;
 use super::{CollapsibleContentDimensions, CollapsibleContentStatus};
 use crate::{
     bindings::Bindings,
@@ -15,16 +15,16 @@ use gfx_ui::{
     elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
     ids::ElementId,
     layout::{LayoutTreeScope, StyleExt},
-    motion::{Ease, MotionPolicy},
+    motion::MotionPolicy,
     var::StateCell,
 };
-use height::Height;
 use measurement::Measurement;
+use size::SizeTransition;
+pub(super) use size::{Axis, SizeRecipe};
 use std::{
     any::TypeId,
     cell::{Cell, OnceCell, RefCell},
     rc::{Rc, Weak},
-    time::Duration,
 };
 type Factory =
     Rc<dyn Fn(&DynSlotHandle, CollapsibleContentContext, u64) -> anyhow::Result<DynMutationTicket>>;
@@ -69,7 +69,8 @@ struct Inner {
     present: StateCell<bool>,
     visible: StateCell<bool>,
     shown: StateCell<bool>,
-    height: OnceCell<Height>,
+    width: OnceCell<SizeTransition>,
+    height: OnceCell<SizeTransition>,
 }
 #[derive(Clone)]
 pub(super) struct Panel(Rc<Inner>);
@@ -103,6 +104,7 @@ impl Panel {
             present,
             visible: StateCell::new(false),
             shown: StateCell::new(false),
+            width: OnceCell::new(),
             height: OnceCell::new(),
         }));
         root.visible(&panel.0.visible);
@@ -127,29 +129,36 @@ impl Panel {
         );
         Ok(())
     }
-    pub fn configure_height_transition(
+    pub fn configure_transition(
         &self,
         ctx: &mut BuildContext,
         slot: &mut DynSlot,
         policy: &StateCell<MotionPolicy>,
-        duration: Duration,
-        easing: Ease,
+        recipe: SizeRecipe<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
-        easing.sample(0.5).map_err(anyhow::Error::new)?;
-        if self.0.height.get().is_none() {
-            let height = Height::new(ctx, slot, self)?;
-            let _ = self.0.height.set(height);
+        recipe.easing.sample(0.5).map_err(anyhow::Error::new)?;
+        let axis = self.transition_slot(recipe.axis);
+        if axis.get().is_none() {
+            let transition = SizeTransition::new(ctx, slot, self, recipe.axis)?;
+            let _ = axis.set(transition);
         }
-        self.0
-            .height
-            .get()
-            .unwrap()
-            .configure(self, policy, duration, easing);
+        axis.get().unwrap().configure(self, policy, recipe);
         Ok(())
     }
+    fn transition_slot(&self, axis: Axis) -> &OnceCell<SizeTransition> {
+        match axis {
+            Axis::Width => &self.0.width,
+            Axis::Height => &self.0.height,
+        }
+    }
+    fn transitions(&self) -> impl Iterator<Item = &SizeTransition> {
+        [self.0.width.get(), self.0.height.get()]
+            .into_iter()
+            .flatten()
+    }
     fn exiting(&self) -> bool {
-        self.0.height.get().is_some_and(Height::exiting)
+        self.transitions().any(SizeTransition::exiting)
     }
     fn body_status(&self, state: Reading) -> CollapsibleContentStatus {
         if state.open {
@@ -160,20 +169,34 @@ impl Panel {
             CollapsibleContentStatus::Retained
         }
     }
-    fn height_frame(&self) {
-        if let Some(height) = self.0.height.get() {
-            height.update_layout();
-            self.publish_panel_state(self.reading());
-            self.0.redraw.set(true);
+    fn size_transition_active(&self) -> bool {
+        self.transitions().any(SizeTransition::animating)
+    }
+    fn update_sizes(&self) {
+        let active = self.size_transition_active();
+        let measuring_width = self
+            .0
+            .width
+            .get()
+            .is_some_and(SizeTransition::measuring_open_width);
+        for transition in self.transitions() {
+            transition.update_layout(active, measuring_width);
         }
+    }
+    fn size_frame(&self) {
+        self.update_sizes();
+        self.0.redraw.set(true);
     }
     fn invalidate(&self) {
         // A factory can close/reconfigure its owner while its candidate commits. Publishing only
         // redraw let that obsolete body paint for one frame. Visibility is immediate; actual
         // mount/unmount still uses the Core's safe mutation phase (root-cause fix, no delay).
         let state = self.reading();
-        if let Some(height) = self.0.height.get().filter(|_| state.active) {
-            height.sync(state.open);
+        if state.active {
+            for transition in self.transitions() {
+                transition.sync(state.open);
+            }
+            self.update_sizes();
         }
         self.publish_panel_state(state);
         self.0.redraw.set(true);
@@ -194,12 +217,7 @@ impl Panel {
         let phase = if state.active && state.found && !shown {
             Phase::Starting
         } else if shown
-            && (!state.open
-                || self
-                    .0
-                    .height
-                    .get()
-                    .is_some_and(Height::uses_open_transition))
+            && (!state.open || self.transitions().any(SizeTransition::uses_open_transition))
         {
             state.phase
         } else {
@@ -273,9 +291,12 @@ impl Panel {
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
         let state = self.reading();
-        if let Some(height) = self.0.height.get().filter(|_| state.active) {
-            height.sync(state.open);
-            height.settle_finished_track(ctx);
+        if state.active {
+            for transition in self.transitions() {
+                transition.sync(state.open);
+                transition.settle_finished_track(ctx);
+            }
+            self.update_sizes();
         }
         let required = self.publish_panel_state(state);
         if !required {
@@ -308,8 +329,8 @@ impl Panel {
         }
         self.0.serial.set(self.0.serial.get().wrapping_add(1));
         self.0.bindings.clear();
-        if let Some(height) = self.0.height.get() {
-            height.retire();
+        for transition in self.transitions() {
+            transition.retire();
         }
         self.0.present.set_if_changed(false);
         self.0.visible.set(false);
@@ -335,29 +356,45 @@ impl CollapsibleContentContext {
         tree: &gfx_ui::layout::LayoutTree,
         id: ElementId,
         serial: u64,
+        body_visible: bool,
     ) -> anyhow::Result<bool> {
         let Ok(panel) = self.panel() else {
             return Ok(false);
         };
-        let Some(height) = panel.0.height.get() else {
+        let width = panel.0.width.get();
+        let height = panel.0.height.get().filter(|_| body_visible);
+        if width.is_none() && height.is_none() {
             return Ok(false);
-        };
+        }
         // Skipped factories and replaced bodies cannot publish the next target's geometry.
         let state = panel.reading();
         if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) || !state.open {
             return Ok(false);
         }
-        let changed = height.measured(Measurement::read(tree, panel.0.owner, id)?);
+        // Mid-animation width can re-wrap descendants. Only the unpresented expanded
+        // width pass may feed the targets, otherwise measuring would chase each sample.
+        if width.is_some_and(|axis| axis.is_open_width_constrained(panel.size_transition_active()))
+        {
+            return Ok(false);
+        }
+        let size = Measurement::read(tree, panel.0.owner, body_visible.then_some(id))?;
+        let mut changed = false;
+        for transition in [width, height].into_iter().flatten() {
+            changed |= transition.measured(size);
+        }
         if changed {
+            panel.update_sizes();
             panel.publish_panel_state(state);
         }
         Ok(changed)
     }
 
-    /// Returns the resolved panel dimensions during an opted-in height transition. A settled,
-    /// unmeasured or retired panel uses automatic dimensions and returns `None`.
+    /// Returns the measured panel scroll dimensions while a size transition is active.
     pub fn transition_dimensions(&self) -> Option<CollapsibleContentDimensions> {
-        self.panel().ok()?.0.height.get()?.dimensions()
+        self.panel()
+            .ok()?
+            .transitions()
+            .find_map(SizeTransition::dimensions)
     }
 
     pub fn status(&self) -> CollapsibleContentStatus {
@@ -380,15 +417,17 @@ impl CollapsibleContentContext {
             }
             c.root.clone()
         };
-        let height = panel.0.height.get().filter(|_| !panel.reading().open);
-        if let Some(height) = height {
-            height.skip_next_open.set(true);
+        let closed = !panel.reading().open;
+        if closed {
+            for transition in panel.transitions() {
+                transition.skip_next_open.set(true);
+            }
         }
         let result = root.request_open(true);
-        if !matches!(result, Ok(true))
-            && let Some(height) = height
-        {
-            height.skip_next_open.set(false);
+        if closed && !matches!(result, Ok(true)) {
+            for transition in panel.transitions() {
+                transition.skip_next_open.set(false);
+            }
         }
         result
     }

@@ -112,7 +112,7 @@ regression compares the same authored boxes with the unmodified official browser
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
 Full parity still needs native equivalents of unrestricted render/custom-tag/standard attribute
-composition and broader accessible naming cases, width transitions and general author keyframes,
+composition and broader accessible naming cases, general author keyframes,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
@@ -168,3 +168,25 @@ panel, the auto-height resize, the closing midpoint, the closed hidden-until-fou
 curve that passes the closing endpoint before it finishes. The native Release regressions seek
 the real Motion binding at the same times. [Browser fixture](../tests/fixtures/collapsible-motion-browser.json)
 · [Trace window evidence](trace.md)
+
+## Width and paired size transitions
+
+`CollapsibleContent::configure_width_transition` accepts the panel's expanded layout width as a
+dimension or reactive source and the same Motion options as the height entry point. Use
+`Dimension::auto()` for a block that follows its container. The size rule is active again at rest
+so resize and content reflow remain ordinary native layout.
+
+An animated entry or a reversal measures the committed body at the expanded width in the
+frame's layout stabilization pass. Measuring the clipped node at its current animation sample
+would feed a shrinking width and a newly wrapped height back into the targets. Only the next
+stable pass can be presented. Motion then interpolates from the displayed width. The two axes can
+run with different durations. The panel returns to its expanded layout when both are done and
+retains its body through the later closing endpoint.
+
+Run `node reference/capture-collapsible-width.mjs` to capture Chromium's width rule for the
+official Collapsible. The fixture records the 120 px opening sample, the fully open 240 px,
+resizing to 180 px at rest, and the 90 px closing sample. Release regressions seek the real native
+Motion bindings at the same points and check interruption, paired-size lifetime, caller-hidden
+content, and reduced motion. The native DX12 window fixture also seeks these four states and
+captures the actual frames. Set `SHADCN_CASE=width` and run the `collapsibles` example.
+[Browser width fixture](../tests/fixtures/collapsible-width-browser.json)

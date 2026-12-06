@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/collapsible_fixture.rs"]
 mod fixture;
+#[path = "collapsibles/width_capture.rs"]
+mod width;
 use fixture::Story;
 use gfx_ui_shadcn::{
     gfx_ui::{
@@ -52,7 +54,14 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if fixture::width::enabled() {
+        std::fs::create_dir_all("artifacts")?;
+        window = window.spawn_automation_test(
+            1,
+            gfx_ui::automation::AutomationScenario::new("native-collapsible-width")
+                .step("Sample the rendered width transition", width::capture),
+        );
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         let style = if style() == Style::Nova {
             "nova"
         } else {
