@@ -5,14 +5,19 @@ mod frames;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
-        elements::Text,
+        elements::{Rect, Text},
         layout::StyleExt,
+        macros::component,
         prelude::*,
         semantics::AutomationBounds,
         testing::with_build_context,
         var::StateCell,
     },
     input::{Input, InputEvents, InputProps},
+    input_otp::{
+        InputOTP, InputOTPEvents, InputOTPGroup, InputOTPProps, InputOTPSlot, InputOTPSlotProps,
+        InputOTPState,
+    },
     label::{Label, LabelProps},
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     text_field::TextFieldState,
@@ -51,7 +56,7 @@ fn authored_percentage_children_use_the_labels_single_flex_row() {
             let mut label = Label::build(ctx).unwrap();
             label.width(px(432.0));
             caption(&mut label, ctx, &theme, true);
-            let children = label.content.handle();
+            let children = label.root.handle();
             children
                 .push_with::<Text, _>(|text, _| {
                     text.text("name".to_owned()).automation_id("suffix");
@@ -93,7 +98,7 @@ fn mixed_caption_keeps_source_order_and_visible_overflow_when_direction_changes(
         caption(&mut label.root, ctx, &theme, true);
         label
             .root
-            .content
+            .root
             .handle()
             .push_with::<Text, _>(|text, _| {
                 text.text("name".to_owned())
@@ -134,7 +139,7 @@ fn deactivating_custom_content_preserves_the_caption_and_mounted_control() {
         caption(&mut label, ctx, &theme, true);
         let input_theme = theme.clone();
         label
-            .content
+            .root
             .handle()
             .push_with::<Input, _>(move |input, ctx| {
                 input.configure(
@@ -170,5 +175,118 @@ fn deactivating_custom_content_preserves_the_caption_and_mounted_control() {
         let input = restored.unique_node_by_automation_id("wrapped").unwrap();
         assert!(input.visible);
         assert_eq!(input.id, id);
+    });
+}
+
+#[component(hierarchy:otp {group {first second}})]
+struct OtpSlots {
+    #[child]
+    otp: InputOTP,
+    #[child]
+    group: InputOTPGroup,
+    #[child]
+    first: InputOTPSlot,
+    #[child]
+    second: InputOTPSlot,
+}
+
+#[component(hierarchy:root {row {label {slots}}})]
+struct OtpLabel {
+    #[child]
+    root: Rect,
+    #[child]
+    row: Rect,
+    #[child]
+    label: Label,
+    #[child]
+    slots: OtpSlots,
+}
+
+#[test]
+fn intrinsic_label_keeps_otp_slots_next_to_the_caption() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut scene = OtpLabel::build(ctx).unwrap();
+        scene
+            .root
+            .flex_direction(flex_column())
+            .align_items(align_start());
+        scene
+            .row
+            .flex_direction(flex_row())
+            .align_items(align_center());
+        caption(scene.label.as_mut(), ctx, &theme, true);
+        let slots = &mut scene.slots;
+        slots
+            .otp
+            .configure(
+                ctx,
+                &theme,
+                &InputOTPState::default(),
+                InputOTPProps {
+                    max_length: 2,
+                    ..Default::default()
+                },
+                InputOTPEvents::default(),
+            )
+            .unwrap();
+        slots.group.configure(ctx, &theme).unwrap();
+        let control = slots.otp.context();
+        slots.otp.automation_id("otp");
+        for (index, slot) in [&mut slots.first, &mut slots.second]
+            .into_iter()
+            .enumerate()
+        {
+            slot.configure(
+                ctx,
+                &theme,
+                &control,
+                InputOTPSlotProps {
+                    index,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        }
+        let geometry = [
+            scene.label.text.id(),
+            slots.otp.id(),
+            slots.group.id(),
+            slots.first.id(),
+        ];
+        frames::idle(scene.as_mut(), ctx, (560., 120.)).unwrap();
+        let [caption, otp, group, slot] = geometry.map(|id| {
+            let node = ctx.tree.node(id).unwrap();
+            let x: f32 = node
+                .ancestors()
+                .map(|ancestor| ancestor.location_in_parent().x)
+                .sum();
+            (x, node.layout().size.width)
+        });
+        near(slot.0 - caption.0 - caption.1, 8.0);
+        near(slot.0, otp.0);
+        near(group.1, otp.1);
+        let tail_id = std::rc::Rc::new(std::cell::Cell::new(None));
+        let tail = tail_id.clone();
+        scene
+            .label
+            .root
+            .handle()
+            .push_with::<Text, _>(move |text, _| {
+                text.text("required".to_owned());
+                tail.set(Some(text.id()));
+                Ok(())
+            })
+            .unwrap();
+        frames::idle(scene.as_mut(), ctx, (560., 120.)).unwrap();
+        let suffix = ctx.tree.node(tail_id.get().unwrap()).unwrap();
+        let editor = ctx.tree.node(geometry[1]).unwrap();
+        assert_eq!(editor.parent().unwrap().id(), scene.label.id());
+        assert_eq!(suffix.parent().unwrap().id(), scene.label.id());
+        near(
+            suffix.location_in_parent().x,
+            editor.location_in_parent().x + editor.layout().size.width + 8.0,
+        );
     });
 }

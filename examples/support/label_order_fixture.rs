@@ -68,7 +68,7 @@ impl Scene {
         self.label.automation_id("label");
         self.label.text.automation_id("caption");
         let disabled = StateCell::new(false);
-        let content = self.label.content.handle();
+        let content = self.label.root.handle();
         let first = add(&content, theme.clone(), "First", false, disabled.clone())?;
         let second = add(
             &content,

@@ -43,7 +43,7 @@ fn child(label: &Label, ctx_theme: Theme, name: &'static str, index: Option<usiz
         button.automation_id(name);
         Ok(())
     };
-    let handle = label.content.handle();
+    let handle = label.root.handle();
     match index {
         None => handle.push_with::<Button, _>(setup).unwrap().0,
         Some(index) => handle.insert_with::<Button, _>(index, setup).unwrap().0,
@@ -92,7 +92,7 @@ fn retained_dynamic_reordering_changes_the_implicit_target_without_remounting() 
             .iter()
             .filter_map(|n| n.automation_id.clone().map(|name| (name, n.id)))
             .collect::<Vec<_>>();
-        label.content.handle().move_child(second, 0).unwrap();
+        label.root.handle().move_child(second, 0).unwrap();
         let reordered = settled_semantic_snapshot(label.as_mut(), ctx, (640., 200.)).unwrap();
         check(&reordered, "Second");
         for (name, id) in ids {
@@ -101,7 +101,7 @@ fn retained_dynamic_reordering_changes_the_implicit_target_without_remounting() 
                 id
             );
         }
-        label.content.handle().move_child(first, 0).unwrap();
+        label.root.handle().move_child(first, 0).unwrap();
         let restored = settled_semantic_snapshot(label.as_mut(), ctx, (640., 200.)).unwrap();
         check(&restored, "First");
     });
@@ -121,7 +121,7 @@ fn removing_the_current_implicit_target_selects_the_next_committed_control() {
     with_build_context(|ctx| {
         let (mut label, first, _) = fixture(ctx, true);
         settled_semantic_snapshot(label.as_mut(), ctx, (640., 200.)).unwrap();
-        label.content.handle().remove(first).unwrap();
+        label.root.handle().remove(first).unwrap();
         let snapshot = settled_semantic_snapshot(label.as_mut(), ctx, (640., 200.)).unwrap();
         check(&snapshot, "Second");
     });
@@ -142,7 +142,7 @@ fn disabled_first_control_remains_the_associated_control() {
         let (mut label, _, _) = fixture(ctx, true);
         let theme = Theme::default();
         label
-            .content
+            .root
             .handle()
             .insert_with::<Button, _>(0, move |button, ctx| {
                 button.configure(

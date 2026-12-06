@@ -100,7 +100,7 @@ pub trait ButtonGroupTextSurface: Widget + StyleExt + 'static {
 
 impl ButtonGroupTextSurface for Label {
     fn group_text_surface_mut(&mut self) -> &mut Rect {
-        self.root.as_mut()
+        self.root.surface_mut()
     }
 }
 

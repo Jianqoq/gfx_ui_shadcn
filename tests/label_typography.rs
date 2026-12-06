@@ -216,7 +216,7 @@ fn late_dynamic_plain_text_receives_the_same_host_line_height() {
             .unwrap();
         frame(scene.as_mut(), ctx);
         for (handle, name) in [
-            (scene.label.content.handle(), "late-label"),
+            (scene.label.root.handle(), "late-label"),
             (scene.field.content.handle(), "late-field"),
         ] {
             handle

@@ -1,8 +1,15 @@
 {
-  "browser_reference_sha256": "fd5bc7a0c2428abd1ee177ffc0e866a607f957196b95bb9e26b085ef9fe21bbd",
-  "executable_sha256": "72e9690ee9e1ee22d2281a0c75a78f735bebb7df01026c3305236dd98f66de5c",
-  "renderer_revision": "f7b4e85287857ccd89a6c7e89903060e24431bb2",
+  "browser_reference_sha256": "680649d72852484c2d4d5fb3c4b35c52a82ee45bc08fbbc2fb6a45c8ac459cfb",
+  "executable_sha256": "74d64e944b4ac010ec94481b2775967412cb96966b34e853ecabbadcf43dd486",
+  "renderer_revision": "046dee5dd5823f0abe43e8feb516e913f9908365",
   "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "maximum_otp_layout_error": 0,
+  "multiple_labels": {
+    "profiles": 4,
+    "association_pointer_typing_tab_states": 20,
+    "reference_sha256": "b1de96941f17384787e567381afed806d199208d27dabd0d6b427798eb20de99",
+    "max_wrapped_input_box_error": 0.0068359375
+  },
   "profiles": [
     {
       "style": "nova",
@@ -189,6 +196,20 @@
           "labelable": true
         }
       ],
+      "otp_layout": [
+        {
+          "gap": 8.0,
+          "height": 32.0,
+          "id": "otp-explicit",
+          "width": 128.0
+        },
+        {
+          "gap": 8.0,
+          "height": 32.0,
+          "id": "otp-implicit",
+          "width": 128.0
+        }
+      ],
       "windows_uia_names": [
         {
           "id": "radio-explicit",
@@ -420,6 +441,20 @@
           "id": "otp-implicit",
           "kind": "otp",
           "labelable": true
+        }
+      ],
+      "otp_layout": [
+        {
+          "gap": 8.0,
+          "height": 32.0,
+          "id": "otp-explicit",
+          "width": 128.0
+        },
+        {
+          "gap": 8.0,
+          "height": 32.0,
+          "id": "otp-implicit",
+          "width": 128.0
         }
       ],
       "windows_uia_names": [
@@ -655,6 +690,20 @@
           "labelable": true
         }
       ],
+      "otp_layout": [
+        {
+          "gap": 8.0,
+          "height": 36.0,
+          "id": "otp-explicit",
+          "width": 144.0
+        },
+        {
+          "gap": 8.0,
+          "height": 36.0,
+          "id": "otp-implicit",
+          "width": 144.0
+        }
+      ],
       "windows_uia_names": [
         {
           "id": "radio-explicit",
@@ -886,6 +935,20 @@
           "id": "otp-implicit",
           "kind": "otp",
           "labelable": true
+        }
+      ],
+      "otp_layout": [
+        {
+          "gap": 8.0,
+          "height": 36.0,
+          "id": "otp-explicit",
+          "width": 144.0
+        },
+        {
+          "gap": 8.0,
+          "height": 36.0,
+          "id": "otp-implicit",
+          "width": 144.0
         }
       ],
       "windows_uia_names": [

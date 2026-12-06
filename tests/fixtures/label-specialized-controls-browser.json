@@ -241,6 +241,20 @@
           "name": "otp-implicit",
           "range": false
         }
+      ],
+      "otp_layout": [
+        {
+          "id": "otp-explicit",
+          "gap": 8,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "id": "otp-implicit",
+          "gap": 8,
+          "width": 128,
+          "height": 32
+        }
       ]
     },
     {
@@ -473,6 +487,20 @@
           "id": "otp-implicit",
           "name": "otp-implicit",
           "range": false
+        }
+      ],
+      "otp_layout": [
+        {
+          "id": "otp-explicit",
+          "gap": 8,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "id": "otp-implicit",
+          "gap": 8,
+          "width": 128,
+          "height": 32
         }
       ]
     },
@@ -707,6 +735,20 @@
           "name": "otp-implicit",
           "range": false
         }
+      ],
+      "otp_layout": [
+        {
+          "id": "otp-explicit",
+          "gap": 8,
+          "width": 144,
+          "height": 36
+        },
+        {
+          "id": "otp-implicit",
+          "gap": 8,
+          "width": 144,
+          "height": 36
+        }
       ]
     },
     {
@@ -939,6 +981,20 @@
           "id": "otp-implicit",
           "name": "otp-implicit",
           "range": false
+        }
+      ],
+      "otp_layout": [
+        {
+          "id": "otp-explicit",
+          "gap": 8,
+          "width": 144,
+          "height": 36
+        },
+        {
+          "id": "otp-implicit",
+          "gap": 8,
+          "width": 144,
+          "height": 36
         }
       ]
     }

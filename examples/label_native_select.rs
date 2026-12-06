@@ -170,7 +170,7 @@ impl WidgetInit for Scene {
         let state = self.fixture.clone();
         let theme = self.theme.clone();
         self.label
-            .content
+            .root
             .handle()
             .push_with::<Control, _>(move |host, ctx| {
                 host.scene = state.clone();

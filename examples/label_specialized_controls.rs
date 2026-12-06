@@ -388,6 +388,36 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     ui.screenshot_full().await?.save(format!(
         "artifacts/native-label-specialized-controls-{style}-{mode}.png"
     ))?;
+    let mut otp_layout = Vec::new();
+    let snapshot = ui.semantics_snapshot().await?;
+    for expected in profile["otp_layout"]
+        .as_array()
+        .context("missing OTP geometry")?
+    {
+        let id = expected["id"].as_str().context("missing OTP geometry ID")?;
+        let caption_id = format!("caption-{id}");
+        let caption = snapshot
+            .unique_node_by_automation_id(&caption_id)
+            .with_context(|| format!("missing {caption_id}"))?
+            .bounds;
+        let input = snapshot
+            .unique_node_by_automation_id(id)
+            .with_context(|| format!("missing {id}"))?
+            .bounds;
+        let gap = input.x - (caption.x + caption.width);
+        for (key, actual) in [
+            ("gap", gap),
+            ("width", input.width),
+            ("height", input.height),
+        ] {
+            let reference = expected[key].as_f64().context("invalid OTP geometry")?;
+            anyhow::ensure!(
+                (f64::from(actual) - reference).abs() < 0.05,
+                "{id} {key}: {actual} vs {reference}"
+            );
+        }
+        otp_layout.push(json!({"id":id, "gap":gap, "width":input.width, "height":input.height}));
+    }
     let mut phases = Vec::new();
     for phase in profile["phases"].as_array().unwrap() {
         let id = phase["id"].as_str().unwrap();
@@ -420,8 +450,10 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     }
     std::fs::write(
         format!("artifacts/native-label-specialized-controls-{style}-{mode}.json"),
-        serde_json::to_string_pretty(&json!({"style":style, "mode":mode, "phases":phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(&bytes))}))?,
+        serde_json::to_string_pretty(
+            &json!({"style":style, "mode":mode, "phases":phases, "otp_layout":otp_layout,
+            "reference_sha256":format!("{:x}",Sha256::digest(&bytes))}),
+        )?,
     )?;
     for (actual, expected) in phases.iter().zip(profile["phases"].as_array().unwrap()) {
         anyhow::ensure!(actual == expected, "actual {actual} expected {expected}");

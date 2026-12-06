@@ -173,7 +173,7 @@ fn disabled_label_groups_suppress_pointer_hits_but_preserve_keyboard_children() 
             .unwrap();
         let t = theme.clone();
         label
-            .content
+            .root
             .handle()
             .push_with::<Button, _>(move |button, ctx| {
                 button.configure(
@@ -253,7 +253,7 @@ fn replacement_and_failed_self_association_preserve_label_ownership_and_sources(
         let child = StateCell::new(None);
         let output = child.clone();
         label
-            .content
+            .root
             .handle()
             .push_with::<Rect, _>(move |rect, ctx| {
                 rect.width(px(16.0)).height(px(16.0));

@@ -41,7 +41,8 @@ observes application value updates from a shorter value to the requested length.
   segments. The transparent editor does not also animate a visible caret.
 
 A Label names and focuses the retained editor. The normal input transaction
-updates its slots after the next digit.
+updates its slots after the next digit. A wrapping Label shares its flex row
+with the OTP, preserving the editor's intrinsic width and the caption gap.
 [Specialized native controls](label.md#specialized-native-controls)
 
 ## Verification

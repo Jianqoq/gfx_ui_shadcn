@@ -26,7 +26,7 @@ label.configure(ctx, &theme, LabelProps {
     has_custom_content: true,
     ..Default::default()
 })?;
-label.content.handle().push_with::<Text, _>(|text, _| {
+label.root.handle().push_with::<Text, _>(|text, _| {
     text.text("Account name".to_owned());
     Ok(())
 })?;
@@ -345,24 +345,28 @@ only when the same label is explicitly referenced by an unrelated control.
 
 ## Inline layout
 
-The convenience caption is a static child of the same flex row as caller-owned
-content. The previous intrinsic-width slot resolved percentages independently
-inside the Label. In the default Nova light window it produced a 246px input
-instead of Chromium's 338.5625px. The shared row now gives the native input
-338.5693359375px, with a maximum geometry difference of 0.0068359375px in all
-four default window profiles. Each adjacent child uses the source's 8px gap.
-The row follows the live layout-direction declaration without changing source
-order or remounting its children.
+Label owns one native flex row. The convenience caption, statically declared
+children, and mounted runtime children all use it for layout. The former nested
+content row covered the full label width. Static children were its siblings,
+so an auto-width label could allocate the row all available space and leave
+the Input OTP editor at zero width, with its visible slots overflowing.
+The single row gives every adjacent child the source's 8px gap and uses the
+label width as the containing block for percentage children.
 
-The [focused layout regression](../tests/label_layout.rs) covers half and full
-percentage widths, an undersized row that overflows toward the source's inline
-end, live RTL and retained child visibility. The actual window comparison also
-checks the wrapped input's bounds after the five original interaction phases.
-The renderer keeps the convenience caption visible when the caller turns off
-mounted content, without overwriting a mounted child's own visible policy.
-It also omits the already-declared convenience caption from passive text
-inference. The Label's declared name is preserved and participates exactly
-once before the caller's content.
+Use `label.root.handle()` to mount runtime content and
+`label.root.surface_mut()` to style the surface. The root's grouped opacity
+applies to static and mounted children. Turning off mounted content retains
+the caption and statically declared children. Inline direction continues to
+control placement without changing authored order or remounting.
+
+The caption stays available as the label's own semantic text. An opted-in
+content-derived name also reads passive text in the same row. The separately
+painted copy of the caption is excluded from inference so it contributes
+only once. An authored accessible name retains priority.
+
+The [layout regressions](../tests/label_layout.rs) cover percentage widths,
+overflow, live RTL, mounted-child visibility, and an intrinsic-width label
+combining static OTP slots with runtime text.
 
 ## Label clicks across physical Portals
 
@@ -515,8 +519,9 @@ Chromium's computed names. The [Windows receipt](screenshots/label-specialized-c
 records the matching native interactions and Windows UI Automation names. The
 [semantic regressions](../tests/label_specialized_controls.rs) check authored
 names, removed names, explicit group targets, and changing range inputs.
-The native implicit OTP capture also shows a wider gap before its slots than the
-browser capture. Composition spacing and other authored roots remain open.
+The same comparison measures both explicit and wrapped OTP layouts. In Nova
+and Vega the 8px caption gap and slot group dimensions match the browser.
+Other authored roots remain open.
 
 Reproduce with `node reference/capture-label-specialized-controls.mjs` and the
 Release `label_specialized_controls` example built with `dx12`. Run the example

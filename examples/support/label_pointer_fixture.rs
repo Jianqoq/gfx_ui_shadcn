@@ -263,30 +263,22 @@ impl Case {
             },
         )?;
         self.label.text.automation_id("caption");
-        self.label.width(pct(100.)).flex_direction(flex_column());
         self.label
-            .surface
-            .flex_direction(flex_column())
-            .align_items(align_stretch());
-        self.label
-            .content
             .width(pct(100.))
             .flex_direction(flex_column())
-            .align_items(align_stretch());
+            .align_items(align_stretch())
+            .gap(px(8.));
         self.label
             .link()
             .connect_text_input(ctx, self.target.as_mut())?;
-        self.label
-            .content
-            .handle()
-            .push_with::<Rect, _>(|rect, _| {
-                swatch(rect, "group-swatch");
-                Ok(())
-            })?;
+        self.label.root.handle().push_with::<Rect, _>(|rect, _| {
+            swatch(rect, "group-swatch");
+            Ok(())
+        })?;
         for (name, index) in [("plain", 0), ("override", 1)] {
             let (t, f, link) = (theme.clone(), self.fixture.clone(), self.label.link());
             self.label
-                .content
+                .root
                 .handle()
                 .push_with::<Button, _>(move |value, ctx| {
                     button(value, ctx, &t, &f, name, index)?;
@@ -296,7 +288,7 @@ impl Case {
         }
         let (t, f, link) = (theme.clone(), self.fixture.clone(), self.label.link());
         self.label
-            .content
+            .root
             .handle()
             .push_with::<DialogPortal<Popup>, _>(move |portal, ctx| {
                 portal.configure_viewport(Some(&StateCell::new((700., 600.))));
@@ -327,7 +319,7 @@ impl Case {
         self.peer_label.text.automation_id("peer-caption");
         let (t, f, link) = (theme.clone(), self.fixture.clone(), self.peer_label.link());
         self.peer_label
-            .content
+            .root
             .handle()
             .push_with::<Button, _>(move |value, ctx| {
                 button(value, ctx, &t, &f, "peer", 2)?;

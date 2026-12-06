@@ -87,7 +87,7 @@ impl Scene {
                 ..Default::default()
             },
         )?;
-        let content = self.fragments.content.handle();
+        let content = self.fragments.root.handle();
         content.push_with::<Text, _>(|text, _| {
             text.text("name".to_owned());
             Ok(())

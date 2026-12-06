@@ -153,7 +153,7 @@ impl Panel {
             let prefix = prefix.to_owned();
             let link = self.wrapped.link();
             self.wrapped
-                .content
+                .root
                 .handle()
                 .push_with::<Checkbox, _>(move |control, ctx| {
                     control.configure(
@@ -173,7 +173,7 @@ impl Panel {
         }
         let foreground = theme.tokens.get_val().foreground;
         self.wrapped
-            .content
+            .root
             .handle()
             .push_with::<Text, _>(move |text, _| {
                 text.text("Weekly reports".to_owned())

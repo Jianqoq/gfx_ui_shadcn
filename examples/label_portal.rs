@@ -201,7 +201,7 @@ impl WidgetInit for Scene {
         let theme = self.theme.clone();
         let clicks = self.state.clicks.clone();
         self.label
-            .content
+            .root
             .handle()
             .push_with::<Button, _>(move |button, ctx| {
                 button.configure(

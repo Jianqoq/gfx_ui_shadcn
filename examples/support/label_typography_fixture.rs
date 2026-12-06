@@ -77,7 +77,7 @@ impl Scene {
         self.field.automation_id("field");
         for (handle, entries) in [
             (
-                self.custom.content.handle(),
+                self.custom.root.handle(),
                 [("Plain text", "custom-a"), ("Details", "custom-b")],
             ),
             (
@@ -123,7 +123,7 @@ impl Scene {
                 Ok(())
             }),
         )?;
-        let content = self.custom.content.handle();
+        let content = self.custom.root.handle();
         let appended = StateCell::new(false);
         ctx.register_command(
             self.id(),

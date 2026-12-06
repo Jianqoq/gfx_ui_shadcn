@@ -10,7 +10,7 @@ use crate::{
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Text},
+    elements::{DynChildren, Text},
     ids::ElementId,
     input::CursorIcon,
     interaction::PointerEvents,
@@ -44,17 +44,13 @@ pub struct LabelProps<'a> {
     pub peer_disabled: Option<&'a StateCell<bool>>,
     pub has_custom_content: bool,
 }
-#[component(hierarchy:root {surface {content {text}}}, initialize:initialize, prepare:prepare)]
+#[component(hierarchy:root {text}, initialize:initialize, prepare:prepare)]
 pub struct Label {
     #[child]
-    pub root: Rect,
-    #[child]
-    #[opacity]
-    pub surface: Rect,
+    /// The native flex row also owns runtime children added through its handle.
+    pub root: DynChildren,
     #[child]
     pub text: Text,
-    #[child]
-    pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
@@ -62,7 +58,7 @@ pub struct Label {
     #[default(None)]
     direction: Option<LayoutDirectionReading>,
     #[default(None)]
-    source_owners: Option<[Provider; 4]>,
+    source_owners: Option<[Provider; 2]>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(StateCell::new(false))]
@@ -72,24 +68,20 @@ pub struct Label {
 }
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root.group_opacity(true);
         self.link.attach(ctx, self.root.as_ref())?;
         let source = Provider::new(ctx, self.root.as_ref())?;
         source.bind(
             ctx,
             &State::new(Attributes::default().with("slot", "label")),
         )?;
-        self.source_owners = Some([
-            source,
-            Provider::children_host(ctx, self.surface.as_ref())?,
-            Provider::children_host(ctx, self.text.as_ref())?,
-            Provider::children_host(ctx, self.content.as_ref())?,
-        ]);
+        self.source_owners = Some([source, Provider::children_host(ctx, self.text.as_ref())?]);
         // The Label already declares the convenience caption as its own semantic text.
         self.text
             .semantics_handle()
             .set_excluded_from_descendant_text(true);
         self.typography = Some(Typography::new(ctx, self.id())?);
-        self.direction = Some(use_layout_direction(ctx, self.content.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -125,7 +117,8 @@ impl Label {
             return Err(anyhow::anyhow!("A label cannot target itself").into());
         }
         self.typography.as_ref().unwrap().prepare(ctx)?;
-        self.root.drop_events(ctx)?;
+        // Reconfigure the label's handlers without retiring its mounted children.
+        self.root.surface_mut().drop_events(ctx)?;
         self.bindings.clear();
         self.typography.as_ref().unwrap().configure(
             ctx,
@@ -137,24 +130,16 @@ impl Label {
         self.link
             .rebind_native(props.target, props.has_custom_content)?;
         self.root
+            .surface_mut()
             .color(Color::TRANSPARENT)
-            .flex_direction(flex_row())
-            .align_items(align_center())
             .semantic_role(SemanticRole::Label);
         set_label_name(self.root.as_mut(), props.accessible_name, props.text);
-        self.surface
-            .color(Color::TRANSPARENT)
-            .width(pct(100.0))
-            .min_width(px(0.0))
-            .flex_grow(1.0)
-            .flex_direction(flex_row())
-            .align_items(align_center());
         self.text
             .text(props.text.to_owned())
             .visible(!props.text.is_empty());
-        // The static caption and caller's children share one flex containing block.
-        // A nested intrinsic-width slot gives percentage children the wrong basis.
-        self.content
+        // Static children attach to the component root. Use that same flex row
+        // for runtime children and the caption so they share sizing and the gap.
+        self.root
             .semantics_handle()
             .set_name_from_descendant_text(props.has_custom_content);
         let direction = self.direction.as_ref().unwrap();
@@ -163,10 +148,8 @@ impl Label {
         let inline = self.bindings.cell([flow.dependency()], move || {
             flow.get_val().unwrap_or_default()
         });
-        self.content
+        self.root
             .mounted_children_visible(props.has_custom_content)
-            .width(pct(100.0))
-            .min_width(px(0.0))
             .flex_direction(flex_row())
             .layout_direction(&inline)
             .align_items(align_center())
@@ -175,13 +158,12 @@ impl Label {
         let peer = props.peer_disabled.cloned().unwrap_or_default();
         let g = group.clone();
         let p = peer.clone();
-        self.surface.opacity(
-            &self
-                .bindings
-                .cell([g.dependency(), p.dependency()], move || {
-                    if g.get_val() || p.get_val() { 0.5 } else { 1.0 }
-                }),
-        );
+        self.root.surface_mut().opacity(&self.bindings.cell(
+            [g.dependency(), p.dependency()],
+            move || {
+                if g.get_val() || p.get_val() { 0.5 } else { 1.0 }
+            },
+        ));
         // CSS pointer-events:none is inherited, but does not disable keyboard or native
         // activation. Explicit Auto descendants and physical portals remain targetable.
         let pointer = self.root.interaction_handle();

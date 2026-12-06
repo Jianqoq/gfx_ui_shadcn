@@ -1346,3 +1346,17 @@ live layout direction. Existing control and caption identities, pointer
 behavior and names survive content updates. The actual four-theme comparison
 records a maximum wrapped-input geometry difference under 0.007 logical px.
 This pairing is independent of App adoption.
+
+## Single-row Label pairing
+
+The component pins renderer `046dee5dd5823f0abe43e8feb516e913f9908365`
+on `codex/content-name-inline-text`, based on the accepted renderer
+`f7b4e85287857ccd89a6c7e89903060e24431bb2`. A content-derived semantic
+prefix and opted-in same-row passive text now share a naming scope.
+An explicit name retains precedence. Renderer Release passed 2,331 tests
+and four doctests alongside formatting and strict DX12 all-target Clippy.
+
+The paired Label root is the flex row and mounts runtime and static content.
+This restores intrinsic Input OTP editor width and the 8px caption gap.
+Use `label.root.handle()` for runtime children and `label.root.surface_mut()`
+for the surface. [Native comparison](screenshots/label-specialized-controls.json)

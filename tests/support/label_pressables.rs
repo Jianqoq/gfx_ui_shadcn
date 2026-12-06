@@ -181,7 +181,7 @@ impl WidgetInit for Fixture {
         let clicks = self.clicks.clone();
         let toggle_theme = theme.clone();
         self.toggle
-            .content
+            .root
             .handle()
             .push_with::<Toggle, _>(move |toggle, ctx| {
                 toggle.configure(

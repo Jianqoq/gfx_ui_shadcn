@@ -34,7 +34,7 @@ fn implicit_label_names_single_and_multiple_selects_until_a_name_is_authored() {
                 )
                 .unwrap();
             label
-                .content
+                .root
                 .handle()
                 .push_with::<NativeSelect, _>(move |select, ctx| {
                     let state = NativeSelectState::default();

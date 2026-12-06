@@ -32,10 +32,18 @@ try {
     await page.locator('[data-row="otp-implicit"] input').waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path:path.join(artifacts, "browser-label-specialized-controls-" + style + "-" + mode + ".png")});
-    const phases = [], names = [];
+    const phases = [], names = [], otp_layout = [];
     for (const id of await page.locator("[data-row]").evaluateAll(rows => rows.map(row => row.dataset.row))) {
       const row = page.locator('[data-row="' + id + '"]');
       const kind = await row.getAttribute("data-kind");
+      if (kind === "otp") {
+        const layout = await row.evaluate(element => {
+          const caption = element.querySelector("[data-caption]").getBoundingClientRect();
+          const slots = element.querySelector('[data-slot="input-otp-group"]').getBoundingClientRect();
+          return {gap:slots.x - caption.right, width:slots.width, height:slots.height};
+        });
+        otp_layout.push({id, ...layout});
+      }
       const {root: document} = await session.send("DOM.getDocument");
       const selector = '[data-row="' + id + '"] ' + (kind === "radio" ? '[role="radio"]' : "input");
       const {nodeId} = await session.send("DOM.querySelector", {nodeId: document.nodeId, selector});
@@ -72,7 +80,7 @@ try {
       const after = await read();
       phases.push({id, kind, labelable, before, click, after});
     }
-    reports.push({style, mode, phases, names});
+    reports.push({style, mode, phases, names, otp_layout});
   }
   assert.deepEqual(errors, []);
   const files = ["label", "radio-group", "slider", "input-otp"].map(name => "upstream/base/" + name + ".tsx")
