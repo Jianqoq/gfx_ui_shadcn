@@ -28,7 +28,7 @@ def compare_scene(scene, native):
         phase = web["phase"]
         assert phase == own["phase"], (key, phase, own["phase"])
         a, b = web["state"], own["state"]
-        for field in ("wrap", "numbered", "focus", "copy", "selected"):
+        for field in ("wrap", "numbered", "focus", "copy", "copyAnnouncement", "selected"):
             assert a.get(field) == b[field], (key, phase, field, a.get(field), b[field])
         for field in ("scroll", "maximum"):
             delta = max(abs(x - y) for x, y in zip(a[field], b[field], strict=True))

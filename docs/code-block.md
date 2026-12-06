@@ -52,7 +52,12 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   driven by the actual offset and distance to each edge.
 - Copy writes the current supplied value. Its successful acknowledgement changes the native
   accessible name and icon for two seconds. Repeated activations during that interval keep the
-  original expiry. The expiry is owned by the native button.
+  original expiry. The owner-scoped expiry also clears the independent polite announcement.
+  The announcement is a semantic sibling of the button without layout or hit-test participation.
+  The prior button name alone could not announce clipboard success politely, especially when the
+  caller supplied a fixed accessible name. The same acknowledgement drives both regions. At
+  expiry the native status clears its label so Windows does not publish an empty announcement.
+  Use `copy.button.root` for metadata or styling on the interactive button itself.
 
 Code content and KbdGroup now resolve the same pinned UI mono named fallback stack from
 loaded fonts. Selection runs during configuration. This replaces the duplicate Windows-only
@@ -65,7 +70,6 @@ spacing, shaping or scroll offsets.
 node reference/capture-code-block.mjs
 cargo build --release --locked --example code_block --features dx12
 $env:SHADCN_CAPTURE = '1'
-$env:SHADCN_TEST_CLIPBOARD = '1'
 foreach ($style in @('nova', 'vega')) {
     $env:SHADCN_STYLE = $style
     foreach ($mode in @('light', 'dark')) {
@@ -81,8 +85,11 @@ python tools/compare_code_block.py
 ```
 
 The fixtures check both styles and themes, horizontal and vertical overflow, footer spacing,
-explicit diff lines, wrapped markers, selected text, keyboard scrolling, Copy acknowledgement and
-expiry, and RTL chrome with LTR code. Across 24 scenes and 50 states, the maximum measured
+explicit diff lines, wrapped markers, selected text, keyboard scrolling, and RTL chrome with LTR
+code. Set `SHADCN_TEST_CLIPBOARD=1` for both captures to include Copy acknowledgement and expiry.
+The browser uses an isolated in-page clipboard for that scenario. The native opt-in case writes
+to the system clipboard and restores its prior text, so use it with a text-only clipboard.
+The earlier 24-scene, 50-state comparison included Copy. Its maximum measured
 layout difference was 0.007812 px. The maximum scroll difference was 0.5 px from CSSOM
 integer rounding. [Recorded comparison](code-block-native.json)
 
@@ -96,8 +103,16 @@ because the user's clipboard contains image/rich data; it does not overwrite tha
 or relabel the earlier 50-state report as new evidence. These are bounded checks, not full
 Code Block parity.
 
-Remaining fidelity work includes the separate polite live announcement, automatic platform
-coarse-pointer detection, drag selection autoscroll, held scrollbar endpoint repeat, and broader text and scrollbar
-rasterization on different systems.
+The copy announcement was rechecked in 24 DX12 scenes and 48 states against the installed
+browser component. All 292 bounds match within 0.007812 px, and 40 image pairs differ by at
+most one level in the sampled RGB channels. Windows UI Automation reports a separate
+non-focusable StatusBar with Polite live setting and an empty initial name. The browser's
+in-page clipboard run observes the message on success and clears it at expiry. Native
+semantic tests cover those transitions and an authored button name without writing to the
+system clipboard.
+
+Remaining fidelity work includes automatic platform coarse-pointer detection, drag selection
+autoscroll, held scrollbar endpoint repeat, and broader text and scrollbar rasterization on
+different systems.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

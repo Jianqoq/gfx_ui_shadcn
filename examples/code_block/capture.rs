@@ -3,9 +3,10 @@ use super::{
     scene::{PLAIN, READING},
 };
 use gfx_ui_shadcn::gfx_ui::{
-    automation::UiAutomation,
+    automation::{AutomationSelector, UiAutomation},
     clipboard,
     input::{Key, MouseButton, NamedKey},
+    semantics::SemanticRole,
 };
 use serde_json::{Value, json};
 use std::time::Duration;
@@ -46,6 +47,23 @@ async fn record(
         .take()
         .expect("native Code Block reading");
     let snapshot = ui.semantics_snapshot().await?;
+    let copy_announcement = if let Some(button) = snapshot.unique_node_by_automation_id("code-copy")
+    {
+        let mut peers = snapshot
+            .nodes
+            .iter()
+            .filter(|node| node.role == SemanticRole::Status && node.parent == button.parent);
+        let status = peers
+            .next()
+            .ok_or_else(|| anyhow::anyhow!("Copy live region is missing"))?;
+        anyhow::ensure!(
+            peers.next().is_none() && status.visible && !status.focusable && !status.clickable,
+            "Copy live region must be a visible semantic peer without input actions"
+        );
+        Some(status.name.as_deref().unwrap_or_default())
+    } else {
+        None
+    };
     let mut focus = None;
     let mut name = None;
     let mut nodes = serde_json::Map::new();
@@ -83,6 +101,7 @@ async fn record(
     state["nodes"] = Value::Object(nodes);
     state["focus"] = json!(focus);
     state["copy"] = json!(name);
+    state["copyAnnouncement"] = json!(copy_announcement);
     phases.push(json!({"phase":phase, "state":state}));
     if screenshot {
         ui.screenshot_full().await?.save(format!(
@@ -134,7 +153,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             {
                 let _restore = ClipboardRestore(clipboard::get_text()?);
                 click(&ui, "code-copy").await?;
-                ui.wait_for_name("Copied").visible().await?;
+                ui.wait_for(AutomationSelector::by_id("code-copy").named("Copied"))
+                    .visible()
+                    .await?;
                 anyhow::ensure!(
                     clipboard::get_text()?.replace("\r\n", "\n") == PLAIN,
                     "Wrong native clipboard text"

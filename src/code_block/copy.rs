@@ -7,10 +7,15 @@ use crate::{
     theme::{Theme, Tokens, alpha},
 };
 use gfx_ui::{
-    Brush,
+    Brush, Color,
     build::{BuildContext, FrameCallbackTrigger, Widget},
-    elements::SvgDocument,
+    elements::{Rect, SvgDocument},
+    interaction::PointerEvents,
+    layout::StyleExt,
+    lib::taffy::Dimension,
     macros::component,
+    prelude::{absolute, flex_row, px},
+    semantics::SemanticRole,
     var::{Dependency, State, StateCell},
 };
 use std::time::Duration;
@@ -18,6 +23,7 @@ use std::time::Duration;
 // Pinned Lucide Copy and Check, with currentColor resolved by Button.
 const COPY: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>"#;
 const CHECK: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>"#;
+const COPIED_MESSAGE: &str = "Copied";
 const COPIED_FOR: Duration = Duration::from_secs(2);
 
 #[derive(Clone, Copy)]
@@ -79,10 +85,14 @@ impl ButtonStyle for CodeBlockActionStyle {
     }
 }
 
-#[component(hierarchy:button,initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {button announcement},initialize:initialize,prepare:prepare)]
 pub struct CodeBlockCopyButton {
     #[child]
+    root: Rect,
+    #[child]
     pub button: Button,
+    #[child]
+    announcement: Rect,
     #[default(None)]
     part: Option<CodePart>,
     #[default(None)]
@@ -96,7 +106,28 @@ pub struct CodeBlockCopyButton {
 }
 impl CodeBlockCopyButton {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(CodePart::new(ctx, self.button.as_ref(), Kind::Copy)?);
+        self.part = Some(CodePart::with_data_target(
+            ctx,
+            self.root.as_ref(),
+            self.button.as_ref(),
+            Kind::Copy,
+        )?);
+        self.root
+            .flex_direction(flex_row())
+            .width(Dimension::max_content())
+            .height(Dimension::max_content())
+            .flex_shrink(0.0);
+        // The source returns a button and a visually hidden polite region. Keep a distinct
+        // semantic sibling mounted through the full cycle without adding a layout item.
+        self.announcement
+            .position(absolute())
+            .inset_left(px(0.0))
+            .inset_top(px(0.0))
+            .width(px(1.0))
+            .height(px(1.0))
+            .color(Color::TRANSPARENT)
+            .semantic_role(SemanticRole::Status);
+        self.announcement.set_pointer_events(PointerEvents::None);
         let copied = self.copied.clone();
         self.timeout = Some(ctx.frame_callback(self.id(), move || {
             copied.set_if_changed(false);
@@ -168,6 +199,15 @@ impl CodeBlockCopyButton {
         )?;
         let b = &part.part.bindings;
         b.clear();
+        let announcement = self.announcement.semantics_handle();
+        b.watch(&self.copied, move |copied| {
+            if copied {
+                announcement.set_name(COPIED_MESSAGE);
+            } else {
+                // Remove the accessible label so expiry cannot enqueue another live event.
+                announcement.clear_name();
+            }
+        });
         let copied = self.copied.clone();
         let attributes = part.attributes();
         part.data(
@@ -187,7 +227,7 @@ impl CodeBlockCopyButton {
             self.button.root.accessible_name(
                 b.value([copied.dependency()], move || {
                     if copied.get_val() {
-                        "Copied".to_owned()
+                        COPIED_MESSAGE.to_owned()
                     } else {
                         "Copy".to_owned()
                     }
@@ -195,8 +235,6 @@ impl CodeBlockCopyButton {
                 .as_state(),
             );
         }
-        let redraw = self.button.root.get_base().get_redraw_signal();
-        b.watch(&self.copied, move |_| redraw.set(true));
         let f = part.facts();
         let tokens = theme.tokens.clone();
         self.button.root.ring(
@@ -211,5 +249,47 @@ impl CodeBlockCopyButton {
         self.icons = Some(assets);
         self.applied = None;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_frames::idle;
+    use gfx_ui::testing::with_build_context;
+
+    #[test]
+    fn copy_status_tracks_acknowledgement_even_with_an_authored_button_name() {
+        with_build_context(|ctx| {
+            let mut copy = CodeBlockCopyButton::build(ctx).unwrap();
+            let value = State::new("cargo test".to_owned());
+            let mut props = CodeBlockCopyButtonProps::new(&value);
+            props.accessible_name = Some("Copy build command");
+            copy.configure(ctx, &Theme::default(), props, ButtonEvents::default())
+                .unwrap();
+            copy.button.root.automation_id("copy-action");
+            let mut status_id = None;
+            for (copied, text) in [
+                (false, None),
+                (true, Some("Copied")),
+                (true, Some("Copied")),
+                (false, None),
+            ] {
+                copy.copied.set_if_changed(copied);
+                let snapshot = idle(copy.as_mut(), ctx, (320., 200.)).unwrap();
+                let button = snapshot
+                    .unique_node_by_automation_id("copy-action")
+                    .unwrap();
+                assert_eq!(button.name.as_deref(), Some("Copy build command"));
+                let status = snapshot
+                    .nodes
+                    .iter()
+                    .find(|node| node.role == SemanticRole::Status)
+                    .unwrap();
+                assert_eq!(status.name.as_deref(), text);
+                assert_eq!(*status_id.get_or_insert(status.id), status.id);
+                assert_eq!(status.parent, button.parent);
+            }
+        });
     }
 }

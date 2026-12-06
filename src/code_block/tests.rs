@@ -4,6 +4,56 @@ use super::{
 };
 
 #[test]
+fn copy_button_keeps_an_independent_non_focusable_status() {
+    use crate::{button::ButtonEvents, test_frames::idle, theme::Theme};
+    use gfx_ui::{build::Widget, semantics::SemanticRole, testing::with_build_context, var::State};
+
+    with_build_context(|ctx| {
+        let mut copy = CodeBlockCopyButton::build(ctx).unwrap();
+        let value = State::new("cargo test".to_owned());
+        let theme = Theme::default();
+        copy.configure(
+            ctx,
+            &theme,
+            CodeBlockCopyButtonProps::new(&value),
+            ButtonEvents::default(),
+        )
+        .unwrap();
+        copy.button.root.automation_id("copy-action");
+        let before = idle(copy.as_mut(), ctx, (320., 200.)).unwrap();
+        let button = before.unique_node_by_automation_id("copy-action").unwrap();
+        let announcement = before
+            .nodes
+            .iter()
+            .find(|node| node.role == SemanticRole::Status)
+            .expect("a live region exists before copying");
+        assert_eq!(announcement.parent, button.parent);
+        assert!(announcement.visible);
+        assert!(!announcement.focusable && !announcement.invokable && !announcement.clickable);
+        assert!(announcement.name.as_deref().unwrap_or_default().is_empty());
+        assert_eq!(button.name.as_deref(), Some("Copy"));
+        assert_eq!(
+            ctx.tree.size(copy.id()).unwrap(),
+            ctx.tree.size(copy.button.id()).unwrap()
+        );
+
+        let mut props = CodeBlockCopyButtonProps::new(&value);
+        props.accessible_name = Some("Copy this command");
+        copy.configure(ctx, &theme, props, ButtonEvents::default())
+            .unwrap();
+        let after = idle(copy.as_mut(), ctx, (320., 200.)).unwrap();
+        assert_eq!(
+            after
+                .unique_node_by_automation_id("copy-action")
+                .unwrap()
+                .id,
+            button.id
+        );
+        assert!(after.nodes.iter().any(|node| node.id == announcement.id));
+    });
+}
+
+#[test]
 fn numbered_text_retains_interior_blank_lines_and_strips_one_terminal_newline() {
     let source = CodeBlockSource::from("first\n\nlast\n\n");
     let document = Document::compile(

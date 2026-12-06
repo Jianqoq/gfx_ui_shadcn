@@ -1440,6 +1440,8 @@
       "native_module": "src/code_block.rs",
       "semantic_tests": [
         "src/code_block/tests.rs",
+        "copy_status_tracks_acknowledgement_even_with_an_authored_button_name",
+        "reference/capture-code-block.mjs",
         "examples/code_block/capture.rs",
         "cli/tests/source_install.rs",
         "tools/compare_code_block.py",

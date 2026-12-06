@@ -6,6 +6,7 @@ import "./generate.mjs"
 
 const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
+const testCopy = Boolean(process.env.SHADCN_TEST_CLIPBOARD)
 const port = 4215
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
@@ -21,11 +22,18 @@ try {
   const scenes = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
     for (const kind of ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]) {
-      const page = await browser.newPage({ viewport: { width: 520, height: 390 }, reducedMotion: "reduce",
-        permissions: ["clipboard-read", "clipboard-write"] })
+      const page = await browser.newPage({ viewport: { width: 520, height: 390 }, reducedMotion: "reduce" })
       const failures = []
       page.on("pageerror", error => failures.push(error.message))
       try {
+        if (testCopy) await page.addInitScript(() => {
+          // Observe the real component's Clipboard API calls in an isolated page.
+          let content = ""
+          Object.defineProperty(navigator, "clipboard", { value: {
+            readText: async () => content,
+            writeText: async text => { content = text },
+          } })
+        })
         const q = new URLSearchParams({ style, mode, case: kind })
         await page.goto("http://127.0.0.1:" + port + "/code-block.html?" + q)
         await page.evaluate(() => document.fonts.ready)
@@ -84,6 +92,10 @@ async function exercise(page, style, mode, kind) {
       const p = getComputedStyle(pre)
       const action = root.querySelector('[data-slot="code-block-actions"]')
       const copy = root.querySelector('[data-slot="code-block-copy-button"]')
+      const announcement = copy?.nextElementSibling
+      if (copy && (announcement?.getAttribute("aria-live") !== "polite" || announcement.tabIndex >= 0)) {
+        throw Error("Copy feedback must be an independent polite live region")
+      }
       const active = document.activeElement
       return {
         nodes, rows, wrap: pre.hasAttribute("data-wrap"), numbered: pre.hasAttribute("data-numbered"),
@@ -91,6 +103,7 @@ async function exercise(page, style, mode, kind) {
         scroll: [pre.scrollLeft, pre.scrollTop], maximum: [pre.scrollWidth - pre.clientWidth, pre.scrollHeight - pre.clientHeight],
         focus: active === pre ? "content" : active === copy ? "copy" : active?.textContent === "Wrap" ? "wrap" : null,
         copy: copy?.getAttribute("aria-label"), actionOpacity: action ? Number(getComputedStyle(action).opacity) : null,
+        copyAnnouncement: announcement?.textContent ?? null,
         border: getComputedStyle(root).borderColor, padding: [p.paddingLeft, p.paddingTop, p.paddingRight, p.paddingBottom].map(parseFloat),
         selected: String(getSelection()),
       }
@@ -111,7 +124,7 @@ async function exercise(page, style, mode, kind) {
     await page.waitForFunction(() => document.querySelector("pre").scrollLeft > 0)
     await pre.evaluate(pre => pre.scrollLeft = pre.scrollWidth)
     await record("end-x", true)
-    if (style === "nova" && mode === "light") {
+    if (testCopy && style === "nova" && mode === "light") {
       await block.getByRole("button", { name: "Copy", exact: true }).click()
       await block.getByRole("button", { name: "Copied", exact: true }).waitFor()
       const clip = await page.evaluate(() => navigator.clipboard.readText())

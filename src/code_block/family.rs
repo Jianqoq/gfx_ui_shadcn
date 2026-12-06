@@ -169,9 +169,18 @@ impl CodePart {
         root: &impl Widget,
         kind: Kind,
     ) -> gfx_ui::errors::Result<Self> {
+        Self::with_data_target(ctx, root, root, kind)
+    }
+
+    pub fn with_data_target(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        data_target: &impl Widget,
+        kind: Kind,
+    ) -> gfx_ui::errors::Result<Self> {
         Ok(Self {
             part: Part::new(ctx, root, kind)?,
-            data: data::Provider::new(ctx, root)?,
+            data: data::Provider::new(ctx, data_target)?,
             kind,
         })
     }
