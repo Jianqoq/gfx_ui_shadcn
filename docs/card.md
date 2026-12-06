@@ -414,9 +414,15 @@ font. The Windows theme now prefers fallback families by the window's document l
 The mixed-script [font fallback comparison](card-font-fallback.md) gates actual selected
 families and ink against Chromium using the same language in each profile.
 
-The remaining Card review covers broader arbitrary native content composition and
-text fallback and raster cases. App migration and legacy retirement remain part of the
-registry goal.
+A Card root or any native subtree can declare a font fallback locale through
+`TextStyle::fallback_locale`. The language joins the existing inherited text
+style and can change on retained children. The [local language matrix](card-font-fallback.md#local-language-in-a-card)
+compares the installed Card and DX12 with the same English window language
+and a separate language on the Card subtree.
+
+The remaining Card review covers broader arbitrary native content composition,
+locale changes inside a single inline text run, and raster cases. App migration
+and legacy retirement remain part of the registry goal.
 
 The browser capture scopes dependency scanning to its own entry. The 20 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and

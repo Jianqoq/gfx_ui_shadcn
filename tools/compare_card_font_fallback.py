@@ -40,12 +40,13 @@ def families(row):
     for font in row["fonts"]:
         family = font["family"]
         if family.startswith("Shadcn Optical "):
-            # This derivative uses the same font source with one prepared axis.
-            # Only compare it as Inter after validating the actual selected face.
-            size = min(float(row["fontSize"]), 32)
-            assert size in (16, 18, 20, 24, 28, 32), (font, size)
-            assert family == f"Shadcn Optical {size:g}", (font, size)
-            assert font["postscript"] == f"ShadcnOptical-{size:g}", (font, size)
+            # The bundled collection snaps the optical axis to 1/64px and
+            # generates the PostScript name by removing spaces from its family.
+            size = math.floor(min(float(row["fontSize"]), 32) * 64 + 0.5) / 64
+            assert 14 < size <= 32, (font, size)
+            coordinate = f"{size:.6f}".rstrip("0").rstrip(".")
+            assert family == f"Shadcn Optical {coordinate}", (font, size)
+            assert font["postscript"] == family.replace(" ", ""), (font, size)
             family = "Inter"
         # Chromium can report the physical subfamily where FontDB reports the
         # typographic family. Normalize only when the actual face identifies it.
@@ -119,9 +120,14 @@ def compare_scene(artifacts, source, optical, native_prefix, browser_size, brows
     native_name = f"{native_prefix}-{suffix}"
     native = read_json(artifacts / f"{native_name}.json")
     assert scene_key(native) == key
-    requested = source["locale"] if native_prefix == "native-document-locale" else None
+    window_locale = source.get("windowLocale")
+    assert window_locale == optical.get("windowLocale")
+    assert bool(window_locale) == (native_prefix == "native-subtree")
+    if window_locale:
+        assert native.get("subtreeLocale") == source["locale"], (key, native.get("subtreeLocale"))
+    requested = window_locale or (source["locale"] if native_prefix == "native-document-locale" else None)
     assert native["requestedLocale"] == requested, (key, native["requestedLocale"], requested)
-    assert native["locale"] == source["locale"], (key, native["locale"], source["locale"])
+    assert native["locale"] == (window_locale or source["locale"]), (key, native["locale"], source)
     assert len(source["rows"]) == len(native["rows"]) == len(optical["rows"]) == 2
     native_size, native_pixels = read_png(artifacts / f"{native_name}.png")
     assert browser_size == native_size, (key, browser_size, native_size)
@@ -168,7 +174,7 @@ def validate_fidelity(summary):
     assert summary["sameFamilies"] == summary["textBoxes"], ("font families differ", summary)
 
 
-def compare(artifacts):
+def compare(artifacts, subtree=False):
     cases = read_json(Path(__file__).resolve().parents[1] / "tests/fixtures/card-font-fallback-cases.json")
     browser, document = compare_reference(artifacts, "browser", "native-document-locale", cases)
     platform_browser, platform = compare_reference(artifacts, "browser-platform", "native", cases)
@@ -185,7 +191,7 @@ def compare(artifacts):
         assert abs(region_row["advance"] - run["nativeAdvance"]) < 0.0001
     description = next(row for row in japanese["runs"] if row["part"] == "description")
     assert description["browserFaces"] == description["nativeFaces"], description
-    return {
+    report = {
         "browser": browser["browser"],
         "source": browser["source"],
         "platformLocale": platform_browser["locale"],
@@ -195,15 +201,25 @@ def compare(artifacts):
         "documentResults": document,
         "japaneseRegionalControl": region,
     }
+    if subtree:
+        scoped_browser, scoped = compare_reference(artifacts, "browser-subtree", "native-subtree", cases)
+        assert (browser["source"], browser["browser"]) == (scoped_browser["source"], scoped_browser["browser"])
+        report["subtreeSummary"] = summarize(scoped)
+        report["subtreeResults"] = scoped
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifacts", type=Path, nargs="?", default=Path("artifacts/card-font-fallback"))
+    parser.add_argument("--subtree-language", action="store_true")
     args = parser.parse_args()
-    report = compare(args.artifacts)
+    report = compare(args.artifacts, subtree=args.subtree_language)
     (args.artifacts / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    for name, key in (("Platform default", "summary"), ("Matched document locale", "documentSummary")):
+    comparisons = [("Platform default", "summary"), ("Matched document locale", "documentSummary")]
+    if args.subtree_language:
+        comparisons.append(("Matched subtree locale", "subtreeSummary"))
+    for name, key in comparisons:
         print(f"{name}: {json.dumps(report[key], sort_keys=True)}", flush=True)
         validate_fidelity(report[key])
 

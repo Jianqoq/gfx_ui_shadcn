@@ -19,16 +19,29 @@ class CardFallbackEvidenceTests(unittest.TestCase):
             **self.source,
             "advance": 117.8046875,
             "missing": 0,
-            "fonts": [{"family": "Shadcn Optical 16", "postscript": "ShadcnOptical-16"}],
+            "fonts": [{"family": "Shadcn Optical 16", "postscript": "ShadcnOptical16"}],
         }
 
     def test_optical_alias_keeps_its_real_face_and_matches_inter(self):
         result = compare_run(self.source, self.native, self.source)
         self.assertEqual(result["nativeFamilies"], ["Inter"])
-        self.assertEqual(result["nativeFaces"], ["ShadcnOptical-16"])
+        self.assertEqual(result["nativeFaces"], ["ShadcnOptical16"])
 
     def test_optical_alias_at_the_wrong_size_is_rejected(self):
-        self.native["fonts"][0] = {"family": "Shadcn Optical 20", "postscript": "ShadcnOptical-20"}
+        self.native["fonts"][0] = {"family": "Shadcn Optical 20", "postscript": "ShadcnOptical20"}
+        with self.assertRaises(AssertionError):
+            compare_run(self.source, self.native, self.source)
+
+    def test_optical_alias_uses_the_resolved_fractional_face(self):
+        self.source["fontSize"] = self.native["fontSize"] = 17.4
+        self.native["fonts"][0] = {
+            "family": "Shadcn Optical 17.40625",
+            "postscript": "ShadcnOptical17.40625",
+        }
+        result = compare_run(self.source, self.native, self.source)
+        self.assertEqual(result["nativeFamilies"], ["Inter"])
+        self.assertEqual(result["nativeFaces"], ["ShadcnOptical17.40625"])
+        self.native["fonts"][0]["postscript"] = "ShadcnOptical17.4"
         with self.assertRaises(AssertionError):
             compare_run(self.source, self.native, self.source)
 

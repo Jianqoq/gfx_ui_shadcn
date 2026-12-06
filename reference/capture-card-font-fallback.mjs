@@ -10,11 +10,13 @@ const root = import.meta.dirname
 const repo = path.join(root, "..")
 const artifacts = path.join(repo, "artifacts", "card-font-fallback")
 const opticalNone = process.argv.includes("--optical-none")
+const scopeWindowLocale = process.argv.includes("--subtree-language") ? "en-US" : null
+assert.ok(!scopeWindowLocale || !process.argv.includes("--platform-language"))
 const platformLocale = process.argv.includes("--platform-language")
   ? JSON.parse(await fs.readFile(path.join(artifacts, "native-nova-light-latin.json"), "utf8")).locale
   : null
 if (process.argv.includes("--platform-language")) assert.ok(platformLocale, "capture the native default locale first")
-const captureName = ["browser", platformLocale && "platform", opticalNone && "optical-none"].filter(Boolean).join("-")
+const captureName = ["browser", platformLocale && "platform", scopeWindowLocale && "subtree", opticalNone && "optical-none"].filter(Boolean).join("-")
 const cases = JSON.parse(await fs.readFile(path.join(repo, "tests/fixtures/card-font-fallback-cases.json"), "utf8"))
 await fs.mkdir(artifacts, { recursive: true })
 const server = await createServer({
@@ -29,6 +31,12 @@ async function capture(page, cdp, sample, style, mode) {
   await page.goto(`http://127.0.0.1:4373/card-font-fallback.html?case=${sample.id}&style=${style}&mode=${mode}`)
   await page.getByTestId("card").waitFor()
   if (platformLocale) await page.evaluate(locale => { document.documentElement.lang = locale }, platformLocale)
+  if (scopeWindowLocale) {
+    await page.getByTestId("card").evaluate((card, { windowLocale, sampleLocale }) => {
+      document.documentElement.lang = windowLocale
+      card.lang = sampleLocale
+    }, { windowLocale: scopeWindowLocale, sampleLocale: sample.lang })
+  }
   await page.evaluate(() => document.fonts.ready)
   if (opticalNone) await page.evaluate(() => { document.body.style.fontOpticalSizing = "none" })
 
@@ -64,7 +72,11 @@ async function capture(page, cdp, sample, style, mode) {
     assert.ok(row.fonts.length, `no rendered font for ${sample.id} ${row.part}`)
   }
   await page.screenshot({ path: path.join(artifacts, `${captureName}-${style}-${mode}-${sample.id}.png`) })
-  return { style, mode, id: sample.id, locale: platformLocale ?? sample.lang, rows }
+  return {
+    style, mode, id: sample.id, locale: platformLocale ?? sample.lang,
+    ...(scopeWindowLocale ? { windowLocale: scopeWindowLocale } : {}),
+    rows,
+  }
 }
 
 let browser

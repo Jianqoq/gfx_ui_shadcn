@@ -13,6 +13,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::AutomationValue,
+        text::TextStyle,
         var::State,
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
@@ -58,6 +59,7 @@ struct Sample {
 enum LocaleMode {
     Platform,
     Document,
+    Subtree,
     Japanese,
 }
 
@@ -65,9 +67,10 @@ impl LocaleMode {
     fn from_environment() -> anyhow::Result<Self> {
         match std::env::var("SHADCN_CARD_FONT_NATIVE_LOCALE").as_deref() {
             Ok("case") => Ok(Self::Document),
+            Ok("subtree") => Ok(Self::Subtree),
             Ok("ja") => Ok(Self::Japanese),
             Err(std::env::VarError::NotPresent) => Ok(Self::Platform),
-            _ => anyhow::bail!("expected case or ja for the Card font locale control"),
+            _ => anyhow::bail!("expected case, subtree or ja for the Card font locale control"),
         }
     }
 
@@ -75,6 +78,7 @@ impl LocaleMode {
         match self {
             Self::Platform => "native",
             Self::Document => "native-document-locale",
+            Self::Subtree => "native-subtree",
             Self::Japanese => "native-ja-locale",
         }
     }
@@ -113,6 +117,7 @@ impl Sample {
         match self.locale_mode {
             LocaleMode::Platform => None,
             LocaleMode::Document => Some(&self.language),
+            LocaleMode::Subtree => Some("en-US"),
             LocaleMode::Japanese => Some("ja-JP"),
         }
     }
@@ -149,6 +154,15 @@ impl WidgetInit for Scene {
             .semantic_value(&self.metrics);
         self.root.root.color(theme.tokens.get_val().background);
         self.card.configure(ctx, &theme, CardProps::default())?;
+        if matches!(sample.locale_mode, LocaleMode::Subtree) {
+            ctx.provide_text_style(
+                self.card.id(),
+                TextStyle {
+                    fallback_locale: Some(sample.language.as_str().into()),
+                    ..Default::default()
+                },
+            )?;
+        }
         self.header
             .configure(ctx, &theme, CardSectionProps::default())?;
         self.title.configure(ctx, &theme)?;
@@ -214,6 +228,9 @@ async fn capture(ui: UiAutomation, sample: Sample) -> anyhow::Result<()> {
     result["mode"] = json!(sample.mode);
     result["id"] = json!(sample.id);
     result["requestedLocale"] = json!(sample.requested_locale());
+    if matches!(sample.locale_mode, LocaleMode::Subtree) {
+        result["subtreeLocale"] = json!(sample.language);
+    }
     for row in result["rows"].as_array_mut().context("native font rows")? {
         let part = row["part"].as_str().context("native Card part")?;
         let bounds = snapshot

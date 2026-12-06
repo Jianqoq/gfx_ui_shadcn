@@ -43,19 +43,28 @@ def capture(exe, style, mode, case, locale, prefix):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
-    exe = parser.parse_args().exe.resolve(strict=True)
+    parser.add_argument("--subtree-language", action="store_true")
+    args = parser.parse_args()
+    exe = args.exe.resolve(strict=True)
     before = digest(exe), digest(CASES)
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    locale_modes = (
+        (("subtree", "native-subtree"),)
+        if args.subtree_language else ((None, "native"), ("case", "native-document-locale"))
+    )
     for style in ("nova", "vega"):
         for mode in ("light", "dark"):
             for case in cases:
-                capture(exe, style, mode, case["id"], None, "native")
-                capture(exe, style, mode, case["id"], "case", "native-document-locale")
-            print(f"{style}/{mode}: {len(cases)} platform and {len(cases)} document-language cases", flush=True)
-    capture(exe, "nova", "light", "han-ja", "ja", "native-ja-locale")
+                for locale, prefix in locale_modes:
+                    capture(exe, style, mode, case["id"], locale, prefix)
+            print(f"{style}/{mode}: {len(cases) * len(locale_modes)} language cases", flush=True)
+    captures = len(cases) * len(locale_modes) * 4
+    if not args.subtree_language:
+        capture(exe, "nova", "light", "han-ja", "ja", "native-ja-locale")
+        captures += 1
     assert before == (digest(exe), digest(CASES)), "executable or cases changed during the capture"
-    print(f"Verified {len(cases) * 8 + 1} native captures from {exe.name} ({before[0]})")
+    print(f"Verified {captures} native captures from {exe.name} ({before[0]})")
 
 
 if __name__ == "__main__":

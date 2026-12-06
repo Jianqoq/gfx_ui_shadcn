@@ -91,9 +91,9 @@ advance difference is 0.0224 logical px, and the largest ink-width difference
 is one physical pixel. This policy also drives the
 [RTL ItemDescription link](prose.md#evidence-and-remaining-fidelity).
 
-Other scripts use the renderer's ordinary font matching path. Window language is an
-initialization setting. Subtree language, broader font inventories and per-pixel
-raster parity remain under review.
+Other scripts use the renderer's ordinary font matching path. The default
+window language is an initialization setting. A Card subtree can supply its own
+font fallback locale through the inherited native text style.
 
 ## Optical font and window-language baseline
 
@@ -155,6 +155,56 @@ emoji presentation, cursor ranges and explicit caller styles. Per-subtree
 language and general raster equivalence remain open. This evidence does
 not promote the Card acceptance status.
 
+## Current optical collection evidence
+
+The capture verifier checks the shipped collection's PostScript face and its
+1/64px optical coordinate before normalizing the reported family to Inter.
+The old verifier expected the names and fixed size list from the earlier
+six-face experiment. It rejected the current `ShadcnOptical16` face even when
+the renderer and browser selected equivalent fonts. The corrected verifier
+retains the strict face check and rejects a nearby but incorrect coordinate.
+
+The current Windows DX12 rerun covers 73 native windows and 72 reference
+scenes. Both the system-language and document-language comparisons matched
+all 72 face-family sets and all text boxes. There were no missing glyphs.
+Maximum advance difference was 0.0224 logical pixels, and maximum visible ink
+width difference was one physical pixel.
+
+## Local language in a Card
+
+Declare the locale at the Card root, or at any native descendant that starts a
+new language scope. CardTitle and CardDescription keep their existing default
+font, weight, and line height as before.
+
+```rust
+ctx.provide_text_style(card.id(), TextStyle {
+    fallback_locale: Some("ar".into()),
+    ..Default::default()
+})?;
+```
+
+A fixed `en-US` Chromium document with `lang=ar` on the installed Card uses
+Segoe UI Semibold for the Arabic title, even though the page-level language
+selects Arial. For the same 16px string, the two source advances are
+107.078125px and 83.453125px. The equivalent Japanese Card uses Yu Gothic in
+place of the English document's Noto Sans SC.
+
+Renderer `33b476db2ffad22cea229641370c717b8d4e30c1` resolves the locale from
+the nearest retained text scope before applying preferred script fallback.
+The frame prepares glyphs and intrinsic metrics from the same declaration.
+In the failed-first native test, changing a scope to `ar-SA` previously left
+the real glyphs in Arial. The corrected test checks the switch on the same
+Text, independent sibling and primary Inter text, direct size measurement,
+and restoration of the parent locale when the declaration is cleared.
+
+The scoped comparison passes all 36 Nova/Vega light/dark DX12 scenes against
+the installed Chromium Card. All 72 text boxes and family sets match, and
+both renderers use the same 107.078125px advance for the Arabic title. The
+largest advance delta is 0.0224 logical pixels and visible ink widths differ
+by at most one physical pixel. The matching window-locale groups also pass,
+for 109 native windows across all three groups and the Japanese regional case.
+Separate locales within one inline run and broader raster coverage remain open.
+
 ## Reproduction
 
 ```powershell
@@ -164,7 +214,10 @@ node reference/capture-card-font-fallback.mjs
 node reference/capture-card-font-fallback.mjs --optical-none
 node reference/capture-card-font-fallback.mjs --platform-language
 node reference/capture-card-font-fallback.mjs --platform-language --optical-none
-python tools/compare_card_font_fallback.py
+python tools/capture_card_font_fallback.py --subtree-language --exe target/release/examples/card_font_fallback.exe
+node reference/capture-card-font-fallback.mjs --subtree-language
+node reference/capture-card-font-fallback.mjs --subtree-language --optical-none
+python tools/compare_card_font_fallback.py --subtree-language
 ```
 
 The report in `artifacts/card-font-fallback/comparison.json` measures both
