@@ -1,0 +1,260 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/native-select.tsx": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+    "reference/label-native-select.tsx": "36c78161ed5f51e2d0f689ddd04ea470a9929f2b15b5de6539a959f392928509",
+    "reference/capture-label-native-select.mjs": "83e229c1d782f192b4cb3b27999665dd9cb6fc7932183e42dcb4dbc8d1e89951"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "implicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "explicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "hidden",
+          "focused": false,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": null
+        },
+        {
+          "phase": "disabled",
+          "focused": false,
+          "open": false,
+          "clicks": 0,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "multiple",
+          "focused": true,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "authored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Favorite fruit"
+        },
+        {
+          "phase": "restored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "implicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "explicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "hidden",
+          "focused": false,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": null
+        },
+        {
+          "phase": "disabled",
+          "focused": false,
+          "open": false,
+          "clicks": 0,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "multiple",
+          "focused": true,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "authored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Favorite fruit"
+        },
+        {
+          "phase": "restored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "implicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "explicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "hidden",
+          "focused": false,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": null
+        },
+        {
+          "phase": "disabled",
+          "focused": false,
+          "open": false,
+          "clicks": 0,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "multiple",
+          "focused": true,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "authored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Favorite fruit"
+        },
+        {
+          "phase": "restored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "implicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "explicit",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "hidden",
+          "focused": false,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": null
+        },
+        {
+          "phase": "disabled",
+          "focused": false,
+          "open": false,
+          "clicks": 0,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "multiple",
+          "focused": true,
+          "open": false,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        },
+        {
+          "phase": "authored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Favorite fruit"
+        },
+        {
+          "phase": "restored_name",
+          "focused": true,
+          "open": true,
+          "clicks": 1,
+          "value": "apple",
+          "name": "Choose fruit"
+        }
+      ]
+    }
+  ]
+}

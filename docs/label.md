@@ -407,9 +407,25 @@ rectangles and their painted ink. The maximum box difference is 0.171875
 logical px and the maximum individual ink-edge difference is one pixel.
 [Mixed-script comparison](screenshots/label-bidi-comparison.json).
 
-Additional source-labelable controls such as NativeSelect and native
-button wrappers still need automatic registration and live composition
-coverage. Label, Input, Textarea and Field remain in progress.
+## Native select composition
+
+NativeSelect registers its retained owner as a source-labelable control.
+Implicit and explicit Label clicks both focus and open the single select.
+A multiple select takes focus without opening a popup or changing selection.
+A hidden mounted owner still receives the click and has no popup or focus.
+The disabled owner stays labelled and receives no click. Removing an
+authored accessible name restores the live Label relationship.
+
+The [native window scenario](../examples/label_native_select.rs) records
+28 states across Nova and Vega, light and dark, against Chromium. Its
+owner ID and initial selection survive all seven phases. The
+[Windows UI Automation capture](../tools/capture_native_select_label_uia.ps1)
+also verifies 16 computed names, roles and enabled states supplied by the
+actual platform provider. [Behavior and UIA receipt](screenshots/label-native-select-comparison.json).
+
+Remaining automatic associations include source-native button wrappers
+and arbitrary authored composition. Label, Input, Textarea and Field
+remain in progress.
 
 Reproduce with:
 

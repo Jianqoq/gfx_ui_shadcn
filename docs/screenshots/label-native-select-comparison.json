@@ -1,0 +1,381 @@
+{
+  "source_commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browser_reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+  "native_behavior_states": 28,
+  "windows_uia_states": 16,
+  "native_behavior": [
+    {
+      "mode": "light",
+      "phases": [
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "implicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "explicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": false,
+          "open": false,
+          "phase": "hidden",
+          "value": "apple"
+        },
+        {
+          "clicks": 0,
+          "focused": false,
+          "open": false,
+          "phase": "disabled",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": false,
+          "phase": "multiple",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "authored_name",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "restored_name",
+          "value": "apple"
+        }
+      ],
+      "reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+      "style": "nova"
+    },
+    {
+      "mode": "dark",
+      "phases": [
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "implicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "explicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": false,
+          "open": false,
+          "phase": "hidden",
+          "value": "apple"
+        },
+        {
+          "clicks": 0,
+          "focused": false,
+          "open": false,
+          "phase": "disabled",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": false,
+          "phase": "multiple",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "authored_name",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "restored_name",
+          "value": "apple"
+        }
+      ],
+      "reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+      "style": "nova"
+    },
+    {
+      "mode": "light",
+      "phases": [
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "implicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "explicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": false,
+          "open": false,
+          "phase": "hidden",
+          "value": "apple"
+        },
+        {
+          "clicks": 0,
+          "focused": false,
+          "open": false,
+          "phase": "disabled",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": false,
+          "phase": "multiple",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "authored_name",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "restored_name",
+          "value": "apple"
+        }
+      ],
+      "reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+      "style": "vega"
+    },
+    {
+      "mode": "dark",
+      "phases": [
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "implicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "explicit",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": false,
+          "open": false,
+          "phase": "hidden",
+          "value": "apple"
+        },
+        {
+          "clicks": 0,
+          "focused": false,
+          "open": false,
+          "phase": "disabled",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": false,
+          "phase": "multiple",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "authored_name",
+          "value": "apple"
+        },
+        {
+          "clicks": 1,
+          "focused": true,
+          "open": true,
+          "phase": "restored_name",
+          "value": "apple"
+        }
+      ],
+      "reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+      "style": "vega"
+    }
+  ],
+  "windows_uia": {
+    "executable_sha256": "800c4a89da827be14c0f0520e67a0c8b65e95ab11df998931c73ff9628e53efc",
+    "browser_reference_sha256": "487c0b7b70b1ee9835cb317e2b4b1ca5b2d7a78cad765cb49624823077f40712",
+    "profiles": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "phases": [
+          {
+            "phase": "implicit",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          },
+          {
+            "phase": "disabled",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": false
+          },
+          {
+            "phase": "multiple",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.List",
+            "native_enabled": true
+          },
+          {
+            "phase": "authored_name",
+            "native_name": "Favorite fruit",
+            "browser_name": "Favorite fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "phases": [
+          {
+            "phase": "implicit",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          },
+          {
+            "phase": "disabled",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": false
+          },
+          {
+            "phase": "multiple",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.List",
+            "native_enabled": true
+          },
+          {
+            "phase": "authored_name",
+            "native_name": "Favorite fruit",
+            "browser_name": "Favorite fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "phases": [
+          {
+            "phase": "implicit",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          },
+          {
+            "phase": "disabled",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": false
+          },
+          {
+            "phase": "multiple",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.List",
+            "native_enabled": true
+          },
+          {
+            "phase": "authored_name",
+            "native_name": "Favorite fruit",
+            "browser_name": "Favorite fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "phases": [
+          {
+            "phase": "implicit",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          },
+          {
+            "phase": "disabled",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": false
+          },
+          {
+            "phase": "multiple",
+            "native_name": "Choose fruit",
+            "browser_name": "Choose fruit",
+            "native_role": "ControlType.List",
+            "native_enabled": true
+          },
+          {
+            "phase": "authored_name",
+            "native_name": "Favorite fruit",
+            "browser_name": "Favorite fruit",
+            "native_role": "ControlType.ComboBox",
+            "native_enabled": true
+          }
+        ]
+      }
+    ]
+  },
+  "resting_screenshots_sha256": {
+    "docs/screenshots/native-label-native-select-nova-light.png": "6a856203f0b85d4f0b9dd77c2abf7e91b70f26b7c5219c1c989d5014cf78d9fb",
+    "docs/screenshots/browser-label-native-select-nova-light.png": "7fdbc270e6a25b48391f926d2920c8e454945d1c601bc9320dc37ccd384cefc7",
+    "docs/screenshots/native-label-native-select-vega-dark.png": "37237d9ee38ac79f9053d39545ecfedacc236c1e38c2f485511e050a5faee14c",
+    "docs/screenshots/browser-label-native-select-vega-dark.png": "41a517b88593dab5408d8ce46d3c40d2ba4edf051616147447d1bf1cffa4da9c"
+  }
+}

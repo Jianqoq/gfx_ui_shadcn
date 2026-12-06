@@ -334,6 +334,30 @@ Popup-blur commit notification focus ordering remains a separate unverified call
 Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
 fidelity gates remain unfinished.
 
+## Label activation and naming
+
+The HTML select's retained owner participates in the window's shared native
+Label registry. This fixes the missing source membership that left a
+wrapping Label disconnected. Explicit references and implicit descendants
+use the same registered owner in single, multiple and disabled modes.
+An authored accessible name takes precedence and clearing it restores
+the current label on the original control.
+
+A hidden attached select receives its associated activation. The control
+checks visibility at dispatch before opening its popup, including visibility
+inherited from a hidden ancestor. The registered callbacks still run for
+that click. The existing model handles single/multiple and disabled policy.
+
+The browser and native windows match in 28 click, focus, popup and selection
+states. A separate Windows UI Automation capture matches 16 computed names
+and verifies enabled state and platform role. The [receipt](screenshots/label-native-select-comparison.json)
+binds the reference and native executable, and includes two pairs of resting
+screenshots. Run `node reference/capture-label-native-select.mjs`, then build
+the `label_native_select` example in Release with `dx12`. Run it with
+`SHADCN_CAPTURE=1` for each Nova/Vega light/dark profile. Use
+[the UIA capture script](../tools/capture_native_select_label_uia.ps1) with that
+executable for platform names.
+
 ## Evidence and remaining work
 
 - `selection/tests.rs`: 34 real browser cases / 510 HTML API and form states, plus whitespace,

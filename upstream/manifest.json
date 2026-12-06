@@ -2450,6 +2450,8 @@
       ],
       "native_module": "src/label.rs",
       "semantic_tests": [
+        "tests/label_native_select.rs",
+        "examples/label_native_select.rs",
         "examples/label_portal.rs",
         "tests/label_bidi.rs",
         "examples/label_bidi.rs",
@@ -2472,6 +2474,11 @@
         "examples/text_style.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-native-select-comparison.json",
+        "docs/screenshots/native-label-native-select-nova-light.png",
+        "docs/screenshots/browser-label-native-select-nova-light.png",
+        "docs/screenshots/native-label-native-select-vega-dark.png",
+        "docs/screenshots/browser-label-native-select-vega-dark.png",
         "tests/fixtures/label-portal-browser.json",
         "tests/fixtures/label-bidi-browser.json",
         "docs/screenshots/label-portal-comparison.json",
@@ -2934,6 +2941,8 @@
       ],
       "native_module": "src/native_select.rs",
       "semantic_tests": [
+        "tests/label_native_select.rs",
+        "examples/label_native_select.rs",
         "src/native_select/selection/tests.rs",
         "src/native_select/model/tests.rs",
         "src/native_select/model/availability_tests.rs",
@@ -2950,6 +2959,11 @@
         "src/native_select/root/uia_tests.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-native-select-comparison.json",
+        "docs/screenshots/native-label-native-select-nova-light.png",
+        "docs/screenshots/browser-label-native-select-nova-light.png",
+        "docs/screenshots/native-label-native-select-vega-dark.png",
+        "docs/screenshots/browser-label-native-select-vega-dark.png",
         "artifacts/browser-native-select-nova-light-single-default-initial.png",
         "artifacts/browser-native-select-nova-light-single-default-focus.png",
         "artifacts/browser-native-select-nova-light-multiple-initial.png",

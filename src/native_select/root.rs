@@ -11,6 +11,7 @@ use gfx_ui::{
         BuildContext, Opacitable, RecordingResultExt, RecordingScopeExt, Widget, WidgetTraceNode,
     },
     elements::{DynChildren, Rect, Svg, Text},
+    interaction::component_event::ActivationSource,
     layout::StyleExt,
     lib::{
         peniko::kurbo::Affine,
@@ -133,7 +134,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             .width(Dimension::fit_content())
             .min_width(px(0.))
             .color(Color::TRANSPARENT);
-        self.install_semantics(props);
+        self.install_semantics(ctx, props)?;
         let b = &self.bindings;
         self.inner.root.interaction_handle().set_tab_stop(true);
         self.inner
@@ -149,17 +150,23 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         let weak = self.model.context();
         self.inner.root.on_activated(ctx, move |event| {
             let model = weak.model()?;
-            if event.event.source
-                == gfx_ui::interaction::component_event::ActivationSource::Accessibility
-                && !model.view().focused.get_val()
-            {
-                // Native expansion first commits owner focus. Queue activation so Focused
-                // callbacks can disable/remove the owner before the popup opens.
-                event.request_focus_with_visibility(model.owner(), false);
-                event.request_activation(model.owner());
-                return Ok(());
+            let source = event.event.source;
+            match source {
+                ActivationSource::Accessibility if !model.view().focused.get_val() => {
+                    // Commit owner focus first so its callback can retire the queued activation.
+                    event.request_focus_with_visibility(model.owner(), false);
+                    event.request_activation(model.owner());
+                    Ok(())
+                }
+                ActivationSource::Programmatic
+                    if !event.build_context()?.tree.get_visible(model.owner())? =>
+                {
+                    // A hidden HTML select still receives its associated label's click.
+                    // Its popup requires a visible owner, including through hidden ancestors.
+                    Ok(())
+                }
+                _ => model.toggle_open(),
             }
-            model.toggle_open()
         });
         let weak = self.model.context();
         self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {

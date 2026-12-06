@@ -2,7 +2,11 @@
 use super::*;
 use gfx_ui::semantics::SemanticRole;
 impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
-    pub(super) fn install_semantics(&mut self, props: NativeSelectProps<'_>) {
+    pub(super) fn install_semantics(
+        &mut self,
+        ctx: &mut BuildContext,
+        props: NativeSelectProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
         let view = self.model.view();
         let b = &self.bindings;
         self.inner
@@ -50,8 +54,20 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
                 semantics.set_logical_children([popup.clone()]);
             }
         });
-        if let Some(name) = props.accessible_name {
-            self.inner.root.accessible_name(name.to_owned());
+        let name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        // The source root is an actual <select>. Use its mounted HTML label even for
+        // disabled and multiple controls, and retire aria-label when it is removed.
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.inner.root.as_mut(),
+            true,
+            name.is_some(),
+        )?;
+        let semantics = self.inner.root.semantics_handle();
+        if let Some(name) = name {
+            semantics.set_name(name);
+        } else {
+            semantics.clear_name();
         }
         let active = self.model.popup_active();
         // Native providers resolve the current option from the actual input owner. Inline
@@ -68,5 +84,6 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
                 semantics.clear_active_descendant();
             }
         });
+        Ok(())
     }
 }
