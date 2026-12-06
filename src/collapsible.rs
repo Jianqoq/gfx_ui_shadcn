@@ -2,8 +2,8 @@
 mod attributes;
 mod content;
 pub use content::{
-    CollapsibleContent, CollapsibleContentContext, CollapsibleContentProps,
-    CollapsibleContentStatus,
+    CollapsibleContent, CollapsibleContentContext, CollapsibleContentDimensions,
+    CollapsibleContentProps, CollapsibleContentStatus,
 };
 mod model;
 mod state;

@@ -67,9 +67,7 @@ impl Panel {
                 body.shown = panel.0.shown.clone();
                 panel.0.candidate.set(Some(body.id()));
                 setup(&mut body.inner, ctx)?;
-                if panel.0.height.get().is_some() {
-                    body.height = Some((current.clone(), serial));
-                }
+                body.panel = Some((current.clone(), serial));
                 Ok(())
             })?;
             ticket.on_complete(move |outcome| {

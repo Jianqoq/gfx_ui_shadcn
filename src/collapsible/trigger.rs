@@ -1,6 +1,6 @@
 use super::{
     CollapsibleContext,
-    attributes::{Part, StateAttributes},
+    attributes::{Part, Phase, StateAttributes},
 };
 use crate::{bindings::Bindings, native_alias::native_alias};
 use gfx_ui::{
@@ -74,7 +74,7 @@ impl TriggerView {
         // Base UI passes Root state to the data-attribute mapper, even when the Trigger
         // supplies its own disabled value to the native button behavior.
         self.bindings.watch(&reading, move |root| {
-            attributes.publish(root.open, root.disabled);
+            attributes.publish(root.open, root.disabled, Phase::Resting);
         });
         let own = props
             .disabled_source

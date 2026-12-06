@@ -10,7 +10,7 @@ use gfx_ui::{
     ids::ElementId,
     motion::{
         Ease, MotionPolicy,
-        binding::{NumberMotionUpdate, property::Keyframe},
+        binding::{BindingId, NumberMotionUpdate, property::Keyframe},
     },
     var::StateCell,
 };
@@ -248,6 +248,16 @@ pub(crate) fn bind_target<T: Value>(
     scope: &Bindings,
     source: &StateCell<(T, MotionPolicy, Ease)>,
 ) -> StateCell<T> {
+    bind_target_with_id(ctx, owner, scope, source).0
+}
+
+/// Layout-dependent consumers can couple their lifetime to the same Motion binding.
+pub(crate) fn bind_target_with_id<T: Value>(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    scope: &Bindings,
+    source: &StateCell<(T, MotionPolicy, Ease)>,
+) -> (StateCell<T>, BindingId) {
     let track = Rc::new(Track::new(source.get_val().0));
     let frame = track.clone();
     let (id, trigger) = ctx
@@ -298,7 +308,7 @@ pub(crate) fn bind_target<T: Value>(
     scope.on_retire(move || {
         trigger.cancel();
     });
-    output
+    (output, id)
 }
 
 #[cfg(test)]

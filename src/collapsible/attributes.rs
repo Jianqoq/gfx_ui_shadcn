@@ -12,8 +12,15 @@ pub(super) enum Part {
     Panel,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Phase {
+    Resting,
+    Starting,
+    Ending,
+}
+
 impl Part {
-    fn attributes(self, open: bool, disabled: bool) -> Attributes {
+    fn attributes(self, open: bool, disabled: bool, phase: Phase) -> Attributes {
         let slot = match self {
             Self::Root => "collapsible",
             Self::Trigger => "collapsible-trigger",
@@ -26,10 +33,15 @@ impl Part {
             _ if open => attributes.with("open", ""),
             _ => attributes.with("closed", ""),
         };
-        if disabled {
+        let attributes = if disabled {
             attributes.with("disabled", "")
         } else {
             attributes
+        };
+        match phase {
+            Phase::Resting => attributes,
+            Phase::Starting => attributes.with("starting-style", ""),
+            Phase::Ending => attributes.with("ending-style", ""),
         }
     }
 }
@@ -37,7 +49,7 @@ impl Part {
 pub(super) struct StateAttributes {
     _provider: Provider,
     part: Part,
-    previous: Cell<(bool, bool)>,
+    previous: Cell<(bool, bool, Phase)>,
     attributes: State<Attributes>,
 }
 
@@ -52,20 +64,21 @@ impl StateAttributes {
         } else {
             Provider::new(ctx, root)?
         };
-        let attributes = State::new(part.attributes(false, false));
+        let attributes = State::new(part.attributes(false, false, Phase::Resting));
         provider.bind(ctx, &attributes)?;
         Ok(Self {
             _provider: provider,
             part,
-            previous: Cell::new((false, false)),
+            previous: Cell::new((false, false, Phase::Resting)),
             attributes,
         })
     }
 
-    pub(super) fn publish(&self, open: bool, disabled: bool) {
+    pub(super) fn publish(&self, open: bool, disabled: bool, phase: Phase) {
         // Panel layout and motion samples can repeat the same logical state every frame.
-        if self.previous.replace((open, disabled)) != (open, disabled) {
-            self.attributes.set(self.part.attributes(open, disabled));
+        if self.previous.replace((open, disabled, phase)) != (open, disabled, phase) {
+            self.attributes
+                .set(self.part.attributes(open, disabled, phase));
         }
     }
 }

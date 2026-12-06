@@ -2,7 +2,7 @@
 use super::{
     CollapsibleChangeEvent, CollapsibleChangeReason, CollapsibleEvents, CollapsibleSnapshot,
     CollapsibleState,
-    attributes::{Part, StateAttributes},
+    attributes::{Part, Phase, StateAttributes},
 };
 use crate::bindings::Bindings;
 use gfx_ui::{
@@ -124,7 +124,9 @@ impl Model {
                     panel: None,
                 });
         snapshot.panel = self.0.panels.borrow().last().map(|p| p.0);
-        self.0.attributes.publish(snapshot.open, snapshot.disabled);
+        self.0
+            .attributes
+            .publish(snapshot.open, snapshot.disabled, Phase::Resting);
         self.0.snapshot.set_if_changed(snapshot);
         self.0.redraw.set(true);
     }

@@ -95,18 +95,17 @@ regression compares the same authored boxes with the unmodified official browser
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
 Full parity still needs native equivalents of unrestricted render/custom-tag/standard attribute
-composition and automatic names from contents, source transition-status/dimension variables and
-author-defined transition/keyframe lifecycles, additional nested/portal/RTL cases, form integration
-and broader focus/raster review. Native find integration is an explicit reveal interface; it is not
-a claim that an application-wide browser find UI already exists. These are remaining requirements,
-not waivers or a completed component. The full registry/App migration objective remains active.
+composition and automatic names from contents, the complete Root and Trigger transition-status
+lifecycle, width transitions and general author keyframes, additional nested/portal/RTL cases,
+form integration and broader focus/raster review. Native find integration exposes an explicit
+reveal action. The full registry/App migration objective remains active.
 
 ![Actual native Collapsible](screenshots/native-collapsible-nova.png)
 
 ![Official installed Collapsible](screenshots/browser-collapsible-nova.png)
 
 
-This checkpoint passes 273 crate release tests, formatting and strict release all-target Clippy.
+The initial checkpoint passed 273 crate release tests, formatting and strict release all-target Clippy.
 The two actual native window scenarios pass. They match 88 visible official-source boxes (maximum
 0.014648 logical px), 24 ordered change events and 12 panel/border pixel samples. The pinned source
 hashes and 64-component/387-export inventory remain intact; complete registry fidelity and App
@@ -121,15 +120,35 @@ for source evidence and the independent actual-button regression.
 
 ## Styled Trace panel transition
 
-Trace opts into a 200 ms height transition on the same Collapsible panel lifecycle.
-The typed committed body supplies its natural height during component layout, independently
-of the clipped viewport's current height. Using that layout phase also makes headless
-and real-window measurement follow the same invariant. A retired or replaced body's
-serial cannot retarget the current panel.
+`CollapsibleContent::configure_height_transition` accepts a motion policy, an authored duration
+and an easing curve. Trace uses the same entry point with its 200 ms recipe. Duration and easing
+changes apply to future retargets. An instant policy or zero duration settles the current track.
+The stock Collapsible still uses the immediate unstyled recipe.
+
+A projected body supplies the expanded layout after its real width and body position are known.
+The old height track targeted the body box alone and clipped the panel's own padding. It also
+attached measurement only while constructing a body, so opting in after mount would miss that
+body. The panel now measures the committed body in its own coordinates, including the panel's
+padding and border sizing, independently of the clipped viewport's current height. A retired or
+replaced body's serial cannot retarget the current panel.
 
 The existing shared Motion transition samples the displayed height for an interrupted
 opening or close. Logical expanded state updates immediately and exit keeps the body
-available through the last visible frame. The final closed state applies the existing
+available through the binding's actual endpoint. An overshooting curve can reach a zero
+height early. The layout clamps the used height while the body stays mounted for the rest
+of the Motion track. The final closed state applies the existing
 retention or unmount policy. Initial opens and native find reveals use auto height.
-Settled open panels also use auto height for subsequent layout changes. The unstyled
-Collapsible recipe remains immediate. See [Trace](trace.md) for browser and native evidence.
+Settled panels use auto height for subsequent layout changes.
+
+`CollapsibleContentContext::transition_dimensions` reports the measured width and height during
+the native height track. These correspond to the Base UI panel scroll dimensions, without borders.
+The panel exposes `data-starting-style` while the entry awaits a measured height and
+`data-ending-style` while it is exiting. A closed `hidden_until_found` panel keeps
+`data-starting-style` until reveal.
+
+Run `node reference/capture-collapsible-motion.mjs` to capture the official browser scene.
+The fixture records the size variables and physical midpoint of a linear transition on a padded
+panel, the auto-height resize, the closing midpoint, the closed hidden-until-found marker and a
+curve that passes the closing endpoint before it finishes. The native Release regressions seek
+the real Motion binding at the same times. [Browser fixture](../tests/fixtures/collapsible-motion-browser.json)
+· [Trace window evidence](trace.md)

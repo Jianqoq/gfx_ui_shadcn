@@ -101,8 +101,12 @@ impl TraceCollapsibleContent {
         C: Widget + StyleExt + WidgetTraceNode + 'static,
         F: Fn(&mut Box<C>, &mut BuildContext) -> gfx_ui::errors::Result<()> + 'static,
     {
-        self.root
-            .enable_height_motion(ctx, &theme.motion, Duration::from_millis(200))?;
+        self.root.configure_height_transition(
+            ctx,
+            &theme.motion,
+            Duration::from_millis(200),
+            crate::motion::STANDARD,
+        )?;
         let theme = theme.clone();
         self.root
             .configure::<Details<C>, _>(ctx, root, props, move |body, ctx| {

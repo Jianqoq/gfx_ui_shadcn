@@ -1,11 +1,12 @@
 mod factory;
 mod height;
-use super::CollapsibleContentStatus;
+mod measurement;
+use super::{CollapsibleContentDimensions, CollapsibleContentStatus};
 use crate::{
     bindings::Bindings,
     collapsible::{
         CollapsibleContext,
-        attributes::{Part, StateAttributes},
+        attributes::{Part, Phase, StateAttributes},
     },
     data::Presence,
 };
@@ -14,13 +15,16 @@ use gfx_ui::{
     elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
     ids::ElementId,
     layout::{LayoutTreeScope, StyleExt},
+    motion::{Ease, MotionPolicy},
     var::StateCell,
 };
 use height::Height;
+use measurement::Measurement;
 use std::{
     any::TypeId,
     cell::{Cell, OnceCell, RefCell},
     rc::{Rc, Weak},
+    time::Duration,
 };
 type Factory =
     Rc<dyn Fn(&DynSlotHandle, CollapsibleContentContext, u64) -> anyhow::Result<DynMutationTicket>>;
@@ -120,19 +124,25 @@ impl Panel {
         );
         Ok(())
     }
-    pub fn enable_height_motion(
+    pub fn configure_height_transition(
         &self,
         ctx: &mut BuildContext,
         slot: &mut DynSlot,
-        policy: &StateCell<gfx_ui::motion::MotionPolicy>,
-        duration: std::time::Duration,
+        policy: &StateCell<MotionPolicy>,
+        duration: Duration,
+        easing: Ease,
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
+        easing.sample(0.5).map_err(anyhow::Error::new)?;
         if self.0.height.get().is_none() {
-            let height = Height::new(ctx, slot, self, duration)?;
+            let height = Height::new(ctx, slot, self)?;
             let _ = self.0.height.set(height);
         }
-        self.0.height.get().unwrap().bind_policy(self, policy);
+        self.0
+            .height
+            .get()
+            .unwrap()
+            .configure(self, policy, duration, easing);
         Ok(())
     }
     fn exiting(&self) -> bool {
@@ -169,7 +179,16 @@ impl Panel {
         let exiting = self.exiting();
         let shown = state.active && (state.open || exiting);
         let present = state.needs_body(exiting);
-        self.0.attributes.publish(state.open, state.disabled);
+        let phase = if exiting {
+            Phase::Ending
+        } else if state.active
+            && ((state.found && !shown) || self.0.height.get().is_some_and(Height::starting))
+        {
+            Phase::Starting
+        } else {
+            Phase::Resting
+        };
+        self.0.attributes.publish(state.open, state.disabled, phase);
         // The native slot owner remains available to mount the next body. Source selectors
         // see no such element once a non-retained Panel has left its exit lifecycle.
         self.0.present.set_if_changed(present);
@@ -234,6 +253,7 @@ impl Panel {
         let state = self.reading();
         if let Some(height) = self.0.height.get().filter(|_| state.active) {
             height.sync(state.open);
+            height.settle_finished_track(ctx);
         }
         let required = self.publish_panel_state(state);
         if !required {
@@ -297,21 +317,25 @@ impl CollapsibleContentContext {
         let Ok(panel) = self.panel() else {
             return Ok(false);
         };
-        // A committed body's own layout is the source of its natural height. The viewport may
-        // still have a zero animated height. Skipped factories and replaced bodies cannot publish.
-        if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) || !panel.reading().open
-        {
-            return Ok(false);
-        }
         let Some(height) = panel.0.height.get() else {
             return Ok(false);
         };
-        let measured = tree.size(id)?.1;
-        anyhow::ensure!(
-            measured.is_finite() && measured >= 0.0,
-            "Collapsible body has invalid height"
-        );
-        Ok(height.measured(measured))
+        // Skipped factories and replaced bodies cannot publish the next target's geometry.
+        let state = panel.reading();
+        if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) || !state.open {
+            return Ok(false);
+        }
+        let changed = height.measured(Measurement::read(tree, panel.0.owner, id)?);
+        if changed {
+            panel.publish_panel_state(state);
+        }
+        Ok(changed)
+    }
+
+    /// Returns the resolved panel dimensions during an opted-in height transition. A settled,
+    /// unmeasured or retired panel uses automatic dimensions and returns `None`.
+    pub fn transition_dimensions(&self) -> Option<CollapsibleContentDimensions> {
+        self.panel().ok()?.0.height.get()?.dimensions()
     }
 
     pub fn status(&self) -> CollapsibleContentStatus {

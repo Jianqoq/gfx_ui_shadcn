@@ -8,10 +8,12 @@ use gfx_ui::{
     layout::StyleExt,
     lib::taffy::Display,
     macros::component,
+    motion::{Ease, MotionPolicy},
     var::StateCell,
 };
 pub use model::CollapsibleContentContext;
 use model::Panel;
+use std::time::Duration;
 #[derive(Clone, Copy, Default)]
 pub struct CollapsibleContentProps<'a> {
     pub keep_mounted: bool,
@@ -29,6 +31,12 @@ pub enum CollapsibleContentStatus {
     Retained,
     Removing,
     Failed,
+}
+/// The panel's measured scroll dimensions in logical pixels, excluding its borders.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CollapsibleContentDimensions {
+    pub width: f32,
+    pub height: f32,
 }
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct CollapsibleContent {
@@ -57,16 +65,22 @@ impl CollapsibleContent {
     pub fn surface_mut(&mut self) -> &mut Rect {
         self.root.surface_mut()
     }
-    pub(crate) fn enable_height_motion(
+    /// Opt into an overflow-clipped height transition. The panel owns its height while this
+    /// transition runs, resolves auto height after entry, and honors reduced motion.
+    pub fn configure_height_transition(
         &mut self,
         ctx: &mut BuildContext,
-        policy: &StateCell<gfx_ui::motion::MotionPolicy>,
-        duration: std::time::Duration,
+        policy: &StateCell<MotionPolicy>,
+        duration: Duration,
+        easing: Ease,
     ) -> gfx_ui::errors::Result<()> {
-        self.panel
-            .as_ref()
-            .unwrap()
-            .enable_height_motion(ctx, &mut self.root, policy, duration)
+        self.panel.as_ref().unwrap().configure_height_transition(
+            ctx,
+            &mut self.root,
+            policy,
+            duration,
+            easing,
+        )
     }
     /// The factory configures a fresh typed body per logical mount. Retained panels keep its state.
     pub fn configure<C, F>(

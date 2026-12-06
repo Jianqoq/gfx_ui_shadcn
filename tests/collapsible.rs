@@ -22,6 +22,7 @@ use gfx_ui_shadcn::{
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
+    time::Duration,
 };
 #[component(hierarchy:root {trigger panel})]
 struct Scene {
@@ -34,6 +35,69 @@ struct Scene {
 }
 fn frame(scene: &mut Scene, ctx: &mut gfx_ui::build::BuildContext) {
     frames::idle(scene, ctx, (300.0, 400.0)).unwrap();
+}
+
+#[test]
+fn an_overshooting_height_curve_keeps_the_panel_until_motion_finishes() {
+    use gfx_ui::motion::{Ease, MotionPolicy};
+
+    let browser: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/collapsible-motion-browser.json")).unwrap();
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = CollapsibleState::new(true);
+        scene
+            .root
+            .configure(ctx, &state, Default::default())
+            .unwrap();
+        let duration = Duration::from_millis(600);
+        let policy = StateCell::new(MotionPolicy::Animated(duration));
+        let easing = Ease::CubicBezier(0.3, 1.6, 0.6, 1.6);
+        assert!(easing.sample(0.5).unwrap() > 1.0);
+        scene
+            .panel
+            .width(px(180.0))
+            .pad_top(px(6.0))
+            .pad_bottom(px(10.0));
+        scene
+            .panel
+            .configure_height_transition(ctx, &policy, duration, easing)
+            .unwrap();
+        scene
+            .panel
+            .configure::<Rect, _>(ctx, &scene.root.context(), Default::default(), |body, _| {
+                body.height(px(48.0));
+                Ok(())
+            })
+            .unwrap();
+        frame(&mut scene, ctx);
+        let panel = scene.panel.context();
+        let body = panel.body_id().unwrap();
+        state.open.set(false);
+        ctx.motion_manager.update_animations().unwrap();
+        let track = ctx
+            .motion_manager
+            .get_component_animations(&scene.panel.id())[0];
+        ctx.motion_manager.pause_animation(track);
+        ctx.motion_manager
+            .get_mut(track)
+            .unwrap()
+            .seek(duration / 2);
+        ctx.motion_manager.update_animations().unwrap();
+        frame(&mut scene, ctx);
+        assert_eq!(
+            ctx.tree.size(scene.panel.id()).unwrap().1,
+            browser["overshoot"]["displayed"].as_f64().unwrap() as f32
+        );
+        assert_eq!(panel.status(), CollapsibleContentStatus::Exiting);
+        assert_eq!(panel.body_id(), Some(body));
+
+        ctx.motion_manager.get_mut(track).unwrap().seek(duration);
+        ctx.motion_manager.update_animations().unwrap();
+        frame(&mut scene, ctx);
+        assert_eq!(panel.status(), CollapsibleContentStatus::Unmounted);
+        assert!(panel.body_id().is_none());
+    });
 }
 #[test]
 fn open_proposals_preserve_cancel_errors_controlled_and_explicit_publications() {

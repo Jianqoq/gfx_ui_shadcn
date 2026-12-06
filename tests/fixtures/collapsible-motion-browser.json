@@ -1,0 +1,44 @@
+{
+  "opening": {
+    "width": "180px",
+    "height": "64px",
+    "displayed": 32,
+    "starting": false,
+    "ending": false
+  },
+  "open": {
+    "width": "auto",
+    "height": "auto",
+    "displayed": 64,
+    "starting": false,
+    "ending": false
+  },
+  "resized": {
+    "width": "auto",
+    "height": "auto",
+    "displayed": 81,
+    "starting": false,
+    "ending": false
+  },
+  "closing": {
+    "width": "180px",
+    "height": "81px",
+    "displayed": 40.5,
+    "starting": false,
+    "ending": true
+  },
+  "found": {
+    "width": "auto",
+    "height": "auto",
+    "displayed": 8,
+    "starting": true,
+    "ending": false
+  },
+  "overshoot": {
+    "width": "180px",
+    "height": "64px",
+    "displayed": 16,
+    "starting": false,
+    "ending": true
+  }
+}

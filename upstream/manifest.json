@@ -1484,7 +1484,12 @@
         "collapsible_part_attributes_match_the_pinned_browser_states",
         "trace_search_reveal_restores_auto_height_and_retained_body",
         "reference/capture-collapsible-attributes.mjs",
-        "tests/fixtures/collapsible-attributes-browser.json"
+        "tests/fixtures/collapsible-attributes-browser.json",
+        "height_transition_measures_the_expanded_panel_including_its_padding",
+        "an_already_mounted_panel_can_configure_or_disable_its_height_transition",
+        "an_overshooting_height_curve_keeps_the_panel_until_motion_finishes",
+        "reference/capture-collapsible-motion.mjs",
+        "tests/fixtures/collapsible-motion-browser.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

@@ -3,11 +3,14 @@ use crate::data::{Attributes, DataAttributes, Reading};
 use gfx_ui::{
     build::Widget,
     elements::Rect,
-    testing::with_build_context,
+    layout::StyleExt,
+    lib::taffy::{Dimension, LengthPercentage},
+    motion::{Ease, MotionPolicy},
+    testing::{settled_semantic_snapshot, with_build_context},
     var::{State, StateCell},
 };
 use serde_json::{Value, json};
-use std::rc::Rc;
+use std::{rc::Rc, time::Duration};
 
 #[component(hierarchy:root {trigger panel})]
 struct Disclosure {
@@ -17,6 +20,197 @@ struct Disclosure {
     trigger: DataAttributes<CollapsibleTrigger>,
     #[child]
     panel: DataAttributes<CollapsibleContent>,
+}
+
+#[test]
+fn height_transition_measures_the_expanded_panel_including_its_padding() {
+    let browser: Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/collapsible-motion-browser.json"
+    ))
+    .unwrap();
+    with_build_context(|ctx| {
+        let mut disclosure = Disclosure::build(ctx).unwrap();
+        let state = CollapsibleState::default();
+        let duration = Duration::from_millis(600);
+        let animated = StateCell::new(MotionPolicy::Animated(duration));
+        disclosure
+            .root
+            .configure(ctx, &state, Default::default())
+            .unwrap();
+        let root = disclosure.root.context();
+        disclosure
+            .panel
+            .root
+            .width(Dimension::length(180.0))
+            .pad_top(LengthPercentage::length(6.0))
+            .pad_right(LengthPercentage::length(8.0))
+            .pad_bottom(LengthPercentage::length(10.0))
+            .pad_left(LengthPercentage::length(12.0));
+        disclosure
+            .panel
+            .root
+            .configure_height_transition(ctx, &animated, duration, Ease::Linear)
+            .unwrap();
+        let body_height = StateCell::new(Dimension::length(48.0));
+        let height = body_height.clone();
+        let found = StateCell::new(false);
+        disclosure
+            .panel
+            .root
+            .configure::<Rect, _>(
+                ctx,
+                &root,
+                CollapsibleContentProps {
+                    hidden_until_found_source: Some(&found),
+                    ..Default::default()
+                },
+                move |body, _| {
+                    body.width(Dimension::length(140.0)).height(&height);
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let index = Reading::new(
+            ctx,
+            Rc::downgrade(&disclosure.get_base().get_redraw_signal()),
+        );
+        let panel = disclosure.panel.root.context();
+        let id = disclosure.panel.id();
+        let size = (240.0, 200.0);
+        let frame =
+            |disclosure: &mut Disclosure, ctx: &mut gfx_ui::build::BuildContext, time: Duration| {
+                let track = ctx.motion_manager.get_component_animations(&id)[0];
+                ctx.motion_manager.pause_animation(track);
+                ctx.motion_manager.get_mut(track).unwrap().seek(time);
+                ctx.motion_manager.update_animations().unwrap();
+                settled_semantic_snapshot(disclosure, ctx, size).unwrap();
+            };
+        let check = |ctx: &gfx_ui::build::BuildContext, step: &str| {
+            let expected = &browser[step];
+            let css_length = |key| {
+                expected[key]
+                    .as_str()
+                    .unwrap()
+                    .strip_suffix("px")
+                    .map(|px| px.parse::<f32>().unwrap())
+            };
+            let dimensions = panel.transition_dimensions();
+            assert_eq!(
+                dimensions.map(|size| size.width),
+                css_length("width"),
+                "{step} width variable"
+            );
+            assert_eq!(
+                dimensions.map(|size| size.height),
+                css_length("height"),
+                "{step} height variable"
+            );
+            for phase in ["starting", "ending"] {
+                assert_eq!(
+                    index.contains(ctx, id, &format!("{phase}-style")),
+                    expected[phase].as_bool().unwrap(),
+                    "{step} {phase}"
+                );
+            }
+            let height = ctx.tree.size(id).unwrap().1;
+            let browser_height = expected["displayed"].as_f64().unwrap() as f32;
+            assert!(
+                (height - browser_height).abs() < 0.03,
+                "{step}: height {height}, expected {browser_height}"
+            );
+        };
+
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        state.open.set(true);
+        assert!(index.contains(ctx, id, "starting-style"));
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        let body = panel.body_id().unwrap();
+        ctx.motion_manager.update_animations().unwrap();
+        frame(disclosure.as_mut(), ctx, duration / 2);
+        check(ctx, "opening");
+        frame(disclosure.as_mut(), ctx, duration);
+        check(ctx, "open");
+
+        body_height.set(Dimension::length(65.0));
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        check(ctx, "resized");
+        assert_eq!(panel.body_id(), Some(body));
+
+        state.open.set(false);
+        ctx.motion_manager.update_animations().unwrap();
+        frame(disclosure.as_mut(), ctx, duration / 2);
+        check(ctx, "closing");
+        assert_eq!(panel.body_id(), Some(body));
+        frame(disclosure.as_mut(), ctx, duration);
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        assert!(panel.body_id().is_none());
+        assert!(panel.transition_dimensions().is_none());
+        assert!(!index.is_mounted(ctx, id));
+
+        found.set(true);
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        assert_eq!(
+            index.contains(ctx, id, "starting-style"),
+            browser["found"]["starting"].as_bool().unwrap()
+        );
+        assert!(panel.reveal().unwrap());
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        ctx.motion_manager.update_animations().unwrap();
+        assert!(panel.transition_dimensions().is_none());
+        assert!(!index.contains(ctx, id, "starting-style"));
+        assert!(!ctx.motion_manager.has_running_animations());
+    });
+}
+
+#[test]
+fn an_already_mounted_panel_can_configure_or_disable_its_height_transition() {
+    with_build_context(|ctx| {
+        let mut disclosure = Disclosure::build(ctx).unwrap();
+        let state = CollapsibleState::new(true);
+        disclosure
+            .root
+            .configure(ctx, &state, Default::default())
+            .unwrap();
+        disclosure
+            .panel
+            .root
+            .configure::<Rect, _>(
+                ctx,
+                &disclosure.root.context(),
+                Default::default(),
+                |body, _| {
+                    body.height(Dimension::length(40.0));
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let size = (240.0, 200.0);
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        let panel = disclosure.panel.root.context();
+        let body = panel.body_id().unwrap();
+        let policy = StateCell::new(MotionPolicy::Animated(Duration::from_secs(1)));
+        disclosure
+            .panel
+            .root
+            .configure_height_transition(ctx, &policy, Duration::from_secs(1), Ease::Linear)
+            .unwrap();
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        assert_eq!(panel.body_id(), Some(body));
+        let id = disclosure.panel.id();
+        assert_eq!(ctx.tree.size(id).unwrap().1, 40.0);
+        state.open.set(false);
+        assert_eq!(panel.transition_dimensions().unwrap().height, 40.0);
+        disclosure
+            .panel
+            .root
+            .configure_height_transition(ctx, &policy, Duration::ZERO, Ease::Linear)
+            .unwrap();
+        crate::test_frames::idle(disclosure.as_mut(), ctx, size).unwrap();
+        ctx.motion_manager.update_animations().unwrap();
+        assert!(panel.body_id().is_none());
+        assert!(panel.transition_dimensions().is_none());
+        assert!(!ctx.motion_manager.has_running_animations());
+    });
 }
 
 #[test]
