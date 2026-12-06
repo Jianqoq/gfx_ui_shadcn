@@ -129,6 +129,93 @@ struct WrapNotice {
     description: AlertDescription,
 }
 
+fn alert_description_lines(description: &AlertDescription) -> Vec<String> {
+    description
+        .text
+        .with_prepared_layout(|layout| {
+            layout
+                .runs()
+                .map(|row| {
+                    let start = row
+                        .glyphs
+                        .iter()
+                        .map(|glyph| glyph.start)
+                        .min()
+                        .unwrap_or(0);
+                    let end = row
+                        .glyphs
+                        .iter()
+                        .map(|glyph| glyph.end)
+                        .max()
+                        .unwrap_or(start);
+                    row.text[start..end].trim().to_owned()
+                })
+                .collect()
+        })
+        .unwrap()
+}
+
+#[test]
+fn alert_description_wraps_like_the_browser_across_widths_and_themes() {
+    let matrix: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/alert-wrap-matrix-browser.json")).unwrap();
+    for style in [Style::Nova, Style::Vega] {
+        for mode in [Mode::Light, Mode::Dark] {
+            with_build_context(|ctx| {
+                ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+                let theme = Theme::new(mode, style);
+                let mut notice = WrapNotice::build(ctx).unwrap();
+                theme.provide_text_style(ctx, notice.id()).unwrap();
+                notice
+                    .root
+                    .configure(&theme, &AlertState::default(), AlertProps::default())
+                    .unwrap();
+                let scope = notice.root.context().clone();
+                let source = State::new(String::new());
+                notice
+                    .description
+                    .configure(
+                        ctx,
+                        &scope,
+                        AlertTextProps {
+                            value: Some(&source),
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                let owner = notice.description.id();
+                let padding_and_border = if style == Style::Nova { 22.0 } else { 34.0 };
+                for sample in matrix["samples"].as_array().unwrap() {
+                    let text = sample["text"].as_str().unwrap();
+                    source.set(text.to_owned());
+                    for (viewport, recipe) in [(767.0, "balance"), (768.0, "pretty")] {
+                        let Some(expected) = sample[recipe].as_array() else {
+                            continue;
+                        };
+                        let widths = sample["widths"]
+                            .as_array()
+                            .unwrap_or_else(|| matrix["widths"].as_array().unwrap());
+                        assert_eq!(widths.len(), expected.len());
+                        for (width, lines) in widths.iter().zip(expected) {
+                            let width = width.as_f64().unwrap() as f32;
+                            notice.root.width(px(width + padding_and_border));
+                            settled_semantic_snapshot(notice.as_mut(), ctx, (viewport, 220.0))
+                                .unwrap();
+                            assert_eq!(notice.description.id(), owner);
+                            assert_eq!(notice.description.text.get_size().0, width);
+                            assert_eq!(
+                                serde_json::json!(alert_description_lines(&notice.description)),
+                                *lines,
+                                "{style:?}, {mode:?}, {recipe}, {width}px, {text}"
+                            );
+                        }
+                    }
+                }
+            });
+        }
+    }
+}
+
 #[test]
 fn alert_description_reflows_at_the_viewport_breakpoint_without_replacing_contents() {
     with_build_context(|ctx| {
@@ -166,30 +253,7 @@ fn alert_description_reflows_at_the_viewport_breakpoint_without_replacing_conten
         // Captured from the actual Nova Alert at 168px content width, with pinned Inter.
         for (viewport, expected) in [(767.0, balanced), (768.0, pretty), (767.0, balanced)] {
             settled_semantic_snapshot(notice.as_mut(), ctx, (viewport, 200.0)).unwrap();
-            let lines = notice
-                .description
-                .text
-                .with_prepared_layout(|layout| {
-                    layout
-                        .runs()
-                        .map(|row| {
-                            let start = row
-                                .glyphs
-                                .iter()
-                                .map(|glyph| glyph.start)
-                                .min()
-                                .unwrap_or(0);
-                            let end = row
-                                .glyphs
-                                .iter()
-                                .map(|glyph| glyph.end)
-                                .max()
-                                .unwrap_or(start);
-                            row.text[start..end].trim().to_owned()
-                        })
-                        .collect::<Vec<_>>()
-                })
-                .unwrap();
+            let lines = alert_description_lines(&notice.description);
             assert_eq!(lines, expected, "viewport width {viewport}");
             assert_eq!(notice.description.text.get_size().0, 168.0);
             assert_eq!(notice.description.id(), owner);

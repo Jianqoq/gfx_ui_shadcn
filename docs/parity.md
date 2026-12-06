@@ -472,7 +472,7 @@ component to verified parity.
 | --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 10 | 41 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
-| alert | in_progress | src/alert.rs | 2 | 16 |
+| alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
@@ -782,7 +782,7 @@ An AlertTitle uses grid column two whenever any physical Alert ancestor contains
 SVG. A nearer iconless Alert still owns the nested title's grid and its presence does not
 mask the outer icon group. Adding or removing the outer icon preserves the title owner.
 
-Twenty integration tests and a Portal regression cover external composition, actual grid
+Twenty-one integration tests and a Portal regression cover external composition, actual grid
 geometry, responsive word
 wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
 removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
@@ -844,7 +844,21 @@ Border and fill samples match exactly. Rounded-corner RGB values differ by at mo
 channel. All 16 matched SVGs have identical solid ink colors and at least 95.7% overlap of
 the high-contrast painted pixels.
 
-Alert remains in progress pending broader description wrap comparisons.
+The browser matrix checks both sides of the 768px breakpoint with four prose samples at
+23 content widths from 120 to 296 logical px. A longer sample adds six smaller widths to
+check the six-row boundary. Together the Nova and Vega light and dark profiles cover
+760 states. Ordinary greedy line breaks matched throughout the first 736 states. The old
+balance algorithm searched for one narrower width and still filled intermediate rows greedily,
+which differed from Chromium in 84 of those states. Balance now scores legal breaks across
+the full paragraph and preserves its row count and host width. It keeps the ordinary breaks
+when a paragraph spans more than six rows. Reproduce the browser result with
+`node reference/check-alert-wrap-matrix.mjs` and the native result with
+`cargo test --release --test alert alert_description_wraps_like_the_browser_across_widths_and_themes`.
+
+All four Alert parts pass component-level acceptance. The locked native build matches the 760
+prepared line results and the measured layout, color, icon and text captures. The renderer's
+Alert accessibility mapping supplies the assertive atomic live region, and the component
+retains its action and link interaction checks with the expected native focus order.
 
 ![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
 ![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)

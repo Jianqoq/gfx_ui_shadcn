@@ -202,7 +202,7 @@
         "docs/screenshots/browser-alert-layout-vega-dark-rtl.png",
         "docs/screenshots/native-alert-layout-vega-dark-rtl.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
