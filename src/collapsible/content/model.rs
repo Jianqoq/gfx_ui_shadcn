@@ -14,7 +14,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynMutationOutcome, DynMutationTicket, DynSlot, DynSlotHandle},
     ids::ElementId,
-    layout::{LayoutTreeScope, StyleExt},
+    layout::LayoutTreeScope,
     motion::MotionPolicy,
     var::StateCell,
 };
@@ -83,7 +83,7 @@ impl Drop for Retirement {
     }
 }
 impl Panel {
-    pub fn new(ctx: &mut BuildContext, root: &mut DynSlot) -> gfx_ui::errors::Result<Self> {
+    pub fn new(ctx: &mut BuildContext, root: &DynSlot) -> gfx_ui::errors::Result<Self> {
         let present = StateCell::new(false);
         let panel = Self(Rc::new(Inner {
             alive: Cell::new(true),
@@ -107,7 +107,6 @@ impl Panel {
             width: OnceCell::new(),
             height: OnceCell::new(),
         }));
-        root.visible(&panel.0.visible);
         let retirement = Retirement(panel.clone());
         ctx.on_unmount(root.id(), move |_| {
             drop(retirement);
@@ -117,6 +116,9 @@ impl Panel {
     }
     pub fn context(&self) -> CollapsibleContentContext {
         CollapsibleContentContext(Rc::downgrade(&self.0))
+    }
+    pub fn visibility(&self) -> &StateCell<bool> {
+        &self.0.visible
     }
     fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
@@ -137,6 +139,10 @@ impl Panel {
         recipe: SizeRecipe<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
+        ctx.validate_widget_owner(slot)?;
+        if slot.id() != self.0.owner {
+            return Err(anyhow::anyhow!("Motion must target the configured Panel root").into());
+        }
         recipe.easing.sample(0.5).map_err(anyhow::Error::new)?;
         let axis = self.transition_slot(recipe.axis);
         if axis.get().is_none() {

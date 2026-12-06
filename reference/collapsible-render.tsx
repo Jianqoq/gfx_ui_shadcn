@@ -1,4 +1,4 @@
-import { createElement } from "react"
+import { createElement, useLayoutEffect } from "react"
 import { createRoot } from "react-dom/client"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./generated/components/collapsible"
@@ -12,7 +12,34 @@ const fieldset = scenario.startsWith("fieldset")
 const events: string[] = []
 Object.assign(window, { disclosureRenderEvents: events })
 
-createRoot(document.getElementById("root")!).render(
+function AuthoredBody() {
+  useLayoutEffect(() => { state.mounts += 1 }, [])
+  return <div data-testid="body" style={{ height: 32, background: "#b6d0ed" }} />
+}
+
+const state = { mounts: 0 }
+Object.assign(window, { disclosurePartState: state })
+const authoredParts = (
+  <div style={{ padding: 20 }}>
+    <Collapsible defaultOpen render={
+      <section data-testid="root" data-slot="authored-root" aria-label="Disclosure"
+        style={{ display: "flex", gap: 12, alignItems: "flex-start" }} />
+    }>
+      <CollapsibleTrigger data-testid="toggle" aria-label="Toggle details"
+        style={{ width: 108, height: 36, background: "#dce6f4" }} />
+      <CollapsibleContent id="custom-panel"
+        keepMounted={scenario === "parts-retained" ? true : undefined}
+        hiddenUntilFound={scenario === "parts-found"} render={
+          <article data-testid="panel" data-slot="authored-panel" role="region"
+            aria-label="Panel" style={{ width: 176, padding: 8, background: "#dce6f4" }} />
+        }>
+        <AuthoredBody />
+      </CollapsibleContent>
+    </Collapsible>
+  </div>
+)
+
+createRoot(document.getElementById("root")!).render(scenario.startsWith("parts-") ? authoredParts :
   <form style={{ padding: 20 }} onSubmit={event => {
     event.preventDefault()
     events.push("submit:" + new FormData(event.currentTarget, event.nativeEvent.submitter).get("source"))

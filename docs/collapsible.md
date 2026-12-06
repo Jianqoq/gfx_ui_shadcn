@@ -111,7 +111,7 @@ factory-close safety and whole-window teardown with a retained widget. A strict 
 regression compares the same authored boxes with the unmodified official browser (0.03px bound).
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
-Full parity still needs broader Root and Panel render composition, standard attribute and
+Full parity still needs physical unmount of arbitrary authored Panel roots, standard attribute and
 accessible naming edge cases, general author keyframes,
 additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
@@ -235,3 +235,29 @@ Run `node reference/capture-collapsible-render.mjs` to capture the official auth
 Run the `collapsible_render` DX12 example with `SHADCN_CASE` set to a case key from
 `artifacts/browser-collapsible-render.json`. The fixture compares authored geometry, focus,
 state, disabled inheritance, handler order, form entries, navigation and the panel relation.
+
+## Authored Root and Panel surfaces
+
+`CollapsibleRender<W>` binds disclosure state directly to a caller's widget, including its
+existing layout, semantic role and accessible name. The optional reactive data declarations take
+precedence over the default disclosure attributes.
+
+`CollapsibleContentRender<W>` uses a caller's `DynSlot` as the painted Panel surface, or a
+typed `CollapsiblePanelSurface` that exposes the slot at its actual root. A nested slot would make
+layout sizing, clipping and the Trigger control relation target different elements, so construction
+rejects it. Put Panel content in the body factory for the regular unmount, retained and
+hidden-until-found policies. Those policies gate inherited visibility so the caller can still
+control the Panel surface's own visibility. Motion tracks and measurement use the same root.
+
+The native slot surface retains its identity while closed. The default close removes the body and
+its local state, suppresses the surface in layout and accessibility, and removes its selector
+presence. The browser also removes the authored DOM element itself.
+
+Run `node reference/capture-collapsible-parts.mjs` and the `collapsible_render` DX12 example with
+`SHADCN_CASE=parts-unmount`, `parts-retained` and `parts-found`. The scenes check the authored
+region names, the Trigger's control relation, painted bounds, body mount count and find reveal
+against unmodified official Chromium components.
+
+All nine states match. The 360 × 220 capture of the initial open state matches at every RGBA
+pixel. [Native DX12](screenshots/native-collapsible-parts.png) ·
+[Official Chromium](screenshots/browser-collapsible-parts.png)

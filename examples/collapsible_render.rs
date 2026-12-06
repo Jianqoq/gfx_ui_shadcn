@@ -1,4 +1,6 @@
-//! Real-window comparison for the pinned Collapsible Trigger render contract.
+//! Real-window comparison for the pinned Collapsible author-render contract.
+#[path = "collapsible_render/parts.rs"]
+mod parts;
 use gfx_ui_shadcn::{
     collapsible::{
         Collapsible, CollapsibleContent, CollapsibleEvents, CollapsibleState,
@@ -183,13 +185,20 @@ impl WidgetInit for Scene {
             Some(&StateCell::new(scenario.starts_with("fieldset"))),
             GroupKind::Default,
         );
-        self.fieldset
-            .content
-            .handle()
-            .push_with::<Disclosure, _>(move |body, ctx| {
+        let content = self.fieldset.content.handle();
+        if scenario.starts_with("parts-") {
+            self.form.width(pct(100.0)).height(pct(100.0));
+            self.form.root.surface_mut().color(Color::WHITE);
+            content.push_with::<parts::Disclosure, _>(move |body, ctx| {
+                body.configure(ctx, &scenario)?;
+                Ok(())
+            })?;
+        } else {
+            content.push_with::<Disclosure, _>(move |body, ctx| {
                 body.configure(ctx, &scenario, &log)?;
                 Ok(())
             })?;
+        }
         Ok(())
     }
 }
@@ -272,7 +281,7 @@ fn main() -> anyhow::Result<()> {
     let case = std::env::var("SHADCN_CASE").unwrap_or_else(|_| "button".into());
     let scenario = case.clone();
     let window = Window::new(WindowConfig {
-        title: "shadcn/ui - Authored Collapsible Trigger".into(),
+        title: "shadcn/ui - Authored Collapsible".into(),
         width: 360,
         height: 220,
         default_font: Some(FONT_FAMILY),
@@ -283,9 +292,19 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER])
     .spawn_automation_test(
         1,
-        AutomationScenario::new("collapsible-render").step("Use the authored trigger", move |ui| {
-            capture(ui, scenario.clone())
-        }),
+        AutomationScenario::new("collapsible-render").step(
+            "Use the authored disclosure",
+            move |ui| {
+                let scenario = scenario.clone();
+                async move {
+                    if scenario.starts_with("parts-") {
+                        parts::capture(ui, &scenario).await
+                    } else {
+                        capture(ui, scenario).await
+                    }
+                }
+            },
+        ),
     );
     AppRunner::new(Demo { window }).run(case)
 }

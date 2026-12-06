@@ -3,9 +3,11 @@ mod attributes;
 mod content;
 pub use content::{
     CollapsibleContent, CollapsibleContentContext, CollapsibleContentDimensions,
-    CollapsibleContentProps, CollapsibleContentStatus,
+    CollapsibleContentProps, CollapsibleContentRender, CollapsibleContentRenderProps,
+    CollapsibleContentStatus, CollapsiblePanelSurface,
 };
 mod model;
+mod render;
 mod state;
 #[cfg(test)]
 mod tests;
@@ -17,6 +19,7 @@ use gfx_ui::{
 };
 pub use model::CollapsibleContext;
 use model::Model;
+pub use render::CollapsibleRender;
 pub use state::{
     CollapsibleChangeEvent, CollapsibleChangeHandler, CollapsibleChangeReason, CollapsibleEvents,
     CollapsibleSnapshot, CollapsibleState,

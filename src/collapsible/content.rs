@@ -1,5 +1,6 @@
 //! Unstyled Panel with a retained actual root and independently mounted caller content.
 mod model;
+mod render;
 mod scope;
 use super::CollapsibleContext;
 use gfx_ui::{
@@ -13,6 +14,9 @@ use gfx_ui::{
 };
 pub use model::CollapsibleContentContext;
 use model::{Axis, Panel, SizeRecipe};
+pub use render::{
+    CollapsibleContentRender, CollapsibleContentRenderProps, CollapsiblePanelSurface,
+};
 use std::time::Duration;
 #[derive(Clone, Copy, Default)]
 pub struct CollapsibleContentProps<'a> {
@@ -48,7 +52,9 @@ pub struct CollapsibleContent {
 impl CollapsibleContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root.display(Display::Block);
-        self.panel = Some(Panel::new(ctx, &mut self.root)?);
+        let panel = Panel::new(ctx, &self.root)?;
+        self.root.visible(panel.visibility());
+        self.panel = Some(panel);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

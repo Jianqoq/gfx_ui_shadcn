@@ -1511,7 +1511,12 @@
         "examples/collapsible_render.rs",
         "reference/collapsible-render.html",
         "reference/collapsible-render.tsx",
-        "reference/capture-collapsible-render.mjs"
+        "reference/capture-collapsible-render.mjs",
+        "authored_panel_rejects_a_slot_on_a_descendant",
+        "authored_panel_keeps_its_body_and_surface_through_the_size_exit",
+        "authored_root_and_panel_preserve_geometry_names_attributes_and_retention",
+        "examples/collapsible_render/parts.rs",
+        "reference/capture-collapsible-parts.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1522,7 +1527,9 @@
         "docs/screenshots/native-collapsible-nova.png",
         "docs/screenshots/native-collapsible-vega.png",
         "docs/screenshots/browser-collapsible-nova.png",
-        "docs/screenshots/browser-collapsible-vega.png"
+        "docs/screenshots/browser-collapsible-vega.png",
+        "docs/screenshots/native-collapsible-parts.png",
+        "docs/screenshots/browser-collapsible-parts.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
