@@ -2,7 +2,7 @@ use super::super::{
     model::BREAKPOINT,
     structure::{Branch, Kind, Part},
 };
-use crate::{button::ButtonEvents, interaction::Control, theme::Theme};
+use crate::{button::ButtonEvents, interaction::Control, label::LabelLink, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -65,6 +65,8 @@ struct Accessory {
     #[default(None)]
     part: Option<Part>,
     #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
+    #[default(None)]
     observer: Option<PointerObserver>,
     #[default(StateCell::new(false))]
     hovered: StateCell<bool>,
@@ -85,6 +87,8 @@ impl Accessory {
         slot: &'static str,
     ) -> gfx_ui::errors::Result<()> {
         let part = Part::new(ctx, self.root.as_ref(), kind, slot)?;
+        part.native_button();
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         if kind == Kind::MenuAction {
             let (hovered, facts) = (self.hovered.clone(), part.facts());
             self.observer = Some(ctx.pointer_observer(self.id(), move |event| {
@@ -117,6 +121,7 @@ impl Accessory {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)?;
         let part = self.part.as_ref().unwrap();
         part.prepare(ctx)?;
         let facts = part.facts().get_val();
@@ -155,17 +160,25 @@ impl Accessory {
             .map(|svg| SvgDocument::parse(svg, theme.tokens.get_val().sidebar_foreground))
             .transpose()?;
         let part = self.part.as_ref().unwrap();
+        let availability = self.availability.as_ref().unwrap();
+        availability.validate(ctx)?;
         let b = part.bindings();
         b.clear();
         self.root.drop_events(ctx)?;
         self.hover_reveal = !group && props.show_on_hover;
-        let disabled = props.disabled.cloned().unwrap_or_default();
+        let own_disabled = props.disabled.cloned().unwrap_or_default();
+        let disabled = availability.bind_control_disabled(b, &own_disabled);
         let expanded = props.expanded.cloned().unwrap_or_default();
         self.control.install(self.root.as_mut(), ctx, b, &disabled);
-        self.root
-            .accessible_name(props.label.to_owned())
-            .semantic_disabled(&disabled);
+        self.root.semantic_disabled(&disabled);
+        let authored_name = !props.label.trim().is_empty();
+        LabelLink::use_native_reference(ctx, self.root.as_mut(), true, authored_name)?;
         let semantics = self.root.semantics_handle();
+        if authored_name {
+            semantics.set_name(props.label);
+        } else {
+            semantics.clear_name();
+        }
         if let Some(expanded) = props.expanded {
             semantics.set_expanded(expanded);
         } else {

@@ -182,6 +182,10 @@ impl Part {
         attributes.bind(ctx, &State::new(self::attributes(slot)))?;
         Ok(Self { member, attributes })
     }
+    pub fn native_button(&self) {
+        self.attributes
+            .set_source_element(Some(data::SourceElement::Button));
+    }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.member.prepare(ctx)
     }

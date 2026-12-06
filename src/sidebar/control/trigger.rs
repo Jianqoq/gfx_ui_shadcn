@@ -8,6 +8,7 @@ use crate::{
     dialog::DialogPortal,
     direction::{Direction, DirectionReading, use_direction},
     interaction::Control,
+    label::LabelLink,
     theme::Theme,
 };
 use gfx_ui::{
@@ -67,7 +68,7 @@ impl SidebarTrigger {
                 size: ButtonSize::IconSm,
                 leading_icon: Some(PANEL_LEFT),
                 trailing_icon: Some(PANEL_RIGHT),
-                accessible_name: Some("Toggle Sidebar"),
+                label: "Toggle Sidebar",
                 ..Default::default()
             },
             ButtonEvents::new(move |e| {
@@ -77,6 +78,8 @@ impl SidebarTrigger {
                 context.toggle()
             }),
         )?;
+        // The source's sr-only text supplies a content fallback when the button has no Label.
+        self.root.label.visible(false);
         let b = self.part.as_ref().unwrap().bindings();
         b.clear();
         let direction = self.direction.as_ref().unwrap().source();
@@ -125,13 +128,20 @@ impl RailView {
     }
 }
 impl SidebarRail {
+    /// The hosted button. Its ID is the target for an explicit Label.
+    pub fn button_mut(&mut self) -> &mut Rect {
+        self.root.content.button.as_mut()
+    }
+
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(Part::new(
+        let part = Part::new(
             ctx,
             self.root.content.button.as_ref(),
             Kind::Part,
             "sidebar-rail",
-        )?);
+        )?;
+        part.native_button();
+        self.part = Some(part);
         self.root
             .content
             .root
@@ -161,6 +171,8 @@ impl SidebarRail {
         }));
         let view = &mut self.root.content;
         view.button.drop_events(ctx)?;
+        // The rail uses an authored aria-label, even when a Label forwards its click.
+        LabelLink::use_native_reference(ctx, view.button.as_mut(), true, true)?;
         view.button
             .position(absolute())
             .inset_top(px(0.0))

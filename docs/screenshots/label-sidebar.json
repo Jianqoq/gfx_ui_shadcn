@@ -1,0 +1,376 @@
+{
+  "browser_reference_sha256": "b55c6cb0bb983b47ddf9fe5163c114fbf43e18daf71dd89af826f53f85cb9b68",
+  "executable_sha256": "8166102047d17676aa205168cbba0ef85ba789ce962ad71344e4b04c8c034141",
+  "renderer_revision": "046dee5dd5823f0abe43e8feb516e913f9908365",
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "native_transactions": [
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "group",
+          "id": "group",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "menu",
+          "id": "menu",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "authored",
+          "id": "authored",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "disabled",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "fieldset",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": "rail",
+          "id": "rail",
+          "open": false
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "trigger",
+          "id": "trigger",
+          "open": true
+        }
+      ],
+      "platform_names": [
+        {
+          "id": "group",
+          "native_name": "Add project",
+          "browser_name": "Add project"
+        },
+        {
+          "id": "menu",
+          "native_name": "Project options",
+          "browser_name": "Project options"
+        },
+        {
+          "id": "authored",
+          "native_name": "Archive projects",
+          "browser_name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "native_name": "Disabled action",
+          "browser_name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "native_name": "FieldSet action",
+          "browser_name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "native_name": "Toggle Sidebar",
+          "browser_name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "native_name": "Toggle projects",
+          "browser_name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native_transactions": [
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "group",
+          "id": "group",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "menu",
+          "id": "menu",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "authored",
+          "id": "authored",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "disabled",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "fieldset",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": "rail",
+          "id": "rail",
+          "open": false
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "trigger",
+          "id": "trigger",
+          "open": true
+        }
+      ],
+      "platform_names": [
+        {
+          "id": "group",
+          "native_name": "Add project",
+          "browser_name": "Add project"
+        },
+        {
+          "id": "menu",
+          "native_name": "Project options",
+          "browser_name": "Project options"
+        },
+        {
+          "id": "authored",
+          "native_name": "Archive projects",
+          "browser_name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "native_name": "Disabled action",
+          "browser_name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "native_name": "FieldSet action",
+          "browser_name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "native_name": "Toggle Sidebar",
+          "browser_name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "native_name": "Toggle projects",
+          "browser_name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native_transactions": [
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "group",
+          "id": "group",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "menu",
+          "id": "menu",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "authored",
+          "id": "authored",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "disabled",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "fieldset",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": "rail",
+          "id": "rail",
+          "open": false
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "trigger",
+          "id": "trigger",
+          "open": true
+        }
+      ],
+      "platform_names": [
+        {
+          "id": "group",
+          "native_name": "Add project",
+          "browser_name": "Add project"
+        },
+        {
+          "id": "menu",
+          "native_name": "Project options",
+          "browser_name": "Project options"
+        },
+        {
+          "id": "authored",
+          "native_name": "Archive projects",
+          "browser_name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "native_name": "Disabled action",
+          "browser_name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "native_name": "FieldSet action",
+          "browser_name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "native_name": "Toggle Sidebar",
+          "browser_name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "native_name": "Toggle projects",
+          "browser_name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native_transactions": [
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "group",
+          "id": "group",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "menu",
+          "id": "menu",
+          "open": true
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "authored",
+          "id": "authored",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "disabled",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": true,
+          "focus": null,
+          "id": "fieldset",
+          "open": true
+        },
+        {
+          "clicks": 0,
+          "disabled": false,
+          "focus": "rail",
+          "id": "rail",
+          "open": false
+        },
+        {
+          "clicks": 1,
+          "disabled": false,
+          "focus": "trigger",
+          "id": "trigger",
+          "open": true
+        }
+      ],
+      "platform_names": [
+        {
+          "id": "group",
+          "native_name": "Add project",
+          "browser_name": "Add project"
+        },
+        {
+          "id": "menu",
+          "native_name": "Project options",
+          "browser_name": "Project options"
+        },
+        {
+          "id": "authored",
+          "native_name": "Archive projects",
+          "browser_name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "native_name": "Disabled action",
+          "browser_name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "native_name": "FieldSet action",
+          "browser_name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "native_name": "Toggle Sidebar",
+          "browser_name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "native_name": "Toggle projects",
+          "browser_name": "Toggle projects"
+        }
+      ]
+    }
+  ]
+}

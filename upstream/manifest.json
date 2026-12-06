@@ -2504,7 +2504,9 @@
         "tests/checkable_label_names.rs",
         "examples/card_form.rs",
         "tests/root_text_overrides.rs",
-        "examples/text_style.rs"
+        "examples/text_style.rs",
+        "tests/label_sidebar.rs",
+        "examples/label_sidebar.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-specialized-controls.json",
@@ -2810,7 +2812,12 @@
         "docs/screenshots/native-text-style-nova-light.json",
         "docs/screenshots/native-text-style-vega-dark.json",
         "docs/screenshots/native-text-style-vega-light.json",
-        "docs/text-style-comparison.json"
+        "docs/text-style-comparison.json",
+        "docs/screenshots/label-sidebar.json",
+        "docs/screenshots/browser-label-sidebar-nova-light.png",
+        "docs/screenshots/native-label-sidebar-nova-light.png",
+        "docs/screenshots/browser-label-sidebar-vega-dark.png",
+        "docs/screenshots/native-label-sidebar-vega-dark.png"
       ],
       "status": "in_progress",
       "implemented_exports": [
@@ -4298,7 +4305,9 @@
         "src/sidebar/tests.rs",
         "examples/sidebar/capture.rs",
         "reference/capture-sidebar.mjs",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "tests/label_sidebar.rs",
+        "examples/label_sidebar.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-sidebar-nova-light-icon-expanded.png",
@@ -4306,7 +4315,12 @@
         "docs/screenshots/native-sidebar-nova-light-icon-mobile.png",
         "docs/screenshots/browser-sidebar-nova-light-icon-mobile.png",
         "docs/screenshots/native-sidebar-vega-dark-floating-collapsed.png",
-        "docs/screenshots/browser-sidebar-vega-dark-floating-collapsed.png"
+        "docs/screenshots/browser-sidebar-vega-dark-floating-collapsed.png",
+        "docs/screenshots/label-sidebar.json",
+        "docs/screenshots/browser-label-sidebar-nova-light.png",
+        "docs/screenshots/native-label-sidebar-nova-light.png",
+        "docs/screenshots/browser-label-sidebar-vega-dark.png",
+        "docs/screenshots/native-label-sidebar-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

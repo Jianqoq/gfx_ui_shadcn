@@ -1,0 +1,353 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/sidebar.tsx": "f0f4c21b8fa1b4750711711ac7a6833c713cf93a23f1d2143cf5ec26f1661d56",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "reference/label-sidebar.tsx": "83cfcc11184c0c6ca7124761324d3fc6f907622e73220de1e1ad23765cb6c5f7",
+    "upstream/build/use-mobile.ts": "ba1b33c9eb6c04a7baf83f0ec0e2973e1af553d310cdfb76340f14ca6a073e4b"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "group",
+          "focus": "group",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "menu",
+          "focus": "menu",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "authored",
+          "focus": "authored",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "disabled",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "fieldset",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "rail",
+          "focus": "rail",
+          "open": false,
+          "clicks": 0,
+          "disabled": false
+        },
+        {
+          "id": "trigger",
+          "focus": "trigger",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        }
+      ],
+      "names": [
+        {
+          "id": "group",
+          "name": "Add project"
+        },
+        {
+          "id": "menu",
+          "name": "Project options"
+        },
+        {
+          "id": "authored",
+          "name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "group",
+          "focus": "group",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "menu",
+          "focus": "menu",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "authored",
+          "focus": "authored",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "disabled",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "fieldset",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "rail",
+          "focus": "rail",
+          "open": false,
+          "clicks": 0,
+          "disabled": false
+        },
+        {
+          "id": "trigger",
+          "focus": "trigger",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        }
+      ],
+      "names": [
+        {
+          "id": "group",
+          "name": "Add project"
+        },
+        {
+          "id": "menu",
+          "name": "Project options"
+        },
+        {
+          "id": "authored",
+          "name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "group",
+          "focus": "group",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "menu",
+          "focus": "menu",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "authored",
+          "focus": "authored",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "disabled",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "fieldset",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "rail",
+          "focus": "rail",
+          "open": false,
+          "clicks": 0,
+          "disabled": false
+        },
+        {
+          "id": "trigger",
+          "focus": "trigger",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        }
+      ],
+      "names": [
+        {
+          "id": "group",
+          "name": "Add project"
+        },
+        {
+          "id": "menu",
+          "name": "Project options"
+        },
+        {
+          "id": "authored",
+          "name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "name": "Toggle projects"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "group",
+          "focus": "group",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "menu",
+          "focus": "menu",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "authored",
+          "focus": "authored",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        },
+        {
+          "id": "disabled",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "fieldset",
+          "focus": null,
+          "open": true,
+          "clicks": 0,
+          "disabled": true
+        },
+        {
+          "id": "rail",
+          "focus": "rail",
+          "open": false,
+          "clicks": 0,
+          "disabled": false
+        },
+        {
+          "id": "trigger",
+          "focus": "trigger",
+          "open": true,
+          "clicks": 1,
+          "disabled": false
+        }
+      ],
+      "names": [
+        {
+          "id": "group",
+          "name": "Add project"
+        },
+        {
+          "id": "menu",
+          "name": "Project options"
+        },
+        {
+          "id": "authored",
+          "name": "Archive projects"
+        },
+        {
+          "id": "disabled",
+          "name": "Disabled action"
+        },
+        {
+          "id": "fieldset",
+          "name": "FieldSet action"
+        },
+        {
+          "id": "rail",
+          "name": "Toggle Sidebar"
+        },
+        {
+          "id": "trigger",
+          "name": "Toggle projects"
+        }
+      ]
+    }
+  ]
+}

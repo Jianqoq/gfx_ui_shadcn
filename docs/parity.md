@@ -499,7 +499,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 28 | 304 |
+| label | in_progress | src/label.rs | 30 | 309 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -516,7 +516,7 @@ component to verified parity.
 | select | in_progress | src/select.rs | 26 | 193 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
-| sidebar | in_progress | src/sidebar.rs | 4 | 6 |
+| sidebar | in_progress | src/sidebar.rs | 6 | 11 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 17 | 26 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |

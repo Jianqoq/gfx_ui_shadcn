@@ -343,6 +343,20 @@ preserving the value, label relationship and explicit reference rules. The
 renderer regression also changes the editor value and checks that it contributes
 only when the same label is explicitly referenced by an unrelated control.
 
+Reproduce with:
+
+```shell
+node reference/capture-label-multiple.mjs
+cargo build --release --locked --features dx12 --example label_multiple
+```
+
+Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
+SHADCN_MODE=light/dark pair, then:
+
+```shell
+python tools/compare_label_multiple.py artifacts
+```
+
 ## Inline layout
 
 Label owns one native flex row. The convenience caption, statically declared
@@ -528,16 +542,28 @@ Release `label_specialized_controls` example built with `dx12`. Run the example
 with `SHADCN_CAPTURE=1` for each profile, then run
 `tools/capture_label_pressables_uia.ps1 -Scenario specialized-controls`.
 
-Reproduce with:
+## Sidebar buttons
 
-```shell
-node reference/capture-label-multiple.mjs
-cargo build --release --locked --features dx12 --example label_multiple
-```
+Group and menu actions register their native button roots with standalone Label.
+Their previous ARIA button roles supplied platform roles without an implicit
+Label candidate or an associated name on the control.
+A caption forwards through their normal activation path and uses the same
+disabled state as native pointer and keyboard interaction. A disabled
+FieldSet applies independently of a supplied disabled property. An explicit
+button name stays first in naming order.
 
-Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
-SHADCN_MODE=light/dark pair, then:
+The Sidebar trigger's visually hidden text supplies a content name. This lets
+an associated caption supply the name in the same cases as the official
+Button. The rail keeps its authored name and negative tab stop. Its
+`button_mut()` accessor exposes the real hosted button for explicit labels,
+so clicking a caption can focus and activate the rail across its native
+Portal.
 
-```shell
-python tools/compare_label_multiple.py artifacts
-```
+The [paired receipt](screenshots/label-sidebar.json) measures 28 real caption
+clicks and 28 platform names across Nova and Vega in both color modes. It
+also verifies the existing disclosure transaction for the trigger and rail.
+The screenshots show the pointer and accessibility fixtures. Caption and
+icon positions differ between their respective layouts.
+Reproduce with `node reference/capture-label-sidebar.mjs`, the Release
+`label_sidebar` example with `dx12` and `SHADCN_CAPTURE=1`, and
+`tools/capture_label_pressables_uia.ps1 -Scenario sidebar`.

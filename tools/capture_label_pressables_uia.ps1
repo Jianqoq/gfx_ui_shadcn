@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Executable,
     [Parameter(Mandatory = $true)][string]$Output,
-    [ValidateSet('pressables', 'popups', 'specialized-controls')][string]$Scenario = 'pressables'
+    [ValidateSet('pressables', 'popups', 'specialized-controls', 'sidebar')][string]$Scenario = 'pressables'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -15,7 +15,7 @@ $element = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
 
 $reports = foreach ($profile in $oracle.reports) {
-    $expected = if ($Scenario -eq 'specialized-controls') {
+    $expected = if ($Scenario -in @('specialized-controls', 'sidebar')) {
         @($profile.names)
     } else {
         @($profile.phases | Where-Object { !$_.direct })

@@ -49,3 +49,11 @@ the largest difference was 0.011719 logical px.
 Browser-style `className` composition, the Rail's browser title tooltip, touch gestures,
 cross-platform capture, extremely narrow label truncation, and per-frame pixel comparison
 remain open.
+
+## Standalone Label association
+
+A wrapping or explicit Label can name and activate the native group and menu
+buttons. Group and menu actions inherit disabled FieldSet availability.
+The trigger uses its source caption as a content fallback. Use
+`SidebarRail::button_mut().id()` for an explicit target on the mounted rail.
+[Source and native behavior](label.md#sidebar-buttons)
