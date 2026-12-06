@@ -273,6 +273,44 @@ fn layout(left: f64, right: f64) -> ResizableLayout {
 }
 
 #[test]
+fn disabling_resize_cursor_preserves_the_same_separator_hit_target() {
+    use gfx_ui::{hit_test::result::BoxHitTestResult, input::CursorIcon};
+
+    with_build_context(|ctx| {
+        let mut pair = pair(ctx);
+        for disable_cursor in [false, true, false] {
+            pair.group
+                .configure(
+                    ctx,
+                    ResizablePanelGroupProps {
+                        disable_cursor,
+                        ..Default::default()
+                    },
+                    ResizableGroupEvents::default(),
+                )
+                .unwrap();
+            let snapshot = idle(&mut pair, ctx);
+            let handle = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.automation_id.as_deref() == Some("divider"))
+                .unwrap();
+            let mut hit = BoxHitTestResult::new();
+            assert!(
+                pair.group
+                    .hit_test(&mut hit, handle.bounds.center().unwrap(), None)
+                    .unwrap()
+            );
+            assert_eq!(hit.entries()[0].target, pair.divider.id());
+            assert_eq!(
+                hit.entries()[0].cursor,
+                (!disable_cursor).then_some(CursorIcon::EwResize)
+            );
+        }
+    });
+}
+
+#[test]
 fn native_resize_publishes_constrained_range_and_keeps_splitter_identity_on_axis_change() {
     with_build_context(|ctx| {
         let mut pair = pair(ctx);

@@ -534,7 +534,7 @@ component to verified parity.
 | progress | in_progress | src/progress.rs | 101 | 402 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 7 | 11 |
-| resizable | in_progress | src/resizable.rs | 5 | 32 |
+| resizable | in_progress | src/resizable.rs | 8 | 33 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 26 | 193 |
 | separator | verified | src/separator.rs | 7 | 4 |

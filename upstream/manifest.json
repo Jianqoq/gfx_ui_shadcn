@@ -3835,7 +3835,10 @@
         "cli/tests/source_install.rs",
         "examples/resizable/capture.rs",
         "reference/capture-resizable.mjs",
-        "tools/compare_resizable.py"
+        "tools/compare_resizable.py",
+        "examples/resizable/cursor.rs",
+        "reference/capture-resizable-cursor.mjs",
+        "tools/compare_resizable_cursor.py"
       ],
       "visual_captures": [
         "docs/screenshots/browser-resizable-nova-light-horizontal-initial.png",
@@ -3869,7 +3872,8 @@
         "docs/screenshots/browser-resizable-vega-dark-vertical-initial.png",
         "docs/screenshots/native-resizable-vega-dark-vertical-initial.png",
         "docs/screenshots/browser-resizable-vega-dark-vertical-tab.png",
-        "docs/screenshots/native-resizable-vega-dark-vertical-tab.png"
+        "docs/screenshots/native-resizable-vega-dark-vertical-tab.png",
+        "docs/screenshots/resizable-cursor-comparison.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

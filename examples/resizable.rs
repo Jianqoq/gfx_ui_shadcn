@@ -1,6 +1,8 @@
 //! Actual native-window Resizable demonstration and browser-comparison scenario.
 #[path = "resizable/capture.rs"]
 mod capture;
+#[path = "resizable/cursor.rs"]
+mod cursor;
 #[path = "resizable/scene.rs"]
 mod scene;
 
@@ -100,7 +102,14 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if std::env::var_os("SHADCN_RESIZABLE_CURSOR").is_some() {
+        std::fs::create_dir_all("artifacts")?;
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-resizable-cursor")
+                .step("Check captured and idle cursors", cursor::run),
+        );
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,

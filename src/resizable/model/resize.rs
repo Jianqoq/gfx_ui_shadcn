@@ -21,6 +21,13 @@ pub(super) struct Capture {
     initial: Vec<f64>,
     last: f64,
     moved: bool,
+    blocked: Option<BlockedDirection>,
+}
+
+#[derive(Clone, Copy)]
+enum BlockedDirection {
+    Negative,
+    Positive,
 }
 
 impl Model {
@@ -161,9 +168,27 @@ impl Model {
     }
 
     pub fn cursor(&self) -> Option<CursorIcon> {
-        (!self.disable_cursor.get()).then(|| match self.orientation.get_val() {
-            ResizableOrientation::Horizontal => CursorIcon::EwResize,
-            ResizableOrientation::Vertical => CursorIcon::NsResize,
+        self.cursor_for(None)
+    }
+
+    fn cursor_for(&self, blocked: Option<BlockedDirection>) -> Option<CursorIcon> {
+        (!self.disable_cursor.get() && !self.disabled.get_val()).then(|| {
+            match (self.orientation.get_val(), blocked) {
+                (ResizableOrientation::Horizontal, Some(BlockedDirection::Negative)) => {
+                    CursorIcon::EResize
+                }
+                (ResizableOrientation::Horizontal, Some(BlockedDirection::Positive)) => {
+                    CursorIcon::WResize
+                }
+                (ResizableOrientation::Vertical, Some(BlockedDirection::Negative)) => {
+                    CursorIcon::SResize
+                }
+                (ResizableOrientation::Vertical, Some(BlockedDirection::Positive)) => {
+                    CursorIcon::NResize
+                }
+                (ResizableOrientation::Horizontal, None) => CursorIcon::EwResize,
+                (ResizableOrientation::Vertical, None) => CursorIcon::NsResize,
+            }
         })
     }
 
@@ -189,6 +214,7 @@ impl Model {
             initial: state.layout.clone(),
             last: start,
             moved: false,
+            blocked: None,
         });
         for part in &state.handles {
             let phase = if target.handle == Some(part.id) {
@@ -199,10 +225,9 @@ impl Model {
             part.phase.set_if_changed(phase);
         }
         state.hovered = None;
-        self.observe(true);
     }
 
-    pub fn dragging(&self, owner: ElementId) -> bool {
+    fn dragging(&self, owner: ElementId) -> bool {
         self.state
             .borrow()
             .drag
@@ -210,7 +235,25 @@ impl Model {
             .is_some_and(|drag| drag.owner == owner)
     }
 
-    pub fn move_drag(&self, point: (f32, f32)) -> anyhow::Result<()> {
+    pub fn native_drag_cursor(
+        &self,
+        owner: ElementId,
+        point: (f32, f32),
+    ) -> anyhow::Result<Option<CursorIcon>> {
+        if !self.dragging(owner) {
+            return Ok(None);
+        }
+        self.move_drag(point)?;
+        // The layout callback can replace or retire the capture synchronously.
+        let state = self.state.borrow();
+        Ok(state
+            .drag
+            .as_ref()
+            .filter(|drag| drag.owner == owner)
+            .and_then(|drag| self.cursor_for(drag.blocked)))
+    }
+
+    fn move_drag(&self, point: (f32, f32)) -> anyhow::Result<()> {
         let mut state = self.state.borrow_mut();
         if self.disabled.get_val() {
             return Ok(());
@@ -219,14 +262,23 @@ impl Model {
             return Ok(());
         };
         let coordinate = self.coordinate(drag.inverse, point);
-        if coordinate == drag.last {
+        if !coordinate.is_finite() || coordinate == drag.last {
             return Ok(());
         }
         drag.last = coordinate;
         drag.moved = true;
         let delta = (coordinate - drag.start) / drag.extent * 100.;
         let pivot = drag.target.pivot;
-        self.apply_delta(&mut state, pivot, delta, Source::Pointer);
+        let changed = self.apply_delta(&mut state, pivot, delta, Source::Pointer);
+        // Upstream marks a direction only when an axial move with nonzero total delta
+        // leaves the committed layout unchanged. Perpendicular moves retain the flag.
+        state.drag.as_mut().unwrap().blocked = if changed || delta == 0. {
+            None
+        } else if delta < 0. {
+            Some(BlockedDirection::Negative)
+        } else {
+            Some(BlockedDirection::Positive)
+        };
         drop(state);
         self.notify(false)
     }
@@ -243,7 +295,6 @@ impl Model {
             return Ok(());
         }
         let drag = state.drag.take().unwrap();
-        self.observe(false);
         Self::clear_hover(&mut state);
         if !cancelled
             && released_over_target
@@ -365,9 +416,9 @@ impl Model {
         }
     }
 
-    fn apply_delta(&self, state: &mut Runtime, pivot: usize, delta: f64, source: Source) {
+    fn apply_delta(&self, state: &mut Runtime, pivot: usize, delta: f64, source: Source) -> bool {
         if !delta.is_finite() {
-            return;
+            return false;
         }
         let initial = if source == Source::Pointer {
             &state
@@ -387,7 +438,7 @@ impl Model {
             source,
             &mut state.scratch,
         ) {
-            return;
+            return false;
         }
         if source != Source::Pointer {
             math::validate(&mut state.scratch, &state.constraints);
@@ -407,6 +458,7 @@ impl Model {
             }
         }
         self.update_readings(state);
+        true
     }
 
     fn remember_expanded(&self, state: &mut Runtime, next: &[f64]) {
@@ -425,7 +477,6 @@ impl Model {
     }
 
     pub(super) fn clear_interaction(&self, state: &mut Runtime) {
-        self.observe(false);
         state.drag = None;
         state.last_click = None;
         Self::clear_hover(state);
@@ -441,12 +492,6 @@ impl Model {
             })
         {
             self.clear_interaction(state);
-        }
-    }
-
-    fn observe(&self, active: bool) {
-        if let Some(observer) = self.moves.borrow().as_ref() {
-            observer.set_enabled(active);
         }
     }
 

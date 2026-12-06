@@ -142,7 +142,7 @@ impl Scene {
         let middle_remove = middle.clone();
         let edges = case.edges;
         let commands = [
-            Command::new("resizable.read", "Read Resizable", move |_| {
+            Command::new("resizable.read", "Read Resizable", move |event| {
                 let primary = primary_read.borrow();
                 let primary = primary
                     .as_ref()
@@ -153,6 +153,7 @@ impl Scene {
                     "layout":group_read.get_layout(), "events": &*events,
                     "primary":{"asPercentage":size.as_percentage, "inPixels":size.in_pixels},
                     "collapsed":primary.is_collapsed()?,
+                    "cursor":format!("{:?}", event.scene.get_current_cursor()),
                 }));
                 Ok(())
             }),

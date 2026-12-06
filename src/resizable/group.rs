@@ -98,16 +98,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ResizablePanelGro
         let attributes =
             AttributesPart::new(ctx, inner.as_ref(), group_attributes(&format!("{id:?}")))?;
         let weak = Rc::downgrade(&model);
-        let moves = ctx.pointer_observer(id, move |event| {
-            if let Some(model) = weak.upgrade()
-                && event.buttons.contains(&MouseButton::Left)
-            {
-                model.move_drag(event.position)?;
-            }
-            Ok(())
-        })?;
-        model.moves.replace(Some(moves));
-        let weak = Rc::downgrade(&model);
         install_pointer(ctx, inner.surface_mut(), false, move || weak.upgrade());
         Ok(Box::new(ResizablePanelGroup {
             inner,
@@ -204,8 +194,18 @@ pub(super) fn install_pointer(
     let find = group.clone();
     root.on_drag_started(ctx, move |event| {
         if let Some(model) = find()
-            && model.dragging(event.event.id)
-            && let Some(cursor) = model.cursor()
+            && let Some(cursor) =
+                model.native_drag_cursor(event.event.id, (event.event.x, event.event.y))?
+        {
+            event.set_cursor_icon(cursor);
+        }
+        Ok(())
+    });
+    let find = group.clone();
+    root.on_drag(ctx, move |event| {
+        if let Some(model) = find()
+            && let Some(cursor) =
+                model.native_drag_cursor(event.event.id, (event.event.x, event.event.y))?
         {
             event.set_cursor_icon(cursor);
         }
