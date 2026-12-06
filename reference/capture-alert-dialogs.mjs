@@ -3,6 +3,66 @@ import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,out=path.join(root,"../artifacts"),server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<4;i++){await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(r=>requestAnimationFrame(r));}});
 async function metrics(page){return page.evaluate(()=>[...document.querySelectorAll('[data-testid]')].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return{id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.getAttribute("role"),ariaModal:n.getAttribute("aria-modal"),fontSize:s.fontSize,lineHeight:s.lineHeight,weight:s.fontWeight,display:s.display,columns:s.gridTemplateColumns,rows:s.gridTemplateRows,row:s.gridRow,column:s.gridColumn,gap:s.gap,padding:s.padding,margin:s.margin,textAlign:s.textAlign,alignItems:s.alignItems,justifyItems:s.justifyItems,animation:s.animationName,duration:s.animationDuration}}));}
+async function checkDescription(page) {
+  const text = "The alert description has enough text to wrap and needs to avoid a short ending.";
+  const expected = {
+    balance: ["The alert description", "has enough text to", "wrap and needs to", "avoid a short ending."],
+    pretty: ["The alert description", "has enough text to wrap", "and needs to avoid a", "short ending."],
+  };
+  let checks = 0;
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    await page.setViewportSize({width: 960, height: 720});
+    await page.goto(`http://127.0.0.1:4185/?scene=alert-dialogs&style=${style}&mode=${mode}`);
+    await page.getByTestId("trigger").click();
+    const description = page.getByTestId("description");
+    await description.waitFor();
+    await settle(page);
+    const identity = await description.elementHandle();
+    for (const [width, column] of [[960, style === "nova" ? 352 : 464], [480, style === "nova" ? 288 : 272]]) {
+      await page.setViewportSize({width, height: 720});
+      await settle(page);
+      const [long, short] = await description.evaluate(node => {
+        const source = node.textContent;
+        const long = node.getBoundingClientRect().width;
+        node.textContent = "Short confirmation.";
+        const short = node.getBoundingClientRect().width;
+        node.textContent = source;
+        return [long, short];
+      });
+      assert.equal(long, column, `${style}/${mode} column at ${width}`);
+      assert.ok(short > 0 && short < column, `${style}/${mode} short description at ${width}`);
+      checks += 2;
+    }
+    await description.evaluate((node, text) => {
+      node.style.width = "168px";
+      node.textContent = text;
+    }, text);
+    for (const [width, recipe] of [[768, "pretty"], [767, "balance"], [768, "pretty"]]) {
+      await page.setViewportSize({width, height: 720});
+      await settle(page);
+      const actual = await description.evaluate((node, previous) => {
+        const source = node.firstChild;
+        const range = document.createRange(), lines = new Map();
+        for (let i = 0; i < source.length; i += 1) {
+          range.setStart(source, i);
+          range.setEnd(source, i + 1);
+          const y = range.getBoundingClientRect().top;
+          lines.set(y, (lines.get(y) ?? "") + source.data[i]);
+        }
+        return {
+          sameNode: node === previous,
+          width: node.getBoundingClientRect().width,
+          recipe: getComputedStyle(node).textWrapStyle,
+          rows: [...lines.values()].map(line => line.trim()),
+        };
+      }, identity);
+      assert.deepEqual(actual, {sameNode: true, width: 168, recipe, rows: expected[recipe]});
+      checks += 1;
+    }
+    await identity.dispose();
+  }
+  console.log(`Alert Dialog descriptions: ${checks} installed Chromium width and wrap checks`);
+}
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:960,height:720},deviceScaleFactor:1}),errors=[],scenes=[];page.on("pageerror",e=>errors.push(e.message));await fs.mkdir(out,{recursive:true});
@@ -22,6 +82,7 @@ try {
   const state=await page.evaluate(()=>window.alertState);assert.deepEqual(state.events.map(e=>e.reason),["trigger-press","escape-key","trigger-press","close-press"]);
   scenes.push({style,mode,size,media,nodes,narrow,state});
  }
+ await checkDescription(page);
  for(const kind of ["controlled","veto","false-policy"]) {
   await page.goto(`http://127.0.0.1:4185/?scene=alert-dialogs&kind=${kind}`);await settle(page);await page.getByTestId("trigger").click();await settle(page);
   if(kind==="controlled")assert.equal(await page.getByTestId("content").count(),0);

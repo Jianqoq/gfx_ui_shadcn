@@ -11,5 +11,14 @@ pub use link::{TextLink, TextLinkEvents, TextLinkHandler, TextLinkProps};
 pub use paragraph::Paragraph;
 pub use text_node::TextNode;
 
+pub(crate) fn description_wrap(viewport_width: f32) -> gfx_ui::text::TextWrapStyle {
+    use gfx_ui::text::TextWrapStyle;
+    if viewport_width < 768.0 {
+        TextWrapStyle::Balance
+    } else {
+        TextWrapStyle::Pretty
+    }
+}
+
 #[cfg(test)]
 mod tests;

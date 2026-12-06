@@ -5,7 +5,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider},
-    prose::ProseScope,
+    prose::{ProseScope, description_wrap},
     scoped,
 };
 use gfx_ui::{
@@ -158,14 +158,6 @@ pub struct AlertDescription {
     _attributes: Option<Provider>,
     #[default(StateCell::new(TextWrapStyle::Balance))]
     wrap_style: StateCell<TextWrapStyle>,
-}
-
-fn description_wrap(viewport_width: f32) -> TextWrapStyle {
-    if viewport_width < 768.0 {
-        TextWrapStyle::Balance
-    } else {
-        TextWrapStyle::Pretty
-    }
 }
 
 impl AlertDescription {

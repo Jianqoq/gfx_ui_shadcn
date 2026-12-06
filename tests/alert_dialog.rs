@@ -3,8 +3,12 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
         elements::Text,
+        layout::StyleExt,
+        motion::MotionPolicy,
+        prelude::px,
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
+        text::{TextStyle, TextWrapStyle},
         var::{State, StateCell},
     },
     style::Style,
@@ -253,4 +257,163 @@ fn small_footer_equal_tracks_do_not_grow_to_a_long_actions_min_content_width() {
         // Tailwind grid-cols-2 is repeat(2,minmax(0,1fr)), not minmax(auto,1fr).
         assert_eq!(second.location.x - first.location.x, 148.0);
     });
+}
+
+fn description_rows(description: &AlertDialogDescription) -> Vec<String> {
+    description
+        .root
+        .with_prepared_layout(|layout| {
+            layout
+                .runs()
+                .map(|row| {
+                    let first = row
+                        .glyphs
+                        .iter()
+                        .map(|glyph| glyph.start)
+                        .min()
+                        .unwrap_or(0);
+                    let last = row
+                        .glyphs
+                        .iter()
+                        .map(|glyph| glyph.end)
+                        .max()
+                        .unwrap_or(first);
+                    row.text[first..last].trim().to_owned()
+                })
+                .collect()
+        })
+        .unwrap()
+}
+
+#[test]
+fn alert_dialog_description_uses_the_owning_viewport_for_wrapping_without_replacing_the_text() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut description = AlertDialogDescription::build(ctx).unwrap();
+        let source =
+            "The alert description has enough text to wrap and needs to avoid a short ending.";
+        description
+            .configure(ctx, &theme, source, AlertDialogPartProps::default())
+            .unwrap();
+        description.root.width(px(168.0));
+        let id = description.id();
+        let balanced = [
+            "The alert description",
+            "has enough text to",
+            "wrap and needs to",
+            "avoid a short ending.",
+        ];
+        let pretty = [
+            "The alert description",
+            "has enough text to wrap",
+            "and needs to avoid a",
+            "short ending.",
+        ];
+        for (viewport, expected) in [(768.0, pretty), (767.0, balanced), (768.0, pretty)] {
+            frames::idle(description.as_mut(), ctx, (viewport, 300.0)).unwrap();
+            assert_eq!(
+                description_rows(&description),
+                expected,
+                "{viewport}px viewport"
+            );
+            assert_eq!(description.id(), id);
+            assert_eq!(description.root.get_size().0, 168.0);
+        }
+
+        let embedded = StateCell::new(767.0);
+        description
+            .configure(
+                ctx,
+                &theme,
+                source,
+                AlertDialogPartProps {
+                    viewport_width: Some(&embedded),
+                },
+            )
+            .unwrap();
+        frames::idle(description.as_mut(), ctx, (960.0, 300.0)).unwrap();
+        assert_eq!(description_rows(&description), balanced);
+        embedded.set(768.0);
+        frames::idle(description.as_mut(), ctx, (480.0, 300.0)).unwrap();
+        assert_eq!(description_rows(&description), pretty);
+        ctx.provide_text_style(
+            id,
+            TextStyle {
+                wrap_style: Some(TextWrapStyle::Auto),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        frames::idle(description.as_mut(), ctx, (480.0, 300.0)).unwrap();
+        assert_eq!(
+            description_rows(&description).last().map(String::as_str),
+            Some("ending.")
+        );
+        ctx.provide_text_style(id, TextStyle::default()).unwrap();
+        frames::idle(description.as_mut(), ctx, (480.0, 300.0)).unwrap();
+        assert_eq!(description_rows(&description), pretty);
+    });
+}
+
+#[test]
+fn alert_dialog_description_fits_available_column_only_when_wrapped() {
+    for short in [false, true] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::default();
+            theme.motion.set(MotionPolicy::Instant);
+            let state = AlertDialogState::new(true);
+            let mut dialog: Box<AlertDialog> = AlertDialog::build(ctx).unwrap();
+            let phase = State::new(String::new());
+            let actions = StateCell::new(0);
+            let recipe = theme.clone();
+            let element_id = StateCell::new(None);
+            let mounted_element = element_id.clone();
+            dialog
+                .configure::<fixture::Plain, _>(
+                    ctx,
+                    &theme,
+                    &state,
+                    AlertDialogProps::default(),
+                    AlertDialogEvents::default(),
+                    move |body, ctx, context| {
+                        body.configure(ctx, context, &phase, &actions)?;
+                        mounted_element.set(Some(body.description.id()));
+                        if short {
+                            body.description.configure_in(
+                                ctx,
+                                &recipe,
+                                "Short confirmation.",
+                                context,
+                            )?;
+                        }
+                        Ok(())
+                    },
+                )
+                .unwrap();
+            let initial = frames::idle(dialog.as_mut(), ctx, (960.0, 720.0)).unwrap();
+            let id = initial
+                .unique_node_by_automation_id("description")
+                .unwrap()
+                .id;
+            let element_id = element_id.get().get().unwrap();
+            for (style, column) in [(Style::Nova, 352.0), (Style::Vega, 464.0)] {
+                theme.style.set(style);
+                let snapshot = frames::idle(dialog.as_mut(), ctx, (960.0, 720.0)).unwrap();
+                let description = snapshot
+                    .unique_node_by_automation_id("description")
+                    .unwrap();
+                assert_eq!(description.id, id);
+                let (width, height) = ctx.tree.size(element_id).unwrap();
+                if short {
+                    assert!(width > 0.0 && width < column);
+                    assert_eq!(height, 20.0);
+                } else {
+                    assert_eq!(width, column, "{style:?} grid column");
+                    assert_eq!(height, if style == Style::Nova { 60.0 } else { 40.0 });
+                }
+            }
+        });
+    }
 }

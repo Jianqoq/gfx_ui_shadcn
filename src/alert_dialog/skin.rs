@@ -1,6 +1,7 @@
 //! Installed Alert Dialog recipes. Actual ancestors and native Taffy choose the layout.
 use crate::{
     popup_parts::{Kind, Part},
+    prose::description_wrap,
     style::Style,
     theme::{FONT_FAMILY, Theme, alpha},
 };
@@ -13,7 +14,8 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
-    text::{TextAlign, TextStyle, TextWeight},
+    text::{TextAlign, TextStyle, TextWeight, TextWrap},
+    var::StateCell,
 };
 fn track(fraction: bool) -> GridTemplateComponent<String> {
     GridTemplateComponent::Single(taffy::TrackSizingFunction {
@@ -211,7 +213,14 @@ pub(super) fn container(
     }
     Ok(())
 }
-pub(super) fn text(root: &mut Box<Text>, part: &Part, theme: &Theme, text: &str) {
+pub(super) fn text(
+    ctx: &mut BuildContext,
+    root: &mut Box<Text>,
+    part: &Part,
+    theme: &Theme,
+    text: &str,
+    viewport: &StateCell<f32>,
+) -> gfx_ui::errors::Result<()> {
     let b = &part.bindings;
     let title = part.kind() == Kind::Title;
     root.text(text.to_owned())
@@ -225,6 +234,19 @@ pub(super) fn text(root: &mut Box<Text>, part: &Part, theme: &Theme, text: &str)
     if title {
         root.semantic_heading_level(std::num::NonZeroUsize::new(2).unwrap())
             .weight(TextWeight::MEDIUM);
+    } else {
+        // The paragraph uses the available grid column when text wraps, while a short
+        // description still fits its own text under the header's normal item alignment.
+        root.fit_wrapped_width(true);
+        let viewport = viewport.clone();
+        ctx.provide_default_text_style(
+            root.id(),
+            b.value([viewport.dependency()], move || TextStyle {
+                wrap: Some(TextWrap::Word),
+                wrap_style: Some(description_wrap(viewport.get_val())),
+                ..Default::default()
+            }),
+        )?;
     }
     let s = theme.style.clone();
     root.font_size(&b.cell([s.dependency()], move || {
@@ -275,4 +297,5 @@ pub(super) fn text(root: &mut Box<Text>, part: &Part, theme: &Theme, text: &str)
             )
         }));
     }
+    Ok(())
 }

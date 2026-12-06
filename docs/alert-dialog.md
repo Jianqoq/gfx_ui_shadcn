@@ -28,8 +28,9 @@ Base Popup does not author aria-modal; real focus/isolation/scroll policy is tes
 ## Authored geometry and motion
 
 Default/Sm size is live without remounting. Narrow/default and all small popups have max-width
-320px. At 640px and above, default uses 384px Nova / 512px Vega. Padding/gap are 16px / 24px;
-rounded-xl uses the source radius multiplier and the popup keeps Dialog's foreground/10 hard ring.
+320px. At 640px and above, default uses 384px Nova / 512px Vega. Nova uses 16px padding and gap.
+Vega uses 24px padding and gap. The rounded-xl radius follows the source multiplier and the
+popup keeps Dialog's foreground/10 hard ring.
 One existing gfx_ui timeline drives the source 100ms ease fade/scale. Fractional motion disables
 pixel fitting in its presentation scope; completion restores the normal crisp resting paint.
 Changing progress does not change Taffy dimensions or rebuild the authored body.
@@ -39,7 +40,17 @@ still matches the structural selector. Each Content is a physical-portal boundar
 nested ordinary Dialog, so outer Alert groups cannot style an inner popup. Default wide content
 with Media uses left/start placement and a two-row Media span. Other headers remain centered.
 Media is 40px Nova / 64px Vega, with the source muted surface, rounding and bottom margin.
-Title is 16px/24px Nova or 18px/28px Vega, weight 500; Description is 14px/20px muted text.
+Title is 16px/24px Nova or 18px/28px Vega, weight 500. Description is 14px/20px muted text.
+Its default wrapping follows the owning viewport, using balanced lines below 768px and pretty
+wrapping from 768px, independently of the header's 640px breakpoint. An application-authored wrap
+style still takes precedence, and resizing retains the same description element.
+
+A soft-wrapped description occupies the available column, and a short description keeps its
+intrinsic width. The old intrinsic measurement reported the longest shaped row, which let grid
+layout narrow the paragraph and prepare it again at a different width. Description opts in to the
+renderer layout policy that uses the available width when the prepared glyph rows contain a soft
+wrap. This reuses the current layout measurement and leaves explicit width and unbounded sizing
+with their existing behavior.
 
 Small Footer is always two equal grid columns; its zero minimum is repeat(2,minmax(0,1fr)). A
 failed-first regression caught the incorrect auto minimum letting a long action widen one column.
@@ -57,9 +68,11 @@ veto and false-policy native cases exercise the shared transaction and forced-po
 Tests wait on the actual open-completion callback before capturing or clicking a moving target.
 
 The recorded comparison covers **192 structure boxes** within 0.025 logical pixels, **96 surface
-samples**, **80 neutral text/icon ink checks** and all 32 native event sequences. This does not
-claim that the 64 title/description boxes match: their measured gaps are saved separately as
-alert-dialog-text-gaps.json. Existing Dialog's 72 measured boxes still pass within 0.019px.
+samples**, **80 neutral text/icon ink checks** and all 32 native event sequences. All **32 description
+boxes** have identical positions and sizes. The **32 title boxes** differ by at most 0.016px with
+the shared Inter optical sizing now active. The comparator checks all four text box coordinates.
+The Chromium breakpoint fixture adds **28 checks** for intrinsic versus wrapped widths,
+matching line breaks, and retained descriptions in both styles and contrast modes.
 
 Run cargo test --release --features dx12 -- --test-threads=1, the alert_dialogs native example,
 node reference/capture-alert-dialogs.mjs and python tools/compare_alert_dialogs.py docs/screenshots.
@@ -69,10 +82,6 @@ SHADCN_KIND=controlled/veto/false-policy selects the extra interaction cases.
 
 ## Remaining parity
 
-The source variable-font optical axis changes Title width by up to 3.518px. Native wrapped
-Description boxes currently shrink to the longest shaped line, while browser paragraph boxes
-occupy the available column; the largest measured width gap is 40.623px. Native Word wrapping
-also does not yet implement the source balance/pretty behavior. These remain explicit gaps.
 Automatic Media descendant SVG sizing/color defaults, richer inline/links/render/standard
 attributes, broader nested/focus/payload relationships and transition reversal matrices still
 need complete native parity. The fixture's explicitly authored SVG dimensions do not prove the

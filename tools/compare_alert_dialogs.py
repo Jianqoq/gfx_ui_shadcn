@@ -1,4 +1,4 @@
-"""Compare real AlertDialog structure and paint; report the outstanding text-box gaps explicitly."""
+"""Compare real AlertDialog structure, text boxes, paint and interactions."""
 import json
 import math
 import sys
@@ -7,9 +7,9 @@ from png_pixels import read_png
 
 root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "artifacts"
 scenes = json.loads((root / "browser-alert-dialogs.json").read_text(encoding="utf-8"))
-count = surfaces = ink_checks = 0
+count = surfaces = ink_checks = checked = 0
 maximum = 0.0
-text_gaps = []
+text_maximum = {"title": 0.0, "description": 0.0}
 for scene in scenes:
     if "style" not in scene:
         continue
@@ -25,13 +25,11 @@ for scene in scenes:
             maximum = max(maximum, delta)
             assert delta < 0.03, (name, part, native[part]["box"], expected[part]["box"])
             count += 1
-        for part in ("title", "description"):
+        for part in text_maximum:
             actual, target = native[part]["box"], expected[part]["box"]
-            for key in ("y", "height"):
-                assert abs(actual[key] - target[key]) < 0.03, (name, part, key, actual, target)
             delta = max(abs(actual[key] - value) for key, value in target.items())
-            if delta >= 0.03:
-                text_gaps.append({"case": name, "part": part, "native": actual, "browser": target, "max_delta": delta})
+            assert delta < 0.03, (name, part, actual, target)
+            text_maximum[part] = max(text_maximum[part], delta)
         size_px, reference = read_png(root / f"browser-{name}.png")
         native_size, paint = read_png(root / f"native-{name}.png")
         assert size_px == native_size == (480 if narrow else 960, 720)
@@ -53,6 +51,8 @@ for scene in scenes:
         state = json.loads((root / f"native-{name}-state.json").read_text(encoding="utf-8"))
         expected_events = "".join(f"{str(event['open']).lower()}:{event['reason']};" for event in scene["state"]["events"])
         assert state["open"] is False and state["events"] == expected_events, (name, state, expected_events)
+        checked += 1
+assert checked == 32, f"Expected all 32 AlertDialog scenes, found {checked}"
 print(f"{count} AlertDialog structure boxes match (max {maximum:.6f}px); {surfaces} surfaces and {ink_checks} neutral ink checks; 32 real interaction sequences passed")
-print(f"{len(text_gaps)} text boxes retain explicit optical-sizing / wrapped-intrinsic-width gaps; largest {max((row['max_delta'] for row in text_gaps), default=0.0):.6f}px. Full parity remains in_progress.")
-(root / "alert-dialog-text-gaps.json").write_text(json.dumps(text_gaps, indent=2) + "\n", encoding="utf-8")
+print(f"32 title boxes match (max {text_maximum['title']:.6f}px) and "
+      f"32 description boxes match (max {text_maximum['description']:.6f}px)")

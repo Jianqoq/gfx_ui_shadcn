@@ -70,6 +70,9 @@ macro_rules! text_part {
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                if let Some((width, _)) = ctx.viewport_size() {
+                    self.viewport.set_if_changed(width);
+                }
                 self.part.as_ref().unwrap().prepare(ctx)
             }
             pub fn configure(
@@ -82,9 +85,9 @@ macro_rules! text_part {
                 let part = self.part.as_ref().unwrap();
                 part.validate(ctx)?;
                 part.bindings.clear();
-                popup_parts::bind_part(part, props.viewport_width.unwrap_or(&self.viewport));
-                super::skin::text(&mut self.root, part, theme, text);
-                Ok(())
+                let viewport = props.viewport_width.unwrap_or(&self.viewport);
+                popup_parts::bind_part(part, viewport);
+                super::skin::text(ctx, &mut self.root, part, theme, text, viewport)
             }
             pub fn configure_in<P: Clone + 'static>(
                 &mut self,
