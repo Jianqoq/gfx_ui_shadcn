@@ -79,6 +79,23 @@ the 17 distinct source states against the native nodes using
 Another test covers live retention, local disability overrides, attribute precedence and
 retired sources. The Trace lifecycle test checks the retained slots during exit.
 
+Root owns the shared transition phase. Its open and phase flags reach Trigger and Content in
+one state update. An opening publishes `data-starting-style` immediately and clears it at the
+next owner frame. A close with a mounted exit publishes `data-ending-style` at that frame.
+The currently registered Content reports exit completion using its registration serial.
+An open-value change replaces pending frame work, including a callback already copied for
+delivery. An unstyled close completes before the next frame and produces no ending marker.
+
+Content inherits both phases from Root when its height transition is active. A plain opening or
+search reveal bypasses the Content entry marker. Closed searchable Content still exposes its
+own starting marker. The old native implementation derived both markers solely from the
+Content height binding, so Root and Trigger could never match a phase selector and Content
+entered the exit phase before the official frame boundary. The lifecycle now uses the existing
+owner frame callback for the discrete phase and the existing Motion binding for interpolation.
+The phase regression checks positive and suppressed markers for the three real parts against
+the installed browser, including initial open, reversal, a controlled proposal and a veto.
+[Chromium phase fixture](../tests/fixtures/collapsible-phases-browser.json)
+
 ## Evidence and remaining gates
 
 The shared case inputs exercise all three parts, initially open/closed, true unmount/reset,
@@ -95,8 +112,8 @@ regression compares the same authored boxes with the unmodified official browser
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
 Full parity still needs native equivalents of unrestricted render/custom-tag/standard attribute
-composition and automatic names from contents, the complete Root and Trigger transition-status
-lifecycle, width transitions and general author keyframes, additional nested/portal/RTL cases,
+composition and broader accessible naming cases, width transitions and general author keyframes,
+additional nested/portal/RTL cases,
 form integration and broader focus/raster review. Native find integration exposes an explicit
 reveal action. The full registry/App migration objective remains active.
 
@@ -142,9 +159,8 @@ Settled panels use auto height for subsequent layout changes.
 
 `CollapsibleContentContext::transition_dimensions` reports the measured width and height during
 the native height track. These correspond to the Base UI panel scroll dimensions, without borders.
-The panel exposes `data-starting-style` while the entry awaits a measured height and
-`data-ending-style` while it is exiting. A closed `hidden_until_found` panel keeps
-`data-starting-style` until reveal.
+Root and Content keep the ending marker through the Motion endpoint. A closed
+`hidden_until_found` panel keeps `data-starting-style` until reveal.
 
 Run `node reference/capture-collapsible-motion.mjs` to capture the official browser scene.
 The fixture records the size variables and physical midpoint of a linear transition on a padded

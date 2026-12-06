@@ -1489,7 +1489,12 @@
         "an_already_mounted_panel_can_configure_or_disable_its_height_transition",
         "an_overshooting_height_curve_keeps_the_panel_until_motion_finishes",
         "reference/capture-collapsible-motion.mjs",
-        "tests/fixtures/collapsible-motion-browser.json"
+        "tests/fixtures/collapsible-motion-browser.json",
+        "shared_phase_matches_chromium_on_entry_close_and_reversal",
+        "root_phases_respect_initial_open_unstyled_reveal_and_rejected_proposals",
+        "a_retired_panel_registration_cannot_finish_the_current_exit",
+        "reference/capture-collapsible-phases.mjs",
+        "tests/fixtures/collapsible-phases-browser.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

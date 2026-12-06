@@ -30,6 +30,7 @@ type Factory =
     Rc<dyn Fn(&DynSlotHandle, CollapsibleContentContext, u64) -> anyhow::Result<DynMutationTicket>>;
 struct Config {
     root: CollapsibleContext,
+    registration: u64,
     keep: StateCell<bool>,
     found: StateCell<bool>,
     body_type: TypeId,
@@ -41,6 +42,8 @@ struct Reading {
     disabled: bool,
     retained: bool,
     found: bool,
+    phase: Phase,
+    source_mounted: bool,
 }
 impl Reading {
     fn needs_body(self, exiting: bool) -> bool {
@@ -179,12 +182,26 @@ impl Panel {
         let exiting = self.exiting();
         let shown = state.active && (state.open || exiting);
         let present = state.needs_body(exiting);
-        let phase = if exiting {
-            Phase::Ending
-        } else if state.active
-            && ((state.found && !shown) || self.0.height.get().is_some_and(Height::starting))
-        {
+        let completed = if state.source_mounted && !state.open && !exiting {
+            self.0
+                .config
+                .borrow()
+                .as_ref()
+                .map(|c| (c.root.clone(), c.registration))
+        } else {
+            None
+        };
+        let phase = if state.active && state.found && !shown {
             Phase::Starting
+        } else if shown
+            && (!state.open
+                || self
+                    .0
+                    .height
+                    .get()
+                    .is_some_and(Height::uses_open_transition))
+        {
+            state.phase
         } else {
             Phase::Resting
         };
@@ -198,6 +215,9 @@ impl Panel {
                 && (shown || state.found)
                 && self.0.status.get() != CollapsibleContentStatus::Failed,
         );
+        if let Some((root, serial)) = completed {
+            root.panel_finished_closing(self.0.owner, serial);
+        }
         present
     }
     fn reading(&self) -> Reading {
@@ -205,15 +225,17 @@ impl Panel {
         let Some(config) = config.as_ref() else {
             return Reading::default();
         };
-        match config.root.snapshot() {
+        match config.root.view() {
             Ok(root) => {
                 let found = config.found.get_val();
                 Reading {
                     active: true,
-                    open: root.open,
-                    disabled: root.disabled,
+                    open: root.snapshot.open,
+                    disabled: root.snapshot.disabled,
                     retained: config.keep.get_val() || found,
                     found,
+                    phase: root.phase,
+                    source_mounted: root.mounted,
                 }
             }
             Err(_) => Reading::default(),

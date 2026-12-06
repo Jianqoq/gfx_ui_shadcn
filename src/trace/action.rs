@@ -261,7 +261,11 @@ impl TraceCollapsibleTrigger {
         family::outline(view.surface_mut(), b, theme, focus, StateCell::new(true));
         let snapshot = root.changes()?;
         let progress = b.cell([snapshot.dependency()], move || {
-            if snapshot.get_val().open { 1.0 } else { 0.0 }
+            if snapshot.get_val().snapshot.open {
+                1.0
+            } else {
+                0.0
+            }
         });
         let policy = theme.motion.clone();
         let policy = b.cell([policy.dependency()], move || {

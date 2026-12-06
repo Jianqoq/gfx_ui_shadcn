@@ -12,6 +12,8 @@ use gfx_ui::{
 use serde_json::{Value, json};
 use std::{rc::Rc, time::Duration};
 
+mod phases;
+
 #[component(hierarchy:root {trigger panel})]
 struct Disclosure {
     #[child]

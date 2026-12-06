@@ -161,8 +161,8 @@ impl Height {
         self.open.get() == Some(false) && self.animating.get()
     }
 
-    pub fn starting(&self) -> bool {
-        self.open.get() == Some(true) && !self.instant_open.get() && self.natural.get().is_none()
+    pub fn uses_open_transition(&self) -> bool {
+        self.open.get() == Some(true) && !self.instant_open.get()
     }
 
     pub fn dimensions(&self) -> Option<CollapsibleContentDimensions> {

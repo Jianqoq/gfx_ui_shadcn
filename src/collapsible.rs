@@ -9,6 +9,7 @@ mod model;
 mod state;
 #[cfg(test)]
 mod tests;
+mod transition;
 mod trigger;
 use gfx_ui::{
     build::BuildContext, elements::DynChildren, layout::StyleExt, lib::taffy::Display,

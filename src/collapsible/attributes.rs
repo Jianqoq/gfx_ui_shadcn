@@ -12,8 +12,9 @@ pub(super) enum Part {
     Panel,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
 pub(super) enum Phase {
+    #[default]
     Resting,
     Starting,
     Ending,

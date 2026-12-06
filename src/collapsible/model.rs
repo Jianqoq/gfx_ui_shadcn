@@ -3,6 +3,7 @@ use super::{
     CollapsibleChangeEvent, CollapsibleChangeReason, CollapsibleEvents, CollapsibleSnapshot,
     CollapsibleState,
     attributes::{Part, Phase, StateAttributes},
+    transition::Transition,
 };
 use crate::bindings::Bindings;
 use gfx_ui::{
@@ -20,6 +21,13 @@ struct Config {
     state: CollapsibleState,
     events: CollapsibleEvents,
 }
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) struct CollapsibleView {
+    pub(crate) snapshot: CollapsibleSnapshot,
+    pub(super) phase: Phase,
+    pub(super) mounted: bool,
+}
+
 pub(super) struct Inner {
     alive: Cell<bool>,
     scope: LayoutTreeScope,
@@ -30,7 +38,8 @@ pub(super) struct Inner {
     config: RefCell<Option<Config>>,
     bindings: Bindings,
     panels: RefCell<Vec<(ElementId, u64)>>,
-    snapshot: StateCell<CollapsibleSnapshot>,
+    view: StateCell<CollapsibleView>,
+    transition: Transition,
     attributes: StateAttributes,
     redraw: Rc<Cell<bool>>,
 }
@@ -48,6 +57,11 @@ pub(super) struct PanelLease {
     root: CollapsibleContext,
     id: ElementId,
     lease: u64,
+}
+impl PanelLease {
+    pub(super) fn serial(&self) -> u64 {
+        self.lease
+    }
 }
 impl Drop for PanelLease {
     fn drop(&mut self) {
@@ -73,7 +87,8 @@ impl Model {
             config: RefCell::new(None),
             bindings: Bindings::default(),
             panels: RefCell::default(),
-            snapshot: StateCell::default(),
+            view: StateCell::default(),
+            transition: Transition::default(),
             attributes: StateAttributes::new(ctx, root, Part::Root)?,
             redraw: root.get_base().get_redraw_signal(),
         }));
@@ -82,13 +97,28 @@ impl Model {
             drop(retirement);
             Ok(())
         })?;
-        model.configure(&CollapsibleState::default(), CollapsibleEvents::default());
+        let owner = model.context();
+        model
+            .0
+            .transition
+            .attach(ctx.frame_callback(root.id(), move || {
+                if let Ok(model) = owner.model() {
+                    model.0.transition.advance_frame();
+                    model.publish();
+                }
+                Ok(())
+            })?);
+        model.bind_config(&CollapsibleState::default(), CollapsibleEvents::default());
         Ok(model)
     }
     pub fn context(&self) -> CollapsibleContext {
         CollapsibleContext(Rc::downgrade(&self.0))
     }
     pub fn configure(&self, state: &CollapsibleState, events: CollapsibleEvents) {
+        self.0.transition.initialize(state.open.get_val());
+        self.bind_config(state, events);
+    }
+    fn bind_config(&self, state: &CollapsibleState, events: CollapsibleEvents) {
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
@@ -124,10 +154,15 @@ impl Model {
                     panel: None,
                 });
         snapshot.panel = self.0.panels.borrow().last().map(|p| p.0);
+        let (phase, mounted) = self.0.transition.observe(snapshot.open);
         self.0
             .attributes
-            .publish(snapshot.open, snapshot.disabled, Phase::Resting);
-        self.0.snapshot.set_if_changed(snapshot);
+            .publish(snapshot.open, snapshot.disabled, phase);
+        self.0.view.set_if_changed(CollapsibleView {
+            snapshot,
+            phase,
+            mounted,
+        });
         self.0.redraw.set(true);
     }
     fn retire(&self) {
@@ -137,6 +172,7 @@ impl Model {
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
+        self.0.transition.cancel_frame();
         self.0.bindings.clear();
         let old = self.0.config.take();
         self.0.panels.borrow_mut().clear();
@@ -215,10 +251,20 @@ impl CollapsibleContext {
         Ok(m)
     }
     pub fn snapshot(&self) -> anyhow::Result<CollapsibleSnapshot> {
-        Ok(self.model()?.0.snapshot.get_val())
+        Ok(self.view()?.snapshot)
     }
-    pub(crate) fn changes(&self) -> anyhow::Result<StateCell<CollapsibleSnapshot>> {
-        Ok(self.model()?.0.snapshot.clone())
+    pub(super) fn view(&self) -> anyhow::Result<CollapsibleView> {
+        Ok(self.model()?.0.view.get_val())
+    }
+    pub(crate) fn changes(&self) -> anyhow::Result<StateCell<CollapsibleView>> {
+        Ok(self.model()?.0.view.clone())
+    }
+    pub(super) fn panel_finished_closing(&self, id: ElementId, serial: u64) {
+        let Ok(model) = self.model() else { return };
+        let registered = model.0.panels.borrow().contains(&(id, serial));
+        if registered && model.0.transition.finish_closed_panel() {
+            model.publish();
+        }
     }
     /// Native search/programmatic proposal, equivalent to the primitive's reason:none path.
     pub fn request_open(&self, open: bool) -> anyhow::Result<bool> {
@@ -232,7 +278,7 @@ impl CollapsibleContext {
         valid: impl Fn() -> bool,
     ) -> anyhow::Result<bool> {
         let m = self.model()?;
-        let open = m.0.snapshot.get_val().open;
+        let open = m.0.view.get_val().snapshot.open;
         m.request(
             !open,
             CollapsibleChangeReason::TriggerPress,

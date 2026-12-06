@@ -37,8 +37,10 @@ impl Panel {
                 height.reset();
             }
         }
+        let registration = root_model.register_panel(self.0.owner);
         let old = self.0.config.replace(Some(Config {
             root: root.clone(),
+            registration: registration.serial(),
             keep: props
                 .keep_mounted_source
                 .cloned()
@@ -49,7 +51,6 @@ impl Panel {
                 .unwrap_or_else(|| StateCell::new(props.hidden_until_found)),
             body_type: TypeId::of::<C>(),
         }));
-        let registration = root_model.register_panel(self.0.owner);
         self.0.bindings.on_retire(move || drop(registration));
         let setup = Rc::new(factory);
         let next: Factory = Rc::new(move |slot, weak, serial| {

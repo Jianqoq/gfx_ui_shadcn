@@ -1,6 +1,6 @@
 use super::{
     CollapsibleContext,
-    attributes::{Part, Phase, StateAttributes},
+    attributes::{Part, StateAttributes},
 };
 use crate::{bindings::Bindings, native_alias::native_alias};
 use gfx_ui::{
@@ -74,7 +74,7 @@ impl TriggerView {
         // Base UI passes Root state to the data-attribute mapper, even when the Trigger
         // supplies its own disabled value to the native button behavior.
         self.bindings.watch(&reading, move |root| {
-            attributes.publish(root.open, root.disabled, Phase::Resting);
+            attributes.publish(root.snapshot.open, root.snapshot.disabled, root.phase);
         });
         let own = props
             .disabled_source
@@ -87,7 +87,7 @@ impl TriggerView {
         }
         let disabled = self.bindings.cell(deps, move || {
             own.as_ref()
-                .map_or(r.get_val().disabled, StateCell::get_val)
+                .map_or(r.get_val().snapshot.disabled, StateCell::get_val)
         });
         let output = self.disabled.clone();
         self.bindings.watch(disabled.as_state(), move |value| {
@@ -110,12 +110,12 @@ impl TriggerView {
         self.root.semantic_expanded(
             &self
                 .bindings
-                .cell([r.dependency()], move || r.get_val().open),
+                .cell([r.dependency()], move || r.get_val().snapshot.open),
         );
         let r = reading.clone();
         self.root
             .semantic_controls(&self.bindings.value([r.dependency()], move || {
-                let r = r.get_val();
+                let r = r.get_val().snapshot;
                 if r.open {
                     r.panel.into_iter().collect::<Vec<_>>()
                 } else {

@@ -1,0 +1,144 @@
+{
+  "initialOpen": {
+    "open": true,
+    "root": "resting",
+    "trigger": "resting",
+    "panel": "resting"
+  },
+  "plainOpen": [
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": null
+    },
+    {
+      "open": true,
+      "root": "starting",
+      "trigger": "starting",
+      "panel": "resting"
+    },
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    }
+  ],
+  "plainClose": [
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    },
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": null
+    }
+  ],
+  "veto": [
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": null
+    }
+  ],
+  "controlled": [
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": null
+    }
+  ],
+  "motionOpen": [
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": null
+    },
+    {
+      "open": true,
+      "root": "starting",
+      "trigger": "starting",
+      "panel": "starting"
+    },
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    }
+  ],
+  "motionClose": [
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    },
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    },
+    {
+      "open": false,
+      "root": "ending",
+      "trigger": "ending",
+      "panel": "ending"
+    }
+  ],
+  "reverse": [
+    {
+      "open": false,
+      "root": "ending",
+      "trigger": "ending",
+      "panel": "ending"
+    },
+    {
+      "open": true,
+      "root": "starting",
+      "trigger": "starting",
+      "panel": "starting"
+    },
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    }
+  ],
+  "motionClosed": {
+    "open": false,
+    "root": "resting",
+    "trigger": "resting",
+    "panel": null
+  },
+  "reveal": [
+    {
+      "open": false,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "starting"
+    },
+    {
+      "open": true,
+      "root": "starting",
+      "trigger": "starting",
+      "panel": "resting"
+    },
+    {
+      "open": true,
+      "root": "resting",
+      "trigger": "resting",
+      "panel": "resting"
+    }
+  ]
+}
