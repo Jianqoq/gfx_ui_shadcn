@@ -14,19 +14,27 @@ def load_report(origin, scene):
     return json.loads((ROOT / f"{origin}-{scene}.json").read_text(encoding="utf-8"))
 
 
-def text_left(image, frame, part):
+def leading_text_ink(image, frame, part):
     _, pixel = read_png(image)
     origin_x, origin_y = frame["origin"]
     x, y, width, height = frame[part]
     left, top = math.ceil(origin_x + x), math.ceil(origin_y + y)
     right, bottom = math.floor(origin_x + x + width), math.floor(origin_y + y + height)
     background = pixel(right - 2, top + 1)[:3]
+    first_column, first_run = None, []
     for column in range(left, right):
-        for row in range(top + 1, bottom - 1):
-            color = pixel(column, row)[:3]
-            if max(abs(a - b) for a, b in zip(color, background)) >= 72:
-                return column
-    raise AssertionError(("missing text", image, part))
+        rows = [
+            row for row in range(top + 1, bottom - 1)
+            if max(abs(a - b) for a, b in zip(pixel(column, row)[:3], background)) >= 72
+        ]
+        if rows:
+            if first_column is None:
+                first_column = column
+            first_run.extend(rows)
+        elif first_column is not None:
+            break
+    assert first_column is not None, ("missing text", image, part)
+    return first_column, max(first_run) - min(first_run) + 1
 
 
 boxes = 0
@@ -51,8 +59,14 @@ for style in ("nova", "vega"):
                 boxes += 1
         # Geometry alone cannot distinguish left-aligned glyphs in a wide RTL text box.
         for part in ("title", "description"):
-            expected = text_left(ROOT / f"browser-{scene}-rtl.png", browser["rtl"], part)
-            actual = text_left(ROOT / f"native-{scene}-rtl.png", native["rtl"], part)
-            assert abs(expected - actual) <= 1, (scene, part, expected, actual)
+            expected = leading_text_ink(ROOT / f"browser-{scene}-rtl.png", browser["rtl"], part)
+            actual = leading_text_ink(ROOT / f"native-{scene}-rtl.png", native["rtl"], part)
+            assert abs(expected[0] - actual[0]) <= 1, (scene, part, expected, actual)
+            if part == "description":
+                # The English sentence ends in a period. Its first painted run is a
+                # two-pixel mark in the installed RTL scene, not the initial letter Y.
+                assert 1 <= expected[1] <= 3 and abs(expected[1] - actual[1]) <= 1, (
+                    scene, "leading RTL punctuation", expected, actual
+                )
 
-print(f"{boxes} native/browser boxes (max {maximum:.6f}px) and RTL text alignment match")
+print(f"{boxes} paired boxes (max {maximum:.6f}px), RTL text alignment and punctuation match")

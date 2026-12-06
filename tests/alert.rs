@@ -121,6 +121,82 @@ fn alert_parts_use_the_official_grid_and_action_geometry_without_implicit_focus(
         }
     });
 }
+#[component(hierarchy:root {description})]
+struct WrapNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn alert_description_reflows_at_the_viewport_breakpoint_without_replacing_contents() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::new(Mode::Light, Style::Nova);
+        let mut notice = WrapNotice::build(ctx).unwrap();
+        theme.provide_text_style(ctx, notice.id()).unwrap();
+        notice
+            .root
+            .configure(&theme, &AlertState::default(), AlertProps::default())
+            .unwrap();
+        notice.root.width(px(190.0));
+        let scope = notice.root.context().clone();
+        notice
+            .description
+            .configure(
+                ctx,
+                &scope,
+                "The alert description has enough text to wrap and needs to avoid a short ending.",
+            )
+            .unwrap();
+        let owner = notice.description.id();
+        let balanced = [
+            "The alert description",
+            "has enough text to",
+            "wrap and needs to",
+            "avoid a short ending.",
+        ];
+        let pretty = [
+            "The alert description",
+            "has enough text to wrap",
+            "and needs to avoid a",
+            "short ending.",
+        ];
+        // Captured from the actual Nova Alert at 168px content width, with pinned Inter.
+        for (viewport, expected) in [(767.0, balanced), (768.0, pretty), (767.0, balanced)] {
+            settled_semantic_snapshot(notice.as_mut(), ctx, (viewport, 200.0)).unwrap();
+            let lines = notice
+                .description
+                .text
+                .with_prepared_layout(|layout| {
+                    layout
+                        .runs()
+                        .map(|row| {
+                            let start = row
+                                .glyphs
+                                .iter()
+                                .map(|glyph| glyph.start)
+                                .min()
+                                .unwrap_or(0);
+                            let end = row
+                                .glyphs
+                                .iter()
+                                .map(|glyph| glyph.end)
+                                .max()
+                                .unwrap_or(start);
+                            row.text[start..end].trim().to_owned()
+                        })
+                        .collect::<Vec<_>>()
+                })
+                .unwrap();
+            assert_eq!(lines, expected, "viewport width {viewport}");
+            assert_eq!(notice.description.text.get_size().0, 168.0);
+            assert_eq!(notice.description.id(), owner);
+        }
+    });
+}
+
 #[component(hierarchy:root {authored title description})]
 struct AuthoredIconNotice {
     #[child]

@@ -778,7 +778,7 @@ currentColor and 2px painted translation as a caller-authored SVG. Explicit SVG 
 precedence and the paint offset leaves layout coordinates and row heights unchanged. Native Text
 without explicit typography can inherit the Alert's foreground and 14px/20px defaults.
 
-Sixteen release tests cover external composition, actual grid geometry, responsive word
+Seventeen release tests cover external composition, actual grid geometry, responsive word
 wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
 removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
 implicit Tab focus. Nova and Vega native windows and Chromium assert the default SVG box, authored
@@ -808,13 +808,26 @@ activation on the installed official component.
 The `alert_layout` example and installed browser scene exercise a live RTL switch, action clicks,
 hidden and overridden markers, and a queued custom action marker in Nova and Vega light and dark.
 The 104 measured boxes match within 0.014px and the rendered RTL text starts at the same physical
-left edge within 1px. Use the same capture environment as the prose example and compare with
+left edge within 1px. The active direction provider supplies the paragraph base direction, so the
+English description's sentence-ending period also appears at the leading edge in all four RTL
+pairs. Use the same capture environment as the prose example and compare with
 `tools/compare_alert_layout.py`.
 
-Alert remains in_progress. Source-balanced and pretty wrapping, broader slot selector coverage,
-RTL text ordering and raster fidelity still require implementation or review. The RTL captures
-show that Chromium moves the sentence-ending period to the leading edge while native Text
-retains its automatic paragraph direction.
+AlertDescription changes its inherited wrapping policy at the installed viewport breakpoint.
+Widths below 768 logical px use Balance. Widths from 768 up use Pretty, which avoids a short
+unbreakable final fragment when legal breaks are available. The responsive policy follows the
+window width, even when the description's own width, position and identity stay fixed. Its
+descendants share the layout used for drawing, hit testing and selection. An explicit authored
+text wrap style remains authoritative.
+
+`node reference/capture-alert-wrap.mjs` checks the installed CSS and exact visual line splits
+during 767 → 768 → 767 px resizing. The `alert_wrap` DX12 example exercises the same sequence
+with `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`. Run
+`python tools/compare_alert_wrap.py` to compare 48 text line bounds across 12 states. The
+captured edges differ by at most 1 px and both implementations restore the original frame.
+
+Alert remains in progress. Broader wrap cases, slot selectors and raster fidelity require
+further comparison.
 
 ![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
 ![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)

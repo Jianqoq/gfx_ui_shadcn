@@ -1011,7 +1011,7 @@ source = "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb727
 [[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=fb94597fe11b7434fa001b6d7d331d5dce38e019#fb94597fe11b7434fa001b6d7d331d5dce38e019"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=32bae3cb5a3f38082ba63ac28af4847bc4a3453b#32bae3cb5a3f38082ba63ac28af4847bc4a3453b"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -1052,6 +1052,7 @@ dependencies = [
  "tileink",
  "tokio",
  "tokio-util",
+ "unicode-linebreak",
  "unicode-script",
  "unicode-segmentation",
  "usvg",
@@ -1704,7 +1705,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=fb94597fe11b7434fa001b6d7d331d5dce38e019#fb94597fe11b7434fa001b6d7d331d5dce38e019"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=32bae3cb5a3f38082ba63ac28af4847bc4a3453b#32bae3cb5a3f38082ba63ac28af4847bc4a3453b"
 dependencies = [
  "proc-macro2",
  "quote",

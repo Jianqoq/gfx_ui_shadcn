@@ -12,7 +12,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::{TextStyle, TextWeight, TextWrap},
+    text::{TextStyle, TextWeight, TextWrap, TextWrapStyle},
     var::{State, StateCell},
 };
 
@@ -140,6 +140,16 @@ pub struct AlertDescription {
     prose: Option<AlertProse>,
     #[default(None)]
     structure: Option<Part<Alerts>>,
+    #[default(StateCell::new(TextWrapStyle::Balance))]
+    wrap_style: StateCell<TextWrapStyle>,
+}
+
+fn description_wrap(viewport_width: f32) -> TextWrapStyle {
+    if viewport_width < 768.0 {
+        TextWrapStyle::Balance
+    } else {
+        TextWrapStyle::Pretty
+    }
 }
 
 impl AlertDescription {
@@ -153,10 +163,21 @@ impl AlertDescription {
             Some(16.0),
         )?);
         self.structure = Some(Part::new(ctx, self.root.as_ref(), Kind::Description)?);
+        let wrap_style = self.wrap_style.clone();
+        self.root
+            .on_viewport_resize_before_layout(ctx, move |event| {
+                wrap_style.set_if_changed(description_wrap(event.event.width));
+                Ok(())
+            });
         Ok(())
     }
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // The installed text-balance/md:text-pretty recipe follows viewport width,
+        // including the initial frame in a wide window with a narrow Alert.
+        if let Some((width, _)) = ctx.viewport_size() {
+            self.wrap_style.set_if_changed(description_wrap(width));
+        }
         self.structure.as_ref().unwrap().prepare(ctx)
     }
 
@@ -177,6 +198,7 @@ impl AlertDescription {
         let direct = structure.facts();
         let direct_color = scope.description_color();
         let muted = scope.muted_foreground();
+        let wrap_style = self.wrap_style.clone();
         ctx.provide_default_text_style(
             self.id(),
             self.bindings.value(
@@ -184,11 +206,13 @@ impl AlertDescription {
                     direct.dependency(),
                     direct_color.dependency(),
                     muted.dependency(),
+                    wrap_style.dependency(),
                 ],
                 move || TextStyle {
                     font_size: Some(14.0),
                     line_height: Some(20.0.into()),
                     wrap: Some(TextWrap::Word),
+                    wrap_style: Some(wrap_style.get_val()),
                     color: Some(Brush::Solid(if direct.get_val().direct_description {
                         direct_color.get_val()
                     } else {
