@@ -310,8 +310,10 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
                 anyhow::ensure!(
                     patch
                         .rgba8()
-                        .chunks_exact(4)
-                        .all(|p| p == [23, 75, 171, 255]),
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .all(|p| *p == [23, 75, 171, 255]),
                     "{style}/{mode}/{phase} {id}: {:?}",
                     patch.rgba8()
                 );
@@ -332,7 +334,7 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
             [23, 75, 171]
         };
         anyhow::ensure!(
-            cap.rgba8().chunks_exact(4).any(|pixel| {
+            cap.rgba8().as_chunks::<4>().0.iter().any(|pixel| {
                 pixel
                     .iter()
                     .zip(expected_ink)

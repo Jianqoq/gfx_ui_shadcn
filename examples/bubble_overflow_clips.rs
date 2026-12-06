@@ -271,7 +271,13 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
             let shot = ui
                 .screenshot_logical((point.0 as u32, point.1 as u32, 1, 1))
                 .await?;
-            if shot.rgba8().chunks_exact(4).any(|pixel| pixel != expected) {
+            if shot
+                .rgba8()
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .any(|pixel| pixel.as_slice() != expected)
+            {
                 differences.push(format!(
                     "{name} {label} pixel {:?} vs {expected:?}",
                     &shot.rgba8()[..4]

@@ -401,7 +401,7 @@ fn main() -> anyhow::Result<()> {
                                 bounds.width.round() as u32 - 14,
                                 bounds.height.round() as u32 - 16,
                             )).await?;
-                            let brightness = image.rgba8().chunks_exact(4).map(|rgba| {
+                            let brightness = image.rgba8().as_chunks::<4>().0.iter().map(|rgba| {
                                 (u16::from(rgba[0]) + u16::from(rgba[1]) + u16::from(rgba[2])) / 3
                             });
                             text_ink.push(if mode == "light" {

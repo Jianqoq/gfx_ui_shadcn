@@ -158,7 +158,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         .find(|profile| profile["style"] == style && profile["mode"] == mode)
         .ok_or_else(|| anyhow::anyhow!("Missing Chromium profile {style}/{mode}"))?;
     let expected = expected["nodes"].as_array().unwrap();
-    for pair in expected.chunks_exact(2) {
+    for pair in expected.as_chunks::<2>().0 {
         let label = pair[0]["id"].as_str().unwrap();
         let control = pair[1]["id"].as_str().unwrap();
         let label = snapshot.unique_node_by_automation_id(label).unwrap();

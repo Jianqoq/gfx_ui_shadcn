@@ -136,9 +136,13 @@ async fn check(ui: UiAutomation) -> anyhow::Result<()> {
                 .screenshot_logical((point.0 as u32, point.1 as u32, 1, 1))
                 .await?;
             anyhow::ensure!(
-                shot.rgba8().chunks_exact(4).all(|value| value == pixel),
+                shot.rgba8()
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .all(|value| *value == pixel),
                 "{id} rendered {:?} instead of {pixel:?}",
-                &shot.rgba8()[..4],
+                shot.rgba8(),
             );
             ui.click(point, MouseButton::Left).await?;
         }

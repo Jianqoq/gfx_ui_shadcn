@@ -276,7 +276,12 @@ async fn paint(ui: &UiAutomation, point: (f32, f32), expected: &Value) -> anyhow
         .screenshot_logical((point.0 as u32, point.1 as u32, 1, 1))
         .await?;
     anyhow::ensure!(
-        patch.rgba8().chunks_exact(4).all(|pixel| pixel == rgba),
+        patch
+            .rgba8()
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .all(|pixel| *pixel == rgba),
         "at {point:?}: {:?} != {rgba:?}",
         &patch.rgba8()[..4]
     );

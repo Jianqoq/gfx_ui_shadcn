@@ -100,8 +100,8 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
 
         let custom = ui.screenshot_logical(crop("custom")?).await?;
         let mut sides = [0_u32; 2];
-        for (index, pixel) in custom.rgba8().chunks_exact(4).enumerate() {
-            if pixel == [21, 123, 83, 255] {
+        for (index, pixel) in custom.rgba8().as_chunks::<4>().0.iter().enumerate() {
+            if *pixel == [21, 123, 83, 255] {
                 sides[usize::from(
                     index % custom.width() as usize >= custom.width() as usize / 2,
                 )] += 1;
