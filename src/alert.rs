@@ -1,6 +1,7 @@
 //! The four independently composable parts of the pinned Base Alert.
 mod action;
 mod context;
+mod description_tint;
 mod structure;
 mod text;
 use crate::{
@@ -13,6 +14,7 @@ use crate::{
 };
 pub use action::AlertAction;
 pub use context::AlertContext;
+use description_tint::DescriptionTint;
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
@@ -26,7 +28,7 @@ use gfx_ui::{
     text::{TextAlign, TextStyle, TextWrap},
     var::StateCell,
 };
-use structure::{Alerts, IconGroup, Kind};
+use structure::{Alerts, IconGroup};
 pub use text::{AlertDescription, AlertTextProps, AlertTitle};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AlertVariant {
@@ -67,6 +69,8 @@ pub struct Alert {
     #[default(None)]
     structure: Option<Part<Alerts>>,
     #[default(None)]
+    description_tint: Option<DescriptionTint>,
+    #[default(None)]
     _icon_group: Option<scoped::Provider<IconGroup>>,
     #[default(None)]
     direction: Option<LayoutDirectionReading>,
@@ -78,13 +82,7 @@ impl Alert {
         self.icon.visible(false);
         self.bindings.attach(ctx, id)?;
 
-        let mut structure = Part::<Alerts>::new(
-            ctx,
-            self.root.as_ref(),
-            Kind::Root {
-                convenience_icon: self.icon.id(),
-            },
-        )?;
+        let mut structure = Part::<Alerts>::new(ctx, self.root.as_ref(), self.icon.id())?;
         structure.verify_layout_inputs(ctx)?;
         let scope = self.context.clone();
         structure.bindings.watch(&structure.facts(), move |facts| {
@@ -124,6 +122,19 @@ impl Alert {
                     ..TextStyle::default()
                 }),
         )?;
+        let direct_color = self.context.description_tint();
+        let tint = structure
+            .bindings
+            .value([direct_color.dependency()], move || TextStyle {
+                color: direct_color.get_val().map(Brush::Solid),
+                ..Default::default()
+            });
+        self.description_tint = Some(DescriptionTint::new(
+            ctx,
+            self.root.as_ref(),
+            tint.as_state(),
+        )?);
+
         ctx.provide_svg_descendant_style(
             id,
             SvgDescendantStyle {
@@ -144,7 +155,8 @@ impl Alert {
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.direction.as_ref().unwrap().prepare(ctx)?;
-        self.structure.as_ref().unwrap().prepare(ctx)
+        self.structure.as_ref().unwrap().prepare(ctx)?;
+        self.description_tint.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &AlertContext {
         &self.context
@@ -177,21 +189,15 @@ impl Alert {
                     } else {
                         t.card_foreground
                     },
-                    if destructive {
-                        alpha(t.destructive, 0.9)
-                    } else {
-                        t.muted_foreground
-                    },
+                    destructive.then(|| alpha(t.destructive, 0.9)),
                     t.muted_foreground,
                 )
             });
         let scope = self.context.clone();
-        self.bindings.watch(
-            palette.as_state(),
-            move |(foreground, description, muted)| {
-                scope.set_colors(foreground, description, muted)
-            },
-        );
+        self.bindings
+            .watch(palette.as_state(), move |(foreground, tint, muted)| {
+                scope.set_colors(foreground, tint, muted)
+            });
         let scope = self.context.clone();
         self.bindings
             .watch(&theme.style, move |style| scope.set_style(style));

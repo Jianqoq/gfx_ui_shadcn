@@ -1,11 +1,10 @@
 use super::{
     AlertContext,
-    structure::{Alerts, DESCRIPTION_SLOT, IconGroup, Kind},
+    structure::{DESCRIPTION_SLOT, IconGroup},
 };
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider},
-    part_index::Part,
     prose::ProseScope,
     scoped,
 };
@@ -156,8 +155,6 @@ pub struct AlertDescription {
     #[default(None)]
     prose: Option<AlertProse>,
     #[default(None)]
-    structure: Option<Part<Alerts>>,
-    #[default(None)]
     _attributes: Option<Provider>,
     #[default(StateCell::new(TextWrapStyle::Balance))]
     wrap_style: StateCell<TextWrapStyle>,
@@ -181,7 +178,6 @@ impl AlertDescription {
             &mut self.content,
             Some(16.0),
         )?);
-        self.structure = Some(Part::new(ctx, self.root.as_ref(), Kind::Description)?);
         let attributes = Provider::new(ctx, self.root.as_ref())?;
         attributes.bind(
             ctx,
@@ -203,7 +199,7 @@ impl AlertDescription {
         if let Some((width, _)) = ctx.viewport_size() {
             self.wrap_style.set_if_changed(description_wrap(width));
         }
-        self.structure.as_ref().unwrap().prepare(ctx)
+        Ok(())
     }
 
     pub fn configure<'a>(
@@ -214,38 +210,22 @@ impl AlertDescription {
     ) -> gfx_ui::errors::Result<()> {
         ctx.validate_owner(self.id())?;
         scope.validate(ctx)?;
-        let structure = self.structure.as_ref().unwrap();
-        structure.validate(ctx)?;
-        structure.bindings.clear();
-        structure.bind_scope_source(&StateCell::new(scope.owner()));
-
         self.bindings.clear();
-        let direct = structure.facts();
-        let direct_color = scope.description_color();
         let muted = scope.muted_foreground();
         let wrap_style = self.wrap_style.clone();
         ctx.provide_default_text_style(
             self.id(),
-            self.bindings.value(
-                [
-                    direct.dependency(),
-                    direct_color.dependency(),
-                    muted.dependency(),
-                    wrap_style.dependency(),
-                ],
-                move || TextStyle {
-                    font_size: Some(14.0),
-                    line_height: Some(20.0.into()),
-                    wrap: Some(TextWrap::Word),
-                    wrap_style: Some(wrap_style.get_val()),
-                    color: Some(Brush::Solid(if direct.get_val().direct_description {
-                        direct_color.get_val()
-                    } else {
-                        muted.get_val()
-                    })),
-                    ..Default::default()
-                },
-            ),
+            self.bindings
+                .value([muted.dependency(), wrap_style.dependency()], move || {
+                    TextStyle {
+                        font_size: Some(14.0),
+                        line_height: Some(20.0.into()),
+                        wrap: Some(TextWrap::Word),
+                        wrap_style: Some(wrap_style.get_val()),
+                        color: Some(Brush::Solid(muted.get_val())),
+                        ..Default::default()
+                    }
+                }),
         )?;
         configure_content(
             &mut self.root,

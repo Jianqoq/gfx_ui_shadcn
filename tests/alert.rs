@@ -424,14 +424,14 @@ fn alert_prose_inherits_metrics_and_direct_tint_after_attachment() {
         ctx.tree
             .add_child(notice.wrapper.id(), description)
             .unwrap();
-        notice.description.before_compute_layout(ctx, true).unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
         color.prepare(ctx).unwrap();
         assert_eq!(
             *color.source().get_ref(),
             Some(Brush::Solid(scope.muted_foreground().get_val()))
         );
         ctx.tree.add_child(owner, description).unwrap();
-        notice.description.before_compute_layout(ctx, true).unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
         color.prepare(ctx).unwrap();
         assert_eq!(
             *color.source().get_ref(),
@@ -1065,6 +1065,104 @@ fn destructive_alert_description_tint_requires_the_effective_direct_slot() {
             assert_eq!(*color.source().get_ref(), Some(Brush::Solid(expected)));
             assert_eq!(notice.description.id(), owner);
         }
+    });
+}
+
+#[component(hierarchy:alert {direct {text} nested})]
+struct AuthoredDescriptionSlot {
+    #[child]
+    alert: Alert,
+    #[child]
+    direct: DataAttributes<Rect>,
+    #[child]
+    text: Text,
+    #[child]
+    nested: LateSlotChange,
+}
+
+#[component(hierarchy:root,prepare:prepare)]
+struct LateSlotChange {
+    #[child]
+    root: Rect,
+    #[default(None)]
+    pending: Option<(State<Attributes>, Attributes)>,
+}
+
+impl LateSlotChange {
+    fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        if let Some((source, values)) = self.pending.take() {
+            source.set(values);
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn generic_description_slot_inherits_destructive_tint_without_replacing_authored_color() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let state = AlertState::default();
+        let mut notice = AuthoredDescriptionSlot::build(ctx).unwrap();
+        notice
+            .alert
+            .configure(&theme, &state, AlertProps::default())
+            .unwrap();
+        let owner = notice.direct.id();
+        let alert = notice.alert.id();
+        let scope = notice.alert.context().clone();
+        let attributes = State::new(Attributes::default().with("slot", "alert-description"));
+        notice.direct.configure(ctx, &attributes).unwrap();
+        notice
+            .text
+            .text("Check this connection.".to_owned())
+            .font_size(17.0);
+        let reading = ctx
+            .text_color_reader(notice.text.id(), TextColorScope::Ancestors)
+            .unwrap();
+
+        let color = |notice: &mut AuthoredDescriptionSlot, ctx: &mut BuildContext| {
+            settled_semantic_snapshot(notice, ctx, (360.0, 200.0)).unwrap();
+            reading.prepare(ctx).unwrap();
+            assert_eq!(notice.direct.id(), owner);
+            assert_eq!(notice.text.get_font_size(), 17.0);
+            reading.source().get_ref().clone()
+        };
+        assert_eq!(
+            color(notice.as_mut(), ctx),
+            Some(Brush::Solid(scope.foreground().get_val()))
+        );
+
+        state.variant.set(AlertVariant::Destructive);
+        let tint = scope.description_color().get_val();
+        let foreground = scope.foreground().get_val();
+        assert_ne!(tint, foreground);
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(tint)));
+
+        attributes.set(Attributes::default().without("slot"));
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(foreground)));
+        attributes.set(Attributes::default().with("slot", "alert-description"));
+        ctx.tree.add_child(notice.nested.id(), owner).unwrap();
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(foreground)));
+        ctx.tree.add_child(alert, owner).unwrap();
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(tint)));
+
+        // A descendant can publish new attributes after the Alert has prepared.
+        // The same committed frame must withdraw the old paint recipe.
+        notice.nested.pending = Some((attributes.clone(), Attributes::default().without("slot")));
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(foreground)));
+        attributes.set(Attributes::default().with("slot", "alert-description"));
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(tint)));
+
+        let authored = gfx_ui_shadcn::gfx_ui::Color::rgba(24, 86, 120, 1.0);
+        ctx.provide_text_style(
+            owner,
+            TextStyle {
+                color: Some(Brush::Solid(authored)),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(color(notice.as_mut(), ctx), Some(Brush::Solid(authored)));
     });
 }
 

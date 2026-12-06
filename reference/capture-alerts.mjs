@@ -185,6 +185,27 @@ async function captureAlertProse(page, artifacts) {
     });
     const tint = idle["rich-direct"].color, muted = idle["rich-nested"].color;
     assert.deepEqual(slotColors, [tint, muted, muted, tint]);
+    const genericColors = await page.getByTestId("rich-alert").evaluate(alert => {
+      const slot = document.createElement("div");
+      slot.dataset.slot = "alert-description";
+      slot.textContent = "Check this connection.";
+      const color = node => getComputedStyle(node).color;
+      alert.append(slot);
+      const colors = [color(slot)];
+      slot.removeAttribute("data-slot");
+      colors.push(color(slot));
+      slot.dataset.slot = "alert-description";
+      alert.querySelector('[data-testid="rich-nested"]').parentElement.append(slot);
+      colors.push(color(slot));
+      alert.append(slot);
+      slot.style.color = "rgb(24, 86, 120)";
+      colors.push(color(slot));
+      slot.remove();
+      return {colors, foreground: color(alert)};
+    });
+    assert.deepEqual(genericColors.colors, [
+      tint, genericColors.foreground, genericColors.foreground, "rgb(24, 86, 120)",
+    ]);
     for (const id of ["title-link","description-link"]) {
       assert.equal(idle[id].underline,"underline");
       assert.equal(idle[id].offset,"3px");

@@ -16,6 +16,7 @@ struct Scope {
     owner: RefCell<Option<(ElementId, LayoutTreeScope)>>,
     foreground: StateCell<Color>,
     description: StateCell<Color>,
+    description_tint: StateCell<Option<Color>>,
     muted: StateCell<Color>,
     style: StateCell<Style>,
     icon: StateCell<bool>,
@@ -31,6 +32,9 @@ impl AlertContext {
     }
     pub fn description_color(&self) -> StateCell<Color> {
         self.0.description.clone()
+    }
+    pub(super) fn description_tint(&self) -> StateCell<Option<Color>> {
+        self.0.description_tint.clone()
     }
     pub fn muted_foreground(&self) -> StateCell<Color> {
         self.0.muted.clone()
@@ -58,12 +62,13 @@ impl AlertContext {
         }
         Ok(())
     }
-    pub(super) fn set_colors(&self, foreground: Color, description: Color, muted: Color) {
+    pub(super) fn set_colors(&self, foreground: Color, tint: Option<Color>, muted: Color) {
         // Publish one palette before observers run; a reentrant replacement must not see or
         // overwrite a partially updated combination of title/description colors.
         batch(|| {
             self.0.foreground.set_if_changed(foreground);
-            self.0.description.set_if_changed(description);
+            self.0.description.set_if_changed(tint.unwrap_or(muted));
+            self.0.description_tint.set_if_changed(tint);
             self.0.muted.set_if_changed(muted);
         });
     }

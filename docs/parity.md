@@ -782,7 +782,7 @@ An AlertTitle uses grid column two whenever any physical Alert ancestor contains
 SVG. A nearer iconless Alert still owns the nested title's grid and its presence does not
 mask the outer icon group. Adding or removing the outer icon preserves the title owner.
 
-Nineteen integration tests and a Portal regression cover external composition, actual grid
+Twenty integration tests and a Portal regression cover external composition, actual grid
 geometry, responsive word
 wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
 removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
@@ -792,12 +792,14 @@ and after Undo. Chromium records the pinned source bounds, tracks, padding, text
 
 Part typography used to target only the convenience Text leaf. The actual title now supplies
 inheritable 500 weight, and the description supplies its 14px/20px typography and muted foreground.
-A description configured before attachment picks up the destructive 90%-alpha foreground when it
-becomes a direct source child with the effective `alert-description` slot. Moving it under
-an authored container, renaming the slot or explicitly removing the marker restores the
-muted color. Restoring the slot restores the tint without replacing the description.
-Title text inherits its real ancestor's color and type metrics. Explicit native Text declarations
-remain authoritative for their fields.
+The destructive tint follows any actual direct source child with the effective
+`alert-description` slot, including an ordinary authored element. Typed descriptions retain
+their own muted default. An ordinary element returns to its inherited foreground when it loses
+the match. Renaming, removing or restoring the marker and reparenting the same element update
+the tint without replacing any widgets. The Alert supplies a color-only recipe through the
+renderer cascade. Explicit authored color and existing font metrics keep their priority.
+Slot and source topology revisions cache the matching children. Attribute changes after
+preparation reconcile in the same committed frame.
 
 Authored Paragraph, TextLink and InlineText use the nearest Alert prose rule. Non-last paragraph
 siblings in a description receive 16px bottom spacing. Literal text and assembly-only hosts
@@ -811,8 +813,8 @@ The browser and DX12 scenes cover both styles and modes. The 32 measured boxes m
 `SHADCN_MODE=light|dark`, then use `tools/compare_alert_prose.py` with the Chromium captures.
 The reference `capture-alerts.mjs` checks direct and nested description colors and link
 activation on the installed official component. It also checks the live nested title column,
-description attribute override and removal, and action padding before and after a marker
-moves out of the physical Alert subtree.
+description attribute overrides on typed and generic elements, and action padding before
+and after a marker moves out of the physical Alert subtree.
 
 The `alert_layout` example and installed browser scene exercise a live RTL switch, action clicks,
 hidden and overridden markers, and a queued custom action marker in Nova and Vega light and dark.
@@ -842,8 +844,7 @@ Border and fill samples match exactly. Rounded-corner RGB values differ by at mo
 channel. All 16 matched SVGs have identical solid ink colors and at least 95.7% overlap of
 the high-contrast painted pixels.
 
-Alert remains in progress. Remaining comparisons include broader description wrap cases
-and generic authored elements carrying the description slot.
+Alert remains in progress pending broader description wrap comparisons.
 
 ![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
 ![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)
