@@ -965,6 +965,109 @@ fn rejected_action_construction_retires_membership_before_returning_the_frame_er
     });
 }
 
+#[component(hierarchy:outer {inner {title} description})]
+struct AlertSelectors {
+    #[child]
+    outer: Alert,
+    #[child]
+    inner: Alert,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: DataAttributes<AlertDescription>,
+}
+
+#[test]
+fn nested_alert_title_matches_any_physical_alert_group_with_an_icon() {
+    use gfx_ui_shadcn::gfx_ui::lib::taffy::GridPlacement;
+
+    with_build_context(|ctx| {
+        let mut notice = AlertSelectors::build(ctx).unwrap();
+        let theme = Theme::default();
+        let state = AlertState::default();
+        let scope = notice.inner.context().clone();
+        notice
+            .inner
+            .configure(&theme, &state, AlertProps::default())
+            .unwrap();
+        notice.title.configure(ctx, &scope, "Inner title").unwrap();
+        let owner = notice.title.id();
+
+        // The installed group selector matches :has(>svg) on any Alert ancestor.
+        // A nearer iconless Alert is still the layout parent and does not hide the outer match.
+        for (icon, expected) in [
+            (None, GridPlacement::Auto),
+            (Some(ICON), GridPlacement::Line(2.into())),
+            (None, GridPlacement::Auto),
+        ] {
+            notice
+                .outer
+                .configure(
+                    &theme,
+                    &state,
+                    AlertProps {
+                        icon,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            settled_semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
+            assert_eq!(
+                ctx.tree.taffy_style(owner).unwrap().grid_column.start,
+                expected
+            );
+            assert_eq!(notice.title.id(), owner);
+        }
+    });
+}
+
+#[test]
+fn destructive_alert_description_tint_requires_the_effective_direct_slot() {
+    with_build_context(|ctx| {
+        let mut notice = AlertSelectors::build(ctx).unwrap();
+        let theme = Theme::default();
+        let state = AlertState {
+            variant: StateCell::new(AlertVariant::Destructive),
+        };
+        let scope = notice.outer.context().clone();
+        notice
+            .outer
+            .configure(&theme, &state, AlertProps::default())
+            .unwrap();
+        notice
+            .description
+            .root
+            .configure(ctx, &scope, "Check the source first.")
+            .unwrap();
+        let attributes = State::new(Attributes::default());
+        notice.description.configure(ctx, &attributes).unwrap();
+
+        let owner = notice.description.id();
+        let tint = scope.description_color().get_val();
+        let muted = scope.muted_foreground().get_val();
+        assert_ne!(tint, muted);
+        let color = ctx
+            .text_color_reader(notice.description.root.text.id(), TextColorScope::Ancestors)
+            .unwrap();
+        for (declaration, expected) in [
+            (Attributes::default(), tint),
+            (Attributes::default().with("slot", "note"), muted),
+            (Attributes::default().without("slot"), muted),
+            (
+                Attributes::default().with("slot", "alert-description"),
+                tint,
+            ),
+            (Attributes::default(), tint),
+        ] {
+            attributes.set(declaration);
+            settled_semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
+            color.prepare(ctx).unwrap();
+            assert_eq!(*color.source().get_ref(), Some(Brush::Solid(expected)));
+            assert_eq!(notice.description.id(), owner);
+        }
+    });
+}
+
 #[test]
 fn variant_observers_see_one_coherent_title_and_description_palette() {
     with_build_context(|ctx| {

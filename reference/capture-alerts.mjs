@@ -114,6 +114,36 @@ async function captureAlertLayout(page, artifacts) {
     assert.deepEqual(await read("custom"),hidden);
     await page.getByTestId("layout-custom").click();
     assert.deepEqual(await read("removed"),unmarked);
+
+    const selectors = await page.getByTestId("layout-alert").evaluate(alert => {
+      const icon = alert.querySelector(":scope > svg");
+      const inner = alert.cloneNode(false);
+      inner.removeAttribute("data-testid");
+      const title = alert.querySelector('[data-testid="layout-title"]').cloneNode(true);
+      inner.append(title);
+      alert.append(inner);
+      const column = () => getComputedStyle(title).gridColumnStart;
+      const iconColumns = [column()];
+      icon.remove();
+      iconColumns.push(column());
+      alert.prepend(icon);
+      iconColumns.push(column());
+      inner.remove();
+
+      const marker = document.createElement("span");
+      marker.dataset.slot = "alert-action";
+      marker.hidden = true;
+      const padding = () => parseFloat(getComputedStyle(alert).paddingRight);
+      const actionPadding = [padding()];
+      alert.append(marker);
+      actionPadding.push(padding());
+      document.body.append(marker);
+      actionPadding.push(padding());
+      marker.remove();
+      return {iconColumns, actionPadding};
+    });
+    assert.deepEqual(selectors.iconColumns, ["2", "auto", "2"]);
+    assert.deepEqual(selectors.actionPadding, [unmarked.rightPadding, 72, unmarked.rightPadding]);
     await fs.writeFile(path.join(artifacts,`${name}.json`),JSON.stringify(phases,null,2)+"\n");
   }
 }
@@ -142,6 +172,19 @@ async function captureAlertProse(page, artifacts) {
     assert.equal(idle["rich-first"].margin,"16px");
     assert.equal(idle["rich-last"].margin,"0px");
     assert.notEqual(idle["rich-direct"].color,idle["rich-nested"].color);
+    const slotColors = await page.getByTestId("rich-direct").evaluate(node => {
+      const color = () => getComputedStyle(node).color;
+      const colors = [color()];
+      node.dataset.slot = "note";
+      colors.push(color());
+      node.removeAttribute("data-slot");
+      colors.push(color());
+      node.dataset.slot = "alert-description";
+      colors.push(color());
+      return colors;
+    });
+    const tint = idle["rich-direct"].color, muted = idle["rich-nested"].color;
+    assert.deepEqual(slotColors, [tint, muted, muted, tint]);
     for (const id of ["title-link","description-link"]) {
       assert.equal(idle[id].underline,"underline");
       assert.equal(idle[id].offset,"3px");

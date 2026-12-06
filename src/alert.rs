@@ -7,6 +7,7 @@ use crate::{
     bindings::Bindings,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     part_index::Part,
+    scoped,
     style::Style,
     theme::{Theme, alpha},
 };
@@ -25,7 +26,7 @@ use gfx_ui::{
     text::{TextAlign, TextStyle, TextWrap},
     var::StateCell,
 };
-use structure::{Alerts, Kind};
+use structure::{Alerts, IconGroup, Kind};
 pub use text::{AlertDescription, AlertTextProps, AlertTitle};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AlertVariant {
@@ -66,6 +67,8 @@ pub struct Alert {
     #[default(None)]
     structure: Option<Part<Alerts>>,
     #[default(None)]
+    _icon_group: Option<scoped::Provider<IconGroup>>,
+    #[default(None)]
     direction: Option<LayoutDirectionReading>,
 }
 impl Alert {
@@ -87,6 +90,17 @@ impl Alert {
         structure.bindings.watch(&structure.facts(), move |facts| {
             scope.set_structure(facts.authored_icon, facts.action);
         });
+
+        // The source group selector sees every physical ancestor, including an outer
+        // Alert when an inner Alert has no icon of its own.
+        let icon_group = scoped::Provider::new(ctx, self.root.as_ref())?;
+        let matching_icon = icon_group.value();
+        structure
+            .bindings
+            .watch(&self.context.has_icon_source(), move |icon| {
+                matching_icon.set_if_changed(IconGroup(icon));
+            });
+        self._icon_group = Some(icon_group);
 
         let direction = use_layout_direction(ctx, self.root.as_ref())?;
         let flow = direction.source();

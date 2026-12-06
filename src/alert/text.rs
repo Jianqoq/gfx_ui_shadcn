@@ -1,8 +1,14 @@
 use super::{
     AlertContext,
-    structure::{Alerts, Kind},
+    structure::{Alerts, DESCRIPTION_SLOT, IconGroup, Kind},
 };
-use crate::{bindings::Bindings, data::Provider, part_index::Part, prose::ProseScope};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Provider},
+    part_index::Part,
+    prose::ProseScope,
+    scoped,
+};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -61,7 +67,7 @@ impl AlertProse {
     }
 }
 
-#[component(hierarchy:root {text content},initialize:initialize)]
+#[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
 pub struct AlertTitle {
     #[child]
     pub root: Rect,
@@ -73,6 +79,8 @@ pub struct AlertTitle {
     bindings: Bindings,
     #[default(None)]
     prose: Option<AlertProse>,
+    #[default(None)]
+    icon_group: Option<scoped::Reading<IconGroup>>,
 }
 
 impl AlertTitle {
@@ -93,7 +101,16 @@ impl AlertTitle {
                 ..Default::default()
             },
         )?;
+        self.icon_group = Some(scoped::Reading::new_source_matching(
+            ctx,
+            self.root.as_ref(),
+            |icon: IconGroup| icon.0,
+        )?);
         Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.icon_group.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn configure<'a>(
@@ -105,10 +122,10 @@ impl AlertTitle {
         ctx.validate_owner(self.id())?;
         scope.validate(ctx)?;
         self.bindings.clear();
-        let icon = scope.has_icon_source();
+        let icon = self.icon_group.as_ref().unwrap().value();
         self.root
             .grid_column(self.bindings.value([icon.dependency()], move || Line {
-                start: if icon.get_val() {
+                start: if icon.get_val().0 {
                     GridPlacement::Line(2.into())
                 } else {
                     GridPlacement::Auto
@@ -140,6 +157,8 @@ pub struct AlertDescription {
     prose: Option<AlertProse>,
     #[default(None)]
     structure: Option<Part<Alerts>>,
+    #[default(None)]
+    _attributes: Option<Provider>,
     #[default(StateCell::new(TextWrapStyle::Balance))]
     wrap_style: StateCell<TextWrapStyle>,
 }
@@ -163,6 +182,12 @@ impl AlertDescription {
             Some(16.0),
         )?);
         self.structure = Some(Part::new(ctx, self.root.as_ref(), Kind::Description)?);
+        let attributes = Provider::new(ctx, self.root.as_ref())?;
+        attributes.bind(
+            ctx,
+            &State::new(Attributes::default().with("slot", DESCRIPTION_SLOT)),
+        )?;
+        self._attributes = Some(attributes);
         let wrap_style = self.wrap_style.clone();
         self.root
             .on_viewport_resize_before_layout(ctx, move |event| {

@@ -760,6 +760,7 @@ The old action padding followed a configured AlertAction instance. The source us
 descendant selector. Alert now observes effective `data-slot="alert-action"` values, including
 caller-authored DataAttributes and overrides on a typed AlertAction. Display-hidden descendants
 keep the 72px physical right padding. A slot change, detachment or real removal releases it.
+A Portal's separate physical source surface cannot reserve padding on the logical Alert owner.
 Rejected construction never becomes a source match. The native window rechecks committed selector
 facts against the values consumed during preparation, so a later slot commit cannot expose an
 intermediate frame with stale padding.
@@ -777,8 +778,12 @@ direct membership. The convenience icon uses the same 16px size defaults, two-ro
 currentColor and 2px painted translation as a caller-authored SVG. Explicit SVG dimensions take
 precedence and the paint offset leaves layout coordinates and row heights unchanged. Native Text
 without explicit typography can inherit the Alert's foreground and 14px/20px defaults.
+An AlertTitle uses grid column two whenever any physical Alert ancestor contains a direct
+SVG. A nearer iconless Alert still owns the nested title's grid and its presence does not
+mask the outer icon group. Adding or removing the outer icon preserves the title owner.
 
-Seventeen release tests cover external composition, actual grid geometry, responsive word
+Nineteen integration tests and a Portal regression cover external composition, actual grid
+geometry, responsive word
 wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
 removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
 implicit Tab focus. Nova and Vega native windows and Chromium assert the default SVG box, authored
@@ -788,7 +793,9 @@ and after Undo. Chromium records the pinned source bounds, tracks, padding, text
 Part typography used to target only the convenience Text leaf. The actual title now supplies
 inheritable 500 weight, and the description supplies its 14px/20px typography and muted foreground.
 A description configured before attachment picks up the destructive 90%-alpha foreground when it
-becomes a direct source child. Moving it under an authored container restores the muted color.
+becomes a direct source child with the effective `alert-description` slot. Moving it under
+an authored container, renaming the slot or explicitly removing the marker restores the
+muted color. Restoring the slot restores the tint without replacing the description.
 Title text inherits its real ancestor's color and type metrics. Explicit native Text declarations
 remain authoritative for their fields.
 
@@ -802,8 +809,10 @@ The browser and DX12 scenes cover both styles and modes. The 32 measured boxes m
 0.013px, and all 12 sampled underline rows agree in position with RGB deltas at most 2. Run the
 `alert_prose` example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and
 `SHADCN_MODE=light|dark`, then use `tools/compare_alert_prose.py` with the Chromium captures.
-The reference `capture-alerts.mjs` also checks direct and nested description colors and link
-activation on the installed official component.
+The reference `capture-alerts.mjs` checks direct and nested description colors and link
+activation on the installed official component. It also checks the live nested title column,
+description attribute override and removal, and action padding before and after a marker
+moves out of the physical Alert subtree.
 
 The `alert_layout` example and installed browser scene exercise a live RTL switch, action clicks,
 hidden and overridden markers, and a queued custom action marker in Nova and Vega light and dark.
@@ -826,8 +835,15 @@ with `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`. Run
 `python tools/compare_alert_wrap.py` to compare 48 text line bounds across 12 states. The
 captured edges differ by at most 1 px and both implementations restore the original frame.
 
-Alert remains in progress. Broader wrap cases, slot selectors and raster fidelity require
-further comparison.
+Run the `alerts` native example with `SHADCN_CAPTURE=1`, once with the default Nova style
+and once with `SHADCN_VEGA=1`, after capturing the installed browser scenes. At 1× scale,
+`python tools/compare_alert_surfaces.py` checks 28 painted surfaces across light and dark modes.
+Border and fill samples match exactly. Rounded-corner RGB values differ by at most 5 per
+channel. All 16 matched SVGs have identical solid ink colors and at least 95.7% overlap of
+the high-contrast painted pixels.
+
+Alert remains in progress. Remaining comparisons include broader description wrap cases
+and generic authored elements carrying the description slot.
 
 ![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
 ![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)
