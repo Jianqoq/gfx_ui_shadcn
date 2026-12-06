@@ -124,6 +124,26 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         disabled: Option<&StateCell<bool>>,
         name: Option<&str>,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_part(
+            ctx,
+            theme,
+            list,
+            TabsTriggerProps {
+                value,
+                label: "",
+                accessible_name: name,
+                disabled,
+            },
+        )
+    }
+
+    fn configure_part(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        list: &TabsListContext<T>,
+        props: TabsTriggerProps<'_, T>,
+    ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
         let model = list.validate(ctx)?;
         let orientation = model.state()?.orientation;
@@ -132,14 +152,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(old) = self.node.take() {
             old.retire();
         }
-        self.disabled = disabled.cloned().unwrap_or_default();
+        self.disabled = props.disabled.cloned().unwrap_or_default();
         let node = Node::new(
             ctx,
             self.inner.root.as_mut(),
             &model,
             Kind::Tab,
             Some(list.id),
-            value,
+            props.value,
             self.disabled.clone(),
         )?;
         self.control.install(
@@ -148,12 +168,23 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &self.bindings,
             &StateCell::new(false),
         );
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.inner.root.as_mut(),
+            true,
+            authored_name.is_some(),
+        )?;
+        self.inner
+            .root
+            .semantics_handle()
+            .set_name_from_descendant_text(props.label.is_empty());
         self.inner
             .root
             .semantic_role(SemanticRole::Tab)
             .semantic_selected(&node.selected())
             .semantic_disabled(&self.disabled)
-            .accessible_name(name.unwrap_or(""))
+            .accessible_name(authored_name.unwrap_or(props.label))
             .color(Color::TRANSPARENT)
             .flex_grow(1.0)
             .flex_direction(flex_row());
@@ -233,17 +264,11 @@ impl<T: Clone + PartialEq + 'static> TabsTrigger<T, Text> {
         list: &TabsListContext<T>,
         props: TabsTriggerProps<'_, T>,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_custom(
-            ctx,
-            theme,
-            list,
-            props.value,
-            props.disabled,
-            Some(props.accessible_name.unwrap_or(props.label)),
-        )?;
+        let label = props.label;
+        self.configure_part(ctx, theme, list, props)?;
         self.inner
             .content
-            .text(props.label.to_owned())
+            .text(label.to_owned())
             .wrap(TextWrap::None);
         Ok(())
     }

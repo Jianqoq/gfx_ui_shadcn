@@ -1,0 +1,532 @@
+{
+  "source_commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "browser_reference_sha256": "d8bbf337b3a8cc677e25d10b09819e5f5dbc6393a45b30c0193674d773dcab9c",
+  "native_executable_sha256": "5ca47d5d215c1f0fae47e7cac8e49ab1f0a4ee8bbad012e10d29deeafa569027",
+  "native_behavior_states": 36,
+  "windows_uia_states": 32,
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "native_behavior": [
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": true,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-disabled",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle-authored",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-nonnative",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "collapsible",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "accordion",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "popup",
+          "id": "select",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "tab",
+          "labelled_by_caption": true,
+          "state": "selected",
+          "value": true
+        }
+      ],
+      "uia_names": [
+        {
+          "id": "toggle",
+          "native_name": "Label for toggle",
+          "browser_name": "Label for toggle"
+        },
+        {
+          "id": "toggle-disabled",
+          "native_name": "Label for toggle-disabled",
+          "browser_name": "Label for toggle-disabled"
+        },
+        {
+          "id": "toggle-authored",
+          "native_name": "Author name",
+          "browser_name": "Author name"
+        },
+        {
+          "id": "toggle-nonnative",
+          "native_name": "Inner nonnative",
+          "browser_name": "Inner nonnative"
+        },
+        {
+          "id": "collapsible",
+          "native_name": "Label for collapsible",
+          "browser_name": "Label for collapsible"
+        },
+        {
+          "id": "accordion",
+          "native_name": "Label for accordion",
+          "browser_name": "Label for accordion"
+        },
+        {
+          "id": "select",
+          "native_name": "Label for select",
+          "browser_name": "Label for select"
+        },
+        {
+          "id": "tab",
+          "native_name": "Label for tab",
+          "browser_name": "Label for tab"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "native_behavior": [
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": true,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-disabled",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle-authored",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-nonnative",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "collapsible",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "accordion",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "popup",
+          "id": "select",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "tab",
+          "labelled_by_caption": true,
+          "state": "selected",
+          "value": true
+        }
+      ],
+      "uia_names": [
+        {
+          "id": "toggle",
+          "native_name": "Label for toggle",
+          "browser_name": "Label for toggle"
+        },
+        {
+          "id": "toggle-disabled",
+          "native_name": "Label for toggle-disabled",
+          "browser_name": "Label for toggle-disabled"
+        },
+        {
+          "id": "toggle-authored",
+          "native_name": "Author name",
+          "browser_name": "Author name"
+        },
+        {
+          "id": "toggle-nonnative",
+          "native_name": "Inner nonnative",
+          "browser_name": "Inner nonnative"
+        },
+        {
+          "id": "collapsible",
+          "native_name": "Label for collapsible",
+          "browser_name": "Label for collapsible"
+        },
+        {
+          "id": "accordion",
+          "native_name": "Label for accordion",
+          "browser_name": "Label for accordion"
+        },
+        {
+          "id": "select",
+          "native_name": "Label for select",
+          "browser_name": "Label for select"
+        },
+        {
+          "id": "tab",
+          "native_name": "Label for tab",
+          "browser_name": "Label for tab"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "native_behavior": [
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": true,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-disabled",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle-authored",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-nonnative",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "collapsible",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "accordion",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "popup",
+          "id": "select",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "tab",
+          "labelled_by_caption": true,
+          "state": "selected",
+          "value": true
+        }
+      ],
+      "uia_names": [
+        {
+          "id": "toggle",
+          "native_name": "Label for toggle",
+          "browser_name": "Label for toggle"
+        },
+        {
+          "id": "toggle-disabled",
+          "native_name": "Label for toggle-disabled",
+          "browser_name": "Label for toggle-disabled"
+        },
+        {
+          "id": "toggle-authored",
+          "native_name": "Author name",
+          "browser_name": "Author name"
+        },
+        {
+          "id": "toggle-nonnative",
+          "native_name": "Inner nonnative",
+          "browser_name": "Inner nonnative"
+        },
+        {
+          "id": "collapsible",
+          "native_name": "Label for collapsible",
+          "browser_name": "Label for collapsible"
+        },
+        {
+          "id": "accordion",
+          "native_name": "Label for accordion",
+          "browser_name": "Label for accordion"
+        },
+        {
+          "id": "select",
+          "native_name": "Label for select",
+          "browser_name": "Label for select"
+        },
+        {
+          "id": "tab",
+          "native_name": "Label for tab",
+          "browser_name": "Label for tab"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "native_behavior": [
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": true,
+          "focus": "control",
+          "id": "toggle",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-disabled",
+          "labelled_by_caption": true,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "toggle-authored",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": true
+        },
+        {
+          "clicks": 0,
+          "direct": false,
+          "focus": "none",
+          "id": "toggle-nonnative",
+          "labelled_by_caption": false,
+          "state": "pressed",
+          "value": false
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "collapsible",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "accordion",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "popup",
+          "id": "select",
+          "labelled_by_caption": true,
+          "state": "expanded",
+          "value": true
+        },
+        {
+          "clicks": 1,
+          "direct": false,
+          "focus": "control",
+          "id": "tab",
+          "labelled_by_caption": true,
+          "state": "selected",
+          "value": true
+        }
+      ],
+      "uia_names": [
+        {
+          "id": "toggle",
+          "native_name": "Label for toggle",
+          "browser_name": "Label for toggle"
+        },
+        {
+          "id": "toggle-disabled",
+          "native_name": "Label for toggle-disabled",
+          "browser_name": "Label for toggle-disabled"
+        },
+        {
+          "id": "toggle-authored",
+          "native_name": "Author name",
+          "browser_name": "Author name"
+        },
+        {
+          "id": "toggle-nonnative",
+          "native_name": "Inner nonnative",
+          "browser_name": "Inner nonnative"
+        },
+        {
+          "id": "collapsible",
+          "native_name": "Label for collapsible",
+          "browser_name": "Label for collapsible"
+        },
+        {
+          "id": "accordion",
+          "native_name": "Label for accordion",
+          "browser_name": "Label for accordion"
+        },
+        {
+          "id": "select",
+          "native_name": "Label for select",
+          "browser_name": "Label for select"
+        },
+        {
+          "id": "tab",
+          "native_name": "Label for tab",
+          "browser_name": "Label for tab"
+        }
+      ]
+    }
+  ],
+  "resting_screenshots_sha256": {
+    "docs/screenshots/native-label-pressables-nova-light.png": "c143ea9598030598caaea7f045fe4f9dcb5bef13026570ad7830e19bc362a258",
+    "docs/screenshots/browser-label-pressables-nova-light.png": "74044fc6b1470d46b4b8d40f9182643bc5f6f14afd8253f72393a31feaba76c1",
+    "docs/screenshots/native-label-pressables-vega-dark.png": "1036eb0094d882a8d803695098c113e16183f4d633d43a904eb98e0e321994a3",
+    "docs/screenshots/browser-label-pressables-vega-dark.png": "922cf75627b2cae4942db01421d4dd449a6f14455633aaddd6fcdddb937113ea"
+  }
+}

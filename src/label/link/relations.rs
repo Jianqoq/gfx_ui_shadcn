@@ -419,7 +419,7 @@ pub(super) fn use_reference(
         shared.changed();
     }
     control.field_label = field_label;
-    // An editor's authored name takes precedence over automatic native Label targets.
+    // A caller's authored name takes precedence over automatic native Label targets.
     // Explicit connections retain the existing LabelLink naming policy.
     control.authored_name = authored_name;
     drop(controls);

@@ -258,7 +258,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.bindings.watch(&view.read_only, move |read_only| {
             semantics.set_expansion_action(!read_only)
         });
-        if let Some(name) = props.accessible_name {
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.inner.root.as_mut(),
+            props.native_button,
+            authored_name.is_some(),
+        )?;
+        if let Some(name) = authored_name {
             self.inner.root.accessible_name(name);
         } else {
             self.inner.root.semantics_handle().clear_name();

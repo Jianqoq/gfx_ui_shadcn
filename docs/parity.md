@@ -466,7 +466,7 @@ component to verified parity.
 
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
-| accordion | in_progress | src/accordion.rs | 8 | 36 |
+| accordion | in_progress | src/accordion.rs | 10 | 41 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
@@ -483,7 +483,7 @@ component to verified parity.
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 5 | 8 |
-| collapsible | in_progress | src/collapsible.rs | 12 | 4 |
+| collapsible | in_progress | src/collapsible.rs | 14 | 9 |
 | combobox | in_progress | src/combobox.rs | 19 | 72 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
@@ -499,7 +499,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 15 | 63 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 22 | 293 |
+| label | in_progress | src/label.rs | 24 | 298 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -513,7 +513,7 @@ component to verified parity.
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
-| select | in_progress | src/select.rs | 24 | 188 |
+| select | in_progress | src/select.rs | 26 | 193 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
@@ -523,11 +523,11 @@ component to verified parity.
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | in_progress | src/switch.rs | 16 | 64 |
 | table | in_progress | src/table.rs | 3 | 8 |
-| tabs | in_progress | src/tabs.rs | 4 | 16 |
+| tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
-| toggle | verified | src/toggle.rs | 12 | 25 |
+| toggle | verified | src/toggle.rs | 14 | 30 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 

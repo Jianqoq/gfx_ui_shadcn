@@ -111,9 +111,6 @@ impl TriggerView {
     ) -> Result<()> {
         item.validate(ctx)?;
         item.reading()?;
-        if props.label.is_empty() && props.accessible_name.is_none_or(str::is_empty) {
-            return Err(anyhow::anyhow!("AccordionTrigger requires an accessible name").into());
-        }
         let down = SvgDocument::parse(DOWN, theme.tokens.get_val().muted_foreground)?;
         let up = SvgDocument::parse(UP, theme.tokens.get_val().muted_foreground)?;
         let underline = TextUnderline::new(1.0, 1.0).map_err(anyhow::Error::from)?;
@@ -159,12 +156,24 @@ impl TriggerView {
             focus_target.as_state(),
             &theme.motion,
         );
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        let name = authored_name.unwrap_or(props.label);
         self.header
             .color(Color::TRANSPARENT)
             .flex_direction(flex_row())
             .semantic_role(SemanticRole::Heading)
             .semantic_heading_level(NonZeroUsize::new(3).unwrap())
-            .accessible_name(props.accessible_name.unwrap_or(props.label));
+            .accessible_name(name);
+        // The generated h3 owns layout. The source button owns the HTML association.
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.button.as_mut(),
+            true,
+            authored_name.is_some(),
+        )?;
+        self.button
+            .semantics_handle()
+            .set_name_from_descendant_text(props.has_custom_content);
         self.button
             .color(Color::TRANSPARENT)
             .flex_grow(1.0)
@@ -175,7 +184,7 @@ impl TriggerView {
             .justify_content(justify_space_between())
             .border_widths(BorderWidths::all(1.0))
             .semantic_role(SemanticRole::Button)
-            .accessible_name(props.accessible_name.unwrap_or(props.label));
+            .accessible_name(name);
         let style = theme.style.clone();
         let padding = bindings.cell([style.dependency()], move || {
             gfx_ui::lib::taffy::LengthPercentage::length(if style.get_val() == Style::Nova {

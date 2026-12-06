@@ -109,8 +109,20 @@ impl TriggerView {
                     Vec::new()
                 }
             }));
-        self.root
-            .accessible_name(props.accessible_name.unwrap_or(""));
+        let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+        crate::label::LabelLink::use_native_reference(
+            ctx,
+            self.root.as_mut(),
+            true,
+            authored_name.is_some(),
+        )?;
+        let semantics = self.root.semantics_handle();
+        semantics.set_name_from_descendant_text(true);
+        if let Some(name) = authored_name {
+            semantics.set_name(name);
+        } else {
+            semantics.clear_name();
+        }
         let focus = self.focus.clone();
         self.root.on_focused(ctx, move |e| {
             focus.set_if_changed(e.event.focus_visible);

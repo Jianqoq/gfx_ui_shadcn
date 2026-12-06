@@ -93,7 +93,7 @@ pub struct Toggle {
     #[default(None)]
     layout_direction: Option<LayoutDirectionReading>,
     #[default(None)]
-    _source_element: Option<crate::data::Provider>,
+    source_element: Option<crate::data::Provider>,
     #[default(None)]
     content_style: Option<content::ContentStyle>,
 }
@@ -106,7 +106,7 @@ impl Toggle {
             self.root.as_ref(),
             self.content.as_ref(),
         )?);
-        self._source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
+        self.source_element = Some(crate::data::Provider::button(ctx, self.root.as_ref())?);
         self.control
             .observe_space_cancellation(ctx, self.root.id())?;
         self.bindings.attach(ctx, self.id())?;
@@ -228,10 +228,25 @@ impl Toggle {
                 props,
                 document,
             )?;
+            let authored_name = props.accessible_name.filter(|name| !name.trim().is_empty());
+            self.source_element
+                .as_ref()
+                .unwrap()
+                .set_source_element(Some(if props.native_button {
+                    crate::data::SourceElement::Button
+                } else {
+                    crate::data::SourceElement::Other
+                }));
+            crate::label::LabelLink::use_native_reference(
+                ctx,
+                self.root.as_mut(),
+                props.native_button,
+                authored_name.is_some(),
+            )?;
             self.root
                 .semantics_handle()
                 .set_name_from_descendant_text(props.custom);
-            let name = props.accessible_name.unwrap_or(props.label);
+            let name = authored_name.unwrap_or(props.label);
             if name.trim().is_empty() {
                 self.root.semantics_handle().clear_name();
             } else {

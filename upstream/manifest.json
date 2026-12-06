@@ -18,6 +18,8 @@
       ],
       "native_module": "src/accordion.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "tests/accordion.rs",
         "tests/accordion_parts.rs",
         "tests/accordion_content.rs",
@@ -28,6 +30,11 @@
         "tests/accordion_direction.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "artifacts/browser-accordion-triggers-nova.png",
         "artifacts/browser-accordion-triggers-nova-focus.png",
         "artifacts/browser-accordion-triggers-vega.png",
@@ -1456,6 +1463,8 @@
       ],
       "native_module": "src/collapsible.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "open_proposals_preserve_cancel_errors_controlled_and_explicit_publications",
         "reentrant_requests_and_retired_sources_cannot_overwrite_the_current_root",
         "default_closed_content_is_not_constructed_and_close_releases_its_state",
@@ -1470,6 +1479,11 @@
         "native_collapsible_composition_matches_the_official_browser_without_geometry_offsets"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "docs/screenshots/native-collapsible-nova.png",
         "docs/screenshots/native-collapsible-vega.png",
         "docs/screenshots/browser-collapsible-nova.png",
@@ -2450,6 +2464,8 @@
       ],
       "native_module": "src/label.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "tests/label_native_select.rs",
         "examples/label_native_select.rs",
         "examples/label_portal.rs",
@@ -2474,6 +2490,11 @@
         "examples/text_style.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "docs/screenshots/label-native-select-comparison.json",
         "docs/screenshots/native-label-native-select-nova-light.png",
         "docs/screenshots/browser-label-native-select-nova-light.png",
@@ -3832,6 +3853,8 @@
       ],
       "native_module": "src/select.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "src/select/state.rs",
         "src/select/model/tests.rs",
         "src/select/model/navigation.rs",
@@ -3858,6 +3881,11 @@
         "tests/bubble_control_source_tags.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "docs/screenshots/native-selects-nova.png",
         "docs/screenshots/browser-selects-nova.png",
         "docs/screenshots/native-selects-vega.png",
@@ -4579,12 +4607,19 @@
       ],
       "native_module": "src/tabs.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "tests/tabs.rs",
         "src/tabs/model/tests.rs",
         "src/tabs/list/tests.rs",
         "src/tabs/trigger/skin/shadow.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "docs/screenshots/browser-tabs-nova-light-horizontal.png",
         "docs/screenshots/native-tabs-nova-light-horizontal.png",
         "docs/screenshots/browser-tabs-nova-light-vertical.png",
@@ -4755,6 +4790,8 @@
       ],
       "native_module": "src/toggle.rs",
       "semantic_tests": [
+        "tests/label_pressables.rs",
+        "examples/label_pressables.rs",
         "tests/toggle.rs",
         "src/toggle/state.rs",
         "examples/toggle_content.rs",
@@ -4769,6 +4806,11 @@
         "cli/tests/source_install.rs"
       ],
       "visual_captures": [
+        "docs/screenshots/label-pressables-comparison.json",
+        "docs/screenshots/native-label-pressables-nova-light.png",
+        "docs/screenshots/browser-label-pressables-nova-light.png",
+        "docs/screenshots/native-label-pressables-vega-dark.png",
+        "docs/screenshots/browser-label-pressables-vega-dark.png",
         "docs/screenshots/native-toggles.png",
         "docs/screenshots/native-toggles-vega.png",
         "docs/screenshots/native-toggles-focus.png",

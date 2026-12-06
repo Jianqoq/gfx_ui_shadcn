@@ -423,9 +423,39 @@ owner ID and initial selection survive all seven phases. The
 also verifies 16 computed names, roles and enabled states supplied by the
 actual platform provider. [Behavior and UIA receipt](screenshots/label-native-select-comparison.json).
 
-Remaining automatic associations include source-native button wrappers
-and arbitrary authored composition. Label, Input, Textarea and Field
-remain in progress.
+## Native button composition
+
+Toggle, AccordionTrigger, CollapsibleTrigger, SelectTrigger and TabsTrigger
+register the button that receives the source click in the shared Label
+registry. The missing registration previously made wrapped buttons
+undiscoverable and left their accessible names disconnected from explicit
+labels. Accordion's generated heading is a separate owner. Use
+`AccordionTrigger::control_id()` when pointing a Label at its button.
+
+An authored accessible name still wins while the caption can activate the
+button. Ordinary button text remains a fallback. The source root type decides
+automatic labelability, including when Toggle changes between a button and
+an authored generic root on the same retained widget. A generic root with
+ARIA button semantics retains its own content name.
+
+The [four-theme fixture](../examples/label_pressables.rs) compares 36 actual
+click, focus and state transitions. Clicking a button inside its wrapping
+Label invokes it once. A click on an external caption uses the target's
+normal action, including the Select popup's focus transfer and Tabs
+selection. In the disabled Toggle case the name stays connected and the
+button's pressed state stays unchanged. The [UIA capture](../tools/capture_label_pressables_uia.ps1)
+compares the 32 computed Windows names to Chromium. The
+[headless regressions](../tests/label_pressables.rs) verify current
+relationships through source-root and authored-name changes.
+[Behavior and UIA receipt](screenshots/label-pressables-comparison.json).
+
+Run `node reference/capture-label-pressables.mjs`, build the Release
+`label_pressables` example with `dx12` and run it with `SHADCN_CAPTURE=1`
+for each Nova/Vega light/dark profile. Use the UIA capture script with the
+same executable.
+
+Remaining automatic associations include other button parts and arbitrary
+authored composition. Label, Input, Textarea and Field remain in progress.
 
 Reproduce with:
 

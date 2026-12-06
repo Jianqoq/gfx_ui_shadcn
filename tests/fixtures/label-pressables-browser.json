@@ -1,0 +1,400 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/collapsible.tsx": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+    "upstream/base/accordion.tsx": "2322a35cef124ca359476584e209bb21bc5c4b233b4dfdffc1a2c7a7839cad4f",
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/base/tabs.tsx": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6",
+    "reference/label-pressables.tsx": "48a43224f0b9998ec2a2160ed36b9599fedbd718d9f55a90c7958875001b9f68",
+    "reference/capture-label-pressables.mjs": "26eab1eee54bbcf85ca791e3fc771217b9f1fdb5d20bdacbaba9bacfbf396e1e"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": true,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": false,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-disabled",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle-disabled",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "toggle-authored",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Author name",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-nonnative",
+          "state": "pressed",
+          "direct": false,
+          "native": false,
+          "name": "Inner nonnative",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "collapsible",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for collapsible",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "accordion",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for accordion",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "select",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for select",
+          "focus": "popup",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "tab",
+          "state": "selected",
+          "direct": false,
+          "native": true,
+          "name": "Label for tab",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": true,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": false,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-disabled",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle-disabled",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "toggle-authored",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Author name",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-nonnative",
+          "state": "pressed",
+          "direct": false,
+          "native": false,
+          "name": "Inner nonnative",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "collapsible",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for collapsible",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "accordion",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for accordion",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "select",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for select",
+          "focus": "popup",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "tab",
+          "state": "selected",
+          "direct": false,
+          "native": true,
+          "name": "Label for tab",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": true,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": false,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-disabled",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle-disabled",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "toggle-authored",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Author name",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-nonnative",
+          "state": "pressed",
+          "direct": false,
+          "native": false,
+          "name": "Inner nonnative",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "collapsible",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for collapsible",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "accordion",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for accordion",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "select",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for select",
+          "focus": "popup",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "tab",
+          "state": "selected",
+          "direct": false,
+          "native": true,
+          "name": "Label for tab",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle",
+          "state": "pressed",
+          "direct": true,
+          "native": true,
+          "name": "Label for toggle",
+          "focus": "control",
+          "value": false,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-disabled",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Label for toggle-disabled",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "toggle-authored",
+          "state": "pressed",
+          "direct": false,
+          "native": true,
+          "name": "Author name",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "toggle-nonnative",
+          "state": "pressed",
+          "direct": false,
+          "native": false,
+          "name": "Inner nonnative",
+          "focus": "none",
+          "value": false,
+          "clicks": 0
+        },
+        {
+          "id": "collapsible",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for collapsible",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "accordion",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for accordion",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "select",
+          "state": "expanded",
+          "direct": false,
+          "native": true,
+          "name": "Label for select",
+          "focus": "popup",
+          "value": true,
+          "clicks": 1
+        },
+        {
+          "id": "tab",
+          "state": "selected",
+          "direct": false,
+          "native": true,
+          "name": "Label for tab",
+          "focus": "control",
+          "value": true,
+          "clicks": 1
+        }
+      ]
+    }
+  ]
+}
