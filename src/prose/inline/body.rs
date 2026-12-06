@@ -54,7 +54,7 @@ pub(super) struct InlineBody {
     descendants: Descendants,
     recipe: StateCell<Option<LinkRecipe>>,
     formatter: Option<gfx_ui::ids::ElementId>,
-    prepared: Option<(u64, u64, bool)>,
+    prepared: Option<crate::prose::context::PreparationKey>,
     scroll: super::scroll::InlineScroll,
     owner: Option<InlineOwner>,
 }

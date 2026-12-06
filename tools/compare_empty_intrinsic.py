@@ -66,7 +66,6 @@ def compare():
         "profiles": profiles, "states": len(profiles) * len(PHASES), "boxes": boxes,
         "svg_ink_pairs": inks, "max_box_delta": max_box, "max_green_pixel_delta": max_ink,
         "font_optical_sizing": "unmodified browser auto; text raster is outside this geometry/solid-ink checkpoint",
-        "full_empty_status": "in_progress",
     }
     (ART / "empty-intrinsic-comparison.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in result.items() if key != "profiles"}))

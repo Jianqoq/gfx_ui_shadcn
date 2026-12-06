@@ -4,7 +4,7 @@ The pinned Base exports Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyM
 EmptyContent. All six are independent native containers with one real DynChildren surface;
 none invents a title, image, icon, action, heading role or placeholder body. Applications author
 arbitrary static or runtime children and retain their widget identity, content and control state.
-The component remains `in_progress`: the layout/ownership checkpoint is not full parity.
+The native Empty contract is verified in the pinned Nova and Vega styles, in both color modes.
 
 ## Source recipe and API
 
@@ -26,6 +26,50 @@ are changed. Caller Text declarations take priority over inherited component typ
 Native tracking already uses em. Multiplying the source -0.025em by font size before passing it
 into the native API incorrectly compressed headings. The official-layout regression first failed
 on the title bounds and protects the corrected unit, with no position or width compensation.
+
+Each part publishes its pinned `data-slot` on its existing native element. Media publishes
+`empty-icon` and a live `data-variant`, while `DataAttributes` can replace either attribute
+without changing the actual variant recipe. Replacing the variant source retires its prior
+publisher. Visual variants and metadata are independent, as they are in the source component.
+
+Empty consumes the nearest physical `LayoutDirectionProvider`. Native media flex rows previously
+kept their local left-to-right default even after the source direction changed. Preparing the
+same layout scope as other native flex recipes makes the retained children mirror together.
+The title, description and content use the source unitless line heights. Their former fixed
+pixel values kept wrapping at the default line height after a caller enlarged the font. The
+ratio is now resolved against the actual text leaf's effective size. An explicit line height
+still takes precedence.
+
+## Native acceptance
+
+The default installed component and native window agree on 108 component and authored-child
+boxes within 0.024 logical pixels. The independent balanced-text case verifies 36 boxes and
+48 text row extents. Its intrinsic SVG case verifies 128 boxes and 64 solid-ink comparisons.
+The authored border cases cover the source's zero-width dashed default, caller-provided widths
+and style overrides, and live theme color.
+
+At 125%, 150% and 200% the media's native SVG viewport could start on the wrong device row.
+Chromium rounded the layout-space origin before applying DPI. Empty's surface and descendant SVG
+opt into the corresponding renderer layout grid, with viewport placement independent of the SVG
+paths and stroke widths. The sample's caller-authored image rectangle uses the same layout grid
+as its source div. Across 100%, 125%, 150% and 200%, eight frame pairs cover both themes in both
+styles. The largest media-region mean channel error falls from 7.72 to 1.13. All 32 solid samples
+match and the 80 text extents differ by at most two physical pixels. Subpixel glyph coverage and
+curved shapes retain the small differences of the two rasterizers.
+
+The four independent link windows compare an 80px direct underline on row 100,
+primary hover, live recoloring, a nested link's resting paint, pointer activation, Space and
+Enter. Chromium also verifies loss of the direct-child rule after physical detachment. Rust
+regressions cover assembly hosts, Portal boundaries and live source-tag overrides while
+retaining the real link. The same source probe verifies all six slot values, both media variants,
+LTR → RTL → LTR and unitless line heights after an authored font-size change.
+
+[Official source contract](screenshots/empty-source-contract.json) ·
+[Display-scale and link comparison](screenshots/empty-source-contract-comparison.json) ·
+[Native media at 125%](screenshots/native-empty-nova-125.png) ·
+[Chromium media at 125%](screenshots/browser-empty-nova-125.png) ·
+[Native keyboard/pointer link fixture](screenshots/native-empty-links-vega-dark-hover.png) ·
+[Chromium link fixture](screenshots/browser-empty-links-vega-dark-hover.png).
 
 ## Balanced wrapping
 
@@ -63,9 +107,8 @@ control differs by up to 2.639069px. To repeat the current comparison, run
 
 The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
 removes that native fixture override and adds fresh evidence instead of relabelling these pictures.
-Remaining full-contract work includes balanced text wrapping, broader SVG source sizing, the general
-optical-size axis, unusual inline/RTL compositions and broad raster review. These are implementation/verification gates, not waivers.
-App replacement and legacy component retirement remain part of the full registry objective.
+This earlier checkpoint established the default geometry. The native acceptance section above records
+the later composition and display-scale review.
 
 ![Actual native Empty](screenshots/native-empty-nova.png)
 

@@ -1,0 +1,150 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/empty.tsx": "05c419160ac0226973f6f00d7d8865dc46645a75ea0697138992cdbc736efec4",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/capture-empty-source-contract.mjs": "7b9962b02b57ce692e1ef9c720cfe946d6fff7cdbc67829d4cd8cb76118c27c6",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/empties.tsx": "a5deaaeacd2d07375b549a6066bfa9e551d035b95631422d7b053ff6e615f96a",
+    "tests/fixtures/empty-cases.json": "490f0763a13ebccb3c98f18c193e339d5f4cd056b8a62797c9aeedb6747e43f5"
+  },
+  "profiles": [
+    {
+      "slots": {
+        "icon": "empty",
+        "icon-header": "empty-header",
+        "icon-media": "empty-icon",
+        "icon-title": "empty-title",
+        "icon-description": "empty-description",
+        "icon-content": "empty-content"
+      },
+      "variant": "icon",
+      "defaultVariant": "default",
+      "directions": [
+        false,
+        true,
+        false
+      ],
+      "lineHeights": {
+        "title": 40,
+        "description": 45.5,
+        "content": 40
+      },
+      "border": [
+        "0px",
+        "dashed",
+        "1px",
+        "dashed"
+      ],
+      "style": "nova",
+      "mode": "light",
+      "pointer": true,
+      "spaceIgnored": true,
+      "enter": true,
+      "detached": true
+    },
+    {
+      "slots": {
+        "icon": "empty",
+        "icon-header": "empty-header",
+        "icon-media": "empty-icon",
+        "icon-title": "empty-title",
+        "icon-description": "empty-description",
+        "icon-content": "empty-content"
+      },
+      "variant": "icon",
+      "defaultVariant": "default",
+      "directions": [
+        false,
+        true,
+        false
+      ],
+      "lineHeights": {
+        "title": 40,
+        "description": 45.5,
+        "content": 40
+      },
+      "border": [
+        "0px",
+        "dashed",
+        "1px",
+        "dashed"
+      ],
+      "style": "nova",
+      "mode": "dark",
+      "pointer": true,
+      "spaceIgnored": true,
+      "enter": true,
+      "detached": true
+    },
+    {
+      "slots": {
+        "icon": "empty",
+        "icon-header": "empty-header",
+        "icon-media": "empty-icon",
+        "icon-title": "empty-title",
+        "icon-description": "empty-description",
+        "icon-content": "empty-content"
+      },
+      "variant": "icon",
+      "defaultVariant": "default",
+      "directions": [
+        false,
+        true,
+        false
+      ],
+      "lineHeights": {
+        "title": 43.5556,
+        "description": 45.5,
+        "content": 40
+      },
+      "border": [
+        "0px",
+        "dashed",
+        "1px",
+        "dashed"
+      ],
+      "style": "vega",
+      "mode": "light",
+      "pointer": true,
+      "spaceIgnored": true,
+      "enter": true,
+      "detached": true
+    },
+    {
+      "slots": {
+        "icon": "empty",
+        "icon-header": "empty-header",
+        "icon-media": "empty-icon",
+        "icon-title": "empty-title",
+        "icon-description": "empty-description",
+        "icon-content": "empty-content"
+      },
+      "variant": "icon",
+      "defaultVariant": "default",
+      "directions": [
+        false,
+        true,
+        false
+      ],
+      "lineHeights": {
+        "title": 43.5556,
+        "description": 45.5,
+        "content": 40
+      },
+      "border": [
+        "0px",
+        "dashed",
+        "1px",
+        "dashed"
+      ],
+      "style": "vega",
+      "mode": "dark",
+      "pointer": true,
+      "spaceIgnored": true,
+      "enter": true,
+      "detached": true
+    }
+  ]
+}

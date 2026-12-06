@@ -412,10 +412,13 @@ rules. Only after that search does the existing explicit-context fallback apply.
 The scope is retained by its actual native container rather than rebuilt during configuration.
 The window-local weak registry and owner cleanup therefore cover static and runtime children,
 reparenting, rejected construction, provider removal and whole-window teardown. Unchanged
-structure/registry keys skip ancestry lookup; pointer paint changes and palette updates retain the
-same prepared links. The private factory is a source rule provider, not a separate text renderer.
-The four EmptyDescription regressions live beside the existing TextLink semantics and exercise
-actual native color resolution, direct/outer selection, caller priority and dynamic commitment.
+topology, scope, source-presence and tag keys skip ancestry lookup. Pointer paint and palette
+updates retain the same prepared links. Automatic descendant rules resolve the physical source
+parent, flatten native-only assembly hosts, and stop at detached Portals. They follow the authored
+source tag independently of the accessible role. Comparing immediate native parent IDs previously
+lost valid direct-child styling behind an assembly host. A live regression changes the carrier,
+Portal and tag without rebuilding the link. The other EmptyDescription regressions cover native
+color resolution, direct and outer precedence, caller customization and dynamic commitment.
 
 ## Passive rich captions and shared selection policy
 

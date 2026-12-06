@@ -496,7 +496,7 @@ component to verified parity.
 | direction | verified | src/direction.rs | 5 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
-| empty | in_progress | src/empty.rs | 6 | 7 |
+| empty | verified | src/empty.rs | 12 | 16 |
 | field | in_progress | src/field.rs | 32 | 84 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
@@ -1512,8 +1512,8 @@ style with live theme defaults, while explicit styles/colors remain caller-owned
 windows cover zero, uniform/nonuniform, solid override and live-token cases. Renderer a9399db6
 also supplies Default-media SVG measurement without fixture-authored dimensions: four fresh native/
 official profiles cover 16 phases, 128 identical boxes and 64 identical solid-ink pairs. Balanced
-wrapping, broader SVG source sizing, the general font optical axis and broader composition/raster
-cases keep this entry `in_progress`.
+wrapping, live source attributes and RTL direction, inherited leading, automatic link selection
+and the four-display-scale matrix complete the stock source contract. Empty is verified.
 
 
 ## Native Collapsible

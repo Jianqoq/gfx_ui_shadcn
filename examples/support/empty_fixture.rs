@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::Widget,
-        elements::{DynChildren, DynChildrenHandle, Rect, Svg, Text},
+        elements::{DynChildren, DynChildrenHandle, Rect, RectPixelSnapGrid, Svg, Text},
         layout::StyleExt,
         prelude::*,
         text::{TextStyle, TextWeight},
@@ -107,7 +107,9 @@ fn append(
         "image" => {
             handle
                 .push_with::<Rect, _>(move |image, _| {
-                    image.color(gfx_ui::Color::rgb(80, 150, 200));
+                    image
+                        .pixel_snap_grid(RectPixelSnapGrid::Layout)
+                        .color(gfx_ui::Color::rgb(80, 150, 200));
                     decorate(image.as_mut(), &node, &prefix);
                     Ok(())
                 })

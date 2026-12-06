@@ -32,7 +32,7 @@ pub struct Paragraph<W: Widget + StyleExt + 'static = Text> {
     #[default(StateCell::new(LengthPercentageAuto::length(0.0)))]
     spacing: StateCell<LengthPercentageAuto>,
     #[default(None)]
-    prepared: Option<((u64, u64, bool), u64)>,
+    prepared: Option<(super::context::PreparationKey, u64)>,
 }
 impl<W: Widget + StyleExt + 'static> Paragraph<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

@@ -7,6 +7,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
+    elements::RectPixelSnapGrid,
     elements::{DynChildren, SvgDescendantDefaults, SvgDescendantStyle},
     ids::ElementId,
     interaction::PointerEvents,
@@ -14,7 +15,7 @@ use gfx_ui::{
     lib::taffy,
     prelude::*,
     props::{BorderRadius, BorderStyle},
-    text::{TextAlign, TextStyle, TextWeight, TextWrapStyle},
+    text::{TextAlign, TextLineHeight, TextStyle, TextWeight, TextWrapStyle},
     var::DerivedCell,
 };
 
@@ -50,6 +51,7 @@ pub(super) fn install(
     // A native Rect defaults to transparent; omitting this made caller-added borders invisible.
     let tokens = theme.tokens.clone();
     root.surface_mut()
+        .pixel_snap_grid(RectPixelSnapGrid::Layout)
         .border_color(bindings.value([tokens.dependency()], move || {
             Brush::Solid(tokens.get_val().border)
         }));
@@ -123,7 +125,7 @@ pub(super) fn install(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0.into()),
+                    line_height: Some(TextLineHeight::Multiple(20. / 14.)),
                     wrap_style: Some(TextWrapStyle::Balance),
                     ..Default::default()
                 },
@@ -140,7 +142,9 @@ pub(super) fn install(
                     TextStyle {
                         family: Some(FONT_FAMILY),
                         font_size: Some(size),
-                        line_height: Some((if nova { 20.0 } else { 28.0 }).into()),
+                        line_height: Some(TextLineHeight::Multiple(
+                            (if nova { 20. } else { 28. }) / size,
+                        )),
                         // Native tracking is already in em, exactly like Tailwind tracking-tight.
                         weight: Some(TextWeight::MEDIUM),
                         letter_spacing: Some(-0.025),
@@ -156,13 +160,15 @@ pub(super) fn install(
                 root.id(),
                 bindings.value([tokens.dependency()], move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(22.75.into()),
+                    // Inherit the unitless CSS leading even when a child sets its own font size.
+                    line_height: Some(TextLineHeight::Multiple(1.625)),
                     color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
                     ..Default::default()
                 }),
             )?;
         }
         Kind::Media(variant) => {
+            ctx.provide_svg_descendant_layout_pixel_grid(root.id(), Some(true))?;
             ctx.provide_svg_descendant_style(
                 root.id(),
                 SvgDescendantStyle {

@@ -8,7 +8,8 @@ async function metrics(page) {
 }
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
- const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1}),errors=[],all=[],layout=[];
+ const viewport={width:1040,height:1000};
+ const page=await browser.newPage({viewport,deviceScaleFactor:1}),errors=[],all=[],layout=[];
  page.on("pageerror",e=>errors.push(e.message));
  for(const style of ["nova","vega"]) {
   await page.goto(`http://127.0.0.1:4185/?scene=empties&style=${style}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
@@ -22,6 +23,17 @@ try {
   const matched=await metrics(page);assert.equal(matched.find(r=>r.id==="light-icon-title").optical,"none");
   await page.screenshot({path:path.join(artifacts,`browser-empty-layout-${style}.png`)});
   layout.push({style,fontOpticalSizing:"none",rows:matched});
+ }
+ if(process.env.SHADCN_EMPTY_SCALES) {
+  for(const [dpi,scale] of [[100,1],[125,1.25],[150,1.5],[200,2]])for(const style of ["nova","vega"]) {
+   const scaled=await browser.newPage({viewport,deviceScaleFactor:scale});
+   scaled.on("pageerror",e=>errors.push(e.message));
+   await scaled.goto(`http://127.0.0.1:4185/?scene=empties&style=${style}`,{waitUntil:"networkidle"});
+   await scaled.evaluate(()=>document.fonts.ready);
+   assert.equal(await scaled.evaluate(()=>devicePixelRatio),scale);
+   await scaled.screenshot({path:path.join(artifacts,`browser-empty-${style}-${dpi}.png`)});
+   await scaled.close();
+  }
  }
  assert.deepEqual(errors,[]);
  await fs.writeFile(path.join(artifacts,"browser-empty.json"),JSON.stringify(all,null,2)+"\n");

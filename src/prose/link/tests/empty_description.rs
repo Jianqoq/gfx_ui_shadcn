@@ -188,3 +188,41 @@ fn dynamically_inserted_links_discover_the_description_rule_after_commit() {
         assert!(rule.primary_hover());
     });
 }
+
+#[test]
+fn description_direct_links_follow_source_children_across_native_hosts_and_portals() {
+    with_build_context(|ctx| {
+        let mut scene = scene(ctx, &Theme::default());
+        settle(&mut scene, ctx);
+        let link_id = scene.nested.id();
+        assert!(scene.nested.recipe.get_val().is_none());
+
+        let assembly = crate::data::Provider::children_host(ctx, scene.wrapper.as_ref()).unwrap();
+        settle(&mut scene, ctx);
+        assert_eq!(scene.nested.recipe.get_val().unwrap().offset(), 4.);
+
+        let portal = crate::data::source::Portal::new(
+            ctx,
+            scene.wrapper.as_ref(),
+            scene.nested.root.as_ref(),
+        )
+        .unwrap();
+        settle(&mut scene, ctx);
+        assert!(scene.nested.recipe.get_val().is_none());
+
+        drop(portal);
+        settle(&mut scene, ctx);
+        assert_eq!(scene.nested.recipe.get_val().unwrap().offset(), 4.);
+        let tag = crate::data::Provider::new(ctx, scene.nested.root.as_ref()).unwrap();
+        tag.set_source_element(Some(crate::data::SourceElement::Other));
+        settle(&mut scene, ctx);
+        assert!(scene.nested.recipe.get_val().is_none());
+        drop(tag);
+        settle(&mut scene, ctx);
+        assert_eq!(scene.nested.recipe.get_val().unwrap().offset(), 4.);
+        drop(assembly);
+        settle(&mut scene, ctx);
+        assert!(scene.nested.recipe.get_val().is_none());
+        assert_eq!(scene.nested.id(), link_id);
+    });
+}

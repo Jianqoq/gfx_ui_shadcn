@@ -1993,7 +1993,13 @@
         "media_variant_updates_release_fixed_sizing_and_keep_caller_content",
         "title_typography_tracks_style_without_overwriting_explicit_child_metrics",
         "foreign_or_retired_reconfiguration_does_not_replace_live_bindings",
-        "whole_window_teardown_retires_media_defaults_even_when_the_widget_is_retained"
+        "whole_window_teardown_retires_media_defaults_even_when_the_widget_is_retained",
+        "src/empty/tests.rs",
+        "src/prose/link/tests/empty_description.rs",
+        "tests/empty_intrinsic.rs",
+        "tests/empty_svg.rs",
+        "tests/empty_balance.rs",
+        "tests/empty_border.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-empty-nova.png",
@@ -2002,9 +2008,18 @@
         "docs/screenshots/browser-empty-vega.png",
         "docs/screenshots/browser-empty-layout-nova.png",
         "docs/screenshots/browser-empty-layout-vega.png",
-        "docs/screenshots/progress-integration-native.json"
+        "docs/screenshots/empty-source-contract.json",
+        "docs/screenshots/empty-source-contract-comparison.json",
+        "docs/screenshots/native-empty-nova-125.png",
+        "docs/screenshots/browser-empty-nova-125.png",
+        "docs/screenshots/native-empty-vega-200.png",
+        "docs/screenshots/browser-empty-vega-200.png",
+        "docs/screenshots/native-empty-links-nova-light-hover.png",
+        "docs/screenshots/browser-empty-links-nova-light-hover.png",
+        "docs/screenshots/native-empty-links-vega-dark-hover.png",
+        "docs/screenshots/browser-empty-links-vega-dark-hover.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

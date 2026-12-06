@@ -67,3 +67,7 @@ for scene in default:
             assert ink > 3, (style, mode, suffix, "text foreground missing", ink)
 print(f"{count} default Empty boxes (max {maximum:.6f}px), {samples} surface and 20 text-ink checks passed")
 print(f"Explicit optical-none control separation: {control_gap:.6f}px")
+(root / "empty-default-comparison.json").write_text(json.dumps({
+    "boxes": count, "max_box_delta": maximum, "solid_samples": samples, "text_ink_checks": 20,
+    "optical_none_control_delta": control_gap,
+}, indent=2) + "\n", encoding="utf-8", newline="\n")

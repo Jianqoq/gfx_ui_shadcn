@@ -50,6 +50,14 @@ struct Scene {
     #[default(StateCell::new(0_u32))]
     activations: StateCell<u32>,
 }
+
+fn style() -> Style {
+    match std::env::var("SHADCN_STYLE").as_deref() {
+        Ok("vega") => Style::Vega,
+        _ => Style::Nova,
+    }
+}
+
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
@@ -58,7 +66,7 @@ impl WidgetInit for Scene {
         } else {
             Mode::Light
         };
-        let theme = Theme::new(mode, Style::Nova);
+        let theme = Theme::new(mode, style());
         let mut tokens = theme.tokens.get_val();
         tokens.primary = Color::rgb(37, 99, 235);
         theme.tokens.set(tokens);

@@ -2,7 +2,7 @@
 mod skin;
 use super::{
     ProseContext,
-    context::{Descendants, LinkRecipe},
+    context::{Descendants, LinkRecipe, PreparationKey},
 };
 use crate::{
     bindings::Bindings, data::Provider, focus_outline::FocusOutline, interaction::Control,
@@ -72,7 +72,7 @@ pub struct TextLink {
     #[default(StateCell::new(None))]
     recipe: StateCell<Option<LinkRecipe>>,
     #[default(None)]
-    prepared: Option<(u64, u64, bool)>,
+    prepared: Option<PreparationKey>,
     #[default(None)]
     _source_element: Option<Provider>,
 }

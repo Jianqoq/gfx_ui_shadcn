@@ -70,7 +70,7 @@ def compare():
         profiles.append({"style": reference["style"], "mode": reference["mode"], "states": states})
     result = {"profiles": profiles, "states": len(profiles) * len(PHASES),
               "boxes": boxes, "text_ink_pairs": ink_pairs, "max_box_delta": max_box,
-              "max_text_extent_delta_px": max_ink, "full_empty_status": "in_progress",
+              "max_text_extent_delta_px": max_ink,
               "scope": "Two real Empty texts, inherited Balance/authored Auto/restoration; browser optical sizing unchanged. No universal raster or algorithm equality claim."}
     (ART / "empty-balance-comparison.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "profiles"}))

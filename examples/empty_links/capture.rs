@@ -43,14 +43,20 @@ fn bar(image: &Screenshot, bounds: AutomationBounds, background: u8) -> usize {
         .max()
         .unwrap_or(0)
 }
-async fn frame(ui: &UiAutomation, mode: &str, name: &str) -> anyhow::Result<Screenshot> {
+async fn frame(ui: &UiAutomation, profile: &str, name: &str) -> anyhow::Result<Screenshot> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let image = ui.screenshot_full().await?;
-    image.save(format!("artifacts/native-empty-links-{mode}-{name}.png"))?;
+    image.save(format!("artifacts/native-empty-links-{profile}-{name}.png"))?;
     Ok(image)
 }
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let mode = std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".to_owned());
+    let style = if super::style() == gfx_ui_shadcn::style::Style::Vega {
+        "vega"
+    } else {
+        "nova"
+    };
+    let profile = format!("{style}-{mode}");
     ui.wait_for_id("direct").visible().await?;
     ui.move_mouse((520., 280.)).await?;
     let direct = ui.find_by_id("direct").await?;
@@ -76,7 +82,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             && nested_label.height > 0.,
         "native text labels have no measurable area"
     );
-    let idle = frame(&ui, &mode, "idle").await?;
+    let idle = frame(&ui, &profile, "idle").await?;
     let background = if mode == "dark" { 10 } else { 255 };
     let direct_bar = bar(&idle, label, background);
     let nested_bar = bar(&idle, nested_label, background);
@@ -90,13 +96,13 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "nested anchor incorrectly underlined: {nested_bar}, {nested_label:?}"
     );
     direct.hover().await?;
-    let hovered = frame(&ui, &mode, "hover").await?;
+    let hovered = frame(&ui, &profile, "hover").await?;
     let blue = pixels(&hovered, label)
         .filter(|[r, g, b]| *b > r.saturating_add(20) && *b > g.saturating_add(10))
         .count();
     anyhow::ensure!(blue >= 3, "direct hover did not paint primary: {blue}");
     nested.hover().await?;
-    let nested_hover = frame(&ui, &mode, "nested").await?;
+    let nested_hover = frame(&ui, &profile, "nested").await?;
     let nested_blue = pixels(&nested_hover, nested_label)
         .filter(|[r, g, b]| *b > r.saturating_add(20) && *b > g.saturating_add(10))
         .count();
@@ -106,7 +112,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     );
     direct.hover().await?;
     ui.invoke_command("empty-links.recolor").await?;
-    let recolored = frame(&ui, &mode, "recolor").await?;
+    let recolored = frame(&ui, &profile, "recolor").await?;
     let green = pixels(&recolored, label)
         .filter(|[r, g, b]| *g > r.saturating_add(20) && *g > b.saturating_add(10))
         .count();
@@ -140,9 +146,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "paint-only changes replaced or moved links"
     );
     std::fs::write(
-        format!("artifacts/native-empty-links-{mode}.json"),
+        format!("artifacts/native-empty-links-{profile}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
-            "mode": mode, "direct_underline_run": direct_bar, "nested_underline_run": nested_bar,
+            "style": style, "mode": mode, "direct_underline_run": direct_bar, "nested_underline_run": nested_bar,
             "blue_pixels": blue, "nested_blue_pixels": nested_blue, "green_pixels": green,
             "stable_owner_and_geometry": true, "pointer_activation": true, "enter_activation": true, "space_ignored": true
         }))?,

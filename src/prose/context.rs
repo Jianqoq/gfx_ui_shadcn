@@ -1,5 +1,5 @@
 mod inherited;
-pub(super) use inherited::Descendants;
+pub(super) use inherited::{Descendants, PreparationKey};
 
 use gfx_ui::{
     build::{BuildContext, Widget},
