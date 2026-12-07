@@ -53,6 +53,7 @@ for case in references:
         for case_name in (
             'group-default', 'standalone-overlap', 'cross-group-overlap', 'clipped-overlap',
             'identity-transform-overlap', 'translated-overlap',
+            'identity-blur-overlap', 'opaque-overlap', 'nested-filter-overlap',
         ):
             badge = source[f'{mode}-{case_name}-a-badge']['box']
             # This point is inside the first badge and inside the later Avatar.

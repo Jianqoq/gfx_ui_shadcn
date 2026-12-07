@@ -226,6 +226,14 @@ transformed subtree without adding an offscreen layer. The later Avatar
 covers the badge in both the identity and 2px translation examples.
 [CSS transform rendering model](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
 
+An authored foreground filter also establishes a stacking context. At `blur(0px)`, the
+old renderer skipped the compositor filter and accidentally skipped its foreground scope
+as well. A badge could paint and receive input above the following Avatar, including inside
+an ancestor with its own opacity and transform. Motion now records the local scope at
+zero radius and requests a frame when an identity filter is added or removed. A zero-radius
+scope uses no offscreen blur pass. Fully opaque Avatars still share the enclosing scope.
+[CSS Filter Effects](https://www.w3.org/TR/filter-effects-1/#FilterProperty)
+
 ## Evidence and commands
 
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
@@ -248,24 +256,24 @@ Avatar and verifies that the same badge, SVG and fallback update. The native
 regressions exercise a real DialogPortal and verify Group sizing and last-child
 updates when a source boundary changes without a logical tree mutation.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
-and light/dark themes. `examples/avatars.rs` opens real native windows from the same 17 authored
+and light/dark themes. `examples/avatars.rs` opens real native windows from the same 20 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
-compares 332 nonempty native/browser boxes (maximum deviation 0.010406px) and
-432 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
-stroke transect samples, 24 overlap pixels and 32 visible Badge stroke samples. The overlap
-cases cover a group, independent Avatars, adjacent groups and a hard-clipped
-row, plus transformed Avatars with zero and nonzero translation. Each overlap
-pixel distinguishes the foreground badge from the following Avatar's fallback.
+compares 404 nonempty native/browser boxes (maximum deviation 0.010406px) and
+444 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
+stroke transect samples, 36 overlap pixels and 32 visible Badge stroke samples. The overlap
+cases cover a group, independent Avatars, adjacent groups, a hard-clipped row, zero and nonzero
+translation, full opacity, and zero-radius blur with and without a transformed translucent
+ancestor. Each overlap pixel distinguishes the foreground badge from the following Avatar's
+fallback. Chromium hit testing checks the same overlap points.
 Fractional side edges use geometry comparison because native and browser pixel
 coverage differs there. The renderer regression validates pixels and hit targets in immediate
-and retained DX12 recordings, and repeats after removing and restoring the identity transform.
+and retained DX12 recordings and checks redraws when the identity effects are added or removed.
 
-An offscreen DX12 comparison using `CaptureSize` and Chromium device scale at
-125%, 150% and 200% matched 996 geometry boxes within 0.011px, 72 overlap samples
-exactly, and all 96 Badge stroke-arm visibility checks. Each static transform is
-set on the first native frame.
-The SVG intersection coverage and fractional raster phase still differ at
-individual pixels.
+An offscreen DX12 comparison using `CaptureSize` and Chromium device scale at 125%, 150% and
+200% covered all 20 cases in Nova/Vega light and dark. It matched 1,212 geometry boxes within
+0.010407px, 108 overlap samples within one RGB code value, and all 96 Badge stroke-arm
+visibility checks. Static transforms and filters are set on the first native frame. SVG
+intersection coverage and fractional raster phase still differ at individual pixels.
 
 ```text
 cargo test --release --features dx12
@@ -302,6 +310,10 @@ The intrinsic sizing update passed 1,783 workspace Release tests across 184 suit
 with seven ignored. The overlap regression covers six square, narrow and wide source
 dimensions. Four DX12 profiles retained the 32px image contribution during the exit,
 cropped a wide replacement and restored the full fallback slot after removal.
+
+The nested effect update passed 1,793 workspace Release tests across 184 suites, including
+the independent source-install consumer, with seven ignored. Documentation tests, Rustfmt,
+strict Release Clippy, and all four native Avatar and UI Automation profiles passed.
 
 ## Remaining fidelity gates
 

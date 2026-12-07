@@ -212,5 +212,31 @@
       {"kind":"avatar","id":"translated-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"translate_x":2},
       {"kind":"avatar","id":"translated-overlap-b","size":"default","fallback":"AL"}
     ]
+  },
+  {
+    "kind": "row",
+    "id": "identity-blur-overlap",
+    "children": [
+      {"kind":"avatar","id":"identity-blur-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"blur":0},
+      {"kind":"avatar","id":"identity-blur-overlap-b","size":"default","fallback":"AL"}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "opaque-overlap",
+    "children": [
+      {"kind":"avatar","id":"opaque-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"opacity":1},
+      {"kind":"avatar","id":"opaque-overlap-b","size":"default","fallback":"AL"}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "nested-filter-overlap",
+    "translate_x": 0,
+    "opacity": 0.75,
+    "children": [
+      {"kind":"avatar","id":"nested-filter-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"blur":0},
+      {"kind":"avatar","id":"nested-filter-overlap-b","size":"default","fallback":"AL"}
+    ]
   }
 ]

@@ -34,6 +34,27 @@ fn text(
     .map_err(anyhow::Error::from)?;
     Ok(())
 }
+fn motion_props(node: &Value) -> Option<MotionProps> {
+    let translate_x = node["translate_x"].as_f64();
+    let blur = node["blur"].as_f64();
+    let opacity = node["opacity"].as_f64();
+    if translate_x.is_none() && blur.is_none() && opacity.is_none() {
+        return None;
+    }
+    let mut target = visual();
+    if let Some(x) = translate_x {
+        target = target.x(x);
+    }
+    if let Some(radius) = blur {
+        target = target.blur(radius);
+    }
+    if let Some(alpha) = opacity {
+        target = target.opacity(alpha);
+    }
+    // Static browser declarations are already at their target on the first frame.
+    Some(MotionProps::new().initially_target().animate(target))
+}
+
 fn node(
     host: &DynChildrenHandle,
     value: &Value,
@@ -46,7 +67,8 @@ fn node(
     let id = format!("{mode}-{}", v["id"].as_str().unwrap());
     match v["kind"].as_str().unwrap() {
         "row" => {
-            host.push_with::<DynChildren, _>(move |row, _| {
+            let motion_props = motion_props(&v);
+            let configure = move |row: &mut Box<DynChildren>, _: &mut BuildContext<'_>| {
                 row.flex_direction(flex_row())
                     .width(px(56.0))
                     .height(px(32.0));
@@ -55,7 +77,16 @@ fn node(
                     node(&row.handle(), child, &theme, &mode)?;
                 }
                 Ok(())
-            })
+            };
+            if let Some(props) = motion_props {
+                host.push_with::<Motion<DynChildren>, _>(move |motion, ctx| {
+                    configure(&mut motion.view, ctx)?;
+                    motion.configure_motion(ctx, props)?;
+                    Ok(())
+                })
+            } else {
+                host.push_with::<DynChildren, _>(configure)
+            }
             .map_err(anyhow::Error::from)?;
         }
         "group" => {
@@ -93,7 +124,7 @@ fn node(
             .map_err(anyhow::Error::from)?;
         }
         "avatar" => {
-            let translate_x = v["translate_x"].as_f64();
+            let motion_props = motion_props(&v);
             let configure = move |a: &mut Box<Avatar>, ctx: &mut BuildContext<'_>| {
                 let size = match v["size"].as_str().unwrap() {
                     "sm" => AvatarSize::Sm,
@@ -182,14 +213,10 @@ fn node(
                 }
                 Ok(())
             };
-            if let Some(x) = translate_x {
+            if let Some(props) = motion_props {
                 host.push_with::<Motion<Avatar>, _>(move |motion, ctx| {
                     configure(&mut motion.view, ctx)?;
-                    // The reference declares a static transform. The native fixture starts there.
-                    motion.configure_motion(
-                        ctx,
-                        MotionProps::new().initially_target().animate(visual().x(x)),
-                    )?;
+                    motion.configure_motion(ctx, props)?;
                     Ok(())
                 })
             } else {

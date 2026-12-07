@@ -998,6 +998,222 @@
   {
     "box": {
       "height": 32.0,
+      "width": 56.0,
+      "x": 24.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 24.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 24.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 46.0,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 48.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 48.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-blur-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 189.3333282470703,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 189.3333282470703,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 189.3333282470703,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 211.3333282470703,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 213.3333282470703,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 213.3333282470703,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-opaque-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 354.6666564941406,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 354.6666564941406,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 354.6666564941406,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 376.6666564941406,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 378.6666564941406,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 378.6666564941406,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-nested-filter-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
       "width": 32.0,
       "x": 544.0,
       "y": 48.0
@@ -1989,6 +2205,222 @@
     "focusable": false,
     "heading": null,
     "id": "dark-translated-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 544.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 544.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 544.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 566.0,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 568.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 568.0,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-blur-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 709.3333129882812,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 709.3333129882812,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 709.3333129882812,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 731.3333129882812,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 733.3333129882812,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 733.3333129882812,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-opaque-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 874.6666259765625,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 874.6666259765625,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 874.6666259765625,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 896.6666259765625,
+      "y": 926.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 898.6666259765625,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 898.6666259765625,
+      "y": 904.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-nested-filter-overlap-b-fallback",
     "invokable": false
   }
 ]
