@@ -3,6 +3,7 @@ mod context;
 mod layout;
 mod parts;
 mod scroll;
+mod selectors;
 mod skin;
 use gfx_ui::var::StateCell;
 pub use parts::{

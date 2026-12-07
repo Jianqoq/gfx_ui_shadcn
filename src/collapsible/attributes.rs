@@ -79,6 +79,10 @@ impl StateAttributes {
         self.provider.set_source_element(Some(element));
     }
 
+    pub(super) fn bind_source_expanded(&self, open: &gfx_ui::var::StateCell<bool>) {
+        self.provider.bind_source_expanded(Some(open));
+    }
+
     pub(super) fn publish(&self, open: bool, disabled: bool, phase: Phase) {
         // Panel layout and motion samples can repeat the same logical state every frame.
         if self.previous.replace((open, disabled, phase)) != (open, disabled, phase) {

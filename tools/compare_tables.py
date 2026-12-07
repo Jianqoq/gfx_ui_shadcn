@@ -6,8 +6,9 @@ parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default=
 cases=parser.add_mutually_exclusive_group()
 cases.add_argument('--row-spans',action='store_true')
 cases.add_argument('--sections',action='store_true')
+cases.add_argument('--controls',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -17,7 +18,8 @@ for scene in source:
  for expected in scene['rows']:
   ident=expected['id'];actual=nodes.get(ident)
   if actual is None:errors.append(f'{style} {ident}: missing native part');continue
-  if actual['focusable'] or actual['invokable']:errors.append(f'{style} {ident}: invented control capability')
+  if actual['focusable']!=expected.get('focusable',False) or actual['invokable']!=expected.get('invokable',False):
+   errors.append(f'{style} {ident}: unexpected focus or activation capability')
   for field,value in expected['box'].items():
    delta=abs(actual['box'][field]-value);deltas.append((delta,style,ident,field,actual['box'][field],value))
    if delta>0.1:errors.append(f'{style} {ident} {field}: native {actual["box"][field]:.6f}, browser {value:.6f}')
@@ -47,6 +49,25 @@ if args.paint:
  samples=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.controls:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   native_open=pixels(folder/f'native-{capture}-{style}-open.png')
+   browser_open=pixels(folder/f'browser-{capture}-{style}-open.png')
+   native_closed=pixels(folder/f'native-{capture}-{style}-closed.png')
+   browser_closed=pixels(folder/f'browser-{capture}-{style}-closed.png')
+   for mode in ['light','dark']:
+    for row in range(2):
+     box=nodes[f'{mode}-control-states-row-{row}']['box']
+     x=round(box['x']+box['width']-6)
+     y=round(box['y']+box['height']/2)
+     before,after,closed=browser(x,y),browser_open(x,y),browser_closed(x,y)
+     assert (before!=after)==(row==0),(style,mode,row,before,after)
+     assert closed==before,(style,mode,row,closed,before)
+     for left,right in [(native(x,y),before),(native_open(x,y),after),(native_closed(x,y),closed)]:
+      assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,row,left,right)
+      samples+=1
+   continue
   if args.sections:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

@@ -231,11 +231,14 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> TriggerView<W> {
         availability.install_with_disabled_clicks(&mut *self.root, &self.bindings, authored);
         // UIA expand/collapse uses the same guarded activation as the source button.
         let r = reading.clone();
-        self.root.semantic_expandable(
-            &self
-                .bindings
-                .cell([r.dependency()], move || r.get_val().snapshot.open),
-        );
+        let expanded = self
+            .bindings
+            .cell([r.dependency()], move || r.get_val().snapshot.open);
+        self.attributes
+            .as_ref()
+            .unwrap()
+            .bind_source_expanded(expanded.as_state());
+        self.root.semantic_expandable(&expanded);
         let r = reading.clone();
         self.root
             .semantic_controls(&self.bindings.value([r.dependency()], move || {

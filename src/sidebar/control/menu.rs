@@ -457,6 +457,7 @@ impl<W: SidebarMenuLabel> DialogAction for MenuView<W> {
             .cloned()
             .unwrap_or_else(|| StateCell::new(p.variant));
         let expanded = state.expanded.or(p.expanded).cloned();
+        part.bind_source_expanded(expanded.as_ref());
         let link = is_sub || p.href.is_some();
         self.control.install_with_keys(
             self.root.as_mut(),

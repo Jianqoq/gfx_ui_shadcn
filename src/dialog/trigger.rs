@@ -20,11 +20,14 @@ pub struct DialogTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()
     pub root: W,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    source: Option<crate::data::Provider>,
     #[default(std::marker::PhantomData)]
     payload_type: std::marker::PhantomData<P>,
 }
 impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.source = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(
@@ -107,6 +110,10 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
                 .collect()
         }));
         self.bindings.clear();
+        self.source
+            .as_ref()
+            .unwrap()
+            .bind_source_expanded(Some(&expanded));
         model.register_trigger(ctx, id, payload, disabled, &self.bindings, expanded);
         Ok(())
     }

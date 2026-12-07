@@ -1,4 +1,7 @@
 use gfx_ui_shadcn::{
+    checkable::{CheckableEvents, CheckableState},
+    checkbox::{Checkbox, CheckboxProps},
+    data::DataAttributes,
     gfx_ui::{
         build::Widget,
         elements::{DynChildId, DynChildrenHandle, Rect},
@@ -88,6 +91,85 @@ fn columns_share_all_rows_and_resize_without_remounting_cells() {
         assert!((a.bounds.width - 600.0 * 116.0 / 212.0).abs() < 0.01);
     });
 }
+#[test]
+fn a_nested_checkbox_changes_only_the_right_padding_and_releases_it_on_removal() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut cell = TableCell::build(ctx).unwrap();
+        cell.configure(ctx, &theme, TableCellProps::default())
+            .unwrap();
+        let t = theme.clone();
+        let wrapper = cell
+            .handle()
+            .push_with::<gfx_ui_shadcn::gfx_ui::elements::DynChildren, _>(move |wrapper, _| {
+                let t = t.clone();
+                wrapper
+                    .handle()
+                    .push_with::<Checkbox, _>(move |checkbox, ctx| {
+                        checkbox.configure(
+                            ctx,
+                            &t,
+                            &CheckableState::default(),
+                            CheckboxProps {
+                                accessible_name: "Select trade",
+                                ..Default::default()
+                            },
+                            CheckableEvents::default(),
+                        )
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .unwrap()
+            .0;
+        frames::idle(cell.as_mut(), ctx, (300.0, 100.0)).unwrap();
+        let padding = ctx.tree.layout(cell.id()).unwrap().padding;
+        assert_eq!((padding.left, padding.right), (8.0, 0.0));
+        cell.handle().remove(wrapper).unwrap();
+        frames::idle(cell.as_mut(), ctx, (300.0, 100.0)).unwrap();
+        let padding = ctx.tree.layout(cell.id()).unwrap().padding;
+        assert_eq!((padding.left, padding.right), (8.0, 8.0));
+    });
+}
+
+#[test]
+fn table_head_matches_a_hidden_authored_role_and_respects_outer_role_overrides() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut head = TableHead::build(ctx).unwrap();
+        head.configure(ctx, &theme, TableCellProps::default())
+            .unwrap();
+        let handle = head.handle();
+        handle
+            .push_with::<Rect, _>(|root, _| {
+                root.semantic_role(SemanticRole::Checkbox);
+                Ok(())
+            })
+            .unwrap();
+        let hidden = handle
+            .push_with::<DataAttributes<Rect>, _>(|root, ctx| {
+                root.set_source_role(ctx, Some(SemanticRole::Checkbox))?;
+                root.visible(false);
+                Ok(())
+            })
+            .unwrap()
+            .0;
+        handle
+            .push_with::<DataAttributes<DataAttributes<Rect>>, _>(|root, ctx| {
+                root.root
+                    .set_source_role(ctx, Some(SemanticRole::Checkbox))?;
+                root.set_source_role(ctx, Some(SemanticRole::Generic))?;
+                Ok(())
+            })
+            .unwrap();
+        frames::idle(head.as_mut(), ctx, (300.0, 100.0)).unwrap();
+        assert_eq!(ctx.tree.layout(head.id()).unwrap().padding.right, 0.0);
+        handle.remove(hidden).unwrap();
+        frames::idle(head.as_mut(), ctx, (300.0, 100.0)).unwrap();
+        assert_eq!(ctx.tree.layout(head.id()).unwrap().padding.right, 8.0);
+    });
+}
+
 #[test]
 fn invalid_window_reconfiguration_is_rejected_before_retiring_the_table() {
     let mut table = with_build_context(|ctx| {

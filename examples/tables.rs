@@ -61,6 +61,7 @@ fn main() -> anyhow::Result<()> {
             move |ui| async move {
                 let name = fixture::capture_name();
                 let case = match name {
+                    "table-controls" => "light-control-states-head-0-control",
                     "table-sections" => "light-section-order-first-header-cell-0-0",
                     "table-spans" => "light-span-mixed-cell-0-0",
                     _ => "light-default-cell-0-0",
@@ -82,7 +83,10 @@ fn main() -> anyhow::Result<()> {
                 }
                 for node in before.nodes.iter().filter(|n| {
                     n.automation_id.as_ref().is_some_and(|id| {
-                        id.contains("-row-") || id.contains("-cell-") || id.contains("-head-")
+                        !id.ends_with("-control")
+                            && (id.contains("-row-")
+                                || id.contains("-cell-")
+                                || id.contains("-head-"))
                     })
                 }) {
                     assert!(
@@ -95,6 +99,39 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-controls" {
+                    for mode in ["light", "dark"] {
+                        for row in [0, 1] {
+                            let id = format!("{mode}-control-states-cell-{row}-2-control");
+                            ui.find_by_id(&id).await?.click().await?;
+                            let snapshot = ui.semantics_snapshot().await?;
+                            let button = snapshot.unique_node_by_automation_id(&id).unwrap();
+                            assert_eq!(button.expanded, Some(true));
+                            let row = format!("{mode}-control-states-row-{row}");
+                            let initial = before.unique_node_by_automation_id(&row).unwrap();
+                            let current = snapshot.unique_node_by_automation_id(&row).unwrap();
+                            assert_eq!(current.id, initial.id);
+                            assert_eq!(current.bounds, initial.bounds);
+                        }
+                    }
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(3)).await?;
+                    ui.screenshot_full()
+                        .await?
+                        .save(format!("artifacts/native-{name}-{style}-open.png"))?;
+                    for mode in ["light", "dark"] {
+                        let id = format!("{mode}-control-states-cell-0-2-control");
+                        ui.find_by_id(&id).await?.click().await?;
+                        let snapshot = ui.semantics_snapshot().await?;
+                        let button = snapshot.unique_node_by_automation_id(&id).unwrap();
+                        assert_eq!(button.expanded, Some(false));
+                    }
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(3)).await?;
+                    ui.screenshot_full()
+                        .await?
+                        .save(format!("artifacts/native-{name}-{style}-closed.png"))?;
+                }
                 if name != "tables" {
                     return Ok(());
                 }

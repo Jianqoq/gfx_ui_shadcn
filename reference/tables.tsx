@@ -1,12 +1,24 @@
 import * as React from "react";
 import {Table,TableHeader,TableBody,TableFooter,TableRow,TableHead,TableCell,TableCaption} from "./generated/components/table";
+import {Button} from "./generated/components/button";
+import {Checkbox} from "./generated/components/checkbox";
 import cases from "../tests/fixtures/table-cases.json";
 import spanCases from "../tests/fixtures/table-row-span-cases.json";
 import sectionCases from "../tests/fixtures/table-section-cases.json";
+import controlCases from "../tests/fixtures/table-control-cases.json";
+function CellContent({cell,id}) {
+ const [open,setOpen]=React.useState(false);
+ if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
+ if(cell.control==="expand") return <div style={{display:"flex"}}><Button data-testid={id+"-control"} aria-expanded={open} onClick={()=>setOpen(!open)}>{cell.text}</Button></div>;
+ return cell.height ? <div style={{width:20,height:cell.height}}/> : cell.text??cell;
+}
 function TableRows({rows,selected,id,name="body",prefix="",kind="body"}) {
  const Group = {header:TableHeader,body:TableBody,footer:TableFooter}[kind];
  const Cell = kind==="header" ? TableHead : TableCell;
- return <Group data-testid={id(name)}>{rows.map((row,index)=><TableRow key={index} data-testid={id(prefix+"row-"+index)} data-state={selected===index?"selected":undefined}>{row.map((cell,column)=><Cell key={column} colSpan={cell.span||1} rowSpan={cell.rowSpan} data-testid={id(prefix+"cell-"+index+"-"+column)} style={{textAlign:cell.align||"left"}}>{cell.height ? <div style={{width:20,height:cell.height}}/> : cell.text??cell}</Cell>)}</TableRow>)}</Group>;
+ return <Group data-testid={id(name)}>{rows.map((row,index)=><TableRow key={index} data-testid={id(prefix+"row-"+index)} data-state={selected===index?"selected":undefined}>{row.map((cell,column)=>{
+  const name=id(prefix+"cell-"+index+"-"+column);
+  return <Cell key={column} colSpan={cell.span||1} rowSpan={cell.rowSpan} data-testid={name} style={{textAlign:cell.align||"left"}}><CellContent cell={cell} id={name}/></Cell>;
+ })}</TableRow>)}</Group>;
 }
 function InvoiceTable({node,mode}) {
  const id=(part)=>`${mode}-${node.id}-${part}`;
@@ -14,7 +26,7 @@ function InvoiceTable({node,mode}) {
   <Table data-testid={id("table")}>
    {(node.captions||[node.caption].filter(Boolean)).map((caption,index)=><TableCaption key={index} data-testid={id(node.captions?`caption-${index}`:"caption")}>{caption}</TableCaption>)}
    {node.sections ? node.sections.map(section=><TableRows key={section.id} rows={section.rows} name={section.id} prefix={section.id+"-"} kind={section.kind} id={id}/>) : <>
-    <TableHeader data-testid={id("header")}><TableRow data-testid={id("head-row")}>{node.head.map((label,index)=><TableHead key={index} data-testid={id(`head-${index}`)}>{label}</TableHead>)}</TableRow></TableHeader>
+    <TableHeader data-testid={id("header")}><TableRow data-testid={id("head-row")}>{node.head.map((cell,index)=><TableHead key={index} data-testid={id(`head-${index}`)}><CellContent cell={cell} id={id(`head-${index}`)}/></TableHead>)}</TableRow></TableHeader>
     <TableRows rows={node.rows} selected={node.selected} id={id}/>
     {node.secondRows&&<TableRows rows={node.secondRows} id={id} name="body-2" prefix="second-"/>}
     {node.footer&&<TableFooter data-testid={id("footer")}><TableRow data-testid={id("footer-row")}>{node.footer.map((cell,index)=><TableCell key={index} colSpan={cell.span||1} data-testid={id(`footer-cell-${index}`)} style={{textAlign:cell.align||"left"}}>{cell.text}</TableCell>)}</TableRow></TableFooter>}
@@ -23,6 +35,6 @@ function InvoiceTable({node,mode}) {
 }
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
- const selectedCases = params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><InvoiceTable key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

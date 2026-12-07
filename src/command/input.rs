@@ -45,12 +45,15 @@ pub struct CommandInput {
     pub icon: Svg,
     #[default(None)]
     owner: Option<Owner>,
+    #[default(None)]
+    source: Option<crate::data::Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl CommandInput {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Command Input")?);
+        self.source = Some(crate::data::Provider::new(ctx, self.editor.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
 
@@ -157,6 +160,10 @@ impl CommandInput {
             },
         )?;
         let root = &mut self.editor.root.root;
+        self.source
+            .as_ref()
+            .unwrap()
+            .set_source_expanded(Some(true));
         root.semantic_role(SemanticRole::EditableComboBox)
             .semantic_expanded(true)
             .semantic_has_popup(SemanticPopup::ListBox)

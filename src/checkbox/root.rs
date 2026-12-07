@@ -252,6 +252,7 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
             let semantics = root.semantics_handle();
             self.bindings.on_retire(move || semantics.clear_controls());
         }
+        data.set_source_role(Some(SemanticRole::Checkbox));
         root.semantic_role(SemanticRole::Checkbox)
             .semantic_indeterminate(&mixed)
             .default_width(px(16.0))

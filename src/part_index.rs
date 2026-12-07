@@ -14,6 +14,7 @@ use std::{
 pub(crate) trait Family: Sized + 'static {
     const NAME: &'static str;
     const ATTRIBUTE_SELECTORS: bool = false;
+    const SOURCE_ARIA_SELECTORS: bool = false;
     type Kind: Copy + 'static;
     type Scope: Copy + PartialEq + 'static;
     type Facts: Copy + Default + PartialEq + 'static;
@@ -31,10 +32,18 @@ pub(crate) struct Entry<F: Family> {
     alive: Cell<bool>,
     facts: StateCell<F::Facts>,
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct PreparedRevision {
+    topology: u64,
+    parts: u64,
+    presence: u64,
+    data: u64,
+    source_aria: u64,
+}
 struct Index<F: Family> {
     entries: RefCell<HashMap<ElementId, Weak<Entry<F>>>>,
     revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64, u64, u64)>>,
+    prepared: Cell<Option<PreparedRevision>>,
     data: crate::data::Reading,
     redraw: Weak<Cell<bool>>,
 }
@@ -55,16 +64,21 @@ impl<F: Family> Index<F> {
         }
     }
     fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        let key = (
-            ctx.tree.structure_generation(),
-            self.revision.get(),
-            self.data.presence_revision(),
-            if F::ATTRIBUTE_SELECTORS {
+        let key = PreparedRevision {
+            topology: ctx.tree.structure_generation(),
+            parts: self.revision.get(),
+            presence: self.data.presence_revision(),
+            data: if F::ATTRIBUTE_SELECTORS {
                 self.data.revision()
             } else {
                 0
             },
-        );
+            source_aria: if F::SOURCE_ARIA_SELECTORS {
+                self.data.aria_revision()
+            } else {
+                0
+            },
+        };
         if self.prepared.get() == Some(key) {
             return Ok(());
         }

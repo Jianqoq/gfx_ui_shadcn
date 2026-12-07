@@ -205,6 +205,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
         let view = model.view();
+        self.data.bind_source_expanded(Some(&view.open));
         let own = props.disabled.cloned().unwrap_or_default();
         let root_disabled = view.disabled.clone();
         let base = self

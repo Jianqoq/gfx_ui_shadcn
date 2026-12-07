@@ -71,6 +71,20 @@ Hover binds one retained color transition to the actual row. Shared-column input
 and text content are not replaced by hover/selection. Reconfiguration retires the prior selected
 source and timeline. Validation rejects foreign/retired windows before retiring working bindings.
 
+A mounted descendant declaring `role="checkbox"` removes the right padding on its TableHead
+and TableCell ancestors. A descendant declaring `aria-expanded="true"` gives its TableRow
+ancestors the hover tint. Selection keeps its full background when either tint condition applies.
+These selectors follow source ancestry, so mounted hidden children count and Portal content
+matches only inside its own physical source tree. Previously Table used fixed cell padding and
+only read its own hover and selected state. Source declarations now publish through their existing
+control bindings, with a dedicated selector revision. An expansion change updates the row's
+Motion binding while the column formatter keeps its measured layout. Checkbox padding changes
+flow through the usual content measurement and shared column pass.
+
+`DataAttributes::set_source_role` and `DataAttributes::bind_source_expanded` let a caller declare
+these source attributes on a custom native root. A declaration overrides the wrapped root's
+value until it is removed. Native semantics remain independently configurable on that root.
+
 The overflow viewport clips its retained content, consumes actual horizontal wheel/semantic scroll
 movement and leaves vertical continuation untouched. Changing the range clamps the offset once.
 Scrolling applies a retained native view transform; it does not reshape text or recompute columns.
@@ -108,15 +122,28 @@ Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
 boxes exactly, and 20 footer background and exterior rule samples matched within two RGB levels.
 
+Set `SHADCN_TEST_TABLE_CONTROLS=1` for both captures and run
+`python tools/compare_tables.py --controls --paint` for head and body checkboxes, passive
+table parts, and real button activation on ordinary and selected rows. The fixture checks
+retained row bounds and paint before expansion, while expanded, and after closing.
+Across both styles and palettes, all 76 measured boxes matched within 0.036026 logical
+pixels and all 24 row background samples matched within two levels per RGB channel.
+
 ## Remaining fidelity gates
 
 Explicit/min/max/percentage row and column constraints beyond the automatic formatting cases,
-non-default wrapping and empty/misparented HTML table repair remain required. The complete
-checkbox-descendant padding and aria-expanded descendant selectors need native tree evidence.
-Nested/hidden controls, keyboard and native scrollbar interaction,
+non-default wrapping and empty/misparented HTML table repair remain required. Broader nested
+control interaction, keyboard and native scrollbar interaction,
 table header/cell accessibility relationships, alternate directions,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
+
+The control fixture exposes one remaining raster gap. A selected following row can paint over
+the shared horizontal rule, because the current rule paints inside the preceding row's subtree.
+For example at Nova light x=450, y=145 the expanded fixture has native RGB 245/245/245 and
+browser RGB 229/229/229. The row background samples measure away from this boundary.
+The prior standard fixture captures under `docs/screenshots` show the same mismatch at
+x=454, y=133 when the selected second row follows an ordinary first row.
 
 The standard-layout real-window run matched 316 independent native/browser boxes across both styles and
 palettes, including actual 80px horizontal pointer-wheel movement. Maximum raw coordinate/size

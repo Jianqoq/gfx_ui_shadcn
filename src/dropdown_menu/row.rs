@@ -112,6 +112,8 @@ pub struct DropdownMenuItem {
     owner: Option<Owner>,
     #[default(None)]
     shortcut: Option<scoped::Provider<ShortcutHighlight>>,
+    #[default(None)]
+    source: Option<crate::data::Provider>,
     #[default(StateCell::new(false))]
     focused: StateCell<bool>,
     #[default(StateCell::new(None))]
@@ -228,8 +230,18 @@ impl DropdownMenuItem {
         }
         let child = if let Kind::Submenu { child, hover } = &kind {
             self.bind_submenu(ctx, child, *hover, &effective_disabled, &expanded)?;
+            if self.source.is_none() {
+                self.source = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
+            }
+            self.source
+                .as_ref()
+                .unwrap()
+                .bind_source_expanded(Some(&expanded));
             Some(child.clone())
         } else {
+            if let Some(source) = &self.source {
+                source.bind_source_expanded(None);
+            }
             None
         };
         self.paint(

@@ -169,6 +169,7 @@ impl Accessory {
         let own_disabled = props.disabled.cloned().unwrap_or_default();
         let disabled = availability.bind_control_disabled(b, &own_disabled);
         let expanded = props.expanded.cloned().unwrap_or_default();
+        part.bind_source_expanded(props.expanded);
         self.control.install(self.root.as_mut(), ctx, b, &disabled);
         self.root.semantic_disabled(&disabled);
         let authored_name = !props.label.trim().is_empty();

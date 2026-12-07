@@ -1,5 +1,8 @@
 //! Source-authored table inputs shared by tests and real native-window acceptance.
 use gfx_ui_shadcn::{
+    button::{Button, ButtonEvents, ButtonProps},
+    checkable::{CheckableEvents, CheckableState},
+    checkbox::{Checkbox, CheckboxProps},
     gfx_ui::{
         self,
         build::Widget,
@@ -7,6 +10,7 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         prelude::*,
         text::{TextWeight, TextWrap},
+        var::StateCell,
     },
     style::Style,
     table::*,
@@ -15,6 +19,7 @@ use gfx_ui_shadcn::{
 use serde_json::Value;
 pub fn cases() -> Value {
     let cases = match capture_name() {
+        "table-controls" => include_str!("../../tests/fixtures/table-control-cases.json"),
         "table-sections" => include_str!("../../tests/fixtures/table-section-cases.json"),
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
         _ => include_str!("../../tests/fixtures/table-cases.json"),
@@ -22,7 +27,9 @@ pub fn cases() -> Value {
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_SECTIONS").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_CONTROLS").is_some() {
+        "table-controls"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_SECTIONS").is_some() {
         "table-sections"
     } else if std::env::var_os("SHADCN_TEST_TABLE_ROW_SPAN").is_some() {
         "table-spans"
@@ -51,6 +58,70 @@ fn text(host: &DynChildrenHandle, value: &str) -> gfx_ui::errors::Result<()> {
     .map_err(anyhow::Error::from)?;
     Ok(())
 }
+
+fn content(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    value: &Value,
+    label: &str,
+    id: &str,
+) -> gfx_ui::errors::Result<()> {
+    let id = format!("{id}-control");
+    let theme = theme.clone();
+    match value["control"].as_str() {
+        Some("checkbox") => {
+            host.push_with::<Checkbox, _>(move |checkbox, ctx| {
+                checkbox.automation_id(id);
+                checkbox.configure(
+                    ctx,
+                    &theme,
+                    &CheckableState::default(),
+                    CheckboxProps {
+                        accessible_name: "Select",
+                        ..Default::default()
+                    },
+                    CheckableEvents::default(),
+                )
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+        Some("expand") => {
+            let label = label.to_owned();
+            host.push_with::<Button, _>(move |button, ctx| {
+                let expanded = StateCell::new(false);
+                let change = expanded.clone();
+                button.automation_id(id);
+                button.configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: &label,
+                        expanded: Some(&expanded),
+                        ..Default::default()
+                    },
+                    ButtonEvents::new(move |_| {
+                        change.set(!change.get_val());
+                        Ok(())
+                    }),
+                )
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+        _ => {
+            if let Some(height) = value["height"].as_f64().map(|height| height as f32) {
+                host.push_with::<Rect, _>(move |content, _| {
+                    content.width(px(20.0)).height(px(height));
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+            } else {
+                text(host, label)?;
+            }
+        }
+    }
+    Ok(())
+}
+
 fn cells(
     host: &DynChildrenHandle,
     cells: &Value,
@@ -68,7 +139,6 @@ fn cells(
             .unwrap()
             .to_owned();
         let row_span = value["rowSpan"].as_u64().unwrap_or(1) as usize;
-        let fixed_height = value["height"].as_f64().map(|height| height as f32);
         let props = TableCellProps {
             col_span: value["span"].as_u64().unwrap_or(1) as usize,
             align: match value["align"].as_str() {
@@ -81,26 +151,16 @@ fn cells(
             host.push_with::<TableHead, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
                 cell.set_row_span(row_span);
-                cell.automation_id(id);
-                text(&cell.handle(), &label)
+                cell.automation_id(&id);
+                content(&cell.handle(), &theme, &value, &label, &id)
             })
             .map_err(anyhow::Error::from)?;
         } else {
             host.push_with::<TableCell, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
                 cell.set_row_span(row_span);
-                cell.automation_id(id);
-                if let Some(height) = fixed_height {
-                    cell.handle()
-                        .push_with::<Rect, _>(move |content, _| {
-                            content.width(px(20.0)).height(px(height));
-                            Ok(())
-                        })
-                        .map_err(anyhow::Error::from)?;
-                    Ok(())
-                } else {
-                    text(&cell.handle(), &label)
-                }
+                cell.automation_id(&id);
+                content(&cell.handle(), &theme, &value, &label, &id)
             })
             .map_err(anyhow::Error::from)?;
         }

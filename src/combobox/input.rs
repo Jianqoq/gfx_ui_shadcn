@@ -55,6 +55,7 @@ pub(super) struct InputSurface {
 pub struct ComboboxInput<T: Clone + PartialEq + 'static = String> {
     #[widget_trace]
     inner: Box<InputSurface>,
+    source: crate::data::Provider,
     bindings: Bindings,
     chips: super::chips::reading::Reading<T>,
     owner: crate::owner::Owner,
@@ -74,12 +75,14 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
     }
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = InputSurface::build(ctx)?;
+        let source = crate::data::Provider::new(ctx, inner.input.root.as_ref())?;
         let owner = crate::owner::Owner::new(ctx, inner.root.as_ref(), "Combobox Input")?;
         let chips = super::chips::reading::Reading::new(ctx, inner.input.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
+            source,
             bindings,
             chips,
             owner,
@@ -168,6 +171,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             &self.bindings,
             &self.chips,
         )?;
+        self.source.bind_source_expanded(Some(&model.0.view.open));
         self.inner.addon.configure(
             ctx,
             theme,

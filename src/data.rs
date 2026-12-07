@@ -9,7 +9,8 @@ use gfx_ui::{
     ids::ElementId,
     layout::{LayoutTreeScope, StyleExt},
     macros::component,
-    var::State,
+    semantics::SemanticRole,
+    var::{State, StateCell},
 };
 pub(crate) use native_disabled::{FieldOpacity, NativeDisabledControl};
 pub(crate) use presence::Presence;
@@ -48,6 +49,7 @@ struct Index {
     presence_revision: Cell<u64>,
     slot_revision: Cell<u64>,
     element_revision: Cell<u64>,
+    aria_revision: Cell<u64>,
     disabled_fields: native_disabled::DisabledFields,
     entries: RefCell<HashMap<ElementId, BTreeMap<u64, Weak<Entry>>>>,
     redraw: Weak<Cell<bool>>,
@@ -61,6 +63,7 @@ impl Index {
             presence_revision: Cell::new(0),
             slot_revision: Cell::new(0),
             element_revision: Cell::new(0),
+            aria_revision: Cell::new(0),
             disabled_fields: native_disabled::DisabledFields::default(),
             entries: RefCell::default(),
             redraw,
@@ -127,6 +130,13 @@ impl Index {
         self.element_revision
             .set(self.element_revision.get().wrapping_add(1));
     }
+    fn aria_changed(&self) {
+        self.aria_revision
+            .set(self.aria_revision.get().wrapping_add(1));
+        if let Some(redraw) = self.redraw.upgrade() {
+            redraw.set(true);
+        }
+    }
     fn slot_changed(&self) {
         self.slot_revision
             .set(self.slot_revision.get().wrapping_add(1));
@@ -150,6 +160,9 @@ struct Entry {
     boundary: Cell<source::Boundary>,
     named_group: Cell<Option<source::NamedGroup>>,
     source_element: Cell<Option<SourceElement>>,
+    source_role: Cell<Option<SemanticRole>>,
+    source_expanded: Cell<Option<bool>>,
+    expanded_bindings: RefCell<Option<Bindings>>,
     source: RefCell<Option<State<Attributes>>>,
     index: Weak<Index>,
     bindings: Bindings,
@@ -202,9 +215,15 @@ impl Entry {
         self.alive.set(false);
         self.generation.set(self.generation.get().wrapping_add(1));
         self.bindings.clear();
+        if let Some(bindings) = self.expanded_bindings.take() {
+            bindings.clear();
+        }
         self.source.borrow_mut().take();
         let had_slot = self.values.take().0.contains_key("slot");
         if let Some(index) = index {
+            if self.source_role.get().is_some() || self.source_expanded.get().is_some() {
+                index.aria_changed();
+            }
             if self.source_element.get().is_some() {
                 index.element_changed();
             }
@@ -270,6 +289,9 @@ impl Provider {
             boundary: Cell::new(source::Boundary::None),
             named_group: Cell::new(None),
             source_element: Cell::new(None),
+            source_role: Cell::new(None),
+            source_expanded: Cell::new(None),
+            expanded_bindings: RefCell::default(),
             source: RefCell::default(),
             index: reading.0,
             bindings: Bindings::default(),
@@ -538,6 +560,32 @@ impl<W: Widget + StyleExt> DataAttributes<W> {
 
     pub fn configure(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
         self.provider.as_ref().unwrap().bind(ctx, source)
+    }
+
+    /// Declare an explicit role for source selectors on a custom root.
+    /// Passing None restores any declaration from its wrapped component.
+    pub fn set_source_role(
+        &self,
+        ctx: &BuildContext,
+        role: Option<SemanticRole>,
+    ) -> anyhow::Result<()> {
+        let provider = self.provider.as_ref().unwrap();
+        provider.validate(ctx)?;
+        provider.set_source_role(role);
+        Ok(())
+    }
+
+    /// Bind an authored aria-expanded attribute for source selectors on a custom root.
+    /// The semantic expansion state and its actions are configured on the native widget.
+    pub fn bind_source_expanded(
+        &self,
+        ctx: &BuildContext,
+        expanded: Option<&StateCell<bool>>,
+    ) -> anyhow::Result<()> {
+        let provider = self.provider.as_ref().unwrap();
+        provider.validate(ctx)?;
+        provider.bind_source_expanded(expanded);
+        Ok(())
     }
 }
 

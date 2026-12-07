@@ -1,7 +1,7 @@
 use super::{
     CellAlign, TableCellProps, TableRowState,
     context::{Kind, Part, Scope},
-    skin,
+    selectors, skin,
 };
 use crate::{native_alias::native_alias, theme::Theme};
 use gfx_ui::{
@@ -32,6 +32,7 @@ pub struct TablePart<R: Recipe> {
     #[widget_trace]
     pub inner: Box<TableSurface>,
     part: Part,
+    selectors: Option<selectors::Part>,
     scope: StateCell<Scope>,
     hover: StateCell<bool>,
     scroll: Option<super::scroll::Scroll>,
@@ -40,6 +41,15 @@ pub struct TablePart<R: Recipe> {
 fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TablePart<R>>> {
     let mut inner = TableSurface::build(ctx)?;
     let part = Part::new(ctx, inner.as_ref(), R::KIND)?;
+    let selectors = if R::KIND.cell() || R::KIND == Kind::Row {
+        let mut selectors = selectors::Part::new(ctx, inner.as_ref(), R::KIND)?;
+        if R::KIND.cell() {
+            selectors.verify_layout_inputs(ctx)?;
+        }
+        Some(selectors)
+    } else {
+        None
+    };
     let hover = StateCell::new(false);
     if R::KIND == Kind::Row {
         let state = hover.clone();
@@ -61,6 +71,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
     Ok(Box::new(TablePart {
         inner,
         part,
+        selectors,
         scope: StateCell::new(Scope::default()),
         hover,
         scroll,
@@ -73,6 +84,9 @@ fn before<R: Recipe>(
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     v.part.prepare(ctx)?;
+    if let Some(selectors) = &v.selectors {
+        selectors.prepare(ctx)?;
+    }
     v.inner.before_compute_layout(ctx, visible)
 }
 fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
@@ -127,8 +141,11 @@ impl<R: Recipe> TablePart<R> {
             &self.part,
             theme,
             align,
-            selected,
-            &self.hover,
+            skin::Presentation {
+                selected,
+                hover: &self.hover,
+                selectors: self.selectors.as_ref(),
+            },
         )
     }
 }

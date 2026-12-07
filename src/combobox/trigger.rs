@@ -186,6 +186,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             false,
         );
         let open = model.0.view.open.clone();
+        self.data.bind_source_expanded(Some(&open));
         let disabled_data = disabled.clone();
         let empty = model.0.view.empty.clone();
         let has = model.0.view.has_value.clone();

@@ -185,6 +185,9 @@ impl Part {
     pub fn set_source_element(&self, element: data::SourceElement) {
         self.attributes.set_source_element(Some(element));
     }
+    pub fn bind_source_expanded(&self, expanded: Option<&StateCell<bool>>) {
+        self.attributes.bind_source_expanded(expanded);
+    }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.member.prepare(ctx)
     }

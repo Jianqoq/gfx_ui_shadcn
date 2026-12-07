@@ -655,6 +655,7 @@ impl Skin {
             semantics.clear_name();
         }
         root.semantic_invalid(&invalid);
+        self.data.bind_source_expanded(props.expanded);
         if props.expanded.is_some() {
             root.semantic_expanded(&expanded);
         } else {

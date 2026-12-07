@@ -1,8 +1,10 @@
 //! Physical source ancestry is distinct from retained component/context ownership.
-use super::{Provider, Reading};
+use super::{Entry, Provider, Reading};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
+    semantics::SemanticRole,
+    var::StateCell,
 };
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -59,6 +61,38 @@ impl Portal {
     }
 }
 impl Provider {
+    pub(crate) fn set_source_role(&self, role: Option<SemanticRole>) {
+        if self.0.source_role.replace(role) != role
+            && let Some(index) = self.0.index.upgrade()
+        {
+            index.aria_changed();
+        }
+    }
+
+    pub(crate) fn bind_source_expanded(&self, expanded: Option<&StateCell<bool>>) {
+        let Some(expanded) = expanded else {
+            self.set_source_expanded(None);
+            return;
+        };
+        let bindings = crate::bindings::Bindings::default();
+        if let Some(previous) = self.0.expanded_bindings.replace(Some(bindings.clone())) {
+            previous.clear();
+        }
+        let weak = std::rc::Rc::downgrade(&self.0);
+        bindings.watch(expanded, move |value| {
+            if let Some(entry) = weak.upgrade() {
+                set_expanded(&entry, Some(value));
+            }
+        });
+    }
+
+    pub(crate) fn set_source_expanded(&self, expanded: Option<bool>) {
+        if let Some(bindings) = self.0.expanded_bindings.take() {
+            bindings.clear();
+        }
+        set_expanded(&self.0, expanded);
+    }
+
     pub(crate) fn button(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {
         let provider = Self::new(ctx, root)?;
         provider.set_source_element(Some(SourceElement::Button));
@@ -103,6 +137,68 @@ impl Provider {
             index.presence_changed();
         }
         Ok(provider)
+    }
+}
+
+fn set_expanded(entry: &Entry, expanded: Option<bool>) {
+    if entry.alive.get()
+        && entry.source_expanded.replace(expanded) != expanded
+        && let Some(index) = entry.index.upgrade()
+    {
+        index.aria_changed();
+    }
+}
+
+pub(crate) struct AriaMarker {
+    pub id: ElementId,
+    pub checkbox: bool,
+    pub expanded: bool,
+}
+
+impl Reading {
+    pub(crate) fn aria_revision(&self) -> u64 {
+        self.0
+            .upgrade()
+            .map_or(0, |index| index.aria_revision.get())
+    }
+
+    pub(crate) fn aria_markers(&self, ctx: &BuildContext) -> Vec<AriaMarker> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Vec::new();
+        };
+        if index.aria_revision.get() == 0 {
+            return Vec::new();
+        }
+        index
+            .entries
+            .borrow()
+            .iter()
+            .filter_map(|(&id, owners)| {
+                let mut role = None;
+                let mut expanded = None;
+                for entry in owners.values().rev().filter_map(std::rc::Weak::upgrade) {
+                    if !entry.alive.get() {
+                        continue;
+                    }
+                    role = role.or(entry.source_role.get());
+                    expanded = expanded.or(entry.source_expanded.get());
+                    if role.is_some() && expanded.is_some() {
+                        break;
+                    }
+                }
+                let checkbox = role == Some(SemanticRole::Checkbox);
+                let expanded = expanded == Some(true);
+                ((checkbox || expanded) && index.mounted(ctx, id)).then_some(AriaMarker {
+                    id,
+                    checkbox,
+                    expanded,
+                })
+            })
+            .collect()
     }
 }
 fn effective_element(

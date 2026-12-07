@@ -160,6 +160,11 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         let b = &self.bindings;
         let active = model.active_trigger.clone();
         let expanded = b.cell([active.dependency()], move || active.get_val() == Some(id));
+        self.inner
+            .source_element
+            .as_ref()
+            .unwrap()
+            .bind_source_expanded(Some(expanded.as_state()));
         let sem = self.inner.root.semantics_handle();
         let popup = model.popup_id();
         b.watch(expanded.as_state(), move |open| {

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "control-states",
+    "width": 440,
+    "head": [{"text":"", "control":"checkbox"}, "Instrument", "Status"],
+    "rows": [
+      [{"text":"", "control":"checkbox"}, {"text":"AAPL"}, {"text":"Details", "control":"expand"}],
+      [{"text":""}, {"text":"MSFT"}, {"text":"Details", "control":"expand"}]
+    ],
+    "selected": 1
+  }
+]

@@ -3,6 +3,7 @@ use super::{
     CellAlign,
     context::{Kind, Part},
     parts::TableSurface,
+    selectors,
 };
 use crate::{
     motion,
@@ -18,14 +19,20 @@ use gfx_ui::{
     text::{TextStyle, TextWeight},
     var::StateCell,
 };
+
+pub(super) struct Presentation<'a> {
+    pub selected: Option<&'a StateCell<bool>>,
+    pub hover: &'a StateCell<bool>,
+    pub selectors: Option<&'a selectors::Part>,
+}
+
 pub(super) fn install(
     ctx: &mut BuildContext,
     v: &mut TableSurface,
     part: &Part,
     theme: &Theme,
     align: CellAlign,
-    selected: Option<&StateCell<bool>>,
-    hover: &StateCell<bool>,
+    presentation: Presentation<'_>,
 ) -> gfx_ui::errors::Result<()> {
     let kind = part.kind();
     let b = &part.bindings;
@@ -99,20 +106,22 @@ pub(super) fn install(
             });
             v.root.height(&height);
             v.content.height(&height);
-            let selected = selected.cloned().unwrap_or_default();
-            let hovered = hover.clone();
+            let selected = presentation.selected.cloned().unwrap_or_default();
+            let hovered = presentation.hover.clone();
+            let source = presentation.selectors.unwrap().facts();
             let tokens = theme.tokens.clone();
             let target = b.cell(
                 [
                     selected.dependency(),
                     hovered.dependency(),
+                    source.dependency(),
                     tokens.dependency(),
                 ],
                 move || {
                     let t = tokens.get_val();
                     if selected.get_val() {
                         t.muted
-                    } else if hovered.get_val() {
+                    } else if hovered.get_val() || source.get_val().expanded {
                         alpha(t.muted, 0.5)
                     } else {
                         Color::TRANSPARENT
@@ -138,7 +147,16 @@ pub(super) fn install(
                     CellAlign::Center => justify_center(),
                     CellAlign::Right => taffy::AlignContent::END,
                 });
-            v.root.pad_left(px(8.0)).pad_right(px(8.0));
+            let source = presentation.selectors.unwrap().facts();
+            v.root
+                .pad_left(px(8.0))
+                .pad_right(&b.cell([source.dependency()], move || {
+                    taffy::LengthPercentage::length(if source.get_val().checkbox {
+                        0.0
+                    } else {
+                        8.0
+                    })
+                }));
             if kind == Kind::Cell {
                 v.root.pad_top(px(8.0)).pad_bottom(px(8.0));
             }

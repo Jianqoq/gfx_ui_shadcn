@@ -17,6 +17,7 @@ use gfx_ui::{
 pub struct ComboboxChipsInput<T: Clone + PartialEq + 'static = String> {
     #[widget_trace]
     inner: Box<Input>,
+    source: crate::data::Provider,
     owner: Owner,
     bindings: Bindings,
     chips: super::chips::reading::Reading<T>,
@@ -27,12 +28,14 @@ pub struct ComboboxChipsInput<T: Clone + PartialEq + 'static = String> {
 impl<T: Clone + PartialEq + 'static> ComboboxChipsInput<T> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = Input::build(ctx)?;
+        let source = crate::data::Provider::new(ctx, inner.as_ref())?;
         let owner = Owner::new(ctx, inner.as_ref(), "Combobox ChipsInput")?;
         let chips = super::chips::reading::Reading::new(ctx, inner.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
+            source,
             owner,
             bindings,
             chips,
@@ -52,7 +55,8 @@ impl<T: Clone + PartialEq + 'static> ComboboxChipsInput<T> {
         props: InputProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
-        context.model()?.validate_part(ctx, self.inner.as_ref())?;
+        let model = context.model()?;
+        model.validate_part(ctx, self.inner.as_ref())?;
         self.bindings.clear();
         self.inner.root.unstyled = true;
         super::editor::configure(
@@ -67,6 +71,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxChipsInput<T> {
             &self.bindings,
             &self.chips,
         )?;
+        self.source.bind_source_expanded(Some(&model.0.view.open));
         // Source's bare input is flex:1, min-width:4rem, with no control-height/padding.
         self.inner
             .width(px(0.0))

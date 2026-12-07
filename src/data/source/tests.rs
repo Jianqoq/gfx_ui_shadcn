@@ -3,6 +3,38 @@ use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context, var::St
 use std::rc::Rc;
 
 #[test]
+fn authored_expansion_rebinds_without_changing_data_and_honors_an_outer_false() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let inner = Provider::new(ctx, root.as_ref()).unwrap();
+        let outer = Provider::new(ctx, root.as_ref()).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
+        let ordinary = reading.revision();
+        let old = StateCell::new(true);
+        let current = StateCell::new(false);
+        inner.bind_source_expanded(Some(&old));
+        assert!(reading.aria_markers(ctx)[0].expanded);
+        outer.set_source_expanded(Some(false));
+        assert!(reading.aria_markers(ctx).is_empty());
+        inner.bind_source_expanded(Some(&current));
+        outer.set_source_expanded(None);
+        let rebound = reading.aria_revision();
+        old.set(false);
+        old.set(true);
+        assert_eq!(reading.aria_revision(), rebound);
+        assert!(reading.aria_markers(ctx).is_empty());
+        current.set(true);
+        assert!(reading.aria_markers(ctx)[0].expanded);
+        assert_eq!(reading.revision(), ordinary);
+        drop(inner);
+        assert!(reading.aria_markers(ctx).is_empty());
+        let retired = reading.aria_revision();
+        current.set(false);
+        assert_eq!(reading.aria_revision(), retired);
+    });
+}
+
+#[test]
 fn source_ancestors_edges_and_retirement_follow_the_physical_portal() {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();

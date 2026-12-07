@@ -4,15 +4,46 @@ import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
 const spans=Boolean(process.env.SHADCN_TEST_TABLE_ROW_SPAN);
 const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
-const capture = sections ? "table-sections" : spans ? "table-spans" : "tables";
+const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
+const capture = controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
-  const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth}}));
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(controls){
+   assert.equal(get("control-states-head-0").padding[1],"0px");
+   assert.equal(get("control-states-cell-0-0").padding[1],"0px");
+   assert.equal(get("control-states-cell-1-0").padding[1],"8px");
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   for(const mode of ["light","dark"]) {
+    for(const row of [0,1]){
+     const button=page.getByTestId(`${mode}-control-states-cell-${row}-2-control`);
+     await button.click();
+     assert.equal(await button.getAttribute("aria-expanded"),"true");
+     const id=`${mode}-control-states-row-${row}`;
+     const bounds=await page.getByTestId(id).evaluate(element=>{
+      const {x,y,width,height}=element.getBoundingClientRect();
+      return {x,y,width,height};
+     });
+     assert.deepEqual(bounds,rows.find(row=>row.id===id).box);
+    }
+   }
+   await page.mouse.move(1000,1050);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}-open.png`),animations:"disabled"});
+   for(const mode of ["light","dark"]) {
+    const button=page.getByTestId(`${mode}-control-states-cell-0-2-control`);
+    await button.click();
+    assert.equal(await button.getAttribute("aria-expanded"),"false");
+   }
+   await page.mouse.move(1000,1050);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}-closed.png`),animations:"disabled"});
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   if(sections){
    const y=id=>get(id).box.y;
    for (const fixture of ["section-order","section-empty"]) {
