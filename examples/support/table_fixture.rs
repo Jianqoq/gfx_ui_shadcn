@@ -19,6 +19,9 @@ use gfx_ui_shadcn::{
     theme::{Mode, Theme},
 };
 use serde_json::Value;
+#[path = "table_header_roles.rs"]
+mod header_roles;
+
 pub fn cases() -> Value {
     let cases = match capture_name() {
         "table-controls" => include_str!("../../tests/fixtures/table-control-cases.json"),
@@ -33,12 +36,15 @@ pub fn cases() -> Value {
         "table-cell-wrapping" => {
             include_str!("../../tests/fixtures/table-cell-wrapping-cases.json")
         }
+        "table-header-roles" => include_str!("../../tests/fixtures/table-header-role-cases.json"),
         _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_HEADER_ROLES").is_some() {
+        "table-header-roles"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
         "table-caption-sizing"
@@ -60,6 +66,9 @@ pub fn capture_name() -> &'static str {
 }
 
 pub fn row_count(node: &Value) -> usize {
+    if node["cells"].is_array() {
+        return 1;
+    }
     if let Some(sections) = node["sections"].as_array() {
         return sections
             .iter()
@@ -350,6 +359,15 @@ fn table(
         table.automation_id(format!("{prefix}-viewport"));
         table.inner.content.automation_id(format!("{prefix}-table"));
         let host = table.handle();
+        if let Some(cells) = node["cells"].as_array() {
+            caption(
+                &host,
+                &theme,
+                format!("{prefix}-caption"),
+                node["id"].clone(),
+            )?;
+            return header_roles::add_body(&host, &theme, cells, &prefix);
+        }
         let captions: Vec<_> = if let Some(values) = node["captions"].as_array() {
             values
                 .iter()
@@ -539,7 +557,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                         .handle()
                         .push_with::<DynChildren, _>(move |section, _| {
                             section
-                                .width(px(node["width"].as_f64().unwrap() as f32))
+                                .width(px(node["width"].as_f64().unwrap_or(472.0) as f32))
                                 .flex_direction(flex_column())
                                 .gap(px(8.0))
                                 .flex_shrink(0.0);

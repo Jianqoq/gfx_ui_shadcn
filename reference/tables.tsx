@@ -11,6 +11,7 @@ import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
 import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
 import wrappingCases from "../tests/fixtures/table-cell-wrapping-cases.json";
+import headerRoleCases from "../tests/fixtures/table-header-role-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
@@ -58,8 +59,19 @@ function InvoiceTable({node,mode}) {
     if(element?.firstElementChild instanceof HTMLElement) element.firstElementChild.style.height="100%";
   }}>{table}</div> : node.direction ? <div dir={node.direction}>{table}</div> : table}</section>;
 }
+function HeaderRoleTable({node,mode}) {
+ return <Table data-testid={mode+"-"+node.id+"-table"}>
+  <TableCaption>{node.id}</TableCaption>
+  <TableBody><TableRow>{node.cells.map((cell,index)=>{
+   const Cell=cell.role ? TableHead : TableCell;
+   return <Cell key={index} data-testid={mode+"-"+node.id+"-"+index} scope={cell.scope} hidden={cell.hidden}>{cell.text}</Cell>;
+  })}</TableRow></TableBody>
+ </Table>;
+}
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
- const selectedCases = params.has("wrapping") ? wrappingCases : params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
- return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><InvoiceTable key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
+ const headerRoles=params.has("headerRoles");
+ const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
+ return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

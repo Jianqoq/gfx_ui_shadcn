@@ -147,8 +147,8 @@ row and cell identity.
 ## Semantics, state and input
 
 The inner table exposes a static Table role and its real row count. Groups publish RowGroup,
-heads ColumnHeader, body cells Cell and captions Caption. Plain parts add no focus or activation
-and do not imply the interactive Grid keyboard contract. The core's distinct native role mappings
+body cells Cell and captions Caption. Plain parts add no focus or activation and do not imply
+the interactive Grid keyboard contract. The core's distinct native role mappings
 and row-count metadata have a failed-first adapter regression. TableRowState.selected is the
 source data-state visual input; it does not invent aria-selected or a row-click transaction.
 
@@ -161,6 +161,26 @@ The caption now uses the shared descendant text and table name rules. Edits and 
 retain the table and caption identities. The Chromium acceptance scene verifies the first caption,
 authored name precedence, and both hiding and removing the first caption in Nova and Vega.
 [HTML table name and description mappings](https://w3c.github.io/html-aam/#table-element-accessible-name-computation)
+
+TableHead accepts a fixed or live TableHeadScope through set_scope. Row and RowGroup publish
+RowHeader. Column and ColumnGroup publish ColumnHeader. Auto follows the pinned Chromium role
+algorithm on authored siblings. A heading between two headings remains a column heading.
+Authored content in an adjacent data cell or near a row edge can supply evidence for a row
+heading. Hidden data cells and whitespace children still participate in this inference.
+Previously every TableHead published ColumnHeader. The selector pass now reads the row's
+mounted source children through the same assembly projection as other authored selectors.
+A scope change updates the existing semantic node and preserves its geometry and identity.
+The seven shared role cases are checked with `node reference/capture-table-header-roles.mjs`
+and `cargo test --release --test table_headers`. The browser matrix inspects 84 cells across
+both styles and palettes.
+[Chromium TableHead role mapping](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/modules/accessibility/ax_node_object.cc#L1697-L1724)
+
+TableHead and TableCell allow their visible semantic content to supply the platform Name.
+Authored names and usable name references take precedence. A nested document table contributes
+its own accessible name. Before this change Windows UIA returned an empty Name for plain invoice
+headers and values. Run `tools/capture_table_uia_names.ps1 -Executable <release tables.exe>`
+with `-Style nova` and `-Style vega` to validate the native Name, AriaRole and ControlType.
+The two real Windows windows matched 108 exposed nodes and omitted all four hidden cells.
 
 Hover binds one retained color transition to the actual row. Shared-column inputs, child handles
 and text content are not replaced by hover/selection. Reconfiguration retires the prior selected
@@ -313,9 +333,14 @@ mixed wrapped and overflowing lines in one caption, percentage heights through i
 and on nested cell descendants,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
-table header/cell accessibility relationships, broader nested direction and bidirectional text,
+platform table relationships, broader nested direction and bidirectional text,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
+
+The Windows relationship check found Grid and Table patterns on Chromium's table and GridItem and
+TableItem on its data cell. The cell returned Asset as its row header and Balance as its column
+header. The native bridge still needs those patterns and their coordinate and association data.
+[Windows TableItem provider contract](https://learn.microsoft.com/en-us/windows/win32/api/uiautomationcore/nn-uiautomationcore-itableitemprovider)
 
 The original Table release passed 403 checks across 42 suites, formatting, and strict all-target
 Clippy. Core static table roles passed their 1,318-check Release run and strict Clippy. The

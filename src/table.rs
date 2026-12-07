@@ -13,6 +13,19 @@ pub use parts::{
     Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
 };
 pub use sizing::{TableBlockSizing, TableInlineSizing};
+
+/// Scope of a TableHead, corresponding to the HTML scope attribute.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TableHeadScope {
+    /// Infer the header's role from authored cells in the same row.
+    #[default]
+    Auto,
+    Row,
+    Column,
+    RowGroup,
+    ColumnGroup,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CellAlign {
     /// Use the native recipe's default for this part. Headers are left aligned and cells start aligned.

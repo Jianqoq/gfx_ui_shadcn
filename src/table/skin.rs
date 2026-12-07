@@ -1,6 +1,6 @@
 //! Source recipes and retained row color transitions; layout constraints belong to context.
 use super::{
-    CellAlign,
+    CellAlign, TableHeadScope,
     context::{CAPTION_MARGIN_TOP, Kind, Part, Scope},
     parts::Surface,
     selectors,
@@ -27,6 +27,7 @@ pub(super) struct Presentation<'a> {
     pub selectors: Option<&'a selectors::Part>,
     pub direction: Option<&'a LayoutDirectionReading>,
     pub scope: &'a StateCell<Scope>,
+    pub head_scope: Option<&'a StateCell<TableHeadScope>>,
 }
 
 fn justify_cell(kind: Kind, align: CellAlign, direction: LayoutDirection) -> taffy::AlignContent {
@@ -185,15 +186,32 @@ pub(super) fn install(
                 justify_cell(kind, align, flow.get_val())
             });
             let wrapping = content_wrapping.as_ref().unwrap().clone();
-            root.semantic_role(if kind == Kind::Head {
-                SemanticRole::ColumnHeader
+            let source = presentation.selectors.unwrap().facts();
+            let semantics = root.semantics_handle();
+            semantics.set_name_from_descendant_text(true);
+            if let Some(scope) = presentation.head_scope {
+                let scope = scope.clone();
+                let inferred = source.clone();
+                let role = b.cell([scope.dependency(), inferred.dependency()], move || {
+                    let row = match scope.get_val() {
+                        TableHeadScope::Auto => inferred.get_val().row_header,
+                        TableHeadScope::Row | TableHeadScope::RowGroup => true,
+                        TableHeadScope::Column | TableHeadScope::ColumnGroup => false,
+                    };
+                    if row {
+                        SemanticRole::RowHeader
+                    } else {
+                        SemanticRole::ColumnHeader
+                    }
+                });
+                b.watch(role.as_state(), move |role| semantics.set_role(role));
             } else {
-                SemanticRole::Cell
-            })
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .layout_direction(&layout_flow)
-            .justify_content(&justify);
+                semantics.set_role(SemanticRole::Cell);
+            }
+            root.flex_direction(flex_row())
+                .align_items(align_center())
+                .layout_direction(&layout_flow)
+                .justify_content(&justify);
             let enabled = wrapping.clone();
             content.justify_content(&justify).layout_direction(&b.cell(
                 [enabled.dependency(), layout_flow.dependency()],
@@ -205,7 +223,6 @@ pub(super) fn install(
                     }
                 },
             ));
-            let source = presentation.selectors.unwrap().facts();
             root.pad_left(px(8.0))
                 .pad_right(&b.cell([source.dependency()], move || {
                     taffy::LengthPercentage::length(if source.get_val().checkbox {

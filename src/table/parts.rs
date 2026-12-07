@@ -1,11 +1,13 @@
 use super::{
-    CellAlign, TableBlockSizing, TableCellProps, TableInlineSizing, TableRowState, borders,
+    CellAlign, TableBlockSizing, TableCellProps, TableHeadScope, TableInlineSizing, TableRowState,
+    borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
 };
 use crate::{
     bindings::Bindings,
+    data,
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     native_alias::native_alias,
     theme::Theme,
@@ -72,12 +74,20 @@ pub trait Recipe: 'static {
     const KIND: Kind;
     type Surface: Surface;
 }
+
+struct HeadScope {
+    value: StateCell<TableHeadScope>,
+    bindings: Bindings,
+}
+
 #[derive(WidgetTrace)]
 pub struct TablePart<R: Recipe> {
     #[widget_trace]
     pub inner: Box<R::Surface>,
     part: Part,
     selectors: Option<selectors::Part>,
+    _source_children: Option<data::Provider>,
+    head_scope: Option<HeadScope>,
     scope: StateCell<Scope>,
     inline_sizing: Option<Bindings>,
     block_sizing: Option<Bindings>,
@@ -93,12 +103,25 @@ pub struct TablePart<R: Recipe> {
 fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TablePart<R>>> {
     let mut inner = R::Surface::build(ctx)?;
     let part = Part::new(ctx, inner.as_ref(), R::KIND)?;
+    let _source_children = (R::KIND.cell() || R::KIND == Kind::Row)
+        .then(|| data::Provider::children_host(ctx, inner.content()))
+        .transpose()?;
     let selectors = if R::KIND.cell() || R::KIND == Kind::Row {
         let mut selectors = selectors::Part::new(ctx, inner.as_ref(), R::KIND)?;
         if R::KIND.cell() {
             selectors.verify_layout_inputs(ctx)?;
         }
         Some(selectors)
+    } else {
+        None
+    };
+    let head_scope = if R::KIND == Kind::Head {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        Some(HeadScope {
+            bindings,
+            value: StateCell::default(),
+        })
     } else {
         None
     };
@@ -149,6 +172,8 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         inner,
         part,
         selectors,
+        _source_children,
+        head_scope,
         scope: StateCell::new(Scope::default()),
         inline_sizing,
         block_sizing,
@@ -321,6 +346,7 @@ impl<R: Recipe> TablePart<R> {
                 selectors: self.selectors.as_ref(),
                 direction: self.content_flow.as_ref(),
                 scope: &self.scope,
+                head_scope: self.head_scope.as_ref().map(|scope| &scope.value),
             },
         )
     }
@@ -370,6 +396,28 @@ impl TablePart<RootRecipe> {
 part!(TableRow, RowRecipe, Row);
 part!(TableHead, HeadRecipe, Head);
 part!(TableCell, CellRecipe, Cell);
+
+impl TablePart<HeadRecipe> {
+    /// Set a fixed or live author scope for this header. Auto resumes same-row inference.
+    pub fn set_scope<'a>(
+        &self,
+        ctx: &BuildContext,
+        scope: impl Into<VarCellArg<'a, TableHeadScope>>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.part.validate(ctx)?;
+        let target = self.head_scope.as_ref().unwrap();
+        target.bindings.clear();
+        let value = target.value.clone();
+        match scope.into() {
+            VarCellArg::Value(scope) => value.set_if_changed(scope),
+            VarCellArg::State(source) => target.bindings.watch(source, move |scope| {
+                value.set_if_changed(scope);
+            }),
+        }
+        Ok(())
+    }
+}
+
 macro_rules! block_sizing {
     ($($recipe:ident),*) => {$(
         impl TablePart<$recipe> {

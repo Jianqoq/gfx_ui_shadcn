@@ -1,0 +1,58 @@
+[
+  {
+    "id": "neighbor-data",
+    "cells": [
+      {"text": "Asset", "role": "rowheader"},
+      {"text": "100"},
+      {"text": "Currency", "role": "rowheader"}
+    ]
+  },
+  {
+    "id": "empty-data",
+    "cells": [
+      {"text": "Asset", "role": "columnheader"},
+      {}
+    ]
+  },
+  {
+    "id": "whitespace-data",
+    "cells": [
+      {"text": "Asset", "role": "rowheader"},
+      {"text": " "}
+    ]
+  },
+  {
+    "id": "surrounding-headers",
+    "cells": [
+      {"text": "100"},
+      {"text": "Region", "role": "rowheader"},
+      {"text": "Asset", "role": "columnheader"},
+      {"text": "Symbol", "role": "rowheader"},
+      {"text": "50"}
+    ]
+  },
+  {
+    "id": "scoped-headers",
+    "cells": [
+      {"text": "Region", "scope": "rowgroup", "role": "rowheader"},
+      {"text": "Asset", "scope": "colgroup", "role": "columnheader"},
+      {"text": "100"},
+      {"text": "Currency", "scope": "col", "role": "columnheader"},
+      {"text": "Symbol", "scope": "row", "role": "rowheader"}
+    ]
+  },
+  {
+    "id": "hidden-data",
+    "cells": [
+      {"text": "Asset", "role": "rowheader"},
+      {"text": "100", "hidden": true},
+      {"text": "Symbol", "role": "rowheader"}
+    ]
+  },
+  {
+    "id": "lone-header",
+    "cells": [
+      {"text": "Assets", "role": "columnheader"}
+    ]
+  }
+]
