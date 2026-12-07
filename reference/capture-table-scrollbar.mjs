@@ -85,7 +85,59 @@ try {
       await check("rtl-thumb-drag", "rtl", -158);
       await page.mouse.click(rtl.x + 172, ry);
       await check("rtl-right-button", "rtl", -118);
-      modes[mode] = { boxes, trace };
+      await page.mouse.move(rtl.x + 8, ry);
+      await page.mouse.down();
+      await check("rtl-hold-left-edge", "rtl", -240);
+      await page.mouse.up();
+
+      const controls = boxes.controls.clip;
+      const railY = controls.bottom - 7.5;
+      const port = byId("controls-table").locator("..");
+      const offset = () => port.evaluate(element => element.scrollLeft);
+      const cross = threshold => page.waitForFunction(([id, value]) =>
+        document.querySelector(`[data-testid="${id}"]`).parentElement.scrollLeft > value,
+        [`${mode}-keyboard-controls-table`, threshold]);
+      await page.mouse.move(controls.x + 172, railY);
+      await page.mouse.down();
+      await cross(0);
+      const initial = await offset();
+      assert(initial <= 40);
+      await cross(90);
+      await page.mouse.move(controls.x + 172, railY + 26);
+      await page.waitForTimeout(90);
+      const paused = await offset();
+      assert(paused < 360);
+      await page.waitForTimeout(90);
+      assert.equal(await offset(), paused);
+      await page.mouse.move(controls.x + 172, railY);
+      await cross(paused + 50);
+      await page.mouse.up();
+      await page.waitForTimeout(90);
+      const released = await offset();
+      await page.waitForTimeout(90);
+      assert.equal(await offset(), released);
+
+      await port.evaluate(element => { element.scrollLeft = 0; });
+      assert.equal(await offset(), 0);
+      await page.mouse.move(controls.x + 132, railY);
+      await page.mouse.down();
+      await cross(200);
+      await page.waitForTimeout(450);
+      const track_stop = await offset();
+      assert(track_stop >= 380 && track_stop < 445, `held track stopped at ${track_stop}`);
+      await page.mouse.up();
+      assert.equal(await offset(), track_stop);
+      await port.evaluate(element => { element.scrollLeft = 0; });
+      await page.waitForTimeout(160);
+      await page.mouse.click(controls.x + 172, railY);
+      await page.waitForTimeout(35);
+      await page.mouse.click(controls.x + 172, railY);
+      await page.waitForFunction(id =>
+        document.querySelector(`[data-testid="${id}"]`).parentElement.scrollLeft === 80,
+        `${mode}-keyboard-controls-table`);
+      const double_step = await offset();
+      assert((await metrics("rtl")).focused, "holding the scrollbar changed focus");
+      modes[mode] = { boxes, trace, hold: { initial, paused, released, track_stop, double_step } };
     }
     observed[style] = modes;
   }

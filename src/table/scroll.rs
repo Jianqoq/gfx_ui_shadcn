@@ -319,6 +319,7 @@ impl Scroll {
             // the arrow to its next horizontal scroll ancestor.
             return Ok(false);
         }
+        self.controller.cancel_pointer_press();
 
         // Chromium uses a constant 150 ms ease-in-out for a keyboard scroll. Each
         // repeated arrow adds to the destination and resumes from the sampled position.

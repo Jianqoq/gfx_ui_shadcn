@@ -1757,7 +1757,7 @@ The native tests cover spanning cells, RTL, section order and live visibility.
 
 The Windows Table viewport now displays and operates a classic scrollbar when the grid
 overflows. Both Nova and Vega compare DX12 with Chromium for available gutter space,
-draggable thumb, track and endpoint input, and keyboard focus across pointer actions.
+draggable thumb, held track and endpoints, rapid clicks and retained keyboard focus.
 [Table scrollbar](table.md#classic-horizontal-scrollbar)
 
 

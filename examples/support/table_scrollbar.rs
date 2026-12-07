@@ -1,10 +1,11 @@
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
     input::{Key, MouseButton, NamedKey},
+    lib::tokio::time::sleep,
     semantics::AutomationBounds,
 };
 use serde_json::{Value, json};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 fn bounds(boxes: AutomationBounds) -> Value {
     json!({ "x": boxes.x, "y": boxes.y, "width": boxes.width, "height": boxes.height })
@@ -19,19 +20,34 @@ struct Scrollport<'a> {
 }
 
 impl Scrollport<'_> {
+    async fn offset(&self) -> anyhow::Result<f32> {
+        let table = self.ui.find_by_id(&format!("{}-table", self.name)).await?;
+        Ok(self.origin - table.snapshot().await?.bounds.x)
+    }
+
+    async fn wait_past(&self, threshold: f32) -> anyhow::Result<f32> {
+        let start = Instant::now();
+        loop {
+            let offset = self.offset().await?;
+            if offset > threshold {
+                return Ok(offset);
+            }
+            anyhow::ensure!(
+                start.elapsed() < Duration::from_secs(3),
+                "{}: held position {offset} never crossed {threshold}",
+                self.name
+            );
+            sleep(Duration::from_millis(8)).await;
+        }
+    }
+
     async fn record(&self, steps: &mut Vec<Value>, name: &str, target: f32) -> anyhow::Result<()> {
         self.ui
             .wait_for_id(format!("{}-viewport", self.name))
             .focused(true)
             .await?;
         self.ui.wait_until_idle(Duration::from_secs(3)).await?;
-        let table = self
-            .ui
-            .find_by_id(&format!("{}-table", self.name))
-            .await?
-            .snapshot()
-            .await?;
-        let offset = self.origin - table.bounds.x;
+        let offset = self.offset().await?;
         anyhow::ensure!(
             (offset - target).abs() <= 1.0,
             "{} {name}: measured {offset}, expected {target}",
@@ -53,6 +69,68 @@ impl Scrollport<'_> {
             .drag((self.x + start, self.y), (self.x + end, self.y), 9)
             .await?;
         Ok(())
+    }
+
+    async fn reset_with_wheel(&self) -> anyhow::Result<()> {
+        self.ui.move_mouse((self.x + 40.0, self.y - 20.0)).await?;
+        self.ui.scroll(100.0, 0.0).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        anyhow::ensure!(self.offset().await?.abs() < 0.01);
+        Ok(())
+    }
+
+    async fn held_motion(&self) -> anyhow::Result<Value> {
+        let end = (self.x + 172.0, self.y);
+        let track = (self.x + 132.0, self.y);
+        self.ui.mouse_down_at(end, MouseButton::Left).await?;
+        let initial = self.wait_past(0.0).await?;
+        anyhow::ensure!(initial <= 40.0, "initial step was skipped: {initial}");
+        self.wait_past(90.0).await?;
+
+        self.ui.move_mouse((end.0, end.1 + 26.0)).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let paused = self.offset().await?;
+        anyhow::ensure!(
+            paused < 360.0,
+            "endpoint kept moving outside its bounds: {paused}"
+        );
+        sleep(Duration::from_millis(90)).await;
+        anyhow::ensure!(self.offset().await? == paused);
+
+        self.ui.move_mouse(end).await?;
+        self.wait_past(paused + 50.0).await?;
+        self.ui.mouse_up(MouseButton::Left).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let released = self.offset().await?;
+        sleep(Duration::from_millis(90)).await;
+        anyhow::ensure!(self.offset().await? == released);
+
+        self.reset_with_wheel().await?;
+        self.ui.mouse_down_at(track, MouseButton::Left).await?;
+        self.wait_past(200.0).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let track_stop = self.offset().await?;
+        anyhow::ensure!(
+            (380.0..445.0).contains(&track_stop),
+            "held track stopped at {track_stop}"
+        );
+        self.ui.mouse_up(MouseButton::Left).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        anyhow::ensure!(self.offset().await? == track_stop);
+
+        self.reset_with_wheel().await?;
+        self.click(172.0).await?;
+        self.click(172.0).await?;
+        self.ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let double_step = self.offset().await?;
+        anyhow::ensure!(
+            (double_step - 80.0).abs() < 0.01,
+            "two clicks moved {double_step}"
+        );
+        Ok(json!({
+            "initial": initial, "paused": paused, "released": released,
+            "track_stop": track_stop, "double_step": double_step,
+        }))
     }
 }
 
@@ -135,7 +213,18 @@ pub async fn run(ui: &UiAutomation, style: &str) -> anyhow::Result<()> {
         rtl.record(&mut steps, "rtl-thumb-drag", -158.0).await?;
         rtl.click(172.0).await?;
         rtl.record(&mut steps, "rtl-right-button", -118.0).await?;
-        modes.insert(mode.to_owned(), json!({ "boxes": boxes, "trace": steps }));
+        ui.mouse_down_at((rtl.x + 8.0, rtl.y), MouseButton::Left)
+            .await?;
+        rtl.record(&mut steps, "rtl-hold-left-edge", -240.0).await?;
+        ui.mouse_up(MouseButton::Left).await?;
+        let hold = ports[2].held_motion().await?;
+        ui.wait_for_id(format!("{}-viewport", rtl.name))
+            .focused(true)
+            .await?;
+        modes.insert(
+            mode.to_owned(),
+            json!({ "boxes": boxes, "trace": steps, "hold": hold }),
+        );
     }
     std::fs::write(
         format!("artifacts/native-table-scrollbar-{style}.json"),

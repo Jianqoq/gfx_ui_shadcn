@@ -28,7 +28,9 @@ tracks = 0
 steps = 0
 samples = 0
 thumb_runs = 0
+holds = 0
 max_offset = 0.0
+max_track_stop = 0.0
 for style in ("nova", "vega"):
     native = json.loads((base / f"native-table-scrollbar-{style}.json").read_text(encoding="utf-8"))
     native_idle = pixels_at(base / f"native-table-scrollbar-{style}.png")
@@ -36,6 +38,17 @@ for style in ("nova", "vega"):
     for mode in ("light", "dark"):
         expected = reference[style][mode]
         actual = native[mode]
+        for run in (expected["hold"], actual["hold"]):
+            assert 0 < run["initial"] <= 40, run
+            assert 90 < run["paused"] < 360, run
+            assert run["released"] - run["paused"] > 50, run
+            assert 380 <= run["track_stop"] < 445, run
+            assert run["double_step"] == 80, run
+        track_delta = abs(expected["hold"]["track_stop"] - actual["hold"]["track_stop"])
+        page = floor(expected["boxes"]["controls"]["clip"]["width"] * 0.875)
+        assert track_delta <= page * 20.0 / 60.0, (style, mode, track_delta)
+        max_track_stop = max(max_track_stop, track_delta)
+        holds += 1
         for kind, layout in expected["boxes"].items():
             other = actual["boxes"][kind]
             assert layout["gutter"] == other["gutter"], (style, mode, kind, layout, other)
@@ -92,3 +105,5 @@ print(f"Table scrollbar: {tracks} gutter layouts, {steps} pointer/keyboard check
       f"maximum offset delta {max_offset:.6f}px")
 print(f"Table scrollbar: {samples} track and thumb pixel samples matched (2 levels/channel tolerance)")
 print(f"Table scrollbar: {thumb_runs} centered 9px thumb spans matched within one raster row")
+print(f"Table scrollbar: {holds} held endpoint and track sequences matched the browser checkpoints; "
+      f"maximum track stopping delta {max_track_stop:.6f}px")

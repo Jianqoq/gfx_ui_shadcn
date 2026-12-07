@@ -520,12 +520,25 @@ scrolling. It defaults to `Hidden` on other platforms. The same controller handl
 programmatic reveal, wheel, keyboard, thumb drag and direct rail input. Resizing or
 changing presentation keeps the table and cells mounted.
 
+Pressing an endpoint or the rail starts a smooth step through Motion. Holding for
+250 ms starts linear autoscroll at twenty steps per second. Moving outside the
+pressed part pauses it, returning resumes it, and releasing ends the hold. The
+initial step completes after a quick release. Fast clicks accumulate their pending
+destination. On the rail, automatic motion pauses after the frame that brings the
+painted thumb under the pointer. Wheel, keyboard and programmatic input can take
+ownership of the position.
+[Chromium compositor scrollbar interaction](https://chromium.googlesource.com/chromium/src.git/+/25da0a8d274a8ca255715e0679e3e40edf6a4264/cc/input/scrollbar_controller.h)
+
 Run `node reference/capture-table-scrollbar.mjs` with Windows Chromium, capture the
 DX12 Table example with `SHADCN_TEST_TABLE_SCROLLBAR=1` for Nova and Vega, and compare
 using `python tools/compare_table_scrollbar.py`. The checks cover fitting and overflowing
 tables, thumb drag, track paging, both endpoints, scrolling over the rail, preserved
-keyboard focus, and RTL. Sixteen layouts, 40 input steps and 252 sampled rail pixels
-matched across the two styles and palettes. Centered 9 px thumbs were within one raster
+keyboard focus, and RTL. The comparison covers sixteen layouts, 44 discrete input
+checks, 252 sampled rail pixels and four held endpoint and track sequences across
+the two styles and palettes. The held cases check pause, re-entry, release, fast clicks
+and the RTL edge. Both runs applied 80 px for two rapid clicks. In this run the
+held tracks stopped within 5.2 logical pixels across the native and browser frame
+schedules. Centered 9 px thumbs were within one raster
 row, and the RTL drag differed by one logical pixel because pointer offsets are floored
 in the native controller. The pinned styles leave the browser's default color-scheme
 in both palettes, so the rail uses the same platform colors.
@@ -558,18 +571,21 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
 broader percentage descendant sizing with out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. The nested scroll and control
-interaction matrix, scrollbar press timing and held-repeat behavior, vertical scrolling
-of height-constrained tables, overlay scrollbars and system scrollbar preferences,
+interaction matrix, vertical scrolling of height-constrained tables, overlay scrollbars
+and system scrollbar preferences,
 platform table relationships, broader nested direction and bidirectional text,
 combinations of row background overrides with spanning cells,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 
-The native endpoints and track currently apply one step on click. Windows Chromium
-starts a smooth step on pointer-down and starts linear autoscroll after a 250 ms hold.
-The velocity is twenty times the initial step per second. An endpoint pauses while the
-pointer is outside it, and a held track stops when the thumb reaches the pointer.
-[Chromium compositor scrollbar interaction](https://chromium.googlesource.com/chromium/src.git/+/25da0a8d274a8ca255715e0679e3e40edf6a4264/cc/input/scrollbar_controller.h)
+In Chromium the installed wrapper's horizontal overflow declaration computes to
+`auto` on both axes. A 180 × 20 px port containing a fitting row had a 165 × 20 px
+content window. Setting a 172 px table minimum kept the vertical gutter and introduced
+a horizontal gutter, leaving 165 × 5 px. With a 180 × 50 px overflowing RTL table, the
+content window was 165 × 35 px and the vertical gutter shifted its physical left edge
+15 px to the right. Vertical overflow therefore needs to participate in column allocation
+and placement before both scroll ranges are committed.
+[CSS Overflow Level 3](https://www.w3.org/TR/css-overflow-3/#overflow-properties)
 
 The Windows relationship check found Grid and Table patterns on Chromium's table and GridItem and
 TableItem on its data cell. The cell returned Asset as its row header and Balance as its column
