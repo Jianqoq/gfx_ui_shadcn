@@ -1445,6 +1445,7 @@
         "reveal_uses_local_geometry_and_only_available_scroll_travel",
         "outside_the_text_preserves_the_inline_coordinate_on_the_nearest_row",
         "src/scroll_area/bar/thin/hold.rs",
+        "thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_loss",
         "reference/capture-code-block.mjs",
         "reference/code-block-rail.mjs",
         "examples/code_block/capture.rs",

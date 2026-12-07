@@ -99,17 +99,16 @@ impl Data {
         }
         Ok(())
     }
-    fn press(&self, point: f32) -> anyhow::Result<()> {
+    fn press(&self, point: f32, jump: bool) -> anyhow::Result<()> {
+        if self.thin.get()
+            && let Some(hold) = self.thin_hold.get()
+        {
+            self.pressed.set(hold.press(self, point, jump)?);
+            return Ok(());
+        }
         let g = self.geometry.get();
         let axis = self.orientation.get_val();
         let (start, length) = self.thumb_bounds.get();
-        if self.thin.get()
-            && let Some(hold) = self.thin_hold.get()
-            && hold.press(self, point)?
-        {
-            self.pressed.set(None);
-            return Ok(());
-        }
         if point < start || point > start + length {
             let rtl =
                 axis == ScrollOrientation::Horizontal && self.direction.get_val() == Direction::Rtl;
@@ -132,7 +131,7 @@ impl Data {
             return Ok(());
         }
         if self.pressed.get().is_none() {
-            self.press(start)?;
+            self.press(start, false)?;
         }
         // DragStarted already carries the first moved position; ignoring it loses that displacement.
         self.drag(point)
@@ -179,9 +178,15 @@ impl Data {
         Ok(true)
     }
 
-    fn end_drag(&self) -> anyhow::Result<()> {
+    fn end_drag(&self, cancelled: bool) -> anyhow::Result<()> {
         self.pressed.set(None);
-        self.stop_thin_hold();
+        if let Some(hold) = self.thin_hold.get() {
+            if cancelled {
+                hold.cancel();
+            } else {
+                hold.release();
+            }
+        }
         if let Some(c) = self.context.borrow().as_ref() {
             c.0.activity.end_drag(self.orientation.get_val())?;
         }
@@ -207,7 +212,7 @@ impl Data {
     }
     fn stop_thin_hold(&self) {
         if let Some(hold) = self.thin_hold.get() {
-            hold.release();
+            hold.cancel();
         }
     }
 }
@@ -267,7 +272,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         inner
             .root
             .on_mouse_down(ctx, gfx_ui::input::MouseButton::Left, move |e| {
-                d.press(d.point(e.event.x, e.event.y))?;
+                d.press(d.point(e.event.x, e.event.y), e.event.modifiers.shift_key())?;
                 if let Some(hold) = d.thin_hold.get() {
                     hold.move_pointer(&d, Some((e.event.x, e.event.y)))?;
                 }
@@ -299,11 +304,15 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             Ok(())
         });
         let d = data.clone();
-        inner.root.on_drag_ended(ctx, move |_| d.end_drag());
+        inner
+            .root
+            .on_drag_ended(ctx, move |e| d.end_drag(e.event.cancelled));
         let d = data.clone();
         inner
             .root
-            .on_mouse_up(ctx, gfx_ui::input::MouseButton::Left, move |_| d.end_drag());
+            .on_mouse_up(ctx, gfx_ui::input::MouseButton::Left, move |e| {
+                d.end_drag(e.event.cancelled)
+            });
         let lifetime = Bindings::default();
         lifetime.attach(ctx, inner.id())?;
         let redraw = inner.root.get_base().get_redraw_signal();

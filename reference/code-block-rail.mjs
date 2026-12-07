@@ -41,10 +41,13 @@ export async function captureRailHold(page, kind) {
   await page.mouse.move(...button)
   await page.mouse.down()
   try {
-    await reach(39)
+    // Allow Chromium to process the initial pointer down before releasing it.
+    await reach(2)
   } finally {
     await page.mouse.up()
   }
+  const clickInFlight = await offset()
+  if (!(clickInFlight >= 2 && clickInFlight < 39)) throw Error("A short click did not ease")
   await page.waitForTimeout(350)
   const clickSettled = await offset()
   if (clickSettled < 39 || clickSettled > 40) throw Error("A short press kept repeating")
@@ -75,5 +78,43 @@ export async function captureRailHold(page, kind) {
   }
   await page.waitForTimeout(160)
   if (await offset() !== trackSettled) throw Error("Track hold moved after release")
-  return { first, repeated, paused, resumed, released, settled, clickSettled, trackSettled, trackPage, trackMaximum }
+
+  await reset()
+  await page.mouse.move(...track)
+  await page.keyboard.down("Shift")
+  await page.mouse.down()
+  let shiftJump, shiftDragged
+  try {
+    shiftJump = await reach(trackMaximum / 2)
+    await page.keyboard.up("Shift")
+    await page.waitForTimeout(310)
+    if (await offset() !== shiftJump) throw Error("Shift click started auto-repeat")
+    const next = vertical ? [track[0], track[1] + 8] : [track[0] + 8, track[1]]
+    await page.mouse.move(...next)
+    shiftDragged = await reach(shiftJump + 5)
+    if (shiftDragged >= trackMaximum) throw Error("Shift drag overshot the track")
+  } finally {
+    await page.mouse.up()
+    await page.keyboard.up("Shift")
+  }
+  await page.waitForTimeout(180)
+  if (await offset() !== shiftDragged) throw Error("Shift drag moved after release")
+
+  await reset()
+  await page.mouse.move(...button)
+  await page.keyboard.down("Shift")
+  await page.mouse.down()
+  let shiftButton
+  try {
+    await reach(39)
+    await page.keyboard.up("Shift")
+    await page.waitForTimeout(310)
+    shiftButton = await offset()
+    if (shiftButton !== 40) throw Error("Shift held on a button should produce one step")
+  } finally {
+    await page.mouse.up()
+    await page.keyboard.up("Shift")
+  }
+  return { first, repeated, paused, resumed, released, settled, clickInFlight, clickSettled,
+    trackSettled, trackPage, trackMaximum, shiftJump, shiftDragged, shiftButton }
 }

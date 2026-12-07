@@ -158,6 +158,7 @@ def compare_rail():
     expected = {(style, mode, kind) for style in ("nova", "vega")
                 for mode in ("light", "dark") for kind in ("plain", "vertical")}
     largest_stop_delta = 0.
+    largest_jump_delta = 0.
     for scene in reference["scenes"]:
         key = (scene["style"], scene["mode"], scene["kind"])
         expected.remove(key)
@@ -167,16 +168,23 @@ def compare_rail():
             assert 39 <= hold["first"] <= 40, (key, hold)
             assert 100 <= hold["repeated"] <= hold["paused"], (key, hold)
             assert hold["paused"] + 60 <= hold["resumed"] <= hold["released"] == hold["settled"], (key, hold)
+            assert 2 <= hold["clickInFlight"] < 39, (key, hold)
             assert 39 <= hold["clickSettled"] <= 40, (key, hold)
             assert 0 < hold["trackPage"] < hold["trackSettled"] < hold["trackMaximum"], (key, hold)
+            assert hold["trackMaximum"] / 2 < hold["shiftJump"] < hold["shiftDragged"] < hold["trackMaximum"], (key, hold)
+            assert hold["shiftButton"] == 40, (key, hold)
         # Browser and native rails can use different thumb minimums. The native capture
         # independently checks the real thumb edge against the held pointer within one pixel.
         stop_delta = abs(browser["trackSettled"] / browser["trackMaximum"]
                          - native["trackSettled"] / native["trackMaximum"])
         largest_stop_delta = max(largest_stop_delta, stop_delta)
+        jump_delta = abs(browser["shiftJump"] / browser["trackMaximum"]
+                         - native["shiftJump"] / native["trackMaximum"])
+        largest_jump_delta = max(largest_jump_delta, jump_delta)
     assert not expected, expected
-    print(f"{len(reference['scenes'])} thin scrollbar scenes, button pause/reentry/release and track stop; "
-          f"maximum track stop difference {largest_stop_delta:.2%} of scroll extent")
+    print(f"{len(reference['scenes'])} thin scrollbar scenes with first-step easing, held repeat and Shift drag. "
+          f"Maximum track stop and Shift jump differences {largest_stop_delta:.2%} and "
+          f"{largest_jump_delta:.2%} of scroll extent")
 
 
 if __name__ == "__main__":

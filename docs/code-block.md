@@ -63,9 +63,16 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   used to scroll one step and then ignore subsequent pointer activity outside thumb drags.
   After the 250 ms hold delay, a native Motion binding scrolls toward the axis boundary or the
   point where the painted thumb reaches the pointer. Leaving the pressed part pauses the
-  movement. Returning resumes in the original direction. Release, cancellation, hiding and
-  reconfiguration retire the press. The thumb still supports direct drag.
-  [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src.git/+/25da0a8d274a8ca255715e0679e3e40edf6a4264/cc/input/scrollbar_controller.cc)
+  movement. Returning resumes in the original direction. The initial step uses the browser's
+  100–200 ms distance-dependent easing and can finish after release, which stops repeat.
+  The previous input handler committed the first step immediately, with no way to preserve it
+  independently of the hold. Motion now owns both phases. Capture cancellation, hiding and
+  reconfiguration stop both. Rapid clicks accumulate pending offsets and restart the easing
+  from the visible position. Shift-click on the track centers the thumb under the pointer and
+  uses the same captured drag path as a direct thumb press. Shift on an arrow button performs
+  one eased step.
+  [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/input/scrollbar_controller.cc)
+  [Chromium pixel scroll timing](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
 - Copy writes the current supplied value. Its successful acknowledgement changes the native
   accessible name and icon for two seconds. Repeated activations during that interval keep the
   original expiry. The owner-scoped expiry also clears the independent polite announcement.
@@ -143,16 +150,18 @@ source ranges are exact at the measured interior and terminal positions in both 
 Set `SHADCN_TEST_CODE_RAIL=1` for both the browser capture and the DX12 example. Run the
 native example with `SHADCN_CAPTURE=1` for `plain` and `vertical` across Nova and Vega in
 both color modes, then run `python tools/compare_code_block.py --rail`. The scenarios measure
-the initial button step, short press, sustained hold, leave/reentry, release, and track repeat
-through the thumb's arrival. The native capture checks the actual thumb edge against the
-pointer within one physical pixel at the fixture scale. Chromium animates the initial step
-over several frames. The native rail applies it immediately. Each system's thumb geometry
-affects its final position as a share of the full scroll range. All eight scenes passed. The largest measured
-track-stop difference was 3.92% of total scroll range. The existing 24 layout and eight
-selection-drag scenes also passed.
+an intermediate offset and the completed 40 px step after a short press, sustained hold,
+leave/reentry, release, track repeat through the thumb's arrival, Shift-click with continued
+drag, and the single step on a Shift-held arrow. The native capture checks the thumb edge
+for repeat and the thumb center for Shift-click within one physical pixel of the pointer
+at the fixture scale. Platform thumb geometry affects the final positions as a share of
+the full scroll range. The eight paired DX12 and Chromium scenes measured maximum
+differences of 3.92% for the held track stop and 0.34% for the Shift jump. The 24 layout
+and eight selection-drag comparisons passed as well.
 
-Remaining fidelity work includes the initial scrollbar step easing, Shift-click track jumping,
-automatic platform coarse-pointer detection, selection scrolling across nested viewport
-boundaries, and broader text and scrollbar rasterization on different systems.
+Remaining fidelity work includes exact curve retargeting during rapid successive clicks,
+platform-specific thumb snap-back when dragging outside the rail, automatic platform
+coarse-pointer detection, selection scrolling across nested viewport boundaries, and
+broader text and scrollbar rasterization on different systems.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

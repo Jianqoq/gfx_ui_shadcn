@@ -6,7 +6,7 @@ use gfx_ui::{
     errors::FrameErrorReporter,
     ids::ElementId,
     input::MouseButton,
-    interaction::{PointerButtonChange, PointerButtonObserver, PointerObserver},
+    interaction::PointerObserver,
     lib::peniko::kurbo::Point,
     motion::{
         Ease,
@@ -17,6 +17,14 @@ use std::{cell::Cell, rc::Rc, time::Duration};
 
 const HOLD_DELAY: Duration = Duration::from_millis(250);
 const REPEAT_STEPS_PER_SECOND: f64 = 20.;
+const STEP_EASE: Ease = Ease::CubicBezier(0.42, 0.0, 0.58, 1.0);
+
+// Chromium's pixel-scroll curve uses 200 ms up to 120 px, then decreases
+// linearly to 100 ms at 480 px. gfx_motion samples the authored easing.
+fn step_duration(distance: f64) -> Duration {
+    let fraction = ((distance - 120.0) / 360.0).clamp(0.0, 1.0);
+    Duration::from_secs_f64(0.2 - fraction * 0.1)
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Part {
@@ -27,6 +35,10 @@ enum Part {
 }
 
 impl Part {
+    fn is_track(self) -> bool {
+        matches!(self, Self::BeforeTrack | Self::AfterTrack)
+    }
+
     fn direction(self) -> f32 {
         match self {
             Self::BeforeButton | Self::BeforeTrack => -1.,
@@ -83,25 +95,34 @@ impl Rail {
     }
 
     fn target(self, part: Part, point: f32) -> Option<f32> {
-        let (min, max) = if self.rtl {
-            (-self.maximum, 0.)
-        } else {
-            (0., self.maximum)
-        };
         let edge = match part {
-            Part::BeforeButton => return Some(min),
-            Part::AfterButton => return Some(max),
+            Part::BeforeButton => return Some(self.clamp_offset(-f64::from(self.maximum))),
+            Part::AfterButton => return Some(self.clamp_offset(f64::from(self.maximum))),
             Part::BeforeTrack => self.origin,
             Part::AfterTrack => self.origin + self.extent,
         };
+        self.offset_at(point, edge)
+    }
+
+    fn offset_at(self, point: f32, anchor: f32) -> Option<f32> {
         if self.travel <= 0. {
             return None;
         }
         // Use the painted thumb edge and untransformed origin so repeated layout cannot
         // move the target with the thumb. The fraction is a signed CSS scroll coordinate.
-        let target =
-            (f64::from(point) - f64::from(edge)) / f64::from(self.travel) * f64::from(self.maximum);
-        Some(target.clamp(f64::from(min), f64::from(max)) as f32)
+        let target = (f64::from(point) - f64::from(anchor)) / f64::from(self.travel)
+            * f64::from(self.maximum);
+        Some(self.clamp_offset(target))
+    }
+
+    fn clamp_offset(self, value: f64) -> f32 {
+        let range = f64::from(self.maximum);
+        let offset = if self.rtl {
+            value.clamp(-range, 0.0)
+        } else {
+            value.clamp(0.0, range)
+        };
+        offset as f32
     }
 }
 
@@ -120,13 +141,18 @@ struct Press {
     ready: bool,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum Playback {
+    Step(f32),
+    Repeat(f32),
+}
+
 pub(in crate::scroll_area::bar) struct Hold {
     rail: Cell<Rail>,
     press: Cell<Option<Press>>,
-    target: Cell<Option<f32>>,
+    playback: Cell<Option<Playback>>,
     delay: FrameCallbackTrigger,
     moves: PointerObserver,
-    buttons: PointerButtonObserver,
     motion: NumberMotion,
     errors: FrameErrorReporter,
 }
@@ -159,30 +185,14 @@ impl Hold {
             Ok(())
         })?;
         let weak = Rc::downgrade(data);
-        let buttons = ctx.pointer_button_observer(owner, move |event| {
-            if matches!(
-                event.change,
-                PointerButtonChange::Released {
-                    button: MouseButton::Left,
-                    ..
-                } | PointerButtonChange::Cancelled {
-                    button: None | Some(MouseButton::Left)
-                }
-            ) && let Some(data) = weak.upgrade()
-                && let Some(hold) = data.thin_hold.get()
-            {
-                hold.release();
-            }
-            Ok(())
-        })?;
-        let weak = Rc::downgrade(data);
+        let completion = weak.clone();
         let (id, motion) = ctx
             .motion_manager
             .binding(owner, Duration::ZERO)
             .property(keyframes(0., 0.), move |offset| {
                 if let Some(data) = weak.upgrade()
                     && let Some(hold) = data.thin_hold.get()
-                    && hold.target.get().is_some()
+                    && hold.playback.get().is_some()
                 {
                     match data.set_raw_offset(offset) {
                         Ok(()) => hold.errors.clear(),
@@ -190,15 +200,21 @@ impl Hold {
                     }
                 }
             })
+            .on_complete(move || {
+                if let Some(data) = completion.upgrade()
+                    && let Some(hold) = data.thin_hold.get()
+                {
+                    hold.playback.set(None);
+                }
+            })
             .build_with_trigger();
         ctx.motion_manager.pause_animation(id);
         Ok(Self {
             rail: Cell::default(),
             press: Cell::default(),
-            target: Cell::default(),
+            playback: Cell::default(),
             delay,
             moves,
-            buttons,
             motion,
             errors: ctx.error_reporter(),
         })
@@ -213,27 +229,59 @@ impl Hold {
         self.press.get().is_some()
     }
 
-    pub fn press(&self, data: &Data, point: f32) -> anyhow::Result<bool> {
+    /// Returns the anchor for a captured thumb drag, including a jump that grabs its center.
+    pub fn press(&self, data: &Data, point: f32, jump: bool) -> anyhow::Result<Option<(f32, f32)>> {
         self.release();
         let rail = self.rail.get();
         let Some(offset) = data.offset()? else {
-            return Ok(false);
+            self.stop_motion();
+            return Ok(None);
         };
         let Some(part) = rail.part(point, offset) else {
-            return Ok(false);
+            self.stop_motion();
+            return Ok(Some((point, offset)));
         };
-        let step = part.step(rail.viewport);
-        data.set_offset(offset + step)?;
+        if jump && part.is_track() {
+            self.stop_motion();
+            let target = rail
+                .offset_at(point, rail.origin + rail.extent / 2.)
+                .unwrap_or(offset);
+            data.set_raw_offset(target)?;
+            return Ok(Some((point, target)));
+        }
+        let step = f64::from(part.step(rail.viewport));
+        // A second click can arrive before the first step settles. Accumulate at its
+        // intended offset and start the new curve at the actual painted offset.
+        let base = match self.playback.get() {
+            Some(Playback::Step(target)) => target,
+            _ => offset,
+        };
+        let target = rail.clamp_offset(f64::from(base) + step);
+        let distance = (f64::from(target) - f64::from(offset)).abs();
+        if distance <= 0.1 {
+            self.stop_motion();
+            data.set_raw_offset(target)?;
+        } else if self.motion.animate(
+            STEP_EASE,
+            step_duration(distance),
+            Duration::ZERO,
+            keyframes(offset, target),
+        ) {
+            self.playback.set(Some(Playback::Step(target)));
+        }
         self.press.set(Some(Press {
             part,
             pointer: Pointer::RailAxis(point),
-            speed: f64::from(step.abs()) * REPEAT_STEPS_PER_SECOND,
+            speed: step.abs() * REPEAT_STEPS_PER_SECOND,
             ready: false,
         }));
-        self.moves.set_enabled(true);
-        self.buttons.set_enabled(true);
-        self.delay.request_after(HOLD_DELAY);
-        Ok(true)
+        // The press modifier remains authoritative even when Shift is released
+        // before the pointer. A shifted arrow has an initial step only.
+        if !jump {
+            self.moves.set_enabled(true);
+            self.delay.request_after(HOLD_DELAY);
+        }
+        Ok(None)
     }
 
     pub fn move_pointer(&self, data: &Data, position: Option<(f32, f32)>) -> anyhow::Result<()> {
@@ -249,15 +297,25 @@ impl Hold {
         if self.press.take().is_some() {
             self.delay.cancel();
             self.moves.set_enabled(false);
-            self.buttons.set_enabled(false);
-            self.pause();
+            self.pause_repeat();
         }
     }
 
-    fn pause(&self) {
-        if self.target.take().is_some() {
+    pub fn cancel(&self) {
+        self.release();
+        self.stop_motion();
+    }
+
+    fn stop_motion(&self) {
+        if self.playback.take().is_some() {
             self.motion.cancel();
-            self.errors.clear();
+        }
+        self.errors.clear();
+    }
+
+    fn pause_repeat(&self) {
+        if matches!(self.playback.get(), Some(Playback::Repeat(_))) {
+            self.stop_motion();
         }
     }
 
@@ -267,11 +325,11 @@ impl Hold {
         };
         let rail = self.rail.get();
         let Some(point) = self.axis_point(data, press.pointer, rail.cross) else {
-            self.pause();
+            self.pause_repeat();
             return Ok(());
         };
         let Some(offset) = data.offset()? else {
-            self.release();
+            self.cancel();
             return Ok(());
         };
         let target = rail.target(press.part, point).filter(|&target| {
@@ -279,10 +337,10 @@ impl Hold {
                 && (f64::from(target) - f64::from(offset)) * f64::from(press.part.direction()) > 0.
         });
         let Some(target) = target else {
-            self.pause();
+            self.pause_repeat();
             return Ok(());
         };
-        if self.target.get() != Some(target) {
+        if self.playback.get() != Some(Playback::Repeat(target)) {
             let seconds = (f64::from(target) - f64::from(offset)).abs() / press.speed;
             let duration = Duration::try_from_secs_f64(seconds)?.max(Duration::from_nanos(1));
             if self.motion.animate(
@@ -291,7 +349,7 @@ impl Hold {
                 Duration::ZERO,
                 keyframes(offset, target),
             ) {
-                self.target.set(Some(target));
+                self.playback.set(Some(Playback::Repeat(target)));
             }
         }
         Ok(())
@@ -357,5 +415,39 @@ mod tests {
         assert!(rtl.part(30., -400.).is_none());
         assert_eq!(rtl.target(Part::BeforeButton, 5.), Some(-600.));
         assert_eq!(rtl.target(Part::AfterButton, 95.), Some(0.));
+    }
+
+    #[test]
+    fn shift_jump_uses_the_thumb_center_and_respects_signed_scroll_bounds() {
+        let rail = Rail {
+            span: 100.,
+            origin: 10.,
+            extent: 20.,
+            travel: 60.,
+            maximum: 600.,
+            ..Rail::default()
+        };
+        assert_eq!(
+            rail.offset_at(55., rail.origin + rail.extent / 2.),
+            Some(350.)
+        );
+        assert_eq!(rail.offset_at(5., 20.), Some(0.));
+        assert_eq!(rail.offset_at(95., 20.), Some(600.));
+        let rtl = Rail {
+            rtl: true,
+            origin: 70.,
+            ..rail
+        };
+        assert_eq!(rtl.offset_at(35., 80.), Some(-450.));
+        assert_eq!(rtl.offset_at(95., 80.), Some(0.));
+        assert_eq!(rtl.offset_at(5., 80.), Some(-600.));
+        assert_eq!(Rail { travel: 0., ..rail }.offset_at(55., 20.), None);
+    }
+
+    #[test]
+    fn step_duration_uses_the_browser_distance_ramp() {
+        assert_eq!(step_duration(40.), Duration::from_millis(200));
+        assert_eq!(step_duration(300.), Duration::from_millis(150));
+        assert_eq!(step_duration(1000.), Duration::from_millis(100));
     }
 }

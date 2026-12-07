@@ -40,11 +40,11 @@ fn the_first_captured_move_scrolls_and_enters_scrolling_state() {
         let d = &area.inner.vertical.data;
         let (start, length) = d.thumb_bounds.get();
         let point = start + length / 2.;
-        d.press(point).unwrap();
+        d.press(point, false).unwrap();
         d.start_drag(point, point + 18.).unwrap();
         assert_eq!(area.context().snapshot().unwrap().offset.1, 92.);
         assert!(area.context().activity().unwrap().scrolling_y);
-        d.end_drag().unwrap();
+        d.end_drag(false).unwrap();
         assert!(!area.context().activity().unwrap().scrolling_y);
     });
 }
@@ -71,7 +71,7 @@ fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
         bar.configure(ctx, &Theme::default(), &c, ScrollBarProps::default())
             .unwrap();
         root.drop_widget(ctx).unwrap();
-        assert!(bar.data.press(0.).is_err());
+        assert!(bar.data.press(0., false).is_err());
     });
 }
 
@@ -97,7 +97,7 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
         area.context().scroll_to(61., 0.).unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
-        area.inner.horizontal.data.press(3.).unwrap();
+        area.inner.horizontal.data.press(3., false).unwrap();
         let browser: serde_json::Value = serde_json::from_str(include_str!(
             "../../../tests/fixtures/scroll-area-direction-browser.json"
         ))
@@ -129,7 +129,8 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
 }
 
 #[test]
-fn thin_scrollbar_endpoint_moves_one_step_without_starting_a_thumb_drag() {
+fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_loss() {
+    use std::time::Duration;
     gfx_ui::testing::with_build_context(|ctx| {
         let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
         let theme = Theme::default();
@@ -141,14 +142,48 @@ fn thin_scrollbar_endpoint_moves_one_step_without_starting_a_thumb_drag() {
             .use_thin_skin(ctx, &theme, ScrollOrientation::Vertical)
             .unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
-        let data = &area.inner.vertical.data;
-        data.press(95.).unwrap();
-        assert_eq!(area.context().snapshot().unwrap().offset.1, 40.);
+        let bar = &area.inner.vertical;
+        let data = &bar.data;
+        let owner = bar.inner.root.id();
+        let offset = || area.context().snapshot().unwrap().offset.1;
+        let seek = |ctx: &mut BuildContext, ms| {
+            ctx.motion_manager.update_animations().unwrap();
+            ctx.motion_manager
+                .seek_component_animations(&owner, Duration::from_millis(ms))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+        };
+        data.press(95., false).unwrap();
+        assert_eq!(offset(), 0.);
         data.start_drag(95., 70.).unwrap();
-        assert_eq!(area.context().snapshot().unwrap().offset.1, 40.);
-        data.end_drag().unwrap();
-        data.press(5.).unwrap();
-        assert_eq!(area.context().snapshot().unwrap().offset.1, 0.);
+        assert_eq!(offset(), 0.);
+        assert!(data.pressed.get().is_none());
+        data.end_drag(false).unwrap();
+        seek(ctx, 100);
+        assert!((offset() - 20.).abs() <= 0.5);
+
+        data.press(95., false).unwrap();
+        data.end_drag(false).unwrap();
+        seek(ctx, 300);
+        assert_eq!(offset(), 80.);
+
+        data.press(5., false).unwrap();
+        seek(ctx, 80);
+        let interrupted = offset();
+        assert!(interrupted < 80. && interrupted > 40.);
+        data.end_drag(true).unwrap();
+        seek(ctx, 300);
+        assert_eq!(offset(), interrupted);
+
+        data.press(64., true).unwrap();
+        let jumped = offset();
+        assert!(jumped > 240.);
+        data.start_drag(64., 70.).unwrap();
+        assert!(offset() > jumped);
+        data.end_drag(false).unwrap();
+        let dragged = offset();
+        seek(ctx, 300);
+        assert_eq!(offset(), dragged);
     });
 }
 
