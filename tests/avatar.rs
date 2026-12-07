@@ -585,6 +585,109 @@ fn authored_image_exit_retains_the_surface_and_loading_reverses_it() {
 }
 
 #[test]
+fn exiting_image_keeps_its_intrinsic_width_in_the_avatar_flex_row() {
+    for size in [(8, 8), (16, 64), (64, 16), (64, 64), (96, 64), (64, 96)] {
+        check_image_exit_layout(size);
+    }
+}
+
+fn check_image_exit_layout((width, height): (u32, u32)) {
+    use gfx_ui_shadcn::gfx_ui::motion::{Ease, MotionProps, tween, visual};
+    use std::time::Duration;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut avatar = Avatar::build(ctx).unwrap();
+        avatar
+            .configure(ctx, &theme, AvatarProps::default())
+            .unwrap();
+        avatar.automation_id("avatar");
+        let context = avatar.context();
+        let state = AvatarImageState::default();
+        state.source.set(AvatarImageSource::Ready(
+            ImageBrush::from_rgba8(
+                width,
+                height,
+                [255, 0, 0, 255].repeat((width * height) as usize),
+            )
+            .unwrap(),
+        ));
+        let input = state.clone();
+        let image_host = Rc::new(Cell::new(None));
+        let configured_host = image_host.clone();
+        avatar
+            .handle()
+            .push_with::<AvatarImage, _>(move |image, ctx| {
+                image.configure(
+                    ctx,
+                    &context,
+                    &input,
+                    AvatarImageProps {
+                        alt: Some("Profile"),
+                        automation_id: Some("portrait"),
+                    },
+                    AvatarImageEvents::default(),
+                )?;
+                image.set_motion(
+                    ctx,
+                    MotionProps::new()
+                        .animate(visual().opacity(1.0))
+                        .exit(visual().opacity(0.0))
+                        .transition(tween(800.0).easing(Ease::Linear)),
+                )?;
+                configured_host.set(Some(image.id()));
+                Ok(())
+            })
+            .unwrap();
+        fallback(&avatar, &theme, Rc::new(Cell::new(0)));
+        let ready = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert!(ready.unique_node_by_automation_id("portrait").is_some());
+        let children = ctx.tree.children(image_host.get().unwrap()).unwrap();
+        let [portrait] = children.as_slice() else {
+            panic!("the image host must have one loaded surface");
+        };
+        let portrait = *portrait;
+        let avatar_width = ready
+            .unique_node_by_automation_id("avatar")
+            .unwrap()
+            .bounds
+            .width;
+        assert_eq!(avatar_width, 32.0);
+
+        state.source.set(AvatarImageSource::Loading);
+        let exiting = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert!(
+            (ctx.tree.layout(portrait).unwrap().size.width - avatar_width).abs() < 0.01,
+            "the exiting {width}×{height} picture lost its content-based minimum width"
+        );
+        let avatar_x = exiting
+            .unique_node_by_automation_id("avatar")
+            .unwrap()
+            .bounds
+            .x;
+        let fallback_x = exiting
+            .unique_node_by_automation_id("fallback")
+            .unwrap()
+            .bounds
+            .x;
+        assert!((fallback_x - avatar_x - avatar_width).abs() < 0.01);
+
+        ctx.motion_manager.update_animations().unwrap();
+        ctx.motion_manager
+            .seek_component_animations(&portrait, Duration::from_millis(800))
+            .unwrap();
+        ctx.motion_manager.update_animations().unwrap();
+        let settled = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        let fallback = settled.unique_node_by_automation_id("fallback").unwrap();
+        assert_eq!(
+            (fallback.bounds.x, fallback.bounds.width),
+            (avatar_x, avatar_width)
+        );
+        assert!(!ctx.tree.has_node(portrait));
+    });
+}
+
+#[test]
 fn reconfiguring_visible_fallback_updates_props_and_rebinds_palette_in_place() {
     use gfx_ui_shadcn::{
         gfx_ui::{Brush, build::BuildContext, semantics::AutomationSnapshot, text::TextStyleScope},

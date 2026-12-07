@@ -101,6 +101,15 @@ brush. The normal Motion membership retires the outgoing hit and semantic
 surface while keeping it available for paint. The image controller exposes the
 retained element via `image_id()` until the host commits removal.
 
+The native image surface uses the decoded brush for intrinsic measurement and
+centered cover paint. Both stay attached to the same leaf through exit. This
+preserves the image's flex contribution while the fallback is also mounted.
+In the 32px fixture, the fallback starts 32px from the left edge until exit
+ends. It fills the original slot after removal. The previous absolute
+image child contributed an empty minimum width, placing the fallback at
+14.425px in the DX12 capture. See
+[CSS Flexbox automatic minimum size](https://www.w3.org/TR/css-flexbox-1/#min-size-auto).
+
 The keyed host replaces the image's former single slot. Code styling the image
 root can continue to use `AvatarImage` layout setters and `inner.surface_mut()`.
 The ordinary recipe supplies no authored animation targets.
@@ -108,7 +117,8 @@ The ordinary recipe supplies no authored animation targets.
 The browser fixture verifies exit and reversal in all four profiles. Run the
 `avatar_motion` Release example with `SHADCN_CAPTURE=1` to check actual DX12
 paint while the previous image is exiting, the replacement brush on the same
-image identity, and the final fallback after removal.
+image identity, centered crop of a wide replacement, and the final fallback
+after removal.
 
 [DX12 exit paint](screenshots/native-avatar-motion-vega-dark-exit.png) and
 [the resumed image](screenshots/native-avatar-motion-vega-dark-resumed.png).
@@ -182,20 +192,19 @@ passed. All four Nova and Vega light/dark profiles passed the browser and
 DX12 lifecycle checks. The default DX12 appearance rerun passed all 200
 reference boxes and 376 paint samples.
 
+The intrinsic sizing update passed 1,783 workspace Release tests across 184 suites,
+with seven ignored. The overlap regression covers six square, narrow and wide source
+dimensions. Four DX12 profiles retained the 32px image contribution during the exit,
+cropped a wide replacement and restored the full fallback slot after removal.
+
 ## Remaining fidelity gates
 
-CSS-specific reversal duration and platform accessibility during a painted
-image exit need additional source comparisons. During the overlap in the
-32px fixture, the browser's replaced image keeps its intrinsic minimum and
-the fallback starts 32px from the left edge. The native flex flow starts
-the fallback at 14.425px. The Motion acceptance covers exit paint, reversal
-on renewed readiness, and terminal removal. Replaced-element sizing during
-this overlap remains a separate layout gate. A reproduction using the
-same official Taffy version and native leaf measurement restored the
-32px inset when the image supplied its intrinsic size, even through the
-presence host. The native image currently paints through an absolute
-child, leaving its intrinsic contribution empty. See
-[CSS Flexbox automatic minimum size](https://www.w3.org/TR/css-flexbox-1/#min-size-auto).
+CSS-specific reversal duration needs a separate source comparison.
+During the authored 800ms exit, Chromium's accessibility tree exposed the
+original image and the fallback together. A Windows UI Automation sample
+exposed the fallback group and hid the outgoing image. Reversal restored the
+image with its original UI Automation runtime ID. The outgoing image's
+accessibility lifetime remains a fidelity gap.
 
 Verify additional physical window deadlines, broad nested/render-as composition,
 detached/portal styling, arbitrary badge wrappers/stacking and

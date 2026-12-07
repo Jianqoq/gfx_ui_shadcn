@@ -99,7 +99,14 @@ impl WidgetInit for Scene {
                 Ok(())
             },
         )?;
-        let blue = ImageBrush::from_rgba8(64, 64, [0, 0, 255, 255].repeat(64 * 64))?;
+        // The green stripes lie outside the centered square crop of the wide replacement.
+        let row = [
+            [0, 255, 0, 255].repeat(16),
+            [0, 0, 255, 255].repeat(64),
+            [0, 255, 0, 255].repeat(16),
+        ]
+        .concat();
+        let blue = ImageBrush::from_rgba8(96, 64, row.repeat(64))?;
         let step = Cell::new(0);
         self.change.configure(
             ctx,
@@ -170,7 +177,14 @@ fn main() -> Result<()> {
                 ui.wait_for_id("avatar-motion-fallback").visible().await?;
                 let exiting = ui.semantics_snapshot().await?;
                 let exit_fallback = exiting.unique_node_by_automation_id("avatar-motion-fallback").unwrap().bounds;
-                let exit = ui.screenshot_logical(region).await?;
+                ensure!((exit_fallback.x - avatar.x - avatar.width).abs() < 0.02,
+                    "the outgoing image lost its intrinsic width and moved the fallback");
+                let exit = ui.screenshot_logical((
+                    region.0,
+                    region.1,
+                    (avatar.width + exit_fallback.width).ceil() as u32,
+                    region.3,
+                )).await?;
                 ensure!(exit.rgba8().as_chunks::<4>().0.iter().any(|pixel| pixel[0].saturating_sub(pixel[1]) > 35),
                     "the previous decoded image lost its paint before the exit finished");
 
@@ -183,12 +197,18 @@ fn main() -> Result<()> {
                 let ready = ui.screenshot_logical(region).await?;
                 ensure!(ready.rgba8().as_chunks::<4>().0.iter().any(|pixel| pixel[2].saturating_sub(pixel[0]) > 100),
                     "the retained image did not paint the replacement brush");
+                ensure!(!ready.rgba8().as_chunks::<4>().0.iter().any(|pixel| pixel[1].saturating_sub(pixel[2]) > 100),
+                    "the wide replacement was stretched instead of cropped");
 
                 change.click().await?;
                 ui.wait_for_id("avatar-motion-fallback").visible().await?;
                 ui.wait_until_idle(timeout).await?;
                 let finished = ui.semantics_snapshot().await?;
                 ensure!(finished.unique_node_by_automation_id("portrait").is_none());
+                let settled_fallback = finished.unique_node_by_automation_id("avatar-motion-fallback").unwrap().bounds;
+                ensure!((settled_fallback.x - avatar.x).abs() < 0.02
+                    && (settled_fallback.width - avatar.width).abs() < 0.02,
+                    "the remaining fallback must fill the avatar once the exit completes");
                 let fallback = ui.screenshot_logical(region).await?;
                 ensure!(!fallback.rgba8().as_chunks::<4>().0.iter().any(|pixel| pixel[2].saturating_sub(pixel[0]) > 80),
                     "the exit left an old image in the fallback");

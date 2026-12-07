@@ -6,6 +6,7 @@ use crate::{bindings::Bindings, owner::Owner};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, FrameCallbackTrigger, Widget},
+    utils::brush::ImageFit,
     var::{State, StateCell},
 };
 use std::{
@@ -26,7 +27,6 @@ struct ImageInner {
     provider_needs_status: Cell<bool>,
     pub status: StateCell<ImageLoadingStatus>,
     pub brush: State<Brush>,
-    pub dimensions: StateCell<(u32, u32)>,
     redraw: Rc<Cell<bool>>,
 }
 // Whole-window destruction drops hooks without invoking them. Release application-owned
@@ -68,7 +68,6 @@ impl Image {
             provider_needs_status: Cell::new(false),
             status: StateCell::new(ImageLoadingStatus::Idle),
             brush: State::new(Brush::Solid(Color::TRANSPARENT)),
-            dimensions: StateCell::new((1, 1)),
             redraw: owner.get_base().get_redraw_signal(),
         }));
         let lease = ImageLease(Rc::downgrade(&value.0));
@@ -124,22 +123,22 @@ impl Image {
             .borrow()
             .clone()
             .expect("configured image context");
-        let (status, brush, dimensions) = match input.get_ref().clone() {
+        let (status, brush) = match input.get_ref().clone() {
             AvatarImageSource::Missing | AvatarImageSource::Error => {
-                (ImageLoadingStatus::Error, None, None)
+                (ImageLoadingStatus::Error, None)
             }
-            AvatarImageSource::Loading => (ImageLoadingStatus::Loading, None, None),
+            AvatarImageSource::Loading => (ImageLoadingStatus::Loading, None),
             AvatarImageSource::Ready(brush) => match brush.dimensions() {
-                Ok(size) => (ImageLoadingStatus::Loaded, Some(brush), Some(size)),
-                Err(_) => (ImageLoadingStatus::Error, None, None),
+                Ok(_) => (
+                    ImageLoadingStatus::Loaded,
+                    Some(brush.with_fit(ImageFit::Cover)),
+                ),
+                Err(_) => (ImageLoadingStatus::Error, None),
             },
         };
         self.0
             .brush
             .set(brush.map_or(Brush::Solid(Color::TRANSPARENT), Brush::Image));
-        if let Some(size) = dimensions {
-            self.0.dimensions.set_if_changed(size);
-        }
         let changed = self.0.status.get_val() != status;
         self.0.status.set_if_changed(status);
         if changed {
@@ -162,9 +161,6 @@ impl Image {
     }
     pub fn brush(&self) -> State<Brush> {
         self.0.brush.clone()
-    }
-    pub fn dimensions(&self) -> StateCell<(u32, u32)> {
-        self.0.dimensions.clone()
     }
 }
 pub(super) struct Delay {

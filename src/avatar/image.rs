@@ -9,14 +9,12 @@ use gfx_ui::{
     elements::Rect,
     ids::ElementId,
     layout::StyleExt,
-    lib::taffy::Position,
-    macros::{WidgetTrace, component},
+    macros::WidgetTrace,
     motion::{AnimatePresence, MotionProps, PresenceChild},
     prelude::*,
     props::BorderRadius,
-    scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
-    var::{State, StateCell},
+    var::State,
 };
 #[derive(Clone, Default, PartialEq)]
 struct Attributes {
@@ -123,26 +121,23 @@ impl AvatarImage {
         Ok(self)
     }
 }
-#[component(hierarchy:root {picture})]
-struct Surface {
-    #[child]
-    #[clip]
-    root: Rect,
-    #[child]
-    #[view_transform]
-    picture: Rect,
-}
 #[derive(WidgetTrace)]
 struct ImageSurface {
     #[widget_trace]
-    inner: Box<Surface>,
+    inner: Box<Rect>,
     attributes: State<Attributes>,
     seen: Option<u64>,
     bindings: Bindings,
-    frame: StateCell<(f32, f32)>,
 }
 fn surface_build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ImageSurface>> {
-    let inner = Surface::build(ctx)?;
+    let mut inner = Rect::build(ctx)?;
+    inner
+        .width(pct(100.0))
+        .height(pct(100.0))
+        .aspect_ratio(Some(1.0));
+    inner
+        .image_content(true)
+        .border_radius(BorderRadius::all(9999.0));
     let bindings = Bindings::default();
     bindings.attach(ctx, inner.id())?;
     Ok(Box::new(ImageSurface {
@@ -150,7 +145,6 @@ fn surface_build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ImageSurf
         attributes: State::new(Attributes::default()),
         seen: None,
         bindings,
-        frame: StateCell::new((0.0, 0.0)),
     }))
 }
 fn surface_before(
@@ -161,11 +155,6 @@ fn surface_before(
     v.apply_attributes();
     v.inner.before_compute_layout(ctx, visible)
 }
-fn surface_after(v: &mut ImageSurface, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
-    let s = ctx.tree.layout(v.id())?.size;
-    v.frame.set_if_changed((s.width, s.height));
-    Ok(false)
-}
 fn surface_hit(
     v: &ImageSurface,
     r: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -174,7 +163,7 @@ fn surface_hit(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(r, p, c)
 }
-native_alias!([] ImageSurface=>Surface,build:surface_build,before:surface_before,hit:surface_hit,after:surface_after);
+native_alias!([] ImageSurface=>Rect,build:surface_build,before:surface_before,hit:surface_hit);
 impl ImageSurface {
     // React props update the existing image element; source or theme rebinds must not
     // strand the old accessible name or recreate its decoded image surface.
@@ -185,7 +174,7 @@ impl ImageSurface {
         }
         self.seen = Some(revision);
         let attributes = self.attributes.get_ref();
-        let semantics = self.inner.root.semantics_handle();
+        let semantics = self.inner.semantics_handle();
         semantics.set_excluded(attributes.alt.as_deref() == Some(""));
         semantics.set_role(SemanticRole::Image);
         if let Some(alt) = attributes.alt.as_deref() {
@@ -202,12 +191,6 @@ impl ImageSurface {
     fn configure(&mut self, media: &media::Image, attributes: &State<Attributes>) {
         self.attributes = attributes.clone();
         self.apply_attributes();
-        self.inner
-            .root
-            .width(pct(100.0))
-            .height(pct(100.0))
-            .border_radius(BorderRadius::all(9999.0));
-        let d = media.dimensions();
         let decoded = media.brush();
         let painted = State::new(decoded.get_ref().clone());
         let sampled = decoded.clone();
@@ -221,31 +204,6 @@ impl ImageSurface {
             }
         });
         self.bindings.on_retire(move || drop(watch));
-        let a = d.clone();
-        self.inner
-            .picture
-            .width(&self.bindings.cell([a.dependency()], move || {
-                gfx_ui::lib::taffy::Dimension::length(a.get_val().0 as f32)
-            }));
-        let a = d.clone();
-        self.inner
-            .picture
-            .height(&self.bindings.cell([a.dependency()], move || {
-                gfx_ui::lib::taffy::Dimension::length(a.get_val().1 as f32)
-            }))
-            .position(Position::Absolute)
-            .inset_left(px(0.0))
-            .inset_top(px(0.0))
-            .color(&painted)
-            .exclude_from_semantics();
-        let frame = self.frame.clone();
-        self.inner.picture.translate(&self.bindings.cell(
-            [d.dependency(), frame.dependency()],
-            move || {
-                let (w, h) = frame.get_val();
-                let (iw, ih) = d.get_val();
-                crate::image_cover::centered_cover((iw, ih), (w, h))
-            },
-        ));
+        self.inner.color(&painted);
     }
 }
