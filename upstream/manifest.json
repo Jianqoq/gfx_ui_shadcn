@@ -4804,6 +4804,7 @@
         "percentage_block_size_uses_the_final_cell_only_for_eligible_declarations",
         "overflowing_percentage_child_stays_start_aligned_and_does_not_inflate_the_table",
         "caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal",
+        "a_wrapped_caption_uses_its_available_width_when_a_line_overflows",
         "tests/fixtures/table-caption-sizing-cases.json",
         "captions_expose_live_visible_content_in_the_document_table",
         "tests/table_headers.rs",

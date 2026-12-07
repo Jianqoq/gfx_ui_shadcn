@@ -14,7 +14,7 @@ use gfx_ui_shadcn::{
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     table::*,
-    theme::Theme,
+    theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
 #[path = "support/frames.rs"]
 mod frames;
@@ -264,6 +264,52 @@ fn caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal() {
         assert_eq!(node("caption-grid").bounds.width, 100.0);
         assert_eq!(node("caption-row-cell-0").id, first.id);
         assert_eq!(node("caption-row-cell-1").id, second.id);
+    });
+}
+
+#[test]
+fn a_wrapped_caption_uses_its_available_width_when_a_line_overflows() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        ctx.default_font = FONT_FAMILY;
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(560.0));
+        let host = table.handle();
+        row(&host, &theme, "row", &[20.0, 20.0]);
+
+        let width = StateCell::new(px(120.0).into());
+        let width_binding = width.clone();
+        host.push_with::<TableCaption, _>(move |caption, ctx| {
+            caption.configure(ctx, &theme)?;
+            caption.automation_id("caption").max_width(&width_binding);
+            caption
+                .handle()
+                .push_with::<Text, _>(|text, _| {
+                    text.automation_id("label").text(
+                        "Short report VeryLongCaptionWithoutAnyBreakOpportunity Alternate ending"
+                            .to_owned(),
+                    );
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })
+        .unwrap();
+
+        let mut original = None;
+        for (pixels, lines) in [(120.0, 3), (560.0, 1), (120.0, 3)] {
+            width.set(px(pixels).into());
+            let frame = frames::idle(table.as_mut(), ctx, (600.0, 320.0)).unwrap();
+            let caption = frame.unique_node_by_automation_id("caption").unwrap();
+            let label = frame.unique_node_by_automation_id("label").unwrap();
+            assert_eq!(caption.bounds.width, pixels);
+            assert_eq!(label.bounds, caption.bounds);
+            assert_eq!(label.bounds.height, 20.0 * lines as f32);
+            let identities = [caption.id, label.id];
+            assert_eq!(*original.get_or_insert(identities), identities);
+        }
     });
 }
 

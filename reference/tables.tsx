@@ -72,7 +72,8 @@ function HeaderRoleTable({node,mode}) {
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
  const headerRoles=params.has("headerRoles");
- const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const captionSizing=params.has("captionSizing");
+ const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
- return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
+ return <main style={{display:"flex",width:1040,minHeight:captionSizing?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

@@ -39,7 +39,7 @@ async function verifyCaptionAccessibility(page) {
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
- const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
+ const page=await browser.newPage({viewport:{width:1040,height:captionSizing?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
   await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
@@ -73,6 +73,24 @@ try {
    assert.equal(box("caption-fixed-table").width,264);
    assert.equal(box("caption-max-table").width,180);
    assert.equal(box("caption-max-caption").width,120);
+   for(const mode of ["light","dark"]){
+    for(const direction of ["ltr","rtl"]){
+     const caption=page.getByTestId(`${mode}-caption-mixed-${direction}-caption`);
+     const lines=await caption.evaluate(node=>{
+      const host=node.getBoundingClientRect();
+      const range=document.createRange();
+      range.selectNodeContents(node);
+      const byLine=new Map();
+      for(const rect of range.getClientRects()){
+       if(rect.width===0) continue;
+       const [left,right]=byLine.get(rect.top)??[Infinity,-Infinity];
+       byLine.set(rect.top,[Math.min(left,rect.left-host.left),Math.max(right,rect.right-host.left)]);
+      }
+      return [...byLine].sort(([a],[b])=>a-b).map(([,edges])=>edges);
+     });
+     assert.deepEqual(lines,[[20.046875,99.953125],direction==="ltr"?[0,308.28125]:[-188.28125,120],[5.359375,114.640625]]);
+    }
+   }
    assert.equal(box("caption-multiple-caption-0").width,box("caption-multiple-caption-1").width);
    assert.equal(box("caption-multiple-caption-1").y-box("caption-multiple-caption-0").y,36);
    await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});

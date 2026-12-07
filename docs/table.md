@@ -136,10 +136,16 @@ the grid. They now participate in normal layout at its trailing edge. Native min
 combines their width floor with the existing column budget. Containment on the row groups and
 ungrouped rows excludes assigned column widths from the intrinsic query. The column allocator
 uses the actual grid width for its tracks, so a live caption can shrink the grid again when its
-minimum falls. Captions center content that fits and align overflowing content to their own
-inline start, including when the caption declares a direction different from the grid. The same
-retained viewport scrolls the caption and the table rows.
+minimum falls. The same retained viewport scrolls the caption and the table rows.
 [CSS Tables caption width minimum](https://www.w3.org/TR/css-tables-3/#computing-the-table-width)
+
+The caption's automatic-width children receive the available inline extent. Text centers each
+fitting line within that extent and aligns each overflowing line to the caption's logical start.
+When a caption sets its own direction, that direction controls the overflow edge. Previously,
+centering the entire measured child meant a single long word could widen the line alignment box
+and shift unrelated short lines. The caption measures intrinsic width as before and uses the
+shared native text layout for placement. Authored child widths and align-self declarations still
+participate in layout.
 
 ## Block size declarations
 
@@ -345,11 +351,14 @@ identity, then clears the declaration and confirms that the old source can no lo
 For caption sizing, set `SHADCN_TEST_TABLE_CAPTION_SIZING=1` for both captures and run
 `python tools/compare_tables.py --caption-sizing --paint`. The scenes cover unbreakable and
 wrapped content, width limits, multiple captions, and both inherited and locally authored text
-direction. Real horizontal wheel input moves the caption and its table 80px together. The paint
+direction. Two cases combine fitting lines with an unbreakable overflow line in the same caption.
+The browser checks all three line intervals. The native regression changes the available width
+from 120px to 560px and back, checks reflow, and verifies that the caption and text retain their
+identities. Real horizontal wheel input moves the caption and its table 80px together. The paint
 check compares line anchors and the visible glyph pattern inside the viewport. Matching clipped
 edges alone would miss an error where the wrong section of a long line filled the viewport.
-Nova and Vega in both palettes match 196 geometry measurements within 0.014648 logical pixels.
-All 44 caption line samples meet the two logical pixel anchor tolerance and the glyph pattern check.
+Nova and Vega in both palettes match 244 geometry measurements within 0.014648 logical pixels.
+All 68 caption line samples meet the two logical pixel anchor tolerance and the glyph pattern check.
 [Nova DX12 captions](screenshots/native-table-caption-sizing-nova.png) and
 [Nova browser captions](screenshots/browser-table-caption-sizing-nova.png) show the cases.
 
@@ -387,8 +396,7 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Separately declared columns, mixed inline and block descendants, mixed wrapped and overflowing
-lines in one caption, broader percentage descendant sizing with
+Separately declared columns, mixed inline and block descendants, broader percentage descendant sizing with
 out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,

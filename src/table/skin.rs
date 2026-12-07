@@ -376,8 +376,8 @@ pub(super) fn install(
             root.align_items(align_center());
             content
                 .layout_direction(content_direction.as_ref().unwrap())
-                // The source caption centers content that fits and start-aligns overflow.
-                .align_items(taffy::AlignItems::SAFE_CENTER);
+                // Text aligns its individual rows against the caption's available width.
+                .align_items(taffy::AlignItems::STRETCH);
         }
     }
     if matches!(kind, Kind::Header | Kind::Body | Kind::Footer | Kind::Row) {

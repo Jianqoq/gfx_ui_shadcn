@@ -561,9 +561,18 @@ fn block_sizing(value: &Value) -> anyhow::Result<Option<TableBlockSizing>> {
         })
         .transpose()
 }
+pub fn viewport_height() -> u32 {
+    if capture_name() == "table-caption-sizing" {
+        1344
+    } else {
+        1100
+    }
+}
+
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<()> {
+    let height = viewport_height() as f32;
     root.width(px(1040.0))
-        .min_height(px(1100.0))
+        .min_height(px(height))
         .flex_direction(flex_row())
         .align_items(align_stretch());
     for (mode, prefix) in [(Mode::Light, "light"), (Mode::Dark, "dark")] {
@@ -572,7 +581,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
             .push_with::<DynChildren, _>(move |panel, _| {
                 panel
                     .width(px(520.0))
-                    .min_height(px(1100.0))
+                    .min_height(px(height))
                     .pad(px(24.0))
                     .flex_direction(flex_column())
                     .gap(px(24.0))

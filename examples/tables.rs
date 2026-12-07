@@ -42,7 +42,7 @@ fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Table".into(),
         width: 1040,
-        height: 1100,
+        height: fixture::viewport_height(),
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
