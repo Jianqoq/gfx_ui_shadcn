@@ -854,6 +854,150 @@
   {
     "box": {
       "height": 32.0,
+      "width": 56.0,
+      "x": 189.3333282470703,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 189.3333282470703,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 189.3333282470703,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 211.3333282470703,
+      "y": 846.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 213.3333282470703,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 213.3333282470703,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-identity-transform-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 354.6666564941406,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 356.6666564941406,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 356.6666564941406,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 378.6666564941406,
+      "y": 830.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 378.6666564941406,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 378.6666564941406,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-translated-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
       "width": 32.0,
       "x": 544.0,
       "y": 48.0
@@ -1701,6 +1845,150 @@
     "focusable": false,
     "heading": null,
     "id": "dark-clipped-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 709.3333129882812,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 709.3333129882812,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 709.3333129882812,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 731.3333129882812,
+      "y": 846.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 733.3333129882812,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 733.3333129882812,
+      "y": 824.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-identity-transform-overlap-b-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 56.0,
+      "x": 874.6666259765625,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 876.6666259765625,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 876.6666259765625,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 898.6666259765625,
+      "y": 830.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 898.6666259765625,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 898.6666259765625,
+      "y": 808.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-translated-overlap-b-fallback",
     "invokable": false
   }
 ]

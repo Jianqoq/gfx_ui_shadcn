@@ -2,10 +2,11 @@
 use gfx_ui_shadcn::{
     avatar::*,
     gfx_ui::{
-        build::Widget,
+        build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Text},
         layout::StyleExt,
         lib::taffy::{self, GridPlacement, Line},
+        motion::{Motion, MotionProps, visual},
         prelude::*,
         utils::brush::ImageBrush,
     },
@@ -92,7 +93,8 @@ fn node(
             .map_err(anyhow::Error::from)?;
         }
         "avatar" => {
-            host.push_with::<Avatar, _>(move |a, ctx| {
+            let translate_x = v["translate_x"].as_f64();
+            let configure = move |a: &mut Box<Avatar>, ctx: &mut BuildContext<'_>| {
                 let size = match v["size"].as_str().unwrap() {
                     "sm" => AvatarSize::Sm,
                     "lg" => AvatarSize::Lg,
@@ -179,7 +181,16 @@ fn node(
                         .map_err(anyhow::Error::from)?;
                 }
                 Ok(())
-            })
+            };
+            if let Some(x) = translate_x {
+                host.push_with::<Motion<Avatar>, _>(move |motion, ctx| {
+                    configure(&mut motion.view, ctx)?;
+                    motion.configure_motion(ctx, MotionProps::new().animate(visual().x(x)))?;
+                    Ok(())
+                })
+            } else {
+                host.push_with::<Avatar, _>(configure)
+            }
             .map_err(anyhow::Error::from)?;
         }
         _ => unreachable!(),

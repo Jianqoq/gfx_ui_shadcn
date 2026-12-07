@@ -9,7 +9,7 @@ function Node({node,mode}) {
  if(node.kind==="row")return <div data-testid={id()} style={{display:"flex",width:56,height:32,overflow:node.clip?"hidden":undefined}}>{children()}</div>;
  if(node.kind==="group")return <AvatarGroup data-testid={id()} style={{marginRight:node.margin_right}}>{children()}</AvatarGroup>;
  if(node.kind==="count")return <AvatarGroupCount data-testid={id()}>{node.icon?<Icon id={id("icon")}/>:node.text}</AvatarGroupCount>;
- return <Avatar size={node.size} data-testid={id()} style={{marginRight:node.margin_right,display:node.hidden?"none":undefined}}>
+ return <Avatar size={node.size} data-testid={id()} style={{marginRight:node.margin_right,display:node.hidden?"none":undefined,transform:node.translate_x===undefined?undefined:`translateX(${node.translate_x}px)`}}>
   {node.image&&<AvatarImage data-testid={id("image")} src={images[node.image]} alt="Profile picture"/>}
   <AvatarFallback data-testid={id("fallback")}>{node.fallback}</AvatarFallback>
   {node.badge&&<AvatarBadge data-testid={id("badge")}>{node.icon&&<Icon id={id("badge-icon")}/>}</AvatarBadge>}

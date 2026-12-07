@@ -196,5 +196,21 @@
       {"kind":"avatar","id":"clipped-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8},
       {"kind":"avatar","id":"clipped-overlap-b","size":"default","fallback":"AL"}
     ]
+  },
+  {
+    "kind": "row",
+    "id": "identity-transform-overlap",
+    "children": [
+      {"kind":"avatar","id":"identity-transform-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"translate_x":0},
+      {"kind":"avatar","id":"identity-transform-overlap-b","size":"default","fallback":"AL"}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "translated-overlap",
+    "children": [
+      {"kind":"avatar","id":"translated-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"translate_x":2},
+      {"kind":"avatar","id":"translated-overlap-b","size":"default","fallback":"AL"}
+    ]
   }
 ]

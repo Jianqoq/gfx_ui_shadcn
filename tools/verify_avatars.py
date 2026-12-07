@@ -27,7 +27,10 @@ for case in references:
                     assert max(abs(x-y) for x,y in zip(a.getpixel(point),b.getpixel(point)))<=5,(style,name,'SVG stroke width/phase',point,a.getpixel(point),b.getpixel(point))
                     pixels+=1
     for mode in ['light','dark']:
-        for case_name in ('group-default', 'standalone-overlap', 'cross-group-overlap', 'clipped-overlap'):
+        for case_name in (
+            'group-default', 'standalone-overlap', 'cross-group-overlap', 'clipped-overlap',
+            'identity-transform-overlap', 'translated-overlap',
+        ):
             badge = source[f'{mode}-{case_name}-a-badge']['box']
             # This point is inside the first badge and inside the later Avatar.
             point = (round(badge['x'] + badge['width'] - 2), round(badge['y'] + 3))

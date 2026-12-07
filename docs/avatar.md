@@ -194,6 +194,14 @@ ordinary foreground queue. Native hard clips and each Portal surface own
 their respective scopes. Paint and pointer order use the same accepted
 frame's foreground targets with the original event paths and geometry.
 
+An authored transform establishes a paint and input boundary for its
+descendants, including a zero translation. The runtime previously derived
+scope only from a compositor layer, so a transformed Avatar's badge could
+escape to the window's foreground. Motion now keeps the badge inside the
+transformed subtree without adding an offscreen layer. The later Avatar
+covers the badge in both the identity and 2px translation examples.
+[CSS transform rendering model](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
 ## Evidence and commands
 
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
@@ -207,15 +215,17 @@ Avatar and verifies that the same badge, SVG and fallback update. The native
 regressions exercise a real DialogPortal and verify Group sizing and last-child
 updates when a source boundary changes without a logical tree mutation.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
-and light/dark themes. `examples/avatars.rs` opens real native windows from the same 15 authored
+and light/dark themes. `examples/avatars.rs` opens real native windows from the same 17 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
-compares 284 nonempty native/browser boxes, 56 text-free image/border/blend
-pixels, 320 SVG stroke transect samples and 16 overlap pixels. The overlap
+compares 332 nonempty native/browser boxes (maximum deviation 0.010406px) and
+400 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
+stroke transect samples and 24 overlap pixels. The overlap
 cases cover a group, independent Avatars, adjacent groups and a hard-clipped
-row. Each overlap pixel distinguishes the foreground badge from
-the following Avatar's fallback. Fractional side edges are still covered geometrically but
-are omitted from exact pixel samples because native/browser edge coverage differs. This is not
-a claim of full raster equality.
+row, plus transformed Avatars with zero and nonzero translation. Each overlap
+pixel distinguishes the foreground badge from the following Avatar's fallback.
+Fractional side edges use geometry comparison because native and browser pixel
+coverage differs there. The renderer regression validates pixels and hit targets in immediate
+and retained DX12 recordings, and repeats after removing and restoring the identity transform.
 
 ```text
 cargo test --release --features dx12
@@ -255,14 +265,13 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-An authored zero translation establishes a CSS stacking context. In the
-same overlapping pair, adding that transform makes Chromium paint the
-later fallback at the probe point (RGB 245). The equivalent native
-Motion target still paints the promoted badge there (RGB 23).
-[CSS transform rendering model](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+The default and large badge SVGs still need a paint regression. At the large light badge
+intersection, the browser draws RGB 193 and the native capture remains RGB 23, the badge fill.
+The preceding revision shows the same gap. Temporarily disabling foreground promotion restores
+the inherited SVG ink in both themes, isolating the issue to foreground recording.
 
 Verify additional physical window deadlines, broader nested/render-as composition,
-authored transform/effect stacking, fractional/DPR
+nested transform and effect stacking, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
-IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
-not an exception reducing the full registry/App migration objective.
+IO/srcset choice belongs to the application resource boundary. Full registry and App migration
+verification remains open.
