@@ -381,6 +381,96 @@ fn fallback_delay_changes_preserve_the_passed_latch_and_live_content() {
         assert_eq!(c.unique_node_by_automation_id("delayed").unwrap().id, id);
     });
 }
+
+#[test]
+fn reconfiguring_visible_fallback_updates_props_and_rebinds_palette_in_place() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{Brush, build::BuildContext, semantics::AutomationSnapshot, text::TextStyleScope},
+        style::Style,
+        theme::Mode,
+    };
+
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let context = avatar.context();
+        let original = Theme::new(Mode::Light, Style::Nova);
+        let replacement = Theme::new(Mode::Dark, Style::Vega);
+        let mut fallback = AvatarFallback::build(ctx).unwrap();
+        let mounts = Rc::new(Cell::new(0));
+        let text_id = Rc::new(Cell::new(None));
+        let configure = |fallback: &mut AvatarFallback,
+                         ctx: &BuildContext<'_>,
+                         theme: &Theme,
+                         automation_id| {
+            let mounts = mounts.clone();
+            let text_id = text_id.clone();
+            fallback
+                .configure(
+                    ctx,
+                    &context,
+                    theme,
+                    AvatarFallbackProps {
+                        automation_id,
+                        ..Default::default()
+                    },
+                    move |body, _| {
+                        mounts.set(mounts.get() + 1);
+                        let text_id = text_id.clone();
+                        body.handle()
+                            .push_with::<Text, _>(move |text, _| {
+                                text_id.set(Some(text.id()));
+                                text.text("AL".to_owned()).automation_id("initials");
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    },
+                )
+                .unwrap();
+        };
+
+        configure(&mut fallback, ctx, &original, Some("original-fallback"));
+        let snapshot = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let id = |snapshot: &AutomationSnapshot, name: &str| {
+            snapshot
+                .unique_node_by_automation_id(name)
+                .map(|node| node.id)
+        };
+        let root = id(&snapshot, "original-fallback").unwrap();
+        let initials = id(&snapshot, "initials").unwrap();
+        let typography = ctx
+            .text_style_reader(text_id.get().unwrap(), TextStyleScope::Ancestors)
+            .unwrap();
+        let check_color = |ctx: &BuildContext<'_>, theme: &Theme| {
+            typography.prepare(ctx).unwrap();
+            assert_eq!(
+                typography.source().get_ref().color,
+                Some(Brush::Solid(theme.tokens.get_val().muted_foreground))
+            );
+        };
+        check_color(ctx, &original);
+
+        configure(&mut fallback, ctx, &replacement, Some("updated-fallback"));
+        let snapshot = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(id(&snapshot, "original-fallback"), None);
+        assert_eq!(id(&snapshot, "updated-fallback"), Some(root));
+        assert_eq!(id(&snapshot, "initials"), Some(initials));
+        check_color(ctx, &replacement);
+
+        original.set_mode(Mode::Dark);
+        original.set_mode(Mode::Light);
+        frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        check_color(ctx, &replacement);
+
+        configure(&mut fallback, ctx, &replacement, None);
+        replacement.set_mode(Mode::Light);
+        let snapshot = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(id(&snapshot, "updated-fallback"), None);
+        assert_eq!(id(&snapshot, "initials"), Some(initials));
+        check_color(ctx, &replacement);
+        assert_eq!(mounts.get(), 1);
+    });
+}
 #[test]
 fn removing_one_image_resets_the_provider_even_if_another_image_remains_loaded() {
     with_build_context(|ctx| {

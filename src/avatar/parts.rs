@@ -85,7 +85,7 @@ impl Avatar {
             .cloned()
             .unwrap_or_else(|| gfx_ui::var::StateCell::new(props.size));
         part.bind_scope_source(&source);
-        skin::install(ctx, &mut self.root, part, theme)?;
+        skin::install(ctx, &mut self.root, part, &self.tokens)?;
         let tokens = self.tokens.clone();
         part.bindings.watch(&theme.tokens, move |value| {
             tokens.set_if_changed(value);
@@ -118,7 +118,7 @@ macro_rules! plain {
                 let part = self.part.as_ref().unwrap();
                 part.validate(ctx)?;
                 part.bindings.clear();
-                skin::install(ctx, &mut self.root, part, theme)
+                skin::install(ctx, &mut self.root, part, &theme.tokens)
             }
         }
     };

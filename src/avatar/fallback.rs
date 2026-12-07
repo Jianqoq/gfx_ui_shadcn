@@ -5,13 +5,19 @@ use super::{
     skin,
     structure::{Kind, Part},
 };
-use crate::{bindings::Bindings, native_alias::native_alias, owner::Owner, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    native_alias::native_alias,
+    owner::Owner,
+    theme::{Mode, Theme, Tokens},
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, DynSlot},
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
+    var::{State, StateCell},
 };
 use std::{cell::RefCell, rc::Rc};
 type Content =
@@ -25,9 +31,9 @@ pub struct AvatarFallback {
     delay: Rc<Delay>,
     delay_source: Option<gfx_ui::var::StateCell<Option<std::time::Duration>>>,
     context: Option<AvatarContext>,
-    theme: Theme,
+    tokens: StateCell<Tokens>,
     content: Rc<RefCell<Option<Content>>>,
-    automation_id: Option<String>,
+    automation_id: State<Option<String>>,
     shown: bool,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AvatarFallback>> {
@@ -44,9 +50,9 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AvatarFallback>> 
         delay,
         delay_source: None,
         context: None,
-        theme: Theme::default(),
+        tokens: StateCell::new(Tokens::neutral(Mode::Light)),
         content: Rc::new(RefCell::new(None)),
-        automation_id: None,
+        automation_id: State::new(None),
         shown: false,
     }))
 }
@@ -68,15 +74,12 @@ fn before(
         v.shown = show;
         if show {
             let content = v.content.borrow().as_ref().unwrap().clone();
-            let theme = v.theme.clone();
-            let id = v.automation_id.clone();
+            let tokens = v.tokens.clone();
+            let automation_id = v.automation_id.clone();
             v.inner
                 .handle()
                 .set_with::<FallbackSurface, _>(move |surface, ctx| {
-                    surface.configure(ctx, &theme)?;
-                    if let Some(id) = id {
-                        surface.root.automation_id(id);
-                    }
+                    surface.configure(ctx, &tokens, automation_id)?;
                     content(&mut surface.root, ctx)
                 })
                 .map_err(anyhow::Error::from)?;
@@ -112,7 +115,11 @@ impl AvatarFallback {
         self.bindings.clear();
         self.delay_source = props.delay_source.cloned();
         self.context = Some(context.clone());
-        self.theme = theme.clone();
+        // Presentation is live across the lifetime of an already-mounted fallback.
+        // Replacing the theme source must not recreate caller-owned content.
+        let tokens = self.tokens.clone();
+        self.bindings
+            .watch(&theme.tokens, move |value| tokens.set_if_changed(value));
         self.content.replace(Some(Rc::new(content)));
         let content = Rc::downgrade(&self.content);
         self.bindings.on_retire(move || {
@@ -121,7 +128,8 @@ impl AvatarFallback {
                 drop(retired);
             }
         });
-        self.automation_id = props.automation_id.map(str::to_owned);
+        self.automation_id
+            .set_if_changed(props.automation_id.map(str::to_owned));
         self.delay
             .configure(props.delay_source.map_or(props.delay, |s| s.get_val()))?;
         let redraw = self.inner.get_base().get_redraw_signal();
@@ -142,6 +150,10 @@ struct FallbackSurface {
     root: DynChildren,
     #[default(None)]
     part: Option<Part>,
+    #[default(State::new(None))]
+    automation_id: State<Option<String>>,
+    #[default(None)]
+    applied_automation_revision: Option<u64>,
 }
 impl FallbackSurface {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -149,10 +161,26 @@ impl FallbackSurface {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let revision = self.automation_id.revision();
+        if self.applied_automation_revision != Some(revision) {
+            let semantics = self.root.semantics_handle();
+            if let Some(id) = self.automation_id.get_ref().as_ref() {
+                semantics.set_automation_id(id.clone());
+            } else {
+                semantics.clear_automation_id();
+            }
+            self.applied_automation_revision = Some(revision);
+        }
         self.part.as_ref().unwrap().prepare(ctx)
     }
-    fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> gfx_ui::errors::Result<()> {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        tokens: &StateCell<Tokens>,
+        automation_id: State<Option<String>>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.automation_id = automation_id;
         let part = self.part.as_ref().unwrap();
-        skin::install(ctx, &mut self.root, part, theme)
+        skin::install(ctx, &mut self.root, part, tokens)
     }
 }

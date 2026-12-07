@@ -3,7 +3,7 @@ use super::{
     AvatarSize,
     structure::{Kind, Part},
 };
-use crate::theme::{FONT_FAMILY, Theme};
+use crate::theme::{FONT_FAMILY, Tokens};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -13,12 +13,13 @@ use gfx_ui::{
     prelude::*,
     props::BorderRadius,
     text::TextStyle,
+    var::StateCell,
 };
 pub(super) fn install(
     ctx: &mut BuildContext,
     root: &mut DynChildren,
     part: &Part,
-    theme: &Theme,
+    tokens: &StateCell<Tokens>,
 ) -> gfx_ui::errors::Result<()> {
     let b = &part.bindings;
     let f = part.facts();
@@ -66,7 +67,7 @@ pub(super) fn install(
     if matches!(kind, Kind::Badge | Kind::Count | Kind::Fallback) {
         root.align_items(align_center())
             .justify_content(justify_center());
-        let t = theme.tokens.clone();
+        let t = tokens.clone();
         root.surface_mut().color(b.value([t.dependency()], move || {
             Brush::Solid(if kind == Kind::Badge {
                 t.get_val().primary
@@ -74,7 +75,7 @@ pub(super) fn install(
                 t.get_val().muted
             })
         }));
-        let t = theme.tokens.clone();
+        let t = tokens.clone();
         let a = f.clone();
         ctx.provide_default_text_style(
             root.id(),
@@ -103,7 +104,7 @@ pub(super) fn install(
                 0.0
             }
         });
-        let t = theme.tokens.clone();
+        let t = tokens.clone();
         root.surface_mut().ring(
             &width,
             b.value([t.dependency()], move || {

@@ -41,6 +41,16 @@ rejected before replacing working configuration. Timers/subscriptions are scoped
 Factories supply a mounted interval's content; update its retained child state through normal
 native bindings rather than re-running an imperative factory on every frame.
 
+A visible fallback updates its automation ID and palette on that same native
+surface. Previously both were captured at mount, so a new configuration took
+effect only after the image hid and remounted the fallback. The controller
+now owns a retained palette cell and rebinds it when the theme source changes.
+The live surface applies only new automation ID revisions, including removal.
+The root and caller content retain their identities, and a retired theme source
+can no longer change their appearance. The regression first reproduced a stale
+automation ID, and the pinned Nova and Vega source fixtures confirmed the
+equivalent prop and light/dark theme updates on one DOM node and its content.
+
 ## Source styling
 
 Default/small/large root sizes are 32/24/40px. Fallback is 14px/20px, or 12px/16px under a small
@@ -102,7 +112,7 @@ still incomplete.
 Verify real timed image-loading/delay transitions against an instrumented official lifecycle
 reference (including cached image, srcset/cross-origin resources and zero-delay effects); broad
 nested/render-as composition, detached/portal styling, arbitrary badge wrappers/stacking and
-reconfiguration of already-mounted fallback content; image accessibility against the platform
+changes to arbitrary content in an already-mounted fallback; image accessibility against the platform
 adapter; fractional/DPR raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.
