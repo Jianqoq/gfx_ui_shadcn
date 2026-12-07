@@ -1,23 +1,25 @@
-//! Horizontal table input and presentation share the native scrollbar controller.
+//! Table scrollport input and presentation share the two native scrollbar controllers.
+mod axis;
 mod chrome;
+mod viewport;
+
 use super::{
     TableScrollbarMode,
     parts::{Surface, TableGridSurface},
 };
 use crate::{
     bindings::Bindings,
-    layout_direction::LayoutDirection,
     theme::{Theme, alpha},
 };
+use axis::{Axis, KeyStep};
 use gfx_ui::{
     Color,
     build::{BuildContext, SceneInfo, Widget},
-    elements::{DynChildren, ScrollBarX, ScrollControllerX},
+    elements::{DynChildren, ScrollHorizontal, ScrollVertical},
     ids::ElementId,
-    interaction::component_event::HorizontalScrollDirection,
+    interaction::component_event::ScrollNavigation,
     layout::StyleExt,
-    lib::peniko::kurbo::Affine,
-    motion::{AnimationHandle, Ease, tween},
+    lib::{peniko::kurbo::Affine, taffy::Dimension},
     prelude::flex_column,
     props::RectOutlineLayer,
     scene::scene_ctx::{PresentationFrame, SceneCtx},
@@ -27,79 +29,72 @@ use std::{
     cell::{Cell, RefCell},
     rc::Rc,
 };
+pub(super) use viewport::Sample;
+use viewport::Viewport;
 
 const STEP: f32 = 40.0;
 
 pub(super) struct Scroll {
-    controller: ScrollControllerX,
+    x: Rc<Axis<ScrollHorizontal>>,
+    y: Rc<Axis<ScrollVertical>>,
     viewport: ElementId,
-    rtl: Cell<bool>,
-    writing_controller: Cell<bool>,
-    overflow: StateCell<bool>,
+    viewport_layout: Viewport,
+    document_changed: Cell<bool>,
     mode: StateCell<TableScrollbarMode>,
     mode_bindings: Bindings,
-    translation: StateCell<Affine>,
+    presentation_bindings: Bindings,
     focus_visible: StateCell<bool>,
     frame: RefCell<PresentationFrame>,
-    keyboard: RefCell<Option<(f32, AnimationHandle)>>,
 }
 impl Scroll {
-    fn new(controller: ScrollControllerX, viewport: ElementId) -> Self {
-        Self {
-            controller,
-            viewport,
-            rtl: Cell::new(false),
-            writing_controller: Cell::new(false),
-            overflow: StateCell::new(false),
-            mode: StateCell::new(TableScrollbarMode::default()),
-            mode_bindings: Bindings::default(),
-            translation: StateCell::new(Affine::IDENTITY),
-            focus_visible: StateCell::new(false),
-            frame: RefCell::new(PresentationFrame::default()),
-            keyboard: RefCell::new(None),
-        }
-    }
-
     pub fn install(
         ctx: &mut BuildContext,
         surface: &mut TableGridSurface,
     ) -> gfx_ui::errors::Result<Rc<Self>> {
         let owner = surface.id();
         let viewport = surface.viewport.id();
-        let scroll = Rc::new(Self::new(surface.scrollbar.controller(), viewport));
+        let scroll = Rc::new(Self {
+            x: Axis::new(surface.scrollbar.controller()),
+            y: Axis::new(surface.vertical_scrollbar.controller()),
+            viewport,
+            viewport_layout: Viewport::new(),
+            document_changed: Cell::new(false),
+            mode: StateCell::new(TableScrollbarMode::default()),
+            mode_bindings: Bindings::default(),
+            presentation_bindings: Bindings::default(),
+            focus_visible: StateCell::new(false),
+            frame: RefCell::new(PresentationFrame::default()),
+        });
         scroll.mode_bindings.attach(ctx, owner)?;
+        scroll.presentation_bindings.attach(ctx, owner)?;
+        scroll.x.bind(ctx, owner)?;
+        scroll.y.bind(ctx, owner)?;
         chrome::install(ctx, surface, &scroll)?;
+
         let content = surface.content().id();
         let plane = &mut surface.grid;
         let plane_id = plane.id();
-        // The backdrop, column paint and cells share one clip and scroll transform.
+        // The backdrop, column paint and cells share one clip and two-axis transform.
         plane
-            .width(gfx_ui::lib::taffy::Dimension::max_content())
-            .flex_direction(flex_column());
-        plane.surface_mut().translate(&scroll.translation);
+            .width(Dimension::max_content())
+            .flex_direction(flex_column())
+            .flex_shrink(0.0);
+        let x = scroll.x.position();
+        let y = scroll.y.position();
+        let transform = scroll
+            .presentation_bindings
+            .cell([x.dependency(), y.dependency()], move || {
+                Affine::translate((-f64::from(x.get_val()), -f64::from(y.get_val())))
+            });
+        plane.surface_mut().translate(&transform);
 
         let root = &mut surface.root;
-        let offset = Rc::downgrade(&scroll);
-        let watch = scroll.controller.watch_logical_offset(move |_| {
-            if let Some(scroll) = offset.upgrade()
-                && !scroll.writing_controller.get()
-            {
-                scroll.stop_keyboard();
-                scroll.update_translation();
-            }
-        });
-        ctx.on_unmount(owner, move |_| {
-            drop(watch);
-            Ok(())
-        })?;
+        root.clip_children(true);
         let state = scroll.clone();
         root.on_scroll_by(ctx, move |e| {
-            let delta = e.remaining_delta().0;
-            if delta == 0.0 {
-                return Ok(());
-            }
-            let moved = state.move_by(-delta)?;
-            e.consume_delta(-moved, 0.0);
+            let (x, y) = e.remaining_delta();
+            let (x, y) = state.consume(x, y, 1.0)?;
+            e.consume_delta(x, y);
             Ok(())
         });
         let state = scroll.clone();
@@ -108,21 +103,15 @@ impl Scroll {
                 return Ok(());
             }
             let (x, y) = e.remaining_delta();
-            let shifted = x == 0.0 && e.event.modifiers.shift_key();
-            let delta = if shifted { y } else { x };
-            if delta == 0.0 {
-                return Ok(());
-            }
-            let consumed = -state.move_by(-delta * STEP)? / STEP;
-            if shifted {
-                e.consume_delta(0.0, consumed);
+            if x == 0.0 && e.event.modifiers.shift_key() {
+                let (x, _) = state.consume(y, 0.0, STEP)?;
+                e.consume_delta(0.0, x);
             } else {
-                e.consume_delta(consumed, 0.0);
+                let (x, y) = state.consume(x, y, STEP)?;
+                e.consume_delta(x, y);
             }
             Ok(())
         });
-        root.clip_children(true);
-
         let focus_in = scroll.focus_visible.clone();
         ctx.observe_focused(owner, move |e| {
             focus_in.set_if_changed(e.event.focus_visible);
@@ -134,15 +123,9 @@ impl Scroll {
             Ok(())
         })?;
         let state = scroll.clone();
-        ctx.on_horizontal_scroll_key(owner, move |e| {
-            if !state.overflows() {
-                return Ok(false);
-            }
-            let step = match e.event.direction {
-                HorizontalScrollDirection::Left => -STEP,
-                HorizontalScrollDirection::Right => STEP,
-            };
-            state.key_step(&mut e.build_context()?, owner, step)
+        ctx.on_scroll_key(owner, move |e| {
+            let key = e.event.navigation;
+            state.key(&mut e.build_context()?, owner, key)
         })?;
         let state = scroll.clone();
         ctx.observe_descendant_focus(owner, move |e| {
@@ -154,14 +137,55 @@ impl Scroll {
                 return Ok(());
             };
             let layout = e.taffy_layout(viewport)?;
-            let origin = e.taffy_layout(plane_id)?.location.x - layout.border.left;
+            let origin = e.taffy_layout(plane_id)?.location;
+            let x = origin.x - layout.border.left;
+            let y = origin.y - layout.border.top;
             let width = layout.size.width - layout.border.left - layout.border.right;
-            if state.reveal_focus(bounds.x0 as f32 + origin, bounds.x1 as f32 + origin, width)? {
+            let height = layout.size.height - layout.border.top - layout.border.bottom;
+            let moved_x = state
+                .x
+                .reveal(bounds.x0 as f32 + x, bounds.x1 as f32 + x, width)?;
+            let moved_y = state
+                .y
+                .reveal(bounds.y0 as f32 + y, bounds.y1 as f32 + y, height)?;
+            if moved_x || moved_y {
                 e.request_redraw();
             }
             Ok(())
         })?;
         Ok(scroll)
+    }
+
+    fn consume(&self, x: f32, y: f32, sensitivity: f32) -> anyhow::Result<(f32, f32)> {
+        let (x, y) = (-x * sensitivity, -y * sensitivity);
+        anyhow::ensure!(
+            x.is_finite() && y.is_finite(),
+            "Table scroll deltas must be finite"
+        );
+        let x = self.x.move_by(x)?;
+        let y = self.y.move_by(y)?;
+        Ok((-x / sensitivity, -y / sensitivity))
+    }
+
+    fn key(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        key: ScrollNavigation,
+    ) -> anyhow::Result<bool> {
+        use ScrollNavigation::*;
+        let step = match key {
+            Left => return self.x.key_step(ctx, owner, KeyStep::Delta(-STEP)),
+            Right => return self.x.key_step(ctx, owner, KeyStep::Delta(STEP)),
+            Up => KeyStep::Delta(-STEP),
+            Down => KeyStep::Delta(STEP),
+            PageUp => KeyStep::Delta(-self.y.page_step()),
+            PageDown => KeyStep::Delta(self.y.page_step()),
+            Home => KeyStep::Start,
+            End => KeyStep::End,
+            _ => return Ok(false),
+        };
+        self.y.key_step(ctx, owner, step)
     }
 
     pub fn viewport(&self) -> ElementId {
@@ -180,7 +204,19 @@ impl Scroll {
                     target.set_if_changed(mode);
                 });
             }
-        }
+        };
+    }
+
+    pub fn classic(&self) -> bool {
+        self.mode.get_val() == TableScrollbarMode::Classic
+    }
+
+    pub fn note_layout_dirty(&self, dirty: bool) {
+        self.viewport_layout.note_layout_dirty(dirty);
+    }
+
+    pub fn note_document_changed(&self, changed: bool) {
+        self.document_changed.set(changed);
     }
 
     pub fn bind_outline(&self, root: &mut DynChildren, theme: &Theme, bindings: &Bindings) {
@@ -212,9 +248,11 @@ impl Scroll {
         ctx: &mut SceneCtx,
     ) -> gfx_ui::errors::Result<SceneInfo> {
         let viewport = surface.id();
+        let client = ctx.tree.node(self.viewport)?.size();
+        let content = ctx.tree.node(surface.content().id())?;
         if ctx.tree.node(viewport)?.is_visible()
-            && ctx.tree.layout(surface.content().id())?.size.width
-                > ctx.tree.layout(self.viewport)?.size.width
+            && (content.size().0 > client.0
+                || content.size().1.max(content.content_size().1) > client.1)
         {
             return ctx.capture_presentation(viewport, &mut self.frame.borrow_mut(), |ctx| {
                 surface.after_compute_layout(ctx)
@@ -223,249 +261,45 @@ impl Scroll {
         surface.after_compute_layout(ctx)
     }
 
-    pub fn update_tab_stop(&self, root: &DynChildren, ctx: &SceneCtx) {
-        let viewport = root.id();
+    pub fn finish(
+        &self,
+        surface: &mut TableGridSurface,
+        sample: Sample,
+        stable_document: bool,
+        ctx: &mut SceneCtx,
+    ) -> gfx_ui::errors::Result<bool> {
+        if !self
+            .viewport_layout
+            .resolve(sample, stable_document && !self.document_changed.get())
+        {
+            ctx.request_redraw();
+            return Ok(false);
+        }
+        let old = (self.x.position().get_val(), self.y.position().get_val());
+        self.x.metrics(
+            &mut surface.scrollbar,
+            sample.client,
+            sample.document,
+            (sample.client.0, chrome::GUTTER),
+            sample.rtl,
+        )?;
+        self.y.metrics(
+            &mut surface.vertical_scrollbar,
+            sample.client,
+            sample.document,
+            (chrome::GUTTER, sample.client.1),
+            false,
+        )?;
+        let root = surface.root.id();
         let fallback = self.overflows() && !ctx.has_sequential_focus_descendant(self.viewport);
-        let interaction = root.interaction_handle();
+        let interaction = surface.root.interaction_handle();
         interaction.set_tab_stop(fallback);
         // A resize can remove the fallback Tab stop while it still owns focus.
-        interaction.set_focus_target(fallback || ctx.focused_element() == Some(viewport));
-    }
-
-    pub fn metrics(
-        &self,
-        bar: &mut ScrollBarX,
-        viewport: f32,
-        content: f32,
-        direction: LayoutDirection,
-    ) -> anyhow::Result<()> {
-        let rtl = direction == LayoutDirection::Rtl;
-        if self.controller.viewport_extent() == viewport
-            && self.controller.content_extent() == content
-            && self.rtl.get() == rtl
-        {
-            return Ok(());
-        }
-        let offset = self.offset();
-        let old_range = self.controller.max_offset();
-        if rtl != self.rtl.get() || old_range != (content - viewport).max(0.0) {
-            self.stop_keyboard();
-        }
-        self.write_controller(|| {
-            // The platform scrollport pages by seven eighths of its visible extent.
-            bar.page_step(Some((viewport * 0.875).floor()));
-            bar.set_metrics(
-                (viewport, 0.0),
-                (content, 0.0),
-                Some((viewport, chrome::GUTTER)),
-            )?;
-            self.rtl.set(rtl);
-            self.overflow
-                .set_if_changed(self.controller.max_offset() > 0.0);
-            self.controller.set_offset(offset + self.origin())?;
-            Ok(())
-        })
+        interaction.set_focus_target(fallback || ctx.focused_element() == Some(root));
+        Ok(old != (self.x.position().get_val(), self.y.position().get_val()))
     }
 
     fn overflows(&self) -> bool {
-        self.overflow.get_val()
-    }
-
-    fn origin(&self) -> f32 {
-        if self.rtl.get() {
-            self.controller.max_offset()
-        } else {
-            0.0
-        }
-    }
-
-    fn offset(&self) -> f32 {
-        self.controller.logical_offset() - self.origin()
-    }
-
-    fn move_by(&self, delta: f32) -> anyhow::Result<f32> {
-        anyhow::ensure!(delta.is_finite(), "Table scroll delta must be finite");
-        self.stop_keyboard();
-        self.write_controller(|| self.controller.scroll_by(delta))
-    }
-
-    fn reveal_focus(&self, start: f32, end: f32, viewport: f32) -> anyhow::Result<bool> {
-        let offset = self.offset();
-        if start >= end || viewport <= 0.0 || (end > offset && start < offset + viewport) {
-            return Ok(false);
-        }
-        self.stop_keyboard();
-        let centered = (f64::from(start) + f64::from(end) - f64::from(viewport)) * 0.5;
-        self.publish(centered as f32)?;
-        Ok(self.offset() != offset)
-    }
-
-    fn key_step(
-        self: &Rc<Self>,
-        ctx: &mut BuildContext,
-        owner: ElementId,
-        delta: f32,
-    ) -> anyhow::Result<bool> {
-        let current = self.offset();
-        let requested = self
-            .keyboard
-            .borrow()
-            .as_ref()
-            .map_or(current, |(target, _)| *target);
-        let origin = self.origin();
-        let target = (requested + delta + origin).clamp(0.0, self.controller.max_offset()) - origin;
-        if target == requested {
-            // The source has ordinary scroll chaining. An exhausted Table hands
-            // the arrow to its next horizontal scroll ancestor.
-            return Ok(false);
-        }
-        self.controller.cancel_pointer_press();
-
-        // Chromium uses a constant 150 ms ease-in-out for a keyboard scroll. Each
-        // repeated arrow adds to the destination and resumes from the sampled position.
-        let transition = tween(150.0).easing(Ease::CubicBezier(0.42, 0.0, 0.58, 1.0));
-        let generator = transition.generator(f64::from(current), f64::from(target), 0.0)?;
-        let sample = Rc::downgrade(self);
-        let finished = sample.clone();
-        let animation = ctx.motion(owner)?.register(
-            generator,
-            transition,
-            move |value, _| {
-                if let Some(scroll) = sample.upgrade() {
-                    // The generator interpolates two finite positions in the measured range.
-                    scroll
-                        .publish(value.value as f32)
-                        .expect("keyboard tween positions are finite");
-                }
-                Ok(())
-            },
-            Some(Box::new(move || {
-                if let Some(scroll) = finished.upgrade() {
-                    scroll.stop_keyboard();
-                }
-            })),
-        )?;
-        self.stop_keyboard();
-        self.keyboard.replace(Some((target, animation)));
-        Ok(true)
-    }
-
-    fn stop_keyboard(&self) {
-        let running = self.keyboard.borrow_mut().take();
-        if let Some((_, animation)) = running {
-            animation.retire();
-        }
-    }
-
-    fn publish(&self, next: f32) -> anyhow::Result<()> {
-        self.write_controller(|| {
-            self.controller.set_offset(next + self.origin())?;
-            Ok(())
-        })
-    }
-
-    fn write_controller<T>(&self, write: impl FnOnce() -> anyhow::Result<T>) -> anyhow::Result<T> {
-        self.writing_controller.set(true);
-        let result = write();
-        self.writing_controller.set(false);
-        self.update_translation();
-        result
-    }
-
-    fn update_translation(&self) {
-        self.translation
-            .set_if_changed(Affine::translate((-f64::from(self.offset()), 0.0)));
-    }
-}
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn with_model(run: impl FnOnce(&Rc<Scroll>, &mut ScrollBarX, &mut BuildContext)) {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let mut bar = ScrollBarX::build(ctx).unwrap();
-            let scroll = Rc::new(Scroll::new(bar.controller(), bar.id()));
-            run(&scroll, &mut bar, ctx);
-        });
-    }
-
-    #[test]
-    fn overflow_clamps_consumption_and_restores_zero_when_content_fits() {
-        with_model(|s, bar, _| {
-            s.metrics(bar, 100.0, 250.0, LayoutDirection::Ltr).unwrap();
-            assert_eq!(s.move_by(80.0).unwrap(), 80.0);
-            assert_eq!(s.move_by(100.0).unwrap(), 70.0);
-            assert_eq!(s.move_by(1.0).unwrap(), 0.0);
-            assert!(s.move_by(f32::NAN).is_err());
-            assert_eq!(s.offset(), 150.0);
-            s.metrics(bar, 300.0, 250.0, LayoutDirection::Ltr).unwrap();
-            assert_eq!(s.offset(), 0.0);
-        });
-    }
-
-    #[test]
-    fn rtl_scroll_keeps_physical_consumption_and_reclamps_on_direction_change() {
-        with_model(|scroll, bar, _| {
-            scroll
-                .metrics(bar, 100.0, 250.0, LayoutDirection::Rtl)
-                .unwrap();
-            assert_eq!(bar.controller().logical_offset(), 150.0);
-            assert_eq!(scroll.move_by(80.0).unwrap(), 0.0);
-            assert_eq!(scroll.move_by(-80.0).unwrap(), -80.0);
-            assert_eq!(bar.controller().logical_offset(), 70.0);
-            assert_eq!(scroll.translation.get_val(), Affine::translate((80.0, 0.0)));
-            assert_eq!(scroll.move_by(-100.0).unwrap(), -70.0);
-            assert_eq!(scroll.move_by(-1.0).unwrap(), 0.0);
-            assert!(scroll.move_by(f32::INFINITY).is_err());
-            scroll
-                .metrics(bar, 200.0, 250.0, LayoutDirection::Rtl)
-                .unwrap();
-            assert_eq!(scroll.offset(), -50.0);
-            scroll
-                .metrics(bar, 200.0, 250.0, LayoutDirection::Ltr)
-                .unwrap();
-            assert_eq!(scroll.translation.get_val(), Affine::IDENTITY);
-            assert_eq!(scroll.move_by(10.0).unwrap(), 10.0);
-        });
-    }
-
-    #[test]
-    fn wholly_hidden_focus_centers_while_existing_visible_ink_keeps_its_offset() {
-        with_model(|scroll, bar, _| {
-            scroll
-                .metrics(bar, 180.0, 800.0, LayoutDirection::Ltr)
-                .unwrap();
-            assert!(scroll.reveal_focus(390.0, 450.0, 180.0).unwrap());
-            assert_eq!(scroll.offset(), 330.0);
-            scroll.move_by(100.0).unwrap();
-            assert!(!scroll.reveal_focus(390.0, 450.0, 180.0).unwrap());
-            assert_eq!(scroll.offset(), 430.0);
-            assert!(scroll.reveal_focus(740.0, 790.0, 180.0).unwrap());
-            assert_eq!(scroll.offset(), 620.0);
-            scroll
-                .metrics(bar, 180.0, 800.0, LayoutDirection::Rtl)
-                .unwrap();
-            assert!(scroll.reveal_focus(-270.0, -210.0, 180.0).unwrap());
-            assert_eq!(scroll.offset(), -330.0);
-        });
-    }
-
-    #[test]
-    fn repeated_arrows_accumulate_the_pending_destination_and_chain_at_the_edge() {
-        with_model(|scroll, bar, ctx| {
-            let owner = bar.id();
-            scroll
-                .metrics(bar, 180.0, 250.0, LayoutDirection::Ltr)
-                .unwrap();
-            assert!(scroll.key_step(ctx, owner, STEP).unwrap());
-            assert_eq!(scroll.keyboard.borrow().as_ref().unwrap().0, 40.0);
-            assert!(scroll.key_step(ctx, owner, STEP).unwrap());
-            assert_eq!(scroll.keyboard.borrow().as_ref().unwrap().0, 70.0);
-            assert!(!scroll.key_step(ctx, owner, STEP).unwrap());
-            assert_eq!(scroll.keyboard.borrow().as_ref().unwrap().0, 70.0);
-            scroll.move_by(10.0).unwrap();
-            assert!(scroll.keyboard.borrow().is_none());
-            assert_eq!(scroll.offset(), 10.0);
-        });
+        self.x.overflows() || self.y.overflows()
     }
 }

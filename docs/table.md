@@ -503,20 +503,27 @@ activation and retained control identity.
 [Nova native focus](screenshots/native-table-keyboard-nova-light.png) and
 [Nova browser focus](screenshots/browser-table-keyboard-nova-light.png) show the focused viewport.
 
-### Classic horizontal scrollbar
+### Classic scrollbars
 
-The Windows Table scrollport reserves a 15 px scrollbar gutter only when its document
-table overflows horizontally. The rail has two 18 px endpoint targets and its draggable
-thumb has a 17 px minimum length. A click on the track pages by seven eighths of the
-visible width. The rail is a sibling of the clipped content window, so the table's
-background, collapsed rules and cells all move together above it. The viewport and grid
-still resolve direction separately. In RTL the scrollport starts at the right edge and
-shares its signed offset with the same physical scrollbar controller.
+The Windows Table scrollport reserves a 15 px gutter along each overflowing axis. The
+gutters reduce the measured content window, so either scrollbar can create overflow
+in the other axis. Resizing or changing the document retries the available space
+without gutters before committing both ranges. This lets both disappear when the
+document fits again. The clipped content window applies a single translation to
+the table, its background and its collapsed rules. In an RTL viewport the vertical
+gutter sits on the physical left and the horizontal range starts at the right edge.
+The viewport and grid resolve direction separately.
+
+Each rail has two 18 px endpoint targets and a draggable thumb with a 17 px minimum
+length. A click on the track pages by seven eighths of the visible extent. The
+focused scrollport accepts arrows on both axes and Page Up, Page Down, Home and End
+on the vertical axis.
 [Chromium Windows scrollbar metrics](https://chromium.googlesource.com/chromium/src/+/e49578f1f70f957b18fc61f0349f4de2275eca43/ui/native_theme/native_theme_fluent.h)
+[CSS Overflow Level 3](https://www.w3.org/TR/css-overflow-3/#overflow-properties)
 
 `Table::set_scrollbar_mode` accepts a fixed or live `TableScrollbarMode`. `Classic` is
-the Windows default. `Hidden` omits the gutter and retains wheel, keyboard and focus
-scrolling. It defaults to `Hidden` on other platforms. The same controller handles
+the Windows default. `Hidden` omits both gutters and retains wheel, keyboard and focus
+scrolling. It defaults to `Hidden` on other platforms. Each axis's controller handles
 programmatic reveal, wheel, keyboard, thumb drag and direct rail input. Resizing or
 changing presentation keeps the table and cells mounted.
 
@@ -545,6 +552,21 @@ in both palettes, so the rail uses the same platform colors.
 [Nova DX12 scrollbar](screenshots/native-table-scrollbar-nova.png) and
 [Nova Chromium scrollbar](screenshots/browser-table-scrollbar-nova.png)
 
+Run `node reference/capture-table-dual-scroll.mjs` with Windows Chromium and capture
+the DX12 Table example with `SHADCN_TEST_TABLE_DUAL_SCROLL=1` for Nova and Vega.
+`python tools/compare_table_dual_scroll.py` compares client dimensions, scroll ranges,
+vertical keyboard and rail input, wheel input on both axes and the scrollbar corner
+in LTR and RTL. Sixteen layouts matched exactly. All 88 input measurements were
+within one logical pixel, and 216 scrollbar pixel samples matched within two
+levels per RGB channel. The 180 × 20 px fixture with one fitting row leaves a 165 × 20 px
+client. A 172 px document minimum introduces the horizontal gutter and reduces the
+client to 165 × 5 px. A native resize regression verifies that both gutters clear
+after growth, return after shrinking, and preserve the table and cell identities.
+Classic scrollbars can also appear in an auto-height viewport when a collapsed
+column causes text to wrap beyond a row's retained height. Chromium reduced the
+300 px client to 285 px in that case, and the native regression checks the same
+199.21875 px used grid width.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -571,21 +593,12 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
 broader percentage descendant sizing with out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. The nested scroll and control
-interaction matrix, vertical scrolling of height-constrained tables, overlay scrollbars
+interaction matrix, overlay scrollbars
 and system scrollbar preferences,
 platform table relationships, broader nested direction and bidirectional text,
 combinations of row background overrides with spanning cells,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
-
-In Chromium the installed wrapper's horizontal overflow declaration computes to
-`auto` on both axes. A 180 × 20 px port containing a fitting row had a 165 × 20 px
-content window. Setting a 172 px table minimum kept the vertical gutter and introduced
-a horizontal gutter, leaving 165 × 5 px. With a 180 × 50 px overflowing RTL table, the
-content window was 165 × 35 px and the vertical gutter shifted its physical left edge
-15 px to the right. Vertical overflow therefore needs to participate in column allocation
-and placement before both scroll ranges are committed.
-[CSS Overflow Level 3](https://www.w3.org/TR/css-overflow-3/#overflow-properties)
 
 The Windows relationship check found Grid and Table patterns on Chromium's table and GridItem and
 TableItem on its data cell. The cell returned Asset as its row header and Balance as its column

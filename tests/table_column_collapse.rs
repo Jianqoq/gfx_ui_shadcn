@@ -12,7 +12,7 @@ use gfx_ui_shadcn::{
     layout_direction::LayoutDirection,
     table::{
         Table, TableCell, TableCellProps, TableColumn, TableColumnGroup, TableColumnVisibility,
-        TableInlineSizing, TableRow, TableRowState,
+        TableInlineSizing, TableRow, TableRowState, TableScrollbarMode,
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
@@ -29,6 +29,9 @@ fn collapsing_columns_reflows_at_the_used_width_and_keeps_rows_and_logical_slots
         let theme = Theme::default();
         let mut table = Table::build(ctx).unwrap();
         table.configure(ctx, &theme).unwrap();
+        // Keep the client width constant while checking the column allocator.
+        let scrollbars = StateCell::new(TableScrollbarMode::Hidden);
+        table.set_scrollbar_mode(ctx, &scrollbars).unwrap();
         table.width(px(300.0));
         table.inner.content.automation_id("table");
         let direction = StateCell::new(LayoutDirection::Ltr);
@@ -216,6 +219,15 @@ fn collapsing_columns_reflows_at_the_used_width_and_keeps_rows_and_logical_slots
                     (inset - 8.0).abs() <= 0.5,
                     "overflowing lines should start at the cell's top inset, got {inset}"
                 );
+
+                // Chromium reserves a vertical gutter for the wrapped text that
+                // extends below the retained row height, even in an auto-height port.
+                scrollbars.set(TableScrollbarMode::Classic);
+                let classic = frames::idle(table.as_mut(), ctx, viewport).unwrap();
+                let classic_grid = classic.unique_node_by_automation_id("table").unwrap();
+                assert_eq!(classic_grid.id, grid.id);
+                assert!((classic_grid.bounds.width - 199.21875).abs() < 0.03);
+                scrollbars.set(TableScrollbarMode::Hidden);
             }
         }
     });

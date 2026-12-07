@@ -38,6 +38,7 @@ pub fn cases() -> Value {
         "table-keyboard" | "table-scrollbar" => {
             include_str!("../../tests/fixtures/table-keyboard-cases.json")
         }
+        "table-dual-scroll" => include_str!("../../tests/fixtures/table-dual-scroll-cases.json"),
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -63,6 +64,8 @@ pub fn capture_name() -> &'static str {
         "table-keyboard"
     } else if std::env::var_os("SHADCN_TEST_TABLE_SCROLLBAR").is_some() {
         "table-scrollbar"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_DUAL_SCROLL").is_some() {
+        "table-dual-scroll"
     } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
@@ -442,7 +445,9 @@ fn table(
     let prefix = prefix.to_owned();
     let setup = move |table: &mut Table, ctx: &mut BuildContext| -> gfx_ui::errors::Result<()> {
         table.configure(ctx, &theme)?;
-        if std::env::var_os("SHADCN_CAPTURE").is_some() && capture_name() != "table-scrollbar" {
+        if std::env::var_os("SHADCN_CAPTURE").is_some()
+            && !matches!(capture_name(), "table-scrollbar" | "table-dual-scroll")
+        {
             // The standard Playwright reference hides viewport scrollbar chrome.
             table.set_scrollbar_mode(ctx, TableScrollbarMode::Hidden)?;
         }

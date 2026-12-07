@@ -4847,6 +4847,13 @@
         "reference/capture-table-scrollbar.mjs",
         "examples/support/table_scrollbar.rs",
         "tools/compare_table_scrollbar.py",
+        "src/table/scroll/viewport.rs",
+        "vertical_gutter_can_require_horizontal_overflow_and_both_can_disappear_after_resize",
+        "vertical_scroll_uses_the_client_height_for_pages_and_reclamps_on_resize",
+        "tests/fixtures/table-dual-scroll-cases.json",
+        "reference/capture-table-dual-scroll.mjs",
+        "examples/support/table_dual_scroll.rs",
+        "tools/compare_table_dual_scroll.py",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"

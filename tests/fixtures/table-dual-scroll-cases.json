@@ -1,0 +1,32 @@
+[
+  {
+    "id": "vertical-only",
+    "width": 180,
+    "viewportHeight": 20,
+    "sections": [{"id": "body", "kind": "body", "rows": [[{"width": 30, "height": 20}]]}]
+  },
+  {
+    "id": "coupled-gutters",
+    "width": 180,
+    "viewportHeight": 20,
+    "inlineSizing": {"minWidth": 172},
+    "sections": [{"id": "body", "kind": "body", "rows": [[{"width": 30, "height": 20}]]}]
+  },
+  {
+    "id": "dual-ltr",
+    "width": 180,
+    "viewportHeight": 86,
+    "inlineSizing": {"minWidth": 280},
+    "head": ["Instrument", "Exchange"],
+    "rows": [[{"text": "AAPL"}, {"text": "Local History"}], [{"text": "MSFT"}, {"text": "Local History"}], [{"text": "NVDA"}, {"text": "Local History"}], [{"text": "TSLA"}, {"text": "Local History"}]]
+  },
+  {
+    "id": "dual-rtl",
+    "direction": "rtl",
+    "width": 180,
+    "viewportHeight": 86,
+    "inlineSizing": {"minWidth": 280},
+    "head": ["Instrument", "Exchange"],
+    "rows": [[{"text": "AAPL"}, {"text": "Local History"}], [{"text": "MSFT"}, {"text": "Local History"}], [{"text": "NVDA"}, {"text": "Local History"}], [{"text": "TSLA"}, {"text": "Local History"}]]
+  }
+]

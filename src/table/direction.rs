@@ -37,6 +37,8 @@ impl Flow {
             viewport_flow.get_val().unwrap_or_default()
         });
         surface.root.layout_direction(&direction);
+        surface.body.layout_direction(&direction);
+        surface.bottom.layout_direction(&direction);
         // The inner scrollport is the flex parent of the oversized scroll plane.
         // It must place inline-start at the right edge for an inherited RTL viewport.
         surface.viewport.layout_direction(&direction);

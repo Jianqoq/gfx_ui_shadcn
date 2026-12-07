@@ -1,15 +1,15 @@
-//! Classic horizontal scrollbar presentation for the Windows Table scrollport.
-use super::{Scroll, TableGridSurface, TableScrollbarMode};
+//! Classic scrollbar presentation for the Windows Table scrollport.
+use super::{Scroll, TableGridSurface, axis::Axis};
 use crate::bindings::Bindings;
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
-    elements::{Empty, ScrollBarPressMotion, ScrollBarX},
+    elements::{Empty, ScrollAxis, ScrollBar, ScrollBarPressMotion},
     input::MouseButton,
     layout::StyleExt,
     lib::taffy::Display,
     motion::Ease,
-    prelude::{flex_column, pct, px},
+    prelude::{flex_column, flex_row, pct, px},
     props::BorderRadius,
     var::StateCell,
 };
@@ -23,43 +23,64 @@ pub(super) fn install(
     scroll: &Rc<Scroll>,
 ) -> gfx_ui::errors::Result<()> {
     surface
+        .body
+        .flex_direction(flex_row())
+        .width(pct(100.0))
+        .min_height(px(0.0))
+        .flex_grow(1.0)
+        .flex_shrink(1.0);
+    surface
         .viewport
         .display(Display::Flex)
         .flex_direction(flex_column())
-        .width(pct(100.0))
+        .min_width(px(0.0))
         .min_height(px(0.0))
+        .flex_basis(px(0.0))
         .flex_grow(1.0)
         .flex_shrink(1.0);
     surface.viewport.clip_children(true);
 
     let bindings = Bindings::default();
     bindings.attach(ctx, surface.id())?;
-    let mode = scroll.mode.clone();
-    let overflow = scroll.overflow.clone();
-    let visible = bindings.cell([mode.dependency(), overflow.dependency()], move || {
-        mode.get_val() == TableScrollbarMode::Classic && overflow.get_val()
-    });
+    let gutters = scroll.viewport_layout.gutters.clone();
+    let x = gutters.clone();
+    let show_x = bindings.cell([x.dependency()], move || x.get_val().x);
+    let y = gutters;
+    let show_y = bindings.cell([y.dependency()], move || y.get_val().y);
     surface
-        .gutter
+        .bottom
+        .flex_direction(flex_row())
         .width(pct(100.0))
         .height(px(GUTTER))
         .flex_shrink(0.0)
-        .visible(&visible);
+        .visible(&show_x);
     // This is platform chrome. The registry changes its tokens in dark mode
     // while leaving the browser's color-scheme at its default.
     surface
         .gutter
-        .surface_mut()
-        .color(Color::rgb(252, 252, 252));
+        .min_width(px(0.0))
+        .flex_basis(px(0.0))
+        .flex_grow(1.0);
+    for strip in [&mut surface.vertical_gutter, &mut surface.corner] {
+        strip.width(px(GUTTER)).flex_shrink(0.0).visible(&show_y);
+    }
+    for strip in [
+        &mut surface.gutter,
+        &mut surface.vertical_gutter,
+        &mut surface.corner,
+    ] {
+        strip.surface_mut().color(Color::rgb(252, 252, 252));
+    }
 
-    configure_bar(ctx, &mut surface.scrollbar, scroll)?;
+    configure_bar(ctx, &mut surface.scrollbar, &scroll.x)?;
+    configure_bar(ctx, &mut surface.vertical_scrollbar, &scroll.y)?;
     Ok(())
 }
 
-fn configure_bar(
+fn configure_bar<D: ScrollAxis>(
     ctx: &mut BuildContext,
-    bar: &mut ScrollBarX,
-    scroll: &Rc<Scroll>,
+    bar: &mut ScrollBar<D>,
+    axis: &Rc<Axis<D>>,
 ) -> anyhow::Result<()> {
     bar.pass_scroll_input_to_ancestor()
         .interaction_thickness(GUTTER)
@@ -80,11 +101,11 @@ fn configure_bar(
             steps_per_second: 20.0,
         },
     )?;
-    let scroll = Rc::downgrade(scroll);
+    let axis = Rc::downgrade(axis);
     bar.root_mut()
         .on_mouse_down(ctx, MouseButton::Left, move |_| {
-            if let Some(scroll) = scroll.upgrade() {
-                scroll.stop_keyboard();
+            if let Some(axis) = axis.upgrade() {
+                axis.stop_keyboard();
             }
             Ok(())
         });

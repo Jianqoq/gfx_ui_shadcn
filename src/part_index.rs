@@ -266,6 +266,9 @@ impl<F: Family> Part<F> {
     pub fn facts(&self) -> StateCell<F::Facts> {
         self.entry.facts.clone()
     }
+    pub fn layout_revision(&self) -> Option<u64> {
+        self.index.upgrade().map(|index| index.revision.get())
+    }
     pub fn bind_scope_source(&self, source: &StateCell<F::Scope>) {
         let entry = Rc::downgrade(&self.entry);
         let index = self.index.clone();

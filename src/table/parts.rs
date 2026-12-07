@@ -14,7 +14,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, SceneInfo, Widget},
-    elements::{CanvasView, DynChildren, DynChildrenHandle, ScrollBarX},
+    elements::{CanvasView, DynChildren, DynChildrenHandle, ScrollBarX, ScrollBarY},
     layout::BlockInlineLayout,
     lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
     macros::{WidgetTrace, component},
@@ -33,16 +33,29 @@ pub struct TableSurface {
     pub content: DynChildren,
 }
 #[doc(hidden)]
-#[component(hierarchy:root {viewport {grid {background content {rules}}} gutter {scrollbar}})]
+#[component(hierarchy:root {
+    body {viewport {grid {background content {rules}}} vertical_gutter {vertical_scrollbar}}
+    bottom {gutter {scrollbar} corner}
+})]
 pub struct TableGridSurface {
     #[child]
     pub root: DynChildren,
     #[child]
+    pub(super) body: DynChildren,
+    #[child]
     pub(super) viewport: DynChildren,
+    #[child]
+    pub(super) vertical_gutter: DynChildren,
+    #[child]
+    pub(super) vertical_scrollbar: ScrollBarY,
+    #[child]
+    pub(super) bottom: DynChildren,
     #[child]
     pub(super) gutter: DynChildren,
     #[child]
     pub(super) scrollbar: ScrollBarX,
+    #[child]
+    pub(super) corner: DynChildren,
     #[child]
     #[view_transform]
     pub grid: DynChildren,
@@ -306,10 +319,15 @@ fn before<R: Recipe>(
             v.tracks_inline_intrinsics = track;
         }
     }
-    v.inner.before_compute_layout(ctx, visible)
+    let visible = v.inner.before_compute_layout(ctx, visible)?;
+    if let Some(scroll) = &v.scroll {
+        scroll.note_layout_dirty(visible && ctx.tree.is_dirty(v.id())?);
+    }
+    Ok(visible)
 }
 fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
-    let mut scope = v.scope.get_val();
+    let previous_scope = v.scope.get_val();
+    let mut scope = previous_scope;
     if R::KIND == Kind::Table {
         let node = ctx.tree.node(v.id())?;
         let viewport = ctx.tree.layout(v.scroll.as_ref().unwrap().viewport())?;
@@ -401,24 +419,28 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         scope.height = ctx.tree.layout(v.inner.content().id())?.size.height;
     }
     v.scope.set_if_changed(scope);
-    if let Some(scroll) = &v.scroll {
-        let direction = ctx.tree.node(v.id())?.style().direction;
+    let scroll_changed = if let Some(scroll) = &v.scroll {
+        let root = ctx.tree.node(v.id())?;
         let surface = v.inner.table_surface_mut().unwrap();
-        scroll.metrics(
-            &mut surface.scrollbar,
-            scope.width,
-            ctx.tree.layout(surface.content.id())?.size.width,
-            direction,
-        )?;
-        scroll.update_tab_stop(&surface.root, ctx);
-    }
+        let table = ctx.tree.node(surface.content.id())?;
+        let sample = super::scroll::Sample {
+            outer: root.size(),
+            client: ctx.tree.node(scroll.viewport())?.size(),
+            document: (table.size().0, table.size().1.max(table.content_size().1)),
+            rtl: root.style().direction == LayoutDirection::Rtl,
+            classic: scroll.classic(),
+        };
+        root.is_visible() && scroll.finish(surface, sample, previous_scope == scope, ctx)?
+    } else {
+        false
+    };
     if let Some(layer) = &mut v.column_backgrounds {
         layer.update(ctx.tree, v.inner.content().id(), &v.part)?;
     }
     if let Some(layer) = &mut v.borders {
         layer.update(ctx, v.inner.content(), &v.part)?;
     }
-    Ok(false)
+    Ok(scroll_changed)
 }
 fn hit<R: Recipe>(
     v: &TablePart<R>,
@@ -430,7 +452,10 @@ fn hit<R: Recipe>(
 }
 fn scene<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<SceneInfo> {
     if let Some(scroll) = &v.scroll {
-        scroll.scene(v.inner.as_mut(), ctx)
+        let revision = v.part.layout_revision();
+        let scene = scroll.scene(v.inner.as_mut(), ctx)?;
+        scroll.note_document_changed(v.part.layout_revision() != revision);
+        Ok(scene)
     } else {
         v.inner.after_compute_layout(ctx)
     }
