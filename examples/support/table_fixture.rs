@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
-        lib::taffy::LengthPercentageAuto,
+        lib::taffy::{Dimension, Display, LengthPercentageAuto},
         prelude::*,
         text::{TextWeight, TextWrap},
         var::StateCell,
@@ -97,6 +97,33 @@ fn content(
     id: &str,
 ) -> gfx_ui::errors::Result<()> {
     let marker = format!("{id}-content");
+    if let Some(inline) = value.get("contentInlineSizing") {
+        let width: Dimension = fixture_length(&inline["width"])?.into();
+        let min = fixture_length(&inline["minWidth"])?;
+        let max = fixture_length(&inline["maxWidth"])?;
+        let natural = value["width"].as_f64().unwrap() as f32;
+        let height = value["height"].as_f64().unwrap() as f32;
+        let ink = theme.tokens.get_val().muted_foreground;
+        host.push_with::<DynChildren, _>(move |block, _| {
+            block
+                .display(Display::Block)
+                .width(width)
+                .min_width(min)
+                .max_width(max)
+                .automation_id(marker);
+            block.surface_mut().color(ink);
+            block
+                .handle()
+                .push_with::<Rect, _>(move |leaf, _| {
+                    leaf.width(px(natural)).height(px(height));
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })
+        .map_err(anyhow::Error::from)?;
+        return Ok(());
+    }
     let id = format!("{id}-control");
     let theme = theme.clone();
     match value["control"].as_str() {

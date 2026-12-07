@@ -16,6 +16,7 @@ function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
  if(cell.control==="expand") return <div style={{display:"flex"}}><Button data-testid={id+"-control"} aria-expanded={open} onClick={()=>setOpen(!open)}>{cell.text}</Button></div>;
+ if(cell.contentInlineSizing) return <div data-testid={id+"-content"} style={{...cell.contentInlineSizing,background:"var(--muted-foreground)"}}><div style={{width:cell.width,height:cell.height}}/></div>;
  if(cell.width && cell.height) return <span data-testid={id+"-content"} style={{display:"inline-block",verticalAlign:"top",width:cell.width,height:cell.height,background:"var(--muted-foreground)"}}/>;
  return cell.height ? <div style={{width:20,height:cell.height}}/> : cell.text??cell;
 }

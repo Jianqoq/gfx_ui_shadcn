@@ -49,7 +49,9 @@ pub(super) struct Scope {
     pub inline_insets: f32,
     pub block_sizing: TableBlockSizing,
     pub block_basis: Option<f32>,
+    pub percentage_inline_children: bool,
     pub percentage_block_children: bool,
+    pub block_flow: bool,
     pub content_wrapping: bool,
 }
 impl Default for Scope {
@@ -67,11 +69,19 @@ impl Default for Scope {
             inline_insets: 0.0,
             block_sizing: TableBlockSizing::default(),
             block_basis: None,
+            percentage_inline_children: false,
             percentage_block_children: false,
+            block_flow: false,
             content_wrapping: false,
         }
     }
 }
+impl Scope {
+    pub fn uses_allocated_inline_width(self, in_table: bool) -> bool {
+        self.content_wrapping || (in_table && (self.block_flow || self.percentage_inline_children))
+    }
+}
+
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Facts {
     pub width: Option<f32>,

@@ -15,7 +15,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{CanvasView, DynChildren, DynChildrenHandle},
-    lib::taffy::ExpandedDimension,
+    lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
     var::{StateCell, VarCellArg},
@@ -210,7 +210,7 @@ fn before<R: Recipe>(
         let facts = v.part.facts().get_val();
         let scope = v.scope.get_val();
         let block = visible && facts.resolve_content_block_percentages;
-        let inline = visible && (block || scope.content_wrapping);
+        let inline = visible && (block || scope.uses_allocated_inline_width(facts.in_table));
         let indefinite = visible && facts.in_table && scope.percentage_block_children && !block;
         if indefinite != v.indefinite_child_block_basis {
             ctx.set_indefinite_child_block_basis(v.inner.content(), indefinite)?;
@@ -273,17 +273,32 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
             .unwrap_or(natural.size.height)
             + cell.padding.top
             + cell.padding.bottom;
+        scope.percentage_inline_children = false;
         scope.percentage_block_children = false;
+        let mut children = 0;
+        let mut block_children = 0;
         for id in content.child_ids() {
             let child = ctx.tree.node(id)?;
-            if child.is_visible()
-                && !child.style().position.is_out_of_flow()
-                && child.has_block_size_percentage()
-            {
-                scope.percentage_block_children = true;
-                break;
+            let style = child.style();
+            if !child.is_visible() || style.position.is_out_of_flow() {
+                continue;
             }
+            children += 1;
+            block_children +=
+                usize::from(matches!(style.display, Display::Block | Display::FlowRoot));
+            scope.percentage_inline_children |=
+                matches!(style.size.width.expand(), ExpandedDimension::Percent(_))
+                    || matches!(
+                        style.min_size.width.expand(),
+                        ExpandedLengthPercentageAuto::Percent(_)
+                    )
+                    || matches!(
+                        style.max_size.width.expand(),
+                        ExpandedLengthPercentageAuto::Percent(_)
+                    );
+            scope.percentage_block_children |= child.has_block_size_percentage();
         }
+        scope.block_flow = children != 0 && block_children == children;
     }
     if R::KIND == Kind::Caption {
         scope.height = ctx.tree.layout(v.inner.content().id())?.size.height;

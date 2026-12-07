@@ -114,6 +114,10 @@ try {
    assert.equal(width("sizing-minimum-table"),420);
    assert.equal(width("sizing-percent-head-0"),144);
    assert.equal(width("sizing-max-table"),300);
+   assert.equal(width("sizing-content-table"),160);
+   for(const [row,expected] of [39.265625,78.53125,19.625].entries()){
+    assert.equal(width(`sizing-content-body-cell-${row}-0-content`),expected);
+   }
    await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
    all.push({style,rows,scrolled:[]});
    continue;

@@ -179,6 +179,14 @@ if args.paint:
      assert (right!=browser(x,edge-2))==visible,(style,mode,x,'reference preferred width clip')
      assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,x,left,right)
      samples+=1
+    for row in range(3):
+     marker=nodes[f'{mode}-sizing-content-body-cell-{row}-0-content']['box']
+     x=int(marker['x']+marker['width']/2)
+     y=int(marker['y']+marker['height']/2)
+     left,right=native(x,y),browser(x,y)
+     assert right!=browser(x,y-8),(style,mode,row,'reference content fill lacks contrast')
+     assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,row,left,right)
+     samples+=1
    continue
   if args.rtl:
    native=pixels(folder/f'native-{capture}-{style}.png')

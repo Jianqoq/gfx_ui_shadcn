@@ -39,5 +39,18 @@
     "inlineSizing": {"width": "100%", "minWidth": 260, "maxWidth": 300},
     "head": [{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
     "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}]]
+  },
+  {
+    "id": "sizing-content",
+    "width": 340,
+    "gridDirection": "rtl",
+    "inlineSizing": {"width": 160},
+    "sections": [
+      {"kind": "body", "id": "body", "rows": [
+        [{"text": "", "width": 36, "height": 10, "contentInlineSizing": {"width": "50%"}}, {"text": "", "height": 20}],
+        [{"text": "", "width": 36, "height": 10, "contentInlineSizing": {"minWidth": "75%"}}, {"text": "", "height": 20}],
+        [{"text": "", "width": 36, "height": 10, "contentInlineSizing": {"maxWidth": "25%"}}, {"text": "", "height": 20}]
+      ]}
+    ]
   }
 ]

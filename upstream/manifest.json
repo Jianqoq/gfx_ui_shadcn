@@ -4793,6 +4793,8 @@
         "constrained_widths_on_spans_and_automatic_grid_percentages_stay_shared",
         "inline_sizing_rejects_negative_and_nonfinite_declarations",
         "tests/fixtures/table-inline-sizing-cases.json",
+        "tests/table_inline_descendants.rs",
+        "percentage_inline_children_resolve_against_the_used_cell_after_column_sizing",
         "src/table/layout/rows.rs",
         "explicit_grid_height_distributes_into_body_rows_and_keeps_caption_and_cell_identity",
         "grid_surplus_prefers_the_automatic_body_over_fixed_and_specialized_groups",

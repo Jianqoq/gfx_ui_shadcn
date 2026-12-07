@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 51 | 32 |
+| table | in_progress | src/table.rs | 53 | 32 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1707,9 +1707,13 @@ The native and pinned-browser direction scenes match 296 boxes, 44 rule samples 
 positions, including physical-left headers and logical-start body cells.
 
 The Table allocator now resolves explicit grid widths and shared column constraints from each
-cell's sizing declaration. The six native and pinned-browser sizing cases match 400 geometry
-measurements and 12 clipped-boundary samples. The native test also checks live source replacement
-with retained cell identity.
+cell's sizing declaration. The seven native and pinned-browser sizing cases match 456 geometry
+measurements and 24 paint samples across clipped boundaries and percentage-sized content.
+The native test also checks live source replacement with retained cell identity.
+
+Percentage widths inside cells resolve after column allocation. Seven installed Chromium cases
+exercise ordinary, minimum and maximum widths, overflow and nested RTL blocks.
+[Percentage widths inside cells](table.md#percentage-widths-inside-cells)
 
 Table also resolves authored block sizes through the grid, section and row allocator. In Nova
 and Vega, five pinned browser scenes match 208 native geometry measurements and 20 collapsed-rule

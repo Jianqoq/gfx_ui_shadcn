@@ -86,6 +86,27 @@ preference. Surplus goes to automatic columns first, weighted by their preferred
 spanning declaration contributes to its full logical column range, including in RTL.
 [CSS table width distribution](https://www.w3.org/TR/css-tables-3/#width-distribution-algorithm)
 
+### Percentage widths inside cells
+
+A cell uses an intrinsic measurement to contribute to the shared columns. Percentage-sized
+content then resolves against the allocated cell content width. Previously the native content
+wrapper always shrink-wrapped to its intrinsic width in a non-wrapping cell. A 50% child could
+stay at 18px even after the cell's content box grew to about 79px.
+
+Cells containing explicitly block-level children in normal flow use Taffy's block formatting
+context. An auto-width block fills the available inline space, percentage minimum and maximum
+widths constrain its box, and consecutive blocks stack in logical order. Nested blocks inherit
+the resolved width, including in RTL. The content group uses the existing cell block-height
+policy and safe centering when the block height is definite.
+
+`cargo test --release --test table_inline_descendants` checks the seven installed Nova and Vega
+cases and a live return to automatic sizing. It covers width, minimum and maximum percentages,
+overflow, nested blocks with an explicit RTL direction and retained native identities. The
+actual Nova and Vega windows also match 456 browser boxes and 24 paint samples in the expanded
+inline sizing capture. A separate package installed the component source and passed the same
+percentage-width regression with compiler warnings denied.
+[CSS intrinsic percentage sizing](https://www.w3.org/TR/css-sizing-3/#min-percentage-contribution)
+
 ## Cell and heading wrapping
 
 `TableCell::set_content_wrapping` and `TableHead::set_content_wrapping` accept a fixed or live
@@ -366,8 +387,8 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Percentage-sized descendants in intrinsic inline measurement and separately declared columns,
-mixed wrapped and overflowing lines in one caption, broader percentage descendant sizing with
+Separately declared columns, mixed inline and block descendants, mixed wrapped and overflowing
+lines in one caption, broader percentage descendant sizing with
 out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,

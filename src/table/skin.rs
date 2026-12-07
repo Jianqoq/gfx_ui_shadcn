@@ -198,7 +198,26 @@ pub(super) fn install(
             let justify = b.cell([flow.dependency()], move || {
                 justify_cell(kind, align, flow.get_val())
             });
-            let wrapping = content_wrapping.as_ref().unwrap().clone();
+            let scope = presentation.scope.clone();
+            let grid = f.clone();
+            let full_inline = b.cell([scope.dependency(), grid.dependency()], move || {
+                scope
+                    .get_val()
+                    .uses_allocated_inline_width(grid.get_val().in_table)
+            });
+            let scope = presentation.scope.clone();
+            let grid = f.clone();
+            let block_flow = b.cell([scope.dependency(), grid.dependency()], move || {
+                grid.get_val().in_table && scope.get_val().block_flow
+            });
+            let flow = block_flow.clone();
+            content.display(&b.cell([flow.dependency()], move || {
+                if flow.get_val() {
+                    Display::FlowRoot
+                } else {
+                    Display::Flex
+                }
+            }));
             let source = presentation.selectors.unwrap().facts();
             let semantics = root.semantics_handle();
             semantics.set_name_from_descendant_text(true);
@@ -225,7 +244,7 @@ pub(super) fn install(
                 .align_items(align_center())
                 .layout_direction(&layout_flow)
                 .justify_content(&justify);
-            let enabled = wrapping.clone();
+            let enabled = full_inline.clone();
             content.justify_content(&justify).layout_direction(&b.cell(
                 [enabled.dependency(), layout_flow.dependency()],
                 move || {
@@ -281,8 +300,8 @@ pub(super) fn install(
                         taffy::LengthPercentageAuto::length,
                     )
                 }));
-            content.width(&b.cell([wrapping.dependency()], move || {
-                if wrapping.get_val() {
+            content.width(&b.cell([full_inline.dependency()], move || {
+                if full_inline.get_val() {
                     taffy::Dimension::percent(1.0)
                 } else {
                     taffy::Dimension::max_content()
@@ -302,6 +321,14 @@ pub(super) fn install(
                     taffy::AlignItems::SAFE_CENTER
                 } else {
                     taffy::AlignItems::STRETCH
+                }
+            }));
+            let a = f.clone();
+            content.align_content(&b.cell([a.dependency(), block_flow.dependency()], move || {
+                if block_flow.get_val() && a.get_val().resolve_content_block_percentages {
+                    taffy::AlignContent::SAFE_CENTER
+                } else {
+                    taffy::AlignContent::NORMAL
                 }
             }));
             let a = f.clone();
