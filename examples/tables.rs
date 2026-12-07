@@ -67,6 +67,7 @@ fn main() -> anyhow::Result<()> {
                     "table-spans" => "light-span-mixed-cell-0-0",
                     "table-rtl" => "light-rtl-overflow-table",
                     "table-columns" => "light-columns-pixels-table",
+                    "table-column-paint" => "light-paint-origin-table",
                     "table-column-collapse" => "light-collapse-open-table",
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
@@ -108,6 +109,32 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-column-paint" {
+                    for mode in ["light", "dark"] {
+                        ui.find_by_id(&format!("{mode}-paint-scroll-viewport"))
+                            .await?
+                            .scroll(-2.0, 0.0)
+                            .await?;
+                    }
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let scrolled = ui.semantics_snapshot().await?;
+                    for mode in ["light", "dark"] {
+                        let id = format!("{mode}-paint-scroll-table");
+                        let old = before.unique_node_by_automation_id(&id).unwrap();
+                        let new = scrolled.unique_node_by_automation_id(&id).unwrap();
+                        assert_eq!(old.id, new.id);
+                        assert!((new.bounds.x - old.bounds.x + 80.0).abs() < 0.001);
+                    }
+                    ui.screenshot_full()
+                        .await?
+                        .save(format!("artifacts/native-{name}-{style}-scroll.png"))?;
+                    std::fs::write(
+                        format!("artifacts/native-{name}-{style}-scroll.json"),
+                        serde_json::to_string_pretty(&capture::metrics(&scrolled))?,
+                    )?;
+                    return Ok(());
+                }
                 if name == "table-column-collapse" {
                     for mode in ["light", "dark"] {
                         let cell_id = format!("{mode}-collapse-interaction-body-cell-1-0");

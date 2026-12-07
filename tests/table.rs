@@ -503,6 +503,7 @@ fn table_inherits_rtl_for_both_columns_and_the_overflow_viewport() {
         let table = &mut scene.root;
         table.configure(ctx, &theme).unwrap();
         table.width(px(120.0));
+        table.inner.content.automation_id("wide-grid");
         row(&table.handle(), &theme, "wide", &[70.0, 90.0]);
         let mut original = None;
         for (flow, expected_grid_x, expected_columns) in [
@@ -512,7 +513,7 @@ fn table_inherits_rtl_for_both_columns_and_the_overflow_viewport() {
         ] {
             direction.set_if_changed(flow);
             let snapshot = frames::idle(scene.as_mut(), ctx, (120.0, 100.0)).unwrap();
-            let grid = ctx.tree.node(scene.root.inner.content.id()).unwrap();
+            let grid = snapshot.unique_node_by_automation_id("wide-grid").unwrap();
             let cells = ["wide-cell-0", "wide-cell-1"]
                 .map(|id| snapshot.unique_node_by_automation_id(id).unwrap());
             let ids = cells.map(|cell| cell.id);
@@ -522,8 +523,8 @@ fn table_inherits_rtl_for_both_columns_and_the_overflow_viewport() {
                 expected_columns,
                 "{flow:?}"
             );
-            assert_eq!(grid.location_in_parent().x, expected_grid_x, "{flow:?}");
-            assert_eq!(grid.size().0, 192.0);
+            assert_eq!(grid.bounds.x, expected_grid_x, "{flow:?}");
+            assert_eq!(grid.bounds.width, 192.0);
         }
     });
 }
@@ -535,13 +536,14 @@ fn grid_only_direction_reorders_columns_without_moving_the_ltr_viewport() {
         let mut table = Table::build(ctx).unwrap();
         table.configure(ctx, &theme).unwrap();
         table.width(px(120.0));
+        table.inner.content.automation_id("wide-grid");
         row(&table.handle(), &theme, "wide", &[70.0, 90.0]);
         table.inner.content.layout_direction(LayoutDirection::Rtl);
         let snapshot = frames::idle(table.as_mut(), ctx, (120.0, 100.0)).unwrap();
-        let grid = ctx.tree.node(table.inner.content.id()).unwrap();
+        let grid = snapshot.unique_node_by_automation_id("wide-grid").unwrap();
         let x = |id| snapshot.unique_node_by_automation_id(id).unwrap().bounds.x;
         assert_eq!([x("wide-cell-0"), x("wide-cell-1")], [106.0, 0.0]);
-        assert_eq!(grid.location_in_parent().x, 0.0);
+        assert_eq!(grid.bounds.x, 0.0);
     });
 }
 

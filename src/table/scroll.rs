@@ -3,7 +3,9 @@ use super::parts::Surface;
 use crate::layout_direction::LayoutDirection;
 use gfx_ui::{
     build::{BuildContext, Widget},
+    layout::StyleExt,
     lib::peniko::kurbo::Affine,
+    prelude::flex_column,
     var::StateCell,
 };
 #[derive(Clone, Default)]
@@ -18,7 +20,7 @@ impl Scroll {
         surface: &mut impl Surface,
     ) -> gfx_ui::errors::Result<Self> {
         let scroll = Self::default();
-        let (root, content) = surface.parts_mut();
+        let root = surface.parts_mut().0;
         let state = scroll.clone();
         root.on_scroll_by(ctx, move |e| {
             let delta = e.remaining_delta().0;
@@ -34,7 +36,13 @@ impl Scroll {
             Ok(())
         });
         root.clip_children(true);
-        content.surface_mut().translate(&scroll.translation);
+        // The backdrop, column paint and the cell subtree share one scroll transform.
+        // Make the cells a sibling of the column layer so their backgrounds always paint above it.
+        let plane = surface.scroll_plane_mut();
+        plane
+            .width(gfx_ui::lib::taffy::Dimension::max_content())
+            .flex_direction(flex_column());
+        plane.surface_mut().translate(&scroll.translation);
         Ok(scroll)
     }
     pub fn metrics(&self, viewport: f32, content: f32, direction: LayoutDirection) {

@@ -1,6 +1,6 @@
 use super::{
     CellAlign, TableBlockSizing, TableCellProps, TableColumnVisibility, TableHeadScope,
-    TableInlineSizing, TableRowState, borders,
+    TableInlineSizing, TableRowState, background, borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
@@ -18,7 +18,7 @@ use gfx_ui::{
     lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
-    var::{StateCell, VarCellArg},
+    var::{StateCell, VarArg, VarCellArg},
 };
 use std::marker::PhantomData;
 #[doc(hidden)]
@@ -32,13 +32,18 @@ pub struct TableSurface {
     pub content: DynChildren,
 }
 #[doc(hidden)]
-#[component(hierarchy:root {content {rules}})]
+#[component(hierarchy:root {grid {background content {rules}}})]
 pub struct TableGridSurface {
     #[child]
     pub root: DynChildren,
     #[child]
     #[view_transform]
+    pub grid: DynChildren,
+    #[child]
+    #[view_transform]
     pub content: DynChildren,
+    #[child]
+    background: CanvasView,
     #[child]
     #[overlay]
     rules: CanvasView,
@@ -47,7 +52,10 @@ pub struct TableGridSurface {
 pub trait Surface: Widget + gfx_ui::layout::StyleExt {
     fn content(&self) -> &DynChildren;
     fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren);
-    fn rules_mut(&mut self) -> Option<&mut CanvasView> {
+    fn scroll_plane_mut(&mut self) -> &mut DynChildren {
+        self.parts_mut().1
+    }
+    fn layers_mut(&mut self) -> Option<(&mut CanvasView, &mut CanvasView)> {
         None
     }
 }
@@ -66,8 +74,11 @@ impl Surface for TableGridSurface {
     fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren) {
         (&mut self.root, &mut self.content)
     }
-    fn rules_mut(&mut self) -> Option<&mut CanvasView> {
-        Some(&mut self.rules)
+    fn scroll_plane_mut(&mut self) -> &mut DynChildren {
+        &mut self.grid
+    }
+    fn layers_mut(&mut self) -> Option<(&mut CanvasView, &mut CanvasView)> {
+        Some((&mut self.background, &mut self.rules))
     }
 }
 #[doc(hidden)]
@@ -99,6 +110,7 @@ pub struct TablePart<R: Recipe> {
     inline_sizing: Option<Bindings>,
     block_sizing: Option<Bindings>,
     column_visibility: Option<Bindings>,
+    column_background: Option<background::Source>,
     content_wrapping: Option<Bindings>,
     tracks_inline_intrinsics: bool,
     block_probe: Option<BlockProbe>,
@@ -107,6 +119,7 @@ pub struct TablePart<R: Recipe> {
     table_flow: Option<Flow>,
     content_flow: Option<LayoutDirectionReading>,
     scroll: Option<super::scroll::Scroll>,
+    column_backgrounds: Option<background::Layer>,
     borders: Option<borders::Layer>,
     marker: PhantomData<R>,
 }
@@ -166,7 +179,14 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
     } else {
         None
     };
-    let borders = inner.rules_mut().map(borders::Layer::install);
+    let (column_backgrounds, borders) = if let Some((background, rules)) = inner.layers_mut() {
+        (
+            Some(background::Layer::install(ctx, background)?),
+            Some(borders::Layer::install(rules)),
+        )
+    } else {
+        (None, None)
+    };
     let inline_sizing = if R::KIND == Kind::Table || R::KIND.cell() || R::KIND.column() {
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
@@ -191,6 +211,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         inline_sizing,
         block_sizing,
         column_visibility: None,
+        column_background: None,
         content_wrapping: None,
         tracks_inline_intrinsics: false,
         block_probe: None,
@@ -199,6 +220,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         table_flow,
         content_flow,
         scroll,
+        column_backgrounds,
         borders,
         marker: PhantomData,
     }))
@@ -369,6 +391,9 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
             ctx.tree.layout(v.inner.content().id())?.size.width,
             ctx.tree.node(v.id())?.style().direction,
         );
+    }
+    if let Some(layer) = &mut v.column_backgrounds {
+        layer.update(ctx.tree, v.inner.content().id(), &v.part)?;
     }
     if let Some(layer) = &mut v.borders {
         layer.update(ctx, v.inner.content(), &v.part)?;
@@ -583,6 +608,20 @@ macro_rules! columns {
                 self.bind_size(ctx, self.column_visibility.as_ref().unwrap(), visibility.into(), |scope, value| {
                     scope.column_visibility = value;
                 })
+            }
+
+            /// Paint this declaration behind cells originating in its tracks.
+            pub fn set_column_background<'a>(
+                &mut self,
+                ctx: &mut BuildContext,
+                brush: impl Into<VarArg<'a, gfx_ui::Brush>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.part.validate(ctx)?;
+                if self.column_background.is_none() {
+                    self.column_background = Some(background::Source::new(ctx, self.inner.as_ref())?);
+                }
+                self.column_background.as_ref().unwrap().bind(brush.into());
+                Ok(())
             }
 
             /// Declare this column's inline dimensions. A group's own sizing describes its

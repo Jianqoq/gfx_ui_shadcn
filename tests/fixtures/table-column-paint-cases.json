@@ -1,0 +1,384 @@
+[
+  {
+    "id": "paint-origin",
+    "width": 270,
+    "columnGroups": [
+      {
+        "background": "#ad5361",
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#b34873bb"
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#6a994e"
+          }
+        ]
+      },
+      {
+        "background": "#4266bc",
+        "inlineSizing": {
+          "width": 90
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16,
+              "span": 2,
+              "rowSpan": 2
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16
+            }
+          ]
+        ]
+      }
+    ],
+    "caption": "Paint stays in the grid"
+  },
+  {
+    "id": "paint-rtl",
+    "width": 270,
+    "columnGroups": [
+      {
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#cd4a33",
+            "visibility": "collapse"
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#397744"
+          }
+        ]
+      },
+      {
+        "background": "#2656b3",
+        "inlineSizing": {
+          "width": 90
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16,
+              "span": 2
+            },
+            {
+              "height": 16
+            }
+          ]
+        ]
+      }
+    ],
+    "gridDirection": "rtl",
+    "background": "#e8ddb9"
+  },
+  {
+    "id": "paint-gradient",
+    "width": 270,
+    "columnGroups": [
+      {
+        "background": {
+          "axis": "y",
+          "colors": [
+            "#d44138",
+            "#284bbb"
+          ]
+        },
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": {
+              "axis": "x",
+              "colors": [
+                "#7a3abe",
+                "#eb831d"
+              ]
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16,
+              "span": 2
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16
+            }
+          ]
+        ]
+      }
+    ],
+    "caption": "Column images use the grid height"
+  },
+  {
+    "id": "paint-image",
+    "width": 270,
+    "columnGroups": [
+      {
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": {
+              "image": "#3468cfff",
+              "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMwyTj/HwAEqgJr+zHOmQAAAABJRU5ErkJggg=="
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16,
+              "span": 2
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paint-layers",
+    "width": 270,
+    "columnGroups": [
+      {
+        "background": "#d37947",
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#1a9848"
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#4346ab"
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16,
+              "background": "#ecc152"
+            },
+            {
+              "height": 16
+            }
+          ],
+          {
+            "background": "#f0b347b0",
+            "cells": [
+              {
+                "height": 16
+              },
+              {
+                "height": 16
+              },
+              {
+                "height": 16,
+                "background": "#236b87"
+              }
+            ]
+          }
+        ],
+        "background": "#4d1c6290"
+      }
+    ]
+  },
+  {
+    "id": "paint-scroll",
+    "width": 190,
+    "columnGroups": [
+      {
+        "background": "#a53958",
+        "columns": [
+          {
+            "inlineSizing": {
+              "width": 90
+            }
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#759f3d"
+          },
+          {
+            "inlineSizing": {
+              "width": 90
+            },
+            "background": "#407ce8"
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "body",
+        "kind": "body",
+        "rows": [
+          [
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            },
+            {
+              "height": 16
+            }
+          ],
+          [
+            {
+              "height": 16,
+              "span": 2
+            },
+            {
+              "height": 16
+            }
+          ]
+        ]
+      }
+    ],
+    "inlineSizing": {
+      "width": 270
+    },
+    "background": "#e8ddb9"
+  }
+]

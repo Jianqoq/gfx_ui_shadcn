@@ -1,4 +1,5 @@
 //! Native parts of the pinned Base Table. The formatting model owns shared columns, not each row.
+mod background;
 mod borders;
 mod context;
 mod direction;

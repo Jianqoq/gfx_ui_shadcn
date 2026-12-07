@@ -8,11 +8,12 @@ const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
 const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
 const columns=Boolean(process.env.SHADCN_TEST_TABLE_COLUMNS);
 const columnCollapse=Boolean(process.env.SHADCN_TEST_TABLE_COLUMN_COLLAPSE);
+const columnPaint=Boolean(process.env.SHADCN_TEST_TABLE_COLUMN_PAINT);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
 const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
-const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columns ? "table-columns" : columnCollapse ? "table-column-collapse" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columnPaint ? "table-column-paint" : columns ? "table-columns" : columnCollapse ? "table-column-collapse" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 async function verifyCaptionAccessibility(page) {
  const session=await page.context().newCDPSession(page);
  try {
@@ -43,7 +44,7 @@ try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:(captionSizing||columnCollapse)?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columns?"&columns":columnCollapse?"&columnCollapse":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columnPaint?"&columnPaint":columns?"&columns":columnCollapse?"&columnCollapse":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls||columnCollapse);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
   if(columnCollapse){
@@ -94,6 +95,22 @@ try {
    }));
    assert.ok(textLines.every(entry=>entry.lines.length===5));
    all.push({style,rows,scrolled:[],textLines});
+   continue;
+  }
+  if(columnPaint){
+   await page.screenshot({path:path.join(artifacts,"browser-"+capture+"-"+style+".png")});
+   for(const mode of ["light","dark"]){
+    const id=mode+"-paint-scroll-table";
+    await page.getByTestId(id).evaluate(table=>table.parentElement.scrollLeft=80);
+    assert.equal(await page.getByTestId(id).evaluate(table=>table.parentElement.scrollLeft),80);
+   }
+   await page.mouse.move(1000,1050);
+   const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid*="-paint-scroll-"]')].map(node=>{
+    const {x,y,width,height}=node.getBoundingClientRect();
+    return {id:node.dataset.testid,box:{x,y,width,height}};
+   }));
+   await page.screenshot({path:path.join(artifacts,"browser-"+capture+"-"+style+"-scroll.png")});
+   all.push({style,rows,scrolled});
    continue;
   }
   if(columns){

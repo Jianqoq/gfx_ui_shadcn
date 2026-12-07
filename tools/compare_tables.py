@@ -15,8 +15,9 @@ cases.add_argument('--caption-sizing',action='store_true')
 cases.add_argument('--cell-wrapping',action='store_true')
 cases.add_argument('--columns',action='store_true')
 cases.add_argument('--column-collapse',action='store_true')
+cases.add_argument('--column-paint',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-columns' if args.columns else 'table-column-collapse' if args.column_collapse else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-column-paint' if args.column_paint else 'table-columns' if args.columns else 'table-column-collapse' if args.column_collapse else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -100,6 +101,41 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.column_paint:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   native_scroll=pixels(folder/f'native-{capture}-{style}-scroll.png')
+   browser_scroll=pixels(folder/f'browser-{capture}-{style}-scroll.png')
+   for mode in ['light','dark']:
+    cases=[('origin',4),('rtl',2),('gradient',3),('image',2),('layers',2),('scroll',2)]
+    for case,count in cases:
+     prefix=f'{mode}-paint-{case}-'
+     table=nodes[prefix+'table']['box']
+     left=round(table['x'])
+     width=190 if case=='scroll' else round(table['width'])
+     for row in range(count):
+      rect=nodes[prefix+f'body-row-{row}']['box']
+      y=round(rect['y']+rect['height']/2)
+      for offset in range(5,width-4,5):
+       if offset%90 in (0,):
+        continue
+       x=left+offset
+       actual,expected=native(x,y),browser(x,y)
+       assert max(abs(a-b) for a,b in zip(actual,expected))<=2,(style,mode,case,row,x,y,actual,expected)
+       samples+=1
+       if case=='scroll':
+        actual,expected=native_scroll(x,y),browser_scroll(x,y)
+        assert max(abs(a-b) for a,b in zip(actual,expected))<=2,(style,mode,case,'scrolled',row,x,y,actual,expected)
+        samples+=1
+      if case=='scroll':
+       x=left+200
+       assert native_scroll(x,y)==browser_scroll(x,y)==browser_scroll(x+4,y),(style,mode,'viewport clip')
+       samples+=1
+    # The image fixture uses a true decoded PNG in Chromium and an RGBA image brush in DX12.
+    image=nodes[f'{mode}-paint-image-body-cell-0-0']['box']
+    xy=(round(image['x']+120),round(image['y']+image['height']/2))
+    assert native(*xy)==browser(*xy)==(52,104,207),(style,mode,'repeated image',xy)
+   continue
   if args.column_collapse:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

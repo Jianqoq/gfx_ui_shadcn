@@ -4,13 +4,17 @@ use gfx_ui_shadcn::{
     checkable::{CheckableEvents, CheckableState},
     checkbox::{Checkbox, CheckboxProps},
     gfx_ui::{
-        self,
+        self, Brush, Color,
         build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
         lib::taffy::{Dimension, Display, LengthPercentageAuto},
         prelude::*,
         text::{TextWeight, TextWrap},
+        utils::{
+            brush::ImageBrush,
+            gradient::{ColorStop, GradientStops},
+        },
         var::StateCell,
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
@@ -29,6 +33,7 @@ pub fn cases() -> Value {
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
+        "table-column-paint" => include_str!("../../tests/fixtures/table-column-paint-cases.json"),
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -56,6 +61,8 @@ pub fn capture_name() -> &'static str {
         "table-block-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_SIZING").is_some() {
         "table-sizing"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMN_PAINT").is_some() {
+        "table-column-paint"
     } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMNS").is_some() {
         "table-columns"
     } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMN_COLLAPSE").is_some() {
@@ -243,6 +250,9 @@ fn cells(
                 }
                 cell.set_row_span(row_span);
                 cell.automation_id(&id);
+                if let Some(color) = value["background"].as_str() {
+                    cell.inner.root.surface_mut().color(fixture_color(color));
+                }
                 content(&cell.handle(), &theme, &value, &label, &id)
             })
             .map_err(anyhow::Error::from)?;
@@ -260,6 +270,9 @@ fn cells(
                 }
                 cell.set_row_span(row_span);
                 cell.automation_id(&id);
+                if let Some(color) = value["background"].as_str() {
+                    cell.inner.root.surface_mut().color(fixture_color(color));
+                }
                 content(&cell.handle(), &theme, &value, &label, &id)
             })
             .map_err(anyhow::Error::from)?;
@@ -287,6 +300,9 @@ fn rows(
                 row.set_block_sizing(ctx, sizing)?;
             }
             row.automation_id(format!("{prefix}-row-{i}"));
+            if let Some(color) = values["background"].as_str() {
+                row.inner.root.surface_mut().color(fixture_color(color));
+            }
             cells(
                 &row.handle(),
                 values.get("cells").unwrap_or(&values),
@@ -338,6 +354,7 @@ fn sections(
         let kind = group["kind"].as_str().unwrap();
         let head = kind == "header";
         let block = block_sizing(group)?;
+        let background = group["background"].as_str().map(fixture_color);
         macro_rules! add {
             ($part:ty) => {
                 host.push_with::<$part, _>(move |section, ctx| {
@@ -346,6 +363,9 @@ fn sections(
                         section.set_block_sizing(ctx, sizing)?;
                     }
                     section.automation_id(&name);
+                    if let Some(color) = background {
+                        section.inner.root.surface_mut().color(color);
+                    }
                     rows(&section.handle(), &theme, &name, &values, None, head)
                 })
                 .map_err(anyhow::Error::from)?
@@ -393,6 +413,9 @@ fn table(
         }
         table.automation_id(format!("{prefix}-viewport"));
         table.inner.content.automation_id(format!("{prefix}-table"));
+        if let Some(color) = node["background"].as_str() {
+            table.inner.grid.surface_mut().color(fixture_color(color));
+        }
         let host = table.handle();
         if let Some(cells) = node["cells"].as_array() {
             caption(
@@ -490,6 +513,52 @@ fn table(
     Ok(())
 }
 
+fn fixture_color(value: &str) -> Color {
+    let hex = value.trim_start_matches('#');
+    let encoded = u32::from_str_radix(hex, 16).expect("fixture color needs hex notation");
+    let encoded = if hex.len() == 6 {
+        (encoded << 8) | 255
+    } else {
+        encoded
+    };
+    let [r, g, b, a] = encoded.to_be_bytes();
+    Color { r, g, b, a }
+}
+
+fn fixture_brush(value: &Value) -> anyhow::Result<Option<Brush>> {
+    if let Some(color) = value.as_str() {
+        return Ok(Some(fixture_color(color).into()));
+    }
+    if let Some(color) = value["image"].as_str() {
+        let Color { r, g, b, a } = fixture_color(color);
+        return Ok(Some(Brush::Image(ImageBrush::from_rgba8(
+            1,
+            1,
+            vec![r, g, b, a],
+        )?)));
+    }
+    let Some(colors) = value["colors"].as_array() else {
+        return Ok(None);
+    };
+    let stops = colors
+        .iter()
+        .enumerate()
+        .map(|(i, value)| ColorStop {
+            position: i as f32 / (colors.len() - 1) as f32,
+            color: fixture_color(value.as_str().unwrap()),
+        })
+        .collect();
+    Ok(Some(Brush::Linear {
+        p0: [0., 0.],
+        p1: if value["axis"] == "x" {
+            [1., 0.]
+        } else {
+            [0., 1.]
+        },
+        stops: GradientStops { stops },
+    }))
+}
+
 fn column_groups(
     host: &DynChildrenHandle,
     theme: &Theme,
@@ -502,6 +571,9 @@ fn column_groups(
             part.configure(ctx, &theme)?;
             part.set_span(group["span"].as_u64().unwrap_or(1) as usize);
             part.set_column_visibility(ctx, column_visibility(&group))?;
+            if let Some(brush) = fixture_brush(&group["background"])? {
+                part.set_column_background(ctx, brush)?;
+            }
             if let Some(sizing) = inline_sizing(&group)? {
                 part.set_inline_sizing(ctx, sizing)?;
             }
@@ -514,6 +586,9 @@ fn column_groups(
                             part.configure(ctx, &theme)?;
                             part.set_span(column["span"].as_u64().unwrap_or(1) as usize);
                             part.set_column_visibility(ctx, column_visibility(&column))?;
+                            if let Some(brush) = fixture_brush(&column["background"])? {
+                                part.set_column_background(ctx, brush)?;
+                            }
                             if let Some(sizing) = inline_sizing(&column)? {
                                 part.set_inline_sizing(ctx, sizing)?;
                             }

@@ -184,6 +184,33 @@ control names.
 [Nova DX12](screenshots/native-table-column-collapse-nova.png) and
 [Nova Chromium](screenshots/browser-table-column-collapse-nova.png) show the same cases.
 
+## Column and column-group backgrounds
+
+Use `set_column_background` on `TableColumn` or `TableColumnGroup` with a native brush or a
+reactive brush source. Each cell takes the paints from the declaration and group at its
+logical starting column. The group paint is underneath the column. An undecorated or
+uncovered slot never creates a painted cell. A fully collapsed cell has no background
+area. A solid paint from a collapsed originating column can still fill a surviving
+spanning cell. Gradients and images require a nonzero tile width.
+
+The declaration's presented horizontal bounds and the union of row sections position
+gradient and image tiles. The cell's presented bounds clip them. A spanning cell repeats
+those tiles without shifting their origin. The scrolling plane presents the column Canvas
+below the cells, row fills and rules. Brush rebindings update the retained scene while
+leaving width, row height and semantic positions intact. A new capture renderer registers
+the same decoded image sources before it reuses the cached Canvas scene.
+[Chromium column painting](https://chromium.googlesource.com/chromium/src/third_party/+/refs/heads/main/blink/renderer/core/paint/table_painters.cc)
+
+Set `SHADCN_TEST_TABLE_COLUMN_PAINT=1` on both capture runners and run
+`python tools/compare_tables.py --column-paint --paint`. Six cases cover both palettes
+in Nova and Vega. All 288 boxes match exactly, and 3,084 paint samples match within two
+levels per channel. The matrix covers alpha layering, both span axes, uncovered slots,
+RTL with a collapsed origin, gradients, a real PNG and horizontal viewport clipping.
+[Nova DX12](screenshots/native-table-column-paint-nova.png) and
+[Nova Chromium](screenshots/browser-table-column-paint-nova.png) show the initial state.
+[Nova DX12 after scrolling](screenshots/native-table-column-paint-nova-scroll.png) and
+[Nova Chromium after scrolling](screenshots/browser-table-column-paint-nova-scroll.png) show the scrolled state.
+
 ## Caption width and wrapping
 
 The layout uses the largest min-content contribution of the captions as a width floor. An
@@ -456,11 +483,12 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Column paint, mixed inline and block descendants, broader percentage descendant sizing with
+Mixed inline and block descendants, broader percentage descendant sizing with
 out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 platform table relationships, broader nested direction and bidirectional text,
+combinations of row background overrides with spanning cells,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 

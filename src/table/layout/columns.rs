@@ -16,6 +16,7 @@ pub(in crate::table) struct CellWidth {
 pub(in crate::table) struct DeclaredColumn {
     pub sizing: TableInlineSizing,
     pub collapsed: bool,
+    pub paint_owners: [Option<gfx_ui::ids::ElementId>; 2],
 }
 
 pub(in crate::table) struct ColumnLayout {
@@ -385,6 +386,7 @@ mod tests {
         let track = |pixels, collapsed| DeclaredColumn {
             sizing: width(Length::length(pixels)),
             collapsed,
+            paint_owners: [None; 2],
         };
         let declaration = [track(120.0, true)];
         let fill = TableInlineSizing::default();

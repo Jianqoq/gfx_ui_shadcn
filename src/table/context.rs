@@ -99,6 +99,9 @@ pub(super) struct Facts {
     pub width: Option<f32>,
     pub expanded_width: Option<f32>,
     pub fully_collapsed: bool,
+    pub column_paint_owners: [Option<ElementId>; 2],
+    pub column_paint_span: Option<[f32; 2]>,
+    pub has_column_declarations: bool,
     pub height: Option<f32>,
     pub left: Option<f32>,
     pub top: f32,
@@ -182,6 +185,11 @@ fn declared_columns(
                 DeclaredColumn {
                     sizing: group.inline_sizing,
                     collapsed,
+                    paint_owners: if entry.kind == Kind::ColumnGroup {
+                        [Some(id), None]
+                    } else {
+                        [None, Some(id)]
+                    },
                 },
                 group.span,
             ));
@@ -193,8 +201,8 @@ fn declared_columns(
             .inline_sizing
             .width
             .filter(|width| matches!(width.expand(), ExpandedLengthPercentageAuto::Length(_)));
-        for id in children.drain(..) {
-            let scope = live[&id].scope.get().unwrap_or_default();
+        for child in children.drain(..) {
+            let scope = live[&child].scope.get().unwrap_or_default();
             let mut sizing = scope.inline_sizing;
             if sizing.width.is_none_or(|width| width.is_auto()) {
                 sizing.width = fallback;
@@ -203,6 +211,7 @@ fn declared_columns(
                 DeclaredColumn {
                     sizing,
                     collapsed: scope.column_visibility.is_collapsed(collapsed),
+                    paint_owners: [Some(id), Some(child)],
                 },
                 scope.span,
             ));
@@ -451,6 +460,22 @@ impl IndexFamily for Family {
             } else {
                 layout.column_budget
             });
+            // The owning column or group defines the background's positioning area.
+            // A spanning cell uses these edges from its originating logical column.
+            for (index, track) in declared.iter().enumerate() {
+                let start = column_edges[index];
+                let end = column_edges[index + 1];
+                let (left, right) = match scope.direction {
+                    LayoutDirection::Ltr => (start, end),
+                    LayoutDirection::Rtl => (width - end, width - start),
+                };
+                for owner in track.paint_owners.into_iter().flatten() {
+                    let span = &mut facts.get_mut(&owner).unwrap().column_paint_span;
+                    let bounds = span.get_or_insert([left, right]);
+                    bounds[0] = bounds[0].min(left);
+                    bounds[1] = bounds[1].max(right);
+                }
+            }
             // Collapsed tracks still take part in the original row-height computation.
             let measure_all_rows = explicit_block || column_collapse;
             let heights =
@@ -501,6 +526,9 @@ impl IndexFamily for Family {
                 let start = column_edges[cell.columns.start];
                 let end = column_edges[cell.columns.end];
                 f.width = Some(end - start);
+                if let Some(track) = declared.get(cell.columns.start) {
+                    f.column_paint_owners = track.paint_owners;
+                }
                 let declared_tracks = &declared
                     [cell.columns.start.min(declared.len())..cell.columns.end.min(declared.len())];
                 if declared_tracks.iter().any(|track| track.collapsed) {
@@ -571,6 +599,7 @@ impl IndexFamily for Family {
                 layout.column_budget
             });
             f.column_collapse = column_collapse;
+            f.has_column_declarations = !declared.is_empty();
             f.height = heights
                 .and_then(|layout| layout.grid)
                 .map(|height| height + caption_space);

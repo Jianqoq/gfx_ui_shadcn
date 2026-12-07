@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 62 | 40 |
+| table | in_progress | src/table.rs | 66 | 48 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1724,6 +1724,12 @@ Collapsed columns preserve the original row-height measurement and the logical c
 presented cells and caption use the final inline extent, including under group inheritance and RTL.
 Chromium and DX12 verify which content paints, which lines remain visible, and pointer activation
 in partially and fully collapsed cells. [Collapsed columns](table.md#collapsed-columns)
+
+Column and group backgrounds now use the logical originating column and the presented cell's
+clip. A retained Canvas paints solid colors, gradients and image tiles behind the cells and
+shares their scrolling plane. Six Chromium and DX12 cases match 288 boxes and 3,084 paint
+samples in Nova and Vega in both palettes.
+[Column and column-group backgrounds](table.md#column-and-column-group-backgrounds)
 
 Table also resolves authored block sizes through the grid, section and row allocator. In Nova
 and Vega, five pinned browser scenes match 208 native geometry measurements and 20 collapsed-rule
