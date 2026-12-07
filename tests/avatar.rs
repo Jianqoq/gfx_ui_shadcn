@@ -12,6 +12,8 @@ use std::{
 };
 #[path = "support/frames.rs"]
 mod frames;
+#[path = "avatar/scope.rs"]
+mod scope;
 fn fallback(avatar: &Avatar, theme: &Theme, count: Rc<Cell<usize>>) {
     let context = avatar.context();
     let theme = theme.clone();

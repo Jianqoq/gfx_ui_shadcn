@@ -1,7 +1,14 @@
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import { Avatar, AvatarImage, AvatarFallback } from "./generated/components/avatar"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from "./generated/components/avatar"
 import { installDocumentTheme } from "./document-theme"
 import "./generated/reference.css"
 
@@ -24,6 +31,7 @@ declare global {
   interface Window {
     updateAvatar: (next: Partial<LifecycleConfig>) => void
     avatarEvents: () => string[]
+    updateAvatarScope: (outer: AvatarSize, inner: AvatarSize) => void
   }
 }
 
@@ -73,4 +81,53 @@ function Lifecycle() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Lifecycle />)
+type AvatarSize = "default" | "sm" | "lg"
+
+function ScopeIcon({ id, wrapped }: { id: string; wrapped: boolean }) {
+  const icon = (
+    <svg data-testid={id} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 8h8M8 4v8" />
+    </svg>
+  )
+  return wrapped ? <span>{icon}</span> : icon
+}
+
+function BadgeScope() {
+  const [{ outer, inner }, setSizes] = React.useState<{ outer: AvatarSize; inner: AvatarSize }>({
+    outer: "default",
+    inner: "default",
+  })
+  window.updateAvatarScope = (outer, inner) => flushSync(() => setSizes({ outer, inner }))
+  return (
+    <main style={{ display: "flex", alignItems: "start", gap: 32, padding: 24 }}>
+      {[false, true].map(wrapped => {
+        const kind = wrapped ? "wrapped" : "direct"
+        return (
+          <section key={kind} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ position: "relative", width: 48, height: 48 }}>
+              <AvatarBadge data-testid={kind + "-detached"}>
+                <ScopeIcon id={kind + "-detached-icon"} wrapped={wrapped} />
+              </AvatarBadge>
+            </div>
+            <Avatar size={outer}>
+              <Avatar size={inner}>
+                <AvatarBadge data-testid={kind + "-nested"}>
+                  <ScopeIcon id={kind + "-nested-icon"} wrapped={wrapped} />
+                </AvatarBadge>
+              </Avatar>
+            </Avatar>
+            <AvatarGroup>
+              <Avatar size={outer} />
+              <Avatar size={inner} />
+              <AvatarGroupCount data-testid={kind + "-count"}>
+                <ScopeIcon id={kind + "-count-icon"} wrapped={wrapped} />
+              </AvatarGroupCount>
+            </AvatarGroup>
+          </section>
+        )
+      })}
+    </main>
+  )
+}
+
+createRoot(document.getElementById("root")!).render(query.has("scope") ? <BadgeScope /> : <Lifecycle />)

@@ -242,6 +242,45 @@ async function verifyMotion(page, style, mode) {
   return { style, mode, exit, reversal, events, retainedThroughReversal: true, accessibleThroughExit: true }
 }
 
+async function verifyScope(page, style, mode) {
+  await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}&scope=1`)
+  const width = id => page.getByTestId(id).evaluate(node => node.getBoundingClientRect().width)
+  const icon = page.getByTestId("direct-nested-icon")
+  await icon.waitFor()
+  const original = await icon.elementHandle()
+  for (const kind of ["direct", "wrapped"]) {
+    assert.equal(await width(kind + "-detached"), 16)
+    assert.equal(await width(kind + "-detached-icon"), 16)
+  }
+  const rows = []
+  for (const [outer, inner, badge, count, countIcon] of [
+    ["default", "default", 10, 32, 16],
+    ["default", "sm", 8, 24, 12],
+    ["default", "lg", 12, 40, 20],
+    ["sm", "default", 8, 24, 12],
+    ["sm", "sm", 8, 24, 12],
+    ["sm", "lg", 8, 24, 12],
+    ["lg", "default", 12, 40, 20],
+    ["lg", "sm", 8, 24, 12],
+    ["lg", "lg", 12, 40, 20],
+  ]) {
+    await page.evaluate(([a, b]) => window.updateAvatarScope(a, b), [outer, inner])
+    for (const kind of ["direct", "wrapped"]) {
+      assert.equal(await width(kind + "-nested"), badge)
+      assert.equal(await width(kind + "-count"), count)
+    }
+    assert.equal(await width("direct-nested-icon"), badge === 8 ? 0 : 8)
+    assert.equal(await icon.evaluate(node => getComputedStyle(node).display === "none"), badge === 8)
+    assert.equal(await width("wrapped-nested-icon"), 16)
+    assert.equal(await width("direct-count-icon"), countIcon)
+    assert.equal(await width("wrapped-count-icon"), 16)
+    assert.ok(await icon.evaluate((node, previous) => node === previous, original))
+    rows.push({ outer, inner, badge, count, countIcon })
+  }
+  await original.dispose()
+  return { style, mode, detached: 16, rows }
+}
+
 let browser
 try {
   await server.listen()
@@ -251,11 +290,13 @@ try {
   })
   const profiles = []
   const motion = []
+  const scope = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext()
       try {
         profiles.push(await verify(await context.newPage(), style, mode))
+        scope.push(await verifyScope(await context.newPage(), style, mode))
       } finally {
         await context.close()
       }
@@ -269,8 +310,8 @@ try {
   }
   await fs.mkdir(output, { recursive: true })
   await fs.writeFile(path.join(output, "browser-loading.json"),
-    JSON.stringify({ browser: browser.version(), profiles, motion }, null, 2) + "\n")
-  console.log("Official Avatar: four profiles passed loading lifecycle and authored image exit/reversal checks")
+    JSON.stringify({ browser: browser.version(), profiles, motion, scope }, null, 2) + "\n")
+  console.log("Official Avatar: four profiles passed loading, image exit/reversal and nested SVG scope checks")
 } finally {
   await browser?.close()
   for (const complete of held.values()) complete()

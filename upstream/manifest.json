@@ -287,6 +287,7 @@
       "native_module": "src/avatar.rs",
       "semantic_tests": [
         "tests/avatar.rs",
+        "tests/avatar/scope.rs",
         "src/avatar/children.rs",
         "reference/check-avatar-loading.mjs",
         "examples/avatar_motion.rs",

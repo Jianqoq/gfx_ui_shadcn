@@ -7,7 +7,8 @@ use crate::theme::{FONT_FAMILY, Tokens};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::DynChildren,
+    elements::{DynChildren, SvgDescendantStyle},
+    ids::ElementId,
     layout::StyleExt,
     lib::taffy::{self, Position},
     prelude::*,
@@ -40,20 +41,18 @@ pub(super) fn install(
         let a = f.clone();
         let size = b.cell([a.dependency()], move || {
             let v = a.get_val();
-            let size = if kind == Kind::Badge {
-                if v.large {
-                    12.0
-                } else if v.size == AvatarSize::Default {
-                    10.0
-                } else if v.small {
-                    8.0
-                } else {
-                    0.0
+            if kind == Kind::Badge {
+                // Without a matching ancestor the absolutely positioned badge
+                // uses its contents' intrinsic dimensions.
+                match v.ancestor_size {
+                    Some(AvatarSize::Sm) => taffy::Dimension::length(8.0),
+                    Some(AvatarSize::Default) => taffy::Dimension::length(10.0),
+                    Some(AvatarSize::Lg) => taffy::Dimension::length(12.0),
+                    None => taffy::Dimension::auto(),
                 }
             } else {
-                v.size.pixels()
-            };
-            taffy::Dimension::length(size)
+                taffy::Dimension::length(v.size.pixels())
+            }
         });
         root.width(&size).height(&size);
     } else {
@@ -80,7 +79,8 @@ pub(super) fn install(
         ctx.provide_default_text_style(
             root.id(),
             b.value([t.dependency(), a.dependency()], move || {
-                let small = kind == Kind::Fallback && a.get_val().small;
+                let small =
+                    kind == Kind::Fallback && a.get_val().ancestor_size == Some(AvatarSize::Sm);
                 TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(if small { 12.0 } else { 14.0 }),
@@ -112,5 +112,39 @@ pub(super) fn install(
             }),
         );
     }
+    Ok(())
+}
+
+pub(super) fn prepare_svg(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    part: &Part,
+) -> gfx_ui::errors::Result<()> {
+    let facts = part.facts().get_val();
+    let (size, hidden) = match part.kind() {
+        Kind::Badge => match facts.ancestor_size {
+            Some(AvatarSize::Sm) => (None, true),
+            Some(_) => (Some(8.0), false),
+            None => (None, false),
+        },
+        Kind::Count => (
+            Some(match facts.size {
+                AvatarSize::Sm => 12.0,
+                AvatarSize::Default => 16.0,
+                AvatarSize::Lg => 20.0,
+            }),
+            false,
+        ),
+        _ => return Ok(()),
+    };
+    ctx.provide_svg_descendant_style(
+        owner,
+        SvgDescendantStyle {
+            direct_size: size.map(|edge| [edge; 2]),
+            inherit_current_color: true,
+            ..Default::default()
+        },
+    )?;
+    ctx.provide_svg_direct_children_hidden(owner, hidden)?;
     Ok(())
 }

@@ -10,8 +10,6 @@ use crate::theme::{Mode, Theme, Tokens};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Svg},
-    layout::StyleExt,
-    lib::taffy,
     macros::component,
 };
 use std::rc::Rc;
@@ -108,7 +106,9 @@ macro_rules! plain {
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part.as_ref().unwrap().prepare(ctx)
+                let part = self.part.as_ref().unwrap();
+                part.prepare(ctx)?;
+                skin::prepare_svg(ctx, self.root.id(), part)
             }
             pub fn configure(
                 &mut self,
@@ -127,40 +127,19 @@ plain!(AvatarBadge, Badge);
 plain!(AvatarGroup, Group);
 plain!(AvatarGroupCount, Count);
 /// Native SVG content helper for the source's direct-child SVG selectors; not a registry export.
-#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root)]
 pub struct AvatarIcon {
     #[child]
     pub root: Svg,
-    #[default(None)]
-    part: Option<Part>,
 }
 impl AvatarIcon {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Icon)?);
-        Ok(())
-    }
-    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().prepare(ctx)
-    }
     pub fn configure(&mut self, ctx: &mut BuildContext, svg: &str) -> gfx_ui::errors::Result<()> {
-        let p = self.part.as_ref().unwrap();
-        p.validate(ctx)?;
+        ctx.validate_widget_owner(self.root.as_ref())?;
         self.root.data(svg)?;
-        p.bindings.clear();
         self.root.inherit_current_color(ctx)?;
         // SVG's default shape-rendering preserves fractional stroke geometry. Whole-pixel
         // glyph hinting changes a 2.5px source stroke into an asymmetric 3px cross.
         self.root.pixel_snap(false);
-        let f = p.facts();
-        let a = f.clone();
-        let size = p.bindings.cell([a.dependency()], move || {
-            taffy::Dimension::length(a.get_val().icon_size)
-        });
-        self.root.width(&size).height(&size).flex_shrink(0.0);
-        self.root.visible(
-            &p.bindings
-                .cell([f.dependency()], move || !f.get_val().hide_icon),
-        );
         Ok(())
     }
 }

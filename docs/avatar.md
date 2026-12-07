@@ -152,6 +152,16 @@ spacing; a real screenshot regression caught and fixes the initial missing paint
 descriptor revision includes size, affine and mode, so resize/theme changes cannot reuse an old
 blend boundary. Badge sizes are 10/8/12px with a 2px outside background ring; small hides direct SVG.
 
+All matching Avatar ancestors participate in the badge rule. Small wins over
+large, which wins over default. An independently placed badge uses intrinsic
+content dimensions. Previously the default size was applied even with no
+Avatar ancestor, and direct SVG styling depended on the caller using
+`AvatarIcon`. The size cascade now uses the actual native ancestry. The
+Badge and Count publish direct-child rules that apply to any native Svg.
+Wrapped Svg children keep their intrinsic size. Hiding a direct child in a
+small badge withdraws its layout, paint and accessibility without destroying
+the widget. Live changes restore the same SVG element.
+
 AvatarIcon preserves standard SVG subpixel stroke geometry instead of opting into integer glyph
 fitting inherited from the native window. The source's 16px viewBox/stroke-2 cross at 20px is a
 2.5px stroke; fitting had made it 3px and shifted its centerline. A real-image regression first
@@ -172,6 +182,9 @@ not rescan the tree on stable frames. Theme tokens and content typography stay r
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
 retired/foreign ownership, stable loaded-image identity/props, hidden descendant selectors,
 fallback delay changes, invalid delay rejection and pending layer membership.
+The nested scope checks cover all nine pairs of Avatar sizes, ordinary and
+wrapped SVGs in Badge and Count, and independent Badge sizing. The matching
+Chromium fixture uses the same live size changes in Nova and Vega light/dark.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
 and light/dark themes. `examples/avatars.rs` opens real native windows from the same 15 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
@@ -218,8 +231,14 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-Verify additional physical window deadlines, broad nested/render-as composition,
-detached/portal styling, arbitrary badge wrappers/stacking, fractional/DPR
+The portal baseline exposes a separate ancestry mismatch. In Chromium, a badge
+portaled out of a small Avatar recovers a 16px intrinsic SVG and the portaled
+fallback uses its 14px font. A native independent window layout root still
+applies the small Avatar's 8px badge size and hides its direct SVG through
+logical ancestry.
+
+Verify additional physical window deadlines, broader nested/render-as composition,
+portal styling, arbitrary badge stacking, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.
