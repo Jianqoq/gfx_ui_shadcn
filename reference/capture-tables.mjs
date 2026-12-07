@@ -2,14 +2,28 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
+const spans=Boolean(process.env.SHADCN_TEST_TABLE_ROW_SPAN);
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth}}));
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(spans){
+   const bottom=id=>get(id).box.y+get(id).box.height;
+   assert.equal(bottom("span-mixed-cell-0-0"), bottom("span-mixed-row-1"));
+   assert.equal(bottom("span-mixed-cell-0-2"), bottom("span-mixed-row-2"));
+   assert.equal(bottom("span-boundary-cell-0-0"),get("span-boundary-body-2").box.y);
+   assert.equal(bottom("span-boundary-cell-0-1"),get("span-boundary-body-2").box.y);
+   assert.equal(get("span-height-cell-0-0").box.height>=136,true);
+   assert.equal(get("span-empty-row-second-row-0").box.height,0);
+   assert.equal(get("span-empty-row-second-row-1").box.height,52);
+   await page.screenshot({ path:path.join(artifacts,`browser-table-spans-${style}.png`) });
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   assert.equal(get("default-head-0").font,"14px");assert.equal(get("default-head-0").weight,"500");assert.equal(get("default-caption").box.y>get("default-footer").box.y,true);
   assert.equal(get("default-cell-0-0").box.width,get("default-head-0").box.width);
   assert.equal(get("narrow-table").box.width>220,true);
@@ -23,5 +37,5 @@ try {
   const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid^="light-narrow-"]')].map(n=>{const b=n.getBoundingClientRect();return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height}}}));
   all.push({style,rows,hover,scrolled});
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(root,"../tests/fixtures/tables-browser.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Table: eight parts, intrinsic shared columns, colspan, bottom captions, empty body, selected/hovered rows and horizontal overflow measured");
+ assert.deepEqual(errors,[]);await fs.writeFile(spans?path.join(artifacts,"browser-table-spans.json"):path.join(root,"../tests/fixtures/tables-browser.json"),JSON.stringify(all,null,2)+"\n");console.log(spans?"Official Table: rowspan placement, groups and intrinsic row heights measured":"Official Table: eight parts, intrinsic shared columns, colspan, bottom captions, empty body, selected/hovered rows and horizontal overflow measured");
 }finally{await browser?.close();await server.close()}

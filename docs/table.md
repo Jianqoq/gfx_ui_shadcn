@@ -13,7 +13,7 @@ to that viewport, while inner.content is the actual table. Ordinary groups/cells
 anonymous formatting hosts for their authored content. They are not independently named shadcn parts.
 
 Cells share one window-local formatting family. After actual native layout, each unwrapped content
-host publishes its natural width plus actual horizontal padding. Source changes invalidate one
+host publishes its natural dimensions plus the actual padding. Source changes invalidate one
 cached structural pass; it collects constraints across every row, keeps nested tables separate,
 resolves increasing colspan constraints and distributes surplus space proportionally. A viewport
 smaller than the content minimum scrolls instead of crushing the columns. It never guesses widths
@@ -27,6 +27,21 @@ as with the HTML colspan property. CellAlign models the caller's left/center/rig
 Formatting includes each adjacent collapsed border half in cell height and the outer half in
 table height. Header minimum height includes those halves; adding a full border after a 40px cell
 would incorrectly produce a 41px header. Native row rules paint separately from allocation.
+
+Set `cell.set_row_span(2)` on a TableCell or TableHead to cover two rows. Zero extends through
+the last row of the current group. Positive spans cap at 65,534 and stop at the group boundary.
+Covered slots advance later cells to their available columns. Earlier each row started assigning
+cells at column zero. The formatter now resolves the occupied slots and shared row heights together.
+A spanning group's cells keep their authored row and native identity while their boxes follow the
+grid. The border rule follows each cell's covered bottom edge, leaving the internal lines open
+only where a spanning cell crosses them.
+[HTML table forming algorithm](https://html.spec.whatwg.org/multipage/tables.html#forming-a-table)
+
+The automatic-height pass starts from ordinary cells. An enclosed span sizes before its enclosure.
+A spanning cell can add height to an inner span's origin, grow nonempty rows proportionally,
+or give the whole height to the last row of an otherwise empty range. Layout depends on measured
+content and row-group membership. A retained-row removal is covered by a regression.
+[Chromium row size distribution](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/layout/table/table_layout_utils.cc)
 
 Captions retain authored logical order but format at the bottom, even when authored first.
 Every measured caption reserves its own height and 16px top margin. A failed-first regression
@@ -62,17 +77,25 @@ inputs as reference/tables.tsx and verifies noninteractive row capabilities and 
 reference/capture-tables.mjs imports generated official parts using the pinned installer transform.
 It records both styles and both palettes, including intrinsic columns, colspan, footer, empty body,
 selected/hovered rows, narrow overflow and multiple captions. tools/compare_tables.py compares raw
-native/browser bounds, without position normalization or expected-value repair. Final measurements
-and captures are recorded with this change after the complete verification run.
+native/browser bounds in logical pixels.
 
 Reproduce with cargo test --release --features dx12, cargo fmt --check and
 cargo clippy --release --features dx12 --all-targets -- -D warnings. Build --example tables, set
 SHADCN_CAPTURE=1 and run with SHADCN_STYLE=nova and vega. Generate the independent browser capture
 with node reference/capture-tables.mjs, then python tools/compare_tables.py.
 
+For the row-spanning fixtures, set `SHADCN_TEST_TABLE_ROW_SPAN=1` for both captures and run
+`python tools/compare_tables.py --row-spans --paint`. They cover combined column and row spans,
+positive and zero spans at group boundaries, tall content, enclosed spans, and empty rows.
+The native harness presents the text before sampling geometry so the recorded bounds include
+the measured tracks. The paint checks sample the collapsed rule in covered and uncovered columns.
+The DX12 and pinned-browser captures matched 288 boxes across Nova and Vega in both palettes,
+with a maximum coordinate or size difference of 0.036987 logical pixels. All 12 sampled
+rule-coverage differences were within two levels on the sampled channel.
+
 ## Remaining fidelity gates
 
-Rowspan and its group-relative zero semantics, explicit/min/max/percentage column constraints,
+Explicit/min/max/percentage row and column constraints beyond the automatic formatting cases,
 non-default wrapping and empty/misparented HTML table repair remain required. The complete
 checkbox-descendant padding and aria-expanded descendant selectors need native tree evidence.
 Multiple header/footer groups and arbitrary group reorderings, nested/hidden controls, keyboard
@@ -80,8 +103,7 @@ and native scrollbar interaction, table header/cell accessibility relationships,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 
-
-The final real-window run matched 316 independent native/browser boxes across both styles and
+The standard-layout real-window run matched 316 independent native/browser boxes across both styles and
 palettes, including actual 80px horizontal pointer-wheel movement. Maximum raw coordinate/size
 delta was 0.061890 logical pixels. Fourteen actual background/selected/footer/hover samples matched
 within 2 levels per RGB channel. Both native windows verified real table row counts, noninteractive

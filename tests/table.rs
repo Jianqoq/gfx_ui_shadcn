@@ -1,7 +1,7 @@
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
-        elements::{DynChildrenHandle, Rect},
+        elements::{DynChildId, DynChildrenHandle, Rect},
         layout::StyleExt,
         prelude::*,
         semantics::SemanticRole,
@@ -20,7 +20,7 @@ fn rect(host: &DynChildrenHandle, width: f32) -> gfx_ui_shadcn::gfx_ui::errors::
     .map_err(anyhow::Error::from)?;
     Ok(())
 }
-fn row(host: &DynChildrenHandle, theme: &Theme, id: &str, widths: &[f32]) {
+fn row(host: &DynChildrenHandle, theme: &Theme, id: &str, widths: &[f32]) -> DynChildId {
     let theme = theme.clone();
     let id = id.to_owned();
     let widths = widths.to_vec();
@@ -40,7 +40,8 @@ fn row(host: &DynChildrenHandle, theme: &Theme, id: &str, widths: &[f32]) {
         }
         Ok(())
     })
-    .unwrap();
+    .unwrap()
+    .0
 }
 #[test]
 fn an_empty_table_has_native_document_semantics_without_invented_rows_or_grid_actions() {
@@ -98,6 +99,71 @@ fn invalid_window_reconfiguration_is_rejected_before_retiring_the_table() {
         assert!(table.configure(ctx, &Theme::default()).is_err());
     });
 }
+#[test]
+fn a_row_span_reserves_columns_and_reaches_the_end_of_its_last_row() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(320.0));
+        let t = theme.clone();
+        table
+            .handle()
+            .push_with::<TableRow, _>(move |first, ctx| {
+                first.configure(ctx, &t, &TableRowState::default())?;
+                first.automation_id("origin-row");
+                for (id, span) in [("spanning-cell", 2), ("inline-cell", 1)] {
+                    let t = t.clone();
+                    first
+                        .handle()
+                        .push_with::<TableCell, _>(move |cell, ctx| {
+                            cell.configure(ctx, &t, TableCellProps::default())?;
+                            cell.set_row_span(span);
+                            cell.automation_id(id);
+                            rect(&cell.handle(), 60.0)
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let covered_row = row(&table.handle(), &theme, "covered-row", &[60.0]);
+        row(&table.handle(), &theme, "next-row", &[60.0, 60.0]);
+        let snapshot = frames::idle(table.as_mut(), ctx, (320.0, 400.0)).unwrap();
+        let bounds = |id| snapshot.unique_node_by_automation_id(id).unwrap().bounds;
+        let span = bounds("spanning-cell");
+        let covered = bounds("covered-row-cell-0");
+        let end = bounds("next-row");
+        assert_eq!(
+            covered.x,
+            bounds("inline-cell").x,
+            "cell must skip the occupied column"
+        );
+        assert_eq!(span.y + span.height, end.y);
+        assert_eq!(span.x, bounds("next-row-cell-0").x);
+
+        let survivor = snapshot
+            .unique_node_by_automation_id("next-row-cell-0")
+            .unwrap()
+            .id;
+        table.handle().remove(covered_row).unwrap();
+        let updated = frames::idle(table.as_mut(), ctx, (320.0, 400.0)).unwrap();
+        let next = updated
+            .unique_node_by_automation_id("next-row-cell-0")
+            .unwrap();
+        let inline = updated.unique_node_by_automation_id("inline-cell").unwrap();
+        let span = updated
+            .unique_node_by_automation_id("spanning-cell")
+            .unwrap();
+        assert_eq!(next.id, survivor);
+        assert_eq!(next.bounds.x, inline.bounds.x);
+        assert_eq!(
+            span.bounds.y + span.bounds.height,
+            next.bounds.y + next.bounds.height
+        );
+    });
+}
+
 #[test]
 fn source_colspan_clamps_zero_to_one_and_does_not_create_a_giant_range() {
     with_build_context(|ctx| {

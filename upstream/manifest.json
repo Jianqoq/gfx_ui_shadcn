@@ -4771,7 +4771,13 @@
       "semantic_tests": [
         "tests/table.rs",
         "src/table/layout.rs",
-        "src/table/scroll.rs"
+        "src/table/scroll.rs",
+        "a_row_span_reserves_columns_and_reaches_the_end_of_its_last_row",
+        "block_axis_spans_distribute_intrinsic_height_across_the_covered_rows",
+        "enclosed_spans_claim_their_last_empty_row_then_absorb_enclosing_surplus_at_the_origin",
+        "tests/fixtures/table-row-span-cases.json",
+        "reference/capture-tables.mjs",
+        "tools/compare_tables.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-tables-nova.png",

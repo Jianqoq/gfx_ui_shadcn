@@ -3,7 +3,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::Widget,
-        elements::{DynChildren, DynChildrenHandle, Text},
+        elements::{DynChildren, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
         prelude::*,
         text::{TextWeight, TextWrap},
@@ -14,7 +14,15 @@ use gfx_ui_shadcn::{
 };
 use serde_json::Value;
 pub fn cases() -> Value {
-    serde_json::from_str(include_str!("../../tests/fixtures/table-cases.json")).unwrap()
+    let cases = if row_spans() {
+        include_str!("../../tests/fixtures/table-row-span-cases.json")
+    } else {
+        include_str!("../../tests/fixtures/table-cases.json")
+    };
+    serde_json::from_str(cases).unwrap()
+}
+pub fn row_spans() -> bool {
+    std::env::var_os("SHADCN_TEST_TABLE_ROW_SPAN").is_some()
 }
 fn text(host: &DynChildrenHandle, value: &str) -> gfx_ui::errors::Result<()> {
     let value = value.to_owned();
@@ -41,6 +49,8 @@ fn cells(
             .or_else(|| value["text"].as_str())
             .unwrap()
             .to_owned();
+        let row_span = value["rowSpan"].as_u64().unwrap_or(1) as usize;
+        let fixed_height = value["height"].as_f64().map(|height| height as f32);
         let props = TableCellProps {
             col_span: value["span"].as_u64().unwrap_or(1) as usize,
             align: match value["align"].as_str() {
@@ -52,6 +62,7 @@ fn cells(
         if head {
             host.push_with::<TableHead, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
+                cell.set_row_span(row_span);
                 cell.automation_id(id);
                 text(&cell.handle(), &label)
             })
@@ -59,14 +70,70 @@ fn cells(
         } else {
             host.push_with::<TableCell, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
+                cell.set_row_span(row_span);
                 cell.automation_id(id);
-                text(&cell.handle(), &label)
+                if let Some(height) = fixed_height {
+                    cell.handle()
+                        .push_with::<Rect, _>(move |content, _| {
+                            content.width(px(20.0)).height(px(height));
+                            Ok(())
+                        })
+                        .map_err(anyhow::Error::from)?;
+                    Ok(())
+                } else {
+                    text(&cell.handle(), &label)
+                }
             })
             .map_err(anyhow::Error::from)?;
         }
     }
     Ok(())
 }
+
+fn body(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    table_id: &str,
+    second: bool,
+    rows: &Value,
+    selected: Option<u64>,
+) -> gfx_ui::errors::Result<()> {
+    let theme = theme.clone();
+    let body_id = format!("{table_id}-{}", if second { "body-2" } else { "body" });
+    let prefix = if second {
+        format!("{table_id}-second")
+    } else {
+        table_id.to_owned()
+    };
+    let rows = rows.clone();
+    host.push_with::<TableBody, _>(move |body, ctx| {
+        body.configure(ctx, &theme)?;
+        body.automation_id(body_id);
+        for (i, values) in rows.as_array().unwrap().iter().enumerate() {
+            let values = values.clone();
+            let (theme, prefix) = (theme.clone(), prefix.clone());
+            body.handle()
+                .push_with::<TableRow, _>(move |row, ctx| {
+                    let state = TableRowState::default();
+                    state.selected.set(selected == Some(i as u64));
+                    row.configure(ctx, &theme, &state)?;
+                    row.automation_id(format!("{prefix}-row-{i}"));
+                    cells(
+                        &row.handle(),
+                        &values,
+                        &theme,
+                        &format!("{prefix}-cell-{i}"),
+                        false,
+                    )
+                })
+                .map_err(anyhow::Error::from)?;
+        }
+        Ok(())
+    })
+    .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+
 fn table(
     host: &DynChildrenHandle,
     node: &Value,
@@ -124,27 +191,17 @@ fn table(
             Ok(())
         })
         .map_err(anyhow::Error::from)?;
-        let (t, p, n) = (theme.clone(), prefix.clone(), node.clone());
-        host.push_with::<TableBody, _>(move |body, ctx| {
-            body.configure(ctx, &t)?;
-            body.automation_id(format!("{p}-body"));
-            for (i, values) in n["rows"].as_array().unwrap().iter().enumerate() {
-                let values = values.clone();
-                let (t, p) = (t.clone(), p.clone());
-                let selected = n["selected"].as_u64() == Some(i as u64);
-                body.handle()
-                    .push_with::<TableRow, _>(move |row, ctx| {
-                        let state = TableRowState::default();
-                        state.selected.set(selected);
-                        row.configure(ctx, &t, &state)?;
-                        row.automation_id(format!("{p}-row-{i}"));
-                        cells(&row.handle(), &values, &t, &format!("{p}-cell-{i}"), false)
-                    })
-                    .map_err(anyhow::Error::from)?;
-            }
-            Ok(())
-        })
-        .map_err(anyhow::Error::from)?;
+        body(
+            &host,
+            &theme,
+            &prefix,
+            false,
+            &node["rows"],
+            node["selected"].as_u64(),
+        )?;
+        if let Some(rows) = node.get("secondRows") {
+            body(&host, &theme, &prefix, true, rows, None)?;
+        }
         if let Some(footer) = node.get("footer") {
             let (t, p, values) = (theme.clone(), prefix.clone(), footer.clone());
             host.push_with::<TableFooter, _>(move |footer, ctx| {

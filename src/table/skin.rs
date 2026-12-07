@@ -59,6 +59,10 @@ pub(super) fn install(
     let t = theme.tokens.clone();
     v.rule
         .color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
+    let a = f.clone();
+    v.rule.height(&b.cell([a.dependency()], move || {
+        taffy::Dimension::length(a.get_val().rule)
+    }));
     match kind {
         Kind::Table => {
             v.content
@@ -88,9 +92,13 @@ pub(super) fn install(
             v.root.semantic_role(SemanticRole::Row);
             v.content.align_items(align_stretch());
             let a = f.clone();
-            v.rule.height(&b.cell([a.dependency()], move || {
-                taffy::Dimension::length(a.get_val().bottom)
-            }));
+            let height = b.cell([a.dependency()], move || {
+                a.get_val()
+                    .height
+                    .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
+            });
+            v.root.height(&height);
+            v.content.height(&height);
             let selected = selected.cloned().unwrap_or_default();
             let hovered = hover.clone();
             let tokens = theme.tokens.clone();
@@ -131,11 +139,35 @@ pub(super) fn install(
                     CellAlign::Right => taffy::AlignContent::END,
                 });
             v.root.pad_left(px(8.0)).pad_right(px(8.0));
-            if kind == Kind::Head {
-                v.root.height(px(40.0));
-            } else {
+            if kind == Kind::Cell {
                 v.root.pad_top(px(8.0)).pad_bottom(px(8.0));
             }
+            // Span groups publish their complete grid in one pass. Out-of-flow cells
+            // keep their logical row but cannot inflate it by their spanning height.
+            let a = f.clone();
+            v.root.height(&b.cell([a.dependency()], move || {
+                a.get_val()
+                    .height
+                    .or((kind == Kind::Head).then_some(40.0))
+                    .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
+            }));
+            let a = f.clone();
+            v.root.position(&b.cell([a.dependency()], move || {
+                if a.get_val().left.is_some() {
+                    Position::Absolute
+                } else {
+                    Position::Relative
+                }
+            }));
+            let a = f.clone();
+            v.root
+                .inset_top(px(0.0))
+                .inset_left(&b.cell([a.dependency()], move || {
+                    a.get_val().left.map_or(
+                        taffy::LengthPercentageAuto::auto(),
+                        taffy::LengthPercentageAuto::length,
+                    )
+                }));
             v.content.width(taffy::Dimension::max_content());
             let a = f.clone();
             v.root.width(&b.cell([a.dependency()], move || {

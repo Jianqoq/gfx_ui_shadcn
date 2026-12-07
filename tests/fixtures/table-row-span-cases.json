@@ -1,0 +1,52 @@
+[
+  {
+    "id": "span-mixed",
+    "width": 440,
+    "head": ["Group", "Day", "Orders", "Market"],
+    "rows": [
+      [{"text": "A", "rowSpan": 2}, {"text": "Week one", "span": 2}, {"text": "Cash", "rowSpan": 0}],
+      [{"text": "Tue"}, {"text": "55"}],
+      [{"text": "B"}, {"text": "Wed"}, {"text": "52"}]
+    ],
+    "footer": [{"text": "Total", "span": 4}]
+  },
+  {
+    "id": "span-boundary",
+    "width": 440,
+    "head": ["Desk", "Run", "Return"],
+    "rows": [
+      [{"text": "UK", "rowSpan": 0}, {"text": "Replay", "rowSpan": 65534}, {"text": "10%"}],
+      [{"text": "15%"}]
+    ],
+    "secondRows": [
+      [{"text": "US"}, {"text": "Breakout"}, {"text": "12%"}]
+    ]
+  },
+  {
+    "id": "span-height",
+    "width": 440,
+    "head": ["Group", "Item"],
+    "rows": [
+      [{"text": "", "rowSpan": 2, "height": 120}, {"text": "", "height": 16}],
+      [{"text": "", "height": 44}]
+    ],
+    "secondRows": [
+      [{"text": "", "rowSpan": 3, "height": 125}, {"text": "", "height": 20}],
+      [{"text": "", "rowSpan": 2, "height": 80}],
+      []
+    ]
+  },
+  {
+    "id": "span-empty-row",
+    "width": 440,
+    "head": ["Group", "Item"],
+    "rows": [
+      [{"text": "", "rowSpan": 2, "height": 90}, {"text": "Monday"}],
+      []
+    ],
+    "secondRows": [
+      [{"text": "", "rowSpan": 2, "height": 36}],
+      []
+    ]
+  }
+]

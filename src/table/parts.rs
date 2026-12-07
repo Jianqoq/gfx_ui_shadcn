@@ -84,6 +84,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         let natural = ctx.tree.layout(v.inner.content.id())?;
         let cell = ctx.tree.layout(v.id())?;
         scope.width = natural.size.width + cell.padding.left + cell.padding.right;
+        scope.height = natural.size.height + cell.padding.top + cell.padding.bottom;
     }
     if R::KIND == Kind::Caption {
         scope.height = ctx.tree.layout(v.inner.content.id())?.size.height;
@@ -167,5 +168,29 @@ impl TablePart<RowRecipe> {
         self.install(ctx, theme, CellAlign::Left, Some(&state.selected))
     }
 }
-macro_rules! cell {($($recipe:ident),*)=>{$(impl TablePart<$recipe> {pub fn configure(&mut self,ctx:&mut BuildContext,theme:&Theme,props:TableCellProps)->gfx_ui::errors::Result<()> {self.part.validate(ctx)?;let mut scope=self.scope.get_val();scope.span=props.col_span.clamp(1,1000);self.scope.set_if_changed(scope);self.install(ctx,theme,props.align,None)}})*};}
+macro_rules! cell {
+    ($($recipe:ident),*) => {$(
+        impl TablePart<$recipe> {
+            pub fn configure(
+                &mut self,
+                ctx: &mut BuildContext,
+                theme: &Theme,
+                props: TableCellProps,
+            ) -> gfx_ui::errors::Result<()> {
+                self.part.validate(ctx)?;
+                let mut scope = self.scope.get_val();
+                scope.span = props.col_span.clamp(1, 1000);
+                self.scope.set_if_changed(scope);
+                self.install(ctx, theme, props.align, None)
+            }
+
+            /// Span this many rows in the current group. Zero extends to the group's last row.
+            pub fn set_row_span(&self, span: usize) {
+                let mut scope = self.scope.get_val();
+                scope.row_span = span.min(65_534);
+                self.scope.set_if_changed(scope);
+            }
+        }
+    )*};
+}
 cell!(HeadRecipe, CellRecipe);

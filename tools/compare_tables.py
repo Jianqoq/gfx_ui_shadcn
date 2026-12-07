@@ -2,11 +2,13 @@
 from pathlib import Path
 import json,argparse
 root=Path(__file__).resolve().parents[1]
-source=json.loads((root/'tests/fixtures/tables-browser.json').read_text(encoding='utf-8'))
-parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default='artifacts');parser.add_argument('--paint',action='store_true');args=parser.parse_args();folder=root/args.folder
+parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default='artifacts');parser.add_argument('--paint',action='store_true');parser.add_argument('--row-spans',action='store_true');args=parser.parse_args();folder=root/args.folder
+reference=folder/'browser-table-spans.json' if args.row_spans else root/'tests/fixtures/tables-browser.json'
+source=json.loads(reference.read_text(encoding='utf-8'))
+native_name='native-table-spans' if args.row_spans else 'native-tables'
 errors=[];count=0;deltas=[]
 for scene in source:
- style=scene['style'];native=json.loads((folder/f'native-tables-{style}.json').read_text(encoding='utf-8'))
+ style=scene['style'];native=json.loads((folder/f'{native_name}-{style}.json').read_text(encoding='utf-8'))
  nodes={n['id']:n for n in native}
  for expected in scene['rows']:
   ident=expected['id'];actual=nodes.get(ident)
@@ -16,6 +18,7 @@ for scene in source:
    delta=abs(actual['box'][field]-value);deltas.append((delta,style,ident,field,actual['box'][field],value))
    if delta>0.1:errors.append(f'{style} {ident} {field}: native {actual["box"][field]:.6f}, browser {value:.6f}')
   count+=1
+ if not scene['scrolled']:continue
  scrolled={n['id']:n for n in json.loads((folder/f'native-tables-{style}-scroll.json').read_text(encoding='utf-8'))}
  for expected in scene['scrolled']:
   actual=scrolled.get(expected['id'])
@@ -40,6 +43,24 @@ if args.paint:
  samples=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.row_spans:
+   native=pixels(folder/f'native-table-spans-{style}.png')
+   browser=pixels(folder/f'browser-table-spans-{style}.png')
+   for mode in ['light','dark']:
+    row=nodes[f'{mode}-span-mixed-row-0']['box']
+    edge=round(row['y']+row['height'])
+    for index,visible in [(0,False),(1,True),(2,False)]:
+     cell=nodes[f'{mode}-span-mixed-cell-0-{index}']['box']
+     x=int(cell['x']+cell['width']-4)
+     span=range(edge-2,edge+2)
+     background=browser(x,edge+3)
+     # Check integrated coverage across the one-pixel rule even at fractional coordinates.
+     expected=sum(abs(browser(x,y)[0]-background[0]) for y in span)
+     actual=sum(abs(native(x,y)[0]-background[0]) for y in span)
+     assert (expected>2)==visible,(style,mode,index,expected)
+     assert abs(actual-expected)<=2,(style,mode,index,actual,expected)
+     samples+=1
+   continue
   native=pixels(folder/f'native-tables-{style}.png');browser=pixels(folder/f'browser-tables-{style}.png')
   for mode in ['light','dark']:
    for name in ['row-0','row-1','footer-row']:
@@ -52,4 +73,4 @@ if args.paint:
   left,right=native(x,y),browser(x,y)
   assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,'hover',left,right)
   samples+=1
- print(f'Table: {samples} actual palette/selected/footer/hover paint samples matched (2 levels/channel tolerance)')
+ print(f'Table: {samples} actual paint samples matched (2 levels/channel tolerance)')
