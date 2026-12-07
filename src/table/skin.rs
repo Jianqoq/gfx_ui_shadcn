@@ -16,7 +16,7 @@ use gfx_ui::{
     layout::StyleExt,
     lib::taffy::{self, Display, Position},
     prelude::*,
-    semantics::SemanticRole,
+    semantics::{SemanticRole, SemanticTableSource},
     text::{TextAlign, TextStyle, TextWeight},
     var::StateCell,
 };
@@ -58,6 +58,19 @@ pub(super) fn install(
     let kind = part.kind();
     let b = &part.bindings;
     let f = part.facts();
+    let table_element = match kind {
+        Kind::Table => Some(&mut *content),
+        Kind::Row | Kind::Head | Kind::Cell => Some(&mut *root),
+        _ => None,
+    };
+    if let Some(element) = table_element {
+        let facts = f.clone();
+        element
+            .semantics_handle()
+            .set_table_part(SemanticTableSource::computed(move || {
+                facts.get_val().table_part
+            }));
+    }
     let declared_direction = presentation.direction.map(LayoutDirectionReading::source);
     let content_wrapping = kind.cell().then(|| {
         let scope = presentation.scope.clone();

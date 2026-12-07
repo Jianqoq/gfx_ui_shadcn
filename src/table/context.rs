@@ -7,7 +7,12 @@ use crate::{
     layout_direction::LayoutDirection,
     part_index::{Entries, Family as IndexFamily},
 };
-use gfx_ui::{Color, build::BuildContext, ids::ElementId};
+use gfx_ui::{
+    Color,
+    build::BuildContext,
+    ids::ElementId,
+    semantics::{SemanticTablePart, TableCellPosition},
+};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
 #[doc(hidden)]
@@ -80,6 +85,7 @@ pub(super) struct Facts {
     pub absolute_cells: bool,
     pub order: i32,
     pub direction: LayoutDirection,
+    pub table_part: Option<SemanticTablePart>,
 }
 
 struct Placement {
@@ -360,6 +366,12 @@ impl IndexFamily for Family {
             let row_edges = heights.as_ref().map(|layout| edges(&layout.rows));
             for cell in cells {
                 let f = facts.get_mut(&cell.id).unwrap();
+                f.table_part = Some(SemanticTablePart::Cell(TableCellPosition {
+                    row: cell.rows.start,
+                    column: cell.columns.start,
+                    row_span: cell.rows.len(),
+                    column_span: cell.columns.len(),
+                }));
                 let start = column_edges[cell.columns.start];
                 let end = column_edges[cell.columns.end];
                 f.width = Some(end - start);
@@ -385,6 +397,7 @@ impl IndexFamily for Family {
             }
             for (i, &row) in rows.iter().enumerate() {
                 let f = facts.get_mut(&row).unwrap();
+                f.table_part = Some(SemanticTablePart::Row(i));
                 f.bottom = borders[i + 1];
                 f.direction = scope.direction;
                 f.absolute_cells = managed_rows[i];
@@ -423,6 +436,10 @@ impl IndexFamily for Family {
                 .and_then(|layout| layout.grid)
                 .map(|height| height + caption_space);
             f.rows = rows.len();
+            f.table_part = Some(SemanticTablePart::Table {
+                rows: f.rows,
+                columns: count,
+            });
             f.top = borders[0] * 0.5;
             f.bottom = if captioned { 0.0 } else { bottom };
             f.captioned = captioned;

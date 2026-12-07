@@ -182,6 +182,24 @@ headers and values. Run `tools/capture_table_uia_names.ps1 -Executable <release 
 with `-Style nova` and `-Style vega` to validate the native Name, AriaRole and ControlType.
 The two real Windows windows matched 108 exposed nodes and omitted all four hidden cells.
 
+Table publishes logical row and column coordinates from the same placements that size and draw
+its cells. The semantic snapshot reports dimensions, zero-based anchors, spans and header
+identities. A spanning cell retains its identity in every occupied slot. Section order and live
+visibility follow the committed grid, while RTL changes where slots are drawn. Hiding a row
+shortens spans that ended in that row and updates the following section's indexes.
+`cargo test --release --test table_structure` covers these updates and an empty table.
+The updated native RTL scenes match the browser on 296 boxes, 44 paint samples and 20
+text alignment samples. The Windows UI Automation bridge continues to expose all 108 expected
+names and roles across Nova and Vega, with the four hidden nodes absent.
+An independent Cargo package installed `table` with `cargo gfx-ui-shadcn add table` and
+compiled its copied source in Release mode with warnings denied. The copied component
+published the same empty-table dimensions.
+
+In Chromium's Windows UI Automation tree for the RTL span fixture, `GetItem(2, 1)` and
+`GetItem(2, 2)` both resolve to the same two-column cell. Its separate `GridItem.Column`
+reports 0. The native snapshot consistently uses column 1, the first occupied slot, for the
+cell's anchor and header lookup.
+
 Hover binds one retained color transition to the actual row. Shared-column inputs, child handles
 and text content are not replaced by hover/selection. Reconfiguration retires the prior selected
 source and timeline. Validation rejects foreign/retired windows before retiring working bindings.
@@ -339,7 +357,10 @@ prove the tested paths; they do not prove every Table contract or complete the 6
 
 The Windows relationship check found Grid and Table patterns on Chromium's table and GridItem and
 TableItem on its data cell. The cell returned Asset as its row header and Balance as its column
-header. The native bridge still needs those patterns and their coordinate and association data.
+header. The native renderer now publishes the underlying coordinates and associated header
+identities in its semantic snapshot. The Windows adapter still needs to expose those UI Automation
+patterns to external clients.
+[AccessKit platform adapter issue](https://github.com/AccessKit/accesskit/issues/871)
 [Windows TableItem provider contract](https://learn.microsoft.com/en-us/windows/win32/api/uiautomationcore/nn-uiautomationcore-itableitemprovider)
 
 The original Table release passed 403 checks across 42 suites, formatting, and strict all-target
