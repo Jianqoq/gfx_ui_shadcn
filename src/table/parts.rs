@@ -92,7 +92,9 @@ pub struct TablePart<R: Recipe> {
     inline_sizing: Option<Bindings>,
     block_sizing: Option<Bindings>,
     content_wrapping: Option<Bindings>,
-    tracks_intrinsics: bool,
+    tracks_inline_intrinsics: bool,
+    tracks_block_intrinsic: bool,
+    indefinite_child_block_basis: bool,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     content_flow: Option<LayoutDirectionReading>,
@@ -178,7 +180,9 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         inline_sizing,
         block_sizing,
         content_wrapping: None,
-        tracks_intrinsics: false,
+        tracks_inline_intrinsics: false,
+        tracks_block_intrinsic: false,
+        indefinite_child_block_basis: false,
         hover,
         table_flow,
         content_flow,
@@ -202,10 +206,24 @@ fn before<R: Recipe>(
     if let Some(selectors) = &v.selectors {
         selectors.prepare(ctx)?;
     }
-    let track = R::KIND.cell() && visible && v.scope.get_val().content_wrapping;
-    if track != v.tracks_intrinsics {
-        ctx.track_intrinsic_inline_sizes(v.inner.content(), track)?;
-        v.tracks_intrinsics = track;
+    if R::KIND.cell() {
+        let facts = v.part.facts().get_val();
+        let scope = v.scope.get_val();
+        let block = visible && facts.resolve_content_block_percentages;
+        let inline = visible && (block || scope.content_wrapping);
+        let indefinite = visible && facts.in_table && scope.percentage_block_children && !block;
+        if indefinite != v.indefinite_child_block_basis {
+            ctx.set_indefinite_child_block_basis(v.inner.content(), indefinite)?;
+            v.indefinite_child_block_basis = indefinite;
+        }
+        if inline != v.tracks_inline_intrinsics {
+            ctx.track_intrinsic_inline_sizes(v.inner.content(), inline)?;
+            v.tracks_inline_intrinsics = inline;
+        }
+        if block != v.tracks_block_intrinsic {
+            ctx.track_intrinsic_block_size(v.inner.content(), block)?;
+            v.tracks_block_intrinsic = block;
+        }
     }
     v.inner.before_compute_layout(ctx, visible)
 }
@@ -245,10 +263,27 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         scope.inline_insets =
             cell.padding.left + cell.padding.right + cell.border.left + cell.border.right;
         let intrinsic = content.intrinsic_inline_sizes();
-        scope.min_content = intrinsic.map(|sizes| sizes.min_content + scope.inline_insets);
+        scope.min_content = intrinsic
+            .filter(|_| scope.content_wrapping)
+            .map(|sizes| sizes.min_content + scope.inline_insets);
         scope.width =
             intrinsic.map_or(natural.size.width, |sizes| sizes.max_content) + scope.inline_insets;
-        scope.height = natural.size.height + cell.padding.top + cell.padding.bottom;
+        scope.height = content
+            .intrinsic_block_size()
+            .unwrap_or(natural.size.height)
+            + cell.padding.top
+            + cell.padding.bottom;
+        scope.percentage_block_children = false;
+        for id in content.child_ids() {
+            let child = ctx.tree.node(id)?;
+            if child.is_visible()
+                && !child.style().position.is_out_of_flow()
+                && child.has_block_size_percentage()
+            {
+                scope.percentage_block_children = true;
+                break;
+            }
+        }
     }
     if R::KIND == Kind::Caption {
         scope.height = ctx.tree.layout(v.inner.content().id())?.size.height;

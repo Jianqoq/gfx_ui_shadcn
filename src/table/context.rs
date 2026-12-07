@@ -49,6 +49,7 @@ pub(super) struct Scope {
     pub inline_insets: f32,
     pub block_sizing: TableBlockSizing,
     pub block_basis: Option<f32>,
+    pub percentage_block_children: bool,
     pub content_wrapping: bool,
 }
 impl Default for Scope {
@@ -66,6 +67,7 @@ impl Default for Scope {
             inline_insets: 0.0,
             block_sizing: TableBlockSizing::default(),
             block_basis: None,
+            percentage_block_children: false,
             content_wrapping: false,
         }
     }
@@ -83,6 +85,7 @@ pub(super) struct Facts {
     pub footer: bool,
     pub in_table: bool,
     pub absolute_cells: bool,
+    pub resolve_content_block_percentages: bool,
     pub order: i32,
     pub direction: LayoutDirection,
     pub table_part: Option<SemanticTablePart>,
@@ -206,6 +209,10 @@ impl IndexFamily for Family {
                 &mut captions,
             )?;
             let captioned = !captions.is_empty();
+            let table_allows_content_percentages = !matches!(
+                BlockLength::from(scope.block_sizing.height),
+                BlockLength::Auto
+            );
             let mut explicit_block = scope.block_sizing != TableBlockSizing::default();
             let groups = row_groups(ctx, live, table.id)?;
             let rows: Vec<_> = groups
@@ -277,8 +284,21 @@ impl IndexFamily for Family {
                     collect_parts(ctx, live, row, Kind::cell, &mut row_cells)?;
                     let mut column = 0;
                     for cell in row_cells {
-                        let scope = live[&cell].scope.get().unwrap_or_default();
+                        let entry = &live[&cell];
+                        let scope = entry.scope.get().unwrap_or_default();
+                        let cell_height = scope.block_sizing.height;
+                        let cell_allows_content_percentages =
+                            matches!(BlockLength::from(cell_height), BlockLength::Pixels(_))
+                                || (entry.kind == Kind::Head && cell_height.is_none());
+                        let resolve_content_block_percentages = scope.percentage_block_children
+                            && (table_allows_content_percentages
+                                || cell_allows_content_percentages);
+                        facts
+                            .get_mut(&cell)
+                            .unwrap()
+                            .resolve_content_block_percentages = resolve_content_block_percentages;
                         explicit_block |= scope.block_sizing.height.is_some();
+                        explicit_block |= resolve_content_block_percentages;
                         let span = scope.span.clamp(1, 1000);
                         while occupied_until.get(column).is_some_and(|&end| end > i) {
                             column += 1;

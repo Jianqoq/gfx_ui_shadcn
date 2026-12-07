@@ -289,6 +289,22 @@ pub(super) fn install(
                 }
             }));
             let a = f.clone();
+            content.height(&b.cell([a.dependency()], move || {
+                if a.get_val().resolve_content_block_percentages {
+                    taffy::Dimension::percent(1.0)
+                } else {
+                    taffy::Dimension::auto()
+                }
+            }));
+            let a = f.clone();
+            content.align_items(&b.cell([a.dependency()], move || {
+                if a.get_val().resolve_content_block_percentages {
+                    taffy::AlignItems::SAFE_CENTER
+                } else {
+                    taffy::AlignItems::STRETCH
+                }
+            }));
+            let a = f.clone();
             root.width(&b.cell([a.dependency()], move || {
                 a.get_val()
                     .width

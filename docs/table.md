@@ -144,6 +144,26 @@ row and cell identity.
 [CSS Tables height distribution](https://www.w3.org/TR/css-tables-3/#available-height-distribution)
 [Chromium table block-size distribution](https://chromium.googlesource.com/chromium/src/+/8666e8454af6fedd422d24e6f94a48d1474d7b12/third_party/blink/renderer/core/layout/table/table_layout_utils.cc)
 
+### Percentage heights inside cells
+
+An authored grid height or a pixel height on the cell lets its direct in-flow content use the
+final cell content box as the percentage basis. The rule includes the source's default 40px head
+height and a declared grid percentage in an auto-height viewport. A tall sibling, an explicit
+row height, and a grid minimum can increase the used row height while the content basis remains
+indefinite. The renderer preserves those children's authored percentages for later changes.
+
+Previously the content wrapper's auto height served as a percentage basis in native flex layout.
+This could shrink the child even in an auto-height table. The table now communicates when the
+basis is indefinite. For a definite cell, the layout allocator measures the subtree with an
+indefinite block constraint before applying the final height, so even a 150% child can overflow
+without growing the row. Content that fits stays vertically centered. Overflow starts at the
+cell's content edge.
+
+The installed Nova and Vega examples give the same heights and offsets for nine combinations of
+row, cell and grid declarations. `cargo test --release --test table_block_descendants` exercises
+those transitions against the native tree and checks retained identities.
+[CSS Tables cell content layout](https://www.w3.org/TR/css-tables-3/#table-cell-content-layout-second-pass)
+
 ## Semantics, state and input
 
 The inner table exposes a static Table role and its real row count. Groups publish RowGroup,
@@ -346,9 +366,9 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Percentage-sized descendants in intrinsic cell measurement and separately declared columns,
-mixed wrapped and overflowing lines in one caption, percentage heights through implicit stretch
-and on nested cell descendants,
+Percentage-sized descendants in intrinsic inline measurement and separately declared columns,
+mixed wrapped and overflowing lines in one caption, broader percentage descendant sizing with
+out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 platform table relationships, broader nested direction and bidirectional text,
