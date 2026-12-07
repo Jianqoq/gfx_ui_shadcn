@@ -8,6 +8,7 @@ import sectionCases from "../tests/fixtures/table-section-cases.json";
 import controlCases from "../tests/fixtures/table-control-cases.json";
 import rtlCases from "../tests/fixtures/table-rtl-cases.json";
 import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
+import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
@@ -15,19 +16,30 @@ function CellContent({cell,id}) {
  if(cell.width && cell.height) return <span data-testid={id+"-content"} style={{display:"inline-block",verticalAlign:"top",width:cell.width,height:cell.height,background:"var(--muted-foreground)"}}/>;
  return cell.height ? <div style={{width:20,height:cell.height}}/> : cell.text??cell;
 }
-function TableRows({rows,selected,id,name="body",prefix="",kind="body"}) {
+function TableRows({rows,selected,id,name="body",prefix="",kind="body",blockSizing}) {
  const Group = {header:TableHeader,body:TableBody,footer:TableFooter}[kind];
  const Cell = kind==="header" ? TableHead : TableCell;
- return <Group data-testid={id(name)}>{rows.map((row,index)=><TableRow key={index} data-testid={id(prefix+"row-"+index)} data-state={selected===index?"selected":undefined}>{row.map((cell,column)=>{
-  const name=id(prefix+"cell-"+index+"-"+column);
-  return <Cell key={column} colSpan={cell.span||1} rowSpan={cell.rowSpan} data-testid={name} style={{...cell.inlineSizing,textAlign:cell.align}}><CellContent cell={cell} id={name}/></Cell>;
- })}</TableRow>)}</Group>;
+ return <Group data-testid={id(name)} style={blockSizing}>
+  {rows.map((row,index)=>{
+   const cells=Array.isArray(row)?row:row.cells;
+   return <TableRow key={index} data-testid={id(prefix+"row-"+index)}
+    data-state={selected===index?"selected":undefined} style={row.blockSizing}>
+    {cells.map((cell,column)=>{
+     const name=id(prefix+"cell-"+index+"-"+column);
+     return <Cell key={column} colSpan={cell.span||1} rowSpan={cell.rowSpan}
+      data-testid={name} style={{...cell.inlineSizing,...cell.blockSizing,textAlign:cell.align}}>
+      <CellContent cell={cell} id={name}/>
+     </Cell>;
+    })}
+   </TableRow>;
+  })}
+ </Group>;
 }
 function InvoiceTable({node,mode}) {
  const id=(part)=>`${mode}-${node.id}-${part}`;
- const table = <Table data-testid={id("table")} dir={node.gridDirection} style={node.inlineSizing}>
+ const table = <Table data-testid={id("table")} dir={node.gridDirection} style={{...node.inlineSizing,...node.blockSizing}}>
    {(node.captions||[node.caption].filter(Boolean)).map((caption,index)=><TableCaption key={index} data-testid={id(node.captions?`caption-${index}`:"caption")}>{caption}</TableCaption>)}
-   {node.sections ? node.sections.map(section=><TableRows key={section.id} rows={section.rows} name={section.id} prefix={section.id+"-"} kind={section.kind} id={id}/>) : <>
+   {node.sections ? node.sections.map(section=><TableRows key={section.id} rows={section.rows} name={section.id} prefix={section.id+"-"} kind={section.kind} id={id} blockSizing={section.blockSizing}/>) : <>
     <TableHeader data-testid={id("header")}><TableRow data-testid={id("head-row")}>{node.head.map((cell,index)=><TableHead key={index} data-testid={id(`head-${index}`)} style={{...cell.inlineSizing,textAlign:cell.align}}><CellContent cell={cell} id={id(`head-${index}`)}/></TableHead>)}</TableRow></TableHeader>
     <TableRows rows={node.rows} selected={node.selected} id={id}/>
     {node.secondRows&&<TableRows rows={node.secondRows} id={id} name="body-2" prefix="second-"/>}
@@ -35,10 +47,12 @@ function InvoiceTable({node,mode}) {
    </>}
   </Table>;
  return <section style={{width:node.width}}><h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500,marginBottom:8}}>{node.id}</h2>
-  {node.direction ? <div dir={node.direction}>{table}</div> : table}</section>;
+  {node.viewportHeight!=null ? <div dir={node.direction} style={{height:node.viewportHeight}} ref={element=>{
+    if(element?.firstElementChild instanceof HTMLElement) element.firstElementChild.style.height="100%";
+  }}>{table}</div> : node.direction ? <div dir={node.direction}>{table}</div> : table}</section>;
 }
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
- const selectedCases = params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><InvoiceTable key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

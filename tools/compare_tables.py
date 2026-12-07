@@ -9,8 +9,9 @@ cases.add_argument('--sections',action='store_true')
 cases.add_argument('--controls',action='store_true')
 cases.add_argument('--rtl',action='store_true')
 cases.add_argument('--inline-sizing',action='store_true')
+cases.add_argument('--block-sizing',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -74,6 +75,22 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.block_sizing:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   for mode in ['light','dark']:
+    for row in ['height-grid-head-row-0','height-grid-body-row-0','height-grid-body-row-1']:
+     box=nodes[f'{mode}-{row}']['box']
+     edge=round(box['y']+box['height'])
+     check_spanning_rule(native,browser,box,edge,True,(style,mode,row))
+     samples+=1
+    row=nodes[f'{mode}-height-span-body-row-0']['box']
+    edge=round(row['y']+row['height'])
+    for index,visible in [(0,False),(1,True)]:
+     cell=nodes[f'{mode}-height-span-body-cell-0-{index}']['box']
+     check_spanning_rule(native,browser,cell,edge,visible,(style,mode,index))
+     samples+=1
+   continue
   if args.inline_sizing:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

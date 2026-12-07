@@ -26,11 +26,24 @@ fn rect(host: &DynChildrenHandle, width: f32) -> gfx_ui_shadcn::gfx_ui::errors::
     Ok(())
 }
 fn row(host: &DynChildrenHandle, theme: &Theme, id: &str, widths: &[f32]) -> DynChildId {
+    sized_row(host, theme, id, widths, TableBlockSizing::default())
+}
+
+fn sized_row(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    id: &str,
+    widths: &[f32],
+    block: TableBlockSizing,
+) -> DynChildId {
     let theme = theme.clone();
     let id = id.to_owned();
     let widths = widths.to_vec();
     host.push_with::<TableRow, _>(move |row, ctx| {
         row.configure(ctx, &theme, &TableRowState::default())?;
+        if block != TableBlockSizing::default() {
+            row.set_block_sizing(ctx, block)?;
+        }
         row.automation_id(&id);
         for (i, width) in widths.iter().copied().enumerate() {
             let t = theme.clone();
@@ -47,6 +60,139 @@ fn row(host: &DynChildrenHandle, theme: &Theme, id: &str, widths: &[f32]) -> Dyn
     })
     .unwrap()
     .0
+}
+
+#[test]
+fn explicit_grid_height_distributes_into_body_rows_and_keeps_caption_and_cell_identity() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(440.0));
+        table.inner.content.automation_id("height-grid");
+
+        let height =
+            |height| TableBlockSizing::new(Some(px(height).into()), auto(), auto()).unwrap();
+        let source = StateCell::new(height(300.0));
+        table.set_block_sizing(ctx, &source).unwrap();
+        let t = theme.clone();
+        table
+            .handle()
+            .push_with::<TableHeader, _>(move |section, ctx| {
+                section.configure(ctx, &t)?;
+                sized_row(
+                    &section.handle(),
+                    &t,
+                    "height-header",
+                    &[50.0],
+                    height(40.0),
+                );
+                Ok(())
+            })
+            .unwrap();
+        let t = theme.clone();
+        table
+            .handle()
+            .push_with::<TableBody, _>(move |section, ctx| {
+                section.configure(ctx, &t)?;
+                let from_percent = TableBlockSizing::new(Some(pct(50.0).into()), auto(), auto())?;
+                sized_row(
+                    &section.handle(),
+                    &t,
+                    "height-percent",
+                    &[50.0],
+                    from_percent,
+                );
+                row(&section.handle(), &t, "height-auto-1", &[50.0]);
+                row(&section.handle(), &t, "height-auto-2", &[50.0]);
+                Ok(())
+            })
+            .unwrap();
+        let t = theme.clone();
+        table
+            .handle()
+            .push_with::<TableFooter, _>(move |section, ctx| {
+                section.configure(ctx, &t)?;
+                row(&section.handle(), &t, "height-footer", &[50.0]);
+                Ok(())
+            })
+            .unwrap();
+        table
+            .handle()
+            .push_with::<TableCaption, _>(move |caption, ctx| {
+                caption.configure(ctx, &theme)?;
+                caption.automation_id("height-caption");
+                rect(&caption.handle(), 50.0)
+            })
+            .unwrap();
+
+        let mut identity = None;
+        for (value, expected) in [
+            (300.0, [40.0, 111.75, 55.875, 55.875, 36.5]),
+            (400.0, [40.0, 161.75, 80.875, 80.875, 36.5]),
+        ] {
+            source.set_if_changed(height(value));
+            let frame = frames::idle(table.as_mut(), ctx, (440.0, 520.0)).unwrap();
+            for (name, expected) in [
+                "height-header",
+                "height-percent",
+                "height-auto-1",
+                "height-auto-2",
+                "height-footer",
+            ]
+            .into_iter()
+            .zip(expected)
+            {
+                assert_eq!(
+                    frame
+                        .unique_node_by_automation_id(name)
+                        .unwrap()
+                        .bounds
+                        .height,
+                    expected,
+                    "{name}"
+                );
+                let cell = format!("{name}-cell-0");
+                assert_eq!(
+                    frame
+                        .unique_node_by_automation_id(&cell)
+                        .unwrap()
+                        .bounds
+                        .height,
+                    expected,
+                    "{cell}"
+                );
+            }
+            let percent = frame
+                .unique_node_by_automation_id("height-percent-cell-0")
+                .unwrap();
+            assert_eq!(*identity.get_or_insert(percent.id), percent.id);
+            let grid = frame.unique_node_by_automation_id("height-grid").unwrap();
+            let caption = frame
+                .unique_node_by_automation_id("height-caption")
+                .unwrap();
+            assert_eq!(grid.bounds.height, value + 36.0);
+            assert_eq!(caption.bounds.y - grid.bounds.y, value + 16.0);
+        }
+        table
+            .set_block_sizing(ctx, TableBlockSizing::default())
+            .unwrap();
+        source.set(height(600.0));
+        let frame = frames::idle(table.as_mut(), ctx, (440.0, 520.0)).unwrap();
+        assert_eq!(
+            frame
+                .unique_node_by_automation_id("height-grid")
+                .unwrap()
+                .bounds
+                .height,
+            223.5
+        );
+        let percent = frame
+            .unique_node_by_automation_id("height-percent-cell-0")
+            .unwrap();
+        assert_eq!(percent.id, identity.unwrap());
+        assert_eq!(percent.bounds.height, 37.0);
+    });
 }
 #[test]
 fn an_empty_table_has_native_document_semantics_without_invented_rows_or_grid_actions() {

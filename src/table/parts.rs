@@ -1,5 +1,5 @@
 use super::{
-    CellAlign, TableCellProps, TableInlineSizing, TableRowState, borders,
+    CellAlign, TableBlockSizing, TableCellProps, TableInlineSizing, TableRowState, borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
@@ -13,6 +13,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{CanvasView, DynChildren, DynChildrenHandle},
+    lib::taffy::ExpandedDimension,
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
     var::{StateCell, VarCellArg},
@@ -78,7 +79,8 @@ pub struct TablePart<R: Recipe> {
     part: Part,
     selectors: Option<selectors::Part>,
     scope: StateCell<Scope>,
-    sizing: Option<Bindings>,
+    inline_sizing: Option<Bindings>,
+    block_sizing: Option<Bindings>,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     cell_flow: Option<LayoutDirectionReading>,
@@ -127,7 +129,14 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         None
     };
     let borders = inner.rules_mut().map(borders::Layer::install);
-    let sizing = if R::KIND == Kind::Table || R::KIND.cell() {
+    let inline_sizing = if R::KIND == Kind::Table || R::KIND.cell() {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        Some(bindings)
+    } else {
+        None
+    };
+    let block_sizing = if R::KIND != Kind::Caption {
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Some(bindings)
@@ -139,7 +148,8 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         part,
         selectors,
         scope: StateCell::new(Scope::default()),
-        sizing,
+        inline_sizing,
+        block_sizing,
         hover,
         table_flow,
         cell_flow,
@@ -168,7 +178,24 @@ fn before<R: Recipe>(
 fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
     let mut scope = v.scope.get_val();
     if R::KIND == Kind::Table {
-        scope.width = ctx.tree.layout(v.id())?.size.width;
+        let node = ctx.tree.node(v.id())?;
+        let viewport = ctx.tree.layout(v.id())?;
+        scope.width = viewport.size.width;
+        // Only a definite viewport can resolve percentages on the grid. An
+        // auto-sized viewport gets its height from the grid, not the reverse.
+        let definite = node
+            .ancestors()
+            .map(|node| node.style().size.height.expand())
+            .find(|size| !matches!(size, ExpandedDimension::Percent(_)))
+            .is_some_and(|size| matches!(size, ExpandedDimension::Length(_)));
+        scope.block_basis = definite.then(|| {
+            (viewport.size.height
+                - viewport.border.top
+                - viewport.border.bottom
+                - viewport.padding.top
+                - viewport.padding.bottom)
+                .max(0.0)
+        });
         scope.direction = ctx.tree.node(v.inner.content().id())?.style().direction;
     }
     if R::KIND.cell() {
@@ -210,13 +237,29 @@ impl<R: Recipe> TablePart<R> {
         ctx: &BuildContext,
         sizing: VarCellArg<'_, TableInlineSizing>,
     ) -> gfx_ui::errors::Result<()> {
+        self.bind_size(
+            ctx,
+            self.inline_sizing.as_ref().unwrap(),
+            sizing,
+            |scope, value| {
+                scope.inline_sizing = value;
+            },
+        )
+    }
+
+    fn bind_size<T: Copy + 'static>(
+        &self,
+        ctx: &BuildContext,
+        bindings: &Bindings,
+        sizing: VarCellArg<'_, T>,
+        update: impl Fn(&mut Scope, T) + 'static,
+    ) -> gfx_ui::errors::Result<()> {
         self.part.validate(ctx)?;
-        let bindings = self.sizing.as_ref().unwrap();
         bindings.clear();
         let scope = self.scope.clone();
         let apply = move |value| {
             let mut current = scope.get_val();
-            current.inline_sizing = value;
+            update(&mut current, value);
             scope.set_if_changed(current);
         };
         match sizing {
@@ -307,6 +350,31 @@ impl TablePart<RootRecipe> {
 part!(TableRow, RowRecipe, Row);
 part!(TableHead, HeadRecipe, Head);
 part!(TableCell, CellRecipe, Cell);
+macro_rules! block_sizing {
+    ($($recipe:ident),*) => {$(
+        impl TablePart<$recipe> {
+            /// Set a fixed or live height declaration for the shared table layout.
+            pub fn set_block_sizing<'a>(
+                &self,
+                ctx: &BuildContext,
+                sizing: impl Into<VarCellArg<'a, TableBlockSizing>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.bind_size(ctx, self.block_sizing.as_ref().unwrap(), sizing.into(), |scope, value| {
+                    scope.block_sizing = value;
+                })
+            }
+        }
+    )*};
+}
+block_sizing!(
+    RootRecipe,
+    HeaderRecipe,
+    BodyRecipe,
+    FooterRecipe,
+    RowRecipe,
+    HeadRecipe,
+    CellRecipe
+);
 macro_rules! plain {($($recipe:ident),*)=>{$(impl TablePart<$recipe> {pub fn configure(&mut self,ctx:&mut BuildContext,theme:&Theme)->gfx_ui::errors::Result<()> {self.install(ctx,theme,CellAlign::Left,None)}})*};}
 plain!(
     RootRecipe,

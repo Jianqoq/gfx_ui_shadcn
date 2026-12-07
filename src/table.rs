@@ -12,7 +12,7 @@ use gfx_ui::var::StateCell;
 pub use parts::{
     Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
 };
-pub use sizing::TableInlineSizing;
+pub use sizing::{TableBlockSizing, TableInlineSizing};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CellAlign {
     /// Use the native recipe's default for this part. Headers are left aligned and cells start aligned.

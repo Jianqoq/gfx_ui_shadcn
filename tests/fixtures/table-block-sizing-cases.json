@@ -1,0 +1,61 @@
+[
+  {
+    "id": "height-grid",
+    "width": 340,
+    "blockSizing": {"height": 168},
+    "caption": "Caption height is outside the grid.",
+    "sections": [
+      {"id": "head", "kind": "header", "rows": [["Order", "Account"]]},
+      {"id": "body", "kind": "body", "rows": [
+        {"blockSizing": {"height": "50%"}, "cells": ["Open", "Cash"]},
+        ["Closed", "Margin"]
+      ]},
+      {"id": "foot", "kind": "footer", "rows": [["Total", "2"]]}
+    ]
+  },
+  {
+    "id": "height-section",
+    "width": 340,
+    "sections": [
+      {"id": "fixed-body", "kind": "body", "blockSizing": {"height": 90}, "rows": [
+        ["Report", {"text": "50%", "blockSizing": {"height": "50%"}}],
+        ["Balance", "$450"]
+      ]},
+      {"id": "auto-body", "kind": "body", "rows": [["Plain", "Normal"]]}
+    ]
+  },
+  {
+    "id": "height-minmax",
+    "width": 340,
+    "blockSizing": {"height": 175, "minHeight": 125, "maxHeight": 134},
+    "sections": [
+      {"id": "body", "kind": "body", "rows": [
+        {"blockSizing": {"height": 62}, "cells": ["Row height", "Draft"]},
+        ["Cell height", {"text": "52px", "blockSizing": {"height": 52, "minHeight": 80, "maxHeight": 40}}]
+      ]}
+    ]
+  },
+  {
+    "id": "height-viewport",
+    "width": 340,
+    "viewportHeight": 200,
+    "blockSizing": {"height": "65%"},
+    "sections": [
+      {"id": "body", "kind": "body", "rows": [
+        {"blockSizing": {"height": "70%"}, "cells": ["First share", "A"]},
+        {"blockSizing": {"height": "70%"}, "cells": ["Second share", "B"]}
+      ]}
+    ]
+  },
+  {
+    "id": "height-span",
+    "width": 340,
+    "gridDirection": "rtl",
+    "sections": [
+      {"id": "body", "kind": "body", "rows": [
+        [{"text": "Spanning box", "rowSpan": 2, "blockSizing": {"height": 90}}, "First row"],
+        ["Second row"]
+      ]}
+    ]
+  }
+]

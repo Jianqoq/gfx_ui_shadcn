@@ -87,6 +87,30 @@ preference. Surplus goes to automatic columns first, weighted by their preferred
 spanning declaration contributes to its full logical column range, including in RTL.
 [CSS table width distribution](https://www.w3.org/TR/css-tables-3/#width-distribution-algorithm)
 
+## Block size declarations
+
+`Table::height` sizes the viewport. `Table::set_block_sizing` applies border-box height, minimum
+and maximum to the document grid. TableHeader, TableBody, TableFooter, TableRow, TableHead and
+TableCell use the same setter for a height contribution. The source's automatic formatting uses
+the height declaration on these parts and applies the minimum and maximum on the grid.
+Omitting the head cell height preserves the source's 40px default. Each setter takes a fixed
+declaration or a live `StateCell<TableBlockSizing>`.
+
+Previously the formatter could reserve space for row spans but had no shared allocation for
+authored heights. It now collects intrinsic and authored row floors, determines the grid's used
+height, and allocates extra height to the groups before distributing it to their rows. Natural
+height, including the outside collapsed border halves, sets a floor on the grid. A body group
+receives surplus before the specialized header and footer. A spanning cell contributes its
+measured height or authored pixel height across the covered rows.
+
+A grid percentage uses the content height of a definite viewport. An auto-sized viewport still
+gets its height from the content. Within a section, row and cell percentages use the shared
+section height, with competing percentages bounded in row order. Captions reserve their measured
+space outside this allocation. Changes use the retained measurement pass and preserve native
+row and cell identity.
+[CSS Tables height distribution](https://www.w3.org/TR/css-tables-3/#available-height-distribution)
+[Chromium table block-size distribution](https://chromium.googlesource.com/chromium/src/+/8666e8454af6fedd422d24e6f94a48d1474d7b12/third_party/blink/renderer/core/layout/table/table_layout_utils.cc)
+
 ## Semantics, state and input
 
 The inner table exposes a static Table role and its real row count. Groups publish RowGroup,
@@ -186,6 +210,16 @@ and boundary paint samples within two RGB levels.
 [Nova DX12 sizing](screenshots/native-table-sizing-nova.png) and
 [Nova browser sizing](screenshots/browser-table-sizing-nova.png) show the same six cases.
 
+For block sizing, set `SHADCN_TEST_TABLE_BLOCK_SIZING=1` for both captures and run
+`python tools/compare_tables.py --block-sizing --paint`. The five cases cover extra grid height,
+a fixed section, grid height limits, competing row percentages in a fixed viewport and an
+authored height on an RTL row span. Nova and Vega in both palettes match 208 geometry measurements
+within 0.025909 logical pixels and 20 collapsed-rule coverage samples within two levels.
+The live native regression changes the grid height from 300px to 400px, verifies retained cell
+identity, then clears the declaration and confirms that the old source can no longer resize it.
+[Nova DX12 heights](screenshots/native-table-block-sizing-nova.png) and
+[Nova browser heights](screenshots/browser-table-block-sizing-nova.png) show all five cases.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -209,9 +243,9 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Explicit block-axis heights, wrapped intrinsic measures, caption minimum widths, additional
-inline sizing rules for separately declared columns, and empty or misparented HTML table repair
-remain required. Broader nested
+Wrapped intrinsic measures, caption minimum widths, additional inline sizing rules for separately
+declared columns, percentage heights through implicit stretch and on nested cell descendants,
+and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 table header/cell accessibility relationships, broader nested direction and bidirectional text,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements

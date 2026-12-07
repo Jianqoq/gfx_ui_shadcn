@@ -85,6 +85,12 @@ pub(super) fn install(
                 taffy::Dimension::length(a.get_val().width.unwrap_or(0.0))
             }));
             let a = f.clone();
+            content.height(&b.cell([a.dependency()], move || {
+                a.get_val()
+                    .height
+                    .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
+            }));
+            let a = f.clone();
             content.pad_top(&b.cell([a.dependency()], move || {
                 taffy::LengthPercentage::length(a.get_val().top)
             }));
@@ -96,6 +102,12 @@ pub(super) fn install(
         }
         Kind::Header | Kind::Body | Kind::Footer => {
             root.semantic_role(SemanticRole::RowGroup);
+            let a = f.clone();
+            root.height(&b.cell([a.dependency()], move || {
+                a.get_val()
+                    .height
+                    .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
+            }));
         }
         Kind::Row => {
             root.semantic_role(SemanticRole::Row);

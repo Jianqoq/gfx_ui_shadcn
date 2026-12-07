@@ -1,6 +1,8 @@
 //! Table membership and formatting facts follow committed native ancestry, cached by source changes.
-use super::TableInlineSizing;
-use super::layout::{CellHeight, CellWidth, columns, rows as row_heights};
+use super::layout::{
+    BlockLength, CellHeight, CellWidth, GridHeight, SectionHeight, block_layout, columns,
+};
+use super::{TableBlockSizing, TableInlineSizing};
 use crate::{
     layout_direction::LayoutDirection,
     part_index::{Entries, Family as IndexFamily},
@@ -38,6 +40,8 @@ pub(super) struct Scope {
     pub direction: LayoutDirection,
     pub inline_sizing: TableInlineSizing,
     pub inline_insets: f32,
+    pub block_sizing: TableBlockSizing,
+    pub block_basis: Option<f32>,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -50,6 +54,8 @@ impl Default for Scope {
             direction: LayoutDirection::Ltr,
             inline_sizing: TableInlineSizing::default(),
             inline_insets: 0.0,
+            block_sizing: TableBlockSizing::default(),
+            block_basis: None,
         }
     }
 }
@@ -66,6 +72,7 @@ pub(super) struct Facts {
     pub rows: usize,
     pub footer: bool,
     pub in_table: bool,
+    pub absolute_cells: bool,
     pub order: i32,
     pub direction: LayoutDirection,
 }
@@ -177,6 +184,8 @@ impl IndexFamily for Family {
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Facts::default())).collect();
         for table in live.values().filter(|e| e.kind == Kind::Table) {
+            let scope = table.scope.get().unwrap_or_default();
+            let mut explicit_block = scope.block_sizing != TableBlockSizing::default();
             let groups = row_groups(ctx, live, table.id)?;
             let rows: Vec<_> = groups
                 .iter()
@@ -188,12 +197,22 @@ impl IndexFamily for Family {
             let mut borders = vec![0.0_f32; rows.len() + 1];
             let mut occupied_until = Vec::<usize>::new();
             let mut managed_rows = vec![false; rows.len()];
+            let mut row_requests = Vec::with_capacity(rows.len());
+            let mut section_ids = Vec::with_capacity(groups.len());
+            let mut section_requests = Vec::with_capacity(groups.len());
             let mut group_start = 0;
             for group in groups {
                 let kind = group.section.map(|id| live[&id].kind);
                 let footer = kind == Some(Kind::Footer);
                 let group_end = group_start + group.rows.len();
+                let mut section_height = None;
                 if let Some(id) = group.section {
+                    section_height = live[&id]
+                        .scope
+                        .get()
+                        .unwrap_or_default()
+                        .block_sizing
+                        .height;
                     let f = facts.get_mut(&id).unwrap();
                     f.order = group.order;
                     f.in_table = true;
@@ -206,7 +225,22 @@ impl IndexFamily for Family {
                         }
                     }
                 }
+                explicit_block |= section_height.is_some();
+                section_ids.push(group.section);
+                section_requests.push(SectionHeight {
+                    rows: group_start..group_end,
+                    requested: section_height.into(),
+                    body: group.order == 0,
+                });
                 for (index, row) in group.rows.into_iter().enumerate() {
+                    let height = live[&row]
+                        .scope
+                        .get()
+                        .unwrap_or_default()
+                        .block_sizing
+                        .height;
+                    explicit_block |= height.is_some();
+                    row_requests.push(height.into());
                     let i = group_start + index;
                     let last = i + 1 == group_end;
                     borders[i + 1] = if last && matches!(kind, Some(Kind::Body | Kind::Footer)) {
@@ -221,6 +255,7 @@ impl IndexFamily for Family {
                     let mut column = 0;
                     for cell in row_cells {
                         let scope = live[&cell].scope.get().unwrap_or_default();
+                        explicit_block |= scope.block_sizing.height.is_some();
                         let span = scope.span.clamp(1, 1000);
                         while occupied_until.get(column).is_some_and(|&end| end > i) {
                             column += 1;
@@ -261,32 +296,44 @@ impl IndexFamily for Family {
                 }
                 group_start = group_end;
             }
-            let scope = table.scope.get().unwrap_or_default();
             let layout = columns(count, &constraints, scope.width, scope.inline_sizing);
             let column_edges = edges(&layout.widths);
             let width = column_edges[count].max(layout.width);
-            let heights = managed_rows.iter().any(|&managed| managed).then(|| {
-                let constraints: Vec<_> = cells
-                    .iter()
-                    .filter(|cell| managed_rows[cell.rows.start])
-                    .map(|cell| {
-                        let entry = &live[&cell.id];
-                        let borders = (borders[cell.rows.start] + borders[cell.rows.end]) * 0.5;
-                        let intrinsic = entry.scope.get().unwrap_or_default().height + borders;
-                        CellHeight {
-                            row: cell.rows.start,
-                            span: cell.rows.len(),
-                            intrinsic: if entry.kind == Kind::Head {
-                                intrinsic.max(40.0)
+            let heights =
+                (explicit_block || managed_rows.iter().any(|&managed| managed)).then(|| {
+                    let constraints: Vec<_> = cells
+                        .iter()
+                        .filter(|cell| explicit_block || managed_rows[cell.rows.start])
+                        .map(|cell| {
+                            let entry = &live[&cell.id];
+                            let borders = (borders[cell.rows.start] + borders[cell.rows.end]) * 0.5;
+                            let cell_scope = entry.scope.get().unwrap_or_default();
+                            let height = cell_scope.block_sizing.height;
+                            let requested = if entry.kind == Kind::Head && height.is_none() {
+                                BlockLength::Pixels(40.0)
                             } else {
-                                intrinsic
-                            },
-                        }
-                    })
-                    .collect();
-                row_heights(rows.len(), &constraints)
-            });
-            let row_edges = heights.as_deref().map(edges);
+                                height.into()
+                            };
+                            CellHeight {
+                                row: cell.rows.start,
+                                span: cell.rows.len(),
+                                intrinsic: cell_scope.height + borders,
+                                requested,
+                            }
+                        })
+                        .collect();
+                    block_layout(
+                        &row_requests,
+                        &constraints,
+                        &section_requests,
+                        explicit_block.then_some(GridHeight {
+                            sizing: scope.block_sizing,
+                            viewport: scope.block_basis,
+                            outside_borders: (borders[0] + borders[rows.len()]) * 0.5,
+                        }),
+                    )
+                });
+            let row_edges = heights.as_ref().map(|layout| edges(&layout.rows));
             for cell in cells {
                 let f = facts.get_mut(&cell.id).unwrap();
                 let start = column_edges[cell.columns.start];
@@ -297,15 +344,18 @@ impl IndexFamily for Family {
                 f.bottom = borders[cell.rows.end] * 0.5;
                 f.footer = cell.footer;
                 f.in_table = true;
-                if managed_rows[cell.rows.start]
+                let spanning_group = managed_rows[cell.rows.start];
+                if (explicit_block || spanning_group)
                     && let Some(edges) = &row_edges
                 {
+                    f.height = Some(edges[cell.rows.end] - edges[cell.rows.start]);
+                }
+                if spanning_group {
                     // Span cells are absolute but address the same logical tracks as flow cells.
                     f.left = Some(match scope.direction {
                         LayoutDirection::Ltr => start,
                         LayoutDirection::Rtl => width - end,
                     });
-                    f.height = Some(edges[cell.rows.end] - edges[cell.rows.start]);
                     f.rule = borders[cell.rows.end];
                 }
             }
@@ -313,14 +363,23 @@ impl IndexFamily for Family {
                 let f = facts.get_mut(&row).unwrap();
                 f.bottom = borders[i + 1];
                 f.direction = scope.direction;
-                if managed_rows[i]
+                f.absolute_cells = managed_rows[i];
+                if (explicit_block || managed_rows[i])
                     && let Some(heights) = &heights
                 {
-                    f.height = Some(heights[i]);
-                } else {
+                    f.height = Some(heights.rows[i]);
+                }
+                if !managed_rows[i] {
                     f.rule = f.bottom;
                 }
                 f.in_table = true;
+            }
+            if let Some(heights) = &heights {
+                for (id, &height) in section_ids.into_iter().zip(&heights.sections) {
+                    if let Some(id) = id {
+                        facts.get_mut(&id).unwrap().height = Some(height);
+                    }
+                }
             }
             let mut captions = vec![];
             collect_parts(
@@ -345,6 +404,9 @@ impl IndexFamily for Family {
             }
             let f = facts.get_mut(&table.id).unwrap();
             f.width = Some(width);
+            f.height = heights
+                .and_then(|layout| layout.grid)
+                .map(|height| height + caption_space);
             f.rows = rows.len();
             f.top = borders[0] * 0.5;
             f.bottom = borders[rows.len()] * 0.5;

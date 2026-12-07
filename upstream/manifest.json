@@ -4793,6 +4793,11 @@
         "constrained_widths_on_spans_and_automatic_grid_percentages_stay_shared",
         "inline_sizing_rejects_negative_and_nonfinite_declarations",
         "tests/fixtures/table-inline-sizing-cases.json",
+        "src/table/layout/rows.rs",
+        "explicit_grid_height_distributes_into_body_rows_and_keeps_caption_and_cell_identity",
+        "grid_surplus_prefers_the_automatic_body_over_fixed_and_specialized_groups",
+        "an_empty_section_can_own_grid_height_without_inventing_rows",
+        "tests/fixtures/table-block-sizing-cases.json",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
@@ -4817,7 +4822,11 @@
         "docs/screenshots/native-table-sizing-nova.png",
         "docs/screenshots/browser-table-sizing-nova.png",
         "docs/screenshots/native-table-sizing-vega.png",
-        "docs/screenshots/browser-table-sizing-vega.png"
+        "docs/screenshots/browser-table-sizing-vega.png",
+        "docs/screenshots/native-table-block-sizing-nova.png",
+        "docs/screenshots/browser-table-block-sizing-nova.png",
+        "docs/screenshots/native-table-block-sizing-vega.png",
+        "docs/screenshots/browser-table-block-sizing-vega.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -28,21 +28,60 @@ impl TableInlineSizing {
         min: LengthPercentageAuto,
         max: LengthPercentageAuto,
     ) -> anyhow::Result<Self> {
-        for measure in width.into_iter().chain([min, max]) {
-            match measure.expand() {
-                ExpandedLengthPercentageAuto::Auto => {}
-                ExpandedLengthPercentageAuto::Length(value)
-                | ExpandedLengthPercentageAuto::Percent(value) => {
-                    anyhow::ensure!(
-                        value.is_finite() && value >= 0.0,
-                        "Table inline sizes must be finite and nonnegative"
-                    );
-                }
-                _ => anyhow::bail!("Table inline sizes support lengths, percentages and auto"),
-            }
-        }
+        validate(width, min, max)?;
         Ok(Self { width, min, max })
     }
+}
+
+/// Border-box height declarations. Grid minimum and maximum heights bound the table itself.
+/// On a section, row or cell, the source's automatic layout uses only the height declaration.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TableBlockSizing {
+    pub(super) height: Option<LengthPercentageAuto>,
+    pub(super) min: LengthPercentageAuto,
+    pub(super) max: LengthPercentageAuto,
+}
+
+impl Default for TableBlockSizing {
+    fn default() -> Self {
+        Self {
+            height: None,
+            min: LengthPercentageAuto::auto(),
+            max: LengthPercentageAuto::auto(),
+        }
+    }
+}
+
+impl TableBlockSizing {
+    pub fn new(
+        height: Option<LengthPercentageAuto>,
+        min: LengthPercentageAuto,
+        max: LengthPercentageAuto,
+    ) -> anyhow::Result<Self> {
+        validate(height, min, max)?;
+        Ok(Self { height, min, max })
+    }
+}
+
+fn validate(
+    preferred: Option<LengthPercentageAuto>,
+    min: LengthPercentageAuto,
+    max: LengthPercentageAuto,
+) -> anyhow::Result<()> {
+    for measure in preferred.into_iter().chain([min, max]) {
+        match measure.expand() {
+            ExpandedLengthPercentageAuto::Auto => {}
+            ExpandedLengthPercentageAuto::Length(value)
+            | ExpandedLengthPercentageAuto::Percent(value) => {
+                anyhow::ensure!(
+                    value.is_finite() && value >= 0.0,
+                    "Table sizes must be finite and nonnegative"
+                );
+            }
+            _ => anyhow::bail!("Table sizes support lengths, percentages and auto"),
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]

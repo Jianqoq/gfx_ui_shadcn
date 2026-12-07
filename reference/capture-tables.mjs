@@ -7,15 +7,28 @@ const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
 const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
 const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
-const capture = sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
+const capture = blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(blockSizing){
+   const height=id=>get(id).box.height;
+   assert.equal(height("height-grid-table"),204);
+   assert.equal(height("height-grid-body-row-0"),45.75);
+   assert.equal(height("height-section-fixed-body"),90);
+   assert.equal(height("height-minmax-table"),134);
+   assert.equal(height("height-viewport-table"),130);
+   assert.equal(height("height-span-body-cell-0-0"),90);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   if(sizing){
    const width=id=>get(id).box.width;
    assert.equal(width("sizing-preferred-head-0"),124);

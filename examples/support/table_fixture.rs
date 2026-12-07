@@ -26,12 +26,15 @@ pub fn cases() -> Value {
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         "table-sizing" => include_str!("../../tests/fixtures/table-inline-sizing-cases.json"),
+        "table-block-sizing" => include_str!("../../tests/fixtures/table-block-sizing-cases.json"),
         _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_SIZING").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_BLOCK_SIZING").is_some() {
+        "table-block-sizing"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_SIZING").is_some() {
         "table-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_RTL").is_some() {
         "table-rtl"
@@ -155,6 +158,7 @@ fn cells(
             .to_owned();
         let row_span = value["rowSpan"].as_u64().unwrap_or(1) as usize;
         let sizing = inline_sizing(&value)?;
+        let block = block_sizing(&value)?;
         let props = TableCellProps {
             col_span: value["span"].as_u64().unwrap_or(1) as usize,
             align: match value["align"].as_str() {
@@ -172,6 +176,9 @@ fn cells(
                 if let Some(sizing) = sizing {
                     cell.set_inline_sizing(ctx, sizing)?;
                 }
+                if let Some(sizing) = block {
+                    cell.set_block_sizing(ctx, sizing)?;
+                }
                 cell.set_row_span(row_span);
                 cell.automation_id(&id);
                 content(&cell.handle(), &theme, &value, &label, &id)
@@ -182,6 +189,9 @@ fn cells(
                 cell.configure(ctx, &theme, props)?;
                 if let Some(sizing) = sizing {
                     cell.set_inline_sizing(ctx, sizing)?;
+                }
+                if let Some(sizing) = block {
+                    cell.set_block_sizing(ctx, sizing)?;
                 }
                 cell.set_row_span(row_span);
                 cell.automation_id(&id);
@@ -208,10 +218,13 @@ fn rows(
             let state = TableRowState::default();
             state.selected.set(selected == Some(i as u64));
             row.configure(ctx, &theme, &state)?;
+            if let Some(sizing) = block_sizing(&values)? {
+                row.set_block_sizing(ctx, sizing)?;
+            }
             row.automation_id(format!("{prefix}-row-{i}"));
             cells(
                 &row.handle(),
-                &values,
+                values.get("cells").unwrap_or(&values),
                 &theme,
                 &format!("{prefix}-cell-{i}"),
                 head,
@@ -259,10 +272,14 @@ fn sections(
         let theme = theme.clone();
         let kind = group["kind"].as_str().unwrap();
         let head = kind == "header";
+        let block = block_sizing(group)?;
         macro_rules! add {
             ($part:ty) => {
                 host.push_with::<$part, _>(move |section, ctx| {
                     section.configure(ctx, &theme)?;
+                    if let Some(sizing) = block {
+                        section.set_block_sizing(ctx, sizing)?;
+                    }
                     section.automation_id(&name);
                     rows(&section.handle(), &theme, &name, &values, None, head)
                 })
@@ -299,6 +316,12 @@ fn table(
         table.configure(ctx, &theme)?;
         if let Some(sizing) = inline_sizing(&node)? {
             table.set_inline_sizing(ctx, sizing)?;
+        }
+        if let Some(sizing) = block_sizing(&node)? {
+            table.set_block_sizing(ctx, sizing)?;
+        }
+        if let Some(height) = node["viewportHeight"].as_f64() {
+            table.height(px(height as f32));
         }
         if let Some(direction) = direction(&node["gridDirection"]) {
             table.set_grid_direction(ctx, Some(direction.into()))?;
@@ -410,36 +433,45 @@ fn direction(value: &Value) -> Option<LayoutDirection> {
     }
 }
 
+fn fixture_length(value: &Value) -> anyhow::Result<LengthPercentageAuto> {
+    if let Some(pixels) = value.as_f64() {
+        return Ok(LengthPercentageAuto::length(pixels as f32));
+    }
+    match value.as_str() {
+        None | Some("auto") => Ok(LengthPercentageAuto::auto()),
+        Some(percent) => {
+            let part = percent
+                .strip_suffix('%')
+                .ok_or_else(|| anyhow::anyhow!("Expected a percentage"))?;
+            Ok(LengthPercentageAuto::percent(part.parse::<f32>()? * 0.01))
+        }
+    }
+}
+
 fn inline_sizing(value: &Value) -> anyhow::Result<Option<TableInlineSizing>> {
-    let Some(value) = value.get("inlineSizing") else {
-        return Ok(None);
-    };
-    let length = |value: &Value| -> anyhow::Result<LengthPercentageAuto> {
-        if let Some(pixels) = value.as_f64() {
-            return Ok(LengthPercentageAuto::length(pixels as f32));
-        }
-        match value.as_str() {
-            None | Some("auto") => Ok(LengthPercentageAuto::auto()),
-            Some(percent) => {
-                let part = percent
-                    .strip_suffix('%')
-                    .ok_or_else(|| anyhow::anyhow!("Expected a percentage"))?;
-                Ok(LengthPercentageAuto::percent(part.parse::<f32>()? * 0.01))
-            }
-        }
-    };
     value
-        .get("width")
-        .map(length)
-        .transpose()
-        .and_then(|width| {
+        .get("inlineSizing")
+        .map(|value| {
             TableInlineSizing::new(
-                width,
-                length(&value["minWidth"])?,
-                length(&value["maxWidth"])?,
+                value.get("width").map(fixture_length).transpose()?,
+                fixture_length(&value["minWidth"])?,
+                fixture_length(&value["maxWidth"])?,
             )
         })
-        .map(Some)
+        .transpose()
+}
+
+fn block_sizing(value: &Value) -> anyhow::Result<Option<TableBlockSizing>> {
+    value
+        .get("blockSizing")
+        .map(|value| {
+            TableBlockSizing::new(
+                value.get("height").map(fixture_length).transpose()?,
+                fixture_length(&value["minHeight"])?,
+                fixture_length(&value["maxHeight"])?,
+            )
+        })
+        .transpose()
 }
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<()> {
     root.width(px(1040.0))

@@ -129,7 +129,7 @@ fn collect_rules(
                     color,
                 });
             }
-            if kind.cell() || (kind == Kind::Row && facts.height.is_none()) {
+            if kind.cell() || (kind == Kind::Row && !facts.absolute_cells) {
                 continue;
             }
         }
