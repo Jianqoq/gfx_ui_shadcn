@@ -298,6 +298,16 @@ node reference/capture-card-font-fallback.mjs --inline-languages --optical-none
 python tools/compare_card_font_fallback.py --subtree-language --inline-languages
 ```
 
+To reproduce only the RTL order gate, run the three `--inline-languages` capture
+commands above, then run
+`python tools/compare_card_font_fallback.py --inline-only --require-inline-order`.
+This checks the same four Nova/Vega light/dark profiles and saves
+`artifacts/card-font-fallback/comparison-inline.json` independently of the full report.
+With the current DX12 build and Chromium 158, all eight text boxes still match
+their source geometry and physical font families. The largest per-span advance
+delta is 0.014649px and the ink edges differ by at most one physical pixel. The
+strict command fails on all eight rows because the visual order still differs.
+
 The report in `artifacts/card-font-fallback/comparison.json` measures both
 language-matched groups and the Japanese regional control. It checks visible
 width, advance, selected families, text boxes and missing glyphs. It retains

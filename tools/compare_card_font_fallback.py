@@ -208,12 +208,42 @@ def validate_fidelity(summary):
     assert summary["sameFamilies"] == summary["textBoxes"], ("font families differ", summary)
 
 
-def validate_inline_fidelity(summary):
+def validate_inline_fidelity(summary, *, require_order=False):
     # Each inline range has two edges on Chromium's 1/64px layout grid. Audit each range's
     # advance and each physical ink edge independently instead of accumulating across the line.
     assert summary["maxRunAdvanceDelta"] <= 2 / 64, ("inline run advance difference", summary)
     assert summary["maxInkEdgeDelta"] <= 1, ("inline ink edge difference", summary)
     assert summary["sameFamilies"] == summary["textBoxes"], ("font families differ", summary)
+    if require_order:
+        assert summary["visualOrderMismatches"] == 0, "inline visual order differs"
+
+
+def compare_inline(artifacts):
+    cases = [{"id": "inline-languages", "lang": "en-US"}]
+    browser, scenes = compare_reference(artifacts, "browser-inline", "native-inline", cases)
+    fixture = read_json(Path(__file__).resolve().parents[1] / "tests/fixtures/card-inline-languages.json")
+    expected = [(index, run["locale"]) for index, run in enumerate(fixture) if "locale" in run]
+    for scene in scenes:
+        for row in scene["runs"]:
+            actual = [(run["index"], run["locale"]) for run in row.get("localeRuns", [])]
+            assert actual == expected, ("missing authored locale run", scene_key(scene), row["part"], actual)
+    summary = summarize(scenes)
+    rows = [row for scene in scenes for row in scene["runs"]]
+    advances = [run for row in rows for run in row["runAdvances"]]
+    summary["maxRunAdvanceDelta"] = max(abs(run["browser"] - run["native"]) for run in advances)
+    summary["maxInkEdgeDelta"] = max(
+        abs(a - b) for row in rows
+        for a, b in zip(row["browserInk"]["edges"], row["nativeInk"]["edges"], strict=True)
+    )
+    summary["visualOrderMismatches"] = sum(
+        row["visualOrder"]["browser"] != row["visualOrder"]["native"] for row in rows
+    )
+    return {
+        "browser": browser["browser"],
+        "source": browser["source"],
+        "inlineSummary": summary,
+        "inlineResults": scenes,
+    }
 
 
 def compare(artifacts, subtree=False, inline=False):
@@ -249,28 +279,9 @@ def compare(artifacts, subtree=False, inline=False):
         report["subtreeSummary"] = summarize(scoped)
         report["subtreeResults"] = scoped
     if inline:
-        inline_cases = [{"id": "inline-languages", "lang": "en-US"}]
-        inline_browser, spans = compare_reference(artifacts, "browser-inline", "native-inline", inline_cases)
-        assert (browser["source"], browser["browser"]) == (inline_browser["source"], inline_browser["browser"])
-        fixture = read_json(Path(__file__).resolve().parents[1] / "tests/fixtures/card-inline-languages.json")
-        expected = [(index, run["locale"]) for index, run in enumerate(fixture) if "locale" in run]
-        for scene in spans:
-            for row in scene["runs"]:
-                actual = [(run["index"], run["locale"]) for run in row.get("localeRuns", [])]
-                assert actual == expected, ("missing authored locale run", scene_key(scene), row["part"], actual)
-        summary = summarize(spans)
-        rows = [row for scene in spans for row in scene["runs"]]
-        advances = [run for row in rows for run in row["runAdvances"]]
-        summary["maxRunAdvanceDelta"] = max(abs(run["browser"] - run["native"]) for run in advances)
-        summary["maxInkEdgeDelta"] = max(
-            abs(a - b) for row in rows
-            for a, b in zip(row["browserInk"]["edges"], row["nativeInk"]["edges"], strict=True)
-        )
-        summary["visualOrderMismatches"] = sum(
-            row["visualOrder"]["browser"] != row["visualOrder"]["native"] for row in rows
-        )
-        report["inlineSummary"] = summary
-        report["inlineResults"] = spans
+        inline_report = compare_inline(artifacts)
+        assert (report["source"], report["browser"]) == (inline_report["source"], inline_report["browser"])
+        report.update(inline_report)
     return report
 
 
@@ -278,26 +289,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifacts", type=Path, nargs="?", default=Path("artifacts/card-font-fallback"))
     parser.add_argument("--subtree-language", action="store_true")
-    parser.add_argument("--inline-languages", action="store_true")
+    inline_mode = parser.add_mutually_exclusive_group()
+    inline_mode.add_argument("--inline-languages", action="store_true", help="include inline locales in the full matrix")
+    inline_mode.add_argument("--inline-only", action="store_true", help="compare the four inline locale captures alone")
     parser.add_argument("--require-inline-order", action="store_true")
     args = parser.parse_args()
-    if args.require_inline_order and not args.inline_languages:
-        parser.error("--require-inline-order requires --inline-languages")
-    report = compare(args.artifacts, subtree=args.subtree_language, inline=args.inline_languages)
-    (args.artifacts / "comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    comparisons = [("Platform default", "summary"), ("Matched document locale", "documentSummary")]
-    if args.subtree_language:
-        comparisons.append(("Matched subtree locale", "subtreeSummary"))
-    if args.inline_languages:
-        comparisons.append(("Matched inline locales", "inlineSummary"))
+    if args.require_inline_order and not (args.inline_languages or args.inline_only):
+        parser.error("--require-inline-order requires --inline-languages or --inline-only")
+    if args.inline_only and args.subtree_language:
+        parser.error("--inline-only cannot be combined with --subtree-language")
+    if args.inline_only:
+        report = compare_inline(args.artifacts)
+        output = "comparison-inline.json"
+        comparisons = [("Matched inline locales", "inlineSummary")]
+    else:
+        report = compare(args.artifacts, subtree=args.subtree_language, inline=args.inline_languages)
+        output = "comparison.json"
+        comparisons = [("Platform default", "summary"), ("Matched document locale", "documentSummary")]
+        if args.subtree_language:
+            comparisons.append(("Matched subtree locale", "subtreeSummary"))
+        if args.inline_languages:
+            comparisons.append(("Matched inline locales", "inlineSummary"))
+    (args.artifacts / output).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for name, key in comparisons:
         print(f"{name}: {json.dumps(report[key], sort_keys=True)}", flush=True)
         if key == "inlineSummary":
-            validate_inline_fidelity(report[key])
+            validate_inline_fidelity(report[key], require_order=args.require_inline_order)
         else:
             validate_fidelity(report[key])
-    if args.require_inline_order:
-        assert report["inlineSummary"]["visualOrderMismatches"] == 0, "inline visual order differs"
 
 
 if __name__ == "__main__":

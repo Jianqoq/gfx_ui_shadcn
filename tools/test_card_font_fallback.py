@@ -95,6 +95,14 @@ class CardFallbackEvidenceTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(AssertionError):
                 validate_inline_fidelity({**summary, key: value})
 
+    def test_required_visual_order_rejects_equal_extents_with_swapped_runs(self):
+        summary = {"maxRunAdvanceDelta": 0.0, "maxInkEdgeDelta": 0,
+                   "sameFamilies": 8, "textBoxes": 8, "visualOrderMismatches": 8}
+        validate_inline_fidelity(summary)
+        with self.assertRaisesRegex(AssertionError, "inline visual order differs"):
+            validate_inline_fidelity(summary, require_order=True)
+        validate_inline_fidelity({**summary, "visualOrderMismatches": 0}, require_order=True)
+
     def test_missing_glyph_is_rejected_even_with_identical_bounds(self):
         self.native["missing"] = 1
         with self.assertRaises(AssertionError):
