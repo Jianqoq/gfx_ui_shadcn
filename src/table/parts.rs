@@ -13,7 +13,7 @@ use crate::{
     theme::Theme,
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, SceneInfo, Widget},
     elements::{CanvasView, DynChildren, DynChildrenHandle},
     layout::BlockInlineLayout,
     lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
@@ -21,7 +21,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     var::{StateCell, VarArg, VarCellArg},
 };
-use std::marker::PhantomData;
+use std::{marker::PhantomData, rc::Rc};
 #[doc(hidden)]
 #[component(hierarchy:root {content})]
 pub struct TableSurface {
@@ -120,7 +120,7 @@ pub struct TablePart<R: Recipe> {
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     content_flow: Option<LayoutDirectionReading>,
-    scroll: Option<super::scroll::Scroll>,
+    scroll: Option<Rc<super::scroll::Scroll>>,
     column_backgrounds: Option<background::Layer>,
     borders: Option<borders::Layer>,
     marker: PhantomData<R>,
@@ -403,6 +403,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
             ctx.tree.layout(v.inner.content().id())?.size.width,
             ctx.tree.node(v.id())?.style().direction,
         );
+        scroll.update_tab_stop(v.inner.parts_mut().0, ctx);
     }
     if let Some(layer) = &mut v.column_backgrounds {
         layer.update(ctx.tree, v.inner.content().id(), &v.part)?;
@@ -420,7 +421,14 @@ fn hit<R: Recipe>(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(out, p, clip)
 }
-native_alias!([<R:Recipe>] TablePart<R> => R::Surface,build:build,before:before,hit:hit,after:after);
+fn scene<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<SceneInfo> {
+    if let Some(scroll) = &v.scroll {
+        scroll.scene(v.inner.as_mut(), ctx)
+    } else {
+        v.inner.after_compute_layout(ctx)
+    }
+}
+native_alias!([<R:Recipe>] TablePart<R> => R::Surface,build:build,before:before,hit:hit,scene:scene,after:after);
 impl<R: Recipe> TablePart<R> {
     fn bind_inline_sizing(
         &self,
@@ -494,7 +502,11 @@ impl<R: Recipe> TablePart<R> {
                 scope: &self.scope,
                 head_scope: self.head_scope.as_ref().map(|scope| &scope.value),
             },
-        )
+        )?;
+        if let Some(scroll) = &self.scroll {
+            scroll.bind_outline(self.inner.parts_mut().0, theme, &self.part.bindings);
+        }
+        Ok(())
     }
 }
 macro_rules! part {

@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/table_fixture.rs"]
 mod fixture;
+#[path = "support/table_keyboard.rs"]
+mod keyboard;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -61,6 +63,12 @@ fn main() -> anyhow::Result<()> {
             "source table geometry and noninteractive row hover",
             move |ui| async move {
                 let name = fixture::capture_name();
+                if name == "table-keyboard" {
+                    ui.wait_for_id("light-keyboard-before").visible().await?;
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(3)).await?;
+                    return keyboard::run(&ui, style).await;
+                }
                 let case = match name {
                     "table-controls" => "light-control-states-head-0-control",
                     "table-sections" => "light-section-order-first-header-cell-0-0",

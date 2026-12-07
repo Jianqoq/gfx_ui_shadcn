@@ -474,6 +474,35 @@ the surrounding widgets keep their identities.
 [Nova DX12 mixed cells](screenshots/native-table-mixed-flow-nova.png) and
 [Nova browser mixed cells](screenshots/browser-table-mixed-flow-nova.png) show the same cases.
 
+### Keyboard scrolling and focus
+
+An overflowing Table viewport participates in Tab traversal when its visible content has
+no sequential focus target. A Table with native controls uses their authored focus order.
+A viewport that becomes wide enough to fit leaves the Tab order while a current focus owner
+can finish its interaction. An unclaimed Left or Right arrow moves the physical scroll
+offset by 40 logical pixels and routes to a containing scrollport at an exhausted edge.
+The Motion runtime runs the Chromium 150 ms ease-in-out for arrow input. Repeated arrows
+accumulate the pending destination and continue from the sampled offset. A wheel or focus
+reveal takes ownership of that offset, and a changed range reclamps it. Shift redirects
+an otherwise vertical wheel into the horizontal viewport. Ordinary vertical wheel movement
+continues through the containing layout.
+
+Tab and programmatic focus center an entirely clipped child when there is room in the
+scroll range. A partially visible child keeps the current offset. The viewport uses
+pre-clipping geometry from the existing scene traversal while it overflows, so a transformed
+child's focus box is measured in the scroll plane. The original child and its handlers keep
+their ownership. The fallback viewport draws the theme's auto focus outline.
+[Chromium keyboard scroll curve](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
+
+Run `node reference/capture-table-keyboard.mjs`, capture the native Table example with
+`SHADCN_TEST_TABLE_KEYBOARD=1` for Nova and Vega, and run
+`python tools/compare_table_keyboard.py`. In both palettes, 56 focus and offset observations
+matched Chromium with maximum offset delta 0.178711 logical pixels. All 112 focus-outline
+samples matched within two levels per RGB channel. The native run also verified Space
+activation and retained control identity.
+[Nova native focus](screenshots/native-table-keyboard-nova-light.png) and
+[Nova browser focus](screenshots/browser-table-keyboard-nova-light.png) show the focused viewport.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -499,8 +528,8 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
 broader percentage descendant sizing with out-of-flow positioning and spanning cells,
-and empty or misparented HTML table repair remain required. Broader nested
-control interaction, keyboard and native scrollbar interaction,
+and empty or misparented HTML table repair remain required. The nested scroll and control
+interaction matrix, native scrollbar interaction and platform scrollbar visibility,
 platform table relationships, broader nested direction and bidirectional text,
 combinations of row background overrides with spanning cells,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements

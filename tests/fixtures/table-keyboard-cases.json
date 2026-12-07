@@ -1,0 +1,33 @@
+[
+  {
+    "id": "keyboard-passive",
+    "width": 180,
+    "inlineSizing": {"minWidth": 420},
+    "head": ["Instrument", "Exchange"],
+    "rows": [[{"text": "AAPL"}, {"text": "Local History"}]]
+  },
+  {
+    "id": "keyboard-rtl",
+    "width": 180,
+    "direction": "rtl",
+    "inlineSizing": {"minWidth": 420},
+    "head": ["Instrument", "Exchange"],
+    "rows": [[{"text": "BTCUSDT"}, {"text": "Local History"}]]
+  },
+  {
+    "id": "keyboard-controls",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [[
+      {"control": "expand", "text": "First"},
+      {"width": 244, "height": 20},
+      {"control": "expand", "text": "Middle"},
+      {"width": 220, "height": 20},
+      {"control": "expand", "text": "Last"}
+    ]]}]
+  },
+  {
+    "id": "keyboard-fit",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [["Fits without scrolling"]]}]
+  }
+]

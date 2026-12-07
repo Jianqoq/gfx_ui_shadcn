@@ -15,6 +15,7 @@ import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
 import wrappingCases from "../tests/fixtures/table-cell-wrapping-cases.json";
 import mixedFlowCases from "../tests/fixtures/table-mixed-flow-cases.json";
+import keyboardCases from "../tests/fixtures/table-keyboard-cases.json";
 import headerRoleCases from "../tests/fixtures/table-header-role-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
@@ -98,7 +99,12 @@ export function Tables({style,theme}) {
  const headerRoles=params.has("headerRoles");
  const captionSizing=params.has("captionSizing");
  const collapse=params.has("columnCollapse");
- const selectedCases = headerRoles ? headerRoleCases : params.has("mixedFlow") ? mixedFlowCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const keyboard=params.has("keyboard");
+ const selectedCases = headerRoles ? headerRoleCases : keyboard ? keyboardCases : params.has("mixedFlow") ? mixedFlowCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
- return <main style={{display:"flex",width:1040,minHeight:(captionSizing||collapse)?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
+ return <main style={{display:"flex",width:1040,minHeight:(captionSizing||collapse)?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>
+  {keyboard && <Button data-testid={mode+"-keyboard-before"} style={{alignSelf:"start"}}>Before</Button>}
+  {selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}
+  {keyboard && <Button data-testid={mode+"-keyboard-after"} style={{alignSelf:"start"}}>After</Button>}
+ </div>)}</main>;
 }

@@ -35,6 +35,7 @@ pub fn cases() -> Value {
         "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
         "table-column-paint" => include_str!("../../tests/fixtures/table-column-paint-cases.json"),
         "table-mixed-flow" => include_str!("../../tests/fixtures/table-mixed-flow-cases.json"),
+        "table-keyboard" => include_str!("../../tests/fixtures/table-keyboard-cases.json"),
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -56,6 +57,8 @@ pub fn capture_name() -> &'static str {
         "table-header-roles"
     } else if std::env::var_os("SHADCN_TEST_TABLE_MIXED_FLOW").is_some() {
         "table-mixed-flow"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_KEYBOARD").is_some() {
+        "table-keyboard"
     } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
@@ -741,6 +744,29 @@ pub fn viewport_height() -> u32 {
     }
 }
 
+fn keyboard_sentinel(
+    host: &DynChildrenHandle,
+    theme: Theme,
+    prefix: &str,
+    label: &'static str,
+) -> gfx_ui::errors::Result<()> {
+    let id = format!("{prefix}-keyboard-{}", label.to_ascii_lowercase());
+    host.push_with::<Button, _>(move |button, ctx| {
+        button.automation_id(id);
+        button.configure(
+            ctx,
+            &theme,
+            ButtonProps {
+                label,
+                ..Default::default()
+            },
+            ButtonEvents::default(),
+        )
+    })
+    .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<()> {
     let height = viewport_height() as f32;
     root.width(px(1040.0))
@@ -759,6 +785,10 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                     .gap(px(24.0))
                     .align_items(align_start());
                 panel.surface_mut().color(theme.tokens.get_val().background);
+                let keyboard = capture_name() == "table-keyboard";
+                if keyboard {
+                    keyboard_sentinel(&panel.handle(), theme.clone(), prefix, "Before")?;
+                }
                 for node in cases().as_array().unwrap() {
                     let (node, t, p) = (node.clone(), theme.clone(), prefix.to_owned());
                     panel
@@ -790,6 +820,9 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                             )
                         })
                         .map_err(anyhow::Error::from)?;
+                }
+                if keyboard {
+                    keyboard_sentinel(&panel.handle(), theme, prefix, "After")?;
                 }
                 Ok(())
             })
