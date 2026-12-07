@@ -68,6 +68,7 @@ fn main() -> anyhow::Result<()> {
                     "table-rtl" => "light-rtl-overflow-table",
                     "table-columns" => "light-columns-pixels-table",
                     "table-column-paint" => "light-paint-origin-table",
+                    "table-mixed-flow" => "light-mixed-overlay-table",
                     "table-column-collapse" => "light-collapse-open-table",
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
@@ -109,6 +110,22 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-mixed-flow" {
+                    for mode in ["light", "dark"] {
+                        let id = format!("{mode}-mixed-control-body-cell-0-0-details-control");
+                        let original = before.unique_node_by_automation_id(&id).unwrap();
+                        assert_eq!(original.expanded, Some(false));
+                        assert!(original.focusable && original.invokable);
+                        ui.find_by_id(&id).await?.click().await?;
+                        ui.wait_until_idle(Duration::from_secs(2)).await?;
+                        let updated = ui.semantics_snapshot().await?;
+                        let expanded = updated.unique_node_by_automation_id(&id).unwrap();
+                        assert_eq!(expanded.expanded, Some(true));
+                        assert_eq!(expanded.id, original.id);
+                        assert_eq!(expanded.bounds, original.bounds);
+                    }
+                    return Ok(());
+                }
                 if name == "table-column-paint" {
                     for mode in ["light", "dark"] {
                         ui.find_by_id(&format!("{mode}-paint-scroll-viewport"))

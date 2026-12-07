@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
-        lib::taffy::{Dimension, Display, LengthPercentageAuto},
+        lib::taffy::{Dimension, Display, LengthPercentageAuto, Position},
         prelude::*,
         text::{TextWeight, TextWrap},
         utils::{
@@ -34,6 +34,7 @@ pub fn cases() -> Value {
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
         "table-column-paint" => include_str!("../../tests/fixtures/table-column-paint-cases.json"),
+        "table-mixed-flow" => include_str!("../../tests/fixtures/table-mixed-flow-cases.json"),
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -53,6 +54,8 @@ pub fn cases() -> Value {
 pub fn capture_name() -> &'static str {
     if std::env::var_os("SHADCN_TEST_TABLE_HEADER_ROLES").is_some() {
         "table-header-roles"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_MIXED_FLOW").is_some() {
+        "table-mixed-flow"
     } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
@@ -111,6 +114,39 @@ fn content(
     label: &str,
     id: &str,
 ) -> gfx_ui::errors::Result<()> {
+    if let Some(flow) = value["flowContent"].as_array() {
+        for item in flow {
+            let name = format!("{id}-{}", item["id"].as_str().unwrap());
+            if let Some(label) = item["text"].as_str() {
+                content(host, theme, item, label, &name)?;
+                continue;
+            }
+            let kind = item["kind"].as_str().unwrap();
+            let block = kind == "block";
+            let absolute = kind == "absolute";
+            let width: Dimension = fixture_length(&item["width"])?.into();
+            let height = item["height"].as_f64().unwrap() as f32;
+            let ink = theme.tokens.get_val().muted_foreground;
+            host.push_with::<Rect, _>(move |child, _| {
+                child
+                    .width(width)
+                    .height(px(height))
+                    .automation_id(name)
+                    .color(ink);
+                if block {
+                    child.display(Display::Block);
+                } else if absolute {
+                    child
+                        .position(Position::Absolute)
+                        .inset_left(px(136.0))
+                        .inset_top(px(4.0));
+                }
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+        return Ok(());
+    }
     let marker = format!("{id}-content");
     if let Some(inline) = value.get("contentInlineSizing") {
         let width: Dimension = fixture_length(&inline["width"])?.into();

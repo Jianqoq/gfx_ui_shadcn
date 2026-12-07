@@ -15,6 +15,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{CanvasView, DynChildren, DynChildrenHandle},
+    layout::BlockInlineLayout,
     lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
@@ -115,6 +116,7 @@ pub struct TablePart<R: Recipe> {
     tracks_inline_intrinsics: bool,
     block_probe: Option<BlockProbe>,
     indefinite_child_block_basis: bool,
+    mixed_inline_layout: Option<BlockInlineLayout>,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     content_flow: Option<LayoutDirectionReading>,
@@ -216,6 +218,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         tracks_inline_intrinsics: false,
         block_probe: None,
         indefinite_child_block_basis: false,
+        mixed_inline_layout: None,
         hover,
         table_flow,
         content_flow,
@@ -252,6 +255,14 @@ fn before<R: Recipe>(
     if R::KIND.cell() {
         let facts = v.part.facts().get_val();
         let scope = v.scope.get_val();
+        let mixed = (visible && facts.in_table && scope.mixed_flow).then_some(BlockInlineLayout {
+            wrap: scope.content_wrapping,
+            minimum_run_height: skin::TABLE_LINE_HEIGHT,
+        });
+        if mixed != v.mixed_inline_layout {
+            ctx.set_block_inline_layout(v.inner.content(), mixed)?;
+            v.mixed_inline_layout = mixed;
+        }
         let block = visible && facts.resolve_content_block_percentages;
         let inline = visible && (block || scope.uses_allocated_inline_width(facts.in_table));
         let indefinite = visible && facts.in_table && scope.percentage_block_children && !block;
@@ -379,7 +390,8 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
                     );
             scope.percentage_block_children |= child.has_block_size_percentage();
         }
-        scope.block_flow = children != 0 && block_children == children;
+        scope.block_flow = block_children != 0;
+        scope.mixed_flow = scope.block_flow && block_children < children;
     }
     if R::KIND == Kind::Caption {
         scope.height = ctx.tree.layout(v.inner.content().id())?.size.height;

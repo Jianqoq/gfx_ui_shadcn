@@ -14,9 +14,21 @@ import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
 import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
 import wrappingCases from "../tests/fixtures/table-cell-wrapping-cases.json";
+import mixedFlowCases from "../tests/fixtures/table-mixed-flow-cases.json";
 import headerRoleCases from "../tests/fixtures/table-header-role-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
+ if(cell.flowContent) {
+  const items = cell.flowContent.map(item => {
+   const name = id+"-"+item.id;
+   if(item.control==="expand") return <Button key={item.id} data-testid={name+"-control"} style={{verticalAlign:"top"}} aria-expanded={open} onClick={()=>setOpen(!open)}>{item.text}</Button>;
+   const style = {width:item.width,height:item.height,background:"var(--muted-foreground)"};
+   if(item.kind==="block") return <div key={item.id} data-testid={name} style={style}/>;
+   if(item.kind==="absolute") return <span key={item.id} data-testid={name} style={{...style,position:"absolute",left:136,top:4}}/>;
+   return <span key={item.id} data-testid={name} style={{...style,display:"inline-block",verticalAlign:"top"}}/>;
+  });
+  return cell.flowContent.some(item=>item.kind==="absolute") ? <div style={{position:"relative"}}>{items}</div> : items;
+ }
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
  if(cell.control==="expand") return <div style={{display:"flex"}}><Button data-testid={id+"-control"} aria-expanded={open} onClick={()=>setOpen(!open)}>{cell.text}</Button></div>;
  if(cell.contentInlineSizing) return <div data-testid={id+"-content"} style={{...cell.contentInlineSizing,background:"var(--muted-foreground)"}}><div style={{width:cell.width,height:cell.height}}/></div>;
@@ -86,7 +98,7 @@ export function Tables({style,theme}) {
  const headerRoles=params.has("headerRoles");
  const captionSizing=params.has("captionSizing");
  const collapse=params.has("columnCollapse");
- const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = headerRoles ? headerRoleCases : params.has("mixedFlow") ? mixedFlowCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
  return <main style={{display:"flex",width:1040,minHeight:(captionSizing||collapse)?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

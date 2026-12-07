@@ -460,6 +460,20 @@ pixels. All 100 line samples meet the two logical pixel anchor tolerance and gly
 [Nova DX12 wrapping](screenshots/native-table-cell-wrapping-nova.png) and
 [Nova browser wrapping](screenshots/browser-table-cell-wrapping-nova.png) show the cases.
 
+For mixed flow, set `SHADCN_TEST_TABLE_MIXED_FLOW=1` for both captures and run
+`python tools/compare_tables.py --mixed-flow --paint`. A block child ends the previous
+inline run. The next inline run starts below the block and uses the available cell width.
+An absolutely positioned sibling stays relative to the cell content and contributes neither
+width nor height. The same anonymous rows feed native intrinsic and committed layout. Text
+and control widgets keep their existing layout identity and semantics. The fixture tests
+an overhanging overlay, percentage-width blocks, wrapping, RTL and a live expand button.
+Nova and Vega in both palettes match 132 native/browser boxes within 0.011719 logical pixels
+and 196 paint samples within two RGB levels. Real pointer clicks expand the button without
+moving or replacing it. A separate regression hides and restores a block while checking that
+the surrounding widgets keep their identities.
+[Nova DX12 mixed cells](screenshots/native-table-mixed-flow-nova.png) and
+[Nova browser mixed cells](screenshots/browser-table-mixed-flow-nova.png) show the same cases.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -483,8 +497,8 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Mixed inline and block descendants, broader percentage descendant sizing with
-out-of-flow positioning and spanning cells,
+Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
+broader percentage descendant sizing with out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 platform table relationships, broader nested direction and bidirectional text,

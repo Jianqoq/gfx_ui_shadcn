@@ -16,8 +16,9 @@ cases.add_argument('--cell-wrapping',action='store_true')
 cases.add_argument('--columns',action='store_true')
 cases.add_argument('--column-collapse',action='store_true')
 cases.add_argument('--column-paint',action='store_true')
+cases.add_argument('--mixed-flow',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-column-paint' if args.column_paint else 'table-columns' if args.columns else 'table-column-collapse' if args.column_collapse else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-mixed-flow' if args.mixed_flow else 'table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-column-paint' if args.column_paint else 'table-columns' if args.columns else 'table-column-collapse' if args.column_collapse else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -101,6 +102,32 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.mixed_flow:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   fixtures=json.loads((root/'tests/fixtures/table-mixed-flow-cases.json').read_text(encoding='utf-8'))
+   for mode in ['light','dark']:
+    for variant in fixtures:
+     prefix=f"{mode}-{variant['id']}"
+     table=nodes[prefix+'-table']['box']
+     clip=round(table['x']+table['width'])
+     for child in variant['sections'][0]['rows'][0][0]['flowContent']:
+      if child.get('control'):
+       continue
+      ident=f"{prefix}-body-cell-0-0-{child['id']}"
+      box=nodes[ident]['box']
+      x0=round(box['x'])
+      x1=min(clip,round(box['x']+box['width']))
+      y=round(box['y']+box['height']/2)
+      points=[x0+2,(x0+x1)//2,x1-2]
+      if child['kind']=='absolute':
+       assert browser(x1-2,y)!=browser(clip+2,y),(style,ident,'reference clips the overlay')
+       points.append(clip+2)
+      for x in points:
+       actual,expected=native(x,y),browser(x,y)
+       assert max(abs(a-b) for a,b in zip(actual,expected))<=2,(style,ident,x,y,actual,expected)
+       samples+=1
+   continue
   if args.column_paint:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

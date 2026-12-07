@@ -22,6 +22,8 @@ use gfx_ui::{
     var::StateCell,
 };
 
+pub(super) const TABLE_LINE_HEIGHT: f32 = 20.0;
+
 pub(super) struct Presentation<'a> {
     pub selected: Option<&'a StateCell<bool>>,
     pub hover: &'a StateCell<bool>,
@@ -481,7 +483,8 @@ pub(super) fn install(
         b.value(deps, move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),
-            line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0.into()),
+            line_height: matches!(kind, Kind::Table | Kind::Caption)
+                .then_some(TABLE_LINE_HEIGHT.into()),
             align: if kind == Kind::Caption {
                 Some(TextAlign::Center)
             } else if content_wrapping.as_ref().is_some_and(|wrap| wrap.get_val()) {

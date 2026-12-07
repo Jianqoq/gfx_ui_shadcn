@@ -13,7 +13,8 @@ const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
 const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
-const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columnPaint ? "table-column-paint" : columns ? "table-columns" : columnCollapse ? "table-column-collapse" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const mixedFlow=Boolean(process.env.SHADCN_TEST_TABLE_MIXED_FLOW);
+const capture = mixedFlow ? "table-mixed-flow" : wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columnPaint ? "table-column-paint" : columns ? "table-columns" : columnCollapse ? "table-column-collapse" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 async function verifyCaptionAccessibility(page) {
  const session=await page.context().newCDPSession(page);
  try {
@@ -44,9 +45,25 @@ try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:(captionSizing||columnCollapse)?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columnPaint?"&columnPaint":columns?"&columns":columnCollapse?"&columnCollapse":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
-  const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls||columnCollapse);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${mixedFlow?"&mixedFlow":wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columnPaint?"&columnPaint":columns?"&columns":columnCollapse?"&columnCollapse":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls||columnCollapse||mixedFlow);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(mixedFlow){
+   const cell=(fixture,child)=>get(`${fixture}-body-cell-0-0-${child}`).box;
+   assert.equal(cell("mixed-overlay","start").y,cell("mixed-overlay","next").y);
+   assert.equal(cell("mixed-overlay","block").y,cell("mixed-overlay","start").y+20);
+   assert.equal(cell("mixed-wrap","wrap").y,cell("mixed-wrap","end").y+20);
+   assert.equal(cell("mixed-rtl","start").x,cell("mixed-rtl","next").x+62);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   for(const mode of ["light","dark"]){
+    const button=page.getByTestId(`${mode}-mixed-control-body-cell-0-0-details-control`);
+    assert.equal(await button.getAttribute("aria-expanded"),"false");
+    await button.click();
+    assert.equal(await button.getAttribute("aria-expanded"),"true");
+   }
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   if(columnCollapse){
    const box=id=>get(id).box;
    assert.equal(box("collapse-open-table").width,300);
