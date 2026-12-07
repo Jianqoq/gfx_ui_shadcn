@@ -6,6 +6,7 @@ mod attributes;
 mod bar;
 mod geometry;
 mod model;
+pub(crate) mod nesting;
 mod rails;
 pub use activity::ScrollActivity;
 pub use area::{ScrollArea, ScrollAreaProps};

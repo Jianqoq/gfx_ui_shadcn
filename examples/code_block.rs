@@ -1,6 +1,8 @@
 //! Run the pinned Code Block fixtures in a native window.
 #[path = "code_block/capture.rs"]
 mod capture;
+#[path = "code_block/nested.rs"]
+mod nested;
 #[path = "code_block/rail_capture.rs"]
 mod rail_capture;
 #[path = "code_block/scene.rs"]
@@ -10,7 +12,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::AutomationScenario,
-        build::{BuildContext, WidgetInit},
+        build::{BuildContext, Widget, WidgetInit},
         macros::app,
     },
     style::Style,
@@ -63,8 +65,14 @@ impl WidgetInit for scene::Scene {
 struct Demo {
     window: Window<scene::Scene>,
 }
-fn main() -> anyhow::Result<()> {
-    let mut window = Window::new(WindowConfig {
+
+#[app(hierarchy:window,args:())]
+struct NestedDemo {
+    window: Window<nested::Scene>,
+}
+
+fn fixture_window<W: Widget + WidgetInit + 'static>() -> Window<W> {
+    Window::new(WindowConfig {
         title: "shadcn/ui - Code Block".into(),
         width: 520,
         height: 390,
@@ -73,7 +81,20 @@ fn main() -> anyhow::Result<()> {
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()
     })
-    .load_fonts(&[FONT_INTER]);
+    .load_fonts(&[FONT_INTER])
+}
+
+fn main() -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_TEST_CODE_NESTED").is_some() {
+        let window = fixture_window().spawn_automation_test(
+            1,
+            AutomationScenario::new("nested-native-code-block")
+                .step("Select through nested scrollports", nested::run),
+        );
+        std::fs::create_dir_all("artifacts")?;
+        return AppRunner::new(NestedDemo { window }).run(());
+    }
+    let mut window = fixture_window();
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(

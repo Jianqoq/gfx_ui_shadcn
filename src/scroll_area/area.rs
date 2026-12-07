@@ -187,6 +187,12 @@ fn build<C: Widget + StyleExt + 'static>(
             handle.set_tab_stop(tab_stop);
         });
         let user_scroll = StateCell::new(true);
+        super::nesting::ScrollViewports::register(
+            ctx,
+            inner.viewport.as_mut(),
+            &context,
+            &user_scroll,
+        )?;
         let pointer = input::install(
             ctx,
             inner.root.as_mut(),

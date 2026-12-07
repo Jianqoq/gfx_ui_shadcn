@@ -48,8 +48,16 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   the selection. In the top or bottom padding, hit testing keeps the pointer's column on the
   nearest text row, since the generic Text fallback would select a buffer endpoint. Reentry,
   release, capture cancellation, loss of focus, hiding, replacement
-  of the source and an exhausted scroll axis stop the corresponding motion.
+  of the source, and exhaustion of the scrollports stop the corresponding motion.
   [Chromium's viewport edge calculation](https://chromium.googlesource.com/chromium/src/+/3b57c0aaa01b5318ac3b44561620779cfe44a378/third_party/blink/renderer/core/layout/layout_box.cc#1787)
+- During a nested selection drag, each scrollport consumes the movement needed to reveal the
+  same pointer rectangle in its local frame. Outer `ScrollArea` viewports receive the
+  rectangle translated by the distance already consumed by inner viewports. Previously the
+  driver stopped as soon as the Code Block viewport ran out of travel. The viewport index
+  uses committed native transforms, respects user-scroll eligibility, and stops at an
+  independent native viewport such as a portal. Once ancestor scrolling moves the pointer
+  beyond the Code Block, the selection can reach the source boundary.
+  [Chromium's ancestor reveal](https://chromium.googlesource.com/chromium/src/+/d80340771321ba42a504c4998aad693199f8554c/third_party/blink/renderer/core/scroll/scroll_into_view_util.cc)
 - The preformatted viewport accepts keyboard focus by default, including without overflow.
   Floating actions reveal on hover or focus within. A caller with a coarse-pointer surface can
   opt into the always-visible behavior. After the first committed layout, opacity changes
@@ -145,6 +153,12 @@ without requiring two windows to present an identical number of frames between e
 The 8 DX12 scenes match all 64 Chromium observations of scrolling and stopping. The selected
 source ranges are exact at the measured interior and terminal positions in both axes.
 
+Set `SHADCN_TEST_CODE_NESTED=1` for the reference capture and the native example, then
+use `python tools/compare_code_block.py --nested`. These scenes check a center drag at rest,
+continued scrolling through the outer viewport, the selected source range, and release.
+All eight DX12 and Chromium scenes reach both scroll limits and agree on the selected
+source text at the center, both limits, and after release.
+
 ### Thin scrollbar comparison
 
 Set `SHADCN_TEST_CODE_RAIL=1` for both the browser capture and the DX12 example. Run the
@@ -161,7 +175,7 @@ and eight selection-drag comparisons passed as well.
 
 Remaining fidelity work includes exact curve retargeting during rapid successive clicks,
 platform-specific thumb snap-back when dragging outside the rail, automatic platform
-coarse-pointer detection, selection scrolling across nested viewport boundaries, and
-broader text and scrollbar rasterization on different systems.
+coarse-pointer detection, integration with scroll containers outside shadcn's `ScrollArea`,
+and broader text and scrollbar rasterization on different systems.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

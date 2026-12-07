@@ -26,6 +26,11 @@ itself is focused, so an editor/control inside the body keeps its own keyboard p
 semantic handlers consume actual movement and leave unused deltas for enclosing scroll regions.
 The native wheel adapter uses gfx_ui's device units; semantic scrolling is in exact content pixels.
 
+Each viewport registers a weak, window-local geometry reader for captured selection reveal.
+It participates only while it accepts user scrolling and supplies committed geometry. The
+selection chain ends at an independent physical viewport even when logical ownership
+continues through it. See the [Code Block nested selection checkpoint](code-block.md).
+
 The source scrollbar is 10px, padded 1px, with a transparent 1px leading cross-axis border. Its
 pill thumb is border-colored, proportional and at least 16px. The vertical source h-full declaration
 keeps the full root height even when a corner exists; the horizontal rail reserves the corner.

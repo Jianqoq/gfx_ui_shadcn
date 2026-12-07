@@ -3,6 +3,7 @@ import path from "node:path"
 import { chromium } from "playwright-core"
 import { createServer } from "vite"
 import { captureRailHold } from "./code-block-rail.mjs"
+import { captureNestedSelection } from "./code-block-nested.mjs"
 import "./generate.mjs"
 
 const root = import.meta.dirname
@@ -10,6 +11,7 @@ const artifacts = path.join(root, "../artifacts")
 const testCopy = Boolean(process.env.SHADCN_TEST_CLIPBOARD)
 const testDrag = Boolean(process.env.SHADCN_TEST_CODE_DRAG)
 const testRail = Boolean(process.env.SHADCN_TEST_CODE_RAIL)
+const testNested = Boolean(process.env.SHADCN_TEST_CODE_NESTED)
 const port = 4215
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
@@ -24,7 +26,7 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true, ignoreDefaultArgs: ["--hide-scrollbars"] })
   const scenes = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
-    const kinds = testDrag || testRail ? ["plain", "vertical"] : ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]
+    const kinds = testDrag || testRail || testNested ? ["plain", "vertical"] : ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]
     for (const kind of kinds) {
       const page = await browser.newPage({ viewport: { width: 520, height: 390 }, reducedMotion: "reduce" })
       const failures = []
@@ -42,8 +44,9 @@ try {
         if (testRail) q.set("rail", "1")
         await page.goto("http://127.0.0.1:" + port + "/code-block.html?" + q)
         await page.evaluate(() => document.fonts.ready)
-        const result = testRail ? { hold: await captureRailHold(page, kind) }
-          : { phases: testDrag ? await dragSelection(page, kind) : await exercise(page, style, mode, kind) }
+        const result = testNested ? { nested: await captureNestedSelection(page, kind) }
+          : testRail ? { hold: await captureRailHold(page, kind) }
+            : { phases: testDrag ? await dragSelection(page, kind) : await exercise(page, style, mode, kind) }
         if (failures.length) throw Error(failures.join("\n"))
         scenes.push({ style, mode, kind, ...result })
       } finally {
@@ -51,11 +54,13 @@ try {
       }
     }
   }
-  const file = testRail ? "browser-code-block-rail.json" : testDrag ? "browser-code-block-drag.json" : "browser-code-block.json"
+  const file = testNested ? "browser-code-block-nested.json" : testRail ? "browser-code-block-rail.json"
+    : testDrag ? "browser-code-block-drag.json" : "browser-code-block.json"
   await fs.writeFile(path.join(artifacts, file),
     JSON.stringify({ browser: browser.version(), scenes }, null, 2))
-  console.log(testRail ? `${scenes.length} thin scrollbar hold scenes`
-    : scenes.length + " Code Block scenes, " + scenes.flatMap(s => s.phases).length + " states")
+  console.log(testNested ? `${scenes.length} nested selection scenes`
+    : testRail ? `${scenes.length} thin scrollbar hold scenes`
+      : scenes.length + " Code Block scenes, " + scenes.flatMap(s => s.phases).length + " states")
 } finally {
   await browser?.close()
   await server.close()

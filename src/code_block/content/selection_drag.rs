@@ -3,17 +3,24 @@
 use super::CodeBlockBody;
 use crate::{
     direction::Direction,
-    scroll_area::{ScrollArea, ScrollAreaContext, ScrollAreaSnapshot},
+    scroll_area::{
+        ScrollArea, ScrollAreaSnapshot,
+        nesting::{ScrollViewport, ScrollViewports},
+    },
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Text, TextSelectionHandle},
     ids::ElementId,
     interaction::edge_auto_scroll::{EdgeAutoScroll, EdgeAutoScrollOptions},
-    lib::peniko::kurbo::{Affine, Point},
+    layout::LayoutTree,
+    lib::peniko::kurbo::{Affine, Point, Rect, Vec2},
     scene::event_ctx::EventCtx,
 };
-use std::{cell::Cell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::{Rc, Weak},
+};
 
 // Blink starts selection autoscroll in a 20 CSS pixel belt measured from the
 // viewport's content edge, excluding the scrollbar gutter.
@@ -22,7 +29,8 @@ const EDGE: f64 = 20.0;
 #[derive(Default)]
 struct DragGeometry {
     pointer: Cell<Option<(f32, f32)>>,
-    viewport_inverse: Cell<Affine>,
+    viewports: RefCell<Vec<ScrollViewport>>,
+    ancestor_moved: Cell<bool>,
     text: Cell<Option<TextLines>>,
 }
 
@@ -51,47 +59,141 @@ impl TextLines {
         let world = self.transform * local;
         Some((world.x as f32, world.y as f32))
     }
+
+    fn boundary(self, end: bool) -> (f32, f32) {
+        let world = self.transform * Point::new(0.0, if end { self.height + 1.0 } else { -1.0 });
+        (world.x as f32, world.y as f32)
+    }
 }
 
 impl DragGeometry {
-    fn displacement(&self, metrics: ScrollAreaSnapshot) -> (f32, f32) {
+    fn reveal(&self, apply: bool) -> anyhow::Result<bool> {
         let Some((x, y)) = self.pointer.get() else {
-            return (0.0, 0.0);
+            return Ok(false);
         };
-        let local = self.viewport_inverse.get() * Point::new(f64::from(x), f64::from(y));
-        let (max_x, max_y) = metrics.maximum();
-        let horizontal = reveal_step(local.x, metrics.viewport.0);
-        let horizontal = if metrics.direction == Direction::Rtl {
-            -horizontal
-        } else {
-            horizontal
+        let Some(source) = self.viewports.borrow().first().cloned() else {
+            return Ok(false);
         };
-        (
-            horizontal.clamp(-metrics.offset.0, max_x - metrics.offset.0),
-            reveal_step(local.y, metrics.viewport.1)
-                .clamp(-metrics.offset.1, max_y - metrics.offset.1),
-        )
+        let metrics = source.context.snapshot()?;
+        let pointer = source.inverse * Point::new(f64::from(x), f64::from(y));
+        let Some(target) = pointer_target(pointer, metrics.viewport) else {
+            return Ok(false);
+        };
+        let mut target_to_window = source.transform;
+        let mut moved = false;
+        for index in 0.. {
+            let Some(viewport) = self.viewports.borrow().get(index).cloned() else {
+                break;
+            };
+            let relative = viewport.inverse * target_to_window;
+            let local = relative.transform_rect_bbox(target);
+            let metrics = viewport.context.snapshot()?;
+            let (dx, dy) = reveal_delta(local, metrics);
+            if dx == 0.0 && dy == 0.0 {
+                continue;
+            }
+            if !apply {
+                return Ok(true);
+            }
+            let (x, y) = viewport.context.scroll_by(dx, dy)?;
+            if x != 0.0 || y != 0.0 {
+                moved = true;
+                if index > 0 {
+                    self.ancestor_moved.set(true);
+                }
+                // Propagate what remains of this same reveal rectangle. Convert the
+                // consumed native offset back to a physical vector in the local frame.
+                let sign = inline_sign(metrics.direction);
+                let consumed = Vec2::new(-f64::from(x) * sign, -f64::from(y));
+                target_to_window = viewport.transform * Affine::translate(consumed) * relative;
+            }
+        }
+        Ok(moved)
+    }
+
+    fn outside_code(&self, point: (f32, f32)) -> anyhow::Result<Option<bool>> {
+        if !self.ancestor_moved.get() {
+            return Ok(None);
+        }
+        let viewports = self.viewports.borrow();
+        let Some(source) = viewports.first() else {
+            return Ok(None);
+        };
+        let metrics = source.context.snapshot()?;
+        let local = source.inverse * Point::new(f64::from(point.0), f64::from(point.1));
+        // When ancestor scrolling moves the entire source beyond the pointer, the
+        // drag has passed the source element, so extend to its text boundary.
+        if local.y < 0.0 || local.y >= f64::from(metrics.viewport.1) {
+            return Ok(Some(local.y >= 0.0));
+        }
+        if local.x < 0.0 || local.x >= f64::from(metrics.viewport.0) {
+            return Ok(Some(
+                (local.x >= 0.0) == (metrics.direction == Direction::Ltr),
+            ));
+        }
+        Ok(None)
     }
 }
 
-fn reveal_step(point: f64, extent: f32) -> f32 {
-    let extent = f64::from(extent);
-    if !point.is_finite() || extent <= 0.0 {
-        0.0
-    } else if point < EDGE {
-        (point.round() - EDGE).min(0.0) as f32
-    } else if point > extent - EDGE {
-        (point.round() + EDGE + 1.0 - extent).max(0.0) as f32
-    } else {
-        0.0
+fn pointer_target(pointer: Point, viewport: (f32, f32)) -> Option<Rect> {
+    let axis = |point: f64, extent: f32| {
+        if point < EDGE {
+            point.round() - EDGE
+        } else if point > f64::from(extent) - EDGE {
+            point.round() + EDGE
+        } else {
+            point.round()
+        }
+    };
+    if !pointer.x.is_finite() || !pointer.y.is_finite() || viewport.0 <= 0.0 || viewport.1 <= 0.0 {
+        return None;
     }
+    let x = axis(pointer.x, viewport.0);
+    let y = axis(pointer.y, viewport.1);
+    Some(Rect::new(x, y, x + 1.0, y + 1.0))
+}
+
+fn inline_sign(direction: Direction) -> f64 {
+    if direction == Direction::Rtl {
+        -1.0
+    } else {
+        1.0
+    }
+}
+
+fn reveal_delta(target: Rect, metrics: ScrollAreaSnapshot) -> (f32, f32) {
+    let alignment = |start: f64, end: f64, extent: f32| {
+        if !start.is_finite() || !end.is_finite() || extent <= 0.0 {
+            0.0
+        } else if start < 0.0 {
+            start
+        } else {
+            (end - f64::from(extent)).max(0.0)
+        }
+    };
+    let (max_x, max_y) = metrics.maximum();
+    let clamp = |delta: f64, offset: f32, maximum: f32| {
+        (f64::from(offset) + delta).clamp(0.0, f64::from(maximum)) as f32 - offset
+    };
+    (
+        clamp(
+            alignment(target.x0, target.x1, metrics.viewport.0) * inline_sign(metrics.direction),
+            metrics.offset.0,
+            max_x,
+        ),
+        clamp(
+            alignment(target.y0, target.y1, metrics.viewport.1),
+            metrics.offset.1,
+            max_y,
+        ),
+    )
 }
 
 #[derive(Clone)]
 pub(super) struct SelectionDragScroll {
     driver: EdgeAutoScroll,
     geometry: Rc<DragGeometry>,
-    scroll: ScrollAreaContext,
+    viewports: Weak<ScrollViewports>,
     selection: TextSelectionHandle,
     viewport: ElementId,
 }
@@ -101,25 +203,19 @@ impl SelectionDragScroll {
         ctx: &mut BuildContext,
         area: &mut ScrollArea<CodeBlockBody>,
     ) -> gfx_ui::errors::Result<Self> {
-        let scroll = area.context();
         let viewport = &area.inner.viewport;
         let text = &mut area.inner.content.inner.text;
         text.selectable(ctx)?;
         let selection = text.selection_handle();
         let geometry = Rc::new(DragGeometry::default());
         let live = geometry.clone();
-        let model = scroll.clone();
         let driver = EdgeAutoScroll::build(
             ctx,
             text.as_ref(),
             EdgeAutoScrollOptions::default().area(viewport.as_ref()),
             move |x, y| {
                 if x != 0.0 || y != 0.0 {
-                    // A sample reveals the one-pixel rect beyond the pointer in the belt's
-                    // direction. The shared driver owns cadence and capture; its velocity
-                    // is for drag-and-drop, while Text follows the source reveal distance.
-                    let (dx, dy) = live.displacement(model.snapshot()?);
-                    model.scroll_by(dx, dy)?;
+                    live.reveal(true)?;
                 }
                 Ok(())
             },
@@ -127,7 +223,7 @@ impl SelectionDragScroll {
         let value = Self {
             driver,
             geometry,
-            scroll,
+            viewports: ScrollViewports::window(ctx),
             selection,
             viewport: viewport.id(),
         };
@@ -155,54 +251,55 @@ impl SelectionDragScroll {
     }
 
     fn update<E>(&self, ctx: &mut EventCtx<E>, point: (f32, f32)) -> anyhow::Result<()> {
-        if let Some((x, y)) = self
-            .geometry
-            .text
-            .get()
-            .and_then(|text| text.nearest_line(point))
-        {
-            self.selection.extend_to(x, y);
-        }
         let Some(origin) = ctx.global_pos(self.viewport) else {
             self.stop();
             return Ok(());
         };
         self.geometry.pointer.set(Some(point));
-        let metrics = self.scroll.snapshot()?;
-        let (dx, dy) = self.geometry.displacement(metrics);
-        if dx == 0.0 && dy == 0.0 {
-            self.stop();
-            return Ok(());
+        self.collect(ctx.build_context()?.tree)?;
+        self.extend_at(point, false)?;
+        if self.geometry.reveal(false)? {
+            // The native driver supplies cadence. The reveal rectangle carries the
+            // real pointer and consumed distances in each viewport's own frame.
+            self.driver.update(ctx, origin)
+        } else {
+            self.driver.cancel();
+            Ok(())
         }
-        // Arm only the axes that can still scroll. Projection below uses the physical
-        // pointer separately, including when a very narrow viewport's belts overlap.
-        let gate = |delta: f32, extent: f32| {
-            if delta < 0.0 {
-                0.0
-            } else if delta > 0.0 {
-                extent
-            } else {
-                extent / 2.0
-            }
-        };
-        self.driver.update(
-            ctx,
-            (
-                origin.0 + gate(dx, metrics.viewport.0),
-                origin.1 + gate(dy, metrics.viewport.1),
-            ),
-        )
     }
 
     pub fn stop(&self) {
         self.geometry.pointer.set(None);
+        self.geometry.ancestor_moved.set(false);
+        self.geometry.viewports.borrow_mut().clear();
         self.driver.cancel();
     }
 
-    pub fn project(&self, viewport: &impl Widget, text: &Text) -> anyhow::Result<()> {
-        self.geometry
-            .viewport_inverse
-            .set(viewport.get_base().world_transform().inverse());
+    fn collect(&self, tree: &LayoutTree) -> anyhow::Result<()> {
+        if let Some(viewports) = self.viewports.upgrade() {
+            viewports.collect(
+                tree,
+                self.viewport,
+                &mut self.geometry.viewports.borrow_mut(),
+            )?;
+        }
+        Ok(())
+    }
+
+    fn extend_at(&self, point: (f32, f32), tick: bool) -> anyhow::Result<()> {
+        if let Some(lines) = self.geometry.text.get() {
+            let point = match self.geometry.outside_code(point)? {
+                Some(end) => Some(lines.boundary(end)),
+                None => lines.nearest_line(point).or(tick.then_some(point)),
+            };
+            if let Some((x, y)) = point {
+                self.selection.extend_to(x, y);
+            }
+        }
+        Ok(())
+    }
+
+    pub fn project(&self, tree: &LayoutTree, text: &Text) -> anyhow::Result<()> {
         let height = f64::from(text.get_size().1);
         let lines = TextLines {
             transform: text.get_base().world_transform(),
@@ -210,15 +307,16 @@ impl SelectionDragScroll {
             line_half: f64::from(text.get_line_height()).min(height) / 2.0,
         };
         self.geometry.text.set(Some(lines));
-        if self.driver.take_tick_position().is_some()
-            && let Some(point) = self.geometry.pointer.get()
-        {
+        let ticked = self.driver.take_tick_position().is_some();
+        if let Some(point) = self.geometry.pointer.get() {
+            self.collect(tree)?;
             // The captured pointer has not moved. Refresh its active glyph against the
             // translated Text presentation, preserving the selection's original anchor.
-            let (x, y) = lines.nearest_line(point).unwrap_or(point);
-            self.selection.extend_to(x, y);
-            if self.geometry.displacement(self.scroll.snapshot()?) == (0.0, 0.0) {
-                self.stop();
+            if ticked {
+                self.extend_at(point, true)?;
+                if !self.geometry.reveal(false)? {
+                    self.driver.cancel();
+                }
             }
         }
         Ok(())
@@ -231,37 +329,35 @@ mod tests {
 
     #[test]
     fn selection_reveals_the_pointer_rect_only_from_the_content_belt() {
-        assert_eq!(reveal_step(20.0, 100.0), 0.0);
-        assert_eq!(reveal_step(80.0, 100.0), 0.0);
-        assert_eq!(reveal_step(92.0, 100.0), 13.0);
-        assert_eq!(reveal_step(8.0, 100.0), -12.0);
-        assert_eq!(reveal_step(130.0, 100.0), 51.0);
-        assert_eq!(reveal_step(-30.0, 100.0), -50.0);
-        assert_eq!(reveal_step(12.0, 30.0), -8.0);
-        assert_eq!(reveal_step(24.0, 30.0), 15.0);
-        assert_eq!(reveal_step(22.0, 0.0), 0.0);
+        let target =
+            |x, width| pointer_target(Point::new(x, 50.0), (width, 100.0)).map(|rect| rect.x0);
+        assert_eq!(target(20.0, 100.0), Some(20.0));
+        assert_eq!(target(80.0, 100.0), Some(80.0));
+        assert_eq!(target(92.0, 100.0), Some(112.0));
+        assert_eq!(target(8.0, 100.0), Some(-12.0));
+        assert_eq!(target(130.0, 100.0), Some(150.0));
+        assert_eq!(target(-30.0, 100.0), Some(-50.0));
+        assert_eq!(target(12.0, 30.0), Some(-8.0));
+        assert_eq!(target(24.0, 30.0), Some(44.0));
+        assert_eq!(target(22.0, 0.0), None);
+        assert_eq!(target(f64::NAN, 100.0), None);
     }
 
     #[test]
     fn reveal_uses_local_geometry_and_only_available_scroll_travel() {
-        let drag = DragGeometry {
-            pointer: Cell::new(Some((204.0, 12.0))),
-            viewport_inverse: Cell::new(Affine::scale(0.5)),
-            text: Cell::new(None),
-        };
+        let pointer = Affine::scale(0.5) * Point::new(204.0, 12.0);
+        let target = pointer_target(pointer, (100.0, 100.0)).unwrap();
         let mut metrics = ScrollAreaSnapshot {
             viewport: (100.0, 100.0),
             content: (140.0, 200.0),
             offset: (38.0, 1.0),
             direction: Direction::Ltr,
         };
-        assert_eq!(drag.displacement(metrics), (2.0, -1.0));
+        assert_eq!(reveal_delta(target, metrics), (2.0, -1.0));
         metrics.offset = (40.0, 0.0);
-        assert_eq!(drag.displacement(metrics), (0.0, 0.0));
+        assert_eq!(reveal_delta(target, metrics), (0.0, 0.0));
         metrics.direction = Direction::Rtl;
-        assert_eq!(drag.displacement(metrics), (-23.0, 0.0));
-        drag.viewport_inverse.set(Affine::scale(0.0).inverse());
-        assert_eq!(drag.displacement(metrics), (0.0, 0.0));
+        assert_eq!(reveal_delta(target, metrics), (-23.0, 0.0));
     }
 
     #[test]

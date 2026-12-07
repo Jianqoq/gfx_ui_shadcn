@@ -254,11 +254,10 @@ fn after(value: &mut CodeBlockContent, ctx: &mut SceneCtx) -> gfx_ui::errors::Re
     Ok(false)
 }
 
-fn projected(value: &mut CodeBlockContent, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
-    value.selection_drag.project(
-        value.inner.inner.viewport.as_ref(),
-        value.inner.content().inner.text.as_ref(),
-    )?;
+fn projected(value: &mut CodeBlockContent, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
+    value
+        .selection_drag
+        .project(ctx.tree, value.inner.content().inner.text.as_ref())?;
     Ok(())
 }
 

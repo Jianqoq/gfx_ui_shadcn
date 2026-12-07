@@ -26,7 +26,7 @@ pub static READING: Mutex<Option<Value>> = Mutex::new(None);
 #[component(hierarchy:root {direction {block}})]
 pub struct Scene {
     #[child]
-    root: Rect,
+    pub(super) root: Rect,
     #[child]
     direction: DirectionProvider,
     #[child]

@@ -109,9 +109,11 @@ def main(freeze):
             "src/code_block.rs", "src/scroll_area/area.rs", "src/scroll_area/bar.rs", "src/scroll_area/bar/thin.rs",
             "src/scroll_area/bar/thin/hold.rs",
             "src/scroll_area/bar/layout.rs", "src/scroll_area/bar/tests.rs",
+            "src/scroll_area/nesting.rs",
             "src/button.rs", "src/button/appearance.rs", "src/theme.rs", "src/theme/typography.rs",
             "Cargo.lock", "examples/code_block.rs",
             "reference/code-block.html", "reference/code-block.tsx", "reference/capture-code-block.mjs",
+            "reference/code-block-nested.mjs",
             "reference/package-lock.json", "upstream/base/code-block.tsx", "upstream/styles/nova.css",
             "upstream/styles/vega.css", "upstream/build/shadcn-tailwind-4.23.0.css", "tools/compare_code_block.py",
         ]
@@ -151,6 +153,31 @@ def compare_drag():
         count += len(phases)
     assert not expected, expected
     print(f"{len(reference['scenes'])} selection drag scenes, {count} states, exact interior and terminal ranges")
+
+
+def compare_nested():
+    reference = load(ARTIFACTS / "browser-code-block-nested.json")
+    expected = {(style, mode, kind) for style in ("nova", "vega")
+                for mode in ("light", "dark") for kind in ("plain", "vertical")}
+    for scene in reference["scenes"]:
+        key = (scene["style"], scene["mode"], scene["kind"])
+        expected.remove(key)
+        browser = scene["nested"]
+        native = load(ARTIFACTS / ("native-code-block-nested-" + "-".join(key) + ".json"))
+        for report in (browser, native):
+            center, end, released = (report[phase] for phase in ("center", "end", "released"))
+            assert center["inner"] == center["outer"] == 0 and center["selected"], (key, center)
+            assert end["inner"] == end["innerMaximum"] > 0, (key, end)
+            assert end["outer"] == end["outerMaximum"] == 200, (key, end)
+            assert end == released, (key, end, released)
+        for phase in ("center", "end", "released"):
+            a, b = browser[phase], native[phase]
+            assert abs(a["inner"] - b["inner"]) <= SCROLL_EPSILON, (key, phase, a, b)
+            # Crossing from the HTML pre to the following block adds a DOM separator
+            # after the source selection. The pinned fixture source has no trailing newline.
+            assert a["selected"].removesuffix("\n") == b["selected"], (key, phase, a, b)
+    assert not expected, expected
+    print(f"{len(reference['scenes'])} nested selection scenes, exact source ranges across both scrollports")
 
 
 def compare_rail():
@@ -193,10 +220,13 @@ if __name__ == "__main__":
     scenario.add_argument("--freeze", action="store_true")
     scenario.add_argument("--drag", action="store_true")
     scenario.add_argument("--rail", action="store_true")
+    scenario.add_argument("--nested", action="store_true")
     args = parser.parse_args()
     if args.drag:
         compare_drag()
     elif args.rail:
         compare_rail()
+    elif args.nested:
+        compare_nested()
     else:
         main(args.freeze)

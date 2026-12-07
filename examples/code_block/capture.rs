@@ -238,6 +238,7 @@ async fn capture_selection_drag(ui: &UiAutomation, case: &Case) -> anyhow::Resul
     anyhow::ensure!(vertical || case.kind == "plain");
     let axis = usize::from(vertical);
     ui.wait_for_id("code-viewport").visible().await?;
+    ui.wait_until_idle(Duration::from_secs(2)).await?;
     let viewport = ui
         .find_by_id("code-viewport")
         .await?
@@ -285,7 +286,7 @@ async fn capture_selection_drag(ui: &UiAutomation, case: &Case) -> anyhow::Resul
         let settled = read(ui, axis).await?;
         anyhow::ensure!(
             settled == returned,
-            "Dragging back inside did not stop scrolling"
+            "Dragging back inside changed the settled drag state: {returned} -> {settled}"
         );
         record("reentered-held", settled);
         ui.move_mouse(point(extent - 1.0)).await?;
