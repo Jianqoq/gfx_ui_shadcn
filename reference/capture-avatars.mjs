@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
-const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
+const server=await createServer({
+  root,
+  configFile:path.join(root,"vite.config.mjs"),
+  cacheDir:path.join(artifacts,".vite-avatars"),
+});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
@@ -15,6 +19,14 @@ try {
   assert.equal(get("portrait-fallback"),undefined);assert.notEqual(get("portrait-image"),undefined);assert.notEqual(get("missing-fallback"),undefined);
   assert.equal(get("badge-small-badge-icon").display,"none");assert.equal(get("group-mixed-count").box.width,24);assert.equal(get("group-hidden-count").box.width,24);
   assert.equal(get("default").after.blend,"darken");assert.equal(rows.find(r=>r.id==='dark-default').after.blend,"lighten");
+  for (const mode of ["light", "dark"]) {
+    const id = `${mode}-group-default-a-badge`;
+    const box = rows.find(row => row.id === id).box;
+    const top = await page.evaluate(({x, y, width}) =>
+      document.elementFromPoint(x + width - 2, y + 3)?.closest("[data-testid]")?.dataset.testid,
+      box);
+    assert.equal(top, id);
+  }
   await page.screenshot({path:path.join(artifacts,`browser-avatars-${style}.png`)});all.push({style,rows});
  }
  assert.deepEqual(errors,[]);await fs.writeFile(path.join(root,"../tests/fixtures/avatars-browser.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Avatar: all six parts, three sizes, cover images, fallback, badge icons, group rings and hidden/mixed size selectors captured");

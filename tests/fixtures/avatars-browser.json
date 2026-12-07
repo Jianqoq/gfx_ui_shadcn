@@ -728,6 +728,31 @@
         }
       },
       {
+        "id": "light-group-default-a-badge",
+        "box": {
+          "x": 46,
+          "y": 406,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
         "id": "light-group-default-b",
         "box": {
           "x": 48,
@@ -2050,6 +2075,31 @@
           "blend": "normal",
           "border": "0px",
           "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-group-default-a-badge",
+        "box": {
+          "x": 566,
+          "y": 406,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
         }
       },
       {
@@ -3383,6 +3433,31 @@
         }
       },
       {
+        "id": "light-group-default-a-badge",
+        "box": {
+          "x": 46,
+          "y": 406,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
         "id": "light-group-default-b",
         "box": {
           "x": 48,
@@ -4705,6 +4780,31 @@
           "blend": "normal",
           "border": "0px",
           "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-group-default-a-badge",
+        "box": {
+          "x": 566,
+          "y": 406,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
         }
       },
       {

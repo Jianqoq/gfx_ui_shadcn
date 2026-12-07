@@ -186,6 +186,14 @@ projection now gives the detached badge its intrinsic 16px SVG, uses the
 overlap. Avatar's image loading context continues across the Portal, so a
 successful load retires the portaled fallback through the same provider.
 
+Each badge uses the foreground scope of its nearest source AvatarGroup.
+A group enables that scope when it has a badge assigned to it. The old
+per-Avatar paint list sorted the badge after its own
+image and border, so the next Avatar could still hide it. The group now records
+its marked badges in front of the ordinary sibling surfaces while retaining
+their original geometry and pointer-event ancestry. The scope respects
+intervening native clip/effect layers and keeps the layout and semantic order.
+
 ## Evidence and commands
 
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
@@ -201,8 +209,10 @@ updates when a source boundary changes without a logical tree mutation.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
 and light/dark themes. `examples/avatars.rs` opens real native windows from the same 15 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
-compares 200 nonempty native/browser boxes (maximum raw delta 0.010406px in this run), 56
-text-free image/border/blend pixels and 320 SVG stroke transect samples. Fractional side edges are still covered geometrically but
+compares 204 nonempty native/browser boxes (maximum raw delta 0.010406px), 56
+text-free image/border/blend pixels, 320 SVG stroke transect samples and four
+overlap pixels. Each overlap pixel distinguishes the foreground badge from
+the following Avatar's fallback. Fractional side edges are still covered geometrically but
 are omitted from exact pixel samples because native/browser edge coverage differs. This is not
 a claim of full raster equality.
 
@@ -244,14 +254,8 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-In an overlapping pair of default Avatars, the first badge has the same
-10px bounds in Chromium and DX12. At an interior overlap pixel Chromium
-paints the badge foreground (RGB 23), while DX12 paints the second fallback
-(RGB 245). The current badge foreground projection only orders siblings
-inside one Avatar.
-
 Verify additional physical window deadlines, broader nested/render-as composition,
-arbitrary badge stacking, fractional/DPR
+badge stacking across AvatarGroup boundaries and independent Avatars, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.

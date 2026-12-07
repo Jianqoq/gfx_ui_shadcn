@@ -77,7 +77,8 @@
         "kind": "avatar",
         "id": "group-default-a",
         "size": "default",
-        "fallback": "AL"
+        "fallback": "AL",
+        "badge": true
       },
       {
         "kind": "avatar",

@@ -337,6 +337,18 @@
   },
   {
     "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 46.0,
+      "y": 406.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-group-default-a-badge",
+    "invokable": false
+  },
+  {
+    "box": {
       "height": 32.0,
       "width": 32.0,
       "x": 48.0,
@@ -933,6 +945,18 @@
     "focusable": false,
     "heading": null,
     "id": "dark-group-default-a-fallback",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 10.0,
+      "width": 10.0,
+      "x": 566.0,
+      "y": 406.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-group-default-a-badge",
     "invokable": false
   },
   {

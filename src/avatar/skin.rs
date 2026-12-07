@@ -61,7 +61,8 @@ pub(super) fn install(
     if kind == Kind::Badge {
         root.position(Position::Absolute)
             .inset_right(px(0.0))
-            .inset_bottom(px(0.0));
+            .inset_bottom(px(0.0))
+            .scoped_foreground(true);
     }
     if matches!(kind, Kind::Badge | Kind::Count | Kind::Fallback) {
         root.align_items(align_center())
