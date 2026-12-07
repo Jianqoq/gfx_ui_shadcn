@@ -64,6 +64,7 @@ fallback. Touch, broader gesture timing, and web RTL installer rewrites remain o
 
 Native preformatted text shares one selection buffer across plain and styled lines. The
 Nova/Vega comparison covers wrap, scrolling, copied text, numbered diff lines and RTL chrome.
+Thin scrollbar presses repeat through native Motion and stop at the thumb or on release.
 [Code Block checkpoint](code-block.md)
 
 ## Trace
@@ -505,7 +506,7 @@ component to verified parity.
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
-| code-block | in_progress | src/code_block.rs | 10 | 8 |
+| code-block | in_progress | src/code_block.rs | 13 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 68 | 16 |
 | combobox | in_progress | src/combobox.rs | 20 | 73 |
 | command | in_progress | src/command.rs | 6 | 64 |

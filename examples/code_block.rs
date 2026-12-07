@@ -1,6 +1,8 @@
 //! Run the pinned Code Block fixtures in a native window.
 #[path = "code_block/capture.rs"]
 mod capture;
+#[path = "code_block/rail_capture.rs"]
+mod rail_capture;
 #[path = "code_block/scene.rs"]
 mod scene;
 
@@ -44,6 +46,10 @@ impl Case {
     }
     fn key(&self) -> String {
         format!("{}-{}-{}", self.style, self.mode, self.kind)
+    }
+
+    fn rail_capture(&self) -> bool {
+        std::env::var_os("SHADCN_TEST_CODE_RAIL").is_some()
     }
 }
 

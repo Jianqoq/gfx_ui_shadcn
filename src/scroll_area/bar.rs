@@ -24,7 +24,7 @@ mod layout;
 mod skin;
 mod thin;
 use std::{
-    cell::{Cell, RefCell},
+    cell::{Cell, OnceCell, RefCell},
     rc::Rc,
 };
 #[derive(Clone, Copy, Default)]
@@ -54,7 +54,7 @@ struct Data {
     inverse: Cell<Affine>,
     pressed: Cell<Option<(f32, f32)>>,
     thin: Cell<bool>,
-    thin_drag: Cell<bool>,
+    thin_hold: OnceCell<thin::Hold>,
     scale: Cell<f32>,
     length: StateCell<f32>,
     motion: StateCell<Affine>,
@@ -85,9 +85,11 @@ impl Data {
             .transpose()
     }
     fn set_offset(&self, value: f32) -> anyhow::Result<()> {
+        let scale = f64::from(self.scale.get());
+        self.set_raw_offset(((f64::from(value) * scale).round() / scale) as f32)
+    }
+    fn set_raw_offset(&self, value: f32) -> anyhow::Result<()> {
         if let Some(c) = self.context.borrow().as_ref() {
-            let scale = f64::from(self.scale.get());
-            let value = ((f64::from(value) * scale).round() / scale) as f32;
             let s = c.snapshot()?;
             if self.orientation.get_val() == ScrollOrientation::Vertical {
                 c.scroll_to(s.offset.0, value)?;
@@ -101,11 +103,12 @@ impl Data {
         let g = self.geometry.get();
         let axis = self.orientation.get_val();
         let (start, length) = self.thumb_bounds.get();
-        if self.thin.get() {
-            if point < start || point > start + length {
-                return self.thin_press(point, point < start);
-            }
-            self.thin_drag.set(true);
+        if self.thin.get()
+            && let Some(hold) = self.thin_hold.get()
+            && hold.press(self, point)?
+        {
+            self.pressed.set(None);
+            return Ok(());
         }
         if point < start || point > start + length {
             let rtl =
@@ -125,6 +128,9 @@ impl Data {
         Ok(())
     }
     fn start_drag(&self, start: f32, point: f32) -> anyhow::Result<()> {
+        if self.thin_hold.get().is_some_and(thin::Hold::is_pressed) {
+            return Ok(());
+        }
         if self.pressed.get().is_none() {
             self.press(start)?;
         }
@@ -175,15 +181,13 @@ impl Data {
 
     fn end_drag(&self) -> anyhow::Result<()> {
         self.pressed.set(None);
+        self.stop_thin_hold();
         if let Some(c) = self.context.borrow().as_ref() {
             c.0.activity.end_drag(self.orientation.get_val())?;
         }
         Ok(())
     }
     fn drag(&self, point: f32) -> anyhow::Result<()> {
-        if self.thin.get() && !self.thin_drag.get() {
-            return Ok(());
-        }
         if let Some((start, offset)) = self.pressed.get() {
             if let Some(c) = self.context.borrow().as_ref() {
                 c.0.activity.drag(self.orientation.get_val())?;
@@ -200,6 +204,11 @@ impl Data {
             self.set_offset((f64::from(offset) + delta) as f32)?;
         }
         Ok(())
+    }
+    fn stop_thin_hold(&self) {
+        if let Some(hold) = self.thin_hold.get() {
+            hold.release();
+        }
     }
 }
 /// Source ScrollBar: a 10px overlay rail and a proportional, at-least-16px thumb.
@@ -240,7 +249,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             inverse: Cell::new(Affine::IDENTITY),
             pressed: Cell::new(None),
             thin: Cell::new(false),
-            thin_drag: Cell::new(false),
+            thin_hold: OnceCell::new(),
             scale: Cell::new(ctx.scale_factor()),
             length: StateCell::new(0.),
             motion: StateCell::new(Affine::IDENTITY),
@@ -249,6 +258,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         let presence = crate::data::Presence::new(ctx, inner.root.as_ref(), &data.mounted)?;
         let d = data.clone();
         ctx.on_unmount(inner.id(), move |_| {
+            d.stop_thin_hold();
             d.reference.borrow_mut().take();
             Ok(())
         })?;
@@ -258,6 +268,9 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             .root
             .on_mouse_down(ctx, gfx_ui::input::MouseButton::Left, move |e| {
                 d.press(d.point(e.event.x, e.event.y))?;
+                if let Some(hold) = d.thin_hold.get() {
+                    hold.move_pointer(&d, Some((e.event.x, e.event.y)))?;
+                }
                 Ok(())
             });
         let d = data.clone();
@@ -297,6 +310,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         let d = data.clone();
         lifetime.watch(&data.orientation, move |_| {
             d.pressed.set(None);
+            d.stop_thin_hold();
             redraw.set(true);
         });
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -324,9 +338,11 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     value.direction.prepare(ctx)?;
     value.refresh_attributes()?;
     // A source part returning null cannot be painted by overriding a retained node's visibility.
-    value
-        .inner
-        .before_compute_layout(ctx, v && value.data.mounted.get_val())
+    let visible = v && value.data.mounted.get_val();
+    if !visible {
+        value.data.stop_thin_hold();
+    }
+    value.inner.before_compute_layout(ctx, visible)
 }
 
 fn hit(
@@ -349,8 +365,17 @@ impl ScrollBar {
     }
     // Code Block uses the browser's native thin scrollbar recipe, with the same
     // clamping and pointer transactions as the ordinary Scroll Area rails.
-    pub(crate) fn use_thin_skin(&mut self, theme: &Theme, orientation: ScrollOrientation) {
+    pub(crate) fn use_thin_skin(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        orientation: ScrollOrientation,
+    ) -> anyhow::Result<()> {
         use gfx_ui::props::{BorderRadius, BorderWidths};
+        if self.data.thin_hold.get().is_none() {
+            let hold = thin::Hold::new(ctx, self.inner.root.id(), &self.data)?;
+            let _ = self.data.thin_hold.set(hold);
+        }
         self.thin_skin = Some(theme.tokens.clone());
         self.data.thin.set(true);
         let thickness = thin::THICKNESS;
@@ -373,6 +398,7 @@ impl ScrollBar {
             .color(self.bindings.value([tokens.dependency()], move || {
                 gfx_ui::Brush::Solid(thin::thumb_color(tokens.get_val().mode))
             }));
+        Ok(())
     }
 
     pub fn thumb(&self) -> &Rect {
@@ -397,6 +423,7 @@ impl ScrollBar {
         self.bindings.clear();
         self.thin_skin = None;
         self.data.thin.set(false);
+        self.data.stop_thin_hold();
         self.data.pressed.set(None);
         *self.data.context.borrow_mut() = Some(area.clone());
         if !self

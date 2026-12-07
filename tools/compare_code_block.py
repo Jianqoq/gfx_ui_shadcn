@@ -107,6 +107,7 @@ def main(freeze):
                  for p in (ROOT / prefix).rglob("*.rs")]
         paths += [
             "src/code_block.rs", "src/scroll_area/area.rs", "src/scroll_area/bar.rs", "src/scroll_area/bar/thin.rs",
+            "src/scroll_area/bar/thin/hold.rs",
             "src/scroll_area/bar/layout.rs", "src/scroll_area/bar/tests.rs",
             "src/button.rs", "src/button/appearance.rs", "src/theme.rs", "src/theme/typography.rs",
             "Cargo.lock", "examples/code_block.rs",
@@ -152,12 +153,42 @@ def compare_drag():
     print(f"{len(reference['scenes'])} selection drag scenes, {count} states, exact interior and terminal ranges")
 
 
+def compare_rail():
+    reference = load(ARTIFACTS / "browser-code-block-rail.json")
+    expected = {(style, mode, kind) for style in ("nova", "vega")
+                for mode in ("light", "dark") for kind in ("plain", "vertical")}
+    largest_stop_delta = 0.
+    for scene in reference["scenes"]:
+        key = (scene["style"], scene["mode"], scene["kind"])
+        expected.remove(key)
+        browser = scene["hold"]
+        native = load(ARTIFACTS / ("native-code-block-rail-" + "-".join(key) + ".json"))
+        for hold in (browser, native):
+            assert 39 <= hold["first"] <= 40, (key, hold)
+            assert 100 <= hold["repeated"] <= hold["paused"], (key, hold)
+            assert hold["paused"] + 60 <= hold["resumed"] <= hold["released"] == hold["settled"], (key, hold)
+            assert 39 <= hold["clickSettled"] <= 40, (key, hold)
+            assert 0 < hold["trackPage"] < hold["trackSettled"] < hold["trackMaximum"], (key, hold)
+        # Browser and native rails can use different thumb minimums. The native capture
+        # independently checks the real thumb edge against the held pointer within one pixel.
+        stop_delta = abs(browser["trackSettled"] / browser["trackMaximum"]
+                         - native["trackSettled"] / native["trackMaximum"])
+        largest_stop_delta = max(largest_stop_delta, stop_delta)
+    assert not expected, expected
+    print(f"{len(reference['scenes'])} thin scrollbar scenes, button pause/reentry/release and track stop; "
+          f"maximum track stop difference {largest_stop_delta:.2%} of scroll extent")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--freeze", action="store_true")
-    parser.add_argument("--drag", action="store_true")
+    scenario = parser.add_mutually_exclusive_group()
+    scenario.add_argument("--freeze", action="store_true")
+    scenario.add_argument("--drag", action="store_true")
+    scenario.add_argument("--rail", action="store_true")
     args = parser.parse_args()
     if args.drag:
         compare_drag()
+    elif args.rail:
+        compare_rail()
     else:
         main(args.freeze)

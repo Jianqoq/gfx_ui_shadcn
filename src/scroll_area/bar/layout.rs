@@ -92,6 +92,28 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
             },
             extent,
         ));
+        if value.data.thin.get()
+            && let Some(hold) = value.data.thin_hold.get()
+        {
+            let (cross, origin) = if horizontal {
+                (root.size.height, thumb.location.x)
+            } else {
+                (root.size.width, thumb.location.y)
+            };
+            hold.measure(
+                &value.data,
+                super::thin::Rail {
+                    span,
+                    cross,
+                    origin,
+                    extent,
+                    travel: geometry.visual_offset(geometry.maximum, false),
+                    maximum: geometry.maximum,
+                    viewport,
+                    rtl,
+                },
+            )?;
+        }
     }
     let mounted = value.data.mounted.get_val();
     if let Some(reference) = value.data.reference.borrow().as_ref() {

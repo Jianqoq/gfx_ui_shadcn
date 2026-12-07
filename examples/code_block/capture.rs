@@ -121,6 +121,9 @@ impl Drop for ClipboardRestore {
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let case = Case::current();
+    if case.rail_capture() {
+        return super::rail_capture::run(&ui, &case).await;
+    }
     if std::env::var_os("SHADCN_TEST_CODE_DRAG").is_some() {
         return capture_selection_drag(&ui, &case).await;
     }

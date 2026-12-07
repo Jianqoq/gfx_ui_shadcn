@@ -59,6 +59,13 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   gutters on source or wrap changes before measuring the new content. This prevents two stale
   gutters from sustaining each other's overflow. The scroll fade uses a composited alpha mask
   driven by the actual offset and distance to each edge.
+- Thin scrollbar buttons and track presses now retain the part that started the press. A press
+  used to scroll one step and then ignore subsequent pointer activity outside thumb drags.
+  After the 250 ms hold delay, a native Motion binding scrolls toward the axis boundary or the
+  point where the painted thumb reaches the pointer. Leaving the pressed part pauses the
+  movement. Returning resumes in the original direction. Release, cancellation, hiding and
+  reconfiguration retire the press. The thumb still supports direct drag.
+  [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src.git/+/25da0a8d274a8ca255715e0679e3e40edf6a4264/cc/input/scrollbar_controller.cc)
 - Copy writes the current supplied value. Its successful acknowledgement changes the native
   accessible name and icon for two seconds. Repeated activations during that interval keep the
   original expiry. The owner-scoped expiry also clears the independent polite announcement.
@@ -131,8 +138,21 @@ without requiring two windows to present an identical number of frames between e
 The 8 DX12 scenes match all 64 Chromium observations of scrolling and stopping. The selected
 source ranges are exact at the measured interior and terminal positions in both axes.
 
-Remaining fidelity work includes automatic platform coarse-pointer detection, held scrollbar
-endpoint repeat, selection scrolling across nested viewport boundaries, and broader text and
-scrollbar rasterization on different systems.
+### Thin scrollbar comparison
+
+Set `SHADCN_TEST_CODE_RAIL=1` for both the browser capture and the DX12 example. Run the
+native example with `SHADCN_CAPTURE=1` for `plain` and `vertical` across Nova and Vega in
+both color modes, then run `python tools/compare_code_block.py --rail`. The scenarios measure
+the initial button step, short press, sustained hold, leave/reentry, release, and track repeat
+through the thumb's arrival. The native capture checks the actual thumb edge against the
+pointer within one physical pixel at the fixture scale. Chromium animates the initial step
+over several frames. The native rail applies it immediately. Each system's thumb geometry
+affects its final position as a share of the full scroll range. All eight scenes passed. The largest measured
+track-stop difference was 3.92% of total scroll range. The existing 24 layout and eight
+selection-drag scenes also passed.
+
+Remaining fidelity work includes the initial scrollbar step easing, Shift-click track jumping,
+automatic platform coarse-pointer detection, selection scrolling across nested viewport
+boundaries, and broader text and scrollbar rasterization on different systems.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

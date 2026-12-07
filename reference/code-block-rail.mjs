@@ -1,0 +1,79 @@
+export async function captureRailHold(page, kind) {
+  const vertical = kind === "vertical"
+  const pre = page.getByTestId("block").locator("pre")
+  await pre.waitFor()
+  const box = await pre.boundingBox()
+  const button = [box.x + box.width - 5, box.y + box.height - 5]
+  const outside = [box.x + box.width / 2, box.y + box.height / 2]
+  const offset = () => pre.evaluate((e, vertical) => vertical ? e.scrollTop : e.scrollLeft, vertical)
+  const reach = async target => {
+    await page.waitForFunction(({ vertical, target }) => {
+      const e = document.querySelector("pre")
+      return (vertical ? e.scrollTop : e.scrollLeft) >= target
+    }, { vertical, target }, { timeout: 2000 })
+    return offset()
+  }
+  await page.mouse.move(...button)
+  await page.mouse.down()
+  let first, repeated, paused, resumed
+  try {
+    first = await reach(39)
+    if (first > 40) throw Error(`Button's initial step exceeded 40 px: ${first}`)
+    repeated = await reach(100)
+    await page.mouse.move(...outside)
+    await page.waitForTimeout(130)
+    paused = await offset()
+    await page.waitForTimeout(140)
+    if (await offset() !== paused) throw Error("Pointer leaving the button did not pause the hold")
+    await page.mouse.move(...button)
+    resumed = await reach(paused + 60)
+  } finally {
+    await page.mouse.up()
+  }
+  await page.waitForTimeout(130)
+  const released = await offset()
+  await page.waitForTimeout(150)
+  const settled = await offset()
+  if (released !== settled) throw Error("Scrollbar still moved after release")
+
+  const reset = () => pre.evaluate(e => e.scrollTo({ left: 0, top: 0, behavior: "instant" }))
+  await reset()
+  await page.mouse.move(...button)
+  await page.mouse.down()
+  try {
+    await reach(39)
+  } finally {
+    await page.mouse.up()
+  }
+  await page.waitForTimeout(350)
+  const clickSettled = await offset()
+  if (clickSettled < 39 || clickSettled > 40) throw Error("A short press kept repeating")
+
+  await reset()
+  const track = vertical ? [button[0], box.y + box.height * 0.75] : [box.x + box.width * 0.75, button[1]]
+  const { trackPage, trackMaximum } = await pre.evaluate((e, vertical) => {
+    const view = vertical ? e.clientHeight : e.clientWidth
+    return { trackPage: view * 0.875, trackMaximum: (vertical ? e.scrollHeight : e.scrollWidth) - view }
+  }, vertical)
+  await page.mouse.move(...track)
+  await page.mouse.down()
+  let trackSettled
+  try {
+    await reach(trackPage + 10)
+    const deadline = performance.now() + 2500
+    trackSettled = await offset()
+    for (;;) {
+      await page.waitForTimeout(150)
+      const next = await offset()
+      if (next === trackSettled) break
+      if (performance.now() > deadline) throw Error("Held track did not stop at the thumb")
+      trackSettled = next
+    }
+    if (trackSettled >= trackMaximum) throw Error("Track hold overscrolled its thumb")
+  } finally {
+    await page.mouse.up()
+  }
+  await page.waitForTimeout(160)
+  if (await offset() !== trackSettled) throw Error("Track hold moved after release")
+  return { first, repeated, paused, resumed, released, settled, clickSettled, trackSettled, trackPage, trackMaximum }
+}

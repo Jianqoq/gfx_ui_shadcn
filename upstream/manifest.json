@@ -1444,8 +1444,11 @@
         "selection_reveals_the_pointer_rect_only_from_the_content_belt",
         "reveal_uses_local_geometry_and_only_available_scroll_travel",
         "outside_the_text_preserves_the_inline_coordinate_on_the_nearest_row",
+        "src/scroll_area/bar/thin/hold.rs",
         "reference/capture-code-block.mjs",
+        "reference/code-block-rail.mjs",
         "examples/code_block/capture.rs",
+        "examples/code_block/rail_capture.rs",
         "cli/tests/source_install.rs",
         "tools/compare_code_block.py",
         "src/theme/typography_tests.rs"

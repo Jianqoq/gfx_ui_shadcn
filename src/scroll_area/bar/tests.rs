@@ -138,7 +138,8 @@ fn thin_scrollbar_endpoint_moves_one_step_without_starting_a_thumb_drag() {
         area.configure(ctx, &theme, Default::default()).unwrap();
         area.inner
             .vertical
-            .use_thin_skin(&theme, ScrollOrientation::Vertical);
+            .use_thin_skin(ctx, &theme, ScrollOrientation::Vertical)
+            .unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
         let data = &area.inner.vertical.data;
         data.press(95.).unwrap();
@@ -176,7 +177,8 @@ fn thin_scrollbar_in_a_rtl_ancestor_uses_the_preformatted_viewports_direction() 
         .unwrap();
         area.inner
             .horizontal
-            .use_thin_skin(&theme, ScrollOrientation::Horizontal);
+            .use_thin_skin(ctx, &theme, ScrollOrientation::Horizontal)
+            .unwrap();
         let scroll = area.context();
         let rail = area.inner.horizontal.data.clone();
         crate::test_frames::idle(wrapper.as_mut(), ctx, (200., 100.)).unwrap();

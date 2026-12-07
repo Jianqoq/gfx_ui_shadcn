@@ -1,5 +1,5 @@
 //! Native thin preformatted rails reserve endpoint space and keep ordinary track input.
-use super::{Data, ScrollBar, ScrollOrientation};
+use super::{ScrollBar, ScrollOrientation};
 use crate::theme::Mode;
 use gfx_ui::{
     Color,
@@ -12,45 +12,14 @@ use gfx_ui::{
 };
 
 pub(super) const THICKNESS: f32 = 10.;
-const ENDPOINT_STEP: f32 = 40.;
+mod hold;
+pub(super) use hold::{Hold, Rail};
 
 pub(super) fn thumb_color(mode: Mode) -> Color {
     if mode == Mode::Dark {
         Color::rgb(107, 107, 107)
     } else {
         Color::rgb(140, 140, 140)
-    }
-}
-
-impl Data {
-    /// Browser scrollbar buttons and track paging are presses, while the thumb remains a drag.
-    pub(super) fn thin_press(&self, point: f32, before_thumb: bool) -> anyhow::Result<()> {
-        let Some(offset) = self.offset()? else {
-            return Ok(());
-        };
-        let span = self.geometry.get().span;
-        let endpoint = point < THICKNESS || point > span - THICKNESS;
-        let page = self
-            .context
-            .borrow()
-            .as_ref()
-            .and_then(|c| c.snapshot().ok())
-            .map_or(0., |s| {
-                if self.orientation.get_val() == ScrollOrientation::Horizontal {
-                    s.viewport.0
-                } else {
-                    s.viewport.1
-                }
-            });
-        let amount = if endpoint {
-            ENDPOINT_STEP
-        } else {
-            page * 0.875
-        };
-        self.set_offset(offset + if before_thumb { -amount } else { amount })?;
-        self.pressed.set(Some((point, offset)));
-        self.thin_drag.set(false);
-        Ok(())
     }
 }
 

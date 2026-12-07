@@ -126,11 +126,11 @@ impl CodeBlockContent {
         self.inner
             .inner
             .vertical
-            .use_thin_skin(theme, ScrollOrientation::Vertical);
+            .use_thin_skin(ctx, theme, ScrollOrientation::Vertical)?;
         self.inner
             .inner
             .horizontal
-            .use_thin_skin(theme, ScrollOrientation::Horizontal);
+            .use_thin_skin(ctx, theme, ScrollOrientation::Horizontal)?;
         let focus = self.inner.focus_visible_source();
         let scope = b.cell([focus.dependency()], move || Scope::Content {
             focus_visible: focus.get_val(),

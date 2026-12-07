@@ -12,9 +12,11 @@ import "./generated/reference.css"
 const params = new URLSearchParams(location.search)
 installDocumentTheme(params.get("style") ?? "nova", params.get("mode") ?? "light")
 const kind = params.get("case") ?? "plain"
-const plain = "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s"
+const rail = params.has("rail")
+const plain = rail ? "one two three four five six seven eight nine ten ".repeat(30)
+  : "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s"
 const numbered = "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}"
-const vertical = Array.from({ length: 14 }, (_, i) => "event " + String(i + 1).padStart(2, "0") + "  complete").join("\n")
+const vertical = Array.from({ length: rail ? 80 : 14 }, (_, i) => "event " + String(i + 1).padStart(2, "0") + "  complete").join("\n")
 const diff = [
   { variant: "highlighted" as const, text: "let threshold = 0.25;" },
   { variant: "removed" as const, text: "    stale_path_with_a_very_long_unbroken_identifier_in_the_middle()" },

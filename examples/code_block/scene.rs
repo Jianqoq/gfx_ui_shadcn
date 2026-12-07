@@ -74,10 +74,15 @@ impl Scene {
             }),
         )?;
         self.block.root.automation_id("code-block");
+        let rail = case.rail_capture();
         let (source, copy) = match case.kind.as_str() {
+            "plain" if rail => {
+                let plain = "one two three four five six seven eight nine ten ".repeat(30);
+                (plain.clone().into(), plain)
+            }
             "plain" => (PLAIN.into(), PLAIN.into()),
             "vertical" => {
-                let plain = (1..=14)
+                let plain = (1..=if rail { 80 } else { 14 })
                     .map(|index| format!("event {index:02}  complete"))
                     .collect::<Vec<_>>()
                     .join("\n");
@@ -136,6 +141,22 @@ impl Scene {
             }
             content.inner.inner.root.automation_id("code-content");
             content.inner.inner.viewport.automation_id("code-viewport");
+            if rail {
+                content.inner.inner.horizontal.automation_id("code-rail-x");
+                content.inner.inner.vertical.automation_id("code-rail-y");
+                content
+                    .inner
+                    .inner
+                    .horizontal
+                    .thumb_mut()
+                    .automation_id("code-thumb-x");
+                content
+                    .inner
+                    .inner
+                    .vertical
+                    .thumb_mut()
+                    .automation_id("code-thumb-y");
+            }
             let body = &mut content.inner.content_mut().inner;
             body.root.automation_id("code-body");
             body.text.automation_id("code-source");
@@ -183,6 +204,7 @@ fn register_readings(
     for (id, label) in [
         ("code.select", "Select code"),
         ("code.end-x", "Scroll code to the end"),
+        ("code.origin", "Scroll code to the start"),
         ("code.read", "Read code state"),
     ] {
         let source = source.clone();
@@ -192,6 +214,7 @@ fn register_readings(
             match id {
                 "code.select" => read.selection.select_all(),
                 "code.end-x" => { read.scroll.scroll_to(s.maximum().0, s.offset.1)?; }
+                "code.origin" => { read.scroll.scroll_to(0., 0.)?; }
                 _ => {
                     let options = read.options.get_val();
                     READING.lock().unwrap().replace(json!({
