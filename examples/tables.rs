@@ -65,6 +65,7 @@ fn main() -> anyhow::Result<()> {
                     "table-sections" => "light-section-order-first-header-cell-0-0",
                     "table-spans" => "light-span-mixed-cell-0-0",
                     "table-rtl" => "light-rtl-overflow-table",
+                    "table-columns" => "light-columns-pixels-table",
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
                     "table-caption-sizing" => "light-caption-word-table",

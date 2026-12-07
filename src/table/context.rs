@@ -11,6 +11,7 @@ use gfx_ui::{
     Color,
     build::BuildContext,
     ids::ElementId,
+    lib::taffy::ExpandedLengthPercentageAuto,
     semantics::{SemanticTablePart, TableCellPosition},
 };
 use std::collections::HashMap;
@@ -25,10 +26,16 @@ pub enum Kind {
     Head,
     Cell,
     Caption,
+    Column,
+    ColumnGroup,
 }
 impl Kind {
     pub fn cell(self) -> bool {
         matches!(self, Self::Head | Self::Cell)
+    }
+
+    pub fn column(self) -> bool {
+        matches!(self, Self::Column | Self::ColumnGroup)
     }
 
     fn row_group(self) -> bool {
@@ -53,6 +60,7 @@ pub(super) struct Scope {
     pub percentage_block_children: bool,
     pub block_flow: bool,
     pub content_wrapping: bool,
+    pub column_hidden: bool,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -73,6 +81,7 @@ impl Default for Scope {
             percentage_block_children: false,
             block_flow: false,
             content_wrapping: false,
+            column_hidden: false,
         }
     }
 }
@@ -131,10 +140,56 @@ fn collect_parts(
                 out.push(id);
                 continue;
             }
+            if entry.kind.column() {
+                continue;
+            }
         }
         collect_parts(ctx, live, id, matches, out)?;
     }
     Ok(())
+}
+
+fn declared_columns(
+    ctx: &BuildContext,
+    live: &Entries<Family>,
+    table: ElementId,
+) -> anyhow::Result<Vec<TableInlineSizing>> {
+    let mut parts = Vec::new();
+    // Transparent native wrappers may contain declarations. Other table parts are boundaries.
+    collect_parts(ctx, live, table, |_| true, &mut parts)?;
+    let mut declarations = Vec::new();
+    let mut children = Vec::new();
+    let visible = |id: &ElementId| {
+        let entry = &live[id];
+        entry.kind.column() && !entry.scope.get().unwrap_or_default().column_hidden
+    };
+    for id in parts.into_iter().filter(visible) {
+        let entry = &live[&id];
+        let group = entry.scope.get().unwrap_or_default();
+        if entry.kind == Kind::ColumnGroup {
+            collect_parts(ctx, live, id, |_| true, &mut children)?;
+            children.retain(|id| live[id].kind == Kind::Column && visible(id));
+        }
+        if children.is_empty() {
+            declarations.extend(std::iter::repeat_n(group.inline_sizing, group.span));
+            continue;
+        }
+        // A pixel width on the group is the default for columns without a preferred width.
+        // Chromium applies the group's percentage only to its implicit columns.
+        let fallback = group
+            .inline_sizing
+            .width
+            .filter(|width| matches!(width.expand(), ExpandedLengthPercentageAuto::Length(_)));
+        for id in children.drain(..) {
+            let scope = live[&id].scope.get().unwrap_or_default();
+            let mut sizing = scope.inline_sizing;
+            if sizing.width.is_none_or(|width| width.is_auto()) {
+                sizing.width = fallback;
+            }
+            declarations.extend(std::iter::repeat_n(sizing, scope.span));
+        }
+    }
+    Ok(declarations)
 }
 
 #[derive(Default)]
@@ -231,7 +286,8 @@ impl IndexFamily for Family {
                 .collect();
             let mut cells = vec![];
             let mut constraints = vec![];
-            let mut count = 0;
+            let declared = declared_columns(ctx, live, table.id)?;
+            let mut count = declared.len();
             let mut borders = vec![0.0_f32; rows.len() + 1];
             let mut occupied_until = Vec::<usize>::new();
             let mut managed_rows = vec![false; rows.len()];
@@ -353,6 +409,7 @@ impl IndexFamily for Family {
             let layout = columns(
                 count,
                 &constraints,
+                &declared,
                 scope.width,
                 scope.inline_sizing,
                 if captioned { scope.resolved_width } else { 0.0 },

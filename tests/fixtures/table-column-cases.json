@@ -1,0 +1,82 @@
+[
+  {
+    "id": "columns-pixels",
+    "width": 280,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":120}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[120,80,80]}
+  },
+  {
+    "id": "columns-percent",
+    "width": 280,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":"40%"}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[112,84,84]}
+  },
+  {
+    "id": "columns-span",
+    "width": 280,
+    "columnGroups": [{"span":2,"inlineSizing":{"width":70}}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[70,70,140]}
+  },
+  {
+    "id": "columns-group-fallback",
+    "width": 280,
+    "columnGroups": [{"inlineSizing":{"width":70},"columns":[{"inlineSizing":{"width":110}},{}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[110,70,100]}
+  },
+  {
+    "id": "columns-cell-min",
+    "width": 280,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":45}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20,"inlineSizing":{"minWidth":100}},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[100,90,90]}
+  },
+  {
+    "id": "columns-narrow",
+    "width": 280,
+    "inlineSizing": {"width":105},
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":120}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":108,"widths":[36,36,36]}
+  },
+  {
+    "id": "columns-auto",
+    "width": 280,
+    "inlineSizing": {"width":"auto"},
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":90}},{}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":162,"widths":[90,36,36]}
+  },
+  {
+    "id": "columns-extra-track",
+    "width": 280,
+    "columnGroups": [{"columns":[{},{},{},{"inlineSizing":{"width":80}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[66.65625,66.65625,66.6875]}
+  },
+  {
+    "id": "columns-rtl",
+    "width": 280,
+    "gridDirection": "rtl",
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":120}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[120,80,80]}
+  },
+  {
+    "id": "columns-minimum",
+    "width": 280,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":120,"minWidth":190,"maxWidth":80}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[190,45,45]}
+  },
+  {
+    "id": "columns-group-percent",
+    "width": 280,
+    "columnGroups": [{"inlineSizing":{"width":"50%"},"columns":[{},{}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}],
+    "expected": {"grid":280,"widths":[93.328125,93.328125,93.34375]}
+  }
+]

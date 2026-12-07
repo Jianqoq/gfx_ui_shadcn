@@ -6,11 +6,12 @@ const spans=Boolean(process.env.SHADCN_TEST_TABLE_ROW_SPAN);
 const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
 const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
 const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
+const columns=Boolean(process.env.SHADCN_TEST_TABLE_COLUMNS);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
 const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
-const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columns ? "table-columns" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 async function verifyCaptionAccessibility(page) {
  const session=await page.context().newCDPSession(page);
  try {
@@ -41,9 +42,30 @@ try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:captionSizing?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columns?"&columns":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(columns){
+   const fixtures=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/table-column-cases.json"),"utf8"));
+   for(const mode of ["light","dark"]){
+    const box=id=>rows.find(row=>row.id===`${mode}-${id}`).box;
+    for(const test of fixtures){
+     const grid=box(`${test.id}-table`);
+     assert.equal(grid.width,test.expected.grid,test.id);
+     let edge=test.gridDirection==="rtl"?grid.x+grid.width:grid.x;
+     for(const [index,width] of test.expected.widths.entries()){
+      const cell=box(`${test.id}-body-cell-0-${index}`);
+      assert.equal(cell.width,width,`${test.id} cell ${index}`);
+      const rightToLeft=test.gridDirection==="rtl";
+      assert.equal(rightToLeft?cell.x+cell.width:cell.x,edge,`${test.id} track ${index}`);
+      edge+=rightToLeft?-width:width;
+     }
+    }
+   }
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   if(wrapping){
    const box=id=>get(id).box;
    assert.equal(box("wrap-default-table").width,478.359375);

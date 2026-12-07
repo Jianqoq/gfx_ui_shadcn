@@ -13,6 +13,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
+    interaction::PointerEvents,
     layout::StyleExt,
     lib::taffy::{self, Display, Position},
     prelude::*,
@@ -56,6 +57,15 @@ pub(super) fn install(
 ) -> gfx_ui::errors::Result<()> {
     let (root, content) = surface.parts_mut();
     let kind = part.kind();
+    if kind.column() {
+        // Track declarations participate in the formatter without adding a visible or hit box.
+        root.position(absolute()).width(px(0.0)).height(px(0.0));
+        root.clip_children(true)
+            .exclude_from_semantics()
+            .set_pointer_events(PointerEvents::None);
+        content.exclude_from_semantics();
+        return Ok(());
+    }
     let b = &part.bindings;
     let f = part.facts();
     let table_element = match kind {
@@ -103,6 +113,7 @@ pub(super) fn install(
         .flex_shrink(0.0)
         .gap(px(0.0));
     match kind {
+        Kind::Column | Kind::ColumnGroup => unreachable!("track declarations are configured above"),
         Kind::Table => {
             content
                 .semantic_role(SemanticRole::Table)

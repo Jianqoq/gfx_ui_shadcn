@@ -7,6 +7,7 @@ import spanCases from "../tests/fixtures/table-row-span-cases.json";
 import sectionCases from "../tests/fixtures/table-section-cases.json";
 import controlCases from "../tests/fixtures/table-control-cases.json";
 import rtlCases from "../tests/fixtures/table-rtl-cases.json";
+import columnCases from "../tests/fixtures/table-column-cases.json";
 import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
 import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
@@ -48,6 +49,9 @@ function InvoiceTable({node,mode}) {
      {caption.text??caption}
     </TableCaption>
    )}
+   {node.columnGroups?.map((group,index)=><colgroup key={index} span={group.columns?undefined:group.span} style={group.inlineSizing}>
+    {group.columns?.map((column,index)=><col key={index} span={column.span} style={column.inlineSizing}/>)}
+   </colgroup>)}
    {node.sections ? node.sections.map(section=><TableRows key={section.id} rows={section.rows} name={section.id} prefix={section.id+"-"} kind={section.kind} id={id} blockSizing={section.blockSizing}/>) : <>
     <TableHeader data-testid={id("header")}><TableRow data-testid={id("head-row")}>{node.head.map((cell,index)=><TableHead key={index} data-testid={id(`head-${index}`)} style={{...cell.inlineSizing,textAlign:cell.align}}><CellContent cell={cell} id={id(`head-${index}`)}/></TableHead>)}</TableRow></TableHeader>
     <TableRows rows={node.rows} selected={node.selected} id={id}/>
@@ -73,7 +77,7 @@ export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
  const headerRoles=params.has("headerRoles");
  const captionSizing=params.has("captionSizing");
- const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = headerRoles ? headerRoleCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
  return <main style={{display:"flex",width:1040,minHeight:captionSizing?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

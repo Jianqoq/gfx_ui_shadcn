@@ -13,8 +13,9 @@ cases.add_argument('--inline-sizing',action='store_true')
 cases.add_argument('--block-sizing',action='store_true')
 cases.add_argument('--caption-sizing',action='store_true')
 cases.add_argument('--cell-wrapping',action='store_true')
+cases.add_argument('--columns',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-columns' if args.columns else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -98,6 +99,21 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.columns:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   for ident,node in nodes.items():
+    if not ident.endswith('-content'):
+     continue
+    box=node['box']
+    edge=round(box['x'])
+    y=round(box['y']+box['height']/2)
+    inside=round(box['x']+box['width']/2)
+    assert browser(inside,y)!=browser(edge-2,y),(style,ident,'reference has no boundary')
+    for x in (inside,edge-2):
+     assert max(abs(a-b) for a,b in zip(native(x,y),browser(x,y)))<=2,(style,ident,x,y)
+     samples+=1
+   continue
   if args.cell_wrapping:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

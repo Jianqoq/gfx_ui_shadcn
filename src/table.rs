@@ -10,7 +10,8 @@ mod sizing;
 mod skin;
 use gfx_ui::var::StateCell;
 pub use parts::{
-    Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
+    Table, TableBody, TableCaption, TableCell, TableColumn, TableColumnGroup, TableFooter,
+    TableHead, TableHeader, TableRow,
 };
 pub use sizing::{TableBlockSizing, TableInlineSizing};
 

@@ -34,6 +34,19 @@ enum WidthKind {
 }
 
 impl Measure {
+    fn from_column(sizing: TableInlineSizing) -> Self {
+        let minimum = pixels(sizing.min).unwrap_or(0.0);
+        let explicit = sizing.width.and_then(pixels);
+        // A declared width is a preferred size. An undersized grid can still reach
+        // its cell minima. Chromium does not use max-width on column boxes.
+        Self {
+            minimum,
+            preferred: explicit.unwrap_or(minimum).max(minimum),
+            fraction: sizing.width.and_then(percentage),
+            specified: explicit.is_some(),
+        }
+    }
+
     fn from_cell(cell: &CellWidth) -> Self {
         let insets = f64::from(cell.insets);
         let lower = pixels(cell.sizing.min).unwrap_or(0.0).max(insets);
@@ -86,11 +99,15 @@ impl Measure {
 pub(in crate::table) fn columns(
     count: usize,
     cells: &[CellWidth],
+    declared: &[TableInlineSizing],
     viewport: f32,
     sizing: TableInlineSizing,
     resolved_width: f32,
 ) -> ColumnLayout {
     let mut tracks = vec![Measure::default(); count];
+    for (track, sizing) in tracks.iter_mut().zip(declared) {
+        *track = Measure::from_column(*sizing);
+    }
     for cell in cells.iter().filter(|cell| cell.span == 1) {
         tracks[cell.column].merge(Measure::from_cell(cell));
     }
@@ -283,8 +300,14 @@ mod tests {
     fn every_row_contributes_and_extra_space_keeps_intrinsic_proportions() {
         let cells = [cell(0, 1, 20.0), cell(1, 1, 40.0), cell(0, 1, 30.0)];
         let sizing = TableInlineSizing::default();
-        assert_eq!(columns(2, &cells, 140.0, sizing, 0.0).widths, [60.0, 80.0]);
-        assert_eq!(columns(2, &cells, 10.0, sizing, 0.0).widths, [30.0, 40.0]);
+        assert_eq!(
+            columns(2, &cells, &[], 140.0, sizing, 0.0).widths,
+            [60.0, 80.0]
+        );
+        assert_eq!(
+            columns(2, &cells, &[], 10.0, sizing, 0.0).widths,
+            [30.0, 40.0]
+        );
     }
 
     #[test]
@@ -292,11 +315,11 @@ mod tests {
         let cells = [cell(0, 1, 20.0), cell(1, 1, 40.0), cell(1, 2, 100.0)];
         let sizing = TableInlineSizing::default();
         assert_eq!(
-            columns(3, &cells, 0.0, sizing, 0.0).widths,
+            columns(3, &cells, &[], 0.0, sizing, 0.0).widths,
             [20.0, 100.0, 0.0]
         );
-        assert_eq!(columns(3, &[], 90.0, sizing, 0.0).widths, [30.0; 3]);
-        assert!(columns(0, &[], 400.0, sizing, 0.0).widths.is_empty());
+        assert_eq!(columns(3, &[], &[], 90.0, sizing, 0.0).widths, [30.0; 3]);
+        assert!(columns(0, &[], &[], 400.0, sizing, 0.0).widths.is_empty());
     }
 
     #[test]
@@ -305,15 +328,15 @@ mod tests {
         cells[0].sizing = width(Length::length(180.0));
         let table = TableInlineSizing::default();
         close(
-            &columns(3, &cells, 300.0, table, 0.0).widths,
+            &columns(3, &cells, &[], 300.0, table, 0.0).widths,
             &[124.0, 80.0, 96.0],
         );
         close(
-            &columns(3, &cells, 480.0, table, 0.0).widths,
+            &columns(3, &cells, &[], 480.0, table, 0.0).widths,
             &[180.0, 136.359, 163.641],
         );
         cells[1].sizing = sizing(None, Length::length(260.0), Length::length(20.0));
-        let layout = columns(3, &cells, 360.0, table, 0.0);
+        let layout = columns(3, &cells, &[], 360.0, table, 0.0);
         assert_eq!(layout.column_budget, 420.0);
         close(&layout.widths, &[64.0, 260.0, 96.0]);
     }
@@ -329,23 +352,49 @@ mod tests {
         cells[3].sizing = width(Length::percent(0.68));
         let fill = TableInlineSizing::default();
         close(
-            &columns(3, &cells, 360.0, fill, 0.0).widths,
+            &columns(3, &cells, &[], 360.0, fill, 0.0).widths,
             &[108.797, 136.0, 115.203],
         );
         cells[3].sizing = width(Length::length(280.0));
         close(
-            &columns(3, &cells, 360.0, fill, 0.0).widths,
+            &columns(3, &cells, &[], 360.0, fill, 0.0).widths,
             &[117.313, 146.672, 96.016],
         );
         cells[0].sizing = width(Length::percent(0.4));
-        let auto = columns(3, &cells[..3], 360.0, width(Length::auto()), 0.0);
+        let auto = columns(3, &cells[..3], &[], 360.0, width(Length::auto()), 0.0);
         assert!((auto.column_budget - 293.328).abs() < 0.025);
         close(&auto.widths, &[117.328, 80.0, 96.0]);
         cells[0].sizing = width(Length::percent(0.9));
         cells[1].sizing = width(Length::percent(0.5));
         close(
-            &columns(3, &cells[..3], 360.0, fill, 0.0).widths,
+            &columns(3, &cells[..3], &[], 360.0, fill, 0.0).widths,
             &[184.0, 80.0, 96.0],
+        );
+    }
+
+    #[test]
+    fn declared_track_preferences_fit_the_grid_and_preserve_cell_minima() {
+        let rectangle = |column| cell(column, 1, 36.0);
+        let cells = [rectangle(0), rectangle(1), rectangle(2)];
+        let declaration = [width(Length::length(120.0))];
+        let fill = TableInlineSizing::default();
+        close(
+            &columns(3, &cells, &declaration, 280.0, fill, 0.0).widths,
+            &[120.0, 80.0, 80.0],
+        );
+        let narrow = columns(3, &cells, &declaration, 105.0, fill, 0.0);
+        assert_eq!(narrow.column_budget, 108.0);
+        assert_eq!(narrow.widths, [36.0; 3]);
+
+        let spanning = cell(0, 2, 60.0);
+        let declared = [width(Length::length(140.0)), width(Length::length(50.0))];
+        close(
+            &columns(2, &[spanning], &declared, 280.0, fill, 0.0).widths,
+            &[206.3125, 73.6875],
+        );
+        close(
+            &columns(2, &[], &declared, 280.0, fill, 0.0).widths,
+            &[206.3125, 73.6875],
         );
     }
 }

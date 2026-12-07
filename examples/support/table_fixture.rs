@@ -28,6 +28,7 @@ pub fn cases() -> Value {
         "table-sections" => include_str!("../../tests/fixtures/table-section-cases.json"),
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
+        "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
         "table-sizing" => include_str!("../../tests/fixtures/table-inline-sizing-cases.json"),
         "table-block-sizing" => include_str!("../../tests/fixtures/table-block-sizing-cases.json"),
         "table-caption-sizing" => {
@@ -52,6 +53,8 @@ pub fn capture_name() -> &'static str {
         "table-block-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_SIZING").is_some() {
         "table-sizing"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMNS").is_some() {
+        "table-columns"
     } else if std::env::var_os("SHADCN_TEST_TABLE_RTL").is_some() {
         "table-rtl"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CONTROLS").is_some() {
@@ -205,7 +208,7 @@ fn cells(
         let label = value
             .as_str()
             .or_else(|| value["text"].as_str())
-            .unwrap()
+            .unwrap_or_default()
             .to_owned();
         let row_span = value["rowSpan"].as_u64().unwrap_or(1) as usize;
         let sizing = inline_sizing(&value)?;
@@ -410,6 +413,9 @@ fn table(
         for (id, value) in captions {
             caption(&host, &theme, id, value)?;
         }
+        if let Some(groups) = node["columnGroups"].as_array() {
+            column_groups(&host, &theme, groups)?;
+        }
         if let Some(groups) = node["sections"].as_array() {
             return sections(&host, &theme, &prefix, groups);
         }
@@ -475,6 +481,43 @@ fn table(
     } else {
         host.push_with::<Table, _>(move |table, ctx| setup(table.as_mut(), ctx))
             .map_err(anyhow::Error::from)?;
+    }
+    Ok(())
+}
+
+fn column_groups(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    groups: &[Value],
+) -> gfx_ui::errors::Result<()> {
+    for group in groups {
+        let group = group.clone();
+        let theme = theme.clone();
+        host.push_with::<TableColumnGroup, _>(move |part, ctx| {
+            part.configure(ctx, &theme)?;
+            part.set_span(group["span"].as_u64().unwrap_or(1) as usize);
+            if let Some(sizing) = inline_sizing(&group)? {
+                part.set_inline_sizing(ctx, sizing)?;
+            }
+            if let Some(columns) = group["columns"].as_array() {
+                for column in columns {
+                    let column = column.clone();
+                    let theme = theme.clone();
+                    part.handle()
+                        .push_with::<TableColumn, _>(move |part, ctx| {
+                            part.configure(ctx, &theme)?;
+                            part.set_span(column["span"].as_u64().unwrap_or(1) as usize);
+                            if let Some(sizing) = inline_sizing(&column)? {
+                                part.set_inline_sizing(ctx, sizing)?;
+                            }
+                            Ok(())
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+            }
+            Ok(())
+        })
+        .map_err(anyhow::Error::from)?;
     }
     Ok(())
 }

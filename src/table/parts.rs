@@ -104,7 +104,10 @@ pub struct TablePart<R: Recipe> {
 }
 fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TablePart<R>>> {
     let mut inner = R::Surface::build(ctx)?;
-    let part = Part::new(ctx, inner.as_ref(), R::KIND)?;
+    let mut part = Part::new(ctx, inner.as_ref(), R::KIND)?;
+    if R::KIND == Kind::Table || R::KIND.cell() {
+        part.verify_layout_inputs(ctx)?;
+    }
     let _source_children = (R::KIND.cell() || R::KIND == Kind::Row)
         .then(|| data::Provider::children_host(ctx, inner.content()))
         .transpose()?;
@@ -156,14 +159,14 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         None
     };
     let borders = inner.rules_mut().map(borders::Layer::install);
-    let inline_sizing = if R::KIND == Kind::Table || R::KIND.cell() {
+    let inline_sizing = if R::KIND == Kind::Table || R::KIND.cell() || R::KIND.column() {
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Some(bindings)
     } else {
         None
     };
-    let block_sizing = if R::KIND != Kind::Caption {
+    let block_sizing = if R::KIND != Kind::Caption && !R::KIND.column() {
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Some(bindings)
@@ -196,6 +199,15 @@ fn before<R: Recipe>(
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
+    if R::KIND.column() {
+        let visible = v.inner.before_compute_layout(ctx, visible)?;
+        // A track has no measured extent to change when it is hidden. Publish that
+        // layout input directly so a cached column allocation cannot outlive it.
+        let mut scope = v.scope.get_val();
+        scope.column_hidden = !visible;
+        v.scope.set_if_changed(scope);
+        return Ok(visible);
+    }
     if let Some(flow) = &v.table_flow {
         flow.prepare(ctx)?;
     }
@@ -420,6 +432,8 @@ part!(TableHeader, HeaderRecipe, Header);
 part!(TableBody, BodyRecipe, Body);
 part!(TableFooter, FooterRecipe, Footer);
 part!(TableCaption, CaptionRecipe, Caption);
+part!(TableColumn, ColumnRecipe, Column);
+part!(TableColumnGroup, ColumnGroupRecipe, ColumnGroup);
 impl TablePart<RootRecipe> {
     /// Set the inline sizing of the document grid inside its existing scroll viewport.
     pub fn set_inline_sizing<'a>(
@@ -499,8 +513,35 @@ plain!(
     HeaderRecipe,
     BodyRecipe,
     FooterRecipe,
-    CaptionRecipe
+    CaptionRecipe,
+    ColumnRecipe,
+    ColumnGroupRecipe
 );
+
+macro_rules! columns {
+    ($($recipe:ident),*) => {$(
+        impl TablePart<$recipe> {
+            /// Declare this column's inline dimensions. A group's own sizing describes its
+            /// implicit columns when it has no authored column children.
+            pub fn set_inline_sizing<'a>(
+                &self,
+                ctx: &BuildContext,
+                sizing: impl Into<VarCellArg<'a, TableInlineSizing>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.bind_inline_sizing(ctx, sizing.into())
+            }
+
+            /// Repeat the declaration for 1 to 1,000 contiguous columns. A group with explicit
+            /// column children uses those children's spans instead of its own.
+            pub fn set_span(&self, span: usize) {
+                let mut scope = self.scope.get_val();
+                scope.span = span.clamp(1, 1000);
+                self.scope.set_if_changed(scope);
+            }
+        }
+    )*};
+}
+columns!(ColumnRecipe, ColumnGroupRecipe);
 impl TablePart<RowRecipe> {
     pub fn configure(
         &mut self,

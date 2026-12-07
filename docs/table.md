@@ -124,6 +124,35 @@ An ordinary wrapped heading keeps a 40px floor and can grow to fit its text.
 [CSS Tables column measures](https://www.w3.org/TR/css-tables-3/#column-measures)
 [CSS Text overflow-wrap](https://www.w3.org/TR/css-text-3/#overflow-wrap-property)
 
+## Declared columns
+
+Add `TableColumn` to `Table::handle()` or insert it under `TableColumnGroup`. The parts contribute
+to the shared layout without creating a cell, focus target, or pointer target. Use
+`set_inline_sizing` for the track's preferred and minimum width, and `set_span` to repeat its
+declaration. The group span applies only when it has no visible column children. A group's pixel
+width supplies the default for explicit children with automatic width. Its percentage applies to
+implicit columns. The current Chromium reference applies a track's pixel minimum and ignores its
+maximum.
+
+The formatter expands the declarations in source order and merges them with cell measurements
+before spanning cells contribute. A preferred width may shrink when space is limited by the
+grid's width. An explicit minimum and the cell content minimum still contribute to the grid's
+width floor. Declared tracks can extend past the final cell and count in the native table model
+without creating a data cell. RTL moves the first logical track to the right.
+
+A track has no measured size of its own. Hiding a declaration therefore publishes visibility as
+a layout input and rechecks the table and cell allocations before the frame settles. Previously,
+an allocator driven only by cell measurements had no place to apply a declaration shared by rows.
+Width-source changes, visibility changes, and group removal preserve existing cell identities.
+
+Set `SHADCN_TEST_TABLE_COLUMNS=1` for the native example and browser capture and run
+`python tools/compare_tables.py --columns --paint`. The eleven fixtures agree across Nova and
+Vega in both palettes. They match 396 boxes within 0.020828 logical pixels and 264 solid samples
+within two levels per channel. The fixtures cover implicit group spans, explicit group defaults,
+the width floor, intrinsic grid width, extra tracks, and RTL order.
+[Nova DX12](screenshots/native-table-columns-nova.png) and
+[Nova Chromium](screenshots/browser-table-columns-nova.png) show the same cases.
+
 ## Caption width and wrapping
 
 The layout uses the largest min-content contribution of the captions as a width floor. An
@@ -396,7 +425,7 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Separately declared columns, mixed inline and block descendants, broader percentage descendant sizing with
+Column paint and `visibility: collapse`, mixed inline and block descendants, broader percentage descendant sizing with
 out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,

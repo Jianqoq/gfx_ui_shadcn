@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 54 | 32 |
+| table | in_progress | src/table.rs | 59 | 36 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1714,6 +1714,11 @@ The native test also checks live source replacement with retained cell identity.
 Percentage widths inside cells resolve after column allocation. Seven installed Chromium cases
 exercise ordinary, minimum and maximum widths, overflow and nested RTL blocks.
 [Percentage widths inside cells](table.md#percentage-widths-inside-cells)
+
+Declared columns and column groups contribute independently of cells. The allocator handles pixel
+and percentage preferences, repeated tracks, cell minima, extra tracks and RTL order. Eleven
+Nova and Vega scenes match 396 native/browser boxes and 264 solid samples across both palettes.
+[Declared columns](table.md#declared-columns)
 
 Table also resolves authored block sizes through the grid, section and row allocator. In Nova
 and Vega, five pinned browser scenes match 208 native geometry measurements and 20 collapsed-rule
