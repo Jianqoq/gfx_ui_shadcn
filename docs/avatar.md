@@ -193,6 +193,10 @@ window projection, independent Avatars and adjacent groups share the
 ordinary foreground queue. Native hard clips and each Portal surface own
 their respective scopes. Paint and pointer order use the same accepted
 frame's foreground targets with the original event paths and geometry.
+The default and large Badge SVGs now paint over their surface. The same
+element ID was previously promoted a second time inside its own foreground
+scope, which moved the opaque surface after the SVG. Promotion now applies
+to descendants of that scope and keeps the scope owner's surface at its base.
 
 An authored transform establishes a paint and input boundary for its
 descendants, including a zero translation. The runtime previously derived
@@ -218,14 +222,21 @@ updates when a source boundary changes without a logical tree mutation.
 and light/dark themes. `examples/avatars.rs` opens real native windows from the same 17 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
 compares 332 nonempty native/browser boxes (maximum deviation 0.010406px) and
-400 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
-stroke transect samples and 24 overlap pixels. The overlap
+432 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
+stroke transect samples, 24 overlap pixels and 32 visible Badge stroke samples. The overlap
 cases cover a group, independent Avatars, adjacent groups and a hard-clipped
 row, plus transformed Avatars with zero and nonzero translation. Each overlap
 pixel distinguishes the foreground badge from the following Avatar's fallback.
 Fractional side edges use geometry comparison because native and browser pixel
 coverage differs there. The renderer regression validates pixels and hit targets in immediate
 and retained DX12 recordings, and repeats after removing and restoring the identity transform.
+
+An offscreen DX12 comparison using `CaptureSize` and Chromium device scale at
+125%, 150% and 200% matched 996 geometry boxes within 0.011px, 72 overlap samples
+exactly, and all 96 Badge stroke-arm visibility checks. Each static transform is
+set on the first native frame.
+The SVG intersection coverage and fractional raster phase still differ at
+individual pixels.
 
 ```text
 cargo test --release --features dx12
@@ -264,11 +275,6 @@ dimensions. Four DX12 profiles retained the 32px image contribution during the e
 cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
-
-The default and large badge SVGs still need a paint regression. At the large light badge
-intersection, the browser draws RGB 193 and the native capture remains RGB 23, the badge fill.
-The preceding revision shows the same gap. Temporarily disabling foreground promotion restores
-the inherited SVG ink in both themes, isolating the issue to foreground recording.
 
 Verify additional physical window deadlines, broader nested/render-as composition,
 nested transform and effect stacking, fractional/DPR

@@ -185,7 +185,11 @@ fn node(
             if let Some(x) = translate_x {
                 host.push_with::<Motion<Avatar>, _>(move |motion, ctx| {
                     configure(&mut motion.view, ctx)?;
-                    motion.configure_motion(ctx, MotionProps::new().animate(visual().x(x)))?;
+                    // The reference declares a static transform. The native fixture starts there.
+                    motion.configure_motion(
+                        ctx,
+                        MotionProps::new().initially_target().animate(visual().x(x)),
+                    )?;
                     Ok(())
                 })
             } else {

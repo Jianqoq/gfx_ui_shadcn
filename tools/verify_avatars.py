@@ -27,6 +27,29 @@ for case in references:
                     assert max(abs(x-y) for x,y in zip(a.getpixel(point),b.getpixel(point)))<=5,(style,name,'SVG stroke width/phase',point,a.getpixel(point),b.getpixel(point))
                     pixels+=1
     for mode in ['light','dark']:
+        for name in ('badge-default', 'badge-large'):
+            icon = source[f'{mode}-{name}-badge-icon']['box']
+            badge = source[f'{mode}-{name}-badge']['box']
+            cx = round(icon['x'] + icon['width'] / 2)
+            cy = round(icon['y'] + icon['height'] / 2)
+            fill_point = (cx, round(badge['y'] + 1))
+            native_fill, browser_fill = a.getpixel(fill_point)[0], b.getpixel(fill_point)[0]
+            for dx, dy in ((-2, 0), (1, 0), (0, -2), (0, 1)):
+                point = (cx + dx, cy + dy)
+                actual, expected = a.getpixel(point)[0], b.getpixel(point)[0]
+                expected_ink = expected - browser_fill
+                native_ink = actual - native_fill
+                assert abs(expected_ink) > 80, (style, mode, name, point, expected_ink)
+                if abs(icon['x'] - round(icon['x'])) < 0.0001:
+                    assert abs(actual - expected) <= 3, (style, mode, name, point, actual, expected)
+                else:
+                    # Chromium and native place a fractional SVG stroke at different pixel phases.
+                    # Compare the presence and polarity of all four arms of the visible cross.
+                    assert (
+                        native_ink * expected_ink > 0
+                        and 2 * abs(native_ink) >= abs(expected_ink)
+                    ), (style, mode, name, point, actual, expected)
+                pixels += 1
         for case_name in (
             'group-default', 'standalone-overlap', 'cross-group-overlap', 'clipped-overlap',
             'identity-transform-overlap', 'translated-overlap',
