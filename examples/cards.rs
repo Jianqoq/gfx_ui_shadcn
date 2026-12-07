@@ -4,6 +4,10 @@ mod capture;
 use capture::metrics;
 #[path = "support/card_fixture.rs"]
 mod fixture;
+#[path = "../tests/support/frames.rs"]
+mod frames;
+#[path = "support/card_raster.rs"]
+mod raster;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -14,26 +18,38 @@ use gfx_ui_shadcn::{
         input::{Key, NamedKey},
         macros::{app, component},
         semantics::{AutomationSnapshot, AutomationValue, SemanticRole},
+        var::StateCell,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER},
 };
 use std::time::Duration;
+const WIDTH: u32 = 1040;
+const HEIGHT: u32 = 1000;
+
+fn style() -> Style {
+    if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
+        Style::Vega
+    } else {
+        Style::Nova
+    }
+}
+
 #[component(hierarchy:root)]
 struct Scene {
     #[child]
     root: DynChildren,
+    #[default(StateCell::new(false))]
+    raster_saved: StateCell<bool>,
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
-    fn init(self: &mut Box<Self>, _ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let style = if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
-            Style::Vega
-        } else {
-            Style::Nova
-        };
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let group = std::env::var("SHADCN_CARD_GROUP").unwrap_or_else(|_| "composition".into());
-        fixture::populate(&mut self.root, style, &group)?;
+        fixture::populate(&mut self.root, style(), &group)?;
+        if raster::enabled() {
+            raster::register(self, ctx)?;
+        }
         Ok(())
     }
 }
@@ -223,8 +239,8 @@ async fn capture_direction(
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Card parts".into(),
-        width: 1040,
-        height: 1000,
+        width: WIDTH,
+        height: HEIGHT,
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -232,7 +248,7 @@ fn main() -> anyhow::Result<()> {
     })
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
-        let style = if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
+        let style = if style() == Style::Vega {
             "vega"
         } else {
             "nova"
@@ -240,7 +256,7 @@ fn main() -> anyhow::Result<()> {
         let group = std::env::var("SHADCN_CARD_GROUP").unwrap_or_else(|_| "composition".into());
         let first = format!(
             "light-{}",
-            fixture::cases()[&group][0]["id"].as_str().unwrap()
+            fixture::group_nodes(&group)?[0]["id"].as_str().unwrap()
         );
         std::fs::create_dir_all("artifacts")?;
         let scenario = gfx_ui::automation::AutomationScenario::new("native-cards").step(
@@ -250,6 +266,9 @@ fn main() -> anyhow::Result<()> {
                 let group = group.clone();
                 async move {
                     ui.wait_for_id(&first).visible().await?;
+                    if raster::enabled() {
+                        return raster::drive(&ui).await;
+                    }
                     ui.move_mouse((1020.0, 980.0)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     let snapshot = ui.semantics_snapshot().await?;
@@ -292,5 +311,7 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(1, scenario);
     }
-    AppRunner::new(Demo { window }).run(())
+    AppRunner::new(Demo { window })
+        .on_message::<raster::Capture>(|_, app, _| raster::save(&mut app.window, style()))
+        .run(())
 }

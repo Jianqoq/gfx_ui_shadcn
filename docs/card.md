@@ -425,8 +425,8 @@ supply their own preferred fallback locale in the same paragraph. The shared
 text flow keeps span metadata and selects each physical face before layout.
 
 Card review still covers the visual order of mixed fonts in an RTL word,
-broader arbitrary native content composition, and raster cases at additional
-display scales. App migration and legacy retirement remain part of the registry
+broader arbitrary native content composition, and glyph rasterization. App migration
+and legacy retirement remain part of the registry
 goal.
 
 The browser capture scopes dependency scanning to its own entry. The 20 DX12 windows
@@ -461,6 +461,34 @@ distinguish hidden elements from retained source-absent siblings.
 ![Official installed Card](screenshots/browser-cards-nova-composition.png)
 
 ![Native edge images and Vega shadow](screenshots/native-cards-vega-media.png)
+
+## Display scale and fractional edges
+
+The installed Card fits its box edges in logical pixels before applying display
+scale. Device-pixel fitting shifted the ring, image and border to different rows
+when the same authored box had fractional dimensions. Card, Header and Footer
+use the renderer's layout pixel grid. CardImage takes that fitted box and aligns
+the image draw again at the device scale. The positioning-aware overflow mask
+uses the owner's fitted padding edge for visual clipping, while pointer geometry
+continues to use the exact layout bounds.
+[CSS rounded overflow clipping](https://www.w3.org/TR/css-backgrounds-3/#corner-clipping)
+
+Run `node reference/capture-card-scales.mjs`, capture the `cards` example with
+`SHADCN_CAPTURE=1` and `SHADCN_CARD_SCALES=1` for both styles, then run
+`python tools/compare_card_scales.py`. The matrix includes the default and small
+compositions, first and last image corners, and authored fractional positions,
+widths and heights. The example captures through the live DX12 device at
+100%, 125%, 150% and 200%, without altering Windows display settings.
+
+The 24 frame pairs agree across 768 authored boxes within 0.014648 logical
+pixels. The 1,376 paint samples differ by at most two RGB levels, or three on
+the composited Vega shadow edge. All 128 image corner masks match within one
+physical pixel. The separate positioned-overflow fixture also passes native
+paint and pointer checks in each style and palette.
+
+[Comparison report](screenshots/card-scale-comparison.json) ·
+[Chromium edge capture at 150%](screenshots/browser-card-scale-vega-raster-150.png) ·
+[DX12 edge capture at 150%](screenshots/native-card-scale-vega-raster-150.png)
 
 ## Authored alignment inheritance
 

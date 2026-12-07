@@ -1,0 +1,21 @@
+[
+  {
+    "kind": "card",
+    "id": "fractional-surface",
+    "width": 237.375,
+    "height": 63.5,
+    "marginLeft": 0.375
+  },
+  {
+    "kind": "card",
+    "id": "fractional-image",
+    "size": "sm",
+    "width": 236.75,
+    "marginLeft": 1.375,
+    "children": [
+      {"kind": "image", "id": "fractional-image-leading", "height": 46.375},
+      {"kind": "content", "id": "fractional-image-content", "height": 34.125},
+      {"kind": "footer", "id": "fractional-image-footer", "height": 39.5, "border": true}
+    ]
+  }
+]

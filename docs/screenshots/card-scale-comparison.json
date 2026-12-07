@@ -1,0 +1,9 @@
+{
+  "frame_pairs": 24,
+  "layout_boxes": 768,
+  "largest_layout_delta": 0.0146484375,
+  "paint_samples": 1376,
+  "largest_channel_delta": 2,
+  "largest_shadow_edge_channel_delta": 3,
+  "image_corner_masks": 128
+}

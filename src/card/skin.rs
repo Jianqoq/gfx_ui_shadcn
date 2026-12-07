@@ -6,7 +6,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::BuildContext,
-    elements::DynChildren,
+    elements::{DynChildren, RectPixelSnapGrid},
     layout::StyleExt,
     lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
     prelude::*,
@@ -44,6 +44,10 @@ pub(super) fn install(
     match kind {
         Kind::Card => {
             let space = spacing(part);
+            // The installed CSS snaps box edges in layout pixels before scaling
+            // the ring, shadow and overflow boundary to the device.
+            root.surface_mut()
+                .pixel_snap_grid(RectPixelSnapGrid::Layout);
             // CSS overflow-hidden clips flow and positioned descendants owned by this
             // containing block. An intermediate static Card must let outside anchors through.
             root.surface_mut().clip_children_follow_positioning(true);
@@ -107,6 +111,8 @@ pub(super) fn install(
         }
         Kind::Header => {
             let space = spacing(part);
+            root.surface_mut()
+                .pixel_snap_grid(RectPixelSnapGrid::Layout);
             root.display(grid())
                 .contain_inline_size(true)
                 .gap(px(4.0))
@@ -180,6 +186,8 @@ pub(super) fn install(
         }
         Kind::Footer => {
             let space = spacing(part);
+            root.surface_mut()
+                .pixel_snap_grid(RectPixelSnapGrid::Layout);
             root.display(flex())
                 .align_items(align_center())
                 .pad_left(&space)

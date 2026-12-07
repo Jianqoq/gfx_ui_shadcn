@@ -75,6 +75,9 @@ fn decorate<W: Widget + StyleExt>(widget: &mut W, node: &Value, prefix: &str) {
     if let Some(gap) = node["gap"].as_f64() {
         widget.gap(px(gap as f32));
     }
+    if let Some(left) = node["marginLeft"].as_f64() {
+        widget.margin_left(px(left as f32));
+    }
 }
 
 fn attributes(node: &Value) -> State<Attributes> {
@@ -349,14 +352,23 @@ fn append(
         other => Err(anyhow::anyhow!("unknown Card acceptance element {other}").into()),
     }
 }
+pub fn group_nodes(group: &str) -> anyhow::Result<Vec<Value>> {
+    if group == "raster" {
+        return Ok(serde_json::from_str(include_str!(
+            "../../tests/fixtures/card-raster-cases.json"
+        ))?);
+    }
+    cases()[group]
+        .as_array()
+        .cloned()
+        .ok_or_else(|| anyhow::anyhow!("unknown Card acceptance group {group}"))
+}
+
 pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::errors::Result<()> {
     root.width(pct(100.0))
         .height(pct(100.0))
         .flex_direction(flex_row());
-    let nodes = cases()[group]
-        .as_array()
-        .ok_or_else(|| anyhow::anyhow!("unknown Card acceptance group"))?
-        .clone();
+    let nodes = group_nodes(group)?;
     for (prefix, mode) in [("light", Mode::Light), ("dark", Mode::Dark)] {
         let heading = format!("Card · {group}");
         let link_panel =

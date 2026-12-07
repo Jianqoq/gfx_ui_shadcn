@@ -6,7 +6,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect},
+    elements::{DynChildren, Rect, RectPixelSnapGrid},
     layout::StyleExt,
     macros::component,
     props::BorderRadius,
@@ -68,6 +68,9 @@ impl<W: CardImageSurface> CardImageRender<W> {
         let tokens = theme.tokens.clone();
         self.root
             .card_image_surface_mut()
+            // A replaced image fits its logical box, then snaps the image draw
+            // to device pixels. The containing Card clips on the logical grid.
+            .pixel_snap_grid(RectPixelSnapGrid::LayoutThenDevice)
             .border_radius(&part.bindings.cell(
                 [facts.dependency(), tokens.dependency()],
                 move || {

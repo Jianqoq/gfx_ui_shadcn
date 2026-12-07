@@ -503,7 +503,7 @@ component to verified parity.
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 38 | 290 |
+| card | in_progress | src/card.rs | 42 | 293 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
@@ -1515,6 +1515,11 @@ columns. Direct and Header-nested absolute children now follow the browser's con
 overflow policy in all four profiles. Positioning, layout and the rounded hit boundary are checked
 as the same Card changes position. Broader composition and raster review remain open.
 See [Card details](card.md).
+
+Physical scale captures now exercise Card composition, edge images and fractional boxes at
+100%, 125%, 150% and 200% in both palettes and styles. Card's painted surfaces choose the
+layout pixel grid, and the renderer applies the same fitted padding edge to positioned overflow.
+[Card display scale](card.md#display-scale-and-fractional-edges)
 
 
 ## Native Empty composition

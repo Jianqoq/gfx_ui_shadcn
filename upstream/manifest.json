@@ -960,9 +960,16 @@
         "tests/portal_css_boundaries.rs",
         "src/card/container/tests.rs",
         "src/data/source/tests.rs",
-        "examples/card_authored_image.rs"
+        "examples/card_authored_image.rs",
+        "tests/fixtures/card-raster-cases.json",
+        "reference/capture-card-scales.mjs",
+        "examples/support/card_raster.rs",
+        "tools/compare_card_scales.py"
       ],
       "visual_captures": [
+        "docs/screenshots/card-scale-comparison.json",
+        "docs/screenshots/browser-card-scale-vega-raster-150.png",
+        "docs/screenshots/native-card-scale-vega-raster-150.png",
         "docs/screenshots/native-cards-nova-composition.png",
         "docs/screenshots/browser-cards-nova-composition.png",
         "docs/screenshots/native-cards-nova-selectors.png",

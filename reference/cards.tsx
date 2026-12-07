@@ -5,6 +5,7 @@ import {
 import { Button } from "./generated/components/button";
 import { SpacingDemo } from "./card-spacing";
 import cases from "../tests/fixtures/card-cases.json";
+import rasterCases from "../tests/fixtures/card-raster-cases.json";
 
 const parts = {
   card: Card, header: CardHeader, title: CardTitle, description: CardDescription,
@@ -76,7 +77,7 @@ function ContainerDemo({ node, prefix }) {
 }
 
 function Node({ node, prefix }) {
-  const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize, dir, gap, font } = node;
+  const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize, dir, gap, font, marginLeft } = node;
   if (kind === "raw-text") return text;
   if (kind === "spacing-demo") return <SpacingDemo node={node} prefix={prefix} />;
   if (kind === "container-demo") return <ContainerDemo node={node} prefix={prefix} />;
@@ -88,6 +89,7 @@ function Node({ node, prefix }) {
       ...(hidden ? { display: "none" } : {}),
       ...(height !== undefined ? { height } : {}),
       ...(width !== undefined ? { width } : {}),
+      ...(marginLeft !== undefined ? { marginLeft } : {}),
       ...(gap !== undefined ? { gap } : {}),
       ...(font !== undefined ? { fontFamily: font } : {}),
       ...(spacing !== undefined ? { "--card-spacing": spacing + "px" } : {}),
@@ -133,7 +135,7 @@ export function Cards({ style, theme }) {
           }}
         >
           <h2 style={{ fontSize: 16, lineHeight: "24px", fontWeight: 500 }}>Card · {group}</h2>
-          {cases[group].map(node => <Node key={node.id} node={node} prefix={mode} />)}
+          {(group === "raster" ? rasterCases : cases[group]).map(node => <Node key={node.id} node={node} prefix={mode} />)}
         </section>
       ))}
     </div>
