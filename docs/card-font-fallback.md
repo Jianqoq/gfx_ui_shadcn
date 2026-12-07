@@ -254,6 +254,32 @@ run indices are `[0, 3, 2, 1, 4, 5, 6, 7]`, while native uses
 `visualOrderMismatches`. Add `--require-inline-order` to enforce this gate
 when auditing full parity. The word-order difference keeps Card in progress.
 
+### Official upstream recheck
+
+On 2026-12-07, the renderer's locked revision
+`5ea7aae78611652a6c88ba84d8ef3e3099fb32cf` and
+[official main `b07cb90`](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/shape.rs)
+both fail the same two dependency-only Release regressions. They require only
+the two Windows system fonts and use no gfx_ui layout or rendering.
+
+- Shape `اب /` at `Level::rtl()` with the first five UTF-8 bytes in Arial
+  and the slash at `5..6` in Consolas. The correct glyph start order is
+  `[5, 4, 2, 0]`; both revisions produce `[4, 2, 0, 5]`. The all-Arial RTL
+  and mixed-font LTR controls preserve the correct order.
+- In one Buffer, set rich spans `Options `, `الحساب`, ` / `, `الحساب` and
+  ` · Details` with the same fonts. Tag the two Arabic spans and the separator
+  with distinct metadata. At 16px in a 400px row, inspect the physical x bounds
+  of their non-whitespace glyphs. The slash must fall between the two words.
+  On both unmodified revisions, the first forced-LTR `Wrap::Word` case places
+  it after both words, matching the existing Card failure.
+
+A local upstream test preserved the shaper's order within each compatible
+font run and placed those runs in RTL visual order within the word. Both
+regressions passed, including LTR and RTL paragraph bases with `Wrap::Word`
+and `Wrap::None`. The runtime dependencies still reference the official
+revisions. The installed Card comparison continues to require the original
+visible order. [Unicode bidirectional reordering rules](https://www.unicode.org/reports/tr9/#Reordering_Resolved_Levels)
+
 ## Reproduction
 
 ```powershell
