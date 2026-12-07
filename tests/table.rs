@@ -4,13 +4,13 @@ use gfx_ui_shadcn::{
     data::DataAttributes,
     gfx_ui::{
         build::Widget,
-        elements::{DynChildId, DynChildrenHandle, Rect},
+        elements::{DynChildId, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
         lib::taffy::{Dimension, FlexWrap},
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
-        var::StateCell,
+        var::{State, StateCell},
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     table::*,
@@ -959,6 +959,71 @@ fn hiding_a_wide_row_releases_its_column_constraint_without_remounting_survivors
         );
     });
 }
+#[test]
+fn captions_expose_live_visible_content_in_the_document_table() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.inner.content.automation_id("caption-document");
+        let shown = StateCell::new(true);
+        let text = State::new("Account balances".to_owned());
+        let t = theme.clone();
+        let visibility = shown.clone();
+        let content = text.clone();
+        table
+            .handle()
+            .push_with::<TableCaption, _>(move |caption, ctx| {
+                caption.configure(ctx, &t)?;
+                caption.automation_id("native-caption");
+                caption.visible(&visibility);
+                let content = content.clone();
+                caption
+                    .handle()
+                    .push_with::<Text, _>(move |text, _| {
+                        text.text(&content);
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .unwrap();
+        let mut identity = None;
+        for (value, visible) in [
+            ("Account balances", true),
+            ("Daily balances", true),
+            ("Hidden balances", false),
+            ("Closing balances", true),
+        ] {
+            text.set(value.to_owned());
+            shown.set(visible);
+            let snapshot = frames::idle(table.as_mut(), ctx, (300.0, 400.0)).unwrap();
+            let document = snapshot
+                .unique_node_by_automation_id("caption-document")
+                .unwrap();
+            let caption = snapshot.unique_node_by_automation_id("native-caption");
+            if visible {
+                let caption = caption.unwrap();
+                assert_eq!(caption.role, SemanticRole::Caption);
+                assert!(document.children.contains(&caption.id));
+                assert_eq!(*identity.get_or_insert(caption.id), caption.id);
+                assert!(caption.children.iter().any(|id| {
+                    let child = snapshot.node(*id).unwrap();
+                    child.role == SemanticRole::Label && child.name.as_deref() == Some(value)
+                }));
+            } else {
+                assert!(caption.is_none());
+                assert!(
+                    !snapshot
+                        .nodes
+                        .iter()
+                        .any(|node| node.name.as_deref() == Some(value))
+                );
+            }
+        }
+    });
+}
+
 #[test]
 fn multiple_bottom_captions_reserve_independent_space_and_keep_authored_order() {
     with_build_context(|ctx| {

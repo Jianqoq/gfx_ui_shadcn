@@ -4800,6 +4800,7 @@
         "tests/fixtures/table-block-sizing-cases.json",
         "caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal",
         "tests/fixtures/table-caption-sizing-cases.json",
+        "captions_expose_live_visible_content_in_the_document_table",
         "live_cell_wrapping_reallocates_columns_and_row_height_without_remounting",
         "tests/fixtures/table-cell-wrapping-cases.json",
         "tests/fixtures/table-control-cases.json",

@@ -11,6 +11,31 @@ const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
 const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
 const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+async function verifyCaptionAccessibility(page) {
+ const session=await page.context().newCDPSession(page);
+ try {
+  const {root}=await session.send("DOM.getDocument");
+  for (const mode of ["light","dark"]) {
+   const selector='[data-testid="'+mode+'-caption-multiple-table"]';
+   const table=page.locator(selector);
+   const {nodeId}=await session.send("DOM.querySelector",{nodeId:root.nodeId,selector});
+   const inspect=async()=>{
+    const {nodes}=await session.send("Accessibility.getPartialAXTree",{nodeId,fetchRelatives:false});
+    const node=nodes.find(node=>node.role?.value==="table");
+    return [node?.name?.value,node?.description?.value];
+   };
+   assert.deepEqual(await inspect(),["Short report",undefined]);
+   await table.evaluate(node=>node.setAttribute("aria-label","Explicit table name"));
+   assert.deepEqual(await inspect(),["Explicit table name","Short report"]);
+   await table.evaluate(node=>{node.removeAttribute("aria-label");node.caption.hidden=true;});
+   assert.deepEqual(await inspect(),["VeryLongCaptionWithoutAnyBreakOpportunity",undefined]);
+   await table.evaluate(node=>node.caption.remove());
+   assert.deepEqual(await inspect(),["VeryLongCaptionWithoutAnyBreakOpportunity",undefined]);
+  }
+ } finally {
+  await session.detach();
+ }
+}
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
@@ -67,6 +92,7 @@ try {
     return {id:node.dataset.testid,box:{x,y,width,height}};
    }));
    await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}-scroll.png`)});
+   await verifyCaptionAccessibility(page);
    all.push({style,rows,scrolled});
    continue;
   }

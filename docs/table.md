@@ -152,6 +152,16 @@ and do not imply the interactive Grid keyboard contract. The core's distinct nat
 and row-count metadata have a failed-first adapter regression. TableRowState.selected is the
 source data-state visual input; it does not invent aria-selected or a row-click transaction.
 
+TableCaption publishes the live text of its authored descendants through the native semantic tree.
+The platform uses the first visible caption for the table's accessible name. An authored name or
+usable name reference takes precedence and leaves the caption available as the description.
+An authored description has priority. Previously the caption published a role but its ordinary
+text and its relationship to the document table were missing from the native name calculation.
+The caption now uses the shared descendant text and table name rules. Edits and visibility changes
+retain the table and caption identities. The Chromium acceptance scene verifies the first caption,
+authored name precedence, and both hiding and removing the first caption in Nova and Vega.
+[HTML table name and description mappings](https://w3c.github.io/html-aam/#table-element-accessible-name-computation)
+
 Hover binds one retained color transition to the actual row. Shared-column inputs, child handles
 and text content are not replaced by hover/selection. Reconfiguration retires the prior selected
 source and timeline. Validation rejects foreign/retired windows before retiring working bindings.

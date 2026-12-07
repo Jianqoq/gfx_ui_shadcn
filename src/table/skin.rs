@@ -275,6 +275,7 @@ pub(super) fn install(
         }
         Kind::Caption => {
             root.semantic_role(SemanticRole::Caption);
+            root.semantics_handle().set_name_from_descendant_text(true);
             let a = f.clone();
             root.width(&b.cell([a.dependency()], move || {
                 if a.get_val().in_table {
