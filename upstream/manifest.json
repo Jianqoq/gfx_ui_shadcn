@@ -4788,6 +4788,11 @@
         "grid_direction_rebinds_and_mirrors_spans_without_reversing_physical_cell_alignment",
         "rtl_scroll_keeps_physical_consumption_and_reclamps_on_direction_change",
         "tests/fixtures/table-rtl-cases.json",
+        "authored_table_width_and_column_preference_are_resolved_for_every_row",
+        "columns_budget_intrinsic_minima_before_distributing_preferred_widths",
+        "constrained_widths_on_spans_and_automatic_grid_percentages_stay_shared",
+        "inline_sizing_rejects_negative_and_nonfinite_declarations",
+        "tests/fixtures/table-inline-sizing-cases.json",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
@@ -4808,7 +4813,11 @@
         "docs/screenshots/native-table-rtl-vega.png",
         "docs/screenshots/native-table-rtl-vega-scroll.png",
         "docs/screenshots/browser-table-rtl-vega.png",
-        "docs/screenshots/browser-table-rtl-vega-scroll.png"
+        "docs/screenshots/browser-table-rtl-vega-scroll.png",
+        "docs/screenshots/native-table-sizing-nova.png",
+        "docs/screenshots/browser-table-sizing-nova.png",
+        "docs/screenshots/native-table-sizing-vega.png",
+        "docs/screenshots/browser-table-sizing-vega.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

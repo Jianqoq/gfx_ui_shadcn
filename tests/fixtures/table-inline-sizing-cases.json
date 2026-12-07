@@ -1,0 +1,43 @@
+[
+  {
+    "id": "sizing-preferred",
+    "width": 360,
+    "inlineSizing": {"width": 300},
+    "head": [{"text": "", "width": 48, "height": 20, "inlineSizing": {"width": 180}}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}]]
+  },
+  {
+    "id": "sizing-minimum",
+    "width": 360,
+    "head": [{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20, "inlineSizing": {"minWidth": 260}}, {"text": "", "width": 80, "height": 20}]],
+    "selected": 0
+  },
+  {
+    "id": "sizing-percent",
+    "width": 360,
+    "head": [{"text": "", "width": 48, "height": 20, "inlineSizing": {"width": "60%", "maxWidth": "40%"}}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}]]
+  },
+  {
+    "id": "sizing-auto",
+    "width": 360,
+    "inlineSizing": {"width": "auto"},
+    "head": [{"text": "", "width": 48, "height": 20, "inlineSizing": {"width": "40%"}}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}]]
+  },
+  {
+    "id": "sizing-spans",
+    "width": 360,
+    "gridDirection": "rtl",
+    "head": [{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 30, "height": 20, "span": 2, "inlineSizing": {"width": "68%"}}, {"text": "", "width": 80, "height": 20}]]
+  },
+  {
+    "id": "sizing-max",
+    "width": 360,
+    "inlineSizing": {"width": "100%", "minWidth": 260, "maxWidth": 300},
+    "head": [{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}],
+    "rows": [[{"text": "", "width": 48, "height": 20}, {"text": "", "width": 64, "height": 20}, {"text": "", "width": 80, "height": 20}]]
+  }
+]

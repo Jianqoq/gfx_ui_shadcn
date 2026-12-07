@@ -93,6 +93,78 @@ fn columns_share_all_rows_and_resize_without_remounting_cells() {
         assert!((a.bounds.width - 600.0 * 116.0 / 212.0).abs() < 0.01);
     });
 }
+
+#[test]
+fn authored_table_width_and_column_preference_are_resolved_for_every_row() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(360.0));
+        table.inner.content.automation_id("inline-grid");
+        let grid_sizing =
+            |width| TableInlineSizing::new(Some(px(width).into()), auto(), auto()).unwrap();
+        let width = StateCell::new(grid_sizing(300.0));
+        table.set_inline_sizing(ctx, &width).unwrap();
+        let t = theme.clone();
+        table
+            .handle()
+            .push_with::<TableRow, _>(move |row, ctx| {
+                row.configure(ctx, &t, &TableRowState::default())?;
+                for (index, width) in [48.0, 64.0, 80.0].into_iter().enumerate() {
+                    let t = t.clone();
+                    row.handle()
+                        .push_with::<TableHead, _>(move |cell, ctx| {
+                            cell.configure(ctx, &t, TableCellProps::default())?;
+                            cell.automation_id(format!("inline-head-{index}"));
+                            if index == 0 {
+                                cell.set_inline_sizing(ctx, grid_sizing(180.0))?;
+                            }
+                            rect(&cell.handle(), width)
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        row(&table.handle(), &theme, "inline-body", &[48.0, 64.0, 80.0]);
+        let mut original = None;
+        for (grid, expected) in [
+            (300.0, [124.0, 80.0, 96.0]),
+            (480.0, [180.0, 136.36363, 163.63637]),
+        ] {
+            width.set_if_changed(grid_sizing(grid));
+            let frame = frames::idle(table.as_mut(), ctx, (360.0, 180.0)).unwrap();
+            let grid_node = frame.unique_node_by_automation_id("inline-grid").unwrap();
+            assert_eq!(grid_node.bounds.width, grid);
+            assert_eq!(ctx.tree.layout(table.id()).unwrap().size.width, 360.0);
+            let mut ids = Vec::new();
+            for (index, expected) in expected.into_iter().enumerate() {
+                let head_id = format!("inline-head-{index}");
+                let cell_id = format!("inline-body-cell-{index}");
+                let head = frame.unique_node_by_automation_id(&head_id).unwrap();
+                let cell = frame.unique_node_by_automation_id(&cell_id).unwrap();
+                assert_eq!(head.bounds.width, cell.bounds.width);
+                assert!((head.bounds.width - expected).abs() < 0.001);
+                ids.extend([head.id, cell.id]);
+            }
+            assert_eq!(*original.get_or_insert_with(|| ids.clone()), ids);
+        }
+        table
+            .set_inline_sizing(ctx, TableInlineSizing::default())
+            .unwrap();
+        width.set(grid_sizing(90.0));
+        let frame = frames::idle(table.as_mut(), ctx, (360.0, 180.0)).unwrap();
+        assert_eq!(
+            frame
+                .unique_node_by_automation_id("inline-grid")
+                .unwrap()
+                .bounds
+                .width,
+            360.0,
+        );
+    });
+}
 #[test]
 fn table_inherits_rtl_for_both_columns_and_the_overflow_viewport() {
     with_build_context(|ctx| {

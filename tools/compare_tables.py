@@ -8,8 +8,9 @@ cases.add_argument('--row-spans',action='store_true')
 cases.add_argument('--sections',action='store_true')
 cases.add_argument('--controls',action='store_true')
 cases.add_argument('--rtl',action='store_true')
+cases.add_argument('--inline-sizing',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -73,6 +74,19 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.inline_sizing:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   for mode in ['light','dark']:
+    box=nodes[f'{mode}-sizing-minimum-table']['box']
+    edge=round(nodes[f'{mode}-sizing-minimum-row-0']['box']['y'])
+    viewport=round(box['x'])
+    for x,visible in [(viewport+4,True),(viewport+356,True),(viewport+364,False)]:
+     left,right=native(x,edge),browser(x,edge)
+     assert (right!=browser(x,edge-2))==visible,(style,mode,x,'reference preferred width clip')
+     assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,x,left,right)
+     samples+=1
+   continue
   if args.rtl:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

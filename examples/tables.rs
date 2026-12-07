@@ -65,6 +65,7 @@ fn main() -> anyhow::Result<()> {
                     "table-sections" => "light-section-order-first-header-cell-0-0",
                     "table-spans" => "light-span-mixed-cell-0-0",
                     "table-rtl" => "light-rtl-overflow-table",
+                    "table-sizing" => "light-sizing-preferred-table",
                     _ => "light-default-cell-0-0",
                 };
                 ui.wait_for_id(case).visible().await?;

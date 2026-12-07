@@ -1,10 +1,11 @@
 use super::{
-    CellAlign, TableCellProps, TableRowState, borders,
+    CellAlign, TableCellProps, TableInlineSizing, TableRowState, borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
 };
 use crate::{
+    bindings::Bindings,
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     native_alias::native_alias,
     theme::Theme,
@@ -77,6 +78,7 @@ pub struct TablePart<R: Recipe> {
     part: Part,
     selectors: Option<selectors::Part>,
     scope: StateCell<Scope>,
+    sizing: Option<Bindings>,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     cell_flow: Option<LayoutDirectionReading>,
@@ -125,11 +127,19 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         None
     };
     let borders = inner.rules_mut().map(borders::Layer::install);
+    let sizing = if R::KIND == Kind::Table || R::KIND.cell() {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        Some(bindings)
+    } else {
+        None
+    };
     Ok(Box::new(TablePart {
         inner,
         part,
         selectors,
         scope: StateCell::new(Scope::default()),
+        sizing,
         hover,
         table_flow,
         cell_flow,
@@ -164,7 +174,9 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
     if R::KIND.cell() {
         let natural = ctx.tree.layout(v.inner.content().id())?;
         let cell = ctx.tree.layout(v.id())?;
-        scope.width = natural.size.width + cell.padding.left + cell.padding.right;
+        scope.inline_insets =
+            cell.padding.left + cell.padding.right + cell.border.left + cell.border.right;
+        scope.width = natural.size.width + scope.inline_insets;
         scope.height = natural.size.height + cell.padding.top + cell.padding.bottom;
     }
     if R::KIND == Kind::Caption {
@@ -193,6 +205,27 @@ fn hit<R: Recipe>(
 }
 native_alias!([<R:Recipe>] TablePart<R> => R::Surface,build:build,before:before,hit:hit,after:after);
 impl<R: Recipe> TablePart<R> {
+    fn bind_inline_sizing(
+        &self,
+        ctx: &BuildContext,
+        sizing: VarCellArg<'_, TableInlineSizing>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.part.validate(ctx)?;
+        let bindings = self.sizing.as_ref().unwrap();
+        bindings.clear();
+        let scope = self.scope.clone();
+        let apply = move |value| {
+            let mut current = scope.get_val();
+            current.inline_sizing = value;
+            scope.set_if_changed(current);
+        };
+        match sizing {
+            VarCellArg::Value(value) => apply(value),
+            VarCellArg::State(source) => bindings.watch(source, apply),
+        }
+        Ok(())
+    }
+
     pub fn handle(&self) -> DynChildrenHandle {
         self.inner.content().handle()
     }
@@ -249,6 +282,15 @@ part!(TableBody, BodyRecipe, Body);
 part!(TableFooter, FooterRecipe, Footer);
 part!(TableCaption, CaptionRecipe, Caption);
 impl TablePart<RootRecipe> {
+    /// Set the inline sizing of the document grid inside its existing scroll viewport.
+    pub fn set_inline_sizing<'a>(
+        &self,
+        ctx: &BuildContext,
+        sizing: impl Into<VarCellArg<'a, TableInlineSizing>>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.bind_inline_sizing(ctx, sizing.into())
+    }
+
     /// Apply a fixed or live direction to the document table only, as `dir` on the source
     /// table element. Pass `None` to inherit again. The viewport keeps its own direction.
     pub fn set_grid_direction(
@@ -286,6 +328,15 @@ impl TablePart<RowRecipe> {
 macro_rules! cell {
     ($($recipe:ident),*) => {$(
         impl TablePart<$recipe> {
+            /// Contribute an inline size constraint to every row that uses these columns.
+            pub fn set_inline_sizing<'a>(
+                &self,
+                ctx: &BuildContext,
+                sizing: impl Into<VarCellArg<'a, TableInlineSizing>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.bind_inline_sizing(ctx, sizing.into())
+            }
+
             pub fn configure(
                 &mut self,
                 ctx: &mut BuildContext,

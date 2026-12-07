@@ -1,4 +1,5 @@
 //! Table membership and formatting facts follow committed native ancestry, cached by source changes.
+use super::TableInlineSizing;
 use super::layout::{CellHeight, CellWidth, columns, rows as row_heights};
 use crate::{
     layout_direction::LayoutDirection,
@@ -35,6 +36,8 @@ pub(super) struct Scope {
     pub row_span: usize,
     pub rule_color: Option<Color>,
     pub direction: LayoutDirection,
+    pub inline_sizing: TableInlineSizing,
+    pub inline_insets: f32,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -45,6 +48,8 @@ impl Default for Scope {
             row_span: 1,
             rule_color: None,
             direction: LayoutDirection::Ltr,
+            inline_sizing: TableInlineSizing::default(),
+            inline_insets: 0.0,
         }
     }
 }
@@ -241,6 +246,8 @@ impl IndexFamily for Family {
                             column,
                             span,
                             intrinsic: scope.width,
+                            insets: scope.inline_insets,
+                            sizing: scope.inline_sizing,
                         });
                         cells.push(Placement {
                             id: cell,
@@ -255,10 +262,9 @@ impl IndexFamily for Family {
                 group_start = group_end;
             }
             let scope = table.scope.get().unwrap_or_default();
-            let available = scope.width;
-            let widths = columns(count, &constraints, available);
-            let column_edges = edges(&widths);
-            let width = column_edges[count].max(available);
+            let layout = columns(count, &constraints, scope.width, scope.inline_sizing);
+            let column_edges = edges(&layout.widths);
+            let width = column_edges[count].max(layout.width);
             let heights = managed_rows.iter().any(|&managed| managed).then(|| {
                 let constraints: Vec<_> = cells
                     .iter()

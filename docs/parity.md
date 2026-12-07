@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 22 | 16 |
+| table | in_progress | src/table.rs | 27 | 20 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1705,6 +1705,11 @@ Table's viewport and grid now resolve direction independently. Inherited RTL rev
 and changes the scroll origin, while a grid-only declaration leaves the viewport's direction.
 The native and pinned-browser direction scenes match 296 boxes, 44 rule samples and 20 text
 positions, including physical-left headers and logical-start body cells.
+
+The Table allocator now resolves explicit grid widths and shared column constraints from each
+cell's sizing declaration. The six native and pinned-browser sizing cases match 400 geometry
+measurements and 12 clipped-boundary samples. The native test also checks live source replacement
+with retained cell identity.
 
 
 ## Native Avatar parts

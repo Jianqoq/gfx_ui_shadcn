@@ -15,7 +15,7 @@ anonymous formatting hosts for their authored content. They are not independentl
 Cells share one window-local formatting family. After actual native layout, each unwrapped content
 host publishes its natural dimensions plus the actual padding. Source changes invalidate one
 cached structural pass; it collects constraints across every row, keeps nested tables separate,
-resolves increasing colspan constraints and distributes surplus space proportionally. A viewport
+resolves increasing colspan constraints and distributes surplus space to eligible columns. A viewport
 smaller than the content minimum scrolls instead of crushing the columns. It never guesses widths
 from string lengths or defines a different grid per row. The automatic-width model follows the
 unwrapped case of the [CSS table formatting model](https://www.w3.org/TR/CSS22/tables.html#auto-table-layout).
@@ -67,6 +67,25 @@ before assigning tracks fixes that cause and preserves the native identities and
 the first section is removed. Native layout order puts those two sections around the ordinary
 grid flow. A leading footer with rows paints its own exterior top rule.
 [CSS table row-group ordering](https://www.w3.org/TR/css-tables-3/#table-structure)
+
+## Inline size declarations
+
+`Table::width` sets the scroll viewport's width. `Table::set_inline_sizing` applies border-box
+width, min-width, and max-width to the document grid. The same method on TableHead and TableCell
+contributes a constraint to the shared column allocator. A declaration can be fixed or backed by a
+`StateCell<TableInlineSizing>`. Replacing it retires the previous subscription and retains the
+table's nodes and their identities.
+
+The source grid fills the viewport by default. Explicit auto width fits the available inline space
+using the grid's intrinsic measures. Grid percentages resolve against the viewport, and column
+percentages resolve against the used grid width. Cell percentage maximums limit percentage width
+contributions. As in Chromium's automatic table layout, cell percentage minimums are ignored.
+
+Previously the allocator used a single natural width and always distributed against the viewport.
+It now reserves each column's minimum before distributing width toward its percentage or specified
+preference. Surplus goes to automatic columns first, weighted by their preferred widths. A
+spanning declaration contributes to its full logical column range, including in RTL.
+[CSS table width distribution](https://www.w3.org/TR/css-tables-3/#width-distribution-algorithm)
 
 ## Semantics, state and input
 
@@ -156,6 +175,17 @@ samples within two RGB levels, and 20 text positions within two logical pixels.
 [Nova browser after scrolling](screenshots/browser-table-rtl-nova-scroll.png) show the retained
 scroll positions and span gaps.
 
+For inline sizing, set `SHADCN_TEST_TABLE_SIZING=1` for both captures and run
+`python tools/compare_tables.py --inline-sizing --paint`. The six cases exercise a preferred pixel
+width under a smaller grid width, a column minimum that overflows the viewport, capped percentages,
+an intrinsically sized auto grid, percentage spans in RTL, and a maximum on the grid width.
+Fixed-size inline content makes both track width and content placement measurable. The native
+regression changes the live grid width and restores the source default through the same API.
+Nova and Vega in both palettes match 400 boxes within 0.009949 logical pixels and 12 clipping
+and boundary paint samples within two RGB levels.
+[Nova DX12 sizing](screenshots/native-table-sizing-nova.png) and
+[Nova browser sizing](screenshots/browser-table-sizing-nova.png) show the same six cases.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -179,8 +209,9 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Explicit/min/max/percentage row and column constraints beyond the automatic formatting cases,
-non-default wrapping and empty/misparented HTML table repair remain required. Broader nested
+Explicit block-axis heights, wrapped intrinsic measures, caption minimum widths, additional
+inline sizing rules for separately declared columns, and empty or misparented HTML table repair
+remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 table header/cell accessibility relationships, broader nested direction and bidirectional text,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
