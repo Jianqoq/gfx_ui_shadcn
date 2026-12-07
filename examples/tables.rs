@@ -5,6 +5,8 @@ mod capture;
 mod fixture;
 #[path = "support/table_keyboard.rs"]
 mod keyboard;
+#[path = "support/table_scrollbar.rs"]
+mod scrollbar;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -63,6 +65,11 @@ fn main() -> anyhow::Result<()> {
             "source table geometry and noninteractive row hover",
             move |ui| async move {
                 let name = fixture::capture_name();
+                if name == "table-scrollbar" {
+                    ui.wait_for_id("light-keyboard-before").visible().await?;
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    return scrollbar::run(&ui, style).await;
+                }
                 if name == "table-keyboard" {
                     ui.wait_for_id("light-keyboard-before").visible().await?;
                     ui.move_mouse((1000.0, 1050.0)).await?;

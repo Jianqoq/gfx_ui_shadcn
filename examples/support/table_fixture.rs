@@ -35,7 +35,9 @@ pub fn cases() -> Value {
         "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
         "table-column-paint" => include_str!("../../tests/fixtures/table-column-paint-cases.json"),
         "table-mixed-flow" => include_str!("../../tests/fixtures/table-mixed-flow-cases.json"),
-        "table-keyboard" => include_str!("../../tests/fixtures/table-keyboard-cases.json"),
+        "table-keyboard" | "table-scrollbar" => {
+            include_str!("../../tests/fixtures/table-keyboard-cases.json")
+        }
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -59,6 +61,8 @@ pub fn capture_name() -> &'static str {
         "table-mixed-flow"
     } else if std::env::var_os("SHADCN_TEST_TABLE_KEYBOARD").is_some() {
         "table-keyboard"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_SCROLLBAR").is_some() {
+        "table-scrollbar"
     } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
@@ -438,6 +442,10 @@ fn table(
     let prefix = prefix.to_owned();
     let setup = move |table: &mut Table, ctx: &mut BuildContext| -> gfx_ui::errors::Result<()> {
         table.configure(ctx, &theme)?;
+        if std::env::var_os("SHADCN_CAPTURE").is_some() && capture_name() != "table-scrollbar" {
+            // The standard Playwright reference hides viewport scrollbar chrome.
+            table.set_scrollbar_mode(ctx, TableScrollbarMode::Hidden)?;
+        }
         if let Some(sizing) = inline_sizing(&node)? {
             table.set_inline_sizing(ctx, sizing)?;
         }
@@ -785,7 +793,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                     .gap(px(24.0))
                     .align_items(align_start());
                 panel.surface_mut().color(theme.tokens.get_val().background);
-                let keyboard = capture_name() == "table-keyboard";
+                let keyboard = matches!(capture_name(), "table-keyboard" | "table-scrollbar");
                 if keyboard {
                     keyboard_sentinel(&panel.handle(), theme.clone(), prefix, "Before")?;
                 }

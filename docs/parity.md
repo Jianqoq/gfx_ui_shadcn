@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 75 | 60 |
+| table | in_progress | src/table.rs | 81 | 72 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1754,6 +1754,11 @@ renderer. The wrapping check includes capped widths, emergency word breaks and a
 The Table semantic snapshot now uses the grid's committed coordinates and header identities.
 The native tests cover spanning cells, RTL, section order and live visibility.
 [Table semantics](table.md#semantics-state-and-input)
+
+The Windows Table viewport now displays and operates a classic scrollbar when the grid
+overflows. Both Nova and Vega compare DX12 with Chromium for available gutter space,
+draggable thumb, track and endpoint input, and keyboard focus across pointer actions.
+[Table scrollbar](table.md#classic-horizontal-scrollbar)
 
 
 ## Native Avatar parts

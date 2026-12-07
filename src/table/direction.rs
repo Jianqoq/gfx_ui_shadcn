@@ -1,5 +1,5 @@
 //! The scroll container and the document table resolve their own inline direction.
-use super::parts::Surface;
+use super::parts::TableGridSurface;
 use crate::{
     bindings::Bindings,
     layout_direction::{
@@ -25,17 +25,21 @@ pub(super) struct Flow {
 impl Flow {
     pub fn install(
         ctx: &mut BuildContext,
-        surface: &mut impl Surface,
+        surface: &mut TableGridSurface,
     ) -> gfx_ui::errors::Result<Self> {
-        let (viewport, grid) = surface.parts_mut();
-        let viewport_reading = use_layout_direction(ctx, viewport)?;
+        let viewport_reading = use_layout_direction(ctx, surface.root.as_ref())?;
         let viewport_flow = viewport_reading.source();
+        let grid = surface.content.as_mut();
         let reading = use_layout_direction(ctx, grid)?;
         let styles = Bindings::default();
-        styles.attach(ctx, viewport.id())?;
-        viewport.layout_direction(&styles.cell([viewport_flow.dependency()], move || {
+        styles.attach(ctx, surface.root.id())?;
+        let direction = styles.cell([viewport_flow.dependency()], move || {
             viewport_flow.get_val().unwrap_or_default()
-        }));
+        });
+        surface.root.layout_direction(&direction);
+        // The inner scrollport is the flex parent of the oversized scroll plane.
+        // It must place inline-start at the right edge for an inherited RTL viewport.
+        surface.viewport.layout_direction(&direction);
         let flow = reading.source();
         let layout = flow.clone();
         grid.layout_direction(&styles.cell([layout.dependency()], move || {

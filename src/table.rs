@@ -16,6 +16,25 @@ pub use parts::{
 };
 pub use sizing::{TableBlockSizing, TableInlineSizing};
 
+/// Presentation of the horizontal scrollbar on the table's overflow viewport.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TableScrollbarMode {
+    /// Reserve a gutter for the draggable scrollbar when content overflows.
+    Classic,
+    /// Leave the gutter out while keeping wheel, keyboard and focus scrolling.
+    Hidden,
+}
+
+impl Default for TableScrollbarMode {
+    fn default() -> Self {
+        if cfg!(target_os = "windows") {
+            Self::Classic
+        } else {
+            Self::Hidden
+        }
+    }
+}
+
 /// Column visibility after track sizing, corresponding to `visibility` on a col or colgroup.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum TableColumnVisibility {

@@ -1,6 +1,6 @@
 use super::{
     CellAlign, TableBlockSizing, TableCellProps, TableColumnVisibility, TableHeadScope,
-    TableInlineSizing, TableRowState, background, borders,
+    TableInlineSizing, TableRowState, TableScrollbarMode, background, borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
@@ -14,7 +14,7 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, SceneInfo, Widget},
-    elements::{CanvasView, DynChildren, DynChildrenHandle},
+    elements::{CanvasView, DynChildren, DynChildrenHandle, ScrollBarX},
     layout::BlockInlineLayout,
     lib::taffy::{Display, ExpandedDimension, ExpandedLengthPercentageAuto},
     macros::{WidgetTrace, component},
@@ -33,10 +33,16 @@ pub struct TableSurface {
     pub content: DynChildren,
 }
 #[doc(hidden)]
-#[component(hierarchy:root {grid {background content {rules}}})]
+#[component(hierarchy:root {viewport {grid {background content {rules}}} gutter {scrollbar}})]
 pub struct TableGridSurface {
     #[child]
     pub root: DynChildren,
+    #[child]
+    pub(super) viewport: DynChildren,
+    #[child]
+    pub(super) gutter: DynChildren,
+    #[child]
+    pub(super) scrollbar: ScrollBarX,
     #[child]
     #[view_transform]
     pub grid: DynChildren,
@@ -53,8 +59,8 @@ pub struct TableGridSurface {
 pub trait Surface: Widget + gfx_ui::layout::StyleExt {
     fn content(&self) -> &DynChildren;
     fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren);
-    fn scroll_plane_mut(&mut self) -> &mut DynChildren {
-        self.parts_mut().1
+    fn table_surface_mut(&mut self) -> Option<&mut TableGridSurface> {
+        None
     }
     fn layers_mut(&mut self) -> Option<(&mut CanvasView, &mut CanvasView)> {
         None
@@ -75,8 +81,8 @@ impl Surface for TableGridSurface {
     fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren) {
         (&mut self.root, &mut self.content)
     }
-    fn scroll_plane_mut(&mut self) -> &mut DynChildren {
-        &mut self.grid
+    fn table_surface_mut(&mut self) -> Option<&mut TableGridSurface> {
+        Some(self)
     }
     fn layers_mut(&mut self) -> Option<(&mut CanvasView, &mut CanvasView)> {
         Some((&mut self.background, &mut self.rules))
@@ -166,15 +172,13 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
             Ok(())
         });
     }
-    let scroll = if R::KIND == Kind::Table {
-        Some(super::scroll::Scroll::install(ctx, inner.as_mut())?)
+    let (scroll, table_flow) = if let Some(surface) = inner.table_surface_mut() {
+        (
+            Some(super::scroll::Scroll::install(ctx, surface)?),
+            Some(Flow::install(ctx, surface)?),
+        )
     } else {
-        None
-    };
-    let table_flow = if R::KIND == Kind::Table {
-        Some(Flow::install(ctx, inner.as_mut())?)
-    } else {
-        None
+        (None, None)
     };
     let content_flow = if R::KIND.cell() || R::KIND == Kind::Caption {
         Some(use_layout_direction(ctx, inner.as_ref())?)
@@ -308,7 +312,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
     let mut scope = v.scope.get_val();
     if R::KIND == Kind::Table {
         let node = ctx.tree.node(v.id())?;
-        let viewport = ctx.tree.layout(v.id())?;
+        let viewport = ctx.tree.layout(v.scroll.as_ref().unwrap().viewport())?;
         scope.width = viewport.size.width;
         let grid = ctx.tree.node(v.inner.content().id())?;
         let facts = v.part.facts().get_val();
@@ -398,12 +402,15 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
     }
     v.scope.set_if_changed(scope);
     if let Some(scroll) = &v.scroll {
+        let direction = ctx.tree.node(v.id())?.style().direction;
+        let surface = v.inner.table_surface_mut().unwrap();
         scroll.metrics(
+            &mut surface.scrollbar,
             scope.width,
-            ctx.tree.layout(v.inner.content().id())?.size.width,
-            ctx.tree.node(v.id())?.style().direction,
-        );
-        scroll.update_tab_stop(v.inner.parts_mut().0, ctx);
+            ctx.tree.layout(surface.content.id())?.size.width,
+            direction,
+        )?;
+        scroll.update_tab_stop(&surface.root, ctx);
     }
     if let Some(layer) = &mut v.column_backgrounds {
         layer.update(ctx.tree, v.inner.content().id(), &v.part)?;
@@ -531,6 +538,17 @@ part!(TableCaption, CaptionRecipe, Caption);
 part!(TableColumn, ColumnRecipe, Column);
 part!(TableColumnGroup, ColumnGroupRecipe, ColumnGroup);
 impl TablePart<RootRecipe> {
+    /// Bind the scrollbar presentation without changing the current scroll position.
+    pub fn set_scrollbar_mode<'a>(
+        &self,
+        ctx: &BuildContext,
+        mode: impl Into<VarCellArg<'a, TableScrollbarMode>>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.part.validate(ctx)?;
+        self.scroll.as_ref().unwrap().bind_mode(mode.into());
+        Ok(())
+    }
+
     /// Set the inline sizing of the document grid inside its existing scroll viewport.
     pub fn set_inline_sizing<'a>(
         &self,
