@@ -12,7 +12,7 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     layout::StyleExt,
-    lib::taffy::{self, Display, GridPlacement, Line, Position},
+    lib::taffy::{self, Display, Position},
     prelude::*,
     semantics::SemanticRole,
     text::{TextStyle, TextWeight},
@@ -202,21 +202,13 @@ pub(super) fn install(
             v.content.align_items(align_center());
         }
     }
-    if matches!(kind, Kind::Header | Kind::Body | Kind::Footer | Kind::Row) {
+    if matches!(kind, Kind::Header | Kind::Footer) {
         let a = f.clone();
-        v.root.grid_row(b.value([a.dependency()], move || {
-            let n = a.get_val().order;
-            Line {
-                start: if n == 0 {
-                    GridPlacement::Auto
-                } else {
-                    GridPlacement::Line((n as i16).into())
-                },
-                end: GridPlacement::Auto,
-            }
-        }));
+        v.root
+            .layout_order(&b.cell([a.dependency()], move || a.get_val().order));
     }
     if kind == Kind::Footer {
+        v.rule.inset_top(px(-0.5));
         let t = theme.tokens.clone();
         v.root
             .surface_mut()

@@ -49,6 +49,16 @@ exposed multiple captions all being positioned at bottom:0; the formatting pass 
 following-caption offsets, repairing the actual layout cause rather than adding fixture offsets.
 Hidden wide rows release their column constraints, and showing them restores their contribution.
 
+Only the first visible header and footer sections take the first and last formatting positions.
+Other sections keep their authored relative order and their original row rules and colors. Empty
+header and footer sections participate in ordering with zero row height. Section boundaries also
+separate consecutive runs of bare rows for rowspan. The earlier sort ranked every header and
+footer together and skipped empty sections because it started from rows. Collecting sections
+before assigning tracks fixes that cause and preserves the native identities and parentage when
+the first section is removed. Native layout order puts those two sections around the ordinary
+grid flow. A leading footer with rows paints its own exterior top rule.
+[CSS table row-group ordering](https://www.w3.org/TR/css-tables-3/#table-structure)
+
 ## Semantics, state and input
 
 The inner table exposes a static Table role and its real row count. Groups publish RowGroup,
@@ -93,13 +103,18 @@ The DX12 and pinned-browser captures matched 288 boxes across Nova and Vega in b
 with a maximum coordinate or size difference of 0.036987 logical pixels. All 12 sampled
 rule-coverage differences were within two levels on the sampled channel.
 
+Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
+`python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
+empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
+boxes exactly, and 20 footer background and exterior rule samples matched within two RGB levels.
+
 ## Remaining fidelity gates
 
 Explicit/min/max/percentage row and column constraints beyond the automatic formatting cases,
 non-default wrapping and empty/misparented HTML table repair remain required. The complete
 checkbox-descendant padding and aria-expanded descendant selectors need native tree evidence.
-Multiple header/footer groups and arbitrary group reorderings, nested/hidden controls, keyboard
-and native scrollbar interaction, table header/cell accessibility relationships, alternate directions,
+Nested/hidden controls, keyboard and native scrollbar interaction,
+table header/cell accessibility relationships, alternate directions,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 

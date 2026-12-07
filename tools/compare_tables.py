@@ -2,13 +2,17 @@
 from pathlib import Path
 import json,argparse
 root=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default='artifacts');parser.add_argument('--paint',action='store_true');parser.add_argument('--row-spans',action='store_true');args=parser.parse_args();folder=root/args.folder
-reference=folder/'browser-table-spans.json' if args.row_spans else root/'tests/fixtures/tables-browser.json'
+parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default='artifacts');parser.add_argument('--paint',action='store_true')
+cases=parser.add_mutually_exclusive_group()
+cases.add_argument('--row-spans',action='store_true')
+cases.add_argument('--sections',action='store_true')
+args=parser.parse_args();folder=root/args.folder
+capture='table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
-native_name='native-table-spans' if args.row_spans else 'native-tables'
 errors=[];count=0;deltas=[]
 for scene in source:
- style=scene['style'];native=json.loads((folder/f'{native_name}-{style}.json').read_text(encoding='utf-8'))
+ style=scene['style'];native=json.loads((folder/f'native-{capture}-{style}.json').read_text(encoding='utf-8'))
  nodes={n['id']:n for n in native}
  for expected in scene['rows']:
   ident=expected['id'];actual=nodes.get(ident)
@@ -43,6 +47,25 @@ if args.paint:
  samples=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.sections:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   for mode in ['light','dark']:
+    for name in ['section-order-first-footer','section-order-second-footer','section-empty-second-footer','section-exterior-first-footer']:
+     box=nodes[f'{mode}-{name}']['box']
+     x=round(box['x']+box['width']-12)
+     y=round(box['y']+box['height']/2)
+     left,right=native(x,y),browser(x,y)
+     assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,name,left,right)
+     samples+=1
+    box=nodes[f'{mode}-section-exterior-table']['box']
+    x=round(box['x']+box['width']-12)
+    y=round(box['y'])
+    left,right=native(x,y),browser(x,y)
+    assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,'exterior rule',left,right)
+    assert right!=browser(x,y+4),(style,mode,'exterior rule has no contrast')
+    samples+=1
+   continue
   if args.row_spans:
    native=pixels(folder/f'native-table-spans-{style}.png')
    browser=pixels(folder/f'browser-table-spans-{style}.png')

@@ -59,16 +59,11 @@ fn main() -> anyhow::Result<()> {
         let scenario = gfx_ui::automation::AutomationScenario::new("native-tables").step(
             "source table geometry and noninteractive row hover",
             move |ui| async move {
-                let spans = fixture::row_spans();
-                let case = if spans {
-                    "light-span-mixed-cell-0-0"
-                } else {
-                    "light-default-cell-0-0"
-                };
-                let report = if spans {
-                    "native-table-spans"
-                } else {
-                    "native-tables"
+                let name = fixture::capture_name();
+                let case = match name {
+                    "table-sections" => "light-section-order-first-header-cell-0-0",
+                    "table-spans" => "light-span-mixed-cell-0-0",
+                    _ => "light-default-cell-0-0",
                 };
                 ui.wait_for_id(case).visible().await?;
                 ui.move_mouse((1000.0, 1050.0)).await?;
@@ -79,10 +74,7 @@ fn main() -> anyhow::Result<()> {
                 for mode in ["light", "dark"] {
                     for node in fixture::cases().as_array().unwrap() {
                         let name = format!("{mode}-{}-table", node["id"].as_str().unwrap());
-                        let expected = 1
-                            + node["rows"].as_array().unwrap().len()
-                            + node["secondRows"].as_array().map_or(0, Vec::len)
-                            + usize::from(node.get("footer").is_some());
+                        let expected = fixture::row_count(node);
                         let table = before.unique_node_by_automation_id(&name).unwrap();
                         assert_eq!(table.role, gfx_ui::semantics::SemanticRole::Table);
                         assert_eq!(table.item_count, Some(expected));
@@ -99,11 +91,11 @@ fn main() -> anyhow::Result<()> {
                     );
                 }
                 std::fs::write(
-                    format!("artifacts/{report}-{style}.json"),
+                    format!("artifacts/native-{name}-{style}.json"),
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
-                screenshot.save(format!("artifacts/{report}-{style}.png"))?;
-                if spans {
+                screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name != "tables" {
                     return Ok(());
                 }
                 let row = before

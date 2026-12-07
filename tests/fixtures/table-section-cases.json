@@ -1,0 +1,36 @@
+[
+  {
+    "id": "section-order",
+    "width": 440,
+    "sections": [
+      {"kind":"footer","id":"first-footer","rows":[["First footer"]]},
+      {"kind":"body","id":"body-start","rows":[["Trades"]]},
+      {"kind":"header","id":"first-header","rows":[["First header"]]},
+      {"kind":"body","id":"body-middle","rows":[["Positions"]]},
+      {"kind":"header","id":"second-header","rows":[["Second header"]]},
+      {"kind":"footer","id":"second-footer","rows":[["Second footer"]]},
+      {"kind":"body","id":"body-end","rows":[["Summary"]]}
+    ],
+    "caption": "In source order"
+  },
+  {
+    "id": "section-empty",
+    "width": 440,
+    "sections": [
+      {"kind":"footer","id":"first-footer","rows":[]},
+      {"kind":"body","id":"body-start","rows":[["Trades"]]},
+      {"kind":"header","id":"first-header","rows":[]},
+      {"kind":"body","id":"body-middle","rows":[["Positions"]]},
+      {"kind":"header","id":"second-header","rows":[["Second header"]]},
+      {"kind":"footer","id":"second-footer","rows":[["Second footer"]]},
+      {"kind":"body","id":"body-end","rows":[["Summary"]]}
+    ]
+  },
+  {
+    "id": "section-exterior",
+    "width": 440,
+    "sections": [
+      {"kind":"footer","id":"first-footer","rows":[["Footer only"]]}
+    ]
+  }
+]

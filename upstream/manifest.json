@@ -4776,6 +4776,8 @@
         "block_axis_spans_distribute_intrinsic_height_across_the_covered_rows",
         "enclosed_spans_claim_their_last_empty_row_then_absorb_enclosing_surplus_at_the_origin",
         "tests/fixtures/table-row-span-cases.json",
+        "only_the_first_header_and_footer_are_reordered_even_if_empty",
+        "tests/fixtures/table-section-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
       ],

@@ -99,6 +99,106 @@ fn invalid_window_reconfiguration_is_rejected_before_retiring_the_table() {
         assert!(table.configure(ctx, &Theme::default()).is_err());
     });
 }
+
+#[test]
+fn only_the_first_header_and_footer_are_reordered_even_if_empty() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(320.0));
+        let host = table.handle();
+        macro_rules! section {
+            ($kind:ty, $id:literal, $has_row:expr) => {{
+                let theme = theme.clone();
+                host.push_with::<$kind, _>(move |section, ctx| {
+                    section.configure(ctx, &theme)?;
+                    section.automation_id($id);
+                    if $has_row {
+                        row(&section.handle(), &theme, concat!($id, "-row"), &[60.0]);
+                    }
+                    Ok(())
+                })
+                .unwrap()
+                .0
+            }};
+        }
+        let foot = section!(TableFooter, "first-footer", true);
+        row(&host, &theme, "body-start", &[60.0]);
+        let head = section!(TableHeader, "empty-header", false);
+        row(&host, &theme, "body-middle", &[60.0]);
+        section!(TableHeader, "second-header", true);
+        section!(TableFooter, "second-footer", true);
+        row(&host, &theme, "body-end", &[60.0]);
+
+        let ordered = |snapshot: &gfx_ui_shadcn::gfx_ui::semantics::AutomationSnapshot,
+                       names: &[&str]| {
+            let ys: Vec<_> = names
+                .iter()
+                .map(|name| {
+                    snapshot
+                        .unique_node_by_automation_id(name)
+                        .unwrap()
+                        .bounds
+                        .y
+                })
+                .collect();
+            assert!(
+                ys.windows(2).all(|pair| pair[0] < pair[1]),
+                "{names:?}: {ys:?}"
+            );
+        };
+        let before = frames::idle(table.as_mut(), ctx, (320.0, 400.0)).unwrap();
+        ordered(
+            &before,
+            &[
+                "body-start",
+                "body-middle",
+                "second-header-row",
+                "second-footer-row",
+                "body-end",
+                "first-footer-row",
+            ],
+        );
+        assert_eq!(
+            before
+                .unique_node_by_automation_id("empty-header")
+                .unwrap()
+                .bounds
+                .y,
+            before
+                .unique_node_by_automation_id("body-start")
+                .unwrap()
+                .bounds
+                .y
+        );
+        let survivor = before
+            .unique_node_by_automation_id("second-footer-row")
+            .unwrap()
+            .id;
+        host.remove(head).unwrap();
+        host.remove(foot).unwrap();
+        let after = frames::idle(table.as_mut(), ctx, (320.0, 400.0)).unwrap();
+        ordered(
+            &after,
+            &[
+                "second-header-row",
+                "body-start",
+                "body-middle",
+                "body-end",
+                "second-footer-row",
+            ],
+        );
+        assert_eq!(
+            after
+                .unique_node_by_automation_id("second-footer-row")
+                .unwrap()
+                .id,
+            survivor
+        );
+    });
+}
+
 #[test]
 fn a_row_span_reserves_columns_and_reaches_the_end_of_its_last_row() {
     with_build_context(|ctx| {

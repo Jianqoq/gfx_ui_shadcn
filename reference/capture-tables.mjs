@@ -3,14 +3,30 @@ import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
 const spans=Boolean(process.env.SHADCN_TEST_TABLE_ROW_SPAN);
+const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
+const capture = sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth}}));
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(sections){
+   const y=id=>get(id).box.y;
+   for (const fixture of ["section-order","section-empty"]) {
+    const order=["first-header","body-start","body-middle","second-header","second-footer","body-end","first-footer"];
+    const actual=order.map(id=>y(`${fixture}-${id}`));
+    assert.deepEqual(actual,actual.toSorted((a,b)=>a-b));
+   }
+   assert.equal(get("section-empty-first-header").box.height,0);
+   assert.equal(get("section-empty-first-footer").box.height,0);
+   assert.equal(y("section-exterior-first-footer")-y("section-exterior-table"),0.5);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   all.push({style,rows,scrolled:[]});
+   continue;
+  }
   if(spans){
    const bottom=id=>get(id).box.y+get(id).box.height;
    assert.equal(bottom("span-mixed-cell-0-0"), bottom("span-mixed-row-1"));
@@ -37,5 +53,5 @@ try {
   const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid^="light-narrow-"]')].map(n=>{const b=n.getBoundingClientRect();return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height}}}));
   all.push({style,rows,hover,scrolled});
  }
- assert.deepEqual(errors,[]);await fs.writeFile(spans?path.join(artifacts,"browser-table-spans.json"):path.join(root,"../tests/fixtures/tables-browser.json"),JSON.stringify(all,null,2)+"\n");console.log(spans?"Official Table: rowspan placement, groups and intrinsic row heights measured":"Official Table: eight parts, intrinsic shared columns, colspan, bottom captions, empty body, selected/hovered rows and horizontal overflow measured");
+ assert.deepEqual(errors,[]);await fs.writeFile(capture==="tables"?path.join(root,"../tests/fixtures/tables-browser.json"):path.join(artifacts,`browser-${capture}.json`),JSON.stringify(all,null,2)+"\n");console.log(`Official Table capture: ${capture}`);
 }finally{await browser?.close();await server.close()}

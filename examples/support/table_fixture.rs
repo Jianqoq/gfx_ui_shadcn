@@ -14,15 +14,33 @@ use gfx_ui_shadcn::{
 };
 use serde_json::Value;
 pub fn cases() -> Value {
-    let cases = if row_spans() {
-        include_str!("../../tests/fixtures/table-row-span-cases.json")
-    } else {
-        include_str!("../../tests/fixtures/table-cases.json")
+    let cases = match capture_name() {
+        "table-sections" => include_str!("../../tests/fixtures/table-section-cases.json"),
+        "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
+        _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
-pub fn row_spans() -> bool {
-    std::env::var_os("SHADCN_TEST_TABLE_ROW_SPAN").is_some()
+pub fn capture_name() -> &'static str {
+    if std::env::var_os("SHADCN_TEST_TABLE_SECTIONS").is_some() {
+        "table-sections"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_ROW_SPAN").is_some() {
+        "table-spans"
+    } else {
+        "tables"
+    }
+}
+
+pub fn row_count(node: &Value) -> usize {
+    if let Some(sections) = node["sections"].as_array() {
+        return sections
+            .iter()
+            .map(|group| group["rows"].as_array().unwrap().len())
+            .sum();
+    }
+    1 + node["rows"].as_array().unwrap().len()
+        + node["secondRows"].as_array().map_or(0, Vec::len)
+        + usize::from(node.get("footer").is_some())
 }
 fn text(host: &DynChildrenHandle, value: &str) -> gfx_ui::errors::Result<()> {
     let value = value.to_owned();
@@ -90,6 +108,35 @@ fn cells(
     Ok(())
 }
 
+fn rows(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    prefix: &str,
+    values: &Value,
+    selected: Option<u64>,
+    head: bool,
+) -> gfx_ui::errors::Result<()> {
+    for (i, values) in values.as_array().unwrap().iter().enumerate() {
+        let values = values.clone();
+        let (theme, prefix) = (theme.clone(), prefix.to_owned());
+        host.push_with::<TableRow, _>(move |row, ctx| {
+            let state = TableRowState::default();
+            state.selected.set(selected == Some(i as u64));
+            row.configure(ctx, &theme, &state)?;
+            row.automation_id(format!("{prefix}-row-{i}"));
+            cells(
+                &row.handle(),
+                &values,
+                &theme,
+                &format!("{prefix}-cell-{i}"),
+                head,
+            )
+        })
+        .map_err(anyhow::Error::from)?;
+    }
+    Ok(())
+}
+
 fn body(
     host: &DynChildrenHandle,
     theme: &Theme,
@@ -109,28 +156,47 @@ fn body(
     host.push_with::<TableBody, _>(move |body, ctx| {
         body.configure(ctx, &theme)?;
         body.automation_id(body_id);
-        for (i, values) in rows.as_array().unwrap().iter().enumerate() {
-            let values = values.clone();
-            let (theme, prefix) = (theme.clone(), prefix.clone());
-            body.handle()
-                .push_with::<TableRow, _>(move |row, ctx| {
-                    let state = TableRowState::default();
-                    state.selected.set(selected == Some(i as u64));
-                    row.configure(ctx, &theme, &state)?;
-                    row.automation_id(format!("{prefix}-row-{i}"));
-                    cells(
-                        &row.handle(),
-                        &values,
-                        &theme,
-                        &format!("{prefix}-cell-{i}"),
-                        false,
-                    )
-                })
-                .map_err(anyhow::Error::from)?;
-        }
-        Ok(())
+        self::rows(&body.handle(), &theme, &prefix, &rows, selected, false)
     })
     .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+
+fn sections(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    prefix: &str,
+    groups: &[Value],
+) -> gfx_ui::errors::Result<()> {
+    for group in groups {
+        let name = format!("{prefix}-{}", group["id"].as_str().unwrap());
+        let values = group["rows"].clone();
+        let theme = theme.clone();
+        let kind = group["kind"].as_str().unwrap();
+        let head = kind == "header";
+        macro_rules! add {
+            ($part:ty) => {
+                host.push_with::<$part, _>(move |section, ctx| {
+                    section.configure(ctx, &theme)?;
+                    section.automation_id(&name);
+                    rows(&section.handle(), &theme, &name, &values, None, head)
+                })
+                .map_err(anyhow::Error::from)?
+            };
+        }
+        match kind {
+            "header" => {
+                add!(TableHeader);
+            }
+            "body" => {
+                add!(TableBody);
+            }
+            "footer" => {
+                add!(TableFooter);
+            }
+            _ => unreachable!("unknown fixture section {kind}"),
+        }
+    }
     Ok(())
 }
 
@@ -174,6 +240,9 @@ fn table(
                 text(&part.handle(), &caption)
             })
             .map_err(anyhow::Error::from)?;
+        }
+        if let Some(groups) = node["sections"].as_array() {
+            return sections(&host, &theme, &prefix, groups);
         }
         let (t, p, n) = (theme.clone(), prefix.clone(), node.clone());
         host.push_with::<TableHeader, _>(move |header, ctx| {

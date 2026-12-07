@@ -19,6 +19,10 @@ impl Kind {
     pub fn cell(self) -> bool {
         matches!(self, Self::Head | Self::Cell)
     }
+
+    fn row_group(self) -> bool {
+        matches!(self, Self::Header | Self::Body | Self::Footer)
+    }
 }
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Scope {
@@ -50,7 +54,7 @@ pub(super) struct Facts {
     pub rows: usize,
     pub footer: bool,
     pub in_table: bool,
-    pub order: usize,
+    pub order: i32,
 }
 
 struct Placement {
@@ -61,11 +65,12 @@ struct Placement {
 }
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
-fn descendants(
+
+fn collect_parts(
     ctx: &BuildContext,
     live: &Entries<Family>,
     root: ElementId,
-    target: Kind,
+    matches: impl Fn(Kind) -> bool + Copy,
     out: &mut Vec<ElementId>,
 ) -> anyhow::Result<()> {
     for id in ctx.tree.node(root)?.child_ids() {
@@ -77,31 +82,75 @@ fn descendants(
             if entry.kind == Kind::Table {
                 continue;
             }
-            if entry.kind == target || (target == Kind::Cell && entry.kind.cell()) {
+            if matches(entry.kind) {
                 out.push(id);
                 continue;
             }
         }
-        descendants(ctx, live, id, target, out)?;
+        collect_parts(ctx, live, id, matches, out)?;
     }
     Ok(())
 }
-fn group(
+
+#[derive(Default)]
+struct RowGroup {
+    section: Option<ElementId>,
+    rows: Vec<ElementId>,
+    order: i32,
+}
+
+fn row_groups(
     ctx: &BuildContext,
     live: &Entries<Family>,
-    id: ElementId,
-) -> anyhow::Result<Option<ElementId>> {
-    for n in ctx.tree.node(id)?.ancestors().skip(1) {
-        if let Some(entry) = live.get(&n.id()) {
-            if entry.kind == Kind::Table {
-                break;
+    table: ElementId,
+) -> anyhow::Result<Vec<RowGroup>> {
+    let mut parts = Vec::new();
+    collect_parts(
+        ctx,
+        live,
+        table,
+        |kind| kind.row_group() || matches!(kind, Kind::Row | Kind::Caption),
+        &mut parts,
+    )?;
+    let mut body = Vec::new();
+    let mut header = None;
+    let mut footer = None;
+    let mut bare = RowGroup::default();
+    for id in parts {
+        let kind = live[&id].kind;
+        if kind == Kind::Row {
+            bare.rows.push(id);
+            continue;
+        }
+        if !bare.rows.is_empty() {
+            body.push(std::mem::take(&mut bare));
+        }
+        if kind == Kind::Caption {
+            continue;
+        }
+        let mut group = RowGroup {
+            section: Some(id),
+            ..RowGroup::default()
+        };
+        collect_parts(ctx, live, id, |kind| kind == Kind::Row, &mut group.rows)?;
+        // CSS gives each specialized position to the first visible section in source order.
+        // Even an empty section keeps that position and separates neighboring bare row runs.
+        match kind {
+            Kind::Header if header.is_none() => {
+                group.order = -1;
+                header = Some(group);
             }
-            if matches!(entry.kind, Kind::Header | Kind::Body | Kind::Footer) {
-                return Ok(Some(n.id()));
+            Kind::Footer if footer.is_none() => {
+                group.order = 1;
+                footer = Some(group);
             }
+            _ => body.push(group),
         }
     }
-    Ok(None)
+    if !bare.rows.is_empty() {
+        body.push(bare);
+    }
+    Ok(header.into_iter().chain(body).chain(footer).collect())
 }
 impl IndexFamily for Family {
     const NAME: &'static str = "Table";
@@ -115,19 +164,11 @@ impl IndexFamily for Family {
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Facts::default())).collect();
         for table in live.values().filter(|e| e.kind == Kind::Table) {
-            let mut rows = vec![];
-            descendants(ctx, live, table.id, Kind::Row, &mut rows)?;
-            let mut groups = HashMap::new();
-            for &row in &rows {
-                groups.insert(row, group(ctx, live, row)?);
-            }
-            rows.sort_by_key(|id| {
-                groups[id].map_or(1, |g| match live[&g].kind {
-                    Kind::Header => 0,
-                    Kind::Footer => 2,
-                    _ => 1,
-                })
-            });
+            let groups = row_groups(ctx, live, table.id)?;
+            let rows: Vec<_> = groups
+                .iter()
+                .flat_map(|group| group.rows.iter().copied())
+                .collect();
             let mut cells = vec![];
             let mut constraints = vec![];
             let mut count = 0;
@@ -135,73 +176,75 @@ impl IndexFamily for Family {
             let mut occupied_until = Vec::<usize>::new();
             let mut managed_rows = vec![false; rows.len()];
             let mut group_start = 0;
-            let mut group_end = 0;
-            for (i, &row) in rows.iter().enumerate() {
-                let group = groups[&row];
-                let footer = group.is_some_and(|g| live[&g].kind == Kind::Footer);
-                if i == group_end {
-                    group_start = i;
-                    group_end += rows[i..]
-                        .iter()
-                        .take_while(|&&row| groups[&row] == group)
-                        .count();
-                }
-                let last = i + 1 == group_end;
-                borders[i + 1] = if last
-                    && group.is_some_and(|g| matches!(live[&g].kind, Kind::Body | Kind::Footer))
-                {
-                    0.0
-                } else {
-                    1.0
-                };
-                if footer && (i == 0 || groups[&rows[i - 1]] != group) {
-                    borders[i] = 1.0;
-                }
-                let mut row_cells = vec![];
-                descendants(ctx, live, row, Kind::Cell, &mut row_cells)?;
-                let mut column = 0;
-                for cell in row_cells {
-                    let scope = live[&cell].scope.get().unwrap_or_default();
-                    let span = scope.span.clamp(1, 1000);
-                    while occupied_until.get(column).is_some_and(|&end| end > i) {
-                        column += 1;
+            for group in groups {
+                let kind = group.section.map(|id| live[&id].kind);
+                let footer = kind == Some(Kind::Footer);
+                let group_end = group_start + group.rows.len();
+                if let Some(id) = group.section {
+                    let f = facts.get_mut(&id).unwrap();
+                    f.order = group.order;
+                    f.in_table = true;
+                    f.footer = footer;
+                    if footer && !group.rows.is_empty() {
+                        borders[group_start] = 1.0;
+                        if group_start == 0 {
+                            // An exterior footer rule has no preceding row to paint it.
+                            f.rule = 1.0;
+                        }
                     }
-                    let stop = if scope.row_span == 0 {
-                        group_end
+                }
+                for (index, row) in group.rows.into_iter().enumerate() {
+                    let i = group_start + index;
+                    let last = i + 1 == group_end;
+                    borders[i + 1] = if last && matches!(kind, Some(Kind::Body | Kind::Footer)) {
+                        0.0
                     } else {
-                        i + scope.row_span.min(group_end - i)
+                        1.0
                     };
-                    let end_column = column + span;
-                    if stop > i + 1 {
-                        if end_column > occupied_until.len() {
-                            occupied_until.resize(end_column, 0);
+                    let f = facts.get_mut(&row).unwrap();
+                    f.footer = footer;
+                    let mut row_cells = vec![];
+                    collect_parts(ctx, live, row, Kind::cell, &mut row_cells)?;
+                    let mut column = 0;
+                    for cell in row_cells {
+                        let scope = live[&cell].scope.get().unwrap_or_default();
+                        let span = scope.span.clamp(1, 1000);
+                        while occupied_until.get(column).is_some_and(|&end| end > i) {
+                            column += 1;
                         }
-                        for occupied in &mut occupied_until[column..end_column] {
-                            *occupied = (*occupied).max(stop);
+                        let stop = if scope.row_span == 0 {
+                            group_end
+                        } else {
+                            i + scope.row_span.min(group_end - i)
+                        };
+                        let end_column = column + span;
+                        if stop > i + 1 {
+                            if end_column > occupied_until.len() {
+                                occupied_until.resize(end_column, 0);
+                            }
+                            for occupied in &mut occupied_until[column..end_column] {
+                                *occupied = (*occupied).max(stop);
+                            }
+                            if !managed_rows[i] {
+                                managed_rows[group_start..group_end].fill(true);
+                            }
                         }
-                        if !managed_rows[i] {
-                            managed_rows[group_start..group_end].fill(true);
-                        }
+                        constraints.push(CellWidth {
+                            column,
+                            span,
+                            intrinsic: scope.width,
+                        });
+                        cells.push(Placement {
+                            id: cell,
+                            columns: column..end_column,
+                            rows: i..stop,
+                            footer,
+                        });
+                        column = end_column;
                     }
-                    constraints.push(CellWidth {
-                        column,
-                        span,
-                        intrinsic: scope.width,
-                    });
-                    cells.push(Placement {
-                        id: cell,
-                        columns: column..end_column,
-                        rows: i..stop,
-                        footer,
-                    });
-                    column = end_column;
+                    count = count.max(column);
                 }
-                count = count.max(column);
-                facts.get_mut(&row).unwrap().footer = footer;
-                if let Some(group) = group {
-                    facts.get_mut(&group).unwrap().in_table = true;
-                    facts.get_mut(&group).unwrap().footer = footer;
-                }
+                group_start = group_end;
             }
             let available = table.scope.get().unwrap_or_default().width;
             let widths = columns(count, &constraints, available);
@@ -258,7 +301,13 @@ impl IndexFamily for Family {
                 f.in_table = true;
             }
             let mut captions = vec![];
-            descendants(ctx, live, table.id, Kind::Caption, &mut captions)?;
+            collect_parts(
+                ctx,
+                live,
+                table.id,
+                |kind| kind == Kind::Caption,
+                &mut captions,
+            )?;
             let caption_space = captions
                 .iter()
                 .map(|id| live[id].scope.get().unwrap_or_default().height + 16.0)
@@ -278,14 +327,6 @@ impl IndexFamily for Family {
             f.top = borders[0] * 0.5;
             f.bottom = borders[rows.len()] * 0.5;
             f.caption_space = caption_space;
-            let mut order = 0;
-            for &row in &rows {
-                let id = groups[&row].unwrap_or(row);
-                if facts[&id].order == 0 {
-                    order += 1;
-                    facts.get_mut(&id).unwrap().order = order;
-                }
-            }
         }
         Ok(facts)
     }
