@@ -7,6 +7,8 @@ mod dual_scroll;
 mod fixture;
 #[path = "support/table_keyboard.rs"]
 mod keyboard;
+#[path = "support/table_nested_scroll.rs"]
+mod nested_scroll;
 #[path = "support/table_scrollbar.rs"]
 mod scrollbar;
 use gfx_ui_shadcn::{
@@ -69,6 +71,9 @@ fn main() -> anyhow::Result<()> {
                 let name = fixture::capture_name();
                 if name == "table-dual-scroll" {
                     return dual_scroll::run(&ui, style).await;
+                }
+                if name == "table-nested-scroll" {
+                    return nested_scroll::run(&ui, style).await;
                 }
                 if name == "table-scrollbar" {
                     ui.wait_for_id("light-keyboard-before").visible().await?;

@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 88 | 72 |
+| table | in_progress | src/table.rs | 92 | 72 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1760,6 +1760,11 @@ Both Nova and Vega compare DX12 with Chromium for coupled gutter space, LTR and 
 placement, pointer input and retained keyboard focus. Native resize tests cover
 clearing both gutters while keeping the document mounted.
 [Table scrollbars](table.md#classic-scrollbars)
+
+Nested Tables now reveal focused controls from the inner viewport outwards and keep
+independent wheel input on the first viewport that can scroll. The Nova and Vega
+fixtures compare both offsets and control activation with Chromium.
+[Nested Table scrollports](table.md#nested-scrollports)
 
 
 ## Native Avatar parts

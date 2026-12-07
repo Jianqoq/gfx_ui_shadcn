@@ -567,6 +567,25 @@ column causes text to wrap beyond a row's retained height. Chromium reduced the
 300 px client to 285 px in that case, and the native regression checks the same
 199.21875 px used grid width.
 
+### Nested scrollports
+
+The nearest Table viewport that can move owns an independent wheel input. When the
+movement reaches its edge, that input ends there. A subsequent input at the edge
+can start in the enclosing viewport. Semantic scrolling continues to account for
+the exact consumed and remaining distance on each axis.
+
+Focus reveal runs inside out. Each viewport reports the movement it actually
+applied after clamping. The outer viewport projects the focused control from its
+updated location, so a control already revealed by the inner viewport stays in
+view without an unnecessary jump of the outer viewport.
+[Chromium nested scroll into view](https://chromium.googlesource.com/chromium/src/+/3d627c11389dc4fe09c777f92377d0726dd79a2e/third_party/blink/renderer/core/scroll/scroll_into_view_util.cc)
+
+Run `node reference/capture-table-nested-scroll.mjs` and capture the DX12 Table
+example with `SHADCN_TEST_TABLE_NESTED_SCROLL=1` for Nova and Vega. The comparator
+`python tools/compare_table_nested_scroll.py` checks the two scroll offsets,
+focus order, arrow key fallthrough and Space activation across both palettes.
+All 60 checkpoints matched Chromium, including both offsets at each step.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -592,8 +611,8 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
 broader percentage descendant sizing with out-of-flow positioning and spanning cells,
-and empty or misparented HTML table repair remain required. The nested scroll and control
-interaction matrix, overlay scrollbars
+and empty or misparented HTML table repair remain required. The broader nested scroll and
+control interaction matrix, including continuous gestures and RTL combinations, overlay scrollbars
 and system scrollbar preferences,
 platform table relationships, broader nested direction and bidirectional text,
 combinations of row background overrides with spanning cells,

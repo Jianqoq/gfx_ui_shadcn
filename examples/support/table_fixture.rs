@@ -39,6 +39,9 @@ pub fn cases() -> Value {
             include_str!("../../tests/fixtures/table-keyboard-cases.json")
         }
         "table-dual-scroll" => include_str!("../../tests/fixtures/table-dual-scroll-cases.json"),
+        "table-nested-scroll" => {
+            include_str!("../../tests/fixtures/table-nested-scroll-cases.json")
+        }
         "table-column-collapse" => {
             include_str!("../../tests/fixtures/table-column-collapse-cases.json")
         }
@@ -66,6 +69,8 @@ pub fn capture_name() -> &'static str {
         "table-scrollbar"
     } else if std::env::var_os("SHADCN_TEST_TABLE_DUAL_SCROLL").is_some() {
         "table-dual-scroll"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_NESTED_SCROLL").is_some() {
+        "table-nested-scroll"
     } else if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
         "table-cell-wrapping"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
@@ -124,6 +129,9 @@ fn content(
     label: &str,
     id: &str,
 ) -> gfx_ui::errors::Result<()> {
+    if let Some(inner) = value.get("table") {
+        return table(host, inner, theme, &format!("{id}-inner"));
+    }
     if let Some(flow) = value["flowContent"].as_array() {
         for item in flow {
             let name = format!("{id}-{}", item["id"].as_str().unwrap());
@@ -446,7 +454,10 @@ fn table(
     let setup = move |table: &mut Table, ctx: &mut BuildContext| -> gfx_ui::errors::Result<()> {
         table.configure(ctx, &theme)?;
         if std::env::var_os("SHADCN_CAPTURE").is_some()
-            && !matches!(capture_name(), "table-scrollbar" | "table-dual-scroll")
+            && !matches!(
+                capture_name(),
+                "table-scrollbar" | "table-dual-scroll" | "table-nested-scroll"
+            )
         {
             // The standard Playwright reference hides viewport scrollbar chrome.
             table.set_scrollbar_mode(ctx, TableScrollbarMode::Hidden)?;
@@ -459,6 +470,9 @@ fn table(
         }
         if let Some(height) = node["viewportHeight"].as_f64() {
             table.height(px(height as f32));
+        }
+        if let Some(width) = node["viewportWidth"].as_f64() {
+            table.width(px(width as f32));
         }
         if let Some(direction) = direction(&node["gridDirection"]) {
             table.set_grid_direction(ctx, Some(direction.into()))?;
@@ -798,7 +812,10 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                     .gap(px(24.0))
                     .align_items(align_start());
                 panel.surface_mut().color(theme.tokens.get_val().background);
-                let keyboard = matches!(capture_name(), "table-keyboard" | "table-scrollbar");
+                let keyboard = matches!(
+                    capture_name(),
+                    "table-keyboard" | "table-scrollbar" | "table-nested-scroll"
+                );
                 if keyboard {
                     keyboard_sentinel(&panel.handle(), theme.clone(), prefix, "Before")?;
                 }

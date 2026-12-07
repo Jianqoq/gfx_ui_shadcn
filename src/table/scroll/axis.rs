@@ -121,15 +121,15 @@ impl<D: ScrollAxis> Axis<D> {
         self.write(|| self.controller.scroll_by(delta))
     }
 
-    pub fn reveal(&self, start: f32, end: f32, viewport: f32) -> anyhow::Result<bool> {
+    pub fn reveal(&self, start: f32, end: f32, viewport: f32) -> anyhow::Result<f32> {
         let offset = self.offset();
         if start >= end || viewport <= 0.0 || (end > offset && start < offset + viewport) {
-            return Ok(false);
+            return Ok(0.0);
         }
         self.stop_keyboard();
         let centered = (f64::from(start) + f64::from(end) - f64::from(viewport)) * 0.5;
         self.publish(centered as f32)?;
-        Ok(self.offset() != offset)
+        Ok(self.offset() - offset)
     }
 
     pub fn key_step(

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "nested",
+    "width": 340,
+    "viewportHeight": 156,
+    "inlineSizing": {"minWidth": 430},
+    "sections": [{
+      "id": "body",
+      "kind": "body",
+      "rows": [
+        [{"table": {
+          "viewportWidth": 205,
+          "viewportHeight": 88,
+          "inlineSizing": {"minWidth": 280},
+          "sections": [{
+            "id": "body",
+            "kind": "body",
+            "rows": [
+              [{"control": "expand", "text": "First"}, {"width": 120, "height": 20}],
+              [{"width": 120, "height": 20}, {"width": 120, "height": 20}],
+              [{"width": 120, "height": 20}, {"width": 120, "height": 20}],
+              [{"width": 120, "height": 20}, {"control": "expand", "text": "Last"}]
+            ]
+          }]
+        }}, {"width": 120, "height": 20}],
+        [{"width": 30, "height": 20}, {"width": 30, "height": 20}],
+        [{"width": 30, "height": 20}, {"width": 30, "height": 20}],
+        [{"width": 30, "height": 20}, {"width": 30, "height": 20}],
+        [{"control": "expand", "text": "Outer action"}, {"width": 30, "height": 20}],
+        [{"width": 30, "height": 20}, {"width": 30, "height": 20}]
+      ]
+    }]
+  }
+]

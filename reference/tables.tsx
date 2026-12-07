@@ -17,9 +17,11 @@ import wrappingCases from "../tests/fixtures/table-cell-wrapping-cases.json";
 import mixedFlowCases from "../tests/fixtures/table-mixed-flow-cases.json";
 import keyboardCases from "../tests/fixtures/table-keyboard-cases.json";
 import dualScrollCases from "../tests/fixtures/table-dual-scroll-cases.json";
+import nestedScrollCases from "../tests/fixtures/table-nested-scroll-cases.json";
 import headerRoleCases from "../tests/fixtures/table-header-role-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
+ if(cell.table) return <TableViewport node={cell.table} prefix={id+"-inner"}/>;
  if(cell.flowContent) {
   const items = cell.flowContent.map(item => {
    const name = id+"-"+item.id;
@@ -63,8 +65,8 @@ function columnBackground(value) {
  if(value?.colors) return {backgroundImage:"linear-gradient(to "+(value.axis==="x"?"right":"bottom")+" in srgb,"+value.colors.join(",")+")"};
  return {};
 }
-function InvoiceTable({node,mode}) {
- const id=(part)=>`${mode}-${node.id}-${part}`;
+function TableViewport({node,prefix}) {
+ const id=(part)=>`${prefix}-${part}`;
  const table = <Table data-testid={id("table")} dir={node.gridDirection} style={{...node.inlineSizing,...node.blockSizing,backgroundColor:node.background}}>
    {(node.captions||[node.caption].filter(Boolean)).map((caption,index)=>
     <TableCaption key={index} data-testid={id(node.captions?`caption-${index}`:"caption")} dir={caption.dir} style={caption.style}>
@@ -81,10 +83,13 @@ function InvoiceTable({node,mode}) {
     {node.footer&&<TableFooter data-testid={id("footer")}><TableRow data-testid={id("footer-row")}>{node.footer.map((cell,index)=><TableCell key={index} colSpan={cell.span||1} data-testid={id(`footer-cell-${index}`)} style={cell.align ? {textAlign:cell.align} : undefined}>{cell.text}</TableCell>)}</TableRow></TableFooter>}
    </>}
   </Table>;
- return <section style={{width:node.width}}><h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500,marginBottom:8}}>{node.id}</h2>
-  {node.viewportHeight!=null ? <div dir={node.direction} style={{height:node.viewportHeight}} ref={element=>{
+ return node.viewportHeight!=null ? <div dir={node.direction} style={{height:node.viewportHeight,width:node.viewportWidth}} ref={element=>{
     if(element?.firstElementChild instanceof HTMLElement) element.firstElementChild.style.height="100%";
-  }}>{table}</div> : node.direction ? <div dir={node.direction}>{table}</div> : table}</section>;
+  }}>{table}</div> : node.direction ? <div dir={node.direction}>{table}</div> : table;
+}
+function InvoiceTable({node,mode}) {
+ return <section style={{width:node.width}}><h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500,marginBottom:8}}>{node.id}</h2>
+  <TableViewport node={node} prefix={`${mode}-${node.id}`}/></section>;
 }
 function HeaderRoleTable({node,mode}) {
  return <Table data-testid={mode+"-"+node.id+"-table"}>
@@ -101,11 +106,12 @@ export function Tables({style,theme}) {
  const captionSizing=params.has("captionSizing");
  const collapse=params.has("columnCollapse");
  const keyboard=params.has("keyboard");
- const selectedCases = headerRoles ? headerRoleCases : params.has("dualScroll") ? dualScrollCases : keyboard ? keyboardCases : params.has("mixedFlow") ? mixedFlowCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const nestedScroll=params.has("nestedScroll");
+ const selectedCases = headerRoles ? headerRoleCases : nestedScroll ? nestedScrollCases : params.has("dualScroll") ? dualScrollCases : keyboard ? keyboardCases : params.has("mixedFlow") ? mixedFlowCases : params.has("wrapping") ? wrappingCases : captionSizing ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : collapse ? collapseCases : params.has("columnPaint") ? paintCases : params.has("columns") ? columnCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  const Case=headerRoles ? HeaderRoleTable : InvoiceTable;
  return <main style={{display:"flex",width:1040,minHeight:(captionSizing||collapse)?1344:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>
-  {keyboard && <Button data-testid={mode+"-keyboard-before"} style={{alignSelf:"start"}}>Before</Button>}
+  {(keyboard || nestedScroll) && <Button data-testid={mode+"-keyboard-before"} style={{alignSelf:"start"}}>Before</Button>}
   {selectedCases.map(node=><Case key={node.id} node={node} mode={mode}/>)}
-  {keyboard && <Button data-testid={mode+"-keyboard-after"} style={{alignSelf:"start"}}>After</Button>}
+  {(keyboard || nestedScroll) && <Button data-testid={mode+"-keyboard-after"} style={{alignSelf:"start"}}>After</Button>}
  </div>)}</main>;
 }

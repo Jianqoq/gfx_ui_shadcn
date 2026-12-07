@@ -4854,6 +4854,10 @@
         "reference/capture-table-dual-scroll.mjs",
         "examples/support/table_dual_scroll.rs",
         "tools/compare_table_dual_scroll.py",
+        "tests/fixtures/table-nested-scroll-cases.json",
+        "reference/capture-table-nested-scroll.mjs",
+        "examples/support/table_nested_scroll.rs",
+        "tools/compare_table_nested_scroll.py",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"

@@ -56,15 +56,15 @@ fn rtl_scroll_keeps_physical_consumption_and_reclamps_on_direction_change() {
 fn wholly_hidden_focus_centers_while_existing_visible_ink_keeps_its_offset() {
     horizontal(|axis, bar, _| {
         set(axis, bar, 180.0, 800.0, false);
-        assert!(axis.reveal(390.0, 450.0, 180.0).unwrap());
+        assert_eq!(axis.reveal(390.0, 450.0, 180.0).unwrap(), 330.0);
         assert_eq!(axis.offset(), 330.0);
         axis.move_by(100.0).unwrap();
-        assert!(!axis.reveal(390.0, 450.0, 180.0).unwrap());
+        assert_eq!(axis.reveal(390.0, 450.0, 180.0).unwrap(), 0.0);
         assert_eq!(axis.offset(), 430.0);
-        assert!(axis.reveal(740.0, 790.0, 180.0).unwrap());
+        assert_eq!(axis.reveal(740.0, 790.0, 180.0).unwrap(), 190.0);
         assert_eq!(axis.offset(), 620.0);
         set(axis, bar, 180.0, 800.0, true);
-        assert!(axis.reveal(-270.0, -210.0, 180.0).unwrap());
+        assert_eq!(axis.reveal(-270.0, -210.0, 180.0).unwrap(), -330.0);
         assert_eq!(axis.offset(), -330.0);
     });
 }

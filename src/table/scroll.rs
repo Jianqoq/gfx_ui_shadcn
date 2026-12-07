@@ -19,7 +19,10 @@ use gfx_ui::{
     ids::ElementId,
     interaction::component_event::ScrollNavigation,
     layout::StyleExt,
-    lib::{peniko::kurbo::Affine, taffy::Dimension},
+    lib::{
+        peniko::kurbo::{Affine, Vec2},
+        taffy::Dimension,
+    },
     prelude::flex_column,
     props::RectOutlineLayer,
     scene::scene_ctx::{PresentationFrame, SceneCtx},
@@ -103,11 +106,14 @@ impl Scroll {
                 return Ok(());
             }
             let (x, y) = e.remaining_delta();
-            if x == 0.0 && e.event.modifiers.shift_key() {
-                let (x, _) = state.consume(y, 0.0, STEP)?;
-                e.consume_delta(0.0, x);
+            let movement = if x == 0.0 && e.event.modifiers.shift_key() {
+                state.consume(y, 0.0, STEP)?
             } else {
-                let (x, y) = state.consume(x, y, STEP)?;
+                state.consume(x, y, STEP)?
+            };
+            // The nearest scrollport that can move owns this wheel tick. Passing
+            // its clamped remainder out would move a second port on the same tick.
+            if movement != (0.0, 0.0) {
                 e.consume_delta(x, y);
             }
             Ok(())
@@ -133,7 +139,8 @@ impl Scroll {
             if !state.overflows() || !e.is_layout_descendant(target, content) {
                 return Ok(());
             }
-            let Some(bounds) = state.frame.borrow().border_bounds_in(target, plane_id) else {
+            let frame = state.frame.borrow();
+            let Some(bounds) = e.focus_reveal_bounds(&frame, plane_id) else {
                 return Ok(());
             };
             let layout = e.taffy_layout(viewport)?;
@@ -148,7 +155,12 @@ impl Scroll {
             let moved_y = state
                 .y
                 .reveal(bounds.y0 as f32 + y, bounds.y1 as f32 + y, height)?;
-            if moved_x || moved_y {
+            if moved_x != 0.0 || moved_y != 0.0 {
+                e.project_focus_reveal(
+                    &frame,
+                    plane_id,
+                    Vec2::new(-f64::from(moved_x), -f64::from(moved_y)),
+                );
                 e.request_redraw();
             }
             Ok(())
