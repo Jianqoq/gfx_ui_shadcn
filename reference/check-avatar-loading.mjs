@@ -1,0 +1,172 @@
+import assert from "node:assert/strict"
+import fs from "node:fs/promises"
+import path from "node:path"
+import { chromium } from "playwright-core"
+import { createServer } from "vite"
+import "./generate.mjs"
+
+const root = import.meta.dirname
+const output = path.join(root, "../artifacts/avatar-loading")
+const port = 4388
+const origin = `http://127.0.0.1:${port}`
+const portrait = await fs.readFile(path.join(root, "../assets/avatar-portrait.png"))
+const requests = []
+const held = new Map()
+const server = await createServer({
+  root,
+  configFile: path.join(root, "vite.config.mjs"),
+  cacheDir: path.join(output, ".vite"),
+  optimizeDeps: { entries: [path.join(root, "avatar-loading.html")] },
+  server: { port, strictPort: true },
+  plugins: [{
+    name: "avatar-lifecycle-assets",
+    configureServer(vite) {
+      vite.middlewares.use("/avatar-lifecycle", (request, response) => {
+        const name = request.url
+        requests.push({ name, origin: request.headers.origin ?? null })
+        if (name === "/missing.png") {
+          response.statusCode = 404
+          response.end()
+          return
+        }
+        const complete = () => {
+          response.setHeader("Content-Type", "image/png")
+          response.setHeader("Cache-Control", "public, max-age=3600")
+          response.setHeader("Access-Control-Allow-Origin", "*")
+          response.end(portrait)
+        }
+        if (name === "/held.png") {
+          held.set(name, complete)
+        } else {
+          complete()
+        }
+      })
+    },
+  }],
+})
+const orderedEvents = page => page.evaluate(() => window.avatarEvents())
+const configure = (page, props) => page.evaluate(next => window.updateAvatar(next), props)
+const waitStatus = (page, status) =>
+  page.waitForFunction(next => window.avatarEvents().at(-1) === next, status)
+const waitTwoFrames = page =>
+  page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+async function verify(page, style, mode) {
+  await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}`)
+  const image = page.getByTestId("image")
+  const fallback = page.getByTestId("fallback")
+  await fallback.waitFor()
+
+  const initial = await page.evaluate(() => {
+    window.updateAvatar({ key: "replace-delay", delay: 0 })
+    const zero = Boolean(document.querySelector("[data-testid=fallback]"))
+    window.updateAvatar({ delay: 10_000 })
+    return { zero, replacement: Boolean(document.querySelector("[data-testid=fallback]")) }
+  })
+  assert.deepEqual(initial, { zero: false, replacement: false })
+  await waitTwoFrames(page)
+  assert.equal(await fallback.count(), 0, "the superseded zero timer must not reveal fallback")
+  await configure(page, { delay: undefined })
+  await fallback.waitFor()
+  const retained = await fallback.elementHandle()
+  await configure(page, { delay: 10_000 })
+  assert.ok(await fallback.evaluate((node, original) => node === original, retained))
+  await retained.dispose()
+
+  const beforeDeadline = await page.evaluate(() => {
+    window.updateAvatar({ key: "ordinary-delay", delay: 180 })
+    return Boolean(document.querySelector("[data-testid=fallback]"))
+  })
+  assert.equal(beforeDeadline, false)
+  await fallback.waitFor()
+
+  await configure(page, { showImage: true })
+  await waitStatus(page, "error")
+  await configure(page, { src: `${origin}/avatar-lifecycle/held.png` })
+  await waitStatus(page, "loading")
+  for (let attempt = 0; attempt < 200 && !held.has("/held.png"); attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 10))
+  }
+  assert.ok(held.has("/held.png"), "the held image request must have started")
+  await configure(page, { src: `${origin}/avatar-lifecycle/missing.png` })
+  await waitStatus(page, "error")
+  held.get("/held.png")()
+  held.delete("/held.png")
+  await waitTwoFrames(page)
+  assert.deepEqual(await orderedEvents(page), ["error", "loading", "error"])
+  assert.equal(await image.count(), 0)
+  assert.equal(await fallback.count(), 1)
+
+  const readyUrl = `${origin}/avatar-lifecycle/cached.png`
+  await page.evaluate(async url => {
+    const cached = new Image()
+    cached.src = url
+    await cached.decode()
+  }, readyUrl)
+  await configure(page, { src: readyUrl })
+  await image.waitFor()
+  await fallback.waitFor({ state: "detached" })
+  assert.deepEqual(await orderedEvents(page), ["error", "loading", "error", "loaded"])
+
+  const requested = requests.length
+  await configure(page, {
+    src: undefined,
+    srcSet: `http://localhost:${port}/avatar-lifecycle/srcset.png 1x`,
+    crossOrigin: "anonymous",
+  })
+  await page.waitForFunction(() =>
+    document.querySelector("[data-testid=image]")?.currentSrc.includes("/srcset.png"))
+  await fallback.waitFor({ state: "detached" })
+  const events = await orderedEvents(page)
+  assert.deepEqual(events, ["error", "loading", "error", "loaded", "loading", "loaded"])
+  assert.ok(requests.slice(requested).some(request =>
+    request.name === "/srcset.png" && request.origin === origin))
+
+  await configure(page, { showImage: false })
+  await fallback.waitFor()
+  await image.waitFor({ state: "detached" })
+  assert.deepEqual(await orderedEvents(page), events)
+  await configure(page, {
+    side: "first",
+    showImage: true,
+    src: readyUrl,
+    srcSet: undefined,
+    crossOrigin: undefined,
+  })
+  await page.getByTestId("first").getByTestId("image").waitFor()
+  await page.getByTestId("first-fallback").waitFor({ state: "detached" })
+  await page.getByTestId("second-fallback").waitFor()
+  await configure(page, { side: "second" })
+  await page.getByTestId("second").getByTestId("image").waitFor()
+  await page.getByTestId("second-fallback").waitFor({ state: "detached" })
+  await page.getByTestId("first-fallback").waitFor()
+  return { style, mode, events, zeroReplacementStayedHidden: true, cachedImageReachedNewOwner: true }
+}
+
+let browser
+try {
+  await server.listen()
+  browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    headless: true,
+  })
+  const profiles = []
+  for (const style of ["nova", "vega"]) {
+    for (const mode of ["light", "dark"]) {
+      const context = await browser.newContext()
+      try {
+        profiles.push(await verify(await context.newPage(), style, mode))
+      } finally {
+        await context.close()
+      }
+    }
+  }
+  await fs.mkdir(output, { recursive: true })
+  await fs.writeFile(path.join(output, "browser-loading.json"),
+    JSON.stringify({ browser: browser.version(), profiles }, null, 2) + "\n")
+  console.log("Official Avatar: four profiles passed delay replacement, cached image ownership and request lifecycle checks")
+} finally {
+  await browser?.close()
+  for (const complete of held.values()) complete()
+  await server.close()
+}

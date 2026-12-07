@@ -287,7 +287,8 @@
       "native_module": "src/avatar.rs",
       "semantic_tests": [
         "tests/avatar.rs",
-        "src/avatar/children.rs"
+        "src/avatar/children.rs",
+        "reference/check-avatar-loading.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/native-avatars-nova.png",

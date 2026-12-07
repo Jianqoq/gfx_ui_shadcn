@@ -135,7 +135,11 @@ impl AvatarFallback {
         let redraw = self.inner.get_base().get_redraw_signal();
         if let Some(source) = props.delay_source {
             let signal = redraw.clone();
-            self.bindings.watch(source, move |_| signal.set(true));
+            let delay = self.delay.clone();
+            self.bindings.watch(source, move |value| {
+                delay.cancel_superseded(value);
+                signal.set(true);
+            });
         }
         let root = context.root()?;
         let signal = redraw.clone();

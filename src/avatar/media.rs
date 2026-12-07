@@ -23,6 +23,7 @@ struct ImageInner {
     events: RefCell<AvatarImageEvents>,
     generation: Cell<u64>,
     seen: Cell<Option<u64>>,
+    provider_needs_status: Cell<bool>,
     pub status: StateCell<ImageLoadingStatus>,
     pub brush: State<Brush>,
     pub dimensions: StateCell<(u32, u32)>,
@@ -60,6 +61,7 @@ impl Image {
             events: RefCell::new(AvatarImageEvents::default()),
             generation: Cell::new(0),
             seen: Cell::new(None),
+            provider_needs_status: Cell::new(false),
             status: StateCell::new(ImageLoadingStatus::Idle),
             brush: State::new(Brush::Solid(Color::TRANSPARENT)),
             dimensions: StateCell::new((1, 1)),
@@ -93,8 +95,11 @@ impl Image {
         let watch = state.source.watch(move || redraw.set(true));
         self.0.bindings.on_retire(move || drop(watch));
         self.0.redraw.set(true);
-        if let Some(old) = old.filter(|old| !old.same(context)) {
-            old.publish(ImageLoadingStatus::Idle);
+        if old.as_ref().is_none_or(|old| !old.same(context)) {
+            self.0.provider_needs_status.set(true);
+            if let Some(old) = old {
+                old.publish(ImageLoadingStatus::Idle);
+            }
         }
         Ok(())
     }
@@ -138,11 +143,13 @@ impl Image {
             if let Some(callback) = callback {
                 callback(status)?;
             }
-            // A callback may replace the provider/input configuration or retire its native owner.
-            // Data publications alone are processed in the next prepare, like the source effect pass.
-            if self.0.generation.get() == generation {
-                context.publish(status);
-            }
+        }
+        // A callback may replace the configuration or retire the owner. The initial status
+        // of a replacement provider is independent of the retained image's callback history.
+        if self.0.generation.get() == generation
+            && (self.0.provider_needs_status.replace(false) || changed)
+        {
+            context.publish(status);
         }
         Ok(())
     }
@@ -202,6 +209,16 @@ impl Delay {
             self.passed.set_if_changed(true);
         }
         Ok(())
+    }
+    pub fn cancel_superseded(&self, value: Option<Duration>) {
+        // Frame callbacks can run before preparation reads the updated delay. Invalidate
+        // the reservation at publication, including one copied into the current frame.
+        if self.value.get().is_some_and(|applied| applied != value)
+            && Self::validate(value).is_ok()
+            && self.timer.cancel()
+        {
+            self.value.set(None);
+        }
     }
     pub fn ready(&self) -> bool {
         self.passed.get_val()

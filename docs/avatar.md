@@ -33,6 +33,14 @@ a retained widget cannot keep a destroyed window's context live. Image callback 
 fallback factory captures also retire on whole-window destruction, even with retained widget boxes. Foreign/retired configuration
 is rejected before changing the working source.
 
+Moving a retained ready image to a different Avatar context releases the old
+provider and publishes the current image status to the new one. Previously an
+unchanged local status suppressed that initial publication and left the new
+fallback visible over the loaded image. The regression checks two consecutive
+bindings to the replacement context, with the same image identity and one
+loading event. The pinned browser fixture checks that the old Avatar shows its
+fallback and the new Avatar shows the cached image.
+
 Fallback takes a factory for caller-authored native content. Hidden intervals actually unmount
 that content; the next visible interval creates fresh child-local state. Unchanged delay sources
 preserve the existing deadline. None passes immediately; Some(0) requests a later frame. Once the
@@ -50,6 +58,23 @@ The root and caller content retain their identities, and a retired theme source
 can no longer change their appearance. The regression first reproduced a stale
 automation ID, and the pinned Nova and Vega source fixtures confirmed the
 equivalent prop and light/dark theme updates on one DOM node and its content.
+
+An accepted change to a pending delay cancels the old reservation as soon as
+the native source publishes the change. Previously, a callback already queued
+for the current frame could make the fallback visible before preparation read
+the replacement delay. The deterministic regression queues a delay update
+and a zero-delay callback in that order. The revised component stays hidden,
+appears when the delay is cleared, and keeps its identity under later delay changes.
+Four DX12 windows verified the same ordering in Nova and Vega light/dark.
+The window test clears the replacement delay with a native button click and
+checks that another delay change preserves the visible fallback's identity.
+
+Run `node reference/check-avatar-loading.mjs` for the installed Avatar in
+Nova and Vega light/dark. The browser fixture exercises ordinary and zero-delay
+replacement, timer cancellation, failed and superseded requests, a warmed
+image, cross-origin `srcSet` and cleanup. It records the observed image status
+sequence in `artifacts/avatar-loading/browser-loading.json`. Native callers
+publish equivalent loading states from their resource boundary.
 
 ## Source styling
 
@@ -103,15 +128,27 @@ Set SHADCN_CAPTURE=1 and SHADCN_STYLE=nova/vega for automated native acceptance.
 ![Native Avatar](screenshots/native-avatars-nova.png)
 ![Official browser Avatar](screenshots/browser-avatars-nova.png)
 
-Final checkpoint verification: 415 Release checks across 43 suites, formatting and strict
+Initial comparison verification: 415 Release checks across 43 suites, formatting and strict
 all-target Clippy passed. The pinned source hash audit passed; full registry verification is
 still incomplete.
 
+The loading lifecycle update passed 1,781 workspace Release tests across 184
+suites, with seven ignored. Documentation tests, formatting, strict all-target
+Clippy, and the independent installed-source consumer passed. The DX12 visual
+rerun matched all 200 reference boxes and 376 paint samples, with a maximum
+box deviation of 0.010406px.
+
 ## Remaining fidelity gates
 
-Verify real timed image-loading/delay transitions against an instrumented official lifecycle
-reference (including cached image, srcset/cross-origin resources and zero-delay effects); broad
-nested/render-as composition, detached/portal styling, arbitrary badge wrappers/stacking and
+Caller-authored image transitions need a separate native acceptance case.
+With an authored 800ms opacity transition, the pinned browser keeps the
+exiting image mounted while the fallback is present. A decoded source that
+returns during exit restores the same image element. When the new source
+fails, the image detaches after the exit transition finishes. This sequence
+was observed in Nova and Vega across both palettes.
+
+Verify additional physical window deadlines, broad nested/render-as composition,
+detached/portal styling, arbitrary badge wrappers/stacking and
 changes to arbitrary content in an already-mounted fallback; image accessibility against the platform
 adapter; fractional/DPR raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,

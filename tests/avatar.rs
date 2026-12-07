@@ -383,6 +383,124 @@ fn fallback_delay_changes_preserve_the_passed_latch_and_live_content() {
 }
 
 #[test]
+fn replacing_a_pending_zero_deadline_cancels_its_current_frame_callback() {
+    use std::time::Duration;
+
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let mut fallback = AvatarFallback::build(ctx).unwrap();
+        let delay = StateCell::new(Some(Duration::ZERO));
+        let next_delay = delay.clone();
+        let replace_first = ctx
+            .frame_callback(fallback.id(), move || {
+                next_delay.set(Some(Duration::from_secs(86_400)));
+                Ok(())
+            })
+            .unwrap();
+        assert!(replace_first.request());
+        fallback
+            .configure(
+                ctx,
+                &avatar.context(),
+                &Theme::default(),
+                AvatarFallbackProps {
+                    delay_source: Some(&delay),
+                    automation_id: Some("avatar-fallback"),
+                    ..Default::default()
+                },
+                |_, _| Ok(()),
+            )
+            .unwrap();
+        let replaced = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert!(
+            replaced
+                .unique_node_by_automation_id("avatar-fallback")
+                .is_none()
+        );
+
+        delay.set(None);
+        let cleared = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let id = cleared
+            .unique_node_by_automation_id("avatar-fallback")
+            .unwrap()
+            .id;
+        delay.set(Some(Duration::from_secs(86_400)));
+        let shown = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(
+            shown
+                .unique_node_by_automation_id("avatar-fallback")
+                .unwrap()
+                .id,
+            id
+        );
+    });
+}
+
+#[test]
+fn a_ready_image_publishes_its_current_status_to_a_replacement_avatar() {
+    with_build_context(|ctx| {
+        let first = Avatar::build(ctx).unwrap();
+        let second = Avatar::build(ctx).unwrap();
+        let mut image = AvatarImage::build(ctx).unwrap();
+        let state = AvatarImageState::default();
+        state.source.set(AvatarImageSource::Ready(
+            ImageBrush::from_rgba8(1, 1, vec![255, 0, 0, 255]).unwrap(),
+        ));
+        let events = Rc::new(RefCell::new(Vec::new()));
+        let output = events.clone();
+        let handler = AvatarImageEvents::new(move |status| {
+            output.borrow_mut().push(status);
+            Ok(())
+        });
+        let props = AvatarImageProps {
+            alt: Some("Portrait"),
+            automation_id: Some("avatar-image"),
+        };
+        let old_context = first.context();
+        let new_context = second.context();
+        image
+            .configure(ctx, &old_context, &state, props, handler.clone())
+            .unwrap();
+        let initial = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let id = initial
+            .unique_node_by_automation_id("avatar-image")
+            .unwrap()
+            .id;
+        assert_eq!(
+            old_context.loading_status().unwrap(),
+            ImageLoadingStatus::Loaded
+        );
+        assert_eq!(
+            new_context.loading_status().unwrap(),
+            ImageLoadingStatus::Idle
+        );
+        image
+            .configure(ctx, &new_context, &state, props, handler.clone())
+            .unwrap();
+        image
+            .configure(ctx, &new_context, &state, props, handler)
+            .unwrap();
+        let moved = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(
+            old_context.loading_status().unwrap(),
+            ImageLoadingStatus::Idle
+        );
+        assert_eq!(
+            new_context.loading_status().unwrap(),
+            ImageLoadingStatus::Loaded
+        );
+        assert_eq!(
+            moved
+                .unique_node_by_automation_id("avatar-image")
+                .unwrap()
+                .id,
+            id
+        );
+        assert_eq!(*events.borrow(), vec![ImageLoadingStatus::Loaded]);
+    });
+}
+
+#[test]
 fn reconfiguring_visible_fallback_updates_props_and_rebinds_palette_in_place() {
     use gfx_ui_shadcn::{
         gfx_ui::{Brush, build::BuildContext, semantics::AutomationSnapshot, text::TextStyleScope},
