@@ -97,9 +97,11 @@ image.set_motion(
 The image controller publishes loading status immediately so fallback content
 can appear. Its keyed Motion surface keeps the previous decoded brush through
 exit. A new decoded source before removal reuses the same key and updates its
-brush. The normal Motion membership retires the outgoing hit and semantic
-surface while keeping it available for paint. The image controller exposes the
-retained element via `image_id()` until the host commits removal.
+brush. The keyed image opts into Motion's static root semantics until removal,
+matching the accessible name and role of the still-painted image. Pointer and
+keyboard input retire when exit begins. The image controller exposes the
+retained element via `image_id()` until the host commits removal. Fallback
+content exposes ordinary descendant text, including initials supplied as Text.
 
 The native image surface uses the decoded brush for intrinsic measurement and
 centered cover paint. Both stay attached to the same leaf through exit. This
@@ -119,6 +121,13 @@ The browser fixture verifies exit and reversal in all four profiles. Run the
 paint while the previous image is exiting, the replacement brush on the same
 image identity, centered crop of a wide replacement, and the final fallback
 after removal.
+
+On Windows, use `tools/check_avatar_exit_uia.ps1` with the Release
+`avatar_motion.exe` and an output JSON path. It queries the platform UI
+Automation tree through exit, reversal and terminal removal in Nova and Vega
+light and dark. All four profiles matched the Chromium accessibility reference:
+the painted image and fallback initials were both exposed during exit, reversal
+kept the original image ID, and terminal removal left the initials accessible.
 
 [DX12 exit paint](screenshots/native-avatar-motion-vega-dark-exit.png) and
 [the resumed image](screenshots/native-avatar-motion-vega-dark-resumed.png).
@@ -199,16 +208,15 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-CSS-specific reversal duration needs a separate source comparison.
-During the authored 800ms exit, Chromium's accessibility tree exposed the
-original image and the fallback together. A Windows UI Automation sample
-exposed the fallback group and hid the outgoing image. Reversal restored the
-image with its original UI Automation runtime ID. The outgoing image's
-accessibility lifetime remains a fidelity gap.
+The authored linear CSS transition shortens when it reverses. Chromium measured
+200, 400 and 600ms reversals when the 800ms exit was interrupted at those
+playheads. The native authored tween still uses a full 800ms segment from its
+displayed opacity. Matching that CSS timing remains an open gate.
+See [CSS transition reversal](https://www.w3.org/TR/css-transitions-1/#faster-reversing).
 
 Verify additional physical window deadlines, broad nested/render-as composition,
 detached/portal styling, arbitrary badge wrappers/stacking and
-changes to arbitrary content in an already-mounted fallback; image accessibility against the platform
-adapter; fractional/DPR raster/resize/theme matrices and complete text pixel review. Application
+changes to arbitrary content in an already-mounted fallback; native accessibility on macOS;
+fractional/DPR raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.

@@ -176,6 +176,12 @@ fn main() -> Result<()> {
                 change.click().await?;
                 ui.wait_for_id("avatar-motion-fallback").visible().await?;
                 let exiting = ui.semantics_snapshot().await?;
+                ensure!(exiting.unique_node_by_automation_id("portrait").is_some_and(|node| {
+                    node.id == id && node.name.as_deref() == Some("Portrait")
+                        && !node.focusable && !node.clickable && !node.invokable
+                }), "the painted portrait must stay readable during exit without input actions");
+                ensure!(exiting.nodes.iter().any(|node| node.name.as_deref() == Some("AL")),
+                    "the fallback initials must be accessible alongside the exiting portrait");
                 let exit_fallback = exiting.unique_node_by_automation_id("avatar-motion-fallback").unwrap().bounds;
                 ensure!((exit_fallback.x - avatar.x - avatar.width).abs() < 0.02,
                     "the outgoing image lost its intrinsic width and moved the fallback");
@@ -189,11 +195,12 @@ fn main() -> Result<()> {
                     "the previous decoded image lost its paint before the exit finished");
 
                 change.click().await?;
-                ui.wait_for_id("portrait").visible().await?;
+                ui.wait_until_idle(timeout).await?;
                 let resumed = ui.semantics_snapshot().await?;
                 ensure!(resumed.unique_node_by_automation_id("portrait").is_some_and(|node| node.id == id),
                     "the decoded replacement remounted the exiting image");
-                ui.wait_until_idle(timeout).await?;
+                ensure!(resumed.unique_node_by_automation_id("avatar-motion-fallback").is_none(),
+                    "the fallback must be gone when the replacement image is ready");
                 let ready = ui.screenshot_logical(region).await?;
                 ensure!(ready.rgba8().as_chunks::<4>().0.iter().any(|pixel| pixel[2].saturating_sub(pixel[0]) > 100),
                     "the retained image did not paint the replacement brush");

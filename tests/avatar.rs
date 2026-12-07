@@ -73,7 +73,9 @@ fn image_and_fallback_retain_source_lifetimes_instead_of_hiding_old_content() {
         let mounts = Rc::new(Cell::new(0));
         fallback(&avatar, &theme, mounts.clone());
         let a = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
-        assert!(a.unique_node_by_automation_id("initials").is_some());
+        let initials = a.unique_node_by_automation_id("initials").unwrap();
+        assert_eq!(initials.role, SemanticRole::Label);
+        assert_eq!(initials.name.as_deref(), Some("AL"));
         assert_eq!(context.loading_status().unwrap(), ImageLoadingStatus::Error);
         assert_eq!(mounts.get(), 1);
         source.source.set(AvatarImageSource::Loading);
@@ -641,7 +643,7 @@ fn check_image_exit_layout((width, height): (u32, u32)) {
             .unwrap();
         fallback(&avatar, &theme, Rc::new(Cell::new(0)));
         let ready = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
-        assert!(ready.unique_node_by_automation_id("portrait").is_some());
+        let ready_portrait = ready.unique_node_by_automation_id("portrait").unwrap();
         let children = ctx.tree.children(image_host.get().unwrap()).unwrap();
         let [portrait] = children.as_slice() else {
             panic!("the image host must have one loaded surface");
@@ -656,6 +658,12 @@ fn check_image_exit_layout((width, height): (u32, u32)) {
 
         state.source.set(AvatarImageSource::Loading);
         let exiting = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        let exiting_portrait = exiting
+            .unique_node_by_automation_id("portrait")
+            .expect("a portrait remains accessible while its exit is still painted");
+        assert_eq!(exiting_portrait.id, ready_portrait.id);
+        assert_eq!(exiting_portrait.name.as_deref(), Some("Profile"));
+        assert!(!exiting_portrait.invokable && !exiting_portrait.focusable);
         assert!(
             (ctx.tree.layout(portrait).unwrap().size.width - avatar_width).abs() < 0.01,
             "the exiting {width}×{height} picture lost its content-based minimum width"
@@ -684,6 +692,7 @@ fn check_image_exit_layout((width, height): (u32, u32)) {
             (avatar_x, avatar_width)
         );
         assert!(!ctx.tree.has_node(portrait));
+        assert!(settled.unique_node_by_automation_id("portrait").is_none());
     });
 }
 

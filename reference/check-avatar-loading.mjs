@@ -147,6 +147,16 @@ async function verify(page, style, mode) {
 
 async function verifyMotion(page, style, mode) {
   await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}&motion`)
+  const accessibility = await page.context().newCDPSession(page)
+  await accessibility.send("Accessibility.enable")
+  async function semanticImage() {
+    const { nodes } = await accessibility.send("Accessibility.getFullAXTree")
+    const visible = nodes.filter(node => !node.ignored)
+    return {
+      portrait: visible.find(node => node.role?.value === "image" && node.name?.value === "Test portrait"),
+      fallback: visible.some(node => node.role?.value === "StaticText" && node.name?.value === "AL"),
+    }
+  }
   const image = page.getByTestId("image")
   const fallback = page.getByTestId("fallback")
   const ending = page.locator("[data-testid=image][data-ending-style]")
@@ -159,6 +169,9 @@ async function verifyMotion(page, style, mode) {
     return image && !image.hasAttribute("data-starting-style") && getComputedStyle(image).opacity === "1"
   })
   const original = await image.elementHandle()
+  const originalSemanticImage = await semanticImage()
+  assert.ok(originalSemanticImage.portrait)
+  assert.equal(originalSemanticImage.fallback, false)
 
   await configure(page, { src: `${origin}/avatar-lifecycle/held.png` })
   await ending.waitFor({ state: "attached" })
@@ -174,23 +187,33 @@ async function verifyMotion(page, style, mode) {
   assert.equal(exit.sameImage, true)
   assert.equal(exit.duration, 800)
   assert.ok(exit.imageWidth > 0 && exit.fallbackWidth > 0)
+  const exitingSemanticImage = await semanticImage()
+  assert.equal(exitingSemanticImage.portrait?.nodeId, originalSemanticImage.portrait.nodeId)
+  assert.equal(exitingSemanticImage.fallback, true)
   await configure(page, { src: readyUrl })
   await waitStatus(page, "loaded")
   await ending.waitFor({ state: "detached" })
   await fallback.waitFor({ state: "detached" })
   assert.ok(await image.evaluate((node, original) => node === original, original))
+  const resumedSemanticImage = await semanticImage()
+  assert.equal(resumedSemanticImage.portrait?.nodeId, originalSemanticImage.portrait.nodeId)
+  assert.equal(resumedSemanticImage.fallback, false)
   await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
 
   await configure(page, { src: `${origin}/avatar-lifecycle/missing.png` })
   await ending.waitFor({ state: "attached" })
   await fallback.waitFor()
   await image.waitFor({ state: "detached" })
+  const finalSemanticImage = await semanticImage()
+  assert.equal(finalSemanticImage.portrait, undefined)
+  assert.equal(finalSemanticImage.fallback, true)
+  await accessibility.detach()
   await original.dispose()
   held.get("/held.png")?.()
   held.delete("/held.png")
   const events = await orderedEvents(page)
   assert.deepEqual(events, ["loaded", "loading", "loaded", "loading", "error"])
-  return { style, mode, exit, events, retainedThroughReversal: true }
+  return { style, mode, exit, events, retainedThroughReversal: true, accessibleThroughExit: true }
 }
 
 let browser

@@ -65,7 +65,8 @@ fn before(
                     surface.view.configure(&media, &attributes);
                     surface.bind_motion(ctx, &motion)?;
                     Ok(())
-                }),
+                })
+                .retain_exit_semantics(),
             )])?;
         } else {
             v.inner.reconcile([])?;

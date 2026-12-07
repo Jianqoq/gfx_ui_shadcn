@@ -162,6 +162,9 @@ struct FallbackSurface {
 impl FallbackSurface {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Fallback)?);
+        self.root
+            .semantics_handle()
+            .set_name_from_descendant_text(true);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

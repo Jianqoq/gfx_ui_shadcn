@@ -289,7 +289,8 @@
         "tests/avatar.rs",
         "src/avatar/children.rs",
         "reference/check-avatar-loading.mjs",
-        "examples/avatar_motion.rs"
+        "examples/avatar_motion.rs",
+        "tools/check_avatar_exit_uia.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/native-avatars-nova.png",
