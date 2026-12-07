@@ -12,7 +12,9 @@ use gfx_ui::{
 };
 
 pub(super) const THICKNESS: f32 = 10.;
+mod drag;
 mod hold;
+pub(super) use drag::Drag;
 pub(super) use hold::{Hold, Rail};
 
 pub(super) fn thumb_color(mode: Mode) -> Color {

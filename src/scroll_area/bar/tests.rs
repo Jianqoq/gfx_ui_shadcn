@@ -41,7 +41,14 @@ fn the_first_captured_move_scrolls_and_enters_scrolling_state() {
         let (start, length) = d.thumb_bounds.get();
         let point = start + length / 2.;
         d.press(point, false).unwrap();
-        d.start_drag(point, point + 18.).unwrap();
+        d.start_drag(
+            point,
+            RailPoint {
+                along: f64::from(point + 18.),
+                across: 5.,
+            },
+        )
+        .unwrap();
         assert_eq!(area.context().snapshot().unwrap().offset.1, 92.);
         assert!(area.context().activity().unwrap().scrolling_y);
         d.end_drag(false).unwrap();
@@ -155,7 +162,14 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
         };
         data.press(95., false).unwrap();
         assert_eq!(offset(), 0.);
-        data.start_drag(95., 70.).unwrap();
+        data.start_drag(
+            95.,
+            RailPoint {
+                along: 70.,
+                across: 5.,
+            },
+        )
+        .unwrap();
         assert_eq!(offset(), 0.);
         assert!(data.pressed.get().is_none());
         data.end_drag(false).unwrap();
@@ -178,12 +192,33 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
         data.press(64., true).unwrap();
         let jumped = offset();
         assert!(jumped > 240.);
-        data.start_drag(64., 70.).unwrap();
+        data.start_drag(
+            64.,
+            RailPoint {
+                along: 70.,
+                across: 5.,
+            },
+        )
+        .unwrap();
         assert!(offset() > jumped);
         data.end_drag(false).unwrap();
         let dragged = offset();
         seek(ctx, 300);
         assert_eq!(offset(), dragged);
+        data.press(64., true).unwrap();
+        assert!(matches!(data.pressed.get(), Some(ThumbDrag::Thin(_))));
+        let interrupted = offset();
+        data.stop_thin_interaction();
+        data.start_drag(
+            64.,
+            RailPoint {
+                along: 75.,
+                across: 5.,
+            },
+        )
+        .unwrap();
+        assert_eq!(offset(), interrupted);
+        assert!(data.pressed.get().is_none());
     });
 }
 

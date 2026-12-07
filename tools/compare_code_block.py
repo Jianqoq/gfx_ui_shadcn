@@ -191,7 +191,7 @@ def compare_rail():
         expected.remove(key)
         browser = scene["hold"]
         native = load(ARTIFACTS / ("native-code-block-rail-" + "-".join(key) + ".json"))
-        for hold in (browser, native):
+        for hold, tolerance in ((browser, 1), (native, 0.01)):
             assert 39 <= hold["first"] <= 40, (key, hold)
             assert 100 <= hold["repeated"] <= hold["paused"], (key, hold)
             assert hold["paused"] + 60 <= hold["resumed"] <= hold["released"] == hold["settled"], (key, hold)
@@ -200,6 +200,14 @@ def compare_rail():
             assert 0 < hold["trackPage"] < hold["trackSettled"] < hold["trackMaximum"], (key, hold)
             assert hold["trackMaximum"] / 2 < hold["shiftJump"] < hold["shiftDragged"] < hold["trackMaximum"], (key, hold)
             assert hold["shiftButton"] == 40, (key, hold)
+            thumb = hold["thumbSnap"]
+            assert thumb["moved"] > thumb["origin"] + 10, (key, hold)
+            for phase in ("near", "returned"):
+                assert abs(thumb[phase] - thumb["moved"]) <= tolerance, (key, hold)
+            for phase in ("snapped", "released"):
+                assert abs(thumb[phase] - thumb["origin"]) <= tolerance, (key, hold)
+            assert abs(hold["shiftSnapped"] - hold["shiftOrigin"]) <= tolerance, (key, hold)
+            assert abs(hold["shiftReturned"] - hold["shiftDragged"]) <= tolerance, (key, hold)
         # Browser and native rails can use different thumb minimums. The native capture
         # independently checks the real thumb edge against the held pointer within one pixel.
         stop_delta = abs(browser["trackSettled"] / browser["trackMaximum"]
@@ -209,7 +217,7 @@ def compare_rail():
                          - native["shiftJump"] / native["trackMaximum"])
         largest_jump_delta = max(largest_jump_delta, jump_delta)
     assert not expected, expected
-    print(f"{len(reference['scenes'])} thin scrollbar scenes with first-step easing, held repeat and Shift drag. "
+    print(f"{len(reference['scenes'])} thin scrollbar scenes with first-step easing, held repeat, drag and snap-back. "
           f"Maximum track stop and Shift jump differences {largest_stop_delta:.2%} and "
           f"{largest_jump_delta:.2%} of scroll extent")
 

@@ -6,6 +6,13 @@ export async function captureRailHold(page, kind) {
   const button = [box.x + box.width - 5, box.y + box.height - 5]
   const outside = [box.x + box.width / 2, box.y + box.height / 2]
   const offset = () => pre.evaluate((e, vertical) => vertical ? e.scrollTop : e.scrollLeft, vertical)
+  const shiftPointer = ([x, y], along, across) => vertical ? [x - across, y + along] : [x + along, y + across]
+  const expectOffset = async (expected, step) => {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const actual = await offset()
+    if (Math.abs(actual - expected) > 1) throw Error(step + ": " + actual + ", expected " + expected)
+    return actual
+  }
   const reach = async target => {
     await page.waitForFunction(({ vertical, target }) => {
       const e = document.querySelector("pre")
@@ -80,25 +87,58 @@ export async function captureRailHold(page, kind) {
   if (await offset() !== trackSettled) throw Error("Track hold moved after release")
 
   await reset()
+  // Chromium's thin track starts 10px in with a minimum-length thumb.
+  const thumb = vertical ? [button[0], box.y + 14] : [box.x + 14, button[1]]
+  const motion = vertical ? 45 : 90
+  const position = shiftPointer(thumb, motion, 0)
+  const gutter = shiftPointer(thumb, motion, 80)
+  const away = shiftPointer(thumb, motion, 88)
+  const origin = await offset()
+  await page.mouse.move(...thumb)
+  await page.mouse.down()
+  let moved, near, snapped, returned
+  try {
+    await page.mouse.move(...position)
+    moved = await reach(origin + 10)
+    await page.mouse.move(...gutter)
+    near = await expectOffset(moved, "Drag inside gutter")
+    await page.mouse.move(...away)
+    snapped = await expectOffset(origin, "Drag outside gutter")
+    await page.mouse.move(...position)
+    returned = await expectOffset(moved, "Drag returning to rail")
+    await page.mouse.move(...away)
+    await expectOffset(origin, "Drag leaving before release")
+  } finally {
+    await page.mouse.up()
+  }
+  await page.mouse.move(...position)
+  const thumbReleased = await expectOffset(origin, "Pointer moved after release outside rail")
+  const thumbSnap = { origin, moved, near, snapped, returned, released: thumbReleased }
+
+  const shiftOrigin = await offset()
   await page.mouse.move(...track)
   await page.keyboard.down("Shift")
   await page.mouse.down()
-  let shiftJump, shiftDragged
+  let shiftJump, shiftDragged, shiftSnapped, shiftReturned
   try {
     shiftJump = await reach(trackMaximum / 2)
     await page.keyboard.up("Shift")
     await page.waitForTimeout(310)
     if (await offset() !== shiftJump) throw Error("Shift click started auto-repeat")
-    const next = vertical ? [track[0], track[1] + 8] : [track[0] + 8, track[1]]
+    const next = shiftPointer(track, 8, 0)
     await page.mouse.move(...next)
     shiftDragged = await reach(shiftJump + 5)
     if (shiftDragged >= trackMaximum) throw Error("Shift drag overshot the track")
+    await page.mouse.move(...shiftPointer(next, 0, 100))
+    shiftSnapped = await expectOffset(shiftOrigin, "Shift drag outside gutter")
+    await page.mouse.move(...next)
+    shiftReturned = await expectOffset(shiftDragged, "Shift drag returning to rail")
   } finally {
     await page.mouse.up()
     await page.keyboard.up("Shift")
   }
   await page.waitForTimeout(180)
-  if (await offset() !== shiftDragged) throw Error("Shift drag moved after release")
+  if (await offset() !== shiftReturned) throw Error("Shift drag moved after release")
 
   await reset()
   await page.mouse.move(...button)
@@ -116,5 +156,6 @@ export async function captureRailHold(page, kind) {
     await page.keyboard.up("Shift")
   }
   return { first, repeated, paused, resumed, released, settled, clickInFlight, clickSettled,
-    trackSettled, trackPage, trackMaximum, shiftJump, shiftDragged, shiftButton }
+    trackSettled, trackPage, trackMaximum, shiftJump, shiftDragged, shiftButton, thumbSnap,
+    shiftOrigin, shiftSnapped, shiftReturned }
 }

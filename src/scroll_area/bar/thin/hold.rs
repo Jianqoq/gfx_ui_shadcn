@@ -1,5 +1,5 @@
 //! Scrollbar presses retain their original part across pointer moves. Motion owns repeat playback.
-use super::{ScrollOrientation, THICKNESS};
+use super::{Drag, THICKNESS};
 use crate::scroll_area::bar::Data;
 use gfx_ui::{
     build::{BuildContext, FrameCallbackTrigger},
@@ -7,7 +7,6 @@ use gfx_ui::{
     ids::ElementId,
     input::MouseButton,
     interaction::PointerObserver,
-    lib::peniko::kurbo::Point,
     motion::{
         Ease,
         binding::{NumberMotion, property::Keyframe},
@@ -115,7 +114,7 @@ impl Rail {
         Some(self.clamp_offset(target))
     }
 
-    fn clamp_offset(self, value: f64) -> f32 {
+    pub(super) fn clamp_offset(self, value: f64) -> f32 {
         let range = f64::from(self.maximum);
         let offset = if self.rtl {
             value.clamp(-range, 0.0)
@@ -225,12 +224,12 @@ impl Hold {
         self.refresh(data)
     }
 
-    pub fn is_pressed(&self) -> bool {
-        self.press.get().is_some()
+    pub fn rail(&self) -> Rail {
+        self.rail.get()
     }
 
     /// Returns the anchor for a captured thumb drag, including a jump that grabs its center.
-    pub fn press(&self, data: &Data, point: f32, jump: bool) -> anyhow::Result<Option<(f32, f32)>> {
+    pub fn press(&self, data: &Data, point: f32, jump: bool) -> anyhow::Result<Option<Drag>> {
         self.release();
         let rail = self.rail.get();
         let Some(offset) = data.offset()? else {
@@ -239,7 +238,7 @@ impl Hold {
         };
         let Some(part) = rail.part(point, offset) else {
             self.stop_motion();
-            return Ok(Some((point, offset)));
+            return Ok(Some(Drag::new(rail, point, offset, offset)));
         };
         if jump && part.is_track() {
             self.stop_motion();
@@ -247,7 +246,7 @@ impl Hold {
                 .offset_at(point, rail.origin + rail.extent / 2.)
                 .unwrap_or(offset);
             data.set_raw_offset(target)?;
-            return Ok(Some((point, target)));
+            return Ok(Some(Drag::new(rail, point, target, offset)));
         }
         let step = f64::from(part.step(rail.viewport));
         // A second click can arrive before the first step settles. Accumulate at its
@@ -360,15 +359,10 @@ impl Hold {
             Pointer::RailAxis(point) => Some(point),
             Pointer::Outside => None,
             Pointer::Window((x, y)) => {
-                let local = data.inverse.get() * Point::new(f64::from(x), f64::from(y));
-                let (axis, other) = if data.orientation.get_val() == ScrollOrientation::Vertical {
-                    (local.y, local.x)
-                } else {
-                    (local.x, local.y)
-                };
+                let local = data.point(x, y);
                 (0.0..=f64::from(cross))
-                    .contains(&other)
-                    .then_some(axis as f32)
+                    .contains(&local.across)
+                    .then_some(local.along as f32)
             }
         }
     }

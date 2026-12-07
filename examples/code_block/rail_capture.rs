@@ -31,6 +31,79 @@ async fn reach(ui: &UiAutomation, axis: usize, target: f64) -> anyhow::Result<f6
     }
 }
 
+fn shift_pointer((x, y): (f32, f32), vertical: bool, along: f32, across: f32) -> (f32, f32) {
+    if vertical {
+        (x - across, y + along)
+    } else {
+        (x + along, y + across)
+    }
+}
+
+async fn thumb_center(ui: &UiAutomation, vertical: bool) -> anyhow::Result<(f32, f32)> {
+    let id = if vertical {
+        "code-thumb-y"
+    } else {
+        "code-thumb-x"
+    };
+    Ok(ui
+        .find_by_id(id)
+        .await?
+        .snapshot()
+        .await?
+        .bounds
+        .center()
+        .unwrap())
+}
+
+async fn expect_offset(
+    ui: &UiAutomation,
+    axis: usize,
+    expected: f64,
+    step: &str,
+) -> anyhow::Result<f64> {
+    ui.wait_until_idle(Duration::from_secs(2)).await?;
+    let actual = offset(ui, axis).await?;
+    anyhow::ensure!(
+        (actual - expected).abs() <= 0.01,
+        "{step}: {actual}, expected {expected}"
+    );
+    Ok(actual)
+}
+
+async fn thumb_snap(ui: &UiAutomation, vertical: bool) -> anyhow::Result<Value> {
+    let axis = usize::from(vertical);
+    let center = thumb_center(ui, vertical).await?;
+    let origin = offset(ui, axis).await?;
+    let motion = if vertical { 45.0 } else { 90.0 };
+    let position = shift_pointer(center, vertical, motion, 0.0);
+    let gutter = shift_pointer(center, vertical, motion, 80.0);
+    let away = shift_pointer(center, vertical, motion, 88.0);
+    ui.mouse_down_at(center, MouseButton::Left).await?;
+    let dragged = async {
+        ui.move_mouse(position).await?;
+        let moved = reach(ui, axis, origin + 10.0).await?;
+        ui.move_mouse(gutter).await?;
+        let near = expect_offset(ui, axis, moved, "drag inside gutter").await?;
+        ui.move_mouse(away).await?;
+        let snapped = expect_offset(ui, axis, origin, "drag outside gutter").await?;
+        ui.move_mouse(position).await?;
+        let returned = expect_offset(ui, axis, moved, "drag returning to rail").await?;
+        ui.move_mouse(away).await?;
+        expect_offset(ui, axis, origin, "drag leaving before release").await?;
+        Ok::<_, anyhow::Error>((moved, near, snapped, returned))
+    }
+    .await;
+    ui.mouse_up(MouseButton::Left).await?;
+    let (moved, near, snapped, returned) = dragged?;
+    ui.move_mouse(position).await?;
+    let released =
+        expect_offset(ui, axis, origin, "pointer moved after release outside rail").await?;
+    Ok(
+        json!({ "origin": origin, "moved": moved, "near": near, "snapped": snapped,
+        "returned": returned, "released": released }),
+    )
+}
+
 pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
     let vertical = case.kind == "vertical";
     let axis = usize::from(vertical);
@@ -134,7 +207,9 @@ pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
     );
     ui.invoke_command("code.origin").await?;
     ui.wait_until_idle(Duration::from_secs(2)).await?;
+    let thumb_snap = thumb_snap(ui, vertical).await?;
     ui.set_modifiers(ModifiersState::SHIFT).await?;
+    let pre_jump = offset(ui, axis).await?;
     ui.mouse_down_at(track, MouseButton::Left).await?;
     let shifted = async {
         let jump = offset(ui, axis).await?;
@@ -142,13 +217,7 @@ pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
             jump > track_maximum / 2.0,
             "Shift click did not immediately jump to the pointer: {jump}"
         );
-        let thumb_id = if vertical {
-            "code-thumb-y"
-        } else {
-            "code-thumb-x"
-        };
-        let thumb = ui.find_by_id(thumb_id).await?.snapshot().await?.bounds;
-        let center = thumb.center().unwrap();
+        let center = thumb_center(ui, vertical).await?;
         let delta = if vertical {
             center.1 - track.1
         } else {
@@ -164,23 +233,24 @@ pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
             offset(ui, axis).await? == jump,
             "Shift click started auto-repeat"
         );
-        let next = if vertical {
-            (track.0, track.1 + 8.0)
-        } else {
-            (track.0 + 8.0, track.1)
-        };
+        let next = shift_pointer(track, vertical, 8.0, 0.0);
         ui.move_mouse(next).await?;
         let dragged = reach(ui, axis, jump + 5.0).await?;
         anyhow::ensure!(
             dragged < track_maximum,
             "Shift drag jumped to the range endpoint"
         );
-        Ok::<_, anyhow::Error>((jump, dragged))
+        ui.move_mouse(shift_pointer(next, vertical, 0.0, 100.0))
+            .await?;
+        let snapped = expect_offset(ui, axis, pre_jump, "Shift drag outside gutter").await?;
+        ui.move_mouse(next).await?;
+        let returned = expect_offset(ui, axis, dragged, "Shift drag returning to rail").await?;
+        Ok::<_, anyhow::Error>((jump, dragged, snapped, returned))
     }
     .await;
     ui.mouse_up(MouseButton::Left).await?;
     ui.set_modifiers(ModifiersState::empty()).await?;
-    let (shift_jump, shift_dragged) = shifted?;
+    let (shift_jump, shift_dragged, shift_snapped, shift_returned) = shifted?;
     sleep(Duration::from_millis(180)).await;
     anyhow::ensure!(
         offset(ui, axis).await? == shift_dragged,
@@ -209,7 +279,8 @@ pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
         "resumed": resumed, "released": released, "settled": settled, "clickSettled": click_settled,
         "clickInFlight": click_in_flight, "trackSettled": track_settled, "trackPage": track_page,
         "trackMaximum": track_maximum, "shiftJump": shift_jump, "shiftDragged": shift_dragged,
-        "shiftButton": shift_button});
+        "shiftButton": shift_button, "thumbSnap": thumb_snap, "shiftOrigin": pre_jump,
+        "shiftSnapped": shift_snapped, "shiftReturned": shift_returned});
     std::fs::write(
         format!("artifacts/native-code-block-rail-{}.json", case.key()),
         serde_json::to_vec(&receipt)?,

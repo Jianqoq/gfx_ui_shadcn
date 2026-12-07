@@ -81,6 +81,15 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   one eased step.
   [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/input/scrollbar_controller.cc)
   [Chromium pixel scroll timing](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
+- Windows thin-thumb dragging uses the painted travel and a cross-axis gutter extending
+  eight rail widths on each side of the track. The previous drag path discarded that
+  axis, keeping the scrolled position indefinitely. Moving beyond the gutter restores
+  the pre-press offset, including the offset before a Shift jump. Moving back while
+  held reapplies the drag relative to its original anchor. Releasing outside keeps
+  the restored position. When scroll extent or painted thumb travel changes during a
+  drag, the next move establishes a new anchor at the visible offset. The snap origin
+  survives reflow. Ordinary Scroll Area thumbs use their source-specific mapping.
+  [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/input/scrollbar_controller.cc#189)
 - Copy writes the current supplied value. Its successful acknowledgement changes the native
   accessible name and icon for two seconds. Repeated activations during that interval keep the
   original expiry. The owner-scoped expiry also clears the independent polite announcement.
@@ -173,8 +182,13 @@ the full scroll range. The eight paired DX12 and Chromium scenes measured maximu
 differences of 3.92% for the held track stop and 0.34% for the Shift jump. The 24 layout
 and eight selection-drag comparisons passed as well.
 
+All eight Windows DX12 and Chromium cases also passed the checks on both sides of
+the snap threshold, live reentry, release outside the gutter, and snap-back to the
+pre-jump offset after a Shift drag. The unit checks cover both cross-axis directions,
+raw RTL offsets and a geometry change during capture.
+
 Remaining fidelity work includes exact curve retargeting during rapid successive clicks,
-platform-specific thumb snap-back when dragging outside the rail, automatic platform
+thumb behavior on additional platforms, automatic platform
 coarse-pointer detection, integration with scroll containers outside shadcn's `ScrollArea`,
 and broader text and scrollbar rasterization on different systems.
 
