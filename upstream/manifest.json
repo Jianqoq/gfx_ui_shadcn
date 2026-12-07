@@ -289,6 +289,7 @@
         "tests/avatar.rs",
         "tests/avatar/scope.rs",
         "src/avatar/children.rs",
+        "src/avatar/structure.rs",
         "reference/check-avatar-loading.mjs",
         "examples/avatar_motion.rs",
         "tools/check_avatar_exit_uia.ps1"

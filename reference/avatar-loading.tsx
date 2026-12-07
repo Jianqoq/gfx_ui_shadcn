@@ -1,5 +1,5 @@
 import * as React from "react"
-import { flushSync } from "react-dom"
+import { createPortal, flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import {
   Avatar,
@@ -32,6 +32,8 @@ declare global {
     updateAvatar: (next: Partial<LifecycleConfig>) => void
     avatarEvents: () => string[]
     updateAvatarScope: (outer: AvatarSize, inner: AvatarSize) => void
+    moveAvatarPortal: (attached: boolean) => void
+    updateAvatarPortalImage: (src: string) => void
   }
 }
 
@@ -130,4 +132,35 @@ function BadgeScope() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(query.has("scope") ? <BadgeScope /> : <Lifecycle />)
+function PortalScope() {
+  const [target] = React.useState(() => document.createElement("div"))
+  const [src, setSrc] = React.useState("")
+  const avatar = React.useRef<HTMLSpanElement>(null)
+  const outside = React.useRef<HTMLDivElement>(null)
+  React.useLayoutEffect(() => {
+    outside.current!.append(target)
+    window.moveAvatarPortal = attached => (attached ? avatar.current! : outside.current!).append(target)
+    window.updateAvatarPortalImage = src => flushSync(() => setSrc(src))
+    return () => target.remove()
+  }, [target])
+  return (
+    <main style={{ display: "flex", alignItems: "start", gap: 32, padding: 24 }}>
+      <Avatar ref={avatar} size="sm">
+        {src && <AvatarImage data-testid="portal-image" src={src} alt="Profile picture" />}
+        {createPortal(
+          <>
+            <AvatarBadge data-testid="portal-badge">
+              <ScopeIcon id="portal-icon" wrapped={false} />
+            </AvatarBadge>
+            <AvatarFallback data-testid="portal-fallback">AL</AvatarFallback>
+          </>,
+          target,
+        )}
+      </Avatar>
+      <div ref={outside} style={{ position: "relative", width: 48, height: 48 }} />
+    </main>
+  )
+}
+
+const scene = query.has("portal") ? <PortalScope /> : query.has("scope") ? <BadgeScope /> : <Lifecycle />
+createRoot(document.getElementById("root")!).render(scene)

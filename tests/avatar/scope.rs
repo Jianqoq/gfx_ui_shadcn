@@ -1,10 +1,16 @@
 use super::{frames, *};
-use gfx_ui_shadcn::gfx_ui::{
-    build::BuildContext,
-    elements::{DynChildren, Svg},
-    errors::Result,
-    prelude::px,
-    semantics::AutomationSnapshot,
+use gfx_ui_shadcn::{
+    dialog::DialogPortal,
+    gfx_ui::{
+        self,
+        build::BuildContext,
+        elements::{DynChildren, Svg},
+        errors::Result,
+        macros::component,
+        prelude::px,
+        semantics::AutomationSnapshot,
+        text::TextStyleScope,
+    },
 };
 
 const ICON: &str = r#"<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 8h8M8 4v8" stroke="currentColor" stroke-width="2"/></svg>"#;
@@ -183,4 +189,116 @@ fn group_count_sizes_native_svg_children_without_resizing_wrapped_content() {
             }
         });
     }
+}
+
+#[component(hierarchy: root { avatar { portal } })]
+struct PortaledAvatar {
+    #[child]
+    root: DynChildren,
+    #[child]
+    avatar: Avatar,
+    #[child]
+    portal: DialogPortal,
+}
+
+#[test]
+fn dialog_portal_stops_avatar_styles_but_preserves_loading_context() {
+    with_build_context(|ctx| {
+        let viewport = (120.0, 100.0);
+        let mut scene = PortaledAvatar::build(ctx).unwrap();
+        scene.root.width(px(viewport.0)).height(px(viewport.1));
+        scene
+            .portal
+            .configure_viewport(Some(&StateCell::new(viewport)));
+        let theme = Theme::default();
+        let size = StateCell::new(AvatarSize::Sm);
+        scene
+            .avatar
+            .configure(
+                ctx,
+                &theme,
+                AvatarProps {
+                    size_source: Some(&size),
+                    ..AvatarProps::default()
+                },
+            )
+            .unwrap();
+        let source = AvatarImageState::default();
+        image(&scene.avatar, &source);
+        let context = scene.avatar.context();
+        let text_id = Rc::new(Cell::new(None));
+        let mounted_text = text_id.clone();
+        scene
+            .portal
+            .handle()
+            .push_with::<AvatarBadge, _>(|badge, ctx| badge_content(badge, ctx, false))
+            .unwrap();
+        scene
+            .portal
+            .handle()
+            .push_with::<AvatarFallback, _>(move |fallback, ctx| {
+                fallback.configure(
+                    ctx,
+                    &context,
+                    &theme,
+                    AvatarFallbackProps::default(),
+                    move |body, _| {
+                        let mounted_text = mounted_text.clone();
+                        body.handle()
+                            .push_with::<Text, _>(move |text, _| {
+                                mounted_text.set(Some(text.id()));
+                                text.text("AL".to_owned()).automation_id("portal-initials");
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    },
+                )
+            })
+            .unwrap();
+
+        let first = frames::idle(scene.as_mut(), ctx, viewport).unwrap();
+        assert_eq!(width(&first, "badge"), Some(16.0));
+        assert_eq!(width(&first, "icon"), Some(16.0));
+        let icon = first.unique_node_by_automation_id("icon").unwrap().id;
+        let initials = first
+            .unique_node_by_automation_id("portal-initials")
+            .unwrap()
+            .id;
+        let style = ctx
+            .text_style_reader(text_id.get().unwrap(), TextStyleScope::Ancestors)
+            .unwrap();
+        style.prepare(ctx).unwrap();
+        assert_eq!(style.source().get_ref().font_size, Some(14.0));
+
+        size.set(AvatarSize::Lg);
+        let changed = frames::idle(scene.as_mut(), ctx, viewport).unwrap();
+        assert_eq!(width(&changed, "badge"), Some(16.0));
+        assert_eq!(
+            changed.unique_node_by_automation_id("icon").unwrap().id,
+            icon
+        );
+        assert_eq!(
+            changed
+                .unique_node_by_automation_id("portal-initials")
+                .unwrap()
+                .id,
+            initials
+        );
+
+        source.source.set(AvatarImageSource::Ready(
+            ImageBrush::from_rgba8(1, 1, vec![255, 0, 0, 255]).unwrap(),
+        ));
+        let loaded = frames::idle(scene.as_mut(), ctx, viewport).unwrap();
+        assert!(loaded.unique_node_by_automation_id("image").is_some());
+        assert!(
+            loaded
+                .unique_node_by_automation_id("portal-initials")
+                .is_none()
+        );
+        assert_eq!(
+            loaded.unique_node_by_automation_id("icon").unwrap().id,
+            icon
+        );
+    });
 }

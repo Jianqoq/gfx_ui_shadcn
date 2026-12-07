@@ -156,7 +156,7 @@ All matching Avatar ancestors participate in the badge rule. Small wins over
 large, which wins over default. An independently placed badge uses intrinsic
 content dimensions. Previously the default size was applied even with no
 Avatar ancestor, and direct SVG styling depended on the caller using
-`AvatarIcon`. The size cascade now uses the actual native ancestry. The
+`AvatarIcon`. The size cascade now uses the physical source ancestry. The
 Badge and Count publish direct-child rules that apply to any native Svg.
 Wrapped Svg children keep their intrinsic size. Hiding a direct child in a
 small badge withdraws its layout, paint and accessibility without destroying
@@ -177,6 +177,15 @@ descendant (small wins when mixed). Hidden DOM-equivalent avatar descendants sti
 `:has` size selectors. Structural facts are cached by actual membership/source revisions; they do
 not rescan the tree on stable frames. Theme tokens and content typography stay reactive.
 
+Source Portal boundaries now stop the Avatar size, Group descendant and
+direct-child rules. Previously the selectors walked logical parents, so a
+badge in a real DialogPortal stayed at 8px with a hidden SVG, and a portaled
+Avatar could change its original Group's count size. The shared source
+projection now gives the detached badge its intrinsic 16px SVG, uses the
+14px fallback font, and keeps portaled content out of Group sizing and
+overlap. Avatar's image loading context continues across the Portal, so a
+successful load retires the portaled fallback through the same provider.
+
 ## Evidence and commands
 
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
@@ -185,6 +194,10 @@ fallback delay changes, invalid delay rejection and pending layer membership.
 The nested scope checks cover all nine pairs of Avatar sizes, ordinary and
 wrapped SVGs in Badge and Count, and independent Badge sizing. The matching
 Chromium fixture uses the same live size changes in Nova and Vega light/dark.
+The Portal fixture moves one real React Portal target in and out of a small
+Avatar and verifies that the same badge, SVG and fallback update. The native
+regressions exercise a real DialogPortal and verify Group sizing and last-child
+updates when a source boundary changes without a logical tree mutation.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
 and light/dark themes. `examples/avatars.rs` opens real native windows from the same 15 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
@@ -231,14 +244,14 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-The portal baseline exposes a separate ancestry mismatch. In Chromium, a badge
-portaled out of a small Avatar recovers a 16px intrinsic SVG and the portaled
-fallback uses its 14px font. A native independent window layout root still
-applies the small Avatar's 8px badge size and hides its direct SVG through
-logical ancestry.
+In an overlapping pair of default Avatars, the first badge has the same
+10px bounds in Chromium and DX12. At an interior overlap pixel Chromium
+paints the badge foreground (RGB 23), while DX12 paints the second fallback
+(RGB 245). The current badge foreground projection only orders siblings
+inside one Avatar.
 
 Verify additional physical window deadlines, broader nested/render-as composition,
-portal styling, arbitrary badge stacking, fractional/DPR
+arbitrary badge stacking, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.

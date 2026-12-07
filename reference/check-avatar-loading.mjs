@@ -281,6 +281,45 @@ async function verifyScope(page, style, mode) {
   return { style, mode, detached: 16, rows }
 }
 
+async function verifyPortal(page, style, mode) {
+  await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}&portal=1`)
+  const badge = page.getByTestId("portal-badge")
+  const icon = page.getByTestId("portal-icon")
+  const fallback = page.getByTestId("portal-fallback")
+  await icon.waitFor()
+  const originals = await Promise.all([badge, icon, fallback].map(node => node.elementHandle()))
+  const width = node => node.evaluate(element => element.getBoundingClientRect().width)
+  const rows = []
+  try {
+    for (const attached of [false, true, false]) {
+      await page.evaluate(value => window.moveAvatarPortal(value), attached)
+      const row = {
+        attached,
+        badge: await width(badge),
+        icon: await width(icon),
+        font: await fallback.evaluate(node => getComputedStyle(node).fontSize),
+      }
+      assert.deepEqual(row, {
+        attached,
+        badge: attached ? 8 : 16,
+        icon: attached ? 0 : 16,
+        font: attached ? "12px" : "14px",
+      })
+      for (const [index, node] of [badge, icon, fallback].entries()) {
+        assert.ok(await node.evaluate((current, initial) => current === initial, originals[index]))
+      }
+      rows.push(row)
+    }
+    await page.evaluate(src => window.updateAvatarPortalImage(src), `${origin}/avatar-lifecycle/ready.png`)
+    await page.getByTestId("portal-image").waitFor()
+    await fallback.waitFor({ state: "detached" })
+    assert.ok(await icon.evaluate((current, initial) => current === initial, originals[1]))
+  } finally {
+    await Promise.all(originals.map(handle => handle.dispose()))
+  }
+  return { style, mode, rows, loadedAcrossPortal: true }
+}
+
 let browser
 try {
   await server.listen()
@@ -291,12 +330,14 @@ try {
   const profiles = []
   const motion = []
   const scope = []
+  const portal = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext()
       try {
         profiles.push(await verify(await context.newPage(), style, mode))
         scope.push(await verifyScope(await context.newPage(), style, mode))
+        portal.push(await verifyPortal(await context.newPage(), style, mode))
       } finally {
         await context.close()
       }
@@ -310,8 +351,8 @@ try {
   }
   await fs.mkdir(output, { recursive: true })
   await fs.writeFile(path.join(output, "browser-loading.json"),
-    JSON.stringify({ browser: browser.version(), profiles, motion, scope }, null, 2) + "\n")
-  console.log("Official Avatar: four profiles passed loading, image exit/reversal and nested SVG scope checks")
+    JSON.stringify({ browser: browser.version(), profiles, motion, scope, portal }, null, 2) + "\n")
+  console.log("Official Avatar: four profiles passed loading, image exit/reversal, nested SVG and Portal scope checks")
 } finally {
   await browser?.close()
   for (const complete of held.values()) complete()
