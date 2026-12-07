@@ -9,6 +9,7 @@ import controlCases from "../tests/fixtures/table-control-cases.json";
 import rtlCases from "../tests/fixtures/table-rtl-cases.json";
 import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
 import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
+import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
@@ -38,7 +39,11 @@ function TableRows({rows,selected,id,name="body",prefix="",kind="body",blockSizi
 function InvoiceTable({node,mode}) {
  const id=(part)=>`${mode}-${node.id}-${part}`;
  const table = <Table data-testid={id("table")} dir={node.gridDirection} style={{...node.inlineSizing,...node.blockSizing}}>
-   {(node.captions||[node.caption].filter(Boolean)).map((caption,index)=><TableCaption key={index} data-testid={id(node.captions?`caption-${index}`:"caption")}>{caption}</TableCaption>)}
+   {(node.captions||[node.caption].filter(Boolean)).map((caption,index)=>
+    <TableCaption key={index} data-testid={id(node.captions?`caption-${index}`:"caption")} dir={caption.dir} style={caption.style}>
+     {caption.text??caption}
+    </TableCaption>
+   )}
    {node.sections ? node.sections.map(section=><TableRows key={section.id} rows={section.rows} name={section.id} prefix={section.id+"-"} kind={section.kind} id={id} blockSizing={section.blockSizing}/>) : <>
     <TableHeader data-testid={id("header")}><TableRow data-testid={id("head-row")}>{node.head.map((cell,index)=><TableHead key={index} data-testid={id(`head-${index}`)} style={{...cell.inlineSizing,textAlign:cell.align}}><CellContent cell={cell} id={id(`head-${index}`)}/></TableHead>)}</TableRow></TableHeader>
     <TableRows rows={node.rows} selected={node.selected} id={id}/>
@@ -53,6 +58,6 @@ function InvoiceTable({node,mode}) {
 }
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
- const selectedCases = params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><InvoiceTable key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

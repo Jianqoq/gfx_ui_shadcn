@@ -1,5 +1,6 @@
 """Compare actual native Table boxes with independently generated pinned browser geometry."""
 from pathlib import Path
+from math import sqrt
 import json,argparse
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('folder',nargs='?',default='artifacts');parser.add_argument('--paint',action='store_true')
@@ -10,8 +11,9 @@ cases.add_argument('--controls',action='store_true')
 cases.add_argument('--rtl',action='store_true')
 cases.add_argument('--inline-sizing',action='store_true')
 cases.add_argument('--block-sizing',action='store_true')
+cases.add_argument('--caption-sizing',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -71,10 +73,59 @@ if args.paint:
   background=pixels(left+2,top+3)[1]
   return next(x for x in range(left+3,int(box['x']+box['width'])-3)
               if any(abs(pixels(x,y)[1]-background)>=64 for y in range(center-8,center+9)))
+ def caption_ink(pixels,viewport,top,line_height):
+  left,right=viewport
+  band=range(top+2,top+line_height-2)
+  background=pixels(left-3,top+2)[1]
+  columns=[[abs(pixels(x,y)[1]-background) for y in band] for x in range(left,right)]
+  ink=[x for x,column in enumerate(columns,left) if max(column)>=64]
+  return ((min(ink),max(ink)) if ink else None,[sum(column) for column in columns])
+ def caption_similarity(native,browser):
+  # Correlate the visible glyph pattern within the same viewport. An edge-only check would
+  # pass if different letters filled a clipped line from edge to edge.
+  def centered(values):
+   mean=sum(values)/len(values)
+   return [value-mean for value in values]
+  b=centered(browser[2:-2])
+  norm_b=sqrt(sum(value*value for value in b))
+  def compare(shift):
+   a=centered(native[2+shift:len(native)-2+shift])
+   norm_a=sqrt(sum(value*value for value in a))
+   return sum(x*y for x,y in zip(a,b,strict=True))/(norm_a*norm_b) if norm_a and norm_b else 0
+  return max(compare(shift) for shift in range(-2,3))
  samples=0
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.caption_sizing:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   native_scroll=pixels(folder/f'native-{capture}-{style}-scroll.png')
+   browser_scroll=pixels(folder/f'browser-{capture}-{style}-scroll.png')
+   cases=json.loads((root/'tests/fixtures/table-caption-sizing-cases.json').read_text(encoding='utf-8'))
+   for mode in ['light','dark']:
+    for variant in cases:
+     case=variant['id']
+     start=round(nodes[f'{mode}-{case}-table']['box']['x'])
+     viewport=(start,start+variant['width'])
+     suffixes=['caption-0','caption-1'] if 'captions' in variant else ['caption']
+     for suffix in suffixes:
+      part=nodes[f'{mode}-{case}-{suffix}']
+      box=part['box']
+      line_height=round(float(part['line'].removesuffix('px')))
+      states=[(native,browser)]
+      if case=='caption-word':
+       states.append((native_scroll,browser_scroll))
+      for native_pixels,browser_pixels in states:
+       for line in range(round(box['height']/line_height)):
+        top=round(box['y']+line*line_height)
+        actual,native_profile=caption_ink(native_pixels,viewport,top,line_height)
+        expected,browser_profile=caption_ink(browser_pixels,viewport,top,line_height)
+        assert actual and expected and all(abs(a-b)<=2 for a,b in zip(actual,expected)),(style,mode,case,suffix,line,actual,expected)
+        similarity=caption_similarity(native_profile,browser_profile)
+        assert similarity>=0.85,(style,mode,case,suffix,line,'visible glyph pattern',similarity)
+        anchors+=1
+   continue
   if args.block_sizing:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')
@@ -208,6 +259,7 @@ if args.paint:
   left,right=native(x,y),browser(x,y)
   assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,'hover',left,right)
   samples+=1
- print(f'Table: {samples} actual paint samples matched (2 levels/channel tolerance)')
- if args.rtl:
+ if samples:
+  print(f'Table: {samples} actual paint samples matched (2 levels/channel tolerance)')
+ if anchors:
   print(f'Table: {anchors} text alignment samples matched (2 logical pixels tolerance)')

@@ -13,7 +13,7 @@ pub(in crate::table) struct CellWidth {
 
 pub(in crate::table) struct ColumnLayout {
     pub widths: Vec<f32>,
-    pub width: f32,
+    pub column_budget: f32,
 }
 
 #[derive(Clone, Copy, Default)]
@@ -85,6 +85,7 @@ pub(in crate::table) fn columns(
     cells: &[CellWidth],
     viewport: f32,
     sizing: TableInlineSizing,
+    resolved_width: f32,
 ) -> ColumnLayout {
     let mut tracks = vec![Measure::default(); count];
     for cell in cells.iter().filter(|cell| cell.span == 1) {
@@ -115,13 +116,13 @@ pub(in crate::table) fn columns(
         .sum::<f64>()
         .max(resolve(sizing.min, viewport).unwrap_or(0.0));
     let maximum = resolve(sizing.max, viewport).unwrap_or(f64::INFINITY);
-    let used = width.min(maximum).max(minimum);
+    let column_budget = width.min(maximum).max(minimum);
     ColumnLayout {
-        widths: distribute(&tracks, used, true)
+        widths: distribute(&tracks, column_budget.max(f64::from(resolved_width)), true)
             .into_iter()
             .map(|width| width as f32)
             .collect(),
-        width: used as f32,
+        column_budget: column_budget as f32,
     }
 }
 
@@ -278,17 +279,20 @@ mod tests {
     fn every_row_contributes_and_extra_space_keeps_intrinsic_proportions() {
         let cells = [cell(0, 1, 20.0), cell(1, 1, 40.0), cell(0, 1, 30.0)];
         let sizing = TableInlineSizing::default();
-        assert_eq!(columns(2, &cells, 140.0, sizing).widths, [60.0, 80.0]);
-        assert_eq!(columns(2, &cells, 10.0, sizing).widths, [30.0, 40.0]);
+        assert_eq!(columns(2, &cells, 140.0, sizing, 0.0).widths, [60.0, 80.0]);
+        assert_eq!(columns(2, &cells, 10.0, sizing, 0.0).widths, [30.0, 40.0]);
     }
 
     #[test]
     fn span_constraints_and_zero_intrinsics_are_finite_and_preserve_minima() {
         let cells = [cell(0, 1, 20.0), cell(1, 1, 40.0), cell(1, 2, 100.0)];
         let sizing = TableInlineSizing::default();
-        assert_eq!(columns(3, &cells, 0.0, sizing).widths, [20.0, 100.0, 0.0]);
-        assert_eq!(columns(3, &[], 90.0, sizing).widths, [30.0; 3]);
-        assert!(columns(0, &[], 400.0, sizing).widths.is_empty());
+        assert_eq!(
+            columns(3, &cells, 0.0, sizing, 0.0).widths,
+            [20.0, 100.0, 0.0]
+        );
+        assert_eq!(columns(3, &[], 90.0, sizing, 0.0).widths, [30.0; 3]);
+        assert!(columns(0, &[], 400.0, sizing, 0.0).widths.is_empty());
     }
 
     #[test]
@@ -297,16 +301,16 @@ mod tests {
         cells[0].sizing = width(Length::length(180.0));
         let table = TableInlineSizing::default();
         close(
-            &columns(3, &cells, 300.0, table).widths,
+            &columns(3, &cells, 300.0, table, 0.0).widths,
             &[124.0, 80.0, 96.0],
         );
         close(
-            &columns(3, &cells, 480.0, table).widths,
+            &columns(3, &cells, 480.0, table, 0.0).widths,
             &[180.0, 136.359, 163.641],
         );
         cells[1].sizing = sizing(None, Length::length(260.0), Length::length(20.0));
-        let layout = columns(3, &cells, 360.0, table);
-        assert_eq!(layout.width, 420.0);
+        let layout = columns(3, &cells, 360.0, table, 0.0);
+        assert_eq!(layout.column_budget, 420.0);
         close(&layout.widths, &[64.0, 260.0, 96.0]);
     }
 
@@ -321,22 +325,22 @@ mod tests {
         cells[3].sizing = width(Length::percent(0.68));
         let fill = TableInlineSizing::default();
         close(
-            &columns(3, &cells, 360.0, fill).widths,
+            &columns(3, &cells, 360.0, fill, 0.0).widths,
             &[108.797, 136.0, 115.203],
         );
         cells[3].sizing = width(Length::length(280.0));
         close(
-            &columns(3, &cells, 360.0, fill).widths,
+            &columns(3, &cells, 360.0, fill, 0.0).widths,
             &[117.313, 146.672, 96.016],
         );
         cells[0].sizing = width(Length::percent(0.4));
-        let auto = columns(3, &cells[..3], 360.0, width(Length::auto()));
-        assert!((auto.width - 293.328).abs() < 0.025);
+        let auto = columns(3, &cells[..3], 360.0, width(Length::auto()), 0.0);
+        assert!((auto.column_budget - 293.328).abs() < 0.025);
         close(&auto.widths, &[117.328, 80.0, 96.0]);
         cells[0].sizing = width(Length::percent(0.9));
         cells[1].sizing = width(Length::percent(0.5));
         close(
-            &columns(3, &cells[..3], 360.0, fill).widths,
+            &columns(3, &cells[..3], 360.0, fill, 0.0).widths,
             &[184.0, 80.0, 96.0],
         );
     }

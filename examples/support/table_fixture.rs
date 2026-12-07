@@ -27,12 +27,17 @@ pub fn cases() -> Value {
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         "table-sizing" => include_str!("../../tests/fixtures/table-inline-sizing-cases.json"),
         "table-block-sizing" => include_str!("../../tests/fixtures/table-block-sizing-cases.json"),
+        "table-caption-sizing" => {
+            include_str!("../../tests/fixtures/table-caption-sizing-cases.json")
+        }
         _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_BLOCK_SIZING").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
+        "table-caption-sizing"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_BLOCK_SIZING").is_some() {
         "table-block-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_SIZING").is_some() {
         "table-sizing"
@@ -60,10 +65,10 @@ pub fn row_count(node: &Value) -> usize {
         + node["secondRows"].as_array().map_or(0, Vec::len)
         + usize::from(node.get("footer").is_some())
 }
-fn text(host: &DynChildrenHandle, value: &str) -> gfx_ui::errors::Result<()> {
+fn text(host: &DynChildrenHandle, value: &str, wrap: TextWrap) -> gfx_ui::errors::Result<()> {
     let value = value.to_owned();
     host.push_with::<Text, _>(move |text, _| {
-        text.text(value.clone()).wrap(TextWrap::None);
+        text.text(value.clone()).wrap(wrap);
         Ok(())
     })
     .map_err(anyhow::Error::from)?;
@@ -133,7 +138,7 @@ fn content(
                 })
                 .map_err(anyhow::Error::from)?;
             } else {
-                text(host, label)?;
+                text(host, label, TextWrap::None)?;
             }
         }
     }
@@ -333,28 +338,16 @@ fn table(
             values
                 .iter()
                 .enumerate()
-                .map(|(i, text)| {
-                    (
-                        format!("{prefix}-caption-{i}"),
-                        text.as_str().unwrap().to_owned(),
-                    )
-                })
+                .map(|(i, caption)| (format!("{prefix}-caption-{i}"), caption.clone()))
                 .collect()
         } else {
-            node["caption"]
-                .as_str()
-                .map(|text| (format!("{prefix}-caption"), text.to_owned()))
+            node.get("caption")
+                .map(|caption| (format!("{prefix}-caption"), caption.clone()))
                 .into_iter()
                 .collect()
         };
-        for (id, caption) in captions {
-            let theme = theme.clone();
-            host.push_with::<TableCaption, _>(move |part, ctx| {
-                part.configure(ctx, &theme)?;
-                part.automation_id(id);
-                text(&part.handle(), &caption)
-            })
-            .map_err(anyhow::Error::from)?;
+        for (id, value) in captions {
+            caption(&host, &theme, id, value)?;
         }
         if let Some(groups) = node["sections"].as_array() {
             return sections(&host, &theme, &prefix, groups);
@@ -420,6 +413,40 @@ fn table(
         .map_err(anyhow::Error::from)?;
     } else {
         host.push_with::<Table, _>(move |table, ctx| setup(table.as_mut(), ctx))
+            .map_err(anyhow::Error::from)?;
+    }
+    Ok(())
+}
+
+fn caption(
+    host: &DynChildrenHandle,
+    theme: &Theme,
+    id: String,
+    value: Value,
+) -> gfx_ui::errors::Result<()> {
+    let flow = direction(&value["dir"]);
+    let theme = theme.clone();
+    let setup = move |part: &mut TableCaption, ctx: &mut BuildContext| {
+        part.configure(ctx, &theme)?;
+        part.automation_id(id);
+        let style = &value["style"];
+        if let Some(width) = style["width"].as_f64() {
+            part.width(px(width as f32));
+        }
+        if let Some(max) = style["maxWidth"].as_f64() {
+            part.max_width(px(max as f32));
+        }
+        let label = value.as_str().or_else(|| value["text"].as_str()).unwrap();
+        text(&part.handle(), label, TextWrap::Word)
+    };
+    if let Some(flow) = flow {
+        host.push_with::<LayoutDirectionProvider<TableCaption>, _>(move |scope, ctx| {
+            scope.configure(ctx, flow)?;
+            setup(scope.root.as_mut(), ctx)
+        })
+        .map_err(anyhow::Error::from)?;
+    } else {
+        host.push_with::<TableCaption, _>(move |part, ctx| setup(part.as_mut(), ctx))
             .map_err(anyhow::Error::from)?;
     }
     Ok(())

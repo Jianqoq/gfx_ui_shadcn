@@ -52,11 +52,10 @@ or give the whole height to the last row of an otherwise empty range. Layout dep
 content and row-group membership. A retained-row removal is covered by a regression.
 [Chromium row size distribution](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/layout/table/table_layout_utils.cc)
 
-Captions retain authored logical order but format at the bottom, even when authored first.
-Every measured caption reserves its own height and 16px top margin. A failed-first regression
-exposed multiple captions all being positioned at bottom:0; the formatting pass now computes
-following-caption offsets, repairing the actual layout cause rather than adding fixture offsets.
-Hidden wide rows release their column constraints, and showing them restores their contribution.
+Captions retain authored logical order and format after the bottom edge of the grid. Each caption
+reserves its own height and 16px top margin. The first caption follows the outside half of the
+last collapsed border. Hidden wide rows release their column constraints, and showing them
+restores their contribution.
 
 Only the first visible header and footer sections take the first and last formatting positions.
 Other sections keep their authored relative order and their original row rules and colors. Empty
@@ -86,6 +85,23 @@ It now reserves each column's minimum before distributing width toward its perce
 preference. Surplus goes to automatic columns first, weighted by their preferred widths. A
 spanning declaration contributes to its full logical column range, including in RTL.
 [CSS table width distribution](https://www.w3.org/TR/css-tables-3/#width-distribution-algorithm)
+
+## Caption width and wrapping
+
+The layout uses the largest min-content contribution of the captions as a width floor. An
+unbreakable run can exceed the viewport or the grid's preferred width and maximum. A caption
+with regular word breaks wraps and keeps its own measured height. Caption width and maximum
+width use the ordinary native style setters on `TableCaption`.
+
+Previously the absolute captions could reserve vertical space, but their width could not affect
+the grid. They now participate in normal layout at its trailing edge. Native min-content sizing
+combines their width floor with the existing column budget. Containment on the row groups and
+ungrouped rows excludes assigned column widths from the intrinsic query. The column allocator
+uses the actual grid width for its tracks, so a live caption can shrink the grid again when its
+minimum falls. Captions center content that fits and align overflowing content to their own
+inline start, including when the caption declares a direction different from the grid. The same
+retained viewport scrolls the caption and the table rows.
+[CSS Tables caption width minimum](https://www.w3.org/TR/css-tables-3/#computing-the-table-width)
 
 ## Block size declarations
 
@@ -220,6 +236,17 @@ identity, then clears the declaration and confirms that the old source can no lo
 [Nova DX12 heights](screenshots/native-table-block-sizing-nova.png) and
 [Nova browser heights](screenshots/browser-table-block-sizing-nova.png) show all five cases.
 
+For caption sizing, set `SHADCN_TEST_TABLE_CAPTION_SIZING=1` for both captures and run
+`python tools/compare_tables.py --caption-sizing --paint`. The scenes cover unbreakable and
+wrapped content, width limits, multiple captions, and both inherited and locally authored text
+direction. Real horizontal wheel input moves the caption and its table 80px together. The paint
+check compares line anchors and the visible glyph pattern inside the viewport. Matching clipped
+edges alone would miss an error where the wrong section of a long line filled the viewport.
+Nova and Vega in both palettes match 196 geometry measurements within 0.014648 logical pixels.
+All 44 caption line samples meet the two logical pixel anchor tolerance and the glyph pattern check.
+[Nova DX12 captions](screenshots/native-table-caption-sizing-nova.png) and
+[Nova browser captions](screenshots/browser-table-caption-sizing-nova.png) show the cases.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -243,8 +270,9 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Wrapped intrinsic measures, caption minimum widths, additional inline sizing rules for separately
-declared columns, percentage heights through implicit stretch and on nested cell descendants,
+Wrapped cell intrinsic measures, additional inline sizing rules for separately declared columns,
+mixed wrapped and overflowing lines in one caption, percentage heights through implicit stretch
+and on nested cell descendants,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
 table header/cell accessibility relationships, broader nested direction and bidirectional text,

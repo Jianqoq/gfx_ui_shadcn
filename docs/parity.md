@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 32 | 24 |
+| table | in_progress | src/table.rs | 34 | 28 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1715,6 +1715,10 @@ Table also resolves authored block sizes through the grid, section and row alloc
 and Vega, five pinned browser scenes match 208 native geometry measurements and 20 collapsed-rule
 samples. The cases cover grid limits, section heights, fixed and percentage rows, captions
 outside the grid and an RTL row span. [Table block sizing](table.md#block-size-declarations)
+
+Caption min-content now contributes to the table's width. The validation covers regular wrap,
+unbreakable overflow, width limits, caption-local direction and horizontal wheel movement.
+[Table caption sizing](table.md#caption-width-and-wrapping)
 
 
 ## Native Avatar parts

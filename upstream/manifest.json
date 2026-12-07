@@ -4798,6 +4798,8 @@
         "grid_surplus_prefers_the_automatic_body_over_fixed_and_specialized_groups",
         "an_empty_section_can_own_grid_height_without_inventing_rows",
         "tests/fixtures/table-block-sizing-cases.json",
+        "caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal",
+        "tests/fixtures/table-caption-sizing-cases.json",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
@@ -4826,7 +4828,11 @@
         "docs/screenshots/native-table-block-sizing-nova.png",
         "docs/screenshots/browser-table-block-sizing-nova.png",
         "docs/screenshots/native-table-block-sizing-vega.png",
-        "docs/screenshots/browser-table-block-sizing-vega.png"
+        "docs/screenshots/browser-table-block-sizing-vega.png",
+        "docs/screenshots/native-table-caption-sizing-nova.png",
+        "docs/screenshots/browser-table-caption-sizing-nova.png",
+        "docs/screenshots/native-table-caption-sizing-vega.png",
+        "docs/screenshots/browser-table-caption-sizing-vega.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

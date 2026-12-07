@@ -33,6 +33,7 @@ impl Kind {
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Scope {
     pub width: f32,
+    pub resolved_width: f32,
     pub height: f32,
     pub span: usize,
     pub row_span: usize,
@@ -47,6 +48,7 @@ impl Default for Scope {
     fn default() -> Self {
         Self {
             width: 0.0,
+            resolved_width: 0.0,
             height: 0.0,
             span: 1,
             row_span: 1,
@@ -67,8 +69,7 @@ pub(super) struct Facts {
     pub top: f32,
     pub bottom: f32,
     pub rule: f32,
-    pub caption_space: f32,
-    pub caption_bottom: f32,
+    pub captioned: bool,
     pub rows: usize,
     pub footer: bool,
     pub in_table: bool,
@@ -85,6 +86,7 @@ struct Placement {
 }
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
+pub(super) const CAPTION_MARGIN_TOP: f32 = 16.0;
 
 fn collect_parts(
     ctx: &BuildContext,
@@ -185,6 +187,15 @@ impl IndexFamily for Family {
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Facts::default())).collect();
         for table in live.values().filter(|e| e.kind == Kind::Table) {
             let scope = table.scope.get().unwrap_or_default();
+            let mut captions = vec![];
+            collect_parts(
+                ctx,
+                live,
+                table.id,
+                |kind| kind == Kind::Caption,
+                &mut captions,
+            )?;
+            let captioned = !captions.is_empty();
             let mut explicit_block = scope.block_sizing != TableBlockSizing::default();
             let groups = row_groups(ctx, live, table.id)?;
             let rows: Vec<_> = groups
@@ -216,6 +227,7 @@ impl IndexFamily for Family {
                     let f = facts.get_mut(&id).unwrap();
                     f.order = group.order;
                     f.in_table = true;
+                    f.captioned = captioned;
                     f.footer = footer;
                     if footer && !group.rows.is_empty() {
                         borders[group_start] = 1.0;
@@ -250,6 +262,7 @@ impl IndexFamily for Family {
                     };
                     let f = facts.get_mut(&row).unwrap();
                     f.footer = footer;
+                    f.captioned = captioned && group.section.is_none();
                     let mut row_cells = vec![];
                     collect_parts(ctx, live, row, Kind::cell, &mut row_cells)?;
                     let mut column = 0;
@@ -296,9 +309,15 @@ impl IndexFamily for Family {
                 }
                 group_start = group_end;
             }
-            let layout = columns(count, &constraints, scope.width, scope.inline_sizing);
+            let layout = columns(
+                count,
+                &constraints,
+                scope.width,
+                scope.inline_sizing,
+                if captioned { scope.resolved_width } else { 0.0 },
+            );
             let column_edges = edges(&layout.widths);
-            let width = column_edges[count].max(layout.width);
+            let width = column_edges[count].max(layout.column_budget);
             let heights =
                 (explicit_block || managed_rows.iter().any(|&managed| managed)).then(|| {
                     let constraints: Vec<_> = cells
@@ -381,36 +400,27 @@ impl IndexFamily for Family {
                     }
                 }
             }
-            let mut captions = vec![];
-            collect_parts(
-                ctx,
-                live,
-                table.id,
-                |kind| kind == Kind::Caption,
-                &mut captions,
-            )?;
+            let bottom = borders[rows.len()] * 0.5;
             let caption_space = captions
                 .iter()
-                .map(|id| live[id].scope.get().unwrap_or_default().height + 16.0)
+                .map(|id| live[id].scope.get().unwrap_or_default().height + CAPTION_MARGIN_TOP)
                 .sum::<f32>();
-            // Captions are ordered boxes outside the grid. Reserve every measured box,
-            // then position each above its following captions rather than overlapping at zero.
-            let mut following = 0.0;
-            for id in captions.into_iter().rev() {
+            for (index, id) in captions.into_iter().enumerate() {
                 let f = facts.get_mut(&id).unwrap();
                 f.in_table = true;
-                f.caption_bottom = following;
-                following += live[&id].scope.get().unwrap_or_default().height + 16.0;
+                f.direction = scope.direction;
+                // Keep the exterior half rule before the first caption, outside the rows.
+                f.top = if index == 0 { bottom } else { 0.0 };
             }
             let f = facts.get_mut(&table.id).unwrap();
-            f.width = Some(width);
+            f.width = Some(layout.column_budget);
             f.height = heights
                 .and_then(|layout| layout.grid)
                 .map(|height| height + caption_space);
             f.rows = rows.len();
             f.top = borders[0] * 0.5;
-            f.bottom = borders[rows.len()] * 0.5;
-            f.caption_space = caption_space;
+            f.bottom = if captioned { 0.0 } else { bottom };
+            f.captioned = captioned;
         }
         Ok(facts)
     }

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "caption-word",
+    "width": 180,
+    "caption": "VeryLongCaptionWithoutAnyBreakOpportunity",
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-wrap",
+    "width": 180,
+    "caption": "Very Long Caption With Many Break Opportunities And Words",
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-grid-limit",
+    "width": 180,
+    "caption": "VeryLongCaptionWithoutAnyBreakOpportunity",
+    "inlineSizing": {"width": 100, "maxWidth": 120},
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-fixed",
+    "width": 180,
+    "caption": {"text": "Report", "style": {"width": 264}},
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-max",
+    "width": 180,
+    "gridDirection": "rtl",
+    "caption": {"text": "VeryLongCaptionWithoutAnyBreakOpportunity", "style": {"maxWidth": 120}},
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-max-local",
+    "width": 180,
+    "gridDirection": "rtl",
+    "caption": {"text": "VeryLongCaptionWithoutAnyBreakOpportunity", "dir": "ltr", "style": {"maxWidth": 120}},
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  },
+  {
+    "id": "caption-multiple",
+    "width": 180,
+    "captions": ["Short report", "VeryLongCaptionWithoutAnyBreakOpportunity"],
+    "sections": [{"id": "body", "kind": "body", "rows": [["Account", "Value"]]}]
+  }
+]

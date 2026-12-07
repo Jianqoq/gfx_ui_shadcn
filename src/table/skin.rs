@@ -1,7 +1,7 @@
 //! Source recipes and retained row color transitions; layout constraints belong to context.
 use super::{
     CellAlign,
-    context::{Kind, Part},
+    context::{CAPTION_MARGIN_TOP, Kind, Part},
     parts::Surface,
     selectors,
 };
@@ -17,7 +17,7 @@ use gfx_ui::{
     lib::taffy::{self, Display, Position},
     prelude::*,
     semantics::SemanticRole,
-    text::{TextStyle, TextWeight},
+    text::{TextAlign, TextStyle, TextWeight},
     var::StateCell,
 };
 
@@ -56,6 +56,14 @@ pub(super) fn install(
     let kind = part.kind();
     let b = &part.bindings;
     let f = part.facts();
+    let declared_direction = presentation.direction.map(LayoutDirectionReading::source);
+    let content_direction = declared_direction.as_ref().map(|declared| {
+        let declared = declared.clone();
+        let grid = f.clone();
+        b.cell([declared.dependency(), grid.dependency()], move || {
+            declared.get_val().unwrap_or(grid.get_val().direction)
+        })
+    });
     root.display(Display::Flex)
         .flex_direction(flex_column())
         .width(pct(100.0))
@@ -82,7 +90,22 @@ pub(super) fn install(
             content.semantic_item_count(&b.cell([a.dependency()], move || a.get_val().rows));
             let a = f.clone();
             content.width(&b.cell([a.dependency()], move || {
-                taffy::Dimension::length(a.get_val().width.unwrap_or(0.0))
+                let f = a.get_val();
+                if f.captioned {
+                    taffy::Dimension::min_content()
+                } else {
+                    taffy::Dimension::length(f.width.unwrap_or(0.0))
+                }
+            }));
+            let a = f.clone();
+            content.min_width(&b.cell([a.dependency()], move || {
+                let f = a.get_val();
+                // The grid uses the larger of the column budget and the captions' min-content.
+                taffy::LengthPercentageAuto::length(if f.captioned {
+                    f.width.unwrap_or(0.0)
+                } else {
+                    0.0
+                })
             }));
             let a = f.clone();
             content.height(&b.cell([a.dependency()], move || {
@@ -96,8 +119,7 @@ pub(super) fn install(
             }));
             let a = f.clone();
             content.pad_bottom(&b.cell([a.dependency()], move || {
-                let f = a.get_val();
-                taffy::LengthPercentage::length(f.bottom + f.caption_space)
+                taffy::LengthPercentage::length(a.get_val().bottom)
             }));
         }
         Kind::Header | Kind::Body | Kind::Footer => {
@@ -150,11 +172,7 @@ pub(super) fn install(
                 .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
         }
         Kind::Head | Kind::Cell => {
-            let declared = presentation.direction.unwrap().source();
-            let grid = f.clone();
-            let flow = b.cell([declared.dependency(), grid.dependency()], move || {
-                declared.get_val().unwrap_or(grid.get_val().direction)
-            });
+            let flow = content_direction.as_ref().unwrap().clone();
             root.semantic_role(if kind == Kind::Head {
                 SemanticRole::ColumnHeader
             } else {
@@ -222,20 +240,40 @@ pub(super) fn install(
         Kind::Caption => {
             root.semantic_role(SemanticRole::Caption);
             let a = f.clone();
-            root.position(&b.cell([a.dependency()], move || {
+            root.width(&b.cell([a.dependency()], move || {
                 if a.get_val().in_table {
-                    Position::Absolute
+                    taffy::Dimension::auto()
                 } else {
-                    Position::Relative
+                    taffy::Dimension::percent(1.0)
                 }
             }));
             let a = f.clone();
-            root.inset_bottom(&b.cell([a.dependency()], move || {
-                taffy::LengthPercentageAuto::length(a.get_val().caption_bottom)
+            root.layout_order(&b.cell(
+                [a.dependency()],
+                move || {
+                    if a.get_val().in_table { 2 } else { 0 }
+                },
+            ));
+            let a = f.clone();
+            root.margin_top(&b.cell([a.dependency()], move || {
+                let f = a.get_val();
+                taffy::LengthPercentageAuto::length(if f.in_table {
+                    CAPTION_MARGIN_TOP + f.top
+                } else {
+                    0.0
+                })
             }));
             root.align_items(align_center());
-            content.align_items(align_center());
+            content
+                .layout_direction(content_direction.as_ref().unwrap())
+                // The source caption centers content that fits and start-aligns overflow.
+                .align_items(taffy::AlignItems::SAFE_CENTER);
         }
+    }
+    if matches!(kind, Kind::Header | Kind::Body | Kind::Footer | Kind::Row) {
+        let a = f.clone();
+        // The column allocations are outputs. Exclude them from the caption's intrinsic query.
+        root.contain_inline_size(&b.cell([a.dependency()], move || a.get_val().captioned));
     }
     if matches!(kind, Kind::Header | Kind::Footer) {
         let a = f.clone();
@@ -249,16 +287,18 @@ pub(super) fn install(
     }
     let t = theme.tokens.clone();
     let a = f.clone();
-    let direction = presentation.direction.map(LayoutDirectionReading::source);
-    let deps = [t.dependency(), a.dependency()]
-        .into_iter()
-        .chain(direction.as_ref().map(|source| source.dependency()));
+    let deps = [t.dependency(), a.dependency()].into_iter().chain(
+        declared_direction
+            .as_ref()
+            .map(|source| source.dependency()),
+    );
     ctx.provide_default_text_style(
         root.id(),
         b.value(deps, move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),
             line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0.into()),
+            align: (kind == Kind::Caption).then_some(TextAlign::Center),
             weight: if kind == Kind::Head || kind == Kind::Footer || a.get_val().footer {
                 Some(TextWeight::MEDIUM)
             } else {
@@ -269,7 +309,7 @@ pub(super) fn install(
                 Kind::Table | Kind::Head => Some(Brush::Solid(t.get_val().foreground)),
                 _ => None,
             },
-            direction: direction
+            direction: declared_direction
                 .as_ref()
                 .and_then(|source| source.get_val())
                 .or_else(|| {

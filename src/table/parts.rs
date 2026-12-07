@@ -83,7 +83,7 @@ pub struct TablePart<R: Recipe> {
     block_sizing: Option<Bindings>,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
-    cell_flow: Option<LayoutDirectionReading>,
+    content_flow: Option<LayoutDirectionReading>,
     scroll: Option<super::scroll::Scroll>,
     borders: Option<borders::Layer>,
     marker: PhantomData<R>,
@@ -123,7 +123,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
     } else {
         None
     };
-    let cell_flow = if R::KIND.cell() {
+    let content_flow = if R::KIND.cell() || R::KIND == Kind::Caption {
         Some(use_layout_direction(ctx, inner.as_ref())?)
     } else {
         None
@@ -152,7 +152,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         block_sizing,
         hover,
         table_flow,
-        cell_flow,
+        content_flow,
         scroll,
         borders,
         marker: PhantomData,
@@ -166,7 +166,7 @@ fn before<R: Recipe>(
     if let Some(flow) = &v.table_flow {
         flow.prepare(ctx)?;
     }
-    if let Some(flow) = &v.cell_flow {
+    if let Some(flow) = &v.content_flow {
         flow.prepare(ctx)?;
     }
     v.part.prepare(ctx)?;
@@ -181,6 +181,12 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         let node = ctx.tree.node(v.id())?;
         let viewport = ctx.tree.layout(v.id())?;
         scope.width = viewport.size.width;
+        let grid = ctx.tree.node(v.inner.content().id())?;
+        scope.resolved_width = if v.part.facts().get_val().captioned {
+            grid.layout().size.width
+        } else {
+            0.0
+        };
         // Only a definite viewport can resolve percentages on the grid. An
         // auto-sized viewport gets its height from the grid, not the reverse.
         let definite = node
@@ -196,7 +202,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
                 - viewport.padding.bottom)
                 .max(0.0)
         });
-        scope.direction = ctx.tree.node(v.inner.content().id())?.style().direction;
+        scope.direction = grid.style().direction;
     }
     if R::KIND.cell() {
         let natural = ctx.tree.layout(v.inner.content().id())?;
@@ -300,7 +306,7 @@ impl<R: Recipe> TablePart<R> {
                 selected,
                 hover: &self.hover,
                 selectors: self.selectors.as_ref(),
-                direction: self.cell_flow.as_ref(),
+                direction: self.content_flow.as_ref(),
             },
         )
     }

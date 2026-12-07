@@ -6,6 +6,7 @@ use gfx_ui_shadcn::{
         build::Widget,
         elements::{DynChildId, DynChildrenHandle, Rect},
         layout::StyleExt,
+        lib::taffy::Dimension,
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
@@ -194,6 +195,78 @@ fn explicit_grid_height_distributes_into_body_rows_and_keeps_caption_and_cell_id
         assert_eq!(percent.bounds.height, 37.0);
     });
 }
+#[test]
+fn caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(180.0));
+        table.automation_id("caption-viewport");
+        table.inner.content.automation_id("caption-grid");
+        table
+            .set_inline_sizing(
+                ctx,
+                TableInlineSizing::new(Some(px(100.0).into()), auto(), px(120.0).into()).unwrap(),
+            )
+            .unwrap();
+        let host = table.handle();
+        row(&host, &theme, "caption-row", &[20.0, 20.0]);
+        let caption_width = StateCell::new(Dimension::length(264.0));
+        let source = caption_width.clone();
+        let caption = host
+            .push_with::<TableCaption, _>(move |caption, ctx| {
+                caption.configure(ctx, &theme)?;
+                caption.automation_id("wide-caption");
+                caption
+                    .handle()
+                    .push_with::<Rect, _>(move |content, _| {
+                        content.width(&source).height(px(20.0));
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .unwrap()
+            .0;
+        let frame = frames::idle(table.as_mut(), ctx, (400.0, 200.0)).unwrap();
+        let node = |name| frame.unique_node_by_automation_id(name).unwrap();
+        let viewport = node("caption-viewport").bounds;
+        let grid = node("caption-grid").bounds;
+        let row = node("caption-row").bounds;
+        let first = node("caption-row-cell-0");
+        let second = node("caption-row-cell-1");
+        assert_eq!(viewport.width, 180.0);
+        assert_eq!(grid.width, 264.0);
+        assert_eq!(row.width, grid.width);
+        assert_eq!(first.bounds.width + second.bounds.width, grid.width);
+        // The trailing half of the bare row's collapsed rule precedes the caption.
+        assert_eq!(node("wide-caption").bounds.y, row.y + row.height + 16.5);
+        assert_eq!(node("wide-caption").bounds.width, grid.width);
+
+        caption_width.set(px(150.0).into());
+        let resized = frames::idle(table.as_mut(), ctx, (400.0, 200.0)).unwrap();
+        let smaller = resized
+            .unique_node_by_automation_id("caption-grid")
+            .unwrap();
+        assert_eq!(smaller.bounds.width, 150.0);
+        assert_eq!(
+            resized
+                .unique_node_by_automation_id("wide-caption")
+                .unwrap()
+                .id,
+            node("wide-caption").id
+        );
+
+        host.remove(caption).unwrap();
+        let after = frames::idle(table.as_mut(), ctx, (400.0, 200.0)).unwrap();
+        let node = |name| after.unique_node_by_automation_id(name).unwrap();
+        assert_eq!(node("caption-grid").bounds.width, 100.0);
+        assert_eq!(node("caption-row-cell-0").id, first.id);
+        assert_eq!(node("caption-row-cell-1").id, second.id);
+    });
+}
+
 #[test]
 fn an_empty_table_has_native_document_semantics_without_invented_rows_or_grid_actions() {
     with_build_context(|ctx| {

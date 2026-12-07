@@ -8,15 +8,47 @@ const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
 const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
-const capture = blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
+const capture = captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(captionSizing){
+   const box=id=>get(id).box;
+   assert.equal(box("caption-word-table").width,308.28125);
+   assert.equal(box("caption-grid-limit-table").width,box("caption-word-table").width);
+   assert.equal(box("caption-wrap-table").width,180);
+   assert.equal(box("caption-wrap-caption").height,60);
+   assert.equal(box("caption-fixed-table").width,264);
+   assert.equal(box("caption-max-table").width,180);
+   assert.equal(box("caption-max-caption").width,120);
+   assert.equal(box("caption-multiple-caption-0").width,box("caption-multiple-caption-1").width);
+   assert.equal(box("caption-multiple-caption-1").y-box("caption-multiple-caption-0").y,36);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   for(const mode of ["light","dark"]){
+    const id=`${mode}-caption-word-table`;
+    const viewport=await page.getByTestId(id).evaluate(node=>{
+     const {x,y,width,height}=node.parentElement.getBoundingClientRect();
+     return {x,y,width,height};
+    });
+    await page.mouse.move(viewport.x+viewport.width/2,viewport.y+viewport.height/2);
+    await page.mouse.wheel(80,0);
+    await page.waitForFunction(id=>document.querySelector(`[data-testid="${id}"]`).parentElement.scrollLeft===80,id);
+   }
+   await page.mouse.move(1000,1050);
+   const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid*="-caption-word-"]')].map(node=>{
+    const {x,y,width,height}=node.getBoundingClientRect();
+    return {id:node.dataset.testid,box:{x,y,width,height}};
+   }));
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}-scroll.png`)});
+   all.push({style,rows,scrolled});
+   continue;
+  }
   if(blockSizing){
    const height=id=>get(id).box.height;
    assert.equal(height("height-grid-table"),204);

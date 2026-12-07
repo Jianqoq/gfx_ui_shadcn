@@ -67,6 +67,7 @@ fn main() -> anyhow::Result<()> {
                     "table-rtl" => "light-rtl-overflow-table",
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
+                    "table-caption-sizing" => "light-caption-word-table",
                     _ => "light-default-cell-0-0",
                 };
                 ui.wait_for_id(case).visible().await?;
@@ -102,6 +103,35 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-caption-sizing" {
+                    for mode in ["light", "dark"] {
+                        ui.find_by_id(&format!("{mode}-caption-word-viewport"))
+                            .await?
+                            .scroll(-2.0, 0.0)
+                            .await?;
+                    }
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let scrolled = ui.semantics_snapshot().await?;
+                    for mode in ["light", "dark"] {
+                        for part in ["table", "caption", "body-row-0"] {
+                            let id = format!("{mode}-caption-word-{part}");
+                            let old = before.unique_node_by_automation_id(&id).unwrap();
+                            let new = scrolled.unique_node_by_automation_id(&id).unwrap();
+                            assert_eq!(old.id, new.id);
+                            assert!((old.bounds.x - new.bounds.x - 80.0).abs() < 0.001);
+                            assert_eq!(old.bounds.width, new.bounds.width);
+                        }
+                    }
+                    ui.screenshot_full()
+                        .await?
+                        .save(format!("artifacts/native-{name}-{style}-scroll.png"))?;
+                    std::fs::write(
+                        format!("artifacts/native-{name}-{style}-scroll.json"),
+                        serde_json::to_string_pretty(&capture::metrics(&scrolled))?,
+                    )?;
+                    return Ok(());
+                }
                 if name == "table-rtl" {
                     for mode in ["light", "dark"] {
                         ui.find_by_id(&format!("{mode}-rtl-overflow-viewport"))
