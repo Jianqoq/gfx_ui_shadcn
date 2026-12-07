@@ -208,6 +208,14 @@ def compare_rail():
                 assert abs(thumb[phase] - thumb["origin"]) <= tolerance, (key, hold)
             assert abs(hold["shiftSnapped"] - hold["shiftOrigin"]) <= tolerance, (key, hold)
             assert abs(hold["shiftReturned"] - hold["shiftDragged"]) <= tolerance, (key, hold)
+            for direction, endpoint in (("forward", 80), ("reverse", 0)):
+                step = hold["rapid"][direction]
+                assert 10 <= step["approach"] < 40, (key, hold)
+                assert abs(step["settled"] - endpoint) <= tolerance, (key, hold)
+                if direction == "forward":
+                    assert not step["returned"], (key, hold)
+                else:
+                    assert step["returned"] and step["peak"] > step["approach"] + 1, (key, hold)
         # Browser and native rails can use different thumb minimums. The native capture
         # independently checks the real thumb edge against the held pointer within one pixel.
         stop_delta = abs(browser["trackSettled"] / browser["trackMaximum"]
@@ -217,7 +225,7 @@ def compare_rail():
                          - native["shiftJump"] / native["trackMaximum"])
         largest_jump_delta = max(largest_jump_delta, jump_delta)
     assert not expected, expected
-    print(f"{len(reference['scenes'])} thin scrollbar scenes with first-step easing, held repeat, drag and snap-back. "
+    print(f"{len(reference['scenes'])} thin scrollbar scenes with first-step easing, rapid presses, held repeat, drag and snap-back. "
           f"Maximum track stop and Shift jump differences {largest_stop_delta:.2%} and "
           f"{largest_jump_delta:.2%} of scroll extent")
 

@@ -75,8 +75,13 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   100–200 ms distance-dependent easing and can finish after release, which stops repeat.
   The previous input handler committed the first step immediately, with no way to preserve it
   independently of the hold. Motion now owns both phases. Capture cancellation, hiding and
-  reconfiguration stop both. Rapid clicks accumulate pending offsets and restart the easing
-  from the visible position. Shift-click on the track centers the thumb under the pointer and
+  reconfiguration stop both. Rapid clicks accumulate at the pending destination and retarget
+  from the visible position and signed velocity published by Motion. Previously each click
+  reset the curve to zero velocity. The new curve keeps the previous tangent and limits the
+  duration of a same-direction retarget close to its endpoint. A reverse click can continue
+  in the original direction briefly before turning. A press that reaches the same pending
+  destination at the scroll limit preserves the current curve.
+  Shift-click on the track centers the thumb under the pointer and
   uses the same captured drag path as a direct thumb press. Shift on an arrow button performs
   one eased step.
   [Chromium scrollbar controller](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/input/scrollbar_controller.cc)
@@ -187,8 +192,17 @@ the snap threshold, live reentry, release outside the gutter, and snap-back to t
 pre-jump offset after a Shift drag. The unit checks cover both cross-axis directions,
 raw RTL offsets and a geometry change during capture.
 
-Remaining fidelity work includes exact curve retargeting during rapid successive clicks,
-thumb behavior on additional platforms, automatic platform
+The rapid-click fixtures check that two forward presses reach 80 px and a reverse press
+while moving first overshoots its interruption offset and then returns to the origin.
+Deterministic native tests seek the old and new curves to verify velocity transfer and
+the same-direction duration limit. The window comparison observes the turn and settled
+offset from each window's own frame times.
+
+The velocity trigger is provided by renderer `6acfda46270312a14bdee6475079b44d3408146b`
+and Motion `395d744485fa5b99e21445f72d6b216a8b11e9c6`. The component reads the last
+committed numeric sample through the same owner-scoped binding that plays the step.
+
+Remaining fidelity work includes thumb behavior on additional platforms, automatic platform
 coarse-pointer detection, integration with scroll containers outside shadcn's `ScrollArea`,
 and broader text and scrollbar rasterization on different systems.
 

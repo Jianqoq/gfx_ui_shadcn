@@ -223,6 +223,63 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
 }
 
 #[test]
+fn repeated_thin_scrollbar_clicks_keep_the_velocity_of_the_visible_step() {
+    use std::time::Duration;
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
+        let theme = Theme::default();
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(190.)).height(px(500.));
+        area.configure(ctx, &theme, Default::default()).unwrap();
+        area.inner
+            .vertical
+            .use_thin_skin(ctx, &theme, ScrollOrientation::Vertical)
+            .unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        let bar = &area.inner.vertical;
+        let data = &bar.data;
+        let owner = bar.inner.root.id();
+        let offset = || area.context().snapshot().unwrap().offset.1;
+        let click = |point| {
+            data.press(point, false).unwrap();
+            data.end_drag(false).unwrap();
+        };
+        let seek = |ctx: &mut BuildContext, ms| {
+            ctx.motion_manager.update_animations().unwrap();
+            ctx.motion_manager
+                .seek_component_animations(&owner, Duration::from_millis(ms))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+        };
+
+        click(95.);
+        seek(ctx, 80);
+        let before_reversing = offset();
+        assert!((12. ..15.).contains(&before_reversing));
+        click(5.);
+        seek(ctx, 30);
+        assert!(
+            offset() > before_reversing + 3.,
+            "reversal discarded forward velocity"
+        );
+        seek(ctx, 250);
+        assert_eq!(offset(), 0.);
+
+        click(95.);
+        seek(ctx, 80);
+        let before_continuing = offset();
+        click(95.);
+        seek(ctx, 10);
+        assert!(
+            offset() > before_continuing + 2.,
+            "second forward step restarted from rest"
+        );
+        seek(ctx, 250);
+        assert_eq!(offset(), 80.);
+    });
+}
+
+#[test]
 fn thin_scrollbar_in_a_rtl_ancestor_uses_the_preformatted_viewports_direction() {
     use crate::direction::DirectionProvider;
     use crate::scroll_area::ScrollArea;

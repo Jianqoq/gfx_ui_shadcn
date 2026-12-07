@@ -104,6 +104,59 @@ async fn thumb_snap(ui: &UiAutomation, vertical: bool) -> anyhow::Result<Value> 
     )
 }
 
+async fn rapid_step(
+    ui: &UiAutomation,
+    axis: usize,
+    forward: (f32, f32),
+    second: (f32, f32),
+    reverse: bool,
+) -> anyhow::Result<Value> {
+    ui.invoke_command("code.origin").await?;
+    ui.wait_until_idle(Duration::from_secs(2)).await?;
+    ui.mouse_down_at(forward, MouseButton::Left).await?;
+    let initial = reach(ui, axis, 2.0).await;
+    ui.mouse_up(MouseButton::Left).await?;
+    initial?;
+    ui.move_mouse(second).await?;
+    let approach = reach(ui, axis, 10.0).await?;
+    ui.mouse_down_at(second, MouseButton::Left).await?;
+    ui.mouse_up(MouseButton::Left).await?;
+
+    let end = Instant::now() + Duration::from_secs(2);
+    let mut peak = approach;
+    let mut returned = false;
+    loop {
+        let current = offset(ui, axis).await?;
+        peak = peak.max(current);
+        returned |= current < peak - 1.0;
+        let settled = if reverse {
+            current <= 0.01
+        } else {
+            current >= 79.99
+        };
+        if settled {
+            anyhow::ensure!(
+                !reverse || returned && peak > approach + 1.0,
+                "Reverse press lost forward motion: {peak} from {approach}"
+            );
+            let settled = expect_offset(
+                ui,
+                axis,
+                if reverse { 0.0 } else { 80.0 },
+                "rapid press settled",
+            )
+            .await?;
+            return Ok(
+                json!({ "approach": approach, "peak": peak, "returned": returned, "settled": settled }),
+            );
+        }
+        anyhow::ensure!(
+            Instant::now() < end,
+            "Rapid press failed to settle at offset {current}"
+        );
+    }
+}
+
 pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
     let vertical = case.kind == "vertical";
     let axis = usize::from(vertical);
@@ -275,12 +328,20 @@ pub(super) async fn run(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
     ui.mouse_up(MouseButton::Left).await?;
     ui.set_modifiers(ModifiersState::empty()).await?;
     let shift_button = shifted_button?;
+    let before = if vertical {
+        (button.0, rail.y + 5.0)
+    } else {
+        (rail.x + 5.0, button.1)
+    };
+    let rapid_forward = rapid_step(ui, axis, button, button, false).await?;
+    let rapid_reverse = rapid_step(ui, axis, button, before, true).await?;
     let receipt = json!({"first": first, "repeated": repeated, "paused": paused,
         "resumed": resumed, "released": released, "settled": settled, "clickSettled": click_settled,
         "clickInFlight": click_in_flight, "trackSettled": track_settled, "trackPage": track_page,
         "trackMaximum": track_maximum, "shiftJump": shift_jump, "shiftDragged": shift_dragged,
         "shiftButton": shift_button, "thumbSnap": thumb_snap, "shiftOrigin": pre_jump,
-        "shiftSnapped": shift_snapped, "shiftReturned": shift_returned});
+        "shiftSnapped": shift_snapped, "shiftReturned": shift_returned,
+        "rapid": { "forward": rapid_forward, "reverse": rapid_reverse }});
     std::fs::write(
         format!("artifacts/native-code-block-rail-{}.json", case.key()),
         serde_json::to_vec(&receipt)?,

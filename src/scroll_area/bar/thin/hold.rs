@@ -16,13 +16,35 @@ use std::{cell::Cell, rc::Rc, time::Duration};
 
 const HOLD_DELAY: Duration = Duration::from_millis(250);
 const REPEAT_STEPS_PER_SECOND: f64 = 20.;
-const STEP_EASE: Ease = Ease::CubicBezier(0.42, 0.0, 0.58, 1.0);
+const SCROLL_EPSILON: f64 = 0.01;
 
 // Chromium's pixel-scroll curve uses 200 ms up to 120 px, then decreases
 // linearly to 100 ms at 480 px. gfx_motion samples the authored easing.
 fn step_duration(distance: f64) -> Duration {
     let fraction = ((distance - 120.0) / 360.0).clamp(0.0, 1.0);
     Duration::from_secs_f64(0.2 - fraction * 0.1)
+}
+
+fn step_timing(displacement: f64, velocity: f64) -> (Duration, Ease) {
+    let duration = step_duration(displacement.abs());
+    let seconds = duration.as_secs_f64();
+    let bound = if velocity.abs() >= SCROLL_EPSILON {
+        (displacement / velocity) * 2.5
+    } else {
+        seconds
+    };
+    // Limit same-direction retargets near their endpoint. A reverse step keeps
+    // its signed tangent, so the curve can continue moving before it turns.
+    let seconds = if bound > 0.0 {
+        seconds.min(bound)
+    } else {
+        seconds
+    };
+    let slope = (velocity * seconds / displacement).clamp(-1000.0, 1000.0);
+    (
+        Duration::from_secs_f64(seconds).max(Duration::from_nanos(1)),
+        Ease::CubicBezier(0.42, 0.42 * slope, 0.58, 1.0),
+    )
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -206,7 +228,7 @@ impl Hold {
                     hold.playback.set(None);
                 }
             })
-            .build_with_trigger();
+            .build_with_velocity_trigger();
         ctx.motion_manager.pause_animation(id);
         Ok(Self {
             rail: Cell::default(),
@@ -249,24 +271,33 @@ impl Hold {
             return Ok(Some(Drag::new(rail, point, target, offset)));
         }
         let step = f64::from(part.step(rail.viewport));
-        // A second click can arrive before the first step settles. Accumulate at its
-        // intended offset and start the new curve at the actual painted offset.
-        let base = match self.playback.get() {
+        // Accumulate at the previous destination and restart from the visible
+        // offset and velocity of the last committed Motion sample.
+        let playback = self.playback.get();
+        let base = match playback {
             Some(Playback::Step(target)) => target,
             _ => offset,
         };
         let target = rail.clamp_offset(f64::from(base) + step);
-        let distance = (f64::from(target) - f64::from(offset)).abs();
-        if distance <= 0.1 {
-            self.stop_motion();
-            data.set_raw_offset(target)?;
-        } else if self.motion.animate(
-            STEP_EASE,
-            step_duration(distance),
-            Duration::ZERO,
-            keyframes(offset, target),
-        ) {
-            self.playback.set(Some(Playback::Step(target)));
+        if playback != Some(Playback::Step(target)) {
+            let displacement = f64::from(target) - f64::from(offset);
+            if displacement.abs() < SCROLL_EPSILON {
+                self.stop_motion();
+                data.set_raw_offset(target)?;
+            } else {
+                let velocity = if matches!(playback, Some(Playback::Step(_))) {
+                    self.motion.velocity().unwrap_or(0.0)
+                } else {
+                    0.0
+                };
+                let (duration, easing) = step_timing(displacement, velocity);
+                if self
+                    .motion
+                    .animate(easing, duration, Duration::ZERO, keyframes(offset, target))
+                {
+                    self.playback.set(Some(Playback::Step(target)));
+                }
+            }
         }
         self.press.set(Some(Press {
             part,
@@ -443,5 +474,16 @@ mod tests {
         assert_eq!(step_duration(40.), Duration::from_millis(200));
         assert_eq!(step_duration(300.), Duration::from_millis(150));
         assert_eq!(step_duration(1000.), Duration::from_millis(100));
+    }
+
+    #[test]
+    fn rapid_step_bounds_forward_duration_and_keeps_the_signed_reverse_tangent() {
+        let (time, ease) = step_timing(5.0, 500.0);
+        assert_eq!(time, Duration::from_millis(25));
+        assert!((ease.cubic_bezier_slope(0.0).unwrap().unwrap() - 2.5).abs() < 1e-12);
+        let (time, ease) = step_timing(-5.0, 500.0);
+        assert_eq!(time, Duration::from_millis(200));
+        assert!((ease.cubic_bezier_slope(0.0).unwrap().unwrap() + 20.0).abs() < 1e-12);
+        assert!(ease.sample(0.05).unwrap() < 0.0);
     }
 }

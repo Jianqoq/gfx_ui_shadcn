@@ -155,7 +155,48 @@ export async function captureRailHold(page, kind) {
     await page.mouse.up()
     await page.keyboard.up("Shift")
   }
+  const before = vertical ? [button[0], box.y + 5] : [box.x + 5, button[1]]
+  const rapid = {}
+  for (const reverse of [false, true]) {
+    await reset()
+    await page.mouse.move(...button)
+    await page.mouse.down()
+    await reach(2)
+    await page.mouse.up()
+    if (reverse) await page.mouse.move(...before)
+    const approach = await reach(10)
+    await page.mouse.down()
+    await page.mouse.up()
+    const phase = await pre.evaluate((el, { vertical, reverse, approach }) => new Promise((resolve, reject) => {
+      const end = performance.now() + 420
+      let peak = approach
+      let returned = false
+      function frame() {
+        const offset = vertical ? el.scrollTop : el.scrollLeft
+        peak = Math.max(peak, offset)
+        returned ||= offset < peak - 1
+        const settled = reverse ? offset <= 1 : offset >= 79
+        if (settled) {
+          if (reverse && (!returned || peak <= approach + 1)) {
+            reject(Error("Reverse press lost forward motion: " + peak + " from " + approach))
+          } else {
+            resolve({ approach, peak, returned, settled: offset })
+          }
+        } else if (performance.now() > end) {
+          reject(Error("Rapid press failed to settle at offset " + offset))
+        } else {
+          requestAnimationFrame(frame)
+        }
+      }
+      requestAnimationFrame(frame)
+    }), { vertical, reverse, approach })
+    await page.waitForTimeout(80)
+    rapid[reverse ? "reverse" : "forward"] = {
+      ...phase,
+      settled: await expectOffset(reverse ? 0 : 80, "Rapid press settled"),
+    }
+  }
   return { first, repeated, paused, resumed, released, settled, clickInFlight, clickSettled,
     trackSettled, trackPage, trackMaximum, shiftJump, shiftDragged, shiftButton, thumbSnap,
-    shiftOrigin, shiftSnapped, shiftReturned }
+    shiftOrigin, shiftSnapped, shiftReturned, rapid }
 }
