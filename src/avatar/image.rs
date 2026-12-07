@@ -112,13 +112,16 @@ impl AvatarImage {
     }
     /// Set the native image animation, including its initial, animate and exit targets.
     /// The visible or exiting surface consumes changes on its next native preparation.
+    /// Single-run tweens use CSS reversal timing by default. Use
+    /// `MotionProps::css_reversal(false)` to request the full native duration on retargeting.
     pub fn set_motion(
         &mut self,
         ctx: &BuildContext,
         props: MotionProps,
     ) -> anyhow::Result<&mut Self> {
         self.media.validate(ctx)?;
-        self.motion.set_if_changed(props);
+        self.motion
+            .set_if_changed(props.with_default_css_reversal());
         Ok(self)
     }
 }

@@ -62,6 +62,23 @@ async function verify(page, style, mode) {
   const image = page.getByTestId("image")
   const fallback = page.getByTestId("fallback")
   await fallback.waitFor()
+  const initials = page.getByTestId("initials")
+  const detail = page.getByTestId("fallback-detail")
+  const firstFallback = await fallback.elementHandle()
+  const firstInitials = await initials.elementHandle()
+  try {
+    await configure(page, { initials: "CD", showFallbackDetail: true })
+    await detail.waitFor()
+    assert.equal(await initials.textContent(), "CD")
+    assert.equal(await detail.getAttribute("aria-label"), "Status indicator")
+    assert.ok(await initials.evaluate((node, original) => node === original, firstInitials))
+    await configure(page, { initials: "AL", showFallbackDetail: false })
+    await detail.waitFor({ state: "detached" })
+    assert.ok(await fallback.evaluate((node, original) => node === original, firstFallback))
+  } finally {
+    await firstInitials.dispose()
+    await firstFallback.dispose()
+  }
 
   const initial = await page.evaluate(() => {
     window.updateAvatar({ key: "replace-delay", delay: 0 })
@@ -142,7 +159,7 @@ async function verify(page, style, mode) {
   await page.getByTestId("second").getByTestId("image").waitFor()
   await page.getByTestId("second-fallback").waitFor({ state: "detached" })
   await page.getByTestId("first-fallback").waitFor()
-  return { style, mode, events, zeroReplacementStayedHidden: true, cachedImageReachedNewOwner: true }
+  return { style, mode, events, liveFallbackRetained: true, zeroReplacementStayedHidden: true, cachedImageReachedNewOwner: true }
 }
 
 async function verifyMotion(page, style, mode) {
@@ -190,6 +207,13 @@ async function verifyMotion(page, style, mode) {
   const exitingSemanticImage = await semanticImage()
   assert.equal(exitingSemanticImage.portrait?.nodeId, originalSemanticImage.portrait.nodeId)
   assert.equal(exitingSemanticImage.fallback, true)
+  const reversal = await ending.evaluate(node => {
+    const transition = node.getAnimations()[0]
+    transition.pause()
+    transition.currentTime = 400
+    return { atMs: 400, opacity: Number(getComputedStyle(node).opacity) }
+  })
+  assert.equal(reversal.opacity, 0.5)
   await configure(page, { src: readyUrl })
   await waitStatus(page, "loaded")
   await ending.waitFor({ state: "detached" })
@@ -198,6 +222,8 @@ async function verifyMotion(page, style, mode) {
   const resumedSemanticImage = await semanticImage()
   assert.equal(resumedSemanticImage.portrait?.nodeId, originalSemanticImage.portrait.nodeId)
   assert.equal(resumedSemanticImage.fallback, false)
+  reversal.duration = await image.evaluate(node => node.getAnimations()[0]?.effect?.getTiming().duration)
+  assert.equal(reversal.duration, reversal.atMs)
   await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
 
   await configure(page, { src: `${origin}/avatar-lifecycle/missing.png` })
@@ -213,7 +239,7 @@ async function verifyMotion(page, style, mode) {
   held.delete("/held.png")
   const events = await orderedEvents(page)
   assert.deepEqual(events, ["loaded", "loading", "loaded", "loading", "error"])
-  return { style, mode, exit, events, retainedThroughReversal: true, accessibleThroughExit: true }
+  return { style, mode, exit, reversal, events, retainedThroughReversal: true, accessibleThroughExit: true }
 }
 
 let browser

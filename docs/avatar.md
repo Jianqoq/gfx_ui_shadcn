@@ -102,6 +102,9 @@ matching the accessible name and role of the still-painted image. Pointer and
 keyboard input retire when exit begins. The image controller exposes the
 retained element via `image_id()` until the host commits removal. Fallback
 content exposes ordinary descendant text, including initials supplied as Text.
+Mounted fallback content can bind live state and use its native children's handle
+to insert or remove additional children. The browser and native lifecycle tests
+exercise both operations while preserving the fallback and its original text node.
 
 The native image surface uses the decoded brush for intrinsic measurement and
 centered cover paint. Both stay attached to the same leaf through exit. This
@@ -115,6 +118,13 @@ image child contributed an empty minimum width, placing the fallback at
 The keyed host replaces the image's former single slot. Code styling the image
 root can continue to use `AvatarImage` layout setters and `inner.surface_mut()`.
 The ordinary recipe supplies no authored animation targets.
+
+Authored single-run numeric tweens on Avatar use CSS reversal timing by default.
+For the linear 800ms exit, interruption at 200, 400 or 600ms produces a
+reversal of the same duration from the displayed opacity. The browser fixture
+samples the 400ms case in all four profiles. Native regressions cover those
+three progress values and an explicit `MotionProps::css_reversal(false)`
+override, which uses the full authored duration. [CSS transition reversal](https://www.w3.org/TR/css-transitions-1/#faster-reversing)
 
 The browser fixture verifies exit and reversal in all four profiles. Run the
 `avatar_motion` Release example with `SHADCN_CAPTURE=1` to check actual DX12
@@ -208,15 +218,8 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-The authored linear CSS transition shortens when it reverses. Chromium measured
-200, 400 and 600ms reversals when the 800ms exit was interrupted at those
-playheads. The native authored tween still uses a full 800ms segment from its
-displayed opacity. Matching that CSS timing remains an open gate.
-See [CSS transition reversal](https://www.w3.org/TR/css-transitions-1/#faster-reversing).
-
 Verify additional physical window deadlines, broad nested/render-as composition,
-detached/portal styling, arbitrary badge wrappers/stacking and
-changes to arbitrary content in an already-mounted fallback; native accessibility on macOS;
-fractional/DPR raster/resize/theme matrices and complete text pixel review. Application
+detached/portal styling, arbitrary badge wrappers/stacking, fractional/DPR
+raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.

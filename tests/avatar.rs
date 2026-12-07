@@ -562,7 +562,13 @@ fn authored_image_exit_retains_the_surface_and_loading_reverses_it() {
             context.loading_status().unwrap(),
             ImageLoadingStatus::Loaded
         );
-        seek(ctx, 800);
+        seek(ctx, 299);
+        assert!(ctx.motion_manager.has_running_animations());
+        seek(ctx, 301);
+        assert!(
+            !ctx.motion_manager.has_running_animations(),
+            "a 300ms interruption of the linear exit should reverse within 301ms"
+        );
         frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
 
         image
@@ -693,6 +699,102 @@ fn check_image_exit_layout((width, height): (u32, u32)) {
         );
         assert!(!ctx.tree.has_node(portrait));
         assert!(settled.unique_node_by_automation_id("portrait").is_none());
+    });
+}
+
+#[test]
+fn mounted_fallback_updates_children_without_replacing_retained_content() {
+    use gfx_ui_shadcn::gfx_ui::{
+        elements::{DynChildrenHandle, Rect},
+        prelude::px,
+        var::State,
+    };
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut avatar = Avatar::build(ctx).unwrap();
+        avatar
+            .configure(ctx, &theme, AvatarProps::default())
+            .unwrap();
+        let context = avatar.context();
+        let initials = State::new("AL".to_owned());
+        let source = initials.clone();
+        let fallback_body = Rc::new(RefCell::new(None::<DynChildrenHandle>));
+        let published = fallback_body.clone();
+        avatar
+            .handle()
+            .push_with::<AvatarFallback, _>(move |fallback, ctx| {
+                fallback.configure(
+                    ctx,
+                    &context,
+                    &theme,
+                    AvatarFallbackProps {
+                        automation_id: Some("fallback"),
+                        ..Default::default()
+                    },
+                    move |body, _| {
+                        published.replace(Some(body.handle()));
+                        let source = source.clone();
+                        body.handle()
+                            .push_with::<Text, _>(move |text, _| {
+                                text.text(&source).automation_id("initials");
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    },
+                )
+            })
+            .unwrap();
+        let before = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        let fallback_id = before.unique_node_by_automation_id("fallback").unwrap().id;
+        let label = before.unique_node_by_automation_id("initials").unwrap();
+        assert_eq!(label.name.as_deref(), Some("AL"));
+
+        initials.set("CD".to_owned());
+        let body = fallback_body.borrow().clone().unwrap();
+        let (detail, _) = body
+            .push_with::<Rect, _>(|rect, _| {
+                rect.width(px(2.0))
+                    .height(px(2.0))
+                    .automation_id("fallback-detail");
+                rect.semantic_role(SemanticRole::Image);
+                rect.semantics_handle().set_name("Status indicator");
+                Ok(())
+            })
+            .unwrap();
+        let updated = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert_eq!(
+            updated.unique_node_by_automation_id("fallback").unwrap().id,
+            fallback_id
+        );
+        let updated_label = updated.unique_node_by_automation_id("initials").unwrap();
+        assert_eq!(updated_label.id, label.id);
+        assert_eq!(updated_label.name.as_deref(), Some("CD"));
+        assert_eq!(
+            updated
+                .unique_node_by_automation_id("fallback-detail")
+                .unwrap()
+                .name
+                .as_deref(),
+            Some("Status indicator"),
+        );
+
+        body.remove(detail).unwrap();
+        let settled = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert_eq!(
+            settled.unique_node_by_automation_id("fallback").unwrap().id,
+            fallback_id
+        );
+        assert_eq!(
+            settled.unique_node_by_automation_id("initials").unwrap().id,
+            label.id
+        );
+        assert!(
+            settled
+                .unique_node_by_automation_id("fallback-detail")
+                .is_none()
+        );
     });
 }
 

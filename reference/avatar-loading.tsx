@@ -11,6 +11,8 @@ installDocumentTheme(query.get("style") ?? "nova", query.get("mode") ?? "light")
 type LifecycleConfig = {
   key?: string
   showImage: boolean
+  initials?: string
+  showFallbackDetail?: boolean
   delay?: number
   src?: string
   srcSet?: string
@@ -45,11 +47,19 @@ function Lifecycle() {
       onLoadingStatusChange={reportStatus}
     />
   )
+  const fallbackContent = (
+    <>
+      <span data-testid="initials">{config.initials ?? "AL"}</span>
+      {config.showFallbackDetail && (
+        <strong role="img" aria-label="Status indicator" data-testid="fallback-detail">!</strong>
+      )}
+    </>
+  )
   if (config.side) {
     return ["first", "second"].map(side => (
       <Avatar key={side} data-testid={side}>
         {config.side === side && image}
-        <AvatarFallback data-testid={side + "-fallback"}><span>AL</span></AvatarFallback>
+        <AvatarFallback data-testid={side + "-fallback"}>{fallbackContent}</AvatarFallback>
       </Avatar>
     ))
   }
@@ -57,7 +67,7 @@ function Lifecycle() {
     <Avatar data-testid="avatar" key={config.key}>
       {image}
       <AvatarFallback data-testid="fallback" delay={config.delay}>
-        <span>AL</span>
+        {fallbackContent}
       </AvatarFallback>
     </Avatar>
   )
