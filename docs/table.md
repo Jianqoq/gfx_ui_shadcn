@@ -23,7 +23,8 @@ Official Taffy remains unchanged and owns ordinary container/content measurement
 
 The source uses 14px/20px table and caption text, 40px header cells, 8px horizontal header padding,
 8px body padding and medium header/footer weight. Column spans normalize 0 to 1 and clamp to 1000,
-as with the HTML colspan property. CellAlign models the caller's left/center/right declaration.
+as with the HTML colspan property. CellAlign uses the source default for each part. Callers can
+choose logical Start or End, Center, or physical Left or Right.
 Formatting includes each adjacent collapsed border half in cell height and the outer half in
 table height. Header minimum height includes those halves; adding a full border after a 40px cell
 would incorrectly produce a 41px header.
@@ -98,6 +99,24 @@ movement and leaves vertical continuation untouched. Changing the range clamps t
 Scrolling applies a retained native view transform; it does not reshape text or recompute columns.
 The scroll model rejects non-finite deltas without changing its previous offset.
 
+## Inline direction
+
+An enclosing `LayoutDirectionProvider` supplies the inherited direction independently to the
+viewport and the document table. `Table::set_grid_direction` corresponds to `dir` on the source
+table element. It can take a fixed declaration or a live source and can remove the override to
+resume inheritance. A grid-only declaration leaves the viewport at its own inline start.
+
+Previously the viewport followed the surrounding direction while flow rows and absolute span
+offsets remained left-to-right. Table keeps source-order column slots and applies the
+resolved grid direction to flow rows and the physical inline positions of spanning cells. The
+source header recipe keeps `text-left`. Body cells default to logical Start. Explicit Left and
+Right stay physical in either direction.
+Changing direction retains node identities, row ancestry and collapsed-rule ownership.
+
+The viewport uses a signed offset relative to its own inline start. The range is nonnegative
+in LTR and nonpositive in RTL, so both wheel and semantic scrolling consume the same physical
+deltas in either direction. Changes to direction or overflow clamp the existing offset.
+
 ## Evidence
 
 The permanent public tests cover empty document semantics, cross-row column constraints, resize
@@ -125,6 +144,18 @@ The DX12 and pinned-browser captures matched 288 boxes across Nova and Vega in b
 with a maximum coordinate or size difference of 0.036987 logical pixels. All 12 sampled
 rule-coverage differences were within two levels on the sampled channel.
 
+For direction, set `SHADCN_TEST_TABLE_RTL=1` for both captures and run
+`python tools/compare_tables.py --rtl --paint`. The scene covers inherited RTL overflow, a local
+RTL grid in an LTR viewport, RTL tracks with combined row and column spans, real wheel input
+in both physical directions, and the border clip and spanning gaps. The raster comparison checks
+the text positions of physical-left headers and a logical-start body cell. Native tests exercise
+retained direction changes, source replacement, override removal and physical cell alignment.
+Nova and Vega in both palettes match 296 boxes within 0.036987 logical pixels, 44 rule and clip
+samples within two RGB levels, and 20 text positions within two logical pixels.
+[Nova DX12 after scrolling](screenshots/native-table-rtl-nova-scroll.png) and
+[Nova browser after scrolling](screenshots/browser-table-rtl-nova-scroll.png) show the retained
+scroll positions and span gaps.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -151,7 +182,7 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 Explicit/min/max/percentage row and column constraints beyond the automatic formatting cases,
 non-default wrapping and empty/misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,
-table header/cell accessibility relationships, alternate directions,
+table header/cell accessibility relationships, broader nested direction and bidirectional text,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 

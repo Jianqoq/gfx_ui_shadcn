@@ -64,6 +64,7 @@ fn main() -> anyhow::Result<()> {
                     "table-controls" => "light-control-states-head-0-control",
                     "table-sections" => "light-section-order-first-header-cell-0-0",
                     "table-spans" => "light-span-mixed-cell-0-0",
+                    "table-rtl" => "light-rtl-overflow-table",
                     _ => "light-default-cell-0-0",
                 };
                 ui.wait_for_id(case).visible().await?;
@@ -99,6 +100,41 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-rtl" {
+                    for mode in ["light", "dark"] {
+                        ui.find_by_id(&format!("{mode}-rtl-overflow-viewport"))
+                            .await?
+                            .scroll(2.0, 0.0)
+                            .await?;
+                        ui.find_by_id(&format!("{mode}-rtl-local-viewport"))
+                            .await?
+                            .scroll(-2.0, 0.0)
+                            .await?;
+                    }
+                    ui.move_mouse((1000.0, 1050.0)).await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let scrolled = ui.semantics_snapshot().await?;
+                    for mode in ["light", "dark"] {
+                        for (fixture, displacement) in
+                            [("rtl-overflow", 80.0), ("rtl-local", -80.0)]
+                        {
+                            let id = format!("{mode}-{fixture}-table");
+                            let old = before.unique_node_by_automation_id(&id).unwrap();
+                            let new = scrolled.unique_node_by_automation_id(&id).unwrap();
+                            assert_eq!(old.id, new.id);
+                            assert!((new.bounds.x - old.bounds.x - displacement).abs() < 0.001);
+                            assert_eq!(old.bounds.width, new.bounds.width);
+                        }
+                    }
+                    ui.screenshot_full()
+                        .await?
+                        .save(format!("artifacts/native-{name}-{style}-scroll.png"))?;
+                    std::fs::write(
+                        format!("artifacts/native-{name}-{style}-scroll.json"),
+                        serde_json::to_string_pretty(&capture::metrics(&scrolled))?,
+                    )?;
+                    return Ok(());
+                }
                 if name == "table-controls" {
                     for mode in ["light", "dark"] {
                         for row in [0, 1] {

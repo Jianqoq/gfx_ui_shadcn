@@ -5,15 +5,43 @@ const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
 const spans=Boolean(process.env.SHADCN_TEST_TABLE_ROW_SPAN);
 const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
 const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
-const capture = controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
+const capture = rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(rtl){
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   for(const mode of ["light","dark"]){
+    for(const [fixture,delta] of [["rtl-overflow",-80],["rtl-local",80]]){
+     const id=`${mode}-${fixture}-table`;
+     const table=page.getByTestId(id);
+     const box=await table.evaluate(element=>{
+      const viewport=element.parentElement;
+      const {x,y,width,height}=viewport.getBoundingClientRect();
+      return {x,y,width,height,direction:getComputedStyle(viewport).direction,grid:getComputedStyle(element).direction};
+     });
+     assert.equal(box.direction,delta<0?"rtl":"ltr");
+     assert.equal(box.grid,"rtl");
+     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+     await page.mouse.wheel(delta,0);
+     await page.waitForFunction(([id,delta])=>document.querySelector(`[data-testid="${id}"]`).parentElement.scrollLeft===delta,[id,delta]);
+    }
+   }
+   await page.mouse.move(1000,1050);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}-scroll.png`),animations:"disabled"});
+   const scrolled=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].filter(n=>/rtl-(overflow|local)-/.test(n.dataset.testid)).map(n=>{
+    const {x,y,width,height}=n.getBoundingClientRect();
+    return {id:n.dataset.testid,box:{x,y,width,height}};
+   }));
+   all.push({style,rows,scrolled});
+   continue;
+  }
   if(controls){
    assert.equal(get("control-states-head-0").padding[1],"0px");
    assert.equal(get("control-states-cell-0-0").padding[1],"0px");

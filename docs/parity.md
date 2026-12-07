@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 16 | 8 |
+| table | in_progress | src/table.rs | 22 | 16 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1700,6 +1700,11 @@ The scrollable grid paints the collapsed rules above row fills, using the same s
 and clip as the table. The native and pinned-browser runs match 860 boxes and 90 paint samples
 across standard tables, controls, section order and spans. [Table](table.md) records the remaining
 gates. Table remains in progress.
+
+Table's viewport and grid now resolve direction independently. Inherited RTL reverses the grid
+and changes the scroll origin, while a grid-only declaration leaves the viewport's direction.
+The native and pinned-browser direction scenes match 296 boxes, 44 rule samples and 20 text
+positions, including physical-left headers and logical-start body cells.
 
 
 ## Native Avatar parts

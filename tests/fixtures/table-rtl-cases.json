@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rtl-overflow",
+    "width": 220,
+    "direction": "rtl",
+    "head": ["Instrument", "Description", "Price"],
+    "rows": [
+      [{"text": "BTCUSDT"}, {"text": "Bitcoin / Tether market history"}, {"text": "$63,420.00", "align": "right"}],
+      [{"text": "AAPL"}, {"text": "Apple financial data"}, {"text": "$231.10", "align": "end"}]
+    ],
+    "selected": 1
+  },
+  {
+    "id": "rtl-local",
+    "width": 220,
+    "gridDirection": "rtl",
+    "head": ["Instrument", "Description", "Price"],
+    "rows": [
+      [{"text": "BTCUSDT"}, {"text": "Bitcoin / Tether market history"}, {"text": "$63,420.00", "align": "left"}]
+    ]
+  },
+  {
+    "id": "rtl-span",
+    "width": 440,
+    "gridDirection": "rtl",
+    "head": ["Group", "Day", "Orders", "Market"],
+    "rows": [
+      [{"text": "A", "rowSpan": 2}, {"text": "Week one", "span": 2}, {"text": "Cash", "rowSpan": 0}],
+      [{"text": "Tue"}, {"text": "55", "align": "center"}],
+      [{"text": "B"}, {"text": "Wed"}, {"text": "52", "align": "end"}]
+    ],
+    "footer": [{"text": "Total", "span": 4}]
+  }
+]

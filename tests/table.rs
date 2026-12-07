@@ -9,7 +9,9 @@ use gfx_ui_shadcn::{
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
+        var::StateCell,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     table::*,
     theme::Theme,
 };
@@ -89,6 +91,186 @@ fn columns_share_all_rows_and_resize_without_remounting_cells() {
         let a = after.unique_node_by_automation_id("first-cell-0").unwrap();
         assert_eq!(a.id, id);
         assert!((a.bounds.width - 600.0 * 116.0 / 212.0).abs() < 0.01);
+    });
+}
+#[test]
+fn table_inherits_rtl_for_both_columns_and_the_overflow_viewport() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut scene = LayoutDirectionProvider::<Table>::build(ctx).unwrap();
+        let direction = StateCell::new(LayoutDirection::Ltr);
+        scene.configure(ctx, &direction).unwrap();
+        let table = &mut scene.root;
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(120.0));
+        row(&table.handle(), &theme, "wide", &[70.0, 90.0]);
+        let mut original = None;
+        for (flow, expected_grid_x, expected_columns) in [
+            (LayoutDirection::Ltr, 0.0, [0.0, 86.0]),
+            (LayoutDirection::Rtl, -72.0, [34.0, -72.0]),
+            (LayoutDirection::Ltr, 0.0, [0.0, 86.0]),
+        ] {
+            direction.set_if_changed(flow);
+            let snapshot = frames::idle(scene.as_mut(), ctx, (120.0, 100.0)).unwrap();
+            let grid = ctx.tree.node(scene.root.inner.content.id()).unwrap();
+            let cells = ["wide-cell-0", "wide-cell-1"]
+                .map(|id| snapshot.unique_node_by_automation_id(id).unwrap());
+            let ids = cells.map(|cell| cell.id);
+            assert_eq!(*original.get_or_insert(ids), ids);
+            assert_eq!(
+                cells.map(|cell| cell.bounds.x),
+                expected_columns,
+                "{flow:?}"
+            );
+            assert_eq!(grid.location_in_parent().x, expected_grid_x, "{flow:?}");
+            assert_eq!(grid.size().0, 192.0);
+        }
+    });
+}
+
+#[test]
+fn grid_only_direction_reorders_columns_without_moving_the_ltr_viewport() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(120.0));
+        row(&table.handle(), &theme, "wide", &[70.0, 90.0]);
+        table.inner.content.layout_direction(LayoutDirection::Rtl);
+        let snapshot = frames::idle(table.as_mut(), ctx, (120.0, 100.0)).unwrap();
+        let grid = ctx.tree.node(table.inner.content.id()).unwrap();
+        let x = |id| snapshot.unique_node_by_automation_id(id).unwrap().bounds.x;
+        assert_eq!([x("wide-cell-0"), x("wide-cell-1")], [106.0, 0.0]);
+        assert_eq!(grid.location_in_parent().x, 0.0);
+    });
+}
+
+#[test]
+fn table_header_uses_physical_left_by_default_under_rtl() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut head = LayoutDirectionProvider::<TableHead>::build(ctx).unwrap();
+        head.configure(ctx, LayoutDirection::Rtl).unwrap();
+        head.root.automation_id("head");
+        head.root
+            .handle()
+            .push_with::<Rect, _>(|content, _| {
+                content.width(px(20.0)).height(px(16.0));
+                content.automation_id("head-content");
+                Ok(())
+            })
+            .unwrap();
+        let mut id = None;
+        for (align, expected) in [(CellAlign::Default, 8.0), (CellAlign::Start, 92.0)] {
+            head.root
+                .configure(
+                    ctx,
+                    &theme,
+                    TableCellProps {
+                        align,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            head.root.width(px(120.0));
+            let snapshot = frames::idle(head.as_mut(), ctx, (120.0, 80.0)).unwrap();
+            let content = snapshot
+                .unique_node_by_automation_id("head-content")
+                .unwrap();
+            let cell = snapshot.unique_node_by_automation_id("head").unwrap();
+            assert_eq!(*id.get_or_insert(content.id), content.id);
+            assert_eq!(cell.bounds.width, 120.0);
+            assert_eq!(content.bounds.x - cell.bounds.x, expected, "{align:?}");
+        }
+    });
+}
+
+#[test]
+fn grid_direction_rebinds_and_mirrors_spans_without_reversing_physical_cell_alignment() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut scene = LayoutDirectionProvider::<Table>::build(ctx).unwrap();
+        let inherited = StateCell::new(LayoutDirection::Ltr);
+        scene.configure(ctx, &inherited).unwrap();
+        scene.root.configure(ctx, &theme).unwrap();
+        scene.root.width(px(320.0));
+        let local = StateCell::new(LayoutDirection::Rtl);
+        scene
+            .root
+            .set_grid_direction(ctx, Some((&local).into()))
+            .unwrap();
+        let t = theme.clone();
+        scene
+            .root
+            .handle()
+            .push_with::<TableRow, _>(move |row, ctx| {
+                row.configure(ctx, &t, &TableRowState::default())?;
+                for (index, align) in [CellAlign::Start, CellAlign::Left].into_iter().enumerate() {
+                    let t = t.clone();
+                    row.handle()
+                        .push_with::<TableCell, _>(move |cell, ctx| {
+                            cell.configure(
+                                ctx,
+                                &t,
+                                TableCellProps {
+                                    align,
+                                    ..Default::default()
+                                },
+                            )?;
+                            cell.automation_id(format!("direction-cell-{index}"));
+                            cell.set_row_span(2 - index);
+                            cell.handle()
+                                .push_with::<Rect, _>(move |content, _| {
+                                    content.automation_id(format!("direction-content-{index}"));
+                                    content.width(px(20.0)).height(px(20.0));
+                                    Ok(())
+                                })
+                                .map_err(anyhow::Error::from)?;
+                            Ok(())
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        row(&scene.root.handle(), &theme, "covered", &[70.0]);
+        row(&scene.root.handle(), &theme, "last", &[60.0, 60.0]);
+
+        let mut original = None;
+        for (step, rtl) in [true, false, false, true].into_iter().enumerate() {
+            match step {
+                1 => local.set(LayoutDirection::Ltr),
+                2 => {
+                    scene
+                        .root
+                        .set_grid_direction(ctx, Some(LayoutDirection::Ltr.into()))
+                        .unwrap();
+                    local.set(LayoutDirection::Rtl);
+                }
+                3 => {
+                    inherited.set(LayoutDirection::Rtl);
+                    scene.root.set_grid_direction(ctx, None).unwrap();
+                }
+                _ => {}
+            }
+            let snapshot = frames::idle(scene.as_mut(), ctx, (320.0, 300.0)).unwrap();
+            let get = |id| snapshot.unique_node_by_automation_id(id).unwrap();
+            let cells = ["direction-cell-0", "direction-cell-1"].map(get);
+            let [span, ordinary] = cells.map(|cell| cell.bounds);
+            let ids = cells.map(|cell| cell.id);
+            assert_eq!(*original.get_or_insert(ids), ids);
+            assert_eq!(span.x > ordinary.x, rtl);
+            assert_eq!(span.x, get("last-cell-0").bounds.x);
+            assert_eq!(ordinary.x, get("covered-cell-0").bounds.x);
+            let content = get("direction-content-0").bounds;
+            let start = if rtl {
+                span.x + span.width - 8.0 - content.width
+            } else {
+                span.x + 8.0
+            };
+            assert!((content.x - start).abs() < 0.002);
+            assert!((get("direction-content-1").bounds.x - ordinary.x - 8.0).abs() < 0.002);
+        }
     });
 }
 #[test]

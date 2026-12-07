@@ -1,15 +1,20 @@
 use super::{
     CellAlign, TableCellProps, TableRowState, borders,
     context::{Kind, Part, Scope},
+    direction::Flow,
     selectors, skin,
 };
-use crate::{native_alias::native_alias, theme::Theme};
+use crate::{
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
+    native_alias::native_alias,
+    theme::Theme,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{CanvasView, DynChildren, DynChildrenHandle},
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{StateCell, VarCellArg},
 };
 use std::marker::PhantomData;
 #[doc(hidden)]
@@ -73,6 +78,8 @@ pub struct TablePart<R: Recipe> {
     selectors: Option<selectors::Part>,
     scope: StateCell<Scope>,
     hover: StateCell<bool>,
+    table_flow: Option<Flow>,
+    cell_flow: Option<LayoutDirectionReading>,
     scroll: Option<super::scroll::Scroll>,
     borders: Option<borders::Layer>,
     marker: PhantomData<R>,
@@ -107,6 +114,16 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
     } else {
         None
     };
+    let table_flow = if R::KIND == Kind::Table {
+        Some(Flow::install(ctx, inner.as_mut())?)
+    } else {
+        None
+    };
+    let cell_flow = if R::KIND.cell() {
+        Some(use_layout_direction(ctx, inner.as_ref())?)
+    } else {
+        None
+    };
     let borders = inner.rules_mut().map(borders::Layer::install);
     Ok(Box::new(TablePart {
         inner,
@@ -114,6 +131,8 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         selectors,
         scope: StateCell::new(Scope::default()),
         hover,
+        table_flow,
+        cell_flow,
         scroll,
         borders,
         marker: PhantomData,
@@ -124,6 +143,12 @@ fn before<R: Recipe>(
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
+    if let Some(flow) = &v.table_flow {
+        flow.prepare(ctx)?;
+    }
+    if let Some(flow) = &v.cell_flow {
+        flow.prepare(ctx)?;
+    }
     v.part.prepare(ctx)?;
     if let Some(selectors) = &v.selectors {
         selectors.prepare(ctx)?;
@@ -134,6 +159,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
     let mut scope = v.scope.get_val();
     if R::KIND == Kind::Table {
         scope.width = ctx.tree.layout(v.id())?.size.width;
+        scope.direction = ctx.tree.node(v.inner.content().id())?.style().direction;
     }
     if R::KIND.cell() {
         let natural = ctx.tree.layout(v.inner.content().id())?;
@@ -149,6 +175,7 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         scroll.metrics(
             scope.width,
             ctx.tree.layout(v.inner.content().id())?.size.width,
+            ctx.tree.node(v.id())?.style().direction,
         );
     }
     if let Some(layer) = &mut v.borders {
@@ -197,6 +224,7 @@ impl<R: Recipe> TablePart<R> {
                 selected,
                 hover: &self.hover,
                 selectors: self.selectors.as_ref(),
+                direction: self.cell_flow.as_ref(),
             },
         )
     }
@@ -220,6 +248,20 @@ part!(TableHeader, HeaderRecipe, Header);
 part!(TableBody, BodyRecipe, Body);
 part!(TableFooter, FooterRecipe, Footer);
 part!(TableCaption, CaptionRecipe, Caption);
+impl TablePart<RootRecipe> {
+    /// Apply a fixed or live direction to the document table only, as `dir` on the source
+    /// table element. Pass `None` to inherit again. The viewport keeps its own direction.
+    pub fn set_grid_direction(
+        &mut self,
+        ctx: &mut BuildContext,
+        direction: Option<VarCellArg<'_, LayoutDirection>>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.table_flow
+            .as_mut()
+            .unwrap()
+            .declare(ctx, self.inner.content(), direction)
+    }
+}
 part!(TableRow, RowRecipe, Row);
 part!(TableHead, HeadRecipe, Head);
 part!(TableCell, CellRecipe, Cell);

@@ -5,13 +5,14 @@ use gfx_ui_shadcn::{
     checkbox::{Checkbox, CheckboxProps},
     gfx_ui::{
         self,
-        build::Widget,
+        build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Rect, Text},
         layout::StyleExt,
         prelude::*,
         text::{TextWeight, TextWrap},
         var::StateCell,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     style::Style,
     table::*,
     theme::{Mode, Theme},
@@ -22,12 +23,15 @@ pub fn cases() -> Value {
         "table-controls" => include_str!("../../tests/fixtures/table-control-cases.json"),
         "table-sections" => include_str!("../../tests/fixtures/table-section-cases.json"),
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
+        "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_CONTROLS").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_RTL").is_some() {
+        "table-rtl"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_CONTROLS").is_some() {
         "table-controls"
     } else if std::env::var_os("SHADCN_TEST_TABLE_SECTIONS").is_some() {
         "table-sections"
@@ -144,7 +148,10 @@ fn cells(
             align: match value["align"].as_str() {
                 Some("right") => CellAlign::Right,
                 Some("center") => CellAlign::Center,
-                _ => CellAlign::Left,
+                Some("left") => CellAlign::Left,
+                Some("end") => CellAlign::End,
+                Some("start") => CellAlign::Start,
+                _ => CellAlign::Default,
             },
         };
         if head {
@@ -266,11 +273,15 @@ fn table(
     theme: &Theme,
     prefix: &str,
 ) -> gfx_ui::errors::Result<()> {
+    let viewport = direction(&node["direction"]);
     let node = node.clone();
     let theme = theme.clone();
     let prefix = prefix.to_owned();
-    host.push_with::<Table, _>(move |table, ctx| {
+    let setup = move |table: &mut Table, ctx: &mut BuildContext| -> gfx_ui::errors::Result<()> {
         table.configure(ctx, &theme)?;
+        if let Some(direction) = direction(&node["gridDirection"]) {
+            table.set_grid_direction(ctx, Some(direction.into()))?;
+        }
         table.automation_id(format!("{prefix}-viewport"));
         table.inner.content.automation_id(format!("{prefix}-table"));
         let host = table.handle();
@@ -356,9 +367,26 @@ fn table(
             .map_err(anyhow::Error::from)?;
         }
         Ok(())
-    })
-    .map_err(anyhow::Error::from)?;
+    };
+    if let Some(viewport) = viewport {
+        host.push_with::<LayoutDirectionProvider<Table>, _>(move |scope, ctx| {
+            scope.configure(ctx, viewport)?;
+            setup(scope.root.as_mut(), ctx)
+        })
+        .map_err(anyhow::Error::from)?;
+    } else {
+        host.push_with::<Table, _>(move |table, ctx| setup(table.as_mut(), ctx))
+            .map_err(anyhow::Error::from)?;
+    }
     Ok(())
+}
+
+fn direction(value: &Value) -> Option<LayoutDirection> {
+    match value.as_str() {
+        Some("rtl") => Some(LayoutDirection::Rtl),
+        Some("ltr") => Some(LayoutDirection::Ltr),
+        _ => None,
+    }
 }
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<()> {
     root.width(px(1040.0))

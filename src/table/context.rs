@@ -1,6 +1,9 @@
 //! Table membership and formatting facts follow committed native ancestry, cached by source changes.
 use super::layout::{CellHeight, CellWidth, columns, rows as row_heights};
-use crate::part_index::{Entries, Family as IndexFamily};
+use crate::{
+    layout_direction::LayoutDirection,
+    part_index::{Entries, Family as IndexFamily},
+};
 use gfx_ui::{Color, build::BuildContext, ids::ElementId};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -31,6 +34,7 @@ pub(super) struct Scope {
     pub span: usize,
     pub row_span: usize,
     pub rule_color: Option<Color>,
+    pub direction: LayoutDirection,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -40,6 +44,7 @@ impl Default for Scope {
             span: 1,
             row_span: 1,
             rule_color: None,
+            direction: LayoutDirection::Ltr,
         }
     }
 }
@@ -57,6 +62,7 @@ pub(super) struct Facts {
     pub footer: bool,
     pub in_table: bool,
     pub order: i32,
+    pub direction: LayoutDirection,
 }
 
 struct Placement {
@@ -248,7 +254,8 @@ impl IndexFamily for Family {
                 }
                 group_start = group_end;
             }
-            let available = table.scope.get().unwrap_or_default().width;
+            let scope = table.scope.get().unwrap_or_default();
+            let available = scope.width;
             let widths = columns(count, &constraints, available);
             let column_edges = edges(&widths);
             let width = column_edges[count].max(available);
@@ -276,8 +283,10 @@ impl IndexFamily for Family {
             let row_edges = heights.as_deref().map(edges);
             for cell in cells {
                 let f = facts.get_mut(&cell.id).unwrap();
-                let left = column_edges[cell.columns.start];
-                f.width = Some(column_edges[cell.columns.end] - left);
+                let start = column_edges[cell.columns.start];
+                let end = column_edges[cell.columns.end];
+                f.width = Some(end - start);
+                f.direction = scope.direction;
                 f.top = borders[cell.rows.start] * 0.5;
                 f.bottom = borders[cell.rows.end] * 0.5;
                 f.footer = cell.footer;
@@ -285,7 +294,11 @@ impl IndexFamily for Family {
                 if managed_rows[cell.rows.start]
                     && let Some(edges) = &row_edges
                 {
-                    f.left = Some(left);
+                    // Span cells are absolute but address the same logical tracks as flow cells.
+                    f.left = Some(match scope.direction {
+                        LayoutDirection::Ltr => start,
+                        LayoutDirection::Rtl => width - end,
+                    });
                     f.height = Some(edges[cell.rows.end] - edges[cell.rows.start]);
                     f.rule = borders[cell.rows.end];
                 }
@@ -293,6 +306,7 @@ impl IndexFamily for Family {
             for (i, &row) in rows.iter().enumerate() {
                 let f = facts.get_mut(&row).unwrap();
                 f.bottom = borders[i + 1];
+                f.direction = scope.direction;
                 if managed_rows[i]
                     && let Some(heights) = &heights
                 {

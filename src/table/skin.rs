@@ -6,6 +6,7 @@ use super::{
     selectors,
 };
 use crate::{
+    layout_direction::{LayoutDirection, LayoutDirectionReading, paragraph_direction},
     motion,
     theme::{Theme, alpha},
 };
@@ -24,6 +25,23 @@ pub(super) struct Presentation<'a> {
     pub selected: Option<&'a StateCell<bool>>,
     pub hover: &'a StateCell<bool>,
     pub selectors: Option<&'a selectors::Part>,
+    pub direction: Option<&'a LayoutDirectionReading>,
+}
+
+fn justify_cell(kind: Kind, align: CellAlign, direction: LayoutDirection) -> taffy::AlignContent {
+    let align = match align {
+        CellAlign::Default if kind == Kind::Head => CellAlign::Left,
+        recipe => recipe,
+    };
+    let rtl = direction == LayoutDirection::Rtl;
+    match align {
+        CellAlign::Default | CellAlign::Start => taffy::AlignContent::START,
+        CellAlign::End => taffy::AlignContent::END,
+        CellAlign::Center => justify_center(),
+        CellAlign::Left if !rtl => taffy::AlignContent::START,
+        CellAlign::Right if rtl => taffy::AlignContent::START,
+        CellAlign::Left | CellAlign::Right => taffy::AlignContent::END,
+    }
 }
 
 pub(super) fn install(
@@ -81,7 +99,10 @@ pub(super) fn install(
         }
         Kind::Row => {
             root.semantic_role(SemanticRole::Row);
-            content.align_items(align_stretch());
+            let grid = f.clone();
+            content
+                .align_items(align_stretch())
+                .layout_direction(&b.cell([grid.dependency()], move || grid.get_val().direction));
             let a = f.clone();
             let height = b.cell([a.dependency()], move || {
                 a.get_val()
@@ -117,6 +138,11 @@ pub(super) fn install(
                 .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
         }
         Kind::Head | Kind::Cell => {
+            let declared = presentation.direction.unwrap().source();
+            let grid = f.clone();
+            let flow = b.cell([declared.dependency(), grid.dependency()], move || {
+                declared.get_val().unwrap_or(grid.get_val().direction)
+            });
             root.semantic_role(if kind == Kind::Head {
                 SemanticRole::ColumnHeader
             } else {
@@ -124,11 +150,10 @@ pub(super) fn install(
             })
             .flex_direction(flex_row())
             .align_items(align_center())
-            .justify_content(match align {
-                CellAlign::Left => taffy::AlignContent::START,
-                CellAlign::Center => justify_center(),
-                CellAlign::Right => taffy::AlignContent::END,
-            });
+            .layout_direction(&flow)
+            .justify_content(&b.cell([flow.dependency()], move || {
+                justify_cell(kind, align, flow.get_val())
+            }));
             let source = presentation.selectors.unwrap().facts();
             root.pad_left(px(8.0))
                 .pad_right(&b.cell([source.dependency()], move || {
@@ -212,9 +237,13 @@ pub(super) fn install(
     }
     let t = theme.tokens.clone();
     let a = f.clone();
+    let direction = presentation.direction.map(LayoutDirectionReading::source);
+    let deps = [t.dependency(), a.dependency()]
+        .into_iter()
+        .chain(direction.as_ref().map(|source| source.dependency()));
     ctx.provide_default_text_style(
         root.id(),
-        b.value([t.dependency(), a.dependency()], move || TextStyle {
+        b.value(deps, move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),
             line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0.into()),
@@ -228,6 +257,13 @@ pub(super) fn install(
                 Kind::Table | Kind::Head => Some(Brush::Solid(t.get_val().foreground)),
                 _ => None,
             },
+            direction: direction
+                .as_ref()
+                .and_then(|source| source.get_val())
+                .or_else(|| {
+                    (a.get_val().direction == LayoutDirection::Rtl).then_some(LayoutDirection::Rtl)
+                })
+                .map(paragraph_direction),
             ..Default::default()
         }),
     )?;

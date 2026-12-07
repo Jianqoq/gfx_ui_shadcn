@@ -4782,6 +4782,12 @@
         "table_head_matches_a_hidden_authored_role_and_respects_outer_role_overrides",
         "authored_expansion_rebinds_without_changing_data_and_honors_an_outer_false",
         "rule_edges_use_the_presented_vertical_pixel_grid",
+        "table_inherits_rtl_for_both_columns_and_the_overflow_viewport",
+        "grid_only_direction_reorders_columns_without_moving_the_ltr_viewport",
+        "table_header_uses_physical_left_by_default_under_rtl",
+        "grid_direction_rebinds_and_mirrors_spans_without_reversing_physical_cell_alignment",
+        "rtl_scroll_keeps_physical_consumption_and_reclamps_on_direction_change",
+        "tests/fixtures/table-rtl-cases.json",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
@@ -4794,7 +4800,15 @@
         "docs/screenshots/native-tables-vega.png",
         "docs/screenshots/native-tables-vega-hover.png",
         "docs/screenshots/browser-tables-vega.png",
-        "docs/screenshots/browser-tables-vega-hover.png"
+        "docs/screenshots/browser-tables-vega-hover.png",
+        "docs/screenshots/native-table-rtl-nova.png",
+        "docs/screenshots/native-table-rtl-nova-scroll.png",
+        "docs/screenshots/browser-table-rtl-nova.png",
+        "docs/screenshots/browser-table-rtl-nova-scroll.png",
+        "docs/screenshots/native-table-rtl-vega.png",
+        "docs/screenshots/native-table-rtl-vega-scroll.png",
+        "docs/screenshots/browser-table-rtl-vega.png",
+        "docs/screenshots/browser-table-rtl-vega-scroll.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

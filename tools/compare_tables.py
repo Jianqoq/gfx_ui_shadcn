@@ -7,8 +7,9 @@ cases=parser.add_mutually_exclusive_group()
 cases.add_argument('--row-spans',action='store_true')
 cases.add_argument('--sections',action='store_true')
 cases.add_argument('--controls',action='store_true')
+cases.add_argument('--rtl',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -25,7 +26,7 @@ for scene in source:
    if delta>0.1:errors.append(f'{style} {ident} {field}: native {actual["box"][field]:.6f}, browser {value:.6f}')
   count+=1
  if not scene['scrolled']:continue
- scrolled={n['id']:n for n in json.loads((folder/f'native-tables-{style}-scroll.json').read_text(encoding='utf-8'))}
+ scrolled={n['id']:n for n in json.loads((folder/f'native-{capture}-{style}-scroll.json').read_text(encoding='utf-8'))}
  for expected in scene['scrolled']:
   actual=scrolled.get(expected['id'])
   if actual is None:errors.append(f'{style} scrolled {expected["id"]}: missing native part');continue
@@ -52,9 +53,53 @@ if args.paint:
   left,right=native(x,y),browser(x,y)
   assert right!=browser(x,y+2),(*case,'reference rule lacks contrast',right)
   assert max(abs(a-b) for a,b in zip(left,right))<=2,(*case,'collapsed rule',left,right)
+ def check_spanning_rule(native,browser,box,edge,visible,case):
+  x=int(box['x']+box['width']-4)
+  window=range(edge-2,edge+2)
+  background=browser(x,edge+3)[0]
+  # Check integrated coverage across the rule even at fractional coordinates.
+  expected=sum(abs(browser(x,y)[0]-background) for y in window)
+  actual=sum(abs(native(x,y)[0]-background) for y in window)
+  assert (expected>2)==visible,(*case,'reference spanning rule',expected)
+  assert abs(actual-expected)<=2,(*case,'spanning rule coverage',actual,expected)
+ def text_left(pixels,box):
+  left=int(box['x'])
+  top=int(box['y'])
+  center=int(box['y']+box['height']/2)
+  background=pixels(left+2,top+3)[1]
+  return next(x for x in range(left+3,int(box['x']+box['width'])-3)
+              if any(abs(pixels(x,y)[1]-background)>=64 for y in range(center-8,center+9)))
  samples=0
+ anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.rtl:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   native_scroll=pixels(folder/f'native-{capture}-{style}-scroll.png')
+   browser_scroll=pixels(folder/f'browser-{capture}-{style}-scroll.png')
+   for mode in ['light','dark']:
+    for name,edge in [('rtl-overflow','row-1'),('rtl-local','row-0')]:
+     table=nodes[f'{mode}-{name}-table']['box']
+     viewport=round(table['x']+table['width'])-220 if name=='rtl-overflow' else round(table['x'])
+     boundary=int(nodes[f'{mode}-{name}-{edge}']['box']['y'])
+     for x,inside in [(viewport-3,False),(viewport+3,True),(viewport+217,True),(viewport+223,False)]:
+      left,right=native_scroll(x,boundary),browser_scroll(x,boundary)
+      assert (right!=browser_scroll(x,boundary-2))==inside,(style,mode,name,x,'reference clip')
+      assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,name,x,left,right)
+      samples+=1
+    row=nodes[f'{mode}-rtl-span-row-0']['box']
+    y=round(row['y']+row['height'])
+    for index,visible in [(0,False),(1,True),(2,False)]:
+     cell=nodes[f'{mode}-rtl-span-cell-0-{index}']['box']
+     check_spanning_rule(native,browser,cell,y,visible,(style,mode,index))
+     samples+=1
+    for label in ['head-0','head-1','head-2','head-3','cell-0-1']:
+     box=nodes[f'{mode}-rtl-span-{label}']['box']
+     actual,expected=text_left(native,box),text_left(browser,box)
+     assert abs(actual-expected)<=2,(style,mode,label,'left text ink',actual,expected)
+     anchors+=1
+   continue
   if args.controls:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')
@@ -105,14 +150,7 @@ if args.paint:
     edge=round(row['y']+row['height'])
     for index,visible in [(0,False),(1,True),(2,False)]:
      cell=nodes[f'{mode}-span-mixed-cell-0-{index}']['box']
-     x=int(cell['x']+cell['width']-4)
-     span=range(edge-2,edge+2)
-     background=browser(x,edge+3)
-     # Check integrated coverage across the one-pixel rule even at fractional coordinates.
-     expected=sum(abs(browser(x,y)[0]-background[0]) for y in span)
-     actual=sum(abs(native(x,y)[0]-background[0]) for y in span)
-     assert (expected>2)==visible,(style,mode,index,expected)
-     assert abs(actual-expected)<=2,(style,mode,index,actual,expected)
+     check_spanning_rule(native,browser,cell,edge,visible,(style,mode,index))
      samples+=1
    continue
   native=pixels(folder/f'native-tables-{style}.png');browser=pixels(folder/f'browser-tables-{style}.png')
@@ -140,3 +178,5 @@ if args.paint:
   assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,'hover',left,right)
   samples+=1
  print(f'Table: {samples} actual paint samples matched (2 levels/channel tolerance)')
+ if args.rtl:
+  print(f'Table: {anchors} text alignment samples matched (2 logical pixels tolerance)')
