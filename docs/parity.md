@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 15 | 8 |
+| table | in_progress | src/table.rs | 16 | 8 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1696,8 +1696,10 @@ exports, the actual App migration and legacy retirement remain the completion ta
 All eight Table exports now have working native parts, shared intrinsic column/colspan formatting,
 source collapsed-border allocation, bottom captions, retained row color input and horizontal
 content scrolling. Source/body column widths and lifetime/edge behavior are tested independently.
-[Table](table.md) records the remaining gates. Status is now 35 in_progress / 29 pending /
-0 verified; the full 64-component registry and actual App migration/legacy retirement remain required.
+The scrollable grid paints the collapsed rules above row fills, using the same scroll transform
+and clip as the table. The native and pinned-browser runs match 860 boxes and 90 paint samples
+across standard tables, controls, section order and spans. [Table](table.md) records the remaining
+gates. Table remains in progress.
 
 
 ## Native Avatar parts

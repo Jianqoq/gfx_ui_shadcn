@@ -2,7 +2,7 @@
 use super::{
     CellAlign,
     context::{Kind, Part},
-    parts::TableSurface,
+    parts::Surface,
     selectors,
 };
 use crate::{
@@ -28,23 +28,23 @@ pub(super) struct Presentation<'a> {
 
 pub(super) fn install(
     ctx: &mut BuildContext,
-    v: &mut TableSurface,
+    surface: &mut impl Surface,
     part: &Part,
     theme: &Theme,
     align: CellAlign,
     presentation: Presentation<'_>,
 ) -> gfx_ui::errors::Result<()> {
+    let (root, content) = surface.parts_mut();
     let kind = part.kind();
     let b = &part.bindings;
     let f = part.facts();
-    v.root
-        .display(Display::Flex)
+    root.display(Display::Flex)
         .flex_direction(flex_column())
         .width(pct(100.0))
         .min_width(px(0.0))
         .flex_shrink(0.0);
-    v.root.surface_mut().color(Color::TRANSPARENT);
-    v.content
+    root.surface_mut().color(Color::TRANSPARENT);
+    content
         .display(Display::Flex)
         .flex_direction(if kind == Kind::Row || kind.cell() {
             flex_row()
@@ -55,57 +55,41 @@ pub(super) fn install(
         .min_width(px(0.0))
         .flex_shrink(0.0)
         .gap(px(0.0));
-    v.rule
-        .position(Position::Absolute)
-        .inset_bottom(px(-0.5))
-        .inset_left(px(0.0))
-        .width(pct(100.0))
-        .height(px(0.0))
-        .exclude_from_semantics();
-    v.rule.interaction_handle().set_enabled(false);
-    let t = theme.tokens.clone();
-    v.rule
-        .color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
-    let a = f.clone();
-    v.rule.height(&b.cell([a.dependency()], move || {
-        taffy::Dimension::length(a.get_val().rule)
-    }));
     match kind {
         Kind::Table => {
-            v.content
+            content
                 .semantic_role(SemanticRole::Table)
                 .display(Display::Grid);
             let a = f.clone();
-            v.content
-                .semantic_item_count(&b.cell([a.dependency()], move || a.get_val().rows));
+            content.semantic_item_count(&b.cell([a.dependency()], move || a.get_val().rows));
             let a = f.clone();
-            v.content.width(&b.cell([a.dependency()], move || {
+            content.width(&b.cell([a.dependency()], move || {
                 taffy::Dimension::length(a.get_val().width.unwrap_or(0.0))
             }));
             let a = f.clone();
-            v.content.pad_top(&b.cell([a.dependency()], move || {
+            content.pad_top(&b.cell([a.dependency()], move || {
                 taffy::LengthPercentage::length(a.get_val().top)
             }));
             let a = f.clone();
-            v.content.pad_bottom(&b.cell([a.dependency()], move || {
+            content.pad_bottom(&b.cell([a.dependency()], move || {
                 let f = a.get_val();
                 taffy::LengthPercentage::length(f.bottom + f.caption_space)
             }));
         }
         Kind::Header | Kind::Body | Kind::Footer => {
-            v.root.semantic_role(SemanticRole::RowGroup);
+            root.semantic_role(SemanticRole::RowGroup);
         }
         Kind::Row => {
-            v.root.semantic_role(SemanticRole::Row);
-            v.content.align_items(align_stretch());
+            root.semantic_role(SemanticRole::Row);
+            content.align_items(align_stretch());
             let a = f.clone();
             let height = b.cell([a.dependency()], move || {
                 a.get_val()
                     .height
                     .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
             });
-            v.root.height(&height);
-            v.content.height(&height);
+            root.height(&height);
+            content.height(&height);
             let selected = presentation.selected.cloned().unwrap_or_default();
             let hovered = presentation.hover.clone();
             let source = presentation.selectors.unwrap().facts();
@@ -128,28 +112,25 @@ pub(super) fn install(
                     }
                 },
             );
-            let color = motion::bind(ctx, v.root.id(), b, target.as_state(), &theme.motion);
-            v.root
-                .surface_mut()
+            let color = motion::bind(ctx, root.id(), b, target.as_state(), &theme.motion);
+            root.surface_mut()
                 .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
         }
         Kind::Head | Kind::Cell => {
-            v.root
-                .semantic_role(if kind == Kind::Head {
-                    SemanticRole::ColumnHeader
-                } else {
-                    SemanticRole::Cell
-                })
-                .flex_direction(flex_row())
-                .align_items(align_center())
-                .justify_content(match align {
-                    CellAlign::Left => taffy::AlignContent::START,
-                    CellAlign::Center => justify_center(),
-                    CellAlign::Right => taffy::AlignContent::END,
-                });
+            root.semantic_role(if kind == Kind::Head {
+                SemanticRole::ColumnHeader
+            } else {
+                SemanticRole::Cell
+            })
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .justify_content(match align {
+                CellAlign::Left => taffy::AlignContent::START,
+                CellAlign::Center => justify_center(),
+                CellAlign::Right => taffy::AlignContent::END,
+            });
             let source = presentation.selectors.unwrap().facts();
-            v.root
-                .pad_left(px(8.0))
+            root.pad_left(px(8.0))
                 .pad_right(&b.cell([source.dependency()], move || {
                     taffy::LengthPercentage::length(if source.get_val().checkbox {
                         0.0
@@ -158,19 +139,19 @@ pub(super) fn install(
                     })
                 }));
             if kind == Kind::Cell {
-                v.root.pad_top(px(8.0)).pad_bottom(px(8.0));
+                root.pad_top(px(8.0)).pad_bottom(px(8.0));
             }
             // Span groups publish their complete grid in one pass. Out-of-flow cells
             // keep their logical row but cannot inflate it by their spanning height.
             let a = f.clone();
-            v.root.height(&b.cell([a.dependency()], move || {
+            root.height(&b.cell([a.dependency()], move || {
                 a.get_val()
                     .height
                     .or((kind == Kind::Head).then_some(40.0))
                     .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
             }));
             let a = f.clone();
-            v.root.position(&b.cell([a.dependency()], move || {
+            root.position(&b.cell([a.dependency()], move || {
                 if a.get_val().left.is_some() {
                     Position::Absolute
                 } else {
@@ -178,34 +159,33 @@ pub(super) fn install(
                 }
             }));
             let a = f.clone();
-            v.root
-                .inset_top(px(0.0))
+            root.inset_top(px(0.0))
                 .inset_left(&b.cell([a.dependency()], move || {
                     a.get_val().left.map_or(
                         taffy::LengthPercentageAuto::auto(),
                         taffy::LengthPercentageAuto::length,
                     )
                 }));
-            v.content.width(taffy::Dimension::max_content());
+            content.width(taffy::Dimension::max_content());
             let a = f.clone();
-            v.root.width(&b.cell([a.dependency()], move || {
+            root.width(&b.cell([a.dependency()], move || {
                 a.get_val()
                     .width
                     .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
             }));
             let a = f.clone();
-            v.root.border_top(&b.cell([a.dependency()], move || {
+            root.border_top(&b.cell([a.dependency()], move || {
                 taffy::LengthPercentage::length(a.get_val().top)
             }));
             let a = f.clone();
-            v.root.border_bottom(&b.cell([a.dependency()], move || {
+            root.border_bottom(&b.cell([a.dependency()], move || {
                 taffy::LengthPercentage::length(a.get_val().bottom)
             }));
         }
         Kind::Caption => {
-            v.root.semantic_role(SemanticRole::Caption);
+            root.semantic_role(SemanticRole::Caption);
             let a = f.clone();
-            v.root.position(&b.cell([a.dependency()], move || {
+            root.position(&b.cell([a.dependency()], move || {
                 if a.get_val().in_table {
                     Position::Absolute
                 } else {
@@ -213,31 +193,27 @@ pub(super) fn install(
                 }
             }));
             let a = f.clone();
-            v.root.inset_bottom(&b.cell([a.dependency()], move || {
+            root.inset_bottom(&b.cell([a.dependency()], move || {
                 taffy::LengthPercentageAuto::length(a.get_val().caption_bottom)
             }));
-            v.root.align_items(align_center());
-            v.content.align_items(align_center());
+            root.align_items(align_center());
+            content.align_items(align_center());
         }
     }
     if matches!(kind, Kind::Header | Kind::Footer) {
         let a = f.clone();
-        v.root
-            .layout_order(&b.cell([a.dependency()], move || a.get_val().order));
+        root.layout_order(&b.cell([a.dependency()], move || a.get_val().order));
     }
     if kind == Kind::Footer {
-        v.rule.inset_top(px(-0.5));
         let t = theme.tokens.clone();
-        v.root
-            .surface_mut()
-            .color(b.value([t.dependency()], move || {
-                Brush::Solid(alpha(t.get_val().muted, 0.5))
-            }));
+        root.surface_mut().color(b.value([t.dependency()], move || {
+            Brush::Solid(alpha(t.get_val().muted, 0.5))
+        }));
     }
     let t = theme.tokens.clone();
     let a = f.clone();
     ctx.provide_default_text_style(
-        v.root.id(),
+        root.id(),
         b.value([t.dependency(), a.dependency()], move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),

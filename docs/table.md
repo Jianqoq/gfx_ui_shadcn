@@ -26,7 +26,15 @@ The source uses 14px/20px table and caption text, 40px header cells, 8px horizon
 as with the HTML colspan property. CellAlign models the caller's left/center/right declaration.
 Formatting includes each adjacent collapsed border half in cell height and the outer half in
 table height. Header minimum height includes those halves; adding a full border after a 40px cell
-would incorrectly produce a 41px header. Native row rules paint separately from allocation.
+would incorrectly produce a 41px header.
+
+The scrolling grid owns the collapsed horizontal rules and paints them after the row and footer
+surfaces. Previously the preceding row painted the shared rule inside its own subtree, where the
+following selected or tinted row could cover it. A single foreground canvas reads the resolved
+row and span boundaries, keeps each rule's theme color, and inherits the grid's scroll transform
+and viewport clip. The rule's vertical edges fit the presented device-pixel grid for uniform
+axis-aligned transforms. This keeps one-pixel rules on their intended boundary without changing
+layout, input, or semantic ownership.
 
 Set `cell.set_row_span(2)` on a TableCell or TableHead to cover two rows. Zero extends through
 the last row of the current group. Positive spans cap at 65,534 and stop at the group boundary.
@@ -127,7 +135,16 @@ Set `SHADCN_TEST_TABLE_CONTROLS=1` for both captures and run
 table parts, and real button activation on ordinary and selected rows. The fixture checks
 retained row bounds and paint before expansion, while expanded, and after closing.
 Across both styles and palettes, all 76 measured boxes matched within 0.036026 logical
-pixels and all 24 row background samples matched within two levels per RGB channel.
+pixels and all 36 row background and shared rule samples matched within two levels per RGB channel.
+
+The standard-layout real-window run matched 316 independent native/browser boxes across both styles
+and palettes, including actual 80px horizontal pointer-wheel movement. Maximum raw coordinate or
+size delta was 0.061890 logical pixels. All 22 samples matched within two levels per RGB channel,
+including the shared rule above the selected row and pixels just inside and outside the narrow
+viewport after scrolling. Native windows also verify table row counts, passive part capabilities,
+and retained identities and bounds after hover and scroll. The standard captures and measurements
+are under docs/screenshots. The test for the rule raster grid separately covers fractional vertical
+phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
@@ -138,21 +155,6 @@ table header/cell accessibility relationships, alternate directions,
 DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
 prove the tested paths; they do not prove every Table contract or complete the 64-component port.
 
-The control fixture exposes one remaining raster gap. A selected following row can paint over
-the shared horizontal rule, because the current rule paints inside the preceding row's subtree.
-For example at Nova light x=450, y=145 the expanded fixture has native RGB 245/245/245 and
-browser RGB 229/229/229. The row background samples measure away from this boundary.
-The prior standard fixture captures under `docs/screenshots` show the same mismatch at
-x=454, y=133 when the selected second row follows an ordinary first row.
-
-The standard-layout real-window run matched 316 independent native/browser boxes across both styles and
-palettes, including actual 80px horizontal pointer-wheel movement. Maximum raw coordinate/size
-delta was 0.061890 logical pixels. Fourteen actual background/selected/footer/hover samples matched
-within 2 levels per RGB channel. Both native windows verified real table row counts, noninteractive
-part capabilities, and retained identities/bounds after hover and scroll. Capture files and initial/
-scrolled native measurements are preserved under docs/screenshots. Multiple-caption order also
-matches the independently running installed official implementation.
-
-The full private Release run passed 403 checks across 42 suites; fmt --check and strict all-target
-Clippy passed. Core static table roles passed their full 1,318-check Release run plus strict
-Clippy. The pure-font/native geometry matrices from prior components remain separate evidence.
+The original Table release passed 403 checks across 42 suites, formatting, and strict all-target
+Clippy. Core static table roles passed their 1,318-check Release run and strict Clippy. The
+pure-font/native geometry matrices from prior components remain separate evidence.

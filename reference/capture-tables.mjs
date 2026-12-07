@@ -81,6 +81,8 @@ try {
   const hover=await page.locator('[data-testid="light-default-row-0"]').evaluate(n=>getComputedStyle(n).backgroundColor);
   await page.screenshot({path:path.join(artifacts,`browser-tables-${style}-hover.png`)});
   await page.locator('[data-testid="light-narrow-table"]').evaluate(n=>n.parentElement.scrollLeft=80);
+  await page.mouse.move(1000,1050);
+  await page.screenshot({path:path.join(artifacts,`browser-tables-${style}-scroll.png`),animations:"disabled"});
   const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid^="light-narrow-"]')].map(n=>{const b=n.getBoundingClientRect();return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height}}}));
   all.push({style,rows,hover,scrolled});
  }

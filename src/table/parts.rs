@@ -1,45 +1,84 @@
 use super::{
-    CellAlign, TableCellProps, TableRowState,
+    CellAlign, TableCellProps, TableRowState, borders,
     context::{Kind, Part, Scope},
     selectors, skin,
 };
 use crate::{native_alias::native_alias, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynChildren, DynChildrenHandle, Rect},
+    elements::{CanvasView, DynChildren, DynChildrenHandle},
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
     var::StateCell,
 };
 use std::marker::PhantomData;
 #[doc(hidden)]
-#[component(hierarchy:root {content rule})]
+#[component(hierarchy:root {content})]
 pub struct TableSurface {
     #[child]
     pub root: DynChildren,
     #[child]
     #[view_transform]
     pub content: DynChildren,
+}
+#[doc(hidden)]
+#[component(hierarchy:root {content {rules}})]
+pub struct TableGridSurface {
     #[child]
-    pub rule: Rect,
+    pub root: DynChildren,
+    #[child]
+    #[view_transform]
+    pub content: DynChildren,
+    #[child]
+    #[overlay]
+    rules: CanvasView,
+}
+#[doc(hidden)]
+pub trait Surface: Widget + gfx_ui::layout::StyleExt {
+    fn content(&self) -> &DynChildren;
+    fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren);
+    fn rules_mut(&mut self) -> Option<&mut CanvasView> {
+        None
+    }
+}
+impl Surface for TableSurface {
+    fn content(&self) -> &DynChildren {
+        &self.content
+    }
+    fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren) {
+        (&mut self.root, &mut self.content)
+    }
+}
+impl Surface for TableGridSurface {
+    fn content(&self) -> &DynChildren {
+        &self.content
+    }
+    fn parts_mut(&mut self) -> (&mut DynChildren, &mut DynChildren) {
+        (&mut self.root, &mut self.content)
+    }
+    fn rules_mut(&mut self) -> Option<&mut CanvasView> {
+        Some(&mut self.rules)
+    }
 }
 #[doc(hidden)]
 pub trait Recipe: 'static {
     const KIND: Kind;
+    type Surface: Surface;
 }
 #[derive(WidgetTrace)]
 pub struct TablePart<R: Recipe> {
     #[widget_trace]
-    pub inner: Box<TableSurface>,
+    pub inner: Box<R::Surface>,
     part: Part,
     selectors: Option<selectors::Part>,
     scope: StateCell<Scope>,
     hover: StateCell<bool>,
     scroll: Option<super::scroll::Scroll>,
+    borders: Option<borders::Layer>,
     marker: PhantomData<R>,
 }
 fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TablePart<R>>> {
-    let mut inner = TableSurface::build(ctx)?;
+    let mut inner = R::Surface::build(ctx)?;
     let part = Part::new(ctx, inner.as_ref(), R::KIND)?;
     let selectors = if R::KIND.cell() || R::KIND == Kind::Row {
         let mut selectors = selectors::Part::new(ctx, inner.as_ref(), R::KIND)?;
@@ -53,21 +92,22 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
     let hover = StateCell::new(false);
     if R::KIND == Kind::Row {
         let state = hover.clone();
-        inner.root.on_hovered(ctx, move |_| {
+        inner.parts_mut().0.on_hovered(ctx, move |_| {
             state.set_if_changed(true);
             Ok(())
         });
         let state = hover.clone();
-        inner.root.on_hovered_out(ctx, move |_| {
+        inner.parts_mut().0.on_hovered_out(ctx, move |_| {
             state.set_if_changed(false);
             Ok(())
         });
     }
     let scroll = if R::KIND == Kind::Table {
-        Some(super::scroll::Scroll::install(ctx, &mut inner)?)
+        Some(super::scroll::Scroll::install(ctx, inner.as_mut())?)
     } else {
         None
     };
+    let borders = inner.rules_mut().map(borders::Layer::install);
     Ok(Box::new(TablePart {
         inner,
         part,
@@ -75,6 +115,7 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         scope: StateCell::new(Scope::default()),
         hover,
         scroll,
+        borders,
         marker: PhantomData,
     }))
 }
@@ -95,20 +136,23 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         scope.width = ctx.tree.layout(v.id())?.size.width;
     }
     if R::KIND.cell() {
-        let natural = ctx.tree.layout(v.inner.content.id())?;
+        let natural = ctx.tree.layout(v.inner.content().id())?;
         let cell = ctx.tree.layout(v.id())?;
         scope.width = natural.size.width + cell.padding.left + cell.padding.right;
         scope.height = natural.size.height + cell.padding.top + cell.padding.bottom;
     }
     if R::KIND == Kind::Caption {
-        scope.height = ctx.tree.layout(v.inner.content.id())?.size.height;
+        scope.height = ctx.tree.layout(v.inner.content().id())?.size.height;
     }
     v.scope.set_if_changed(scope);
     if let Some(scroll) = &v.scroll {
         scroll.metrics(
             scope.width,
-            ctx.tree.layout(v.inner.content.id())?.size.width,
+            ctx.tree.layout(v.inner.content().id())?.size.width,
         );
+    }
+    if let Some(layer) = &mut v.borders {
+        layer.update(ctx, v.inner.content(), &v.part)?;
     }
     Ok(false)
 }
@@ -120,10 +164,10 @@ fn hit<R: Recipe>(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(out, p, clip)
 }
-native_alias!([<R:Recipe>] TablePart<R> => TableSurface,build:build,before:before,hit:hit,after:after);
+native_alias!([<R:Recipe>] TablePart<R> => R::Surface,build:build,before:before,hit:hit,after:after);
 impl<R: Recipe> TablePart<R> {
     pub fn handle(&self) -> DynChildrenHandle {
-        self.inner.content.handle()
+        self.inner.content().handle()
     }
     fn install(
         &mut self,
@@ -135,9 +179,17 @@ impl<R: Recipe> TablePart<R> {
         self.part.validate(ctx)?;
         self.part.bindings.clear();
         self.part.bind_scope_source(&self.scope);
+        if R::KIND.cell() || matches!(R::KIND, Kind::Row | Kind::Footer) {
+            let scope = self.scope.clone();
+            self.part.bindings.watch(&theme.tokens, move |tokens| {
+                let mut current = scope.get_val();
+                current.rule_color = Some(tokens.border);
+                scope.set_if_changed(current);
+            });
+        }
         skin::install(
             ctx,
-            &mut self.inner,
+            self.inner.as_mut(),
             &self.part,
             theme,
             align,
@@ -150,16 +202,20 @@ impl<R: Recipe> TablePart<R> {
     }
 }
 macro_rules! part {
-    ($name:ident,$recipe:ident,$kind:ident) => {
+    ($name:ident,$recipe:ident,$kind:ident,$surface:ty) => {
         #[doc(hidden)]
         pub struct $recipe;
         impl Recipe for $recipe {
             const KIND: Kind = Kind::$kind;
+            type Surface = $surface;
         }
         pub type $name = TablePart<$recipe>;
     };
+    ($name:ident,$recipe:ident,$kind:ident) => {
+        part!($name, $recipe, $kind, TableSurface);
+    };
 }
-part!(Table, RootRecipe, Table);
+part!(Table, RootRecipe, Table, TableGridSurface);
 part!(TableHeader, HeaderRecipe, Header);
 part!(TableBody, BodyRecipe, Body);
 part!(TableFooter, FooterRecipe, Footer);

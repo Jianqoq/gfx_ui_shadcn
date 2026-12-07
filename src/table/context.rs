@@ -1,7 +1,7 @@
 //! Table membership and formatting facts follow committed native ancestry, cached by source changes.
 use super::layout::{CellHeight, CellWidth, columns, rows as row_heights};
 use crate::part_index::{Entries, Family as IndexFamily};
-use gfx_ui::{build::BuildContext, ids::ElementId};
+use gfx_ui::{Color, build::BuildContext, ids::ElementId};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
 #[doc(hidden)]
@@ -30,6 +30,7 @@ pub(super) struct Scope {
     pub height: f32,
     pub span: usize,
     pub row_span: usize,
+    pub rule_color: Option<Color>,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -38,6 +39,7 @@ impl Default for Scope {
             height: 0.0,
             span: 1,
             row_span: 1,
+            rule_color: None,
         }
     }
 }

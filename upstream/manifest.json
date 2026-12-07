@@ -4781,6 +4781,7 @@
         "a_nested_checkbox_changes_only_the_right_padding_and_releases_it_on_removal",
         "table_head_matches_a_hidden_authored_role_and_respects_outer_role_overrides",
         "authored_expansion_rebinds_without_changing_data_and_honors_an_outer_false",
+        "rule_edges_use_the_presented_vertical_pixel_grid",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"

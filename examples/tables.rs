@@ -175,6 +175,9 @@ fn main() -> anyhow::Result<()> {
                 assert_eq!(old.id, new.id);
                 assert!((new.bounds.x - old.bounds.x + 80.0).abs() < 0.001);
                 assert_eq!(old.bounds.width, new.bounds.width);
+                ui.screenshot_full()
+                    .await?
+                    .save(format!("artifacts/native-tables-{style}-scroll.png"))?;
                 std::fs::write(
                     format!("artifacts/native-tables-{style}-scroll.json"),
                     serde_json::to_string_pretty(&capture::metrics(&scrolled))?,

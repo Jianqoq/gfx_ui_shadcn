@@ -1,5 +1,5 @@
 //! Horizontal table overflow consumes only its actual movement and keeps vertical continuation.
-use super::parts::TableSurface;
+use super::parts::Surface;
 use gfx_ui::{
     build::{BuildContext, Widget},
     lib::peniko::kurbo::Affine,
@@ -14,25 +14,26 @@ pub(super) struct Scroll {
 impl Scroll {
     pub fn install(
         ctx: &mut BuildContext,
-        surface: &mut TableSurface,
+        surface: &mut impl Surface,
     ) -> gfx_ui::errors::Result<Self> {
         let scroll = Self::default();
+        let (root, content) = surface.parts_mut();
         let state = scroll.clone();
-        surface.root.on_scroll_by(ctx, move |e| {
+        root.on_scroll_by(ctx, move |e| {
             let delta = e.remaining_delta().0;
             let moved = state.move_by(-delta)?;
             e.consume_delta(-moved, 0.0);
             Ok(())
         });
         let state = scroll.clone();
-        surface.root.on_wheel(ctx, move |e| {
+        root.on_wheel(ctx, move |e| {
             let delta = e.remaining_delta().0;
             let moved = state.move_by(-delta * 40.0)?;
             e.consume_delta(-moved / 40.0, 0.0);
             Ok(())
         });
-        surface.root.clip_children(true);
-        surface.content.surface_mut().translate(&scroll.translation);
+        root.clip_children(true);
+        content.surface_mut().translate(&scroll.translation);
         Ok(scroll)
     }
     pub fn metrics(&self, viewport: f32, content: f32) {

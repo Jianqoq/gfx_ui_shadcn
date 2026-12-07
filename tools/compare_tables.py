@@ -46,6 +46,12 @@ if args.paint:
   except ImportError:
    from png_pixels import read_png
    return read_png(path)[1]
+ def check_rule(native,browser,box,case):
+  x=int(box['x']+box['width']-6)
+  y=int(box['y']+box['height'])
+  left,right=native(x,y),browser(x,y)
+  assert right!=browser(x,y+2),(*case,'reference rule lacks contrast',right)
+  assert max(abs(a-b) for a,b in zip(left,right))<=2,(*case,'collapsed rule',left,right)
  samples=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
@@ -67,6 +73,10 @@ if args.paint:
      for left,right in [(native(x,y),before),(native_open(x,y),after),(native_closed(x,y),closed)]:
       assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,row,left,right)
       samples+=1
+    edge=nodes[f'{mode}-control-states-row-0']['box']
+    for state,actual,reference in [('initial',native,browser),('expanded',native_open,browser_open),('closed',native_closed,browser_closed)]:
+     check_rule(actual,reference,edge,(style,mode,state))
+     samples+=1
    continue
   if args.sections:
    native=pixels(folder/f'native-{capture}-{style}.png')
@@ -107,11 +117,23 @@ if args.paint:
    continue
   native=pixels(folder/f'native-tables-{style}.png');browser=pixels(folder/f'browser-tables-{style}.png')
   for mode in ['light','dark']:
+   check_rule(native,browser,nodes[f'{mode}-default-row-0']['box'],(style,mode,'selected next row'))
+   samples+=1
    for name in ['row-0','row-1','footer-row']:
     b=nodes[f'{mode}-default-{name}']['box'];x=int(b['x']+b['width']-4);y=int(b['y']+b['height']/2)
     left,right=native(x,y),browser(x,y)
     assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,mode,name,left,right)
     samples+=1
+  view=nodes['light-narrow-table']['box']
+  inside=round(view['x'])+218
+  edge=int(nodes['light-narrow-row-0']['box']['y'])
+  native_scroll=pixels(folder/f'native-tables-{style}-scroll.png')
+  browser_scroll=pixels(folder/f'browser-tables-{style}-scroll.png')
+  for x,visible in [(inside,True),(inside+4,False)]:
+   left,right=native_scroll(x,edge),browser_scroll(x,edge)
+   assert (right!=browser_scroll(x,edge-2))==visible,(style,'reference scroll clipping',x,right)
+   assert max(abs(a-b) for a,b in zip(left,right))<=2,(style,'scroll clipping',x,left,right)
+   samples+=1
   native=pixels(folder/f'native-tables-{style}-hover.png');browser=pixels(folder/f'browser-tables-{style}-hover.png')
   b=nodes['light-default-row-0']['box'];x=int(b['x']+b['width']-4);y=int(b['y']+b['height']/2)
   left,right=native(x,y),browser(x,y)

@@ -33,7 +33,7 @@ pub(crate) struct Entry<F: Family> {
     facts: StateCell<F::Facts>,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
-struct PreparedRevision {
+pub(crate) struct PreparedRevision {
     topology: u64,
     parts: u64,
     presence: u64,
@@ -285,7 +285,26 @@ pub(crate) struct Reading<F: Family> {
     owner: Weak<Entry<F>>,
     window: LayoutTreeScope,
 }
+pub(crate) struct PreparedPart<F: Family> {
+    pub kind: F::Kind,
+    pub facts: F::Facts,
+    pub scope: Option<F::Scope>,
+}
 impl<F: Family> Reading<F> {
+    pub(crate) fn prepared_revision(&self) -> Option<PreparedRevision> {
+        self.index.upgrade()?.prepared.get()
+    }
+
+    pub(crate) fn prepared_part(&self, id: ElementId) -> Option<PreparedPart<F>> {
+        let index = self.index.upgrade()?;
+        let entry = index.entries.borrow().get(&id)?.upgrade()?;
+        entry.alive.get().then(|| PreparedPart {
+            kind: entry.kind,
+            facts: entry.facts.get_val(),
+            scope: entry.scope.get(),
+        })
+    }
+
     pub fn first_descendant(
         &self,
         ctx: &BuildContext,
