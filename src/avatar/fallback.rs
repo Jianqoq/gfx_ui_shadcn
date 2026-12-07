@@ -1,7 +1,8 @@
 //! Conditional source fallback content has a fresh native lifetime after every hidden interval.
 use super::{
-    AvatarContext, AvatarFallbackProps, ImageLoadingStatus,
+    AvatarContainer, AvatarContext, AvatarFallbackProps, ImageLoadingStatus,
     media::Delay,
+    parts::validate_container,
     skin,
     structure::{Kind, Part},
 };
@@ -13,17 +14,20 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynChildren, DynSlot},
+    elements::{DynChildren, DynMutationOutcome, DynMutationTicket, DynSlot},
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
     var::{State, StateCell},
 };
 use std::{cell::RefCell, rc::Rc};
-type Content =
-    Rc<dyn for<'a> Fn(&mut DynChildren, &mut BuildContext<'a>) -> gfx_ui::errors::Result<()>>;
+type Content<W> = Rc<dyn for<'a> Fn(&mut W, &mut BuildContext<'a>) -> gfx_ui::errors::Result<()>>;
+
+pub type AvatarFallback = AvatarFallbackRender<DynChildren>;
+
+/// Mounts the authored root when the fallback becomes visible.
 #[derive(WidgetTrace)]
-pub struct AvatarFallback {
+pub struct AvatarFallbackRender<W: AvatarContainer> {
     #[widget_trace]
     pub inner: Box<DynSlot>,
     owner: Owner,
@@ -32,18 +36,20 @@ pub struct AvatarFallback {
     delay_source: Option<gfx_ui::var::StateCell<Option<std::time::Duration>>>,
     context: Option<AvatarContext>,
     tokens: StateCell<Tokens>,
-    content: Rc<RefCell<Option<Content>>>,
+    content: Rc<RefCell<Option<Content<W>>>>,
     automation_id: State<Option<String>>,
-    shown: bool,
+    pending: Option<(bool, DynMutationTicket)>,
 }
-fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AvatarFallback>> {
+fn build<W: AvatarContainer>(
+    ctx: &mut BuildContext,
+) -> gfx_ui::errors::Result<Box<AvatarFallbackRender<W>>> {
     let mut inner = DynSlot::build(ctx)?;
     inner.width(pct(100.0)).height(pct(100.0));
     let owner = Owner::new(ctx, inner.as_ref(), "AvatarFallback")?;
     let delay = Rc::new(Delay::new(ctx, inner.as_ref())?);
     let bindings = Bindings::default();
     bindings.attach(ctx, inner.id())?;
-    Ok(Box::new(AvatarFallback {
+    Ok(Box::new(AvatarFallbackRender {
         inner,
         owner,
         bindings,
@@ -53,11 +59,11 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AvatarFallback>> 
         tokens: StateCell::new(Tokens::neutral(Mode::Light)),
         content: Rc::new(RefCell::new(None)),
         automation_id: State::new(None),
-        shown: false,
+        pending: None,
     }))
 }
-fn before(
-    v: &mut AvatarFallback,
+fn before<W: AvatarContainer>(
+    v: &mut AvatarFallbackRender<W>,
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
@@ -70,44 +76,60 @@ fn before(
             .is_ok_and(|s| s != ImageLoadingStatus::Loaded)
     }) && v.delay.ready()
         && v.content.borrow().is_some();
-    if v.shown != show {
-        v.shown = show;
-        if show {
-            let content = v.content.borrow().as_ref().unwrap().clone();
+    // The window commits mutations outside this preparation call. A rejected
+    // factory leaves the committed slot untouched, so only a live ticket can
+    // stand in for its current contents.
+    let target = match &v.pending {
+        Some((target, ticket)) if matches!(ticket.outcome(), DynMutationOutcome::Pending) => {
+            *target
+        }
+        _ => {
+            v.pending = None;
+            !v.inner.is_empty()
+        }
+    };
+    if target != show {
+        let ticket = if show {
+            let content = v.content.clone();
             let tokens = v.tokens.clone();
             let automation_id = v.automation_id.clone();
-            v.inner
+            let (_, ticket) = v
+                .inner
                 .handle()
-                .set_with::<FallbackSurface, _>(move |surface, ctx| {
+                .set_with::<FallbackSurface<W>, _>(move |surface, ctx| {
+                    let factory = content.borrow().clone().ok_or_else(|| {
+                        anyhow::anyhow!("Avatar fallback factory retired before mount")
+                    })?;
                     surface.configure(ctx, &tokens, automation_id)?;
-                    content(&mut surface.root, ctx)
+                    factory(&mut surface.root, ctx)
                 })
                 .map_err(anyhow::Error::from)?;
+            ticket
         } else {
-            v.inner.handle().clear().map_err(anyhow::Error::from)?;
-        }
+            v.inner.handle().clear().map_err(anyhow::Error::from)?
+        };
+        v.pending = Some((show, ticket));
     }
     v.inner.visible(show);
     v.inner.before_compute_layout(ctx, visible)
 }
-fn hit(
-    v: &AvatarFallback,
+fn hit<W: AvatarContainer>(
+    v: &AvatarFallbackRender<W>,
     r: &mut gfx_ui::hit_test::result::BoxHitTestResult,
     p: (f32, f32),
     c: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(r, p, c)
 }
-native_alias!([] AvatarFallback=>DynSlot,build:build,before:before,hit:hit);
-impl AvatarFallback {
+native_alias!([<W: AvatarContainer>] AvatarFallbackRender<W> => DynSlot, build:build, before:before, hit:hit);
+impl<W: AvatarContainer> AvatarFallbackRender<W> {
     pub fn configure(
         &mut self,
         ctx: &BuildContext,
         context: &AvatarContext,
         theme: &Theme,
         props: AvatarFallbackProps<'_>,
-        content: impl for<'a> Fn(&mut DynChildren, &mut BuildContext<'a>) -> gfx_ui::errors::Result<()>
-        + 'static,
+        content: impl for<'a> Fn(&mut W, &mut BuildContext<'a>) -> gfx_ui::errors::Result<()> + 'static,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
         context.validate(ctx)?;
@@ -149,9 +171,9 @@ impl AvatarFallback {
     }
 }
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
-struct FallbackSurface {
+struct FallbackSurface<W: AvatarContainer> {
     #[child]
-    root: DynChildren,
+    root: W,
     #[default(None)]
     part: Option<Part>,
     #[default(State::new(None))]
@@ -159,8 +181,9 @@ struct FallbackSurface {
     #[default(None)]
     applied_automation_revision: Option<u64>,
 }
-impl FallbackSurface {
+impl<W: AvatarContainer> FallbackSurface<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        validate_container(ctx, self.root.as_mut())?;
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Fallback)?);
         self.root
             .semantics_handle()
@@ -188,6 +211,6 @@ impl FallbackSurface {
     ) -> gfx_ui::errors::Result<()> {
         self.automation_id = automation_id;
         let part = self.part.as_ref().unwrap();
-        skin::install(ctx, &mut self.root, part, tokens)
+        skin::install(ctx, self.root.avatar_children_mut(), part, tokens)
     }
 }

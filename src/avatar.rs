@@ -9,13 +9,15 @@ mod parts;
 mod skin;
 mod structure;
 pub use children::AvatarChildrenHandle;
-pub use fallback::AvatarFallback;
+pub use fallback::{AvatarFallback, AvatarFallbackRender};
 use gfx_ui::{
     utils::brush::ImageBrush,
     var::{State, StateCell},
 };
-pub use image::AvatarImage;
-pub use parts::{Avatar, AvatarBadge, AvatarGroup, AvatarGroupCount, AvatarIcon};
+pub use image::{AvatarImage, AvatarImageRender, AvatarImageSurface};
+pub use parts::{
+    Avatar, AvatarBadge, AvatarContainer, AvatarGroup, AvatarGroupCount, AvatarIcon, AvatarRender,
+};
 use std::{rc::Rc, time::Duration};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AvatarSize {

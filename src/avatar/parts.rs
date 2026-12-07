@@ -8,15 +8,50 @@ use super::{
 };
 use crate::theme::{Mode, Theme, Tokens};
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Svg},
     macros::component,
 };
 use std::rc::Rc;
+
+/// A widget with a DynChildren host on its own native element.
+pub trait AvatarContainer: Widget + gfx_ui::layout::StyleExt + WidgetTraceNode + 'static {
+    fn avatar_children(&self) -> &DynChildren;
+    fn avatar_children_mut(&mut self) -> &mut DynChildren;
+}
+
+impl AvatarContainer for DynChildren {
+    fn avatar_children(&self) -> &DynChildren {
+        self
+    }
+
+    fn avatar_children_mut(&mut self) -> &mut DynChildren {
+        self
+    }
+}
+
+pub(super) fn validate_container(
+    ctx: &BuildContext<'_>,
+    root: &mut impl AvatarContainer,
+) -> gfx_ui::errors::Result<()> {
+    let owner = root.id();
+    let read_id = root.avatar_children().id();
+    ctx.validate_widget_owner(root.avatar_children())?;
+    let host = root.avatar_children_mut();
+    ctx.validate_widget_owner(host)?;
+    if read_id != owner || host.id() != owner {
+        return Err(anyhow::anyhow!("Avatar requires its child host on the authored root").into());
+    }
+    Ok(())
+}
+
+pub type Avatar = AvatarRender<DynChildren>;
+
+/// Applies the Avatar recipe and media context to the caller's native root.
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
-pub struct Avatar {
+pub struct AvatarRender<W: AvatarContainer> {
     #[child]
-    pub root: DynChildren,
+    pub root: W,
     #[default(None)]
     part: Option<Part>,
     #[default(None)]
@@ -26,14 +61,15 @@ pub struct Avatar {
     #[default(gfx_ui::var::StateCell::new(Tokens::neutral(Mode::Light)))]
     tokens: gfx_ui::var::StateCell<Tokens>,
 }
-impl Avatar {
+impl<W: AvatarContainer> AvatarRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        validate_container(ctx, self.root.as_mut())?;
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Avatar)?);
         self.context = Some(context::root(ctx, self.root.as_ref())?);
-        self.root.foreground_children(&self.layers.foreground);
+        let host = self.root.avatar_children_mut();
+        host.foreground_children(&self.layers.foreground);
         let layers = self.layers.clone();
-        let watch = self
-            .root
+        let watch = host
             .child_order_snapshot()
             .watch(move |order| layers.commit(order));
         self.part
@@ -42,8 +78,7 @@ impl Avatar {
             .bindings
             .on_retire(move || drop(watch));
         let tokens = self.tokens.clone();
-        let (id, _) = self
-            .root
+        let (id, _) = host
             .handle()
             .push_with::<Outline, _>(move |v, ctx| v.configure(ctx, &tokens))
             .map_err(anyhow::Error::from)?;
@@ -58,7 +93,7 @@ impl Avatar {
     }
     pub fn handle(&self) -> AvatarChildrenHandle {
         AvatarChildrenHandle {
-            host: self.root.handle(),
+            host: self.root.avatar_children().handle(),
             layers: self.layers.clone(),
         }
     }
@@ -72,9 +107,9 @@ impl Avatar {
         part.validate(ctx)?;
         // Membership ownership is independent of a replaceable theme/source binding scope.
         part.bindings.clear();
+        let host = self.root.avatar_children_mut();
         let layers = self.layers.clone();
-        let watch = self
-            .root
+        let watch = host
             .child_order_snapshot()
             .watch(move |order| layers.commit(order));
         part.bindings.on_retire(move || drop(watch));
@@ -83,7 +118,7 @@ impl Avatar {
             .cloned()
             .unwrap_or_else(|| gfx_ui::var::StateCell::new(props.size));
         part.bind_scope_source(&source);
-        skin::install(ctx, &mut self.root, part, &self.tokens)?;
+        skin::install(ctx, host, part, &self.tokens)?;
         let tokens = self.tokens.clone();
         part.bindings.watch(&theme.tokens, move |value| {
             tokens.set_if_changed(value);

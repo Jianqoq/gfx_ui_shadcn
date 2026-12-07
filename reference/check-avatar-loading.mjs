@@ -320,6 +320,60 @@ async function verifyPortal(page, style, mode) {
   return { style, mode, rows, loadedAcrossPortal: true }
 }
 
+async function verifyAuthoredRoots(page, style, mode) {
+  await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}&render`)
+  const root = page.getByRole("button", { name: "Open profile" })
+  const fallback = page.getByTestId("fallback")
+  const image = page.getByTestId("image")
+  const group = page.getByTestId("render-group")
+  const count = page.getByTestId("render-count")
+  await fallback.waitFor()
+  assert.equal(await root.evaluate(node => node.tagName), "BUTTON")
+  assert.equal(await root.evaluate(node => node.parentElement.dataset.testid), "render-group")
+  assert.equal(await group.locator(":scope > *").count(), 3)
+  assert.equal(await fallback.getAttribute("data-authored-part"), "fallback")
+  assert.equal(await fallback.getAttribute("aria-label"), "Profile initials")
+  assert.equal((await root.boundingBox()).width, 40)
+  assert.equal((await page.getByTestId("render-sibling").boundingBox()).x - (await root.boundingBox()).x, 32)
+  assert.equal((await count.boundingBox()).width, 40)
+  await fs.mkdir(output, { recursive: true })
+  const box = await root.boundingBox()
+  const last = await count.boundingBox()
+  const clip = { ...box, width: last.x + last.width - box.x }
+  const capture = state => page.screenshot({
+    path: path.join(output, `browser-authored-${style}-${mode}-${state}.png`),
+    clip,
+  })
+  await capture("fallback")
+  const originalRoot = await root.elementHandle()
+  const originalFallback = await fallback.elementHandle()
+  let originalImage
+  try {
+    await root.click()
+    await root.press("Enter")
+    assert.equal(await root.getAttribute("data-activations"), "2")
+    await configure(page, { showImage: true, src: `${origin}/avatar-lifecycle/ready.png` })
+    await image.waitFor()
+    await fallback.waitFor({ state: "detached" })
+    assert.equal(await image.getAttribute("data-authored-part"), "image")
+    assert.equal(await image.getAttribute("draggable"), "false")
+    assert.equal((await image.boundingBox()).width, 40)
+    await capture("image")
+    originalImage = await image.elementHandle()
+    await configure(page, { alt: "Updated portrait" })
+    assert.equal(await image.getAttribute("alt"), "Updated portrait")
+    assert.ok(await image.evaluate((node, first) => node === first, originalImage))
+    await configure(page, { showImage: false })
+    await image.waitFor({ state: "detached" })
+    await fallback.waitFor()
+    assert.ok(await root.evaluate((node, first) => node === first, originalRoot))
+    assert.ok(await fallback.evaluate((node, first) => node !== first, originalFallback))
+  } finally {
+    await Promise.all([originalRoot.dispose(), originalFallback.dispose(), originalImage?.dispose()])
+  }
+  return { style, mode, activations: 2, rootWidth: 40, siblingOffset: 32, fallbackRemounted: true }
+}
+
 let browser
 try {
   await server.listen()
@@ -331,6 +385,7 @@ try {
   const motion = []
   const scope = []
   const portal = []
+  const authored = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext()
@@ -338,6 +393,7 @@ try {
         profiles.push(await verify(await context.newPage(), style, mode))
         scope.push(await verifyScope(await context.newPage(), style, mode))
         portal.push(await verifyPortal(await context.newPage(), style, mode))
+        authored.push(await verifyAuthoredRoots(await context.newPage(), style, mode))
       } finally {
         await context.close()
       }
@@ -351,8 +407,8 @@ try {
   }
   await fs.mkdir(output, { recursive: true })
   await fs.writeFile(path.join(output, "browser-loading.json"),
-    JSON.stringify({ browser: browser.version(), profiles, motion, scope, portal }, null, 2) + "\n")
-  console.log("Official Avatar: four profiles passed loading, image exit/reversal, nested SVG and Portal scope checks")
+    JSON.stringify({ browser: browser.version(), profiles, motion, scope, portal, authored }, null, 2) + "\n")
+  console.log("Official Avatar: four profiles passed loading, image exit/reversal, authored roots, nested SVG and Portal scope checks")
 } finally {
   await browser?.close()
   for (const complete of held.values()) complete()

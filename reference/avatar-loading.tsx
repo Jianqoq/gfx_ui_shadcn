@@ -25,6 +25,7 @@ type LifecycleConfig = {
   srcSet?: string
   crossOrigin?: "anonymous" | "use-credentials"
   side?: "first" | "second"
+  alt?: string
 }
 
 declare global {
@@ -39,6 +40,8 @@ declare global {
 
 function Lifecycle() {
   const [config, setConfig] = React.useState<LifecycleConfig>({ showImage: false })
+  const [activations, setActivations] = React.useState(0)
+  const custom = query.has("render")
   const events = React.useRef<string[]>([])
   const reportStatus = React.useCallback((status: string) => {
     events.current.push(status)
@@ -53,7 +56,8 @@ function Lifecycle() {
       srcSet={config.srcSet}
       crossOrigin={config.crossOrigin}
       sizes="32px"
-      alt="Test portrait"
+      alt={config.alt ?? "Test portrait"}
+      render={custom ? <img data-authored-part="image" draggable={false} /> : undefined}
       onLoadingStatusChange={reportStatus}
     />
   )
@@ -73,14 +77,38 @@ function Lifecycle() {
       </Avatar>
     ))
   }
-  return (
-    <Avatar data-testid="avatar" key={config.key}>
+  const avatar = (
+    <Avatar
+      data-testid="avatar"
+      key={config.key}
+      size={custom ? "lg" : "default"}
+      render={custom ? (
+        <button
+          type="button"
+          aria-label="Open profile"
+          data-activations={activations}
+          style={{ padding: 0, border: 0 }}
+          onClick={() => setActivations(value => value + 1)}
+        />
+      ) : undefined}
+    >
       {image}
-      <AvatarFallback data-testid="fallback" delay={config.delay}>
+      <AvatarFallback
+        data-testid="fallback"
+        delay={config.delay}
+        render={custom ? <span data-authored-part="fallback" aria-label="Profile initials" /> : undefined}
+      >
         {fallbackContent}
       </AvatarFallback>
     </Avatar>
   )
+  return custom ? (
+    <AvatarGroup data-testid="render-group">
+      {avatar}
+      <Avatar data-testid="render-sibling" />
+      <AvatarGroupCount data-testid="render-count">+2</AvatarGroupCount>
+    </AvatarGroup>
+  ) : avatar
 }
 
 type AvatarSize = "default" | "sm" | "lg"

@@ -15,6 +15,26 @@ survive an unrelated earlier commit; only a previously committed removal retires
 Group/Badge/Count expose their actual native root child hosts. AvatarIcon is a native SVG helper
 for the source's direct-child SVG selectors, not a seventh registry export.
 
+The native counterparts of Base's `render` prop share the default
+implementations. `AvatarRender<W>` puts the Avatar recipe and context on the
+authored widget. Its `AvatarContainer` supplies a `DynChildren` host on that
+widget's own element, so a caller-owned button keeps its focus, activation and
+direct position in `AvatarGroup`. `AvatarFallbackRender<W>` gives its content
+factory that same authored surface on each visible interval.
+
+`AvatarImageRender<W>` takes an `AvatarImageSurface`, which exposes the Rect
+painting the authored root. `configure_render` takes the normal media props and
+a factory that configures the surface when it mounts. The mounted widget
+keeps its identity and bindings across image updates and reversed exits.
+The factory can attach reactive state for live changes. Image semantics and
+the decoded brush flow through the same path as the default image.
+The previous concrete surfaces prevented the caller's widget from taking
+these roles directly. The generic variants validate that the exposed host or
+paint surface belongs to the same native element before applying the recipe.
+Rejected image and fallback factories leave the committed content intact.
+The next valid configuration can mount the same ready image or pending
+fallback because requested and committed content are tracked separately.
+
 Images take application-owned AvatarImageState. Missing/error, loading and decoded-ready inputs
 map to Error, Loading and Loaded; a root without an image stays Idle. `Ready(ImageBrush)` checks
 intrinsic dimensions through the same shared decoded cache used by paint. A bad file becomes
@@ -211,6 +231,15 @@ covers the badge in both the identity and 2px translation examples.
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
 retired/foreign ownership, stable loaded-image identity/props, hidden descendant selectors,
 fallback delay changes, invalid delay rejection and pending layer membership.
+`tests/avatar/render.rs` exercises authored root identity, invalid hosts,
+media lifetimes and recovery from rejected image and fallback
+factories. The source fixture in `reference/check-avatar-loading.mjs` and
+`examples/avatar_render.rs` exercise direct group sizing, pointer and Enter
+activation, and the fallback-to-image-to-fallback sequence in four Nova and
+Vega light/dark profiles. `tools/verify_avatar_render.py` compares 32 exact
+fallback fill and decoded portrait samples from those windows.
+[Native capture](screenshots/native-authored-nova-light-image.png)
+[Browser capture](screenshots/browser-authored-nova-light-image.png)
 The nested scope checks cover all nine pairs of Avatar sizes, ordinary and
 wrapped SVGs in Badge and Count, and independent Badge sizing. The matching
 Chromium fixture uses the same live size changes in Nova and Vega light/dark.
@@ -276,7 +305,7 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
-Verify additional physical window deadlines, broader nested/render-as composition,
+Verify additional physical window deadlines, broader nested composition,
 nested transform and effect stacking, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. Full registry and App migration
