@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 34 | 28 |
+| table | in_progress | src/table.rs | 36 | 32 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1719,6 +1719,10 @@ outside the grid and an RTL row span. [Table block sizing](table.md#block-size-d
 Caption min-content now contributes to the table's width. The validation covers regular wrap,
 unbreakable overflow, width limits, caption-local direction and horizontal wheel movement.
 [Table caption sizing](table.md#caption-width-and-wrapping)
+
+Table cells and headings can wrap with separate minimum and preferred widths measured by the
+renderer. The wrapping check includes capped widths, emergency word breaks and a row span.
+[Table cell wrapping](table.md#cell-and-heading-wrapping)
 
 
 ## Native Avatar parts

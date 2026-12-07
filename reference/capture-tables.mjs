@@ -9,15 +9,36 @@ const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
-const capture = captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
+const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(wrapping){
+   const box=id=>get(id).box;
+   assert.equal(box("wrap-default-table").width,478.359375);
+   assert.equal(box("wrap-normal-table").width,180);
+   assert.equal(box("wrap-normal-body-row-0").height,116);
+   assert.equal(box("wrap-auto-body-row-0").height,56);
+   assert.equal(box("wrap-maximum-body-cell-0-0").width,125.109375);
+   assert.equal(box("wrap-unbreakable-table").width,376.921875);
+   assert.equal(box("wrap-anywhere-body-row-0").height,76);
+   assert.ok(box("wrap-head-head-row-0").height>40);
+   const textLines=await page.evaluate(()=>[...document.querySelectorAll('[data-testid*="-wrap-"][data-testid$="-cell-0-0"]')].map(cell=>{
+    const range=document.createRange();
+    range.selectNodeContents(cell);
+    return {id:cell.dataset.testid,lines:[...range.getClientRects()].map(rect=>rect.toJSON())};
+   }));
+   assert.equal(textLines.find(entry=>entry.id==="light-wrap-normal-body-cell-0-0").lines.length,5);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   all.push({style,rows,scrolled:[],textLines});
+   continue;
+  }
   if(captionSizing){
    const box=id=>get(id).box;
    assert.equal(box("caption-word-table").width,308.28125);

@@ -86,6 +86,23 @@ preference. Surplus goes to automatic columns first, weighted by their preferred
 spanning declaration contributes to its full logical column range, including in RTL.
 [CSS table width distribution](https://www.w3.org/TR/css-tables-3/#width-distribution-algorithm)
 
+## Cell and heading wrapping
+
+`TableCell::set_content_wrapping` and `TableHead::set_content_wrapping` accept a fixed or live
+boolean. The default keeps the source's unwrapped content. With wrapping enabled, the inner
+content uses its allocated column width. Text children keep their authored native break policy.
+Use `TextWrap::Word` for ordinary wrapping and `TextWrap::WordOrGlyph` to include emergency
+break opportunities in the smallest intrinsic width.
+
+A single unwrapped width formerly served as both the minimum and preferred contribution.
+The renderer now measures the enabled subtree in both intrinsic modes using temporary
+layout results and text snapshots. The formatter includes cell insets, author width constraints
+and the covered column range before allocating the grid. It measures the laid-out cell height
+from the assigned width, so ordinary and spanning rows reflect their actual wrapped lines.
+An ordinary wrapped heading keeps a 40px floor and can grow to fit its text.
+[CSS Tables column measures](https://www.w3.org/TR/css-tables-3/#column-measures)
+[CSS Text overflow-wrap](https://www.w3.org/TR/css-text-3/#overflow-wrap-property)
+
 ## Caption width and wrapping
 
 The layout uses the largest min-content contribution of the captions as a width floor. An
@@ -247,6 +264,17 @@ All 44 caption line samples meet the two logical pixel anchor tolerance and the 
 [Nova DX12 captions](screenshots/native-table-caption-sizing-nova.png) and
 [Nova browser captions](screenshots/browser-table-caption-sizing-nova.png) show the cases.
 
+For cell wrapping, set `SHADCN_TEST_TABLE_WRAPPING=1` for both captures and run
+`python tools/compare_tables.py --cell-wrapping --paint`. The fixture covers the default,
+normal wrapping, an automatic grid, a maximum cell width, an unbreakable word, emergency
+word breaks, a wrapping header and a wrapping row span. The comparator uses browser text
+rectangles to locate each line and compares its visible glyph pattern in the native screenshot.
+The live regression toggles wrapping in place and verifies the cells retain their identities.
+Nova and Vega in both palettes match 184 native geometry measurements within 0.015625 logical
+pixels. All 100 line samples meet the two logical pixel anchor tolerance and glyph pattern check.
+[Nova DX12 wrapping](screenshots/native-table-cell-wrapping-nova.png) and
+[Nova browser wrapping](screenshots/browser-table-cell-wrapping-nova.png) show the cases.
+
 Set `SHADCN_TEST_TABLE_SECTIONS=1` for both captures and run
 `python tools/compare_tables.py --sections --paint` to compare repeated headers and footers,
 empty first sections and a footer-only table. Both styles and palettes matched all 180 geometry
@@ -270,7 +298,7 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Wrapped cell intrinsic measures, additional inline sizing rules for separately declared columns,
+Percentage-sized descendants in intrinsic cell measurement and separately declared columns,
 mixed wrapped and overflowing lines in one caption, percentage heights through implicit stretch
 and on nested cell descendants,
 and empty or misparented HTML table repair remain required. Broader nested

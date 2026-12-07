@@ -1,0 +1,63 @@
+[
+  {
+    "id": "wrap-default",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      ["Very Long Caption With Many Break Opportunities And Words", "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-normal",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "Very Long Caption With Many Break Opportunities And Words", "wrap": "word"}, "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-auto",
+    "width": 380,
+    "inlineSizing": {"width": "auto"},
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "Very Long Caption With Many Break Opportunities And Words", "wrap": "word"}, "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-maximum",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "Very Long Caption With Many Break Opportunities And Words", "wrap": "word", "inlineSizing": {"maxWidth": 120}}, "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-unbreakable",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "VeryLongCaptionWithoutAnyBreakOpportunity", "wrap": "word"}, "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-anywhere",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "VeryLongCaptionWithoutAnyBreakOpportunity", "wrap": "anywhere"}, "Value"]
+    ]}]
+  },
+  {
+    "id": "wrap-head",
+    "width": 180,
+    "sections": [
+      {"id": "head", "kind": "header", "rows": [
+        [{"text": "Wrapping column heading across lines", "wrap": "word"}, "Value"]
+      ]},
+      {"id": "body", "kind": "body", "rows": [["Account", "Value"]]}
+    ]
+  },
+  {
+    "id": "wrap-row-span",
+    "width": 180,
+    "sections": [{"id": "body", "kind": "body", "rows": [
+      [{"text": "Very Long Caption With Many Break Opportunities And Words", "wrap": "word", "rowSpan": 2}, "Value"],
+      ["Price"]
+    ]}]
+  }
+]

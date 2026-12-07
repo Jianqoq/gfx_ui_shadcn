@@ -4800,6 +4800,8 @@
         "tests/fixtures/table-block-sizing-cases.json",
         "caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal",
         "tests/fixtures/table-caption-sizing-cases.json",
+        "live_cell_wrapping_reallocates_columns_and_row_height_without_remounting",
+        "tests/fixtures/table-cell-wrapping-cases.json",
         "tests/fixtures/table-control-cases.json",
         "reference/capture-tables.mjs",
         "tools/compare_tables.py"
@@ -4832,7 +4834,11 @@
         "docs/screenshots/native-table-caption-sizing-nova.png",
         "docs/screenshots/browser-table-caption-sizing-nova.png",
         "docs/screenshots/native-table-caption-sizing-vega.png",
-        "docs/screenshots/browser-table-caption-sizing-vega.png"
+        "docs/screenshots/browser-table-caption-sizing-vega.png",
+        "docs/screenshots/native-table-cell-wrapping-nova.png",
+        "docs/screenshots/browser-table-cell-wrapping-nova.png",
+        "docs/screenshots/native-table-cell-wrapping-vega.png",
+        "docs/screenshots/browser-table-cell-wrapping-vega.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

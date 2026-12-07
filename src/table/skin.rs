@@ -1,7 +1,7 @@
 //! Source recipes and retained row color transitions; layout constraints belong to context.
 use super::{
     CellAlign,
-    context::{CAPTION_MARGIN_TOP, Kind, Part},
+    context::{CAPTION_MARGIN_TOP, Kind, Part, Scope},
     parts::Surface,
     selectors,
 };
@@ -26,6 +26,7 @@ pub(super) struct Presentation<'a> {
     pub hover: &'a StateCell<bool>,
     pub selectors: Option<&'a selectors::Part>,
     pub direction: Option<&'a LayoutDirectionReading>,
+    pub scope: &'a StateCell<Scope>,
 }
 
 fn justify_cell(kind: Kind, align: CellAlign, direction: LayoutDirection) -> taffy::AlignContent {
@@ -57,6 +58,12 @@ pub(super) fn install(
     let b = &part.bindings;
     let f = part.facts();
     let declared_direction = presentation.direction.map(LayoutDirectionReading::source);
+    let content_wrapping = kind.cell().then(|| {
+        let scope = presentation.scope.clone();
+        b.cell([scope.dependency()], move || {
+            scope.get_val().content_wrapping
+        })
+    });
     let content_direction = declared_direction.as_ref().map(|declared| {
         let declared = declared.clone();
         let grid = f.clone();
@@ -173,6 +180,11 @@ pub(super) fn install(
         }
         Kind::Head | Kind::Cell => {
             let flow = content_direction.as_ref().unwrap().clone();
+            let layout_flow = flow.clone();
+            let justify = b.cell([flow.dependency()], move || {
+                justify_cell(kind, align, flow.get_val())
+            });
+            let wrapping = content_wrapping.as_ref().unwrap().clone();
             root.semantic_role(if kind == Kind::Head {
                 SemanticRole::ColumnHeader
             } else {
@@ -180,10 +192,19 @@ pub(super) fn install(
             })
             .flex_direction(flex_row())
             .align_items(align_center())
-            .layout_direction(&flow)
-            .justify_content(&b.cell([flow.dependency()], move || {
-                justify_cell(kind, align, flow.get_val())
-            }));
+            .layout_direction(&layout_flow)
+            .justify_content(&justify);
+            let enabled = wrapping.clone();
+            content.justify_content(&justify).layout_direction(&b.cell(
+                [enabled.dependency(), layout_flow.dependency()],
+                move || {
+                    if enabled.get_val() {
+                        layout_flow.get_val()
+                    } else {
+                        LayoutDirection::Ltr
+                    }
+                },
+            ));
             let source = presentation.selectors.unwrap().facts();
             root.pad_left(px(8.0))
                 .pad_right(&b.cell([source.dependency()], move || {
@@ -202,9 +223,18 @@ pub(super) fn install(
             root.height(&b.cell([a.dependency()], move || {
                 a.get_val()
                     .height
-                    .or((kind == Kind::Head).then_some(40.0))
                     .map_or(taffy::Dimension::auto(), taffy::Dimension::length)
             }));
+            if kind == Kind::Head {
+                let a = f.clone();
+                root.min_height(&b.cell([a.dependency()], move || {
+                    taffy::LengthPercentageAuto::length(if a.get_val().height.is_none() {
+                        40.0
+                    } else {
+                        0.0
+                    })
+                }));
+            }
             let a = f.clone();
             root.position(&b.cell([a.dependency()], move || {
                 if a.get_val().left.is_some() {
@@ -221,7 +251,13 @@ pub(super) fn install(
                         taffy::LengthPercentageAuto::length,
                     )
                 }));
-            content.width(taffy::Dimension::max_content());
+            content.width(&b.cell([wrapping.dependency()], move || {
+                if wrapping.get_val() {
+                    taffy::Dimension::percent(1.0)
+                } else {
+                    taffy::Dimension::max_content()
+                }
+            }));
             let a = f.clone();
             root.width(&b.cell([a.dependency()], move || {
                 a.get_val()
@@ -287,18 +323,36 @@ pub(super) fn install(
     }
     let t = theme.tokens.clone();
     let a = f.clone();
-    let deps = [t.dependency(), a.dependency()].into_iter().chain(
-        declared_direction
-            .as_ref()
-            .map(|source| source.dependency()),
-    );
+    let deps = [t.dependency(), a.dependency()]
+        .into_iter()
+        .chain(
+            declared_direction
+                .as_ref()
+                .map(|source| source.dependency()),
+        )
+        .chain(content_wrapping.as_ref().map(|source| source.dependency()));
     ctx.provide_default_text_style(
         root.id(),
         b.value(deps, move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),
             line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0.into()),
-            align: (kind == Kind::Caption).then_some(TextAlign::Center),
+            align: if kind == Kind::Caption {
+                Some(TextAlign::Center)
+            } else if content_wrapping.as_ref().is_some_and(|wrap| wrap.get_val()) {
+                let flow = declared_direction
+                    .as_ref()
+                    .and_then(|source| source.get_val())
+                    .unwrap_or(a.get_val().direction);
+                Some(match (justify_cell(kind, align, flow), flow) {
+                    (taffy::AlignContent::CENTER, _) => TextAlign::Center,
+                    (taffy::AlignContent::START, LayoutDirection::Rtl)
+                    | (taffy::AlignContent::END, LayoutDirection::Ltr) => TextAlign::Right,
+                    _ => TextAlign::Left,
+                })
+            } else {
+                None
+            },
             weight: if kind == Kind::Head || kind == Kind::Footer || a.get_val().footer {
                 Some(TextWeight::MEDIUM)
             } else {

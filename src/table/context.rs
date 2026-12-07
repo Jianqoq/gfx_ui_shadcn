@@ -33,6 +33,7 @@ impl Kind {
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Scope {
     pub width: f32,
+    pub min_content: Option<f32>,
     pub resolved_width: f32,
     pub height: f32,
     pub span: usize,
@@ -43,11 +44,13 @@ pub(super) struct Scope {
     pub inline_insets: f32,
     pub block_sizing: TableBlockSizing,
     pub block_basis: Option<f32>,
+    pub content_wrapping: bool,
 }
 impl Default for Scope {
     fn default() -> Self {
         Self {
             width: 0.0,
+            min_content: None,
             resolved_width: 0.0,
             height: 0.0,
             span: 1,
@@ -58,6 +61,7 @@ impl Default for Scope {
             inline_insets: 0.0,
             block_sizing: TableBlockSizing::default(),
             block_basis: None,
+            content_wrapping: false,
         }
     }
 }
@@ -293,7 +297,8 @@ impl IndexFamily for Family {
                         constraints.push(CellWidth {
                             column,
                             span,
-                            intrinsic: scope.width,
+                            min_content: scope.min_content.unwrap_or(scope.width),
+                            max_content: scope.width,
                             insets: scope.inline_insets,
                             sizing: scope.inline_sizing,
                         });

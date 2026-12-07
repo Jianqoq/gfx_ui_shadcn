@@ -68,6 +68,7 @@ fn main() -> anyhow::Result<()> {
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
                     "table-caption-sizing" => "light-caption-word-table",
+                    "table-cell-wrapping" => "light-wrap-normal-table",
                     _ => "light-default-cell-0-0",
                 };
                 ui.wait_for_id(case).visible().await?;

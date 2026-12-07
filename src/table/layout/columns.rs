@@ -6,7 +6,8 @@ use gfx_ui::lib::taffy::{ExpandedLengthPercentageAuto, LengthPercentageAuto};
 pub(in crate::table) struct CellWidth {
     pub column: usize,
     pub span: usize,
-    pub intrinsic: f32,
+    pub min_content: f32,
+    pub max_content: f32,
     pub insets: f32,
     pub sizing: TableInlineSizing,
 }
@@ -37,9 +38,11 @@ impl Measure {
         let insets = f64::from(cell.insets);
         let lower = pixels(cell.sizing.min).unwrap_or(0.0).max(insets);
         let upper = pixels(cell.sizing.max).unwrap_or(f64::INFINITY).max(lower);
-        let minimum = f64::from(cell.intrinsic).clamp(lower, upper);
+        let minimum = f64::from(cell.min_content).clamp(lower, upper);
         let explicit = cell.sizing.width.and_then(pixels);
-        let preferred = explicit.unwrap_or(minimum).clamp(minimum, upper);
+        let preferred = explicit
+            .unwrap_or(f64::from(cell.max_content))
+            .clamp(minimum, upper);
         let fraction = cell
             .sizing
             .width
@@ -254,7 +257,8 @@ mod tests {
         CellWidth {
             column,
             span,
-            intrinsic,
+            min_content: intrinsic,
+            max_content: intrinsic,
             insets: 0.0,
             sizing: TableInlineSizing::default(),
         }

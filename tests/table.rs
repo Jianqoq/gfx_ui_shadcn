@@ -6,7 +6,7 @@ use gfx_ui_shadcn::{
         build::Widget,
         elements::{DynChildId, DynChildrenHandle, Rect},
         layout::StyleExt,
-        lib::taffy::Dimension,
+        lib::taffy::{Dimension, FlexWrap},
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
@@ -264,6 +264,69 @@ fn caption_minimum_sizes_the_grid_above_its_maximum_and_releases_on_removal() {
         assert_eq!(node("caption-grid").bounds.width, 100.0);
         assert_eq!(node("caption-row-cell-0").id, first.id);
         assert_eq!(node("caption-row-cell-1").id, second.id);
+    });
+}
+
+#[test]
+fn live_cell_wrapping_reallocates_columns_and_row_height_without_remounting() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut table = Table::build(ctx).unwrap();
+        table.configure(ctx, &theme).unwrap();
+        table.width(px(180.0));
+        table.inner.content.automation_id("wrap-grid");
+        let wrapping = StateCell::new(false);
+        let source = wrapping.clone();
+        table
+            .handle()
+            .push_with::<TableBody, _>(move |section, ctx| {
+                section.configure(ctx, &theme)?;
+                section
+                    .handle()
+                    .push_with::<TableRow, _>(move |row, ctx| {
+                        row.configure(ctx, &theme, &TableRowState::default())?;
+                        row.automation_id("wrap-row");
+                        let t = theme.clone();
+                        row.handle()
+                            .push_with::<TableCell, _>(move |cell, ctx| {
+                                cell.configure(ctx, &t, TableCellProps::default())?;
+                                cell.set_content_wrapping(ctx, &source)?;
+                                cell.inner.content.flex_wrap(FlexWrap::Wrap);
+                                cell.automation_id("wrapped-cell");
+                                rect(&cell.handle(), 90.0)?;
+                                rect(&cell.handle(), 80.0)
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        row.handle()
+                            .push_with::<TableCell, _>(move |cell, ctx| {
+                                cell.configure(ctx, &theme, TableCellProps::default())?;
+                                cell.automation_id("neighbor-cell");
+                                rect(&cell.handle(), 20.0)
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .unwrap();
+
+        let mut identity = None;
+        for (enabled, width, height) in [
+            (false, 222.0, 36.0),
+            (true, 180.0, 56.0),
+            (false, 222.0, 36.0),
+        ] {
+            wrapping.set_if_changed(enabled);
+            let frame = frames::idle(table.as_mut(), ctx, (400.0, 240.0)).unwrap();
+            let node = |id| frame.unique_node_by_automation_id(id).unwrap();
+            assert_eq!(node("wrap-grid").bounds.width, width);
+            assert_eq!(node("wrap-row").bounds.height, height);
+            assert_eq!(node("wrapped-cell").bounds.width, width - 36.0);
+            assert_eq!(node("neighbor-cell").bounds.width, 36.0);
+            let cells = (node("wrapped-cell").id, node("neighbor-cell").id);
+            assert_eq!(*identity.get_or_insert(cells), cells);
+        }
     });
 }
 

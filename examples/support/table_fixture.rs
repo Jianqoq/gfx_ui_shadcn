@@ -30,12 +30,17 @@ pub fn cases() -> Value {
         "table-caption-sizing" => {
             include_str!("../../tests/fixtures/table-caption-sizing-cases.json")
         }
+        "table-cell-wrapping" => {
+            include_str!("../../tests/fixtures/table-cell-wrapping-cases.json")
+        }
         _ => include_str!("../../tests/fixtures/table-cases.json"),
     };
     serde_json::from_str(cases).unwrap()
 }
 pub fn capture_name() -> &'static str {
-    if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
+    if std::env::var_os("SHADCN_TEST_TABLE_WRAPPING").is_some() {
+        "table-cell-wrapping"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_CAPTION_SIZING").is_some() {
         "table-caption-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_BLOCK_SIZING").is_some() {
         "table-block-sizing"
@@ -138,7 +143,12 @@ fn content(
                 })
                 .map_err(anyhow::Error::from)?;
             } else {
-                text(host, label, TextWrap::None)?;
+                let wrap = match value["wrap"].as_str() {
+                    Some("word") => TextWrap::Word,
+                    Some("anywhere") => TextWrap::WordOrGlyph,
+                    _ => TextWrap::None,
+                };
+                text(host, label, wrap)?;
             }
         }
     }
@@ -178,6 +188,9 @@ fn cells(
         if head {
             host.push_with::<TableHead, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
+                if value.get("wrap").is_some() {
+                    cell.set_content_wrapping(ctx, true)?;
+                }
                 if let Some(sizing) = sizing {
                     cell.set_inline_sizing(ctx, sizing)?;
                 }
@@ -192,6 +205,9 @@ fn cells(
         } else {
             host.push_with::<TableCell, _>(move |cell, ctx| {
                 cell.configure(ctx, &theme, props)?;
+                if value.get("wrap").is_some() {
+                    cell.set_content_wrapping(ctx, true)?;
+                }
                 if let Some(sizing) = sizing {
                     cell.set_inline_sizing(ctx, sizing)?;
                 }

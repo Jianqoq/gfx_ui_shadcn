@@ -10,6 +10,7 @@ import rtlCases from "../tests/fixtures/table-rtl-cases.json";
 import sizingCases from "../tests/fixtures/table-inline-sizing-cases.json";
 import blockSizingCases from "../tests/fixtures/table-block-sizing-cases.json";
 import captionSizingCases from "../tests/fixtures/table-caption-sizing-cases.json";
+import wrappingCases from "../tests/fixtures/table-cell-wrapping-cases.json";
 function CellContent({cell,id}) {
  const [open,setOpen]=React.useState(false);
  if(cell.control==="checkbox") return <div style={{display:"flex"}}><Checkbox data-testid={id+"-control"} aria-label="Select"/></div>;
@@ -28,7 +29,8 @@ function TableRows({rows,selected,id,name="body",prefix="",kind="body",blockSizi
     {cells.map((cell,column)=>{
      const name=id(prefix+"cell-"+index+"-"+column);
      return <Cell key={column} colSpan={cell.span||1} rowSpan={cell.rowSpan}
-      data-testid={name} style={{...cell.inlineSizing,...cell.blockSizing,textAlign:cell.align}}>
+      data-testid={name} style={{...cell.inlineSizing,...cell.blockSizing,textAlign:cell.align,
+       whiteSpace:cell.wrap?"normal":undefined,overflowWrap:cell.wrap==="anywhere"?"anywhere":undefined}}>
       <CellContent cell={cell} id={name}/>
      </Cell>;
     })}
@@ -58,6 +60,6 @@ function InvoiceTable({node,mode}) {
 }
 export function Tables({style,theme}) {
  const params = new URLSearchParams(location.search);
- const selectedCases = params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
+ const selectedCases = params.has("wrapping") ? wrappingCases : params.has("captionSizing") ? captionSizingCases : params.has("blockSizing") ? blockSizingCases : params.has("sizing") ? sizingCases : params.has("rtl") ? rtlCases : params.has("controls") ? controlCases : params.has("sections") ? sectionCases : params.has("rowSpans") ? spanCases : cases;
  return <main style={{display:"flex",width:1040,minHeight:1100}}>{["light","dark"].map(mode=><div key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:520,padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:24}}>{selectedCases.map(node=><InvoiceTable key={node.id} node={node} mode={mode}/>)}</div>)}</main>;
 }

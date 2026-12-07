@@ -81,6 +81,8 @@ pub struct TablePart<R: Recipe> {
     scope: StateCell<Scope>,
     inline_sizing: Option<Bindings>,
     block_sizing: Option<Bindings>,
+    content_wrapping: Option<Bindings>,
+    tracks_intrinsics: bool,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
     content_flow: Option<LayoutDirectionReading>,
@@ -150,6 +152,8 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         scope: StateCell::new(Scope::default()),
         inline_sizing,
         block_sizing,
+        content_wrapping: None,
+        tracks_intrinsics: false,
         hover,
         table_flow,
         content_flow,
@@ -172,6 +176,11 @@ fn before<R: Recipe>(
     v.part.prepare(ctx)?;
     if let Some(selectors) = &v.selectors {
         selectors.prepare(ctx)?;
+    }
+    let track = R::KIND.cell() && visible && v.scope.get_val().content_wrapping;
+    if track != v.tracks_intrinsics {
+        ctx.track_intrinsic_inline_sizes(v.inner.content(), track)?;
+        v.tracks_intrinsics = track;
     }
     v.inner.before_compute_layout(ctx, visible)
 }
@@ -205,11 +214,15 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         scope.direction = grid.style().direction;
     }
     if R::KIND.cell() {
-        let natural = ctx.tree.layout(v.inner.content().id())?;
+        let content = ctx.tree.node(v.inner.content().id())?;
+        let natural = content.layout();
         let cell = ctx.tree.layout(v.id())?;
         scope.inline_insets =
             cell.padding.left + cell.padding.right + cell.border.left + cell.border.right;
-        scope.width = natural.size.width + scope.inline_insets;
+        let intrinsic = content.intrinsic_inline_sizes();
+        scope.min_content = intrinsic.map(|sizes| sizes.min_content + scope.inline_insets);
+        scope.width =
+            intrinsic.map_or(natural.size.width, |sizes| sizes.max_content) + scope.inline_insets;
         scope.height = natural.size.height + cell.padding.top + cell.padding.bottom;
     }
     if R::KIND == Kind::Caption {
@@ -307,6 +320,7 @@ impl<R: Recipe> TablePart<R> {
                 hover: &self.hover,
                 selectors: self.selectors.as_ref(),
                 direction: self.content_flow.as_ref(),
+                scope: &self.scope,
             },
         )
     }
@@ -402,6 +416,27 @@ impl TablePart<RowRecipe> {
 macro_rules! cell {
     ($($recipe:ident),*) => {$(
         impl TablePart<$recipe> {
+            /// Allow the content to wrap within the allocated column width.
+            /// Individual text children still choose their native word or glyph break policy.
+            pub fn set_content_wrapping<'a>(
+                &mut self,
+                ctx: &mut BuildContext,
+                enabled: impl Into<VarCellArg<'a, bool>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.part.validate(ctx)?;
+                if self.content_wrapping.is_none() {
+                    let bindings = Bindings::default();
+                    bindings.attach(ctx, self.id())?;
+                    self.content_wrapping = Some(bindings);
+                }
+                self.bind_size(
+                    ctx,
+                    self.content_wrapping.as_ref().unwrap(),
+                    enabled.into(),
+                    |scope, value| scope.content_wrapping = value,
+                )
+            }
+
             /// Contribute an inline size constraint to every row that uses these columns.
             pub fn set_inline_sizing<'a>(
                 &self,
