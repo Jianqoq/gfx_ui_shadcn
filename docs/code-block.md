@@ -41,6 +41,15 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
 - One native text buffer owns selection, styling and wrapping. A line's number and diff marker
   are outside the selectable and accessible text. Wrapped fragments share one source line
   number. Empty source lines retain their logical boundaries.
+- A captured text drag scrolls in the 20 px belt at the content viewport's edge. The same
+  native Motion driver that keeps edge drags alive reveals the small rect ahead of the pointer
+  each frame. Once the viewport translation has been projected, Text recomputes the active
+  selection end against the newly revealed glyphs. Previously only new pointer events updated
+  the selection. In the top or bottom padding, hit testing keeps the pointer's column on the
+  nearest text row, since the generic Text fallback would select a buffer endpoint. Reentry,
+  release, capture cancellation, loss of focus, hiding, replacement
+  of the source and an exhausted scroll axis stop the corresponding motion.
+  [Chromium's viewport edge calculation](https://chromium.googlesource.com/chromium/src/+/3b57c0aaa01b5318ac3b44561620779cfe44a378/third_party/blink/renderer/core/layout/layout_box.cc#1787)
 - The preformatted viewport accepts keyboard focus by default, including without overflow.
   Floating actions reveal on hover or focus within. A caller with a coarse-pointer surface can
   opt into the always-visible behavior. After the first committed layout, opacity changes
@@ -111,8 +120,19 @@ in-page clipboard run observes the message on success and clears it at expiry. N
 semantic tests cover those transitions and an authored button name without writing to the
 system clipboard.
 
-Remaining fidelity work includes automatic platform coarse-pointer detection, drag selection
-autoscroll, held scrollbar endpoint repeat, and broader text and scrollbar rasterization on
-different systems.
+### Drag selection comparison
+
+Set `SHADCN_TEST_CODE_DRAG=1` for `node reference/capture-code-block.mjs` and for the DX12
+example. Run the native capture with `SHADCN_CAPTURE=1` in the `plain` and `vertical` cases
+across Nova and Vega in both color modes, then run `python tools/compare_code_block.py --drag`.
+The fixture checks the continuous held edge, return to the center, selection at the scroll
+limit, reverse motion and release while still scrolling. It captures intermediate offsets
+without requiring two windows to present an identical number of frames between events.
+The 8 DX12 scenes match all 64 Chromium observations of scrolling and stopping. The selected
+source ranges are exact at the measured interior and terminal positions in both axes.
+
+Remaining fidelity work includes automatic platform coarse-pointer detection, held scrollbar
+endpoint repeat, selection scrolling across nested viewport boundaries, and broader text and
+scrollbar rasterization on different systems.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

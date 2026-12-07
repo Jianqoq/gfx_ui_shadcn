@@ -7,6 +7,7 @@ import "./generate.mjs"
 const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
 const testCopy = Boolean(process.env.SHADCN_TEST_CLIPBOARD)
+const testDrag = Boolean(process.env.SHADCN_TEST_CODE_DRAG)
 const port = 4215
 const server = await createServer({
   root, configFile: path.join(root, "vite.config.mjs"),
@@ -21,7 +22,8 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true, ignoreDefaultArgs: ["--hide-scrollbars"] })
   const scenes = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
-    for (const kind of ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]) {
+    const kinds = testDrag ? ["plain", "vertical"] : ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]
+    for (const kind of kinds) {
       const page = await browser.newPage({ viewport: { width: 520, height: 390 }, reducedMotion: "reduce" })
       const failures = []
       page.on("pageerror", error => failures.push(error.message))
@@ -37,7 +39,7 @@ try {
         const q = new URLSearchParams({ style, mode, case: kind })
         await page.goto("http://127.0.0.1:" + port + "/code-block.html?" + q)
         await page.evaluate(() => document.fonts.ready)
-        const phases = await exercise(page, style, mode, kind)
+        const phases = testDrag ? await dragSelection(page, kind) : await exercise(page, style, mode, kind)
         if (failures.length) throw Error(failures.join("\n"))
         scenes.push({ style, mode, kind, phases })
       } finally {
@@ -45,12 +47,83 @@ try {
       }
     }
   }
-  await fs.writeFile(path.join(artifacts, "browser-code-block.json"),
+  await fs.writeFile(path.join(artifacts, testDrag ? "browser-code-block-drag.json" : "browser-code-block.json"),
     JSON.stringify({ browser: browser.version(), scenes }, null, 2))
   console.log(scenes.length + " Code Block scenes, " + scenes.flatMap(s => s.phases).length + " states")
 } finally {
   await browser?.close()
   await server.close()
+}
+
+async function dragSelection(page, kind) {
+  const pre = page.getByTestId("block").locator("pre")
+  await pre.waitFor()
+  const vertical = kind === "vertical"
+  const geometry = await pre.evaluate(e => {
+    const box = e.getBoundingClientRect()
+    return { left: box.left, top: box.top, width: e.clientWidth, height: e.clientHeight }
+  })
+  const extent = vertical ? geometry.height : geometry.width
+  const point = distance => vertical ? [geometry.left + 29, geometry.top + distance]
+    : [geometry.left + distance, geometry.top + 22]
+  const phases = []
+  async function read() {
+    return pre.evaluate((e, vertical) => ({
+      offset: vertical ? e.scrollTop : e.scrollLeft,
+      maximum: vertical ? e.scrollHeight - e.clientHeight : e.scrollWidth - e.clientWidth,
+      selected: String(getSelection()),
+    }), vertical)
+  }
+  const record = async phase => {
+    const state = await read()
+    phases.push({ phase, state })
+    return state
+  }
+  const edge = phase => page.waitForFunction(({ vertical, phase }) => {
+    const pre = document.querySelector("pre")
+    const offset = vertical ? pre.scrollTop : pre.scrollLeft
+    const maximum = vertical ? pre.scrollHeight - pre.clientHeight : pre.scrollWidth - pre.clientWidth
+    if (phase === "end") return maximum > 0 && offset === maximum
+    if (phase === "reverse") return offset > 0 && offset < maximum
+    return offset > 0
+  }, { vertical, phase }, { timeout: 2000 })
+  await page.mouse.move(...point(vertical ? 22 : 29))
+  await page.mouse.down()
+  try {
+    await page.mouse.move(...point(extent / 2), { steps: 3 })
+    const middle = await record("center")
+    if (middle.offset !== 0 || !middle.selected) throw Error("Center drag did not select without scrolling")
+    await page.mouse.move(...point(extent - 8))
+    await edge("forward")
+    await record("near-edge")
+    await page.mouse.move(...point(extent / 2))
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const returned = await record("reentered")
+    await page.waitForTimeout(120)
+    const settled = await record("reentered-held")
+    if (returned.offset !== settled.offset || returned.selected !== settled.selected) {
+      throw Error("Dragging back inside did not stop scrolling")
+    }
+    await page.mouse.move(...point(extent - 1))
+    await edge("end")
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const end = await record("edge-held")
+    const suffix = vertical ? "event 13  complete" : "--nocapture"
+    if (!end.selected.includes(suffix)) throw Error(`Selection did not extend to ${suffix}: ${end.selected}`)
+    await page.mouse.move(...point(19))
+    await edge("reverse")
+    await record("reverse")
+  } finally {
+    await page.mouse.up()
+  }
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  const released = await record("released")
+  await page.waitForTimeout(120)
+  const held = await record("released-held")
+  if (held.offset !== released.offset || held.selected !== released.selected) {
+    throw Error("Releasing the pointer did not settle the current selection")
+  }
+  return phases
 }
 
 async function exercise(page, style, mode, kind) {

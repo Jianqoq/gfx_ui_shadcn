@@ -9,7 +9,7 @@ use gfx_ui_shadcn::gfx_ui::{
     semantics::SemanticRole,
 };
 use serde_json::{Value, json};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 async fn key(ui: &UiAutomation, key: NamedKey) -> anyhow::Result<()> {
     ui.press_key(Key::Named(key)).await?;
@@ -121,6 +121,9 @@ impl Drop for ClipboardRestore {
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let case = Case::current();
+    if std::env::var_os("SHADCN_TEST_CODE_DRAG").is_some() {
+        return capture_selection_drag(&ui, &case).await;
+    }
     let mut phases = Vec::new();
     macro_rules! record {
         ($phase:literal, $image:expr) => {
@@ -192,5 +195,137 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         phases.len(),
         case.key()
     );
+    Ok(())
+}
+
+async fn capture_selection_drag(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
+    use gfx_ui_shadcn::gfx_ui::lib::tokio::time::sleep;
+
+    async fn read(ui: &UiAutomation, axis: usize) -> anyhow::Result<Value> {
+        ui.invoke_command("code.read").await?;
+        let state = READING.lock().unwrap().take().unwrap();
+        Ok(json!({
+            "offset": state["scroll"][axis],
+            "maximum": state["maximum"][axis],
+            "selected": state["selected"],
+        }))
+    }
+    async fn wait_for_edge(
+        ui: &UiAutomation,
+        axis: usize,
+        reached: impl Fn(f64, f64) -> bool,
+    ) -> anyhow::Result<Value> {
+        let deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            let state = read(ui, axis).await?;
+            let offset = state["offset"].as_f64().unwrap();
+            let maximum = state["maximum"].as_f64().unwrap();
+            if reached(offset, maximum) {
+                return Ok(state);
+            }
+            anyhow::ensure!(
+                Instant::now() < deadline,
+                "Stationary selection did not scroll: {state}"
+            );
+            sleep(Duration::from_millis(12)).await;
+        }
+    }
+
+    let vertical = case.kind == "vertical";
+    anyhow::ensure!(vertical || case.kind == "plain");
+    let axis = usize::from(vertical);
+    ui.wait_for_id("code-viewport").visible().await?;
+    let viewport = ui
+        .find_by_id("code-viewport")
+        .await?
+        .snapshot()
+        .await?
+        .bounds;
+    let extent = if vertical {
+        viewport.height
+    } else {
+        viewport.width
+    };
+    let point = |distance| {
+        if vertical {
+            (viewport.x + 29.0, viewport.y + distance)
+        } else {
+            (viewport.x + distance, viewport.y + 22.0)
+        }
+    };
+    let mut phases = Vec::new();
+    let mut record = |phase, state| phases.push(json!({"phase": phase, "state": state}));
+    let start = if vertical { 22.0 } else { 29.0 };
+    let center = extent / 2.0;
+    ui.mouse_down_at(point(start), MouseButton::Left).await?;
+    let drag = async {
+        for step in 1..=3 {
+            ui.move_mouse(point(start + (center - start) * step as f32 / 3.0))
+                .await?;
+        }
+        let middle = read(ui, axis).await?;
+        anyhow::ensure!(
+            middle["offset"].as_f64() == Some(0.0) && middle["selected"] != "",
+            "Center drag did not select without scrolling: {middle}"
+        );
+        record("center", middle);
+        ui.move_mouse(point(extent - 8.0)).await?;
+        record(
+            "near-edge",
+            wait_for_edge(ui, axis, |offset, _| offset > 0.0).await?,
+        );
+        ui.move_mouse(point(center)).await?;
+        ui.wait_until_idle(Duration::from_secs(2)).await?;
+        let returned = read(ui, axis).await?;
+        record("reentered", returned.clone());
+        sleep(Duration::from_millis(120)).await;
+        let settled = read(ui, axis).await?;
+        anyhow::ensure!(
+            settled == returned,
+            "Dragging back inside did not stop scrolling"
+        );
+        record("reentered-held", settled);
+        ui.move_mouse(point(extent - 1.0)).await?;
+        wait_for_edge(ui, axis, |offset, maximum| {
+            maximum > 0.0 && offset == maximum
+        })
+        .await?;
+        ui.wait_until_idle(Duration::from_secs(2)).await?;
+        let end = read(ui, axis).await?;
+        let suffix = if vertical {
+            "event 13  complete"
+        } else {
+            "--nocapture"
+        };
+        anyhow::ensure!(
+            end["selected"].as_str().unwrap().contains(suffix),
+            "Selection did not extend to {suffix}: {end}"
+        );
+        record("edge-held", end);
+        ui.move_mouse(point(19.0)).await?;
+        record(
+            "reverse",
+            wait_for_edge(ui, axis, |offset, maximum| offset > 0.0 && offset < maximum).await?,
+        );
+        Ok::<_, anyhow::Error>(())
+    }
+    .await;
+    ui.mouse_up(MouseButton::Left).await?;
+    drag?;
+    ui.wait_until_idle(Duration::from_secs(2)).await?;
+    let released = read(ui, axis).await?;
+    record("released", released.clone());
+    sleep(Duration::from_millis(120)).await;
+    let held = read(ui, axis).await?;
+    anyhow::ensure!(
+        released == held,
+        "Releasing the pointer did not settle the current selection"
+    );
+    record("released-held", held);
+    std::fs::write(
+        format!("artifacts/native-code-block-drag-{}.json", case.key()),
+        serde_json::to_vec(&phases)?,
+    )?;
+    println!("{} selection drag states for {}", phases.len(), case.key());
     Ok(())
 }

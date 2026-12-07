@@ -120,7 +120,44 @@ def main(freeze):
             json.dumps(output, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def compare_drag():
+    reference = load(ARTIFACTS / "browser-code-block-drag.json")
+    expected = {(style, mode, kind) for style in ("nova", "vega")
+                for mode in ("light", "dark") for kind in ("plain", "vertical")}
+    phases = ("center", "near-edge", "reentered", "reentered-held", "edge-held",
+              "reverse", "released", "released-held")
+    count = 0
+    for scene in reference["scenes"]:
+        key = (scene["style"], scene["mode"], scene["kind"])
+        expected.remove(key)
+        native = load(ARTIFACTS / ("native-code-block-drag-" + "-".join(key) + ".json"))
+        web = scene["phases"]
+        assert tuple(state["phase"] for state in web) == tuple(state["phase"] for state in native) == phases, key
+        for states in (web, native):
+            d = {entry["phase"]: entry["state"] for entry in states}
+            assert d["center"]["offset"] == 0 and d["center"]["selected"], (key, d["center"])
+            assert d["near-edge"]["offset"] > 0, (key, d["near-edge"])
+            assert d["reentered"] == d["reentered-held"], (key, d["reentered-held"])
+            assert d["edge-held"]["offset"] == d["edge-held"]["maximum"], (key, d["edge-held"])
+            assert 0 < d["reverse"]["offset"] < d["edge-held"]["offset"], (key, d["reverse"])
+            assert d["released"] == d["released-held"], (key, d["released-held"])
+        for a, b in zip(web, native, strict=True):
+            assert abs(a["state"]["maximum"] - b["state"]["maximum"]) <= SCROLL_EPSILON, (key, a, b)
+            if a["phase"] in ("center", "edge-held"):
+                # Interior and terminal geometry are fixed. Intermediate offsets depend on the
+                # number of presented frames between pointer events and harness observations.
+                assert a["state"]["selected"] == b["state"]["selected"], (key, a, b)
+        count += len(phases)
+    assert not expected, expected
+    print(f"{len(reference['scenes'])} selection drag scenes, {count} states, exact interior and terminal ranges")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--freeze", action="store_true")
-    main(parser.parse_args().freeze)
+    parser.add_argument("--drag", action="store_true")
+    args = parser.parse_args()
+    if args.drag:
+        compare_drag()
+    else:
+        main(args.freeze)

@@ -1441,6 +1441,9 @@
       "semantic_tests": [
         "src/code_block/tests.rs",
         "copy_status_tracks_acknowledgement_even_with_an_authored_button_name",
+        "selection_reveals_the_pointer_rect_only_from_the_content_belt",
+        "reveal_uses_local_geometry_and_only_available_scroll_travel",
+        "outside_the_text_preserves_the_inline_coordinate_on_the_nearest_row",
         "reference/capture-code-block.mjs",
         "examples/code_block/capture.rs",
         "cli/tests/source_install.rs",

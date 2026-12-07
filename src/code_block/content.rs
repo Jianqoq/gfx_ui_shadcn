@@ -1,5 +1,6 @@
 //! Focusable preformatted viewport with a typed, live code document.
 mod body;
+mod selection_drag;
 use super::{
     CodeBlockSource,
     family::{CodePart, Kind, Scope},
@@ -24,6 +25,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     var::{State, StateCell},
 };
+use selection_drag::SelectionDragScroll;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct CodeBlockContentOptions {
@@ -65,6 +67,7 @@ pub struct CodeBlockContent {
     fade: fade::ScrollFade,
     gutters: StateCell<(bool, bool)>,
     gutter_inputs: Option<GutterInputs>,
+    selection_drag: SelectionDragScroll,
 }
 
 impl CodeBlockContent {
@@ -76,6 +79,7 @@ impl CodeBlockContent {
         name: &str,
     ) -> gfx_ui::errors::Result<()> {
         self.part.part.validate(ctx)?;
+        self.selection_drag.stop();
         let b = &self.part.part.bindings;
         b.clear();
         let options = state.options.clone();
@@ -170,8 +174,9 @@ impl CodeBlockContent {
 
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<CodeBlockContent>> {
     ctx.construct(|ctx| {
-        let inner = ScrollArea::build(ctx)?;
+        let mut inner = ScrollArea::build(ctx)?;
         let part = CodePart::new(ctx, inner.as_ref(), Kind::Content)?;
+        let selection_drag = SelectionDragScroll::new(ctx, inner.as_mut())?;
         Ok(Box::new(CodeBlockContent {
             inner,
             part,
@@ -179,6 +184,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<CodeBlockContent>
             fade: fade::ScrollFade::default(),
             gutters: StateCell::default(),
             gutter_inputs: None,
+            selection_drag,
         }))
     })
 }
@@ -208,13 +214,24 @@ fn before(
         small: value.part.facts().get_val().small(),
         window: ctx.viewport_size(),
     };
+    if value
+        .gutter_inputs
+        .as_ref()
+        .is_some_and(|previous| previous.source_revision != inputs.source_revision)
+    {
+        value.selection_drag.stop();
+    }
     // Start a new content measurement without the previous scrollbars. Otherwise two
     // old gutters can keep each other alive after the document shrinks.
     if value.gutter_inputs.as_ref() != Some(&inputs) {
         value.gutter_inputs = Some(inputs);
         value.gutters.set_if_changed((false, false));
     }
-    value.inner.before_compute_layout(ctx, visible)
+    let visible = value.inner.before_compute_layout(ctx, visible)?;
+    if !visible {
+        value.selection_drag.stop();
+    }
+    Ok(visible)
 }
 fn hit(
     value: &CodeBlockContent,
@@ -235,6 +252,14 @@ fn after(value: &mut CodeBlockContent, ctx: &mut SceneCtx) -> gfx_ui::errors::Re
         ctx.request_redraw();
     }
     Ok(false)
+}
+
+fn projected(value: &mut CodeBlockContent, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
+    value.selection_drag.project(
+        value.inner.inner.viewport.as_ref(),
+        value.inner.content().inner.text.as_ref(),
+    )?;
+    Ok(())
 }
 
 fn render(value: &mut CodeBlockContent, ctx: &mut RenderCtx) -> Recording {
@@ -265,4 +290,4 @@ fn render(value: &mut CodeBlockContent, ctx: &mut RenderCtx) -> Recording {
         .render(ctx, id, geometry, |ctx| value.inner.render(ctx))
 }
 
-native_alias!([] CodeBlockContent => ScrollArea<CodeBlockBody>, build:build, before:before, hit:hit, after:after, render:render);
+native_alias!([] CodeBlockContent => ScrollArea<CodeBlockBody>, build:build, before:before, hit:hit, after:after, projected:projected, render:render);

@@ -160,7 +160,6 @@ impl CodeBlockBody {
                 })
             }))
             .align(TextAlign::Left);
-        self.inner.text.selectable(ctx)?;
         let token = theme.tokens.clone();
         self.inner
             .numbers
