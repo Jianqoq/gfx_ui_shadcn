@@ -153,6 +153,37 @@ the width floor, intrinsic grid width, extra tracks, and RTL order.
 [Nova DX12](screenshots/native-table-columns-nova.png) and
 [Nova Chromium](screenshots/browser-table-columns-nova.png) show the same cases.
 
+## Collapsed columns
+
+`TableColumn` and `TableColumnGroup` accept `set_column_visibility` with a fixed or live
+`TableColumnVisibility`. `Inherit` follows the authored group, `Visible` overrides a collapsed
+group, and `Collapse` removes the track's used width. An ordinary hidden declaration leaves the
+source track list, which can change the logical slots and their allocation.
+
+Tracks contribute to the initial inline allocation even when collapsed. Row heights use the
+initial content widths. Cells then take the remaining inline extent of their span, and their
+contents reflow at that width. If the new lines exceed the original row height, they start at
+the cell's top inset. Cells keep their logical positions and accessible names. The caption's
+minimum width contributes to the initial allocation and limits how far the presented grid can
+shrink. The renderer measures row height at the pre-collapse width without changing the live
+text layout.
+
+The pinned Chromium recipe paints overflowing content from a partially collapsed cell and
+clips it at the table viewport. A fully collapsed cell suppresses foreground paint while its
+children remain in the accessibility tree and can receive pointer events within the viewport.
+Tests distinguish border-box geometry, paint and actual pointer activation in both cases.
+[Chromium's collapsed cell paint condition](https://chromium.googlesource.com/chromium/src/+/65f927068251dc7461f138da7a5a97062ea200f4/third_party/blink/renderer/core/layout/table/table_layout_utils.cc#1419)
+
+
+Set `SHADCN_TEST_TABLE_COLUMN_COLLAPSE=1` for the native example and the browser capture, then
+run `python tools/compare_tables.py --column-collapse --paint`. Nine cases in Nova and Vega
+cover both palettes. They match 516 geometry boxes within 0.011719 logical pixels, 17,924
+solid paint samples within two levels per channel, and eight visible text-line positions.
+Both runs exercise actual pointer input and the browser also checks the accessible cell and
+control names.
+[Nova DX12](screenshots/native-table-column-collapse-nova.png) and
+[Nova Chromium](screenshots/browser-table-column-collapse-nova.png) show the same cases.
+
 ## Caption width and wrapping
 
 The layout uses the largest min-content contribution of the captions as a width floor. An
@@ -425,7 +456,7 @@ phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
 ## Remaining fidelity gates
 
-Column paint and `visibility: collapse`, mixed inline and block descendants, broader percentage descendant sizing with
+Column paint, mixed inline and block descendants, broader percentage descendant sizing with
 out-of-flow positioning and spanning cells,
 and empty or misparented HTML table repair remain required. Broader nested
 control interaction, keyboard and native scrollbar interaction,

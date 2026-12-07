@@ -1,0 +1,59 @@
+[
+  {
+    "id": "collapse-open",
+    "width": 300,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90}},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"width":100,"height":20,"span":2},{"width":20,"height":20}],[{"width":20,"height":20},{"width":160,"height":20,"span":2}]]}]
+  },
+  {
+    "id": "collapse-middle",
+    "width": 300,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"width":100,"height":20,"span":2},{"width":20,"height":20}],[{"width":20,"height":20},{"width":160,"height":20,"span":2}]]}]
+  },
+  {
+    "id": "collapse-rtl",
+    "width": 300,
+    "gridDirection": "rtl",
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"width":100,"height":20,"span":2},{"width":20,"height":20}],[{"width":20,"height":20},{"width":160,"height":20,"span":2}]]}]
+  },
+  {
+    "id": "collapse-all",
+    "width": 300,
+    "columnGroups": [{"visibility":"collapse","columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90}},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}]
+  },
+  {
+    "id": "collapse-caption",
+    "width": 300,
+    "gridDirection": "rtl",
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "caption": {"text":"Wide caption","style":{"width":342}},
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}]
+  },
+  {
+    "id": "collapse-wrap",
+    "width": 300,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"text":"Short report has ordinary words","wrap":"word","span":2},{"width":20,"height":20}]]}]
+  },
+  {
+    "id": "collapse-percent",
+    "width": 300,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"width":20,"height":20,"span":2,"contentInlineSizing":{"width":"60%"}},{"width":20,"height":20}]]}]
+  },
+  {
+    "id": "collapse-interaction",
+    "width": 300,
+    "columnGroups": [{"columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"collapse"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}],[{"text":"Show details","control":"expand","span":2}],[{"width":20,"height":20},{"text":"Inside collapse","control":"expand"}]]}]
+  },
+  {
+    "id": "collapse-override",
+    "width": 300,
+    "columnGroups": [{"visibility":"collapse","columns":[{"inlineSizing":{"width":70}},{"inlineSizing":{"width":90},"visibility":"visible"},{"inlineSizing":{"width":140}}]}],
+    "sections": [{"id":"body","kind":"body","rows":[[{"width":20,"height":20},{"width":20,"height":20},{"width":20,"height":20}]]}]
+  }
+]

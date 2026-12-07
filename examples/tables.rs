@@ -9,6 +9,7 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, WidgetInit},
         elements::DynChildren,
+        input::MouseButton,
         macros::{app, component},
     },
     style::Style,
@@ -66,6 +67,7 @@ fn main() -> anyhow::Result<()> {
                     "table-spans" => "light-span-mixed-cell-0-0",
                     "table-rtl" => "light-rtl-overflow-table",
                     "table-columns" => "light-columns-pixels-table",
+                    "table-column-collapse" => "light-collapse-open-table",
                     "table-sizing" => "light-sizing-preferred-table",
                     "table-block-sizing" => "light-height-grid-table",
                     "table-caption-sizing" => "light-caption-word-table",
@@ -106,6 +108,46 @@ fn main() -> anyhow::Result<()> {
                     serde_json::to_string_pretty(&capture::metrics(&before))?,
                 )?;
                 screenshot.save(format!("artifacts/native-{name}-{style}.png"))?;
+                if name == "table-column-collapse" {
+                    for mode in ["light", "dark"] {
+                        let cell_id = format!("{mode}-collapse-interaction-body-cell-1-0");
+                        let id = format!("{cell_id}-control");
+                        let cell = before
+                            .unique_node_by_automation_id(&cell_id)
+                            .unwrap()
+                            .bounds;
+                        let button = before.unique_node_by_automation_id(&id).unwrap();
+                        let y = button.bounds.y + button.bounds.height / 2.0;
+                        let outside = cell.x + cell.width + 4.0;
+                        assert!(outside < button.bounds.x + button.bounds.width);
+                        ui.click((outside, y), MouseButton::Left).await?;
+                        let frame = ui.semantics_snapshot().await?;
+                        let unchanged = frame.unique_node_by_automation_id(&id).unwrap();
+                        assert_eq!(unchanged.id, button.id);
+                        assert_eq!(unchanged.expanded, Some(true));
+                        ui.click((button.bounds.x + 16.0, y), MouseButton::Left)
+                            .await?;
+                        let frame = ui.semantics_snapshot().await?;
+                        assert_eq!(
+                            frame.unique_node_by_automation_id(&id).unwrap().expanded,
+                            Some(false)
+                        );
+                        let collapsed =
+                            format!("{mode}-collapse-interaction-body-cell-2-1-control");
+                        let control = before.unique_node_by_automation_id(&collapsed).unwrap();
+                        let bounds = control.bounds;
+                        ui.click(
+                            (bounds.x + 16.0, bounds.y + bounds.height / 2.0),
+                            MouseButton::Left,
+                        )
+                        .await?;
+                        let frame = ui.semantics_snapshot().await?;
+                        let updated = frame.unique_node_by_automation_id(&collapsed).unwrap();
+                        assert_eq!(updated.id, control.id);
+                        assert_eq!(updated.expanded, Some(true));
+                    }
+                    return Ok(());
+                }
                 if name == "table-caption-sizing" {
                     for mode in ["light", "dark"] {
                         ui.find_by_id(&format!("{mode}-caption-word-viewport"))

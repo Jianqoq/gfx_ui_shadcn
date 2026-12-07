@@ -1,6 +1,6 @@
 use super::{
-    CellAlign, TableBlockSizing, TableCellProps, TableHeadScope, TableInlineSizing, TableRowState,
-    borders,
+    CellAlign, TableBlockSizing, TableCellProps, TableColumnVisibility, TableHeadScope,
+    TableInlineSizing, TableRowState, borders,
     context::{Kind, Part, Scope},
     direction::Flow,
     selectors, skin,
@@ -25,6 +25,7 @@ use std::marker::PhantomData;
 #[component(hierarchy:root {content})]
 pub struct TableSurface {
     #[child]
+    #[opacity]
     pub root: DynChildren,
     #[child]
     #[view_transform]
@@ -80,6 +81,12 @@ struct HeadScope {
     bindings: Bindings,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum BlockProbe {
+    UsedWidth,
+    ExpandedWidth(f32),
+}
+
 #[derive(WidgetTrace)]
 pub struct TablePart<R: Recipe> {
     #[widget_trace]
@@ -91,9 +98,10 @@ pub struct TablePart<R: Recipe> {
     scope: StateCell<Scope>,
     inline_sizing: Option<Bindings>,
     block_sizing: Option<Bindings>,
+    column_visibility: Option<Bindings>,
     content_wrapping: Option<Bindings>,
     tracks_inline_intrinsics: bool,
-    tracks_block_intrinsic: bool,
+    block_probe: Option<BlockProbe>,
     indefinite_child_block_basis: bool,
     hover: StateCell<bool>,
     table_flow: Option<Flow>,
@@ -182,9 +190,10 @@ fn build<R: Recipe>(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<TableP
         scope: StateCell::new(Scope::default()),
         inline_sizing,
         block_sizing,
+        column_visibility: None,
         content_wrapping: None,
         tracks_inline_intrinsics: false,
-        tracks_block_intrinsic: false,
+        block_probe: None,
         indefinite_child_block_basis: false,
         hover,
         table_flow,
@@ -232,9 +241,32 @@ fn before<R: Recipe>(
             ctx.track_intrinsic_inline_sizes(v.inner.content(), inline)?;
             v.tracks_inline_intrinsics = inline;
         }
-        if block != v.tracks_block_intrinsic {
-            ctx.track_intrinsic_block_size(v.inner.content(), block)?;
-            v.tracks_block_intrinsic = block;
+        let probe = if visible {
+            facts
+                .expanded_width
+                .map(|width| BlockProbe::ExpandedWidth((width - scope.inline_insets).max(0.0)))
+                .or_else(|| block.then_some(BlockProbe::UsedWidth))
+        } else {
+            None
+        };
+        if probe != v.block_probe {
+            if let Some(BlockProbe::ExpandedWidth(width)) = probe {
+                ctx.track_intrinsic_block_size_at_width(v.inner.content(), width)?;
+            } else {
+                ctx.track_intrinsic_block_size(v.inner.content(), probe.is_some())?;
+            }
+            v.block_probe = probe;
+        }
+    }
+    if R::KIND == Kind::Table {
+        let facts = v.part.facts().get_val();
+        let track = visible && facts.captioned && facts.column_collapse;
+        if track != v.tracks_inline_intrinsics {
+            // The grid's content query sees the authored caption dimensions and the inline
+            // containment of each row group. Measuring a caption as the root would omit
+            // its own specified width from the content-only query.
+            ctx.track_intrinsic_inline_sizes(v.inner.content(), track)?;
+            v.tracks_inline_intrinsics = track;
         }
     }
     v.inner.before_compute_layout(ctx, visible)
@@ -246,10 +278,13 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         let viewport = ctx.tree.layout(v.id())?;
         scope.width = viewport.size.width;
         let grid = ctx.tree.node(v.inner.content().id())?;
-        scope.resolved_width = if v.part.facts().get_val().captioned {
-            grid.layout().size.width
-        } else {
-            0.0
+        let facts = v.part.facts().get_val();
+        scope.resolved_width = match (facts.captioned, facts.column_collapse) {
+            (true, true) => grid
+                .intrinsic_inline_sizes()
+                .map_or(0.0, |sizes| sizes.min_content),
+            (true, false) => grid.layout().size.width,
+            (false, _) => 0.0,
         };
         // Only a definite viewport can resolve percentages on the grid. An
         // auto-sized viewport gets its height from the grid, not the reverse.
@@ -274,6 +309,18 @@ fn after<R: Recipe>(v: &mut TablePart<R>, ctx: &mut SceneCtx) -> gfx_ui::errors:
         let cell = ctx.tree.layout(v.id())?;
         scope.inline_insets =
             cell.padding.left + cell.padding.right + cell.border.left + cell.border.right;
+        let facts = v.part.facts().get_val();
+        if facts.expanded_width.is_some() {
+            // Taffy requires room for padding even in a zero-width box. Restore the
+            // original insets only for the intrinsic contributions, not the view.
+            let checkbox = v.selectors.as_ref().unwrap().facts().get_val().checkbox;
+            scope.inline_insets += skin::cell_inline_padding(checkbox, None)
+                .into_iter()
+                .sum::<f32>()
+                - skin::cell_inline_padding(checkbox, facts.width)
+                    .into_iter()
+                    .sum::<f32>();
+        }
         let intrinsic = content.intrinsic_inline_sizes();
         scope.min_content = intrinsic
             .filter(|_| scope.content_wrapping)
@@ -521,6 +568,23 @@ plain!(
 macro_rules! columns {
     ($($recipe:ident),*) => {$(
         impl TablePart<$recipe> {
+            /// Bind visibility while preserving the declaration's allocation and logical index.
+            pub fn set_column_visibility<'a>(
+                &mut self,
+                ctx: &mut BuildContext,
+                visibility: impl Into<VarCellArg<'a, TableColumnVisibility>>,
+            ) -> gfx_ui::errors::Result<()> {
+                self.part.validate(ctx)?;
+                if self.column_visibility.is_none() {
+                    let bindings = Bindings::default();
+                    bindings.attach(ctx, self.id())?;
+                    self.column_visibility = Some(bindings);
+                }
+                self.bind_size(ctx, self.column_visibility.as_ref().unwrap(), visibility.into(), |scope, value| {
+                    scope.column_visibility = value;
+                })
+            }
+
             /// Declare this column's inline dimensions. A group's own sizing describes its
             /// implicit columns when it has no authored column children.
             pub fn set_inline_sizing<'a>(

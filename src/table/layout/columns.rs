@@ -12,6 +12,12 @@ pub(in crate::table) struct CellWidth {
     pub sizing: TableInlineSizing,
 }
 
+#[derive(Clone, Copy)]
+pub(in crate::table) struct DeclaredColumn {
+    pub sizing: TableInlineSizing,
+    pub collapsed: bool,
+}
+
 pub(in crate::table) struct ColumnLayout {
     pub widths: Vec<f32>,
     pub column_budget: f32,
@@ -99,14 +105,14 @@ impl Measure {
 pub(in crate::table) fn columns(
     count: usize,
     cells: &[CellWidth],
-    declared: &[TableInlineSizing],
+    declared: &[DeclaredColumn],
     viewport: f32,
     sizing: TableInlineSizing,
     resolved_width: f32,
 ) -> ColumnLayout {
     let mut tracks = vec![Measure::default(); count];
-    for (track, sizing) in tracks.iter_mut().zip(declared) {
-        *track = Measure::from_column(*sizing);
+    for (track, declaration) in tracks.iter_mut().zip(declared) {
+        *track = Measure::from_column(declaration.sizing);
     }
     for cell in cells.iter().filter(|cell| cell.span == 1) {
         tracks[cell.column].merge(Measure::from_cell(cell));
@@ -376,7 +382,11 @@ mod tests {
     fn declared_track_preferences_fit_the_grid_and_preserve_cell_minima() {
         let rectangle = |column| cell(column, 1, 36.0);
         let cells = [rectangle(0), rectangle(1), rectangle(2)];
-        let declaration = [width(Length::length(120.0))];
+        let track = |pixels, collapsed| DeclaredColumn {
+            sizing: width(Length::length(pixels)),
+            collapsed,
+        };
+        let declaration = [track(120.0, true)];
         let fill = TableInlineSizing::default();
         close(
             &columns(3, &cells, &declaration, 280.0, fill, 0.0).widths,
@@ -387,7 +397,7 @@ mod tests {
         assert_eq!(narrow.widths, [36.0; 3]);
 
         let spanning = cell(0, 2, 60.0);
-        let declared = [width(Length::length(140.0)), width(Length::length(50.0))];
+        let declared = [track(140.0, true), track(50.0, false)];
         close(
             &columns(2, &[spanning], &declared, 280.0, fill, 0.0).widths,
             &[206.3125, 73.6875],

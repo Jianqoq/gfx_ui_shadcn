@@ -7,11 +7,12 @@ const sections=Boolean(process.env.SHADCN_TEST_TABLE_SECTIONS);
 const controls=Boolean(process.env.SHADCN_TEST_TABLE_CONTROLS);
 const rtl=Boolean(process.env.SHADCN_TEST_TABLE_RTL);
 const columns=Boolean(process.env.SHADCN_TEST_TABLE_COLUMNS);
+const columnCollapse=Boolean(process.env.SHADCN_TEST_TABLE_COLUMN_COLLAPSE);
 const sizing=Boolean(process.env.SHADCN_TEST_TABLE_SIZING);
 const blockSizing=Boolean(process.env.SHADCN_TEST_TABLE_BLOCK_SIZING);
 const captionSizing=Boolean(process.env.SHADCN_TEST_TABLE_CAPTION_SIZING);
 const wrapping=Boolean(process.env.SHADCN_TEST_TABLE_WRAPPING);
-const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columns ? "table-columns" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
+const capture = wrapping ? "table-cell-wrapping" : captionSizing ? "table-caption-sizing" : blockSizing ? "table-block-sizing" : sizing ? "table-sizing" : columns ? "table-columns" : columnCollapse ? "table-column-collapse" : rtl ? "table-rtl" : controls ? "table-controls" : sections ? "table-sections" : spans ? "table-spans" : "tables";
 async function verifyCaptionAccessibility(page) {
  const session=await page.context().newCDPSession(page);
  try {
@@ -40,11 +41,61 @@ async function verifyCaptionAccessibility(page) {
 const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
- const page=await browser.newPage({viewport:{width:1040,height:captionSizing?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
+ const page=await browser.newPage({viewport:{width:1040,height:(captionSizing||columnCollapse)?1344:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columns?"&columns":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
-  const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls);
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}${wrapping?"&wrapping":captionSizing?"&captionSizing":blockSizing?"&blockSizing":sizing?"&sizing":columns?"&columns":columnCollapse?"&columnCollapse":rtl?"&rtl":controls?"&controls":sections?"&sections":spans?"&rowSpans":""}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  const rows=await page.evaluate(controls=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth,...(controls?{focusable:n.tabIndex>=0,invokable:n.tagName==="BUTTON"||n.getAttribute("role")==="checkbox"}:{})}}),controls||columnCollapse);
   const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(columnCollapse){
+   const box=id=>get(id).box;
+   assert.equal(box("collapse-open-table").width,300);
+   assert.equal(box("collapse-middle-table").width,210);
+   assert.equal(box("collapse-middle-body-cell-0-1").width,0);
+   assert.equal(box("collapse-middle-body-cell-1-0").width,70);
+   assert.equal(box("collapse-rtl-body-cell-0-2").x,box("collapse-rtl-table").x);
+   assert.equal(box("collapse-all-table").width,0);
+   assert.equal(box("collapse-caption-table").width,342);
+   assert.equal(box("collapse-override-table").width,90);
+   await page.screenshot({path:path.join(artifacts,`browser-${capture}-${style}.png`)});
+   const ax=await page.context().newCDPSession(page);
+   try {
+    const {root}=await ax.send("DOM.getDocument");
+    for(const mode of ["light","dark"]){
+     const id=`${mode}-collapse-interaction-body-cell-2-1`;
+     const {nodeId}=await ax.send("DOM.querySelector",{nodeId:root.nodeId,selector:`[data-testid="${id}"]`});
+     const {nodes}=await ax.send("Accessibility.getPartialAXTree",{nodeId});
+     assert.ok(nodes.some(node=>!node.ignored&&node.role?.value==="cell"&&node.name?.value==="Inside collapse"));
+     assert.ok(nodes.some(node=>!node.ignored&&node.role?.value==="button"&&node.name?.value==="Inside collapse"));
+    }
+   } finally {
+    await ax.detach();
+   }
+   for(const mode of ["light","dark"]){
+    const id=`${mode}-collapse-interaction-body-cell-1-0`;
+    const cell=await page.getByTestId(id).boundingBox();
+    const button=page.getByTestId(`${id}-control`);
+    const rect=await button.boundingBox();
+    const x=cell.x+cell.width+4,y=rect.y+rect.height/2;
+    assert.ok(x<rect.x+rect.width);
+    await page.mouse.click(x,y);
+    assert.equal(await button.getAttribute("aria-expanded"),"true");
+    await page.mouse.click(rect.x+16,y);
+    assert.equal(await button.getAttribute("aria-expanded"),"false");
+    const collapsed=page.getByTestId(`${mode}-collapse-interaction-body-cell-2-1-control`);
+    const hiddenRect=await collapsed.boundingBox();
+    await page.mouse.click(hiddenRect.x+16,hiddenRect.y+hiddenRect.height/2);
+    assert.equal(await collapsed.getAttribute("aria-expanded"),"true");
+   }
+   const textLines=await page.evaluate(()=>["light","dark"].map(mode=>{
+    const cell=document.querySelector('[data-testid="'+mode+'-collapse-wrap-body-cell-1-0"]');
+    const range=document.createRange();
+    range.selectNodeContents(cell);
+    return {id:cell.dataset.testid,lines:[...range.getClientRects()].map(rect=>rect.toJSON())};
+   }));
+   assert.ok(textLines.every(entry=>entry.lines.length===5));
+   all.push({style,rows,scrolled:[],textLines});
+   continue;
+  }
   if(columns){
    const fixtures=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/table-column-cases.json"),"utf8"));
    for(const mode of ["light","dark"]){

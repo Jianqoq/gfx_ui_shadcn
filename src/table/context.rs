@@ -1,8 +1,9 @@
 //! Table membership and formatting facts follow committed native ancestry, cached by source changes.
 use super::layout::{
-    BlockLength, CellHeight, CellWidth, GridHeight, SectionHeight, block_layout, columns,
+    BlockLength, CellHeight, CellWidth, DeclaredColumn, GridHeight, SectionHeight, block_layout,
+    columns,
 };
-use super::{TableBlockSizing, TableInlineSizing};
+use super::{TableBlockSizing, TableColumnVisibility, TableInlineSizing};
 use crate::{
     layout_direction::LayoutDirection,
     part_index::{Entries, Family as IndexFamily},
@@ -61,6 +62,7 @@ pub(super) struct Scope {
     pub block_flow: bool,
     pub content_wrapping: bool,
     pub column_hidden: bool,
+    pub column_visibility: TableColumnVisibility,
 }
 impl Default for Scope {
     fn default() -> Self {
@@ -82,6 +84,7 @@ impl Default for Scope {
             block_flow: false,
             content_wrapping: false,
             column_hidden: false,
+            column_visibility: TableColumnVisibility::default(),
         }
     }
 }
@@ -94,12 +97,15 @@ impl Scope {
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Facts {
     pub width: Option<f32>,
+    pub expanded_width: Option<f32>,
+    pub fully_collapsed: bool,
     pub height: Option<f32>,
     pub left: Option<f32>,
     pub top: f32,
     pub bottom: f32,
     pub rule: f32,
     pub captioned: bool,
+    pub column_collapse: bool,
     pub rows: usize,
     pub footer: bool,
     pub in_table: bool,
@@ -153,7 +159,7 @@ fn declared_columns(
     ctx: &BuildContext,
     live: &Entries<Family>,
     table: ElementId,
-) -> anyhow::Result<Vec<TableInlineSizing>> {
+) -> anyhow::Result<Vec<DeclaredColumn>> {
     let mut parts = Vec::new();
     // Transparent native wrappers may contain declarations. Other table parts are boundaries.
     collect_parts(ctx, live, table, |_| true, &mut parts)?;
@@ -166,12 +172,19 @@ fn declared_columns(
     for id in parts.into_iter().filter(visible) {
         let entry = &live[&id];
         let group = entry.scope.get().unwrap_or_default();
+        let collapsed = group.column_visibility.is_collapsed(false);
         if entry.kind == Kind::ColumnGroup {
             collect_parts(ctx, live, id, |_| true, &mut children)?;
             children.retain(|id| live[id].kind == Kind::Column && visible(id));
         }
         if children.is_empty() {
-            declarations.extend(std::iter::repeat_n(group.inline_sizing, group.span));
+            declarations.extend(std::iter::repeat_n(
+                DeclaredColumn {
+                    sizing: group.inline_sizing,
+                    collapsed,
+                },
+                group.span,
+            ));
             continue;
         }
         // A pixel width on the group is the default for columns without a preferred width.
@@ -186,7 +199,13 @@ fn declared_columns(
             if sizing.width.is_none_or(|width| width.is_auto()) {
                 sizing.width = fallback;
             }
-            declarations.extend(std::iter::repeat_n(sizing, scope.span));
+            declarations.extend(std::iter::repeat_n(
+                DeclaredColumn {
+                    sizing,
+                    collapsed: scope.column_visibility.is_collapsed(collapsed),
+                },
+                scope.span,
+            ));
         }
     }
     Ok(declarations)
@@ -406,21 +425,39 @@ impl IndexFamily for Family {
                 }
                 group_start = group_end;
             }
+            let column_collapse = declared.iter().any(|track| track.collapsed);
+            let caption_minimum = scope.resolved_width;
             let layout = columns(
                 count,
                 &constraints,
                 &declared,
                 scope.width,
                 scope.inline_sizing,
-                if captioned { scope.resolved_width } else { 0.0 },
+                if captioned { caption_minimum } else { 0.0 },
             );
-            let column_edges = edges(&layout.widths);
-            let width = column_edges[count].max(layout.column_budget);
+            let expanded_edges = edges(layout.widths.iter().copied());
+            let collapsed_edges = column_collapse.then(|| {
+                edges(layout.widths.iter().enumerate().map(|(i, &width)| {
+                    if declared.get(i).is_some_and(|track| track.collapsed) {
+                        0.0
+                    } else {
+                        width
+                    }
+                }))
+            });
+            let column_edges = collapsed_edges.as_deref().unwrap_or(&expanded_edges);
+            let width = column_edges[count].max(if column_collapse {
+                caption_minimum
+            } else {
+                layout.column_budget
+            });
+            // Collapsed tracks still take part in the original row-height computation.
+            let measure_all_rows = explicit_block || column_collapse;
             let heights =
-                (explicit_block || managed_rows.iter().any(|&managed| managed)).then(|| {
+                (measure_all_rows || managed_rows.iter().any(|&managed| managed)).then(|| {
                     let constraints: Vec<_> = cells
                         .iter()
-                        .filter(|cell| explicit_block || managed_rows[cell.rows.start])
+                        .filter(|cell| measure_all_rows || managed_rows[cell.rows.start])
                         .map(|cell| {
                             let entry = &live[&cell.id];
                             let borders = (borders[cell.rows.start] + borders[cell.rows.end]) * 0.5;
@@ -450,7 +487,9 @@ impl IndexFamily for Family {
                         }),
                     )
                 });
-            let row_edges = heights.as_ref().map(|layout| edges(&layout.rows));
+            let row_edges = heights
+                .as_ref()
+                .map(|layout| edges(layout.rows.iter().copied()));
             for cell in cells {
                 let f = facts.get_mut(&cell.id).unwrap();
                 f.table_part = Some(SemanticTablePart::Cell(TableCellPosition {
@@ -462,13 +501,21 @@ impl IndexFamily for Family {
                 let start = column_edges[cell.columns.start];
                 let end = column_edges[cell.columns.end];
                 f.width = Some(end - start);
+                let declared_tracks = &declared
+                    [cell.columns.start.min(declared.len())..cell.columns.end.min(declared.len())];
+                if declared_tracks.iter().any(|track| track.collapsed) {
+                    f.expanded_width =
+                        Some(expanded_edges[cell.columns.end] - expanded_edges[cell.columns.start]);
+                    f.fully_collapsed = declared_tracks.len() == cell.columns.len()
+                        && declared_tracks.iter().all(|track| track.collapsed);
+                }
                 f.direction = scope.direction;
                 f.top = borders[cell.rows.start] * 0.5;
                 f.bottom = borders[cell.rows.end] * 0.5;
                 f.footer = cell.footer;
                 f.in_table = true;
                 let spanning_group = managed_rows[cell.rows.start];
-                if (explicit_block || spanning_group)
+                if (measure_all_rows || spanning_group)
                     && let Some(edges) = &row_edges
                 {
                     f.height = Some(edges[cell.rows.end] - edges[cell.rows.start]);
@@ -488,7 +535,7 @@ impl IndexFamily for Family {
                 f.bottom = borders[i + 1];
                 f.direction = scope.direction;
                 f.absolute_cells = managed_rows[i];
-                if (explicit_block || managed_rows[i])
+                if (measure_all_rows || managed_rows[i])
                     && let Some(heights) = &heights
                 {
                     f.height = Some(heights.rows[i]);
@@ -518,7 +565,12 @@ impl IndexFamily for Family {
                 f.top = if index == 0 { bottom } else { 0.0 };
             }
             let f = facts.get_mut(&table.id).unwrap();
-            f.width = Some(layout.column_budget);
+            f.width = Some(if column_collapse {
+                width
+            } else {
+                layout.column_budget
+            });
+            f.column_collapse = column_collapse;
             f.height = heights
                 .and_then(|layout| layout.grid)
                 .map(|height| height + caption_space);
@@ -535,9 +587,9 @@ impl IndexFamily for Family {
     }
 }
 
-fn edges(lengths: &[f32]) -> Vec<f32> {
+fn edges(lengths: impl Iterator<Item = f32>) -> Vec<f32> {
     std::iter::once(0.0)
-        .chain(lengths.iter().scan(0.0, |sum, value| {
+        .chain(lengths.scan(0.0, |sum, value| {
             *sum += value;
             Some(*sum)
         }))

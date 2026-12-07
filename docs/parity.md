@@ -547,7 +547,7 @@ component to verified parity.
 | sonner | in_progress | src/sonner.rs | 12 | 56 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
-| table | in_progress | src/table.rs | 59 | 36 |
+| table | in_progress | src/table.rs | 62 | 40 |
 | tabs | in_progress | src/tabs.rs | 6 | 21 |
 | textarea | in_progress | src/textarea.rs | 6 | 5 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
@@ -1719,6 +1719,11 @@ Declared columns and column groups contribute independently of cells. The alloca
 and percentage preferences, repeated tracks, cell minima, extra tracks and RTL order. Eleven
 Nova and Vega scenes match 396 native/browser boxes and 264 solid samples across both palettes.
 [Declared columns](table.md#declared-columns)
+
+Collapsed columns preserve the original row-height measurement and the logical cell slots. The
+presented cells and caption use the final inline extent, including under group inheritance and RTL.
+Chromium and DX12 verify which content paints, which lines remain visible, and pointer activation
+in partially and fully collapsed cells. [Collapsed columns](table.md#collapsed-columns)
 
 Table also resolves authored block sizes through the grid, section and row allocator. In Nova
 and Vega, five pinned browser scenes match 208 native geometry measurements and 20 collapsed-rule

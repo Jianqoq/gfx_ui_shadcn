@@ -15,6 +15,25 @@ pub use parts::{
 };
 pub use sizing::{TableBlockSizing, TableInlineSizing};
 
+/// Column visibility after track sizing, corresponding to `visibility` on a col or colgroup.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TableColumnVisibility {
+    #[default]
+    Inherit,
+    Visible,
+    Collapse,
+}
+
+impl TableColumnVisibility {
+    fn is_collapsed(self, inherited: bool) -> bool {
+        match self {
+            Self::Inherit => inherited,
+            Self::Visible => false,
+            Self::Collapse => true,
+        }
+    }
+}
+
 /// Scope of a TableHead, corresponding to the HTML scope attribute.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum TableHeadScope {

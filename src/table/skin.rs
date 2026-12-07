@@ -47,6 +47,13 @@ fn justify_cell(kind: Kind, align: CellAlign, direction: LayoutDirection) -> taf
     }
 }
 
+pub(super) fn cell_inline_padding(checkbox: bool, collapsed_width: Option<f32>) -> [f32; 2] {
+    let pads = [8.0, if checkbox { 0.0 } else { 8.0 }];
+    let width: f32 = pads.into_iter().sum();
+    let scale = collapsed_width.map_or(1.0, |limit| limit.min(width) / width);
+    pads.map(|pad| pad * scale)
+}
+
 pub(super) fn install(
     ctx: &mut BuildContext,
     surface: &mut impl Surface,
@@ -123,7 +130,7 @@ pub(super) fn install(
             let a = f.clone();
             content.width(&b.cell([a.dependency()], move || {
                 let f = a.get_val();
-                if f.captioned {
+                if f.captioned && !f.column_collapse {
                     taffy::Dimension::min_content()
                 } else {
                     taffy::Dimension::length(f.width.unwrap_or(0.0))
@@ -204,6 +211,17 @@ pub(super) fn install(
                 .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
         }
         Kind::Head | Kind::Cell => {
+            // Chromium suppresses only paint when every column in the span is collapsed.
+            // The original cell and its overflow controls still take part in hit testing.
+            let allocation = f.clone();
+            root.surface_mut()
+                .opacity(&b.cell([allocation.dependency()], move || {
+                    if allocation.get_val().fully_collapsed {
+                        0.0
+                    } else {
+                        1.0
+                    }
+                }));
             let flow = content_direction.as_ref().unwrap().clone();
             let layout_flow = flow.clone();
             let justify = b.cell([flow.dependency()], move || {
@@ -251,8 +269,18 @@ pub(super) fn install(
             } else {
                 semantics.set_role(SemanticRole::Cell);
             }
+            let allocation = f.clone();
+            let cross_alignment = b.cell([allocation.dependency()], move || {
+                if allocation.get_val().expanded_width.is_some() {
+                    // Reflow may make a cell's new content taller than its original row.
+                    // Start at the inset instead of centering into the preceding row.
+                    taffy::AlignItems::SAFE_CENTER
+                } else {
+                    align_center()
+                }
+            });
             root.flex_direction(flex_row())
-                .align_items(align_center())
+                .align_items(&cross_alignment)
                 .layout_direction(&layout_flow)
                 .justify_content(&justify);
             let enabled = full_inline.clone();
@@ -266,13 +294,45 @@ pub(super) fn install(
                     }
                 },
             ));
-            root.pad_left(px(8.0))
-                .pad_right(&b.cell([source.dependency()], move || {
-                    taffy::LengthPercentage::length(if source.get_val().checkbox {
-                        0.0
-                    } else {
-                        8.0
-                    })
+            let style_source = source.clone();
+            let allocation = f.clone();
+            let pads = b.cell(
+                [style_source.dependency(), allocation.dependency()],
+                move || {
+                    let facts = allocation.get_val();
+                    let checkbox = style_source.get_val().checkbox;
+                    let original = cell_inline_padding(checkbox, None);
+                    let used = cell_inline_padding(
+                        checkbox,
+                        if facts.expanded_width.is_some() {
+                            facts.width
+                        } else {
+                            None
+                        },
+                    );
+                    // Keep content positioned after its inline padding even when the projected
+                    // box becomes narrower than that padding.
+                    let spare_left = original[0] - used[0];
+                    // The narrow view clamps the available content width to zero at the
+                    // original left inset. This is also the physical RTL alignment edge.
+                    (used, [spare_left, -spare_left])
+                },
+            );
+            let left = pads.clone();
+            let right = pads.clone();
+            root.pad_left(&b.cell([left.dependency()], move || {
+                taffy::LengthPercentage::length(left.get_val().0[0])
+            }))
+            .pad_right(&b.cell([right.dependency()], move || {
+                taffy::LengthPercentage::length(right.get_val().0[1])
+            }));
+            let left = pads.clone();
+            content
+                .margin_left(&b.cell([left.dependency()], move || {
+                    taffy::LengthPercentageAuto::length(left.get_val().1[0])
+                }))
+                .margin_right(&b.cell([pads.dependency()], move || {
+                    taffy::LengthPercentageAuto::length(pads.get_val().1[1])
                 }));
             if kind == Kind::Cell {
                 root.pad_top(px(8.0)).pad_bottom(px(8.0));

@@ -2,7 +2,7 @@
 mod columns;
 mod rows;
 
-pub(super) use columns::{CellWidth, columns};
+pub(super) use columns::{CellWidth, DeclaredColumn, columns};
 pub(super) use rows::{BlockLength, CellHeight, GridHeight, SectionHeight, block_layout};
 
 #[cfg(test)]

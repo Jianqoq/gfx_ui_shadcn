@@ -14,8 +14,9 @@ cases.add_argument('--block-sizing',action='store_true')
 cases.add_argument('--caption-sizing',action='store_true')
 cases.add_argument('--cell-wrapping',action='store_true')
 cases.add_argument('--columns',action='store_true')
+cases.add_argument('--column-collapse',action='store_true')
 args=parser.parse_args();folder=root/args.folder
-capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-columns' if args.columns else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
+capture='table-cell-wrapping' if args.cell_wrapping else 'table-caption-sizing' if args.caption_sizing else 'table-block-sizing' if args.block_sizing else 'table-sizing' if args.inline_sizing else 'table-columns' if args.columns else 'table-column-collapse' if args.column_collapse else 'table-rtl' if args.rtl else 'table-controls' if args.controls else 'table-sections' if args.sections else 'table-spans' if args.row_spans else 'tables'
 reference=root/'tests/fixtures/tables-browser.json' if capture=='tables' else folder/f'browser-{capture}.json'
 source=json.loads(reference.read_text(encoding='utf-8'))
 errors=[];count=0;deltas=[]
@@ -99,6 +100,56 @@ if args.paint:
  anchors=0
  for scene in source:
   style=scene['style'];nodes={r['id']:r for r in scene['rows']}
+  if args.column_collapse:
+   native=pixels(folder/f'native-{capture}-{style}.png')
+   browser=pixels(folder/f'browser-{capture}-{style}.png')
+   for ident,node in nodes.items():
+    if not ident.endswith('-content'):
+     continue
+    cell=nodes[ident.removesuffix('-content')]['box']
+    box=node['box']
+    y=round(box['y']+box['height']/2)
+    start=max(int(min(cell['x'],box['x']))-2,0)
+    stop=min(round(max(cell['x']+cell['width'],box['x']+box['width']))+2,1040)
+    for x in range(start,stop):
+     assert max(abs(a-b) for a,b in zip(native(x,y),browser(x,y)))<=2,(style,ident,x,y,native(x,y),browser(x,y))
+     samples+=1
+   for mode in ['light','dark']:
+    prefix=f'{mode}-collapse-interaction-body-cell-'
+    partial=nodes[prefix+'1-0']['box']
+    button=nodes[prefix+'1-0-control']['box']
+    collapsed=nodes[prefix+'2-1-control']['box']
+    for box,x,painted in [(button,round(partial['x']+partial['width'])+4,True),
+                          (collapsed,round(collapsed['x'])+16,False)]:
+     y=round(box['y'])+4
+     background=browser(x,round(box['y'])-3)
+     assert (browser(x,y)!=background)==painted,(style,mode,'reference overflow paint',x,y)
+     assert max(abs(a-b) for a,b in zip(native(x,y),browser(x,y)))<=2,(style,mode,'overflow paint',x,y)
+     samples+=1
+   for entry in scene['textLines']:
+    ident=entry['id']
+    box=nodes[ident]['box']
+    bottom=round(box['y']+box['height'])
+    line_height=round(float(nodes[ident]['line'].removesuffix('px')))
+    lines=entry['lines']
+    left=round(lines[0]['x'])
+    viewport=(left-1,max(round(line['right']) for line in lines)+2)
+    visible=[line for line in lines if line['bottom']<=bottom]
+    assert len(visible)==2,(style,ident,'visible text lines',visible)
+    for index,line in enumerate(visible):
+     top=round(line['y']-1)
+     actual,native_profile=line_ink(native,viewport,top,line_height)
+     expected,browser_profile=line_ink(browser,viewport,top,line_height)
+     assert actual and expected and all(abs(a-b)<=2 for a,b in zip(actual,expected)),(style,ident,index,actual,expected)
+     similarity=ink_similarity(native_profile,browser_profile)
+     assert similarity>=0.85,(style,ident,index,'visible glyph pattern',similarity)
+     anchors+=1
+    # The final line boxes extend beyond the preserved row; the table viewport clips their ink.
+    for x in range(*viewport):
+     for y in range(bottom+1,bottom+8):
+      assert native(x,y)==browser(x,y)==browser(viewport[0]-3,y),(style,ident,'wrap viewport clip',x,y)
+      samples+=1
+   continue
   if args.columns:
    native=pixels(folder/f'native-{capture}-{style}.png')
    browser=pixels(folder/f'browser-{capture}-{style}.png')

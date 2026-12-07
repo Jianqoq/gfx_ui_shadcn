@@ -29,6 +29,9 @@ pub fn cases() -> Value {
         "table-spans" => include_str!("../../tests/fixtures/table-row-span-cases.json"),
         "table-rtl" => include_str!("../../tests/fixtures/table-rtl-cases.json"),
         "table-columns" => include_str!("../../tests/fixtures/table-column-cases.json"),
+        "table-column-collapse" => {
+            include_str!("../../tests/fixtures/table-column-collapse-cases.json")
+        }
         "table-sizing" => include_str!("../../tests/fixtures/table-inline-sizing-cases.json"),
         "table-block-sizing" => include_str!("../../tests/fixtures/table-block-sizing-cases.json"),
         "table-caption-sizing" => {
@@ -55,6 +58,8 @@ pub fn capture_name() -> &'static str {
         "table-sizing"
     } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMNS").is_some() {
         "table-columns"
+    } else if std::env::var_os("SHADCN_TEST_TABLE_COLUMN_COLLAPSE").is_some() {
+        "table-column-collapse"
     } else if std::env::var_os("SHADCN_TEST_TABLE_RTL").is_some() {
         "table-rtl"
     } else if std::env::var_os("SHADCN_TEST_TABLE_CONTROLS").is_some() {
@@ -496,6 +501,7 @@ fn column_groups(
         host.push_with::<TableColumnGroup, _>(move |part, ctx| {
             part.configure(ctx, &theme)?;
             part.set_span(group["span"].as_u64().unwrap_or(1) as usize);
+            part.set_column_visibility(ctx, column_visibility(&group))?;
             if let Some(sizing) = inline_sizing(&group)? {
                 part.set_inline_sizing(ctx, sizing)?;
             }
@@ -507,6 +513,7 @@ fn column_groups(
                         .push_with::<TableColumn, _>(move |part, ctx| {
                             part.configure(ctx, &theme)?;
                             part.set_span(column["span"].as_u64().unwrap_or(1) as usize);
+                            part.set_column_visibility(ctx, column_visibility(&column))?;
                             if let Some(sizing) = inline_sizing(&column)? {
                                 part.set_inline_sizing(ctx, sizing)?;
                             }
@@ -520,6 +527,14 @@ fn column_groups(
         .map_err(anyhow::Error::from)?;
     }
     Ok(())
+}
+
+fn column_visibility(column: &Value) -> TableColumnVisibility {
+    match column["visibility"].as_str() {
+        Some("collapse") => TableColumnVisibility::Collapse,
+        Some("visible") => TableColumnVisibility::Visible,
+        _ => TableColumnVisibility::Inherit,
+    }
 }
 
 fn caption(
@@ -605,7 +620,10 @@ fn block_sizing(value: &Value) -> anyhow::Result<Option<TableBlockSizing>> {
         .transpose()
 }
 pub fn viewport_height() -> u32 {
-    if capture_name() == "table-caption-sizing" {
+    if matches!(
+        capture_name(),
+        "table-caption-sizing" | "table-column-collapse"
+    ) {
         1344
     } else {
         1100
