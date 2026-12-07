@@ -63,6 +63,7 @@ pub(super) fn install(
             .inset_right(px(0.0))
             .inset_bottom(px(0.0))
             .scoped_foreground(true);
+        ctx.register_foreground_owner(root.id())?;
     }
     if matches!(kind, Kind::Badge | Kind::Count | Kind::Fallback) {
         root.align_items(align_center())

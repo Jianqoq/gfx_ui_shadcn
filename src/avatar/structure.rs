@@ -17,7 +17,6 @@ pub(super) struct Facts {
     pub ancestor_size: Option<AvatarSize>,
     pub group_ring: bool,
     pub overlap: bool,
-    pub has_badge: bool,
 }
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
@@ -25,7 +24,6 @@ pub(super) type Part = crate::part_index::Part<Family>;
 struct GroupFacts {
     size: AvatarSize,
     last_child: Option<ElementId>,
-    has_badge: bool,
 }
 
 impl IndexFamily for Family {
@@ -47,7 +45,6 @@ impl IndexFamily for Family {
                     GroupFacts {
                         size: AvatarSize::Default,
                         last_child: data.source_child_edges(ctx, id)?.map(|(_, last)| last),
-                        has_badge: false,
                     },
                 );
             }
@@ -55,7 +52,6 @@ impl IndexFamily for Family {
         for (&id, entry) in live {
             let size = entry.scope.get().unwrap_or_default();
             let mut ancestor_size = None;
-            let mut badge_scope_found = false;
             // Base Avatar context remains logical. Its CSS selectors match
             // physical source ancestors and stop at a source Portal.
             for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
@@ -67,14 +63,10 @@ impl IndexFamily for Family {
                         parent.scope.get().unwrap_or_default(),
                     ));
                 }
-                if let Some(group) = groups.get_mut(&ancestor) {
-                    if entry.kind == Kind::Avatar {
-                        group.size = cascade_size(group.size, size);
-                    }
-                    if entry.kind == Kind::Badge && !badge_scope_found {
-                        group.has_badge = true;
-                        badge_scope_found = true;
-                    }
+                if entry.kind == Kind::Avatar
+                    && let Some(group) = groups.get_mut(&ancestor)
+                {
+                    group.size = cascade_size(group.size, size);
                 }
             }
             let f = out.get_mut(&id).unwrap();
@@ -86,9 +78,6 @@ impl IndexFamily for Family {
                 f.overlap = group.last_child != Some(id);
                 f.group_ring = entry.kind == Kind::Avatar;
             }
-        }
-        for (&id, group) in &groups {
-            out.get_mut(&id).unwrap().has_badge = group.has_badge;
         }
         for (&id, entry) in live {
             if entry.kind != Kind::Count {

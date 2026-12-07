@@ -186,13 +186,13 @@ projection now gives the detached badge its intrinsic 16px SVG, uses the
 overlap. Avatar's image loading context continues across the Portal, so a
 successful load retires the portaled fallback through the same provider.
 
-Each badge uses the foreground scope of its nearest source AvatarGroup.
-A group enables that scope when it has a badge assigned to it. The old
-per-Avatar paint list sorted the badge after its own
-image and border, so the next Avatar could still hide it. The group now records
-its marked badges in front of the ordinary sibling surfaces while retaining
-their original geometry and pointer-event ancestry. The scope respects
-intervening native clip/effect layers and keeps the layout and semantic order.
+Badges register with the native window's foreground scopes. The previous
+per-AvatarGroup scope gave one group's next sibling a chance to obscure
+its badges and did not apply to independent Avatars. In the resulting
+window projection, independent Avatars and adjacent groups share the
+ordinary foreground queue. Native hard clips and each Portal surface own
+their respective scopes. Paint and pointer order use the same accepted
+frame's foreground targets with the original event paths and geometry.
 
 ## Evidence and commands
 
@@ -209,9 +209,10 @@ updates when a source boundary changes without a logical tree mutation.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
 and light/dark themes. `examples/avatars.rs` opens real native windows from the same 15 authored
 cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
-compares 204 nonempty native/browser boxes (maximum raw delta 0.010406px), 56
-text-free image/border/blend pixels, 320 SVG stroke transect samples and four
-overlap pixels. Each overlap pixel distinguishes the foreground badge from
+compares 284 nonempty native/browser boxes, 56 text-free image/border/blend
+pixels, 320 SVG stroke transect samples and 16 overlap pixels. The overlap
+cases cover a group, independent Avatars, adjacent groups and a hard-clipped
+row. Each overlap pixel distinguishes the foreground badge from
 the following Avatar's fallback. Fractional side edges are still covered geometrically but
 are omitted from exact pixel samples because native/browser edge coverage differs. This is not
 a claim of full raster equality.
@@ -254,8 +255,14 @@ cropped a wide replacement and restored the full fallback slot after removal.
 
 ## Remaining fidelity gates
 
+An authored zero translation establishes a CSS stacking context. In the
+same overlapping pair, adding that transform makes Chromium paint the
+later fallback at the probe point (RGB 245). The equivalent native
+Motion target still paints the promoted badge there (RGB 23).
+[CSS transform rendering model](https://www.w3.org/TR/css-transforms-1/#transform-rendering)
+
 Verify additional physical window deadlines, broader nested/render-as composition,
-badge stacking across AvatarGroup boundaries and independent Avatars, fractional/DPR
+authored transform/effect stacking, fractional/DPR
 raster/resize/theme matrices and complete text pixel review. Application
 IO/srcset choice belongs to the application resource boundary. These are required follow-up gates,
 not an exception reducing the full registry/App migration objective.

@@ -167,5 +167,34 @@
     "kind": "count",
     "id": "standalone-count",
     "text": "+4"
+  },
+  {
+    "kind": "row",
+    "id": "standalone-overlap",
+    "children": [
+      {"kind":"avatar","id":"standalone-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8},
+      {"kind":"avatar","id":"standalone-overlap-b","size":"default","fallback":"AL"}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "cross-group-overlap",
+    "children": [
+      {"kind":"group","id":"first-overlap-group","margin_right":-8,"children":[
+        {"kind":"avatar","id":"cross-group-overlap-a","size":"default","fallback":"AL","badge":true}
+      ]},
+      {"kind":"group","id":"second-overlap-group","children":[
+        {"kind":"avatar","id":"cross-group-overlap-b","size":"default","fallback":"AL"}
+      ]}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "clipped-overlap",
+    "clip": true,
+    "children": [
+      {"kind":"avatar","id":"clipped-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8},
+      {"kind":"avatar","id":"clipped-overlap-b","size":"default","fallback":"AL"}
+    ]
   }
 ]

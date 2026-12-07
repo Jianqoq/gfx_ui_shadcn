@@ -27,13 +27,13 @@ for case in references:
                     assert max(abs(x-y) for x,y in zip(a.getpixel(point),b.getpixel(point)))<=5,(style,name,'SVG stroke width/phase',point,a.getpixel(point),b.getpixel(point))
                     pixels+=1
     for mode in ['light','dark']:
-        badge = source[f'{mode}-group-default-a-badge']['box']
-        # This point is inside the first badge and inside the later Avatar.
-        # Matching boxes alone cannot detect the later surface hiding the badge.
-        point = (round(badge['x'] + badge['width'] - 2), round(badge['y'] + 3))
-        actual, expected = a.getpixel(point), b.getpixel(point)
-        assert max(abs(x-y) for x,y in zip(actual,expected)) <= 2, (style, mode, 'overlapping badge', point, actual, expected)
-        pixels += 1
+        for case_name in ('group-default', 'standalone-overlap', 'cross-group-overlap', 'clipped-overlap'):
+            badge = source[f'{mode}-{case_name}-a-badge']['box']
+            # This point is inside the first badge and inside the later Avatar.
+            point = (round(badge['x'] + badge['width'] - 2), round(badge['y'] + 3))
+            actual, expected = a.getpixel(point), b.getpixel(point)
+            assert max(abs(x-y) for x,y in zip(actual,expected)) <= 2, (style, mode, case_name, point, actual, expected)
+            pixels += 1
         for name in ['default','small','large','missing','no-src']:
             box=source[f'{mode}-{name}']['box']
             for dx,dy in [(box['width']/2,0),(0,box['height']/2),(box['width']/2,2)]:

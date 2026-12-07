@@ -20,12 +20,14 @@ try {
   assert.equal(get("badge-small-badge-icon").display,"none");assert.equal(get("group-mixed-count").box.width,24);assert.equal(get("group-hidden-count").box.width,24);
   assert.equal(get("default").after.blend,"darken");assert.equal(rows.find(r=>r.id==='dark-default').after.blend,"lighten");
   for (const mode of ["light", "dark"]) {
-    const id = `${mode}-group-default-a-badge`;
-    const box = rows.find(row => row.id === id).box;
-    const top = await page.evaluate(({x, y, width}) =>
-      document.elementFromPoint(x + width - 2, y + 3)?.closest("[data-testid]")?.dataset.testid,
-      box);
-    assert.equal(top, id);
+    for (const group of ["group-default", "standalone-overlap", "cross-group-overlap", "clipped-overlap"]) {
+      const id = `${mode}-${group}-a-badge`;
+      const box = rows.find(row => row.id === id).box;
+      const top = await page.evaluate(({x, y, width}) =>
+        document.elementFromPoint(x + width - 2, y + 3)?.closest("[data-testid]")?.dataset.testid,
+        box);
+      assert.equal(top, id);
+    }
   }
   await page.screenshot({path:path.join(artifacts,`browser-avatars-${style}.png`)});all.push({style,rows});
  }

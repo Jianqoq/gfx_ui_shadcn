@@ -44,10 +44,26 @@ fn node(
     let mode = mode.to_owned();
     let id = format!("{mode}-{}", v["id"].as_str().unwrap());
     match v["kind"].as_str().unwrap() {
+        "row" => {
+            host.push_with::<DynChildren, _>(move |row, _| {
+                row.flex_direction(flex_row())
+                    .width(px(56.0))
+                    .height(px(32.0));
+                row.clip_children(v["clip"] == true).automation_id(id);
+                for child in v["children"].as_array().unwrap() {
+                    node(&row.handle(), child, &theme, &mode)?;
+                }
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
+        }
         "group" => {
             host.push_with::<AvatarGroup, _>(move |g, ctx| {
                 g.configure(ctx, &theme)?;
                 g.automation_id(id);
+                if let Some(margin) = v["margin_right"].as_f64() {
+                    g.margin_right(px(margin as f32));
+                }
                 for child in v["children"].as_array().unwrap() {
                     node(&g.root.handle(), child, &theme, &mode)?;
                 }
@@ -91,6 +107,9 @@ fn node(
                     },
                 )?;
                 a.automation_id(id.clone());
+                if let Some(margin) = v["margin_right"].as_f64() {
+                    a.margin_right(px(margin as f32));
+                }
                 if v["hidden"] == true {
                     a.visible(false);
                 }

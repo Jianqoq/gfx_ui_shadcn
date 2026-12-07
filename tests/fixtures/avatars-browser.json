@@ -1353,6 +1353,506 @@
         }
       },
       {
+        "id": "light-standalone-overlap",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a-fallback",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a-badge",
+        "box": {
+          "x": 211.328125,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-b",
+        "box": {
+          "x": 213.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-b-fallback",
+        "box": {
+          "x": 213.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-first-overlap-group",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a-fallback",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a-badge",
+        "box": {
+          "x": 376.65625,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-second-overlap-group",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-b",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-b-fallback",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a-fallback",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a-badge",
+        "box": {
+          "x": 46,
+          "y": 830,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-b",
+        "box": {
+          "x": 48,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-b-fallback",
+        "box": {
+          "x": 48,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
         "id": "dark-default",
         "box": {
           "x": 544,
@@ -2682,6 +3182,506 @@
         "box": {
           "x": 544,
           "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a-fallback",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a-badge",
+        "box": {
+          "x": 731.328125,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-b",
+        "box": {
+          "x": 733.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-b-fallback",
+        "box": {
+          "x": 733.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-first-overlap-group",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a-fallback",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a-badge",
+        "box": {
+          "x": 896.65625,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-second-overlap-group",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-b",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-b-fallback",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a-fallback",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a-badge",
+        "box": {
+          "x": 566,
+          "y": 830,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-b",
+        "box": {
+          "x": 568,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-b-fallback",
+        "box": {
+          "x": 568,
+          "y": 808,
           "width": 32,
           "height": 32
         },
@@ -4058,6 +5058,506 @@
         }
       },
       {
+        "id": "light-standalone-overlap",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a-fallback",
+        "box": {
+          "x": 189.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-a-badge",
+        "box": {
+          "x": 211.328125,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-b",
+        "box": {
+          "x": 213.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-standalone-overlap-b-fallback",
+        "box": {
+          "x": 213.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-first-overlap-group",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a-fallback",
+        "box": {
+          "x": 354.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-a-badge",
+        "box": {
+          "x": 376.65625,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-second-overlap-group",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-b",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-cross-group-overlap-b-fallback",
+        "box": {
+          "x": 378.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.145 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a-fallback",
+        "box": {
+          "x": 24,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-a-badge",
+        "box": {
+          "x": 46,
+          "y": 830,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "oklch(0.205 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-b",
+        "box": {
+          "x": 48,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.145 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "darken",
+          "border": "1px",
+          "color": "oklch(0.922 0 0)"
+        }
+      },
+      {
+        "id": "light-clipped-overlap-b-fallback",
+        "box": {
+          "x": 48,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.556 0 0)"
+        }
+      },
+      {
         "id": "dark-default",
         "box": {
           "x": 544,
@@ -5387,6 +6887,506 @@
         "box": {
           "x": 544,
           "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a-fallback",
+        "box": {
+          "x": 709.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-a-badge",
+        "box": {
+          "x": 731.328125,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-b",
+        "box": {
+          "x": 733.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-standalone-overlap-b-fallback",
+        "box": {
+          "x": 733.328125,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-first-overlap-group",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a-fallback",
+        "box": {
+          "x": 874.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-a-badge",
+        "box": {
+          "x": 896.65625,
+          "y": 750,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-second-overlap-group",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-b",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-cross-group-overlap-b-fallback",
+        "box": {
+          "x": 898.65625,
+          "y": 728,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 56,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.985 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "-8px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a-fallback",
+        "box": {
+          "x": 544,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.708 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-a-badge",
+        "box": {
+          "x": 566,
+          "y": 830,
+          "width": 10,
+          "height": 10
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.205 0 0)",
+        "background": "oklch(0.922 0 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "normal",
+          "border": "0px",
+          "color": "oklch(0.205 0 0)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-b",
+        "box": {
+          "x": 568,
+          "y": 808,
+          "width": 32,
+          "height": 32
+        },
+        "display": "flex",
+        "font": "14px",
+        "line": "20px",
+        "color": "oklch(0.985 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "3.35544e+07px",
+        "margin": [
+          "0px",
+          "0px"
+        ],
+        "status": null,
+        "after": {
+          "blend": "lighten",
+          "border": "1px",
+          "color": "oklch(1 0 0 / 0.1)"
+        }
+      },
+      {
+        "id": "dark-clipped-overlap-b-fallback",
+        "box": {
+          "x": 568,
+          "y": 808,
           "width": 32,
           "height": 32
         },

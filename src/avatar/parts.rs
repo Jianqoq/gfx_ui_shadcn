@@ -108,10 +108,6 @@ macro_rules! plain {
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 let part = self.part.as_ref().unwrap();
                 part.prepare(ctx)?;
-                if part.kind() == Kind::Group {
-                    self.root.foreground_scope(part.facts().get_val().has_badge);
-                    return Ok(());
-                }
                 skin::prepare_svg(ctx, self.root.id(), part)
             }
             pub fn configure(
