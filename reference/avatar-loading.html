@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8"><title>Avatar loading reference</title></head>
+  <head>
+    <meta charset="utf-8">
+    <title>Avatar loading reference</title>
+    <style>
+      .avatar-image-motion { opacity: 1; transition: opacity 800ms linear; }
+      .avatar-image-motion[data-starting-style],
+      .avatar-image-motion[data-ending-style] { opacity: 0; }
+    </style>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/avatar-loading.tsx"></script>

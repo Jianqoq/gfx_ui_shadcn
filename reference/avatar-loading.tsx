@@ -36,6 +36,7 @@ function Lifecycle() {
   const image = config.showImage && (
     <AvatarImage
       data-testid="image"
+      className={query.has("motion") ? "avatar-image-motion" : undefined}
       src={config.src}
       srcSet={config.srcSet}
       crossOrigin={config.crossOrigin}

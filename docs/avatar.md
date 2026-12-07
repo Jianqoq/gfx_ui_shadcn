@@ -76,6 +76,43 @@ image, cross-origin `srcSet` and cleanup. It records the observed image status
 sequence in `artifacts/avatar-loading/browser-loading.json`. Native callers
 publish equivalent loading states from their resource boundary.
 
+### Authored image motion
+
+Configure the image's Motion recipe before loading or while the same surface is
+retained. This recipe applies an 800ms opacity tween to entry and exit:
+
+```rust,ignore
+use gfx_ui_shadcn::gfx_ui::motion::{Ease, MotionProps, tween, visual};
+
+image.set_motion(
+    ctx,
+    MotionProps::new()
+        .initial(visual().opacity(0.0))
+        .animate(visual().opacity(1.0))
+        .exit(visual().opacity(0.0))
+        .transition(tween(800.0).easing(Ease::Linear)),
+)?;
+```
+
+The image controller publishes loading status immediately so fallback content
+can appear. Its keyed Motion surface keeps the previous decoded brush through
+exit. A new decoded source before removal reuses the same key and updates its
+brush. The normal Motion membership retires the outgoing hit and semantic
+surface while keeping it available for paint. The image controller exposes the
+retained element via `image_id()` until the host commits removal.
+
+The keyed host replaces the image's former single slot. Code styling the image
+root can continue to use `AvatarImage` layout setters and `inner.surface_mut()`.
+The ordinary recipe supplies no authored animation targets.
+
+The browser fixture verifies exit and reversal in all four profiles. Run the
+`avatar_motion` Release example with `SHADCN_CAPTURE=1` to check actual DX12
+paint while the previous image is exiting, the replacement brush on the same
+image identity, and the final fallback after removal.
+
+[DX12 exit paint](screenshots/native-avatar-motion-vega-dark-exit.png) and
+[the resumed image](screenshots/native-avatar-motion-vega-dark-resumed.png).
+
 ## Source styling
 
 Default/small/large root sizes are 32/24/40px. Fallback is 14px/20px, or 12px/16px under a small
@@ -138,14 +175,27 @@ Clippy, and the independent installed-source consumer passed. The DX12 visual
 rerun matched all 200 reference boxes and 376 paint samples, with a maximum
 box deviation of 0.010406px.
 
+The image Motion update passed 1,782 workspace Release tests across 184
+suites, with seven ignored, including the independent installed-source
+consumer. Documentation checks, formatting and strict all-target Clippy
+passed. All four Nova and Vega light/dark profiles passed the browser and
+DX12 lifecycle checks. The default DX12 appearance rerun passed all 200
+reference boxes and 376 paint samples.
+
 ## Remaining fidelity gates
 
-Caller-authored image transitions need a separate native acceptance case.
-With an authored 800ms opacity transition, the pinned browser keeps the
-exiting image mounted while the fallback is present. A decoded source that
-returns during exit restores the same image element. When the new source
-fails, the image detaches after the exit transition finishes. This sequence
-was observed in Nova and Vega across both palettes.
+CSS-specific reversal duration and platform accessibility during a painted
+image exit need additional source comparisons. During the overlap in the
+32px fixture, the browser's replaced image keeps its intrinsic minimum and
+the fallback starts 32px from the left edge. The native flex flow starts
+the fallback at 14.425px. The Motion acceptance covers exit paint, reversal
+on renewed readiness, and terminal removal. Replaced-element sizing during
+this overlap remains a separate layout gate. A reproduction using the
+same official Taffy version and native leaf measurement restored the
+32px inset when the image supplied its intrinsic size, even through the
+presence host. The native image currently paints through an absolute
+child, leaving its intrinsic contribution empty. See
+[CSS Flexbox automatic minimum size](https://www.w3.org/TR/css-flexbox-1/#min-size-auto).
 
 Verify additional physical window deadlines, broad nested/render-as composition,
 detached/portal styling, arbitrary badge wrappers/stacking and

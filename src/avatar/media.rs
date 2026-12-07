@@ -50,6 +50,10 @@ impl Drop for ImageLease {
     }
 }
 impl Image {
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.0.owner.validate(ctx)
+    }
+
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
         let bindings = Bindings::default();
         bindings.attach(ctx, owner.id())?;
@@ -81,7 +85,7 @@ impl Image {
         state: &AvatarImageState,
         events: AvatarImageEvents,
     ) -> anyhow::Result<()> {
-        self.0.owner.validate(ctx)?;
+        self.validate(ctx)?;
         context.validate(ctx)?;
         self.0.bindings.clear();
         self.0
@@ -104,7 +108,7 @@ impl Image {
         Ok(())
     }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        self.0.owner.validate(ctx)?;
+        self.validate(ctx)?;
         let Some(input) = self.0.input.borrow().clone() else {
             return Ok(());
         };

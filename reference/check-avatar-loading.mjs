@@ -51,6 +51,12 @@ const waitStatus = (page, status) =>
 const waitTwoFrames = page =>
   page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 
+const readyImage = (page, url) => page.evaluate(async src => {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+}, url)
+
 async function verify(page, style, mode) {
   await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}`)
   const image = page.getByTestId("image")
@@ -98,11 +104,7 @@ async function verify(page, style, mode) {
   assert.equal(await fallback.count(), 1)
 
   const readyUrl = `${origin}/avatar-lifecycle/cached.png`
-  await page.evaluate(async url => {
-    const cached = new Image()
-    cached.src = url
-    await cached.decode()
-  }, readyUrl)
+  await readyImage(page, readyUrl)
   await configure(page, { src: readyUrl })
   await image.waitFor()
   await fallback.waitFor({ state: "detached" })
@@ -143,6 +145,54 @@ async function verify(page, style, mode) {
   return { style, mode, events, zeroReplacementStayedHidden: true, cachedImageReachedNewOwner: true }
 }
 
+async function verifyMotion(page, style, mode) {
+  await page.goto(`${origin}/avatar-loading.html?style=${style}&mode=${mode}&motion`)
+  const image = page.getByTestId("image")
+  const fallback = page.getByTestId("fallback")
+  const ending = page.locator("[data-testid=image][data-ending-style]")
+  const readyUrl = `${origin}/avatar-lifecycle/motion-cached.png`
+  await fallback.waitFor()
+  await readyImage(page, readyUrl)
+  await configure(page, { showImage: true, src: readyUrl })
+  await page.waitForFunction(() => {
+    const image = document.querySelector("[data-testid=image]")
+    return image && !image.hasAttribute("data-starting-style") && getComputedStyle(image).opacity === "1"
+  })
+  const original = await image.elementHandle()
+
+  await configure(page, { src: `${origin}/avatar-lifecycle/held.png` })
+  await ending.waitFor({ state: "attached" })
+  await fallback.waitFor()
+  const exit = await ending.evaluate((image, original) => ({
+    sameImage: image === original && image.isConnected,
+    duration: image.getAnimations()[0]?.effect?.getTiming().duration,
+    imageWidth: image.getBoundingClientRect().width,
+    fallbackWidth: document.querySelector("[data-testid=fallback]").getBoundingClientRect().width,
+    fallbackInset: document.querySelector("[data-testid=fallback]").getBoundingClientRect().left
+      - document.querySelector("[data-testid=avatar]").getBoundingClientRect().left,
+  }), original)
+  assert.equal(exit.sameImage, true)
+  assert.equal(exit.duration, 800)
+  assert.ok(exit.imageWidth > 0 && exit.fallbackWidth > 0)
+  await configure(page, { src: readyUrl })
+  await waitStatus(page, "loaded")
+  await ending.waitFor({ state: "detached" })
+  await fallback.waitFor({ state: "detached" })
+  assert.ok(await image.evaluate((node, original) => node === original, original))
+  await image.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)))
+
+  await configure(page, { src: `${origin}/avatar-lifecycle/missing.png` })
+  await ending.waitFor({ state: "attached" })
+  await fallback.waitFor()
+  await image.waitFor({ state: "detached" })
+  await original.dispose()
+  held.get("/held.png")?.()
+  held.delete("/held.png")
+  const events = await orderedEvents(page)
+  assert.deepEqual(events, ["loaded", "loading", "loaded", "loading", "error"])
+  return { style, mode, exit, events, retainedThroughReversal: true }
+}
+
 let browser
 try {
   await server.listen()
@@ -151,6 +201,7 @@ try {
     headless: true,
   })
   const profiles = []
+  const motion = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
       const context = await browser.newContext()
@@ -159,12 +210,18 @@ try {
       } finally {
         await context.close()
       }
+      const motionContext = await browser.newContext()
+      try {
+        motion.push(await verifyMotion(await motionContext.newPage(), style, mode))
+      } finally {
+        await motionContext.close()
+      }
     }
   }
   await fs.mkdir(output, { recursive: true })
   await fs.writeFile(path.join(output, "browser-loading.json"),
-    JSON.stringify({ browser: browser.version(), profiles }, null, 2) + "\n")
-  console.log("Official Avatar: four profiles passed delay replacement, cached image ownership and request lifecycle checks")
+    JSON.stringify({ browser: browser.version(), profiles, motion }, null, 2) + "\n")
+  console.log("Official Avatar: four profiles passed loading lifecycle and authored image exit/reversal checks")
 } finally {
   await browser?.close()
   for (const complete of held.values()) complete()

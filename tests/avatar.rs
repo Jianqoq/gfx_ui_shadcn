@@ -501,6 +501,90 @@ fn a_ready_image_publishes_its_current_status_to_a_replacement_avatar() {
 }
 
 #[test]
+fn authored_image_exit_retains_the_surface_and_loading_reverses_it() {
+    use gfx_ui_shadcn::gfx_ui::motion::{Ease, MotionProps, tween, visual};
+    use std::time::Duration;
+
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let context = avatar.context();
+        let state = AvatarImageState::default();
+        let mut image = AvatarImage::build(ctx).unwrap();
+        image
+            .set_motion(
+                ctx,
+                MotionProps::new()
+                    .initial(visual().opacity(0.0))
+                    .animate(visual().opacity(1.0))
+                    .exit(visual().opacity(0.0))
+                    .transition(tween(800.0).easing(Ease::Linear)),
+            )
+            .unwrap();
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps::default(),
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        let first = ImageBrush::from_rgba8(1, 1, vec![255, 0, 0, 255]).unwrap();
+        let second = ImageBrush::from_rgba8(1, 1, vec![0, 0, 255, 255]).unwrap();
+        state.source.set(AvatarImageSource::Ready(first));
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let id = image.image_id().unwrap();
+        let seek = |ctx: &mut gfx_ui_shadcn::gfx_ui::build::BuildContext<'_>, time| {
+            // The real frame drains track replacement before its next sample.
+            ctx.motion_manager.update_animations().unwrap();
+            ctx.motion_manager
+                .seek_component_animations(&id, Duration::from_millis(time))
+                .unwrap_or_else(|error| panic!("seek at {time}ms failed: {error}"));
+            ctx.motion_manager.update_animations().unwrap();
+        };
+        seek(ctx, 800);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+
+        state.source.set(AvatarImageSource::Loading);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(
+            context.loading_status().unwrap(),
+            ImageLoadingStatus::Loading
+        );
+        assert_eq!(image.image_id(), Some(id));
+        seek(ctx, 300);
+        state.source.set(AvatarImageSource::Ready(second));
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.image_id(), Some(id));
+        assert_eq!(
+            context.loading_status().unwrap(),
+            ImageLoadingStatus::Loaded
+        );
+        seek(ctx, 800);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+
+        image
+            .set_motion(
+                ctx,
+                MotionProps::new()
+                    .animate(visual().opacity(1.0))
+                    .exit(visual().opacity(0.0))
+                    .transition(tween(400.0).easing(Ease::Linear)),
+            )
+            .unwrap();
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.image_id(), Some(id));
+        state.source.set(AvatarImageSource::Error);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.image_id(), Some(id));
+        seek(ctx, 400);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.image_id(), None);
+        assert!(!ctx.tree.has_node(id));
+    });
+}
+
+#[test]
 fn reconfiguring_visible_fallback_updates_props_and_rebinds_palette_in_place() {
     use gfx_ui_shadcn::{
         gfx_ui::{Brush, build::BuildContext, semantics::AutomationSnapshot, text::TextStyleScope},

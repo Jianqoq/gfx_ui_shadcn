@@ -1,15 +1,17 @@
-//! Loaded image nodes are real clipped image surfaces; the controller survives source changes.
+//! Loaded image surfaces retain their native identity through authored Motion exits.
 use super::{
     AvatarContext, AvatarImageEvents, AvatarImageProps, AvatarImageState, ImageLoadingStatus, media,
 };
-use crate::{bindings::Bindings, native_alias::native_alias};
+use crate::{bindings::Bindings, native_alias::native_alias, owner::on_native_retire};
 use gfx_ui::{
+    Brush,
     build::{BuildContext, Widget},
-    elements::{DynSlot, Rect},
+    elements::Rect,
     ids::ElementId,
     layout::StyleExt,
     lib::taffy::Position,
     macros::{WidgetTrace, component},
+    motion::{AnimatePresence, MotionProps, PresenceChild},
     prelude::*,
     props::BorderRadius,
     scene::scene_ctx::SceneCtx,
@@ -24,22 +26,27 @@ struct Attributes {
 #[derive(WidgetTrace)]
 pub struct AvatarImage {
     #[widget_trace]
-    pub inner: Box<DynSlot>,
+    pub inner: Box<AnimatePresence<()>>,
     media: media::Image,
-    shown: bool,
+    requested: bool,
     attributes: State<Attributes>,
-    image_id: StateCell<Option<ElementId>>,
+    motion: State<MotionProps>,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<AvatarImage>> {
-    let mut inner = DynSlot::build(ctx)?;
+    let mut inner = AnimatePresence::build(ctx)?;
     inner.width(pct(100.0)).height(pct(100.0));
     let media = media::Image::new(ctx, inner.as_ref())?;
+    let motion = State::new(MotionProps::new().inherit(false));
+    let retired = motion.clone();
+    on_native_retire(ctx, inner.as_ref(), move || {
+        retired.set(MotionProps::default())
+    })?;
     Ok(Box::new(AvatarImage {
         inner,
         media,
-        shown: false,
+        requested: false,
         attributes: State::new(Attributes::default()),
-        image_id: StateCell::new(None),
+        motion,
     }))
 }
 fn before(
@@ -48,36 +55,30 @@ fn before(
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     v.media.prepare(ctx)?;
-    let show = v.media.status() == ImageLoadingStatus::Loaded;
-    if v.shown != show {
-        v.shown = show;
-        if show {
+    let ready = v.media.status() == ImageLoadingStatus::Loaded;
+    if v.requested != ready {
+        if ready {
             let media = v.media.clone();
             let attributes = v.attributes.clone();
-            let image_id = v.image_id.clone();
-            v.inner
-                .handle()
-                .set_with::<ImageSurface, _>(move |surface, ctx| {
-                    surface.configure(ctx, &media, &attributes)?;
-                    image_id.set(Some(surface.id()));
-                    let id = image_id.clone();
-                    let actual = surface.id();
-                    ctx.on_unmount(actual, move |_| {
-                        if id.get_val() == Some(actual) {
-                            id.set(None);
-                        }
-                        Ok(())
-                    })?;
+            let motion = v.motion.clone();
+            v.inner.reconcile([(
+                (),
+                PresenceChild::new::<ImageSurface>(move |surface, ctx| {
+                    surface.view.configure(&media, &attributes);
+                    surface.bind_motion(ctx, &motion)?;
                     Ok(())
-                })
-                .map_err(anyhow::Error::from)?;
+                }),
+            )])?;
         } else {
-            v.inner.handle().clear().map_err(anyhow::Error::from)?;
-            v.image_id.set(None);
+            v.inner.reconcile([])?;
         }
+        v.requested = ready;
     }
-    v.inner.visible(show);
-    v.inner.before_compute_layout(ctx, visible)
+    v.inner.visible(ready || v.image_id().is_some());
+    let prepared = v.inner.before_compute_layout(ctx, visible)?;
+    let shown = ready || v.image_id().is_some();
+    v.inner.visible(shown);
+    Ok(prepared && shown)
 }
 fn hit(
     v: &AvatarImage,
@@ -87,7 +88,7 @@ fn hit(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(r, p, c)
 }
-native_alias!([] AvatarImage=>DynSlot,build:build,before:before,hit:hit);
+native_alias!([] AvatarImage=>AnimatePresence<()>,build:build,before:before,hit:hit);
 impl AvatarImage {
     pub fn configure(
         &mut self,
@@ -105,10 +106,21 @@ impl AvatarImage {
         Ok(())
     }
     pub fn image_id(&self) -> Option<ElementId> {
-        self.image_id.get_val()
+        self.inner.element(&())
     }
     pub fn loading_status(&self) -> ImageLoadingStatus {
         self.media.status()
+    }
+    /// Set the native image animation, including its initial, animate and exit targets.
+    /// The visible or exiting surface consumes changes on its next native preparation.
+    pub fn set_motion(
+        &mut self,
+        ctx: &BuildContext,
+        props: MotionProps,
+    ) -> anyhow::Result<&mut Self> {
+        self.media.validate(ctx)?;
+        self.motion.set_if_changed(props);
+        Ok(self)
     }
 }
 #[component(hierarchy:root {picture})]
@@ -187,12 +199,7 @@ impl ImageSurface {
             semantics.clear_automation_id();
         }
     }
-    fn configure(
-        &mut self,
-        _ctx: &mut BuildContext,
-        media: &media::Image,
-        attributes: &State<Attributes>,
-    ) -> gfx_ui::errors::Result<()> {
+    fn configure(&mut self, media: &media::Image, attributes: &State<Attributes>) {
         self.attributes = attributes.clone();
         self.apply_attributes();
         self.inner
@@ -201,6 +208,19 @@ impl ImageSurface {
             .height(pct(100.0))
             .border_radius(BorderRadius::all(9999.0));
         let d = media.dimensions();
+        let decoded = media.brush();
+        let painted = State::new(decoded.get_ref().clone());
+        let sampled = decoded.clone();
+        let output = painted.clone();
+        // Loading status changes immediately. The exiting surface keeps its last decoded
+        // brush until it leaves the tree or another decoded image takes its place.
+        let watch = decoded.watch(move || {
+            let brush = sampled.get_ref().clone();
+            if matches!(brush, Brush::Image(_)) {
+                output.set_if_changed(brush);
+            }
+        });
+        self.bindings.on_retire(move || drop(watch));
         let a = d.clone();
         self.inner
             .picture
@@ -216,7 +236,7 @@ impl ImageSurface {
             .position(Position::Absolute)
             .inset_left(px(0.0))
             .inset_top(px(0.0))
-            .color(&media.brush())
+            .color(&painted)
             .exclude_from_semantics();
         let frame = self.frame.clone();
         self.inner.picture.translate(&self.bindings.cell(
@@ -227,6 +247,5 @@ impl ImageSurface {
                 crate::image_cover::centered_cover((iw, ih), (w, h))
             },
         ));
-        Ok(())
     }
 }

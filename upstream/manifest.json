@@ -288,7 +288,8 @@
       "semantic_tests": [
         "tests/avatar.rs",
         "src/avatar/children.rs",
-        "reference/check-avatar-loading.mjs"
+        "reference/check-avatar-loading.mjs",
+        "examples/avatar_motion.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-avatars-nova.png",
@@ -296,7 +297,9 @@
         "docs/screenshots/native-avatars-nova.json",
         "docs/screenshots/native-avatars-vega.png",
         "docs/screenshots/browser-avatars-vega.png",
-        "docs/screenshots/native-avatars-vega.json"
+        "docs/screenshots/native-avatars-vega.json",
+        "docs/screenshots/native-avatar-motion-vega-dark-exit.png",
+        "docs/screenshots/native-avatar-motion-vega-dark-resumed.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
