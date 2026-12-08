@@ -1,0 +1,111 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "platform": "win32",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "backgrounds": {
+        "black": [
+          0,
+          52,
+          158
+        ],
+        "white": [
+          51,
+          103,
+          209
+        ],
+        "red": [
+          51,
+          52,
+          158
+        ],
+        "blue": [
+          0,
+          52,
+          209
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "backgrounds": {
+        "black": [
+          0,
+          52,
+          158
+        ],
+        "white": [
+          51,
+          103,
+          209
+        ],
+        "red": [
+          51,
+          52,
+          158
+        ],
+        "blue": [
+          0,
+          52,
+          209
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "backgrounds": {
+        "black": [
+          0,
+          52,
+          158
+        ],
+        "white": [
+          51,
+          103,
+          209
+        ],
+        "red": [
+          51,
+          52,
+          158
+        ],
+        "blue": [
+          0,
+          52,
+          209
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "backgrounds": {
+        "black": [
+          0,
+          52,
+          158
+        ],
+        "white": [
+          51,
+          103,
+          209
+        ],
+        "red": [
+          51,
+          52,
+          158
+        ],
+        "blue": [
+          0,
+          52,
+          209
+        ]
+      }
+    }
+  ]
+}

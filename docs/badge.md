@@ -262,6 +262,18 @@ Reproduce with `node reference/capture-badge-selection-decoration.mjs` and
 `cargo run --release --features dx12 --example badge_selection_decoration`, with
 `SHADCN_STYLE` set to `nova` or `vega` and `SHADCN_MODE` set to `light` or `dark`.
 
-Platform-default highlight paint, font-range extents, decorations authored only for a
-highlight, broader formatting and remaining host combinations remain open before verified
-parity.
+The [default selection oracle](../reference/capture-badge-default-selection.mjs) checks
+selected text over black, white, red and blue Badge fills in all four Windows theme profiles.
+When the browser window is active, the blue highlight exposes the underlying fill and the
+selected glyphs are white. The native recipe supplies those default colors through Text
+inheritance on the actual Badge root. An explicitly authored foreground or background retains
+its local authority, and an authored background alone keeps the original glyph ink. The
+old fixed opaque highlight lost the underlying Badge color.
+
+Reproduce with `node reference/capture-badge-default-selection.mjs` and
+`cargo run --release --features dx12 --example badge_default_selection` on Windows, using the
+same theme environment variables as above.
+
+Inactive-window and other platform default highlights, font-range extents, decorations
+authored only for a highlight, broader formatting and remaining host combinations remain open
+before verified parity.

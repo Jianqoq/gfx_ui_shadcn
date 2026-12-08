@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { chromium } from "playwright-core";
 import { createServer } from "vite";
+import { readBadgePixels } from "./badge-capture-pixels.mjs";
 import "./generate.mjs";
 
 const root = import.meta.dirname;
@@ -15,26 +16,6 @@ const server = await createServer({
   optimizeDeps: { entries: ["badge-selection-decoration.html"] },
   server: { port, strictPort: true },
 });
-
-async function pixels(page, clip) {
-  const screenshot = await page.screenshot({ clip });
-  return page.evaluate(async source => {
-    const image = new Image();
-    image.src = source;
-    await image.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(image, 0, 0);
-    const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
-    return Array.from({ length: image.height }, (_, row) =>
-      Array.from({ length: image.width }, (_, col) => {
-        const i = (row * image.width + col) * 4;
-        return (pixels[i] << 16) | (pixels[i + 1] << 8) | pixels[i + 2];
-      }));
-  }, `data:image/png;base64,${screenshot.toString("base64")}`);
-}
 
 let browser;
 try {
@@ -54,7 +35,7 @@ try {
       const label = page.getByTestId(id);
       const { x, y, width, height } = await label.locator("..").boundingBox();
       const clip = { x: Math.floor(x), y: Math.floor(y), width: Math.ceil(width), height: Math.ceil(height) };
-      const before = await pixels(page, clip);
+      const before = await readBadgePixels(page, clip);
       const bounds = await label.evaluate(span => {
         const text = span.firstChild;
         const selection = getSelection();
@@ -63,7 +44,7 @@ try {
         return { left, right, text: selection.toString() };
       });
       assert.equal(bounds.text, "MMM");
-      const after = await pixels(page, clip);
+      const after = await readBadgePixels(page, clip);
       const normal = id === "authored" ? 0x5a1ef0 : 0x187149;
       const selected = 0xdc2850;
       const rows = before.flatMap((row, index) =>

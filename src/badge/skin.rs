@@ -282,6 +282,12 @@ impl Skin {
                         wrap: Some(TextWrap::None),
                         color: (!inherits_non_css_brush)
                             .then(|| Brush::Solid(colors.get_val().foreground)),
+                        // The Windows source renders default selection over the actual Badge fill.
+                        #[cfg(windows)]
+                        selection_colors: Some(gfx_ui::text::TextSelectionColors {
+                            background: Color::rgba(0, 65, 198, 0.8),
+                            foreground: Some(Color::WHITE),
+                        }),
                         ..Default::default()
                     }
                 },

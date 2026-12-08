@@ -14,7 +14,7 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "586d9b6300f724261e336e72fb0d76ebb838d419", default-features = false }
+gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "76473897e295c1c8664ee2bd48868b9f43f23c4c", default-features = false }
 anyhow = "1.0"
 jiff = "=0.2.38"
 unicode-segmentation = "1.12"
