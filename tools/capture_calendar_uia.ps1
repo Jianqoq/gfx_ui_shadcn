@@ -35,11 +35,11 @@ function Tap-Part($Window, [string]$Id) {
     }
     $x = [int]($bounds.X + $bounds.Width / 2)
     $y = [int]($bounds.Y + $bounds.Height / 2)
-    $target = $automation::FromPoint([Windows.Point]::new($x, $y))
-    if ($target.Current.ProcessId -ne $Window.Current.ProcessId) {
-        throw "Touch target is covered $Id"
-    }
-    [CalendarTouch]::Tap($x, $y)
+    Wait-Until {
+        $target = $automation::FromPoint([Windows.Point]::new($x, $y))
+        $target.Current.ProcessId -eq $Window.Current.ProcessId
+    } "Touch target is covered $Id"
+    [WindowsTouch]::Tap($x, $y)
 }
 
 function Test-DateSelected($Window, [string]$Date) {
@@ -81,10 +81,10 @@ $cases = [ordered]@{
 }
 if ($Touch) {
     Add-Type -AssemblyName WindowsBase
-    if (!('CalendarTouch' -as [type])) {
-        Add-Type -Path (Join-Path $PSScriptRoot 'calendar_touch.cs')
+    if (!('WindowsTouch' -as [type])) {
+        Add-Type -Path (Join-Path $PSScriptRoot 'windows_touch.cs')
     }
-    [CalendarTouch]::Initialize()
+    [WindowsTouch]::Initialize()
     $cases = [ordered]@{ single = $null; range = $null }
 }
 $results = foreach ($style in 'nova', 'vega') {
@@ -116,7 +116,7 @@ $results = foreach ($style in 'nova', 'vega') {
                 if (!$caption) { throw "Missing caption in $case" }
 
                 if ($Touch) {
-                    [void][CalendarTouch]::SetForegroundWindow($process.MainWindowHandle)
+                    [void][WindowsTouch]::SetForegroundWindow($process.MainWindowHandle)
                     Test-CalendarTouch $window $case
                     [ordered]@{ style = $style; mode = $mode; case = $case; touched = $true }
                     continue

@@ -15,6 +15,7 @@ use gfx_ui_shadcn::{
         text::TextWeight,
         var::StateCell,
     },
+    input::{Input, InputEvents, InputProps, InputState},
     theme::{FONT_FAMILY, Tokens},
 };
 use serde_json::{Value, json};
@@ -71,6 +72,7 @@ impl Scene {
         let vertical = case.kind == "vertical";
         let rtl = case.kind == "rtl-loop";
         let grouped = case.kind == "grouped";
+        let editable = case.kind == "editable";
         let one = case.kind == "one";
         let state = CarouselState::new(
             if vertical {
@@ -130,6 +132,7 @@ impl Scene {
         let api = use_carousel(&self.carousel);
         let children = self.carousel.root.handle();
         let content_api = api.clone();
+        let editor_theme = theme.clone();
         children.push_with::<CarouselContent, _>(move |content, ctx| {
             content.configure(ctx, &content_api, 16.)?;
             content.inner.root.automation_id("carousel-viewport");
@@ -140,6 +143,7 @@ impl Scene {
             let count = if one { 1 } else { 5 };
             for index in 0..count {
                 let slide_api = content_api.clone();
+                let editor_theme = editor_theme.clone();
                 slides
                     .push_with::<CarouselItem, _>(move |slide, ctx| {
                         slide.configure(
@@ -156,6 +160,31 @@ impl Scene {
                             },
                         )?;
                         slide.root.automation_id(format!("slide-{index}"));
+                        if editable && index == 0 {
+                            let field = InputState::new("Editable text");
+                            slide
+                                .root
+                                .handle()
+                                .push_with::<Input, _>(move |input, ctx| {
+                                    input.configure(
+                                        ctx,
+                                        &editor_theme,
+                                        &field,
+                                        InputProps {
+                                            accessible_name: "Edit slide",
+                                            ..Default::default()
+                                        },
+                                        InputEvents::default(),
+                                    )?;
+                                    input
+                                        .root
+                                        .root
+                                        .automation_id("carousel-editor")
+                                        .width(px(300.));
+                                    Ok(())
+                                })
+                                .map_err(anyhow::Error::new)?;
+                        }
                         slide
                             .root
                             .handle()

@@ -55,10 +55,12 @@ order, missing and empty declarations, and restoration of generated naming.
 
 ## Carousel
 
-The native Carousel ports measured snaps and mouse/keyboard navigation on gfx_ui. Its
-Nova/Vega comparison covers grouped and vertical layout, RTL looping, resize, and short-content
-fallback. Touch, broader gesture timing, and web RTL installer rewrites remain open.
-[Carousel checkpoint](carousel.md)
+The Windows DX12 comparison covers Nova and Vega in light and dark, with 76 standard
+interaction states across grouped and vertical layout, RTL looping, resize, and short-content
+fallback. An additional 28 touch states cover single-axis, cross-first, multi-contact, and
+editor-started gestures, including role descriptions from Windows UI Automation. Custom DOM
+observer timing, the browser installer's optional RTL rewrite, and other native platforms
+remain outside the acceptance scope. [Carousel acceptance details](carousel.md)
 
 ## Code Block
 
@@ -504,7 +506,7 @@ component to verified parity.
 | button | verified | src/button.rs | 22 | 59 |
 | calendar | verified | src/calendar.rs | 37 | 11 |
 | card | verified | src/card.rs | 43 | 294 |
-| carousel | in_progress | src/carousel.rs | 4 | 8 |
+| carousel | verified | src/carousel.rs | 5 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 22 | 8 |

@@ -77,6 +77,7 @@ impl Carousel {
             .flex_direction(flex_column())
             .min_width(px(0.))
             .semantic_role(SemanticRole::Region)
+            .semantic_role_description("carousel")
             .accessible_name(name.unwrap_or_default());
         self.data.as_ref().unwrap().bind(
             ctx,

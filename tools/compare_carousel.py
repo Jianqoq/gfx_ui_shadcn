@@ -133,7 +133,45 @@ def compare(freeze):
         (ROOT / "docs/carousel-native.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def compare_touch(freeze):
+    browser = load(ARTIFACTS / "browser-carousel-touch.json")
+    native = load(ARTIFACTS / "native-carousel-touch.json")
+    expected = {(style, mode, kind) for style in ("nova", "vega")
+                for mode in ("light", "dark") for kind in ("horizontal", "vertical", "editable")}
+
+    def by_scene(report):
+        scenes = {(s["style"], s["mode"], s["kind"]): s["phases"] for s in report["scenes"]}
+        assert set(scenes) == expected and len(report["scenes"]) == len(expected)
+        return scenes
+
+    web_scenes = by_scene(browser)
+    native_scenes = by_scene(native)
+    assert web_scenes == native_scenes, (web_scenes, native_scenes)
+    for (_, _, kind), phases in native_scenes.items():
+        assert [p["phase"] for p in phases] == (["editable"] if kind == "editable"
+                                                 else ["main", "cross-first", "overlap"])
+        for phase in phases:
+            assert phase["state"]["advanced"] == (phase["phase"] == "main")
+            assert phase["state"]["roles"] == ["carousel", "slide"]
+    count = sum(map(len, native_scenes.values()))
+    print(f"{len(native_scenes)} touch scenes, {count} matching gestures and Windows UIA role descriptions")
+    if freeze:
+        sources = (
+            "Cargo.lock", "src/carousel/dynamics.rs", "src/carousel/model/input.rs",
+            "examples/carousel/scene.rs", "tools/capture_carousel_touch.ps1",
+            "tools/compare_carousel.py", "tools/windows_touch.cs",
+            "reference/capture-carousel.mjs", "reference/carousel.tsx",
+            "reference/carousel-deps/package-lock.json", "upstream/base/carousel.tsx",
+        )
+        result = {"browser": browser["browser"], "windows": "Win32 InjectTouchInput and UI Automation",
+                  "scenes": native["scenes"], "sources": {p: sha(ROOT / p) for p in sorted(sources)}}
+        (ROOT / "docs/carousel-touch.json").write_text(json.dumps(result, indent=2) + "\n",
+                                                       encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--freeze", action="store_true")
-    compare(parser.parse_args().freeze)
+    parser.add_argument("--touch", action="store_true")
+    args = parser.parse_args()
+    (compare_touch if args.touch else compare)(args.freeze)

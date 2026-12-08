@@ -1,5 +1,5 @@
 use super::{
-    dynamics::{Drag, release},
+    dynamics::{Drag, DragUpdate, release},
     geometry::{Geometry, Measurement, Slide},
     *,
 };
@@ -94,8 +94,11 @@ fn mouse_flick_expires_and_edge_resistance_uses_magnitude() {
     let options = CarouselOptions::default();
     let geometry = Geometry::new(measurement(336., &[336.; 3]), options);
     let start = Instant::now();
-    let mut drag = Drag::new(150., 0., start);
-    drag.update(30., 1., start + Duration::from_millis(80));
+    let mut drag = Drag::new((150., 30.), 0., start, false);
+    assert_eq!(
+        drag.update((30., 180.), 1., start + Duration::from_millis(80)),
+        DragUpdate::Moved
+    );
     assert!(drag.moved(options.drag_threshold));
     assert_eq!(
         drag.force(start + Duration::from_millis(100), options, 1.),
@@ -109,6 +112,43 @@ fn mouse_flick_expires_and_edge_resistance_uses_magnitude() {
     assert_eq!(index, 0);
     assert_eq!(response.target, 0.);
     assert!((response.duration - (25. - 10. * 2. / 3.)).abs() < 1e-12);
+}
+
+#[test]
+fn touch_admits_the_first_main_axis_motion_and_keeps_the_axis() {
+    let start = Instant::now();
+    let mut drag = Drag::new((150., 20.), 0., start, true);
+    assert_eq!(
+        drag.update((150., 20.), 1., start + Duration::from_millis(5)),
+        DragUpdate::StationaryTouch
+    );
+    assert_eq!(
+        drag.update((145., 25.), 1., start + Duration::from_millis(10)),
+        DragUpdate::CrossAxisTouch
+    );
+    assert_eq!(drag.target, 0.);
+    assert!(!drag.moved(0.));
+
+    let mut drag = Drag::new((150., 20.), 0., start, true);
+    assert_eq!(
+        drag.update((140., 25.), 1., start + Duration::from_millis(10)),
+        DragUpdate::Moved
+    );
+    assert_eq!(
+        drag.update((50., 220.), 1., start + Duration::from_millis(80)),
+        DragUpdate::Moved
+    );
+    assert_eq!(drag.target, -100.);
+    let release_time = start + Duration::from_millis(100);
+    let options = CarouselOptions::default();
+    assert_eq!(drag.force(release_time, options, 1.), -400.);
+    let free = CarouselOptions {
+        drag_free: true,
+        ..options
+    };
+    assert_eq!(drag.force(release_time, free, 1.), -600.);
+    assert_eq!(drag.force(release_time, options, -1.), 400.);
+    assert_eq!(drag.force(start + Duration::from_millis(251), free, 1.), 0.);
 }
 
 fn append_content(

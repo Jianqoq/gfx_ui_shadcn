@@ -1,10 +1,13 @@
 //! Drag and focus use the owning window's real pointer transactions and native focus.
 use super::*;
-use crate::carousel::dynamics::release;
+use crate::carousel::dynamics::{DragUpdate, release};
 use gfx_ui::{
     input::{ElementState, Key, MouseButton, NamedKey},
-    interaction::{PointerButtonChange, PointerButtonEvent, WindowKeyEvent, WindowPointer},
+    interaction::{
+        PointerButtonChange, PointerButtonEvent, PointerDevice, WindowKeyEvent, WindowPointer,
+    },
     scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
 };
 use std::time::Instant;
 
@@ -61,7 +64,13 @@ impl Model {
                 let Some(content) = self.0.content.get() else {
                     return Ok(());
                 };
-                if !event.pointer.is_within(content.viewport) {
+                if !event.pointer.is_within(content.viewport)
+                    || event.target_is_within_role(&[
+                        SemanticRole::TextField,
+                        SemanticRole::ComboBox,
+                        SemanticRole::EditableComboBox,
+                    ])
+                {
                     return Ok(());
                 }
                 let Some((point, inside)) = self.point(event.pointer.position) else {
@@ -73,9 +82,12 @@ impl Model {
                 self.stop();
                 let position = self.0.position.get();
                 self.0.target.set(position);
-                self.0
-                    .drag
-                    .set(Some(Drag::new(point, position, Instant::now())));
+                self.0.drag.set(Some(Drag::new(
+                    point,
+                    position,
+                    Instant::now(),
+                    event.device() == Some(PointerDevice::Touch),
+                )));
                 if let Some(observer) = self.0.move_observer.borrow().as_ref() {
                     observer.set_enabled(true);
                 }
@@ -104,11 +116,20 @@ impl Model {
         let Some(mut drag) = self.0.drag.get() else {
             return Ok(());
         };
+        if event.touch_interrupted() {
+            // The browser ends its active gesture when a second contact joins the swipe.
+            return self.finish_pointer(false);
+        }
         let Some((point, _)) = self.point(event.position) else {
             return Ok(());
         };
         let options = self.0.options.get();
-        drag.update(point, self.sign(), Instant::now());
+        match drag.update(point, self.sign(), Instant::now()) {
+            DragUpdate::StationaryTouch => return Ok(()),
+            // Embla ends the contact on the first cross-axis movement.
+            DragUpdate::CrossAxisTouch => return self.finish_pointer(false),
+            DragUpdate::Moved => {}
+        }
         if drag.moved(options.drag_threshold) {
             event.suppress_primary_click();
         }
@@ -164,13 +185,20 @@ impl Model {
         self.0.drag.take()
     }
 
-    fn point(&self, position: (f32, f32)) -> Option<(f64, bool)> {
+    fn point(&self, position: (f32, f32)) -> Option<((f64, f64), bool)> {
         let (inverse, size) = self.0.input_geometry.get()?;
         let point = inverse
             * gfx_ui::lib::peniko::kurbo::Point::new(f64::from(position.0), f64::from(position.1));
         let inside = (0.0..=f64::from(size.0)).contains(&point.x)
             && (0.0..=f64::from(size.1)).contains(&point.y);
-        Some((self.0.orientation.get_val().main(point.x, point.y), inside))
+        let orientation = self.0.orientation.get_val();
+        Some((
+            (
+                orientation.main(point.x, point.y),
+                orientation.main(point.y, point.x),
+            ),
+            inside,
+        ))
     }
 
     pub fn reveal_focused(&self, ctx: &mut SceneCtx) -> anyhow::Result<bool> {

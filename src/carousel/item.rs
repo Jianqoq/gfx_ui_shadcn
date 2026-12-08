@@ -91,6 +91,7 @@ impl CarouselItem {
             .surface_mut()
             .translate(&transform)
             .semantic_role(SemanticRole::Group)
+            .semantic_role_description("slide")
             .accessible_name(props.accessible_name.unwrap_or_default());
         self.data.as_ref().unwrap().bind(
             ctx,

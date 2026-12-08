@@ -1,0 +1,130 @@
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Threading;
+
+public static class WindowsTouch
+{
+    [StructLayout(LayoutKind.Sequential)]
+    struct Point { public int x, y; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct Rect { public int left, top, right, bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct PointerInfo
+    {
+        public uint type, id, frame, flags;
+        public IntPtr source, window;
+        public Point pixel, himetric, pixelRaw, himetricRaw;
+        public uint time, history;
+        public int inputData;
+        public uint keyStates;
+        public ulong performanceCount;
+        public uint buttonChange;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct TouchInfo
+    {
+        public PointerInfo pointer;
+        public uint flags, mask;
+        public Rect contact, rawContact;
+        public uint orientation, pressure;
+    }
+
+    const uint Touch = 2;
+    const uint NoTouchFeedback = 3;
+    const uint ContactArea = 1;
+    const uint InRange = 0x2;
+    const uint InContact = 0x4;
+    const uint Down = 0x10000;
+    const uint Update = 0x20000;
+    const uint Up = 0x40000;
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool InitializeTouchInjection(uint maxCount, uint feedback);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool InjectTouchInput(uint count, [In] TouchInfo[] contacts);
+
+
+    [DllImport("user32.dll")]
+    public static extern bool SetForegroundWindow(IntPtr window);
+
+    [DllImport("user32.dll")]
+    public static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+
+    public static void ShowFixture(IntPtr window)
+    {
+        const uint NoSize = 1;
+        const uint NoMove = 2;
+        Check(SetWindowPos(window, new IntPtr(-1), 0, 0, 0, 0, NoSize | NoMove), "Raise test window");
+        SetForegroundWindow(window);
+    }
+
+    static void Check(bool success, string operation)
+    {
+        if (success) return;
+        int error = Marshal.GetLastWin32Error();
+        throw new Win32Exception(error, operation + " failed with Win32 error " + error);
+    }
+
+    public static void Initialize() { Check(InitializeTouchInjection(2, NoTouchFeedback), "Initialize"); }
+
+    public static void Tap(int x, int y)
+    {
+        Gesture(new[] { x }, new[] { y }, 65, 0, -1);
+    }
+
+    public static void Swipe(int[] xs, int[] ys, int secondContactStep)
+    {
+        if (xs.Length < 2 || xs.Length != ys.Length)
+            throw new ArgumentException("A swipe needs matching x and y points");
+
+        if (secondContactStep == 0 || secondContactStep >= xs.Length)
+            throw new ArgumentException("A second contact must start during the swipe");
+        Gesture(xs, ys, 20, 10, secondContactStep);
+    }
+
+    static TouchInfo Contact(uint id, uint flags, int x, int y)
+    {
+        return new TouchInfo
+        {
+            pointer = new PointerInfo
+            {
+                type = Touch, id = id, flags = flags,
+                pixel = new Point { x = x, y = y }
+            },
+            mask = ContactArea,
+            contact = new Rect { left = x - 2, top = y - 2, right = x + 2, bottom = y + 2 }
+        };
+    }
+
+    static void Gesture(int[] xs, int[] ys, int delay, int hold, int secondContactStep)
+    {
+        bool overlap = secondContactStep > 0;
+        var contacts = new TouchInfo[overlap ? 2 : 1];
+        for (int i = 0; i < xs.Length + hold; i++)
+        {
+            int point = Math.Min(i, xs.Length - 1);
+            int x = xs[point], y = ys[point];
+            uint flags = InRange | InContact;
+            contacts[0] = Contact(0, flags | (i == 0 ? Down : Update), x, y);
+            uint count = 1;
+            if (overlap && i >= secondContactStep)
+            {
+                contacts[1] = Contact(1, flags | (i == secondContactStep ? Down : Update), x, y + 16);
+                count = 2;
+            }
+            Check(InjectTouchInput(count, contacts), i == 0 ? "Touch down" : "Touch move");
+            Thread.Sleep(delay);
+        }
+        for (int i = 0; i < contacts.Length; i++)
+            contacts[i].pointer.flags = Up;
+        Check(InjectTouchInput((uint)contacts.Length, contacts), "Touch up");
+    }
+}

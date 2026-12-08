@@ -1,0 +1,383 @@
+{
+  "browser": "158.0.8127.108",
+  "windows": "Win32 InjectTouchInput and UI Automation",
+  "scenes": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "horizontal",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "vertical",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "editable",
+      "phases": [
+        {
+          "phase": "editable",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "horizontal",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "vertical",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "editable",
+      "phases": [
+        {
+          "phase": "editable",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "horizontal",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "vertical",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "editable",
+      "phases": [
+        {
+          "phase": "editable",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "horizontal",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "vertical",
+      "phases": [
+        {
+          "phase": "main",
+          "state": {
+            "advanced": true,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "cross-first",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        },
+        {
+          "phase": "overlap",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "editable",
+      "phases": [
+        {
+          "phase": "editable",
+          "state": {
+            "advanced": false,
+            "roles": [
+              "carousel",
+              "slide"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "examples/carousel/scene.rs": "5ed83490910c5c2990d56f4dadc172d7ffac241ab6fae589ef3a4bf832502460",
+    "reference/capture-carousel.mjs": "bbdb5ad32a4aa9c4ba73e5c587d2b32a337e37f6878de8c1eec6c1b7357fc51e",
+    "reference/carousel-deps/package-lock.json": "0f85a4096b2170ba9b83c1d592c9b078da8970c903e22927052a11da6c244059",
+    "reference/carousel.tsx": "92e0f19bec268085a8e2409683ca40e6c588384dc6b674157a01a8bed9ff36be",
+    "src/carousel/dynamics.rs": "b615d5ec5f5d2e802a8870e7558d04ceb870692e76f073164bcb2e101b17a5c0",
+    "src/carousel/model/input.rs": "e7e7d8162e5a7fb7a3cacaf12ae13bc59cc8e374f64c0675fa85abda06ff591a",
+    "tools/capture_carousel_touch.ps1": "12948c96dd9a0fa1be08d534f9cd473a0931ec644ea50b3de014cdf412c33d88",
+    "tools/compare_carousel.py": "10c87618849e9bf82260def7d91b0a94581ab0ba1882bce07269d25c86fb0873",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/carousel.tsx": "d2c33f0ae6b64f5d6ba8d6ad467322008008621fff6b09e9f6d8e21011849123"
+  }
+}

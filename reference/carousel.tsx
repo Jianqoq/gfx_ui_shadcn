@@ -32,6 +32,9 @@ function App() {
         {Array.from({ length: kind === "one" ? 1 : 5 }, (_, index) =>
           <CarouselItem key={index} aria-label={"Slide " + (index + 1)}
             style={half ? { flexBasis: "50%" } : undefined}>
+            {kind === "editable" && index === 0 &&
+              <input type="text" data-testid="carousel-editor" aria-label="Edit slide"
+                defaultValue="Editable text" style={{ width: 300, height: 32 }} />}
             <div data-slide-paint={index} style={{
               height: vertical ? 152 : 160, display: "grid", placeItems: "center",
               color: "var(--foreground)", background: "var(--muted)", border: "1px solid var(--border)",

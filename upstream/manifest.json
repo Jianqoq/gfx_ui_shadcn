@@ -1347,7 +1347,8 @@
         "src/carousel/tests.rs",
         "cli/tests/source_install.rs",
         "examples/carousel/capture.rs",
-        "tools/compare_carousel.py"
+        "tools/compare_carousel.py",
+        "tools/capture_carousel_touch.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/native-carousel-nova-light-horizontal-drag.png",
@@ -1359,7 +1360,7 @@
         "docs/screenshots/native-carousel-vega-dark-grouped-resize.png",
         "docs/screenshots/browser-carousel-vega-dark-grouped-resize.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

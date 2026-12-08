@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "scenes": [
     {
       "scene": "nova-light-horizontal",
@@ -128,7 +128,7 @@
       ],
       "compared_boxes": 40,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000937
+      "maximum_offset_delta_px": 0.000915
     },
     {
       "scene": "nova-light-grouped",
@@ -250,960 +250,10 @@
       ],
       "compared_boxes": 40,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000926
+      "maximum_offset_delta_px": 0.000913
     },
     {
       "scene": "nova-light-vertical",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -84.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -252.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -84.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 32,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000909
-    },
-    {
-      "scene": "nova-light-rtl-loop",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            4
-          ],
-          "loop": true,
-          "events": [],
-          "offset": 84.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        },
-        {
-          "phase": "wrapped",
-          "selected": 4,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            3,
-            4
-          ],
-          "loop": true,
-          "events": [
-            "select"
-          ],
-          "offset": -588.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        },
-        {
-          "phase": "wrap-back",
-          "selected": 0,
-          "previous": 4,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            4
-          ],
-          "loop": true,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": 84.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        }
-      ],
-      "compared_boxes": 24,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000916
-    },
-    {
-      "scene": "nova-light-one",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": false,
-          "visible": [
-            0
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0
-          ]
-        },
-        {
-          "phase": "boundary",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": false,
-          "visible": [
-            0
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0
-          ]
-        }
-      ],
-      "compared_boxes": 8,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0
-    },
-    {
-      "scene": "nova-dark-horizontal",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -672.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "drag",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select",
-            "pointerDown",
-            "select",
-            "pointerUp"
-          ],
-          "offset": -672.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 40,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000927
-    },
-    {
-      "scene": "nova-dark-grouped",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": false,
-          "visible": [
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -504.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "resize",
-          "selected": 1,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select",
-            "reInit",
-            "resize"
-          ],
-          "offset": -280.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 40,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000908
-    },
-    {
-      "scene": "nova-dark-vertical",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -84.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -252.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -84.0,
-          "snaps": [
-            0.0,
-            0.16666666666666666,
-            0.5,
-            0.8333333333333334,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 32,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000937
-    },
-    {
-      "scene": "nova-dark-rtl-loop",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            4
-          ],
-          "loop": true,
-          "events": [],
-          "offset": 84.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        },
-        {
-          "phase": "wrapped",
-          "selected": 4,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            3,
-            4
-          ],
-          "loop": true,
-          "events": [
-            "select"
-          ],
-          "offset": -588.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        },
-        {
-          "phase": "wrap-back",
-          "selected": 0,
-          "previous": 4,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            4
-          ],
-          "loop": true,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": 84.0,
-          "snaps": [
-            0.0,
-            0.2,
-            0.4,
-            0.6,
-            0.8
-          ]
-        }
-      ],
-      "compared_boxes": 24,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000927
-    },
-    {
-      "scene": "nova-dark-one",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": false,
-          "visible": [
-            0
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0
-          ]
-        },
-        {
-          "phase": "boundary",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": false,
-          "visible": [
-            0
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0
-          ]
-        }
-      ],
-      "compared_boxes": 8,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0
-    },
-    {
-      "scene": "vega-light-horizontal",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -672.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        },
-        {
-          "phase": "drag",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select",
-            "pointerDown",
-            "select",
-            "pointerUp"
-          ],
-          "offset": -672.0,
-          "snaps": [
-            0.0,
-            0.25,
-            0.5,
-            0.75,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 40,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000909
-    },
-    {
-      "scene": "vega-light-grouped",
-      "states": [
-        {
-          "phase": "initial",
-          "selected": 0,
-          "previous": 0,
-          "canPrevious": false,
-          "canNext": true,
-          "visible": [
-            0,
-            1,
-            2
-          ],
-          "loop": false,
-          "events": [],
-          "offset": 0.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "next",
-          "selected": 1,
-          "previous": 0,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "arrow",
-          "selected": 2,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": false,
-          "visible": [
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select"
-          ],
-          "offset": -504.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "previous",
-          "selected": 1,
-          "previous": 2,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select"
-          ],
-          "offset": -336.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        },
-        {
-          "phase": "resize",
-          "selected": 1,
-          "previous": 1,
-          "canPrevious": true,
-          "canNext": true,
-          "visible": [
-            2,
-            3,
-            4
-          ],
-          "loop": false,
-          "events": [
-            "select",
-            "select",
-            "select",
-            "reInit",
-            "resize"
-          ],
-          "offset": -280.0,
-          "snaps": [
-            0.0,
-            0.6666666666666666,
-            1.0
-          ]
-        }
-      ],
-      "compared_boxes": 40,
-      "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000915
-    },
-    {
-      "scene": "vega-light-vertical",
       "states": [
         {
           "phase": "initial",
@@ -1308,6 +358,956 @@
       "maximum_offset_delta_px": 0.00091
     },
     {
+      "scene": "nova-light-rtl-loop",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            4
+          ],
+          "loop": true,
+          "events": [],
+          "offset": 84.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "selected": 4,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            3,
+            4
+          ],
+          "loop": true,
+          "events": [
+            "select"
+          ],
+          "offset": -588.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "phase": "wrap-back",
+          "selected": 0,
+          "previous": 4,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            4
+          ],
+          "loop": true,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": 84.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        }
+      ],
+      "compared_boxes": 24,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.00091
+    },
+    {
+      "scene": "nova-light-one",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": false,
+          "visible": [
+            0
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0
+          ]
+        },
+        {
+          "phase": "boundary",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": false,
+          "visible": [
+            0
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0
+          ]
+        }
+      ],
+      "compared_boxes": 8,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0
+    },
+    {
+      "scene": "nova-dark-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -672.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "drag",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select",
+            "pointerDown",
+            "select",
+            "pointerUp"
+          ],
+          "offset": -672.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 40,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.000915
+    },
+    {
+      "scene": "nova-dark-grouped",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": false,
+          "visible": [
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -504.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "resize",
+          "selected": 1,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select",
+            "reInit",
+            "resize"
+          ],
+          "offset": -280.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 40,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.000913
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -84.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -252.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -84.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 32,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.00091
+    },
+    {
+      "scene": "nova-dark-rtl-loop",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            4
+          ],
+          "loop": true,
+          "events": [],
+          "offset": 84.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "selected": 4,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            3,
+            4
+          ],
+          "loop": true,
+          "events": [
+            "select"
+          ],
+          "offset": -588.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "phase": "wrap-back",
+          "selected": 0,
+          "previous": 4,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            4
+          ],
+          "loop": true,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": 84.0,
+          "snaps": [
+            0.0,
+            0.2,
+            0.4,
+            0.6,
+            0.8
+          ]
+        }
+      ],
+      "compared_boxes": 24,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.00091
+    },
+    {
+      "scene": "nova-dark-one",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": false,
+          "visible": [
+            0
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0
+          ]
+        },
+        {
+          "phase": "boundary",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": false,
+          "visible": [
+            0
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0
+          ]
+        }
+      ],
+      "compared_boxes": 8,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0
+    },
+    {
+      "scene": "vega-light-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -672.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        {
+          "phase": "drag",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select",
+            "pointerDown",
+            "select",
+            "pointerUp"
+          ],
+          "offset": -672.0,
+          "snaps": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 40,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.000915
+    },
+    {
+      "scene": "vega-light-grouped",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": false,
+          "visible": [
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -504.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -336.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        {
+          "phase": "resize",
+          "selected": 1,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            2,
+            3,
+            4
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select",
+            "reInit",
+            "resize"
+          ],
+          "offset": -280.0,
+          "snaps": [
+            0.0,
+            0.6666666666666666,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 40,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.000913
+    },
+    {
+      "scene": "vega-light-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "selected": 0,
+          "previous": 0,
+          "canPrevious": false,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [],
+          "offset": 0.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "next",
+          "selected": 1,
+          "previous": 0,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select"
+          ],
+          "offset": -84.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "arrow",
+          "selected": 2,
+          "previous": 1,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            1,
+            2,
+            3
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select"
+          ],
+          "offset": -252.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        },
+        {
+          "phase": "previous",
+          "selected": 1,
+          "previous": 2,
+          "canPrevious": true,
+          "canNext": true,
+          "visible": [
+            0,
+            1,
+            2
+          ],
+          "loop": false,
+          "events": [
+            "select",
+            "select",
+            "select"
+          ],
+          "offset": -84.0,
+          "snaps": [
+            0.0,
+            0.16666666666666666,
+            0.5,
+            0.8333333333333334,
+            1.0
+          ]
+        }
+      ],
+      "compared_boxes": 32,
+      "maximum_geometry_delta_px": 0,
+      "maximum_offset_delta_px": 0.000909
+    },
+    {
       "scene": "vega-light-rtl-loop",
       "states": [
         {
@@ -1384,7 +1384,7 @@
       ],
       "compared_boxes": 24,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.00093
+      "maximum_offset_delta_px": 0.000909
     },
     {
       "scene": "vega-light-one",
@@ -1553,7 +1553,7 @@
       ],
       "compared_boxes": 40,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000938
+      "maximum_offset_delta_px": 0.000915
     },
     {
       "scene": "vega-dark-grouped",
@@ -1675,7 +1675,7 @@
       ],
       "compared_boxes": 40,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.0009
+      "maximum_offset_delta_px": 0.000913
     },
     {
       "scene": "vega-dark-vertical",
@@ -1859,7 +1859,7 @@
       ],
       "compared_boxes": 24,
       "maximum_geometry_delta_px": 0,
-      "maximum_offset_delta_px": 0.000915
+      "maximum_offset_delta_px": 0.00091
     },
     {
       "scene": "vega-dark-one",
@@ -1918,8 +1918,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-horizontal-initial.png": "c04708b7fb0f78e6e7323771c5f75bcfdc6a122529443458b8b31166d4364b22",
-        "native-carousel-nova-light-horizontal-initial.png": "f188b6ef7ed50a8f969605208bf27670d0d4036686cb466101daa8bedd89b93e"
+        "browser-carousel-nova-light-horizontal-initial.png": "8b3223477276dde4f7bac442946e0e002de003251f5ac45150d14e2ba0315ad6",
+        "native-carousel-nova-light-horizontal-initial.png": "f7712f024bf61f627ddd9689966a1519ec7e42e72ebb9aad32b7844d73758b5e"
       }
     },
     {
@@ -1937,8 +1937,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-horizontal-next.png": "4c0efefd9adafcf42cd2a802dd19841af45a07dff57684e0c83d6f6b1014427b",
-        "native-carousel-nova-light-horizontal-next.png": "475117d850c3657a74687d1d126f0ef8f7a40950a5567412054779c4b240f9a2"
+        "browser-carousel-nova-light-horizontal-next.png": "d00154ce6e91c1ca7ab92c83e1539ca0ef0114006ca3908f08ca862219dc3486",
+        "native-carousel-nova-light-horizontal-next.png": "a17b529dbc453019e405eb9f45c06d188504c2e577294f7c560f4933004cd209"
       }
     },
     {
@@ -1956,8 +1956,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-horizontal-drag.png": "039083444a3475d6daf429458918e8ccf505cbea94a3bebe7b67d045422ea3b9",
-        "native-carousel-nova-light-horizontal-drag.png": "16c7d5637fa4e7c4821938c034f9f5390cf18fe96b2eaf4915dbab1d0f3244b0"
+        "browser-carousel-nova-light-horizontal-drag.png": "8f27af690e5294775b4fb6ea7380483335c29effa925793acad17dd32490690f",
+        "native-carousel-nova-light-horizontal-drag.png": "ba893cb2e09c7b1dba75dbb5086a5f2270124edf0da5b4cbaad7cdebd88f0d9c"
       }
     },
     {
@@ -1979,8 +1979,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-grouped-initial.png": "3c7faf55095f04604aa8072a180fb632608be5b5248ba90d0b2f2e0fcb79a7b1",
-        "native-carousel-nova-light-grouped-initial.png": "5c4c4d88ad6ec760a9949061ffe2bf4d92970470c2b7439bfd7c7ccab149fe34"
+        "browser-carousel-nova-light-grouped-initial.png": "309c166afff848086bb9e2ff494477e303be01b2720eca699436d5ba560e8fc8",
+        "native-carousel-nova-light-grouped-initial.png": "7c583a4a8ece2d6f61e7e0888e1c6f4867e4759230967011d7226f7133c027fe"
       }
     },
     {
@@ -2002,8 +2002,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-grouped-next.png": "45a45e3906072474f23763eabb17340c4be75fb246b01b5d5b4485c51254fba8",
-        "native-carousel-nova-light-grouped-next.png": "6542eed70cbd6aed41aa07e35969f58d62cf6754698e227c9e73981348f8318e"
+        "browser-carousel-nova-light-grouped-next.png": "b23976d12e1e9234b8450925f86465c0781e558bfe875debb589ad777109335f",
+        "native-carousel-nova-light-grouped-next.png": "319d028274e73ba608616d17447e41511ddce5cd975804907c348d22dc50d2dc"
       }
     },
     {
@@ -2025,8 +2025,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-grouped-resize.png": "2e1b66be1c9c9e9ed2427bfa0848afaab23297ff291a56e755ef14426817debb",
-        "native-carousel-nova-light-grouped-resize.png": "a01bb09c939fc6ce489960827ab631d9399468f530c57081f08f4270022a70b2"
+        "browser-carousel-nova-light-grouped-resize.png": "f66a83956c0b8891e8ed27724ff81ff71d3fcd9a672735635a390695f667d111",
+        "native-carousel-nova-light-grouped-resize.png": "eda33a504a76ed43b58608821d8f87a8dcfc115883e7eb4411b833b8e0a2f900"
       }
     },
     {
@@ -2048,8 +2048,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-vertical-initial.png": "8cf0f2f0fb2b4fad9879f0f4322e222d648327427f4872603d9987712edb35b6",
-        "native-carousel-nova-light-vertical-initial.png": "8f5f2b574d5dbc5b74f8682f494aedf6d8e066c5e88de622f68b91eb2ed62fff"
+        "browser-carousel-nova-light-vertical-initial.png": "535ae54659348b60d6f10d0845be42b0922f8d4fc883df465295b9f67bf4f175",
+        "native-carousel-nova-light-vertical-initial.png": "4ecd386f2b21541a68b4034843b1ae0a09d7c49244476b48c61e1d7034f05d8c"
       }
     },
     {
@@ -2075,8 +2075,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-vertical-next.png": "09206689e491684e35f8e9e817e70af3f87e47b01e370e2dab78d91d7a44a988",
-        "native-carousel-nova-light-vertical-next.png": "1de3592b29bf1da9f333ce292370820759c257753965b918cb222e33c7884f6c"
+        "browser-carousel-nova-light-vertical-next.png": "8bb3943c086221bd149ed9f2d39325244c48b3df065a4ed6ca7907e1369dcbc7",
+        "native-carousel-nova-light-vertical-next.png": "81169d9bf8d06daaaef61cb10586c13f26613bb58ca0bd1eb7134617544f461a"
       }
     },
     {
@@ -2102,8 +2102,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-rtl-loop-initial.png": "57961f4fa7b6e194f4a8a6becd97db7bee265c4685c18932ce9b8daffd227473",
-        "native-carousel-nova-light-rtl-loop-initial.png": "fa96caa584f4f98004eae832bc81cd8d0b0cb5d4f23548adbbdaa30ad1ab61b6"
+        "browser-carousel-nova-light-rtl-loop-initial.png": "d395cf3526a3f948d309ec1f3d262d71edd6cc01629129e48b27121d335934df",
+        "native-carousel-nova-light-rtl-loop-initial.png": "c2d435d66d2cb20aca2838a0c5b837bd69b26891d4798e12f8e279fcc8d08556"
       }
     },
     {
@@ -2129,8 +2129,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-rtl-loop-wrapped.png": "773335743a30c536fb9aa19eee4c2cd53828c1e97d7f764386998e8d0370819a",
-        "native-carousel-nova-light-rtl-loop-wrapped.png": "b47be61a923d8c5be7e094c998025f9532ff356c8ccf41a27f777f1326386cb7"
+        "browser-carousel-nova-light-rtl-loop-wrapped.png": "5a7f790f825929311ce682932049e83e9add05578a87b51b042751d1f11d59ac",
+        "native-carousel-nova-light-rtl-loop-wrapped.png": "7303469a502cbd80a19f06575552239ccfddbe0ac54bb075f1d3a95118c1d1fc"
       }
     },
     {
@@ -2148,8 +2148,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-light-one-initial.png": "f1819ee9f127a776074415c806f5390702b56f56bb90e1bef1bf488b86be4241",
-        "native-carousel-nova-light-one-initial.png": "18bdcc31f4fe9fe7aa3016cd252bcf239c0f11866e2f66d23e509eb8e5c9d43b"
+        "browser-carousel-nova-light-one-initial.png": "677798e9f08a2de41b6d91f211b843e864fe23f40ffd69325280fcd54e2bb87a",
+        "native-carousel-nova-light-one-initial.png": "971d4479b87abd0da9c20acdfad60a9e2edb900eb2bae32fea3393376c8bd937"
       }
     },
     {
@@ -2167,8 +2167,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-horizontal-initial.png": "cc77cde17bf9b67a9d547d75ace8159ffb8a64e33e0ec8255652bc227a61c894",
-        "native-carousel-nova-dark-horizontal-initial.png": "49f7b0f6b83cb65d66d40f91854eb15f71530031f1112add46c758800c9481d7"
+        "browser-carousel-nova-dark-horizontal-initial.png": "150eb314ca403043d3e5484ae87f58c8dc5597d6e94de863e1ffcd211ff2f359",
+        "native-carousel-nova-dark-horizontal-initial.png": "bbea7a31186adc8517f785e4af87a01c910d54a100160dcf4ab9aeaf8b82be94"
       }
     },
     {
@@ -2186,8 +2186,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-horizontal-next.png": "20905f32cc448ab94ae84ff8f9399c98bb3fead33ac742f035961a8a556c1e8b",
-        "native-carousel-nova-dark-horizontal-next.png": "27dad83e5546f5def816ea7edda237d759567e2e59e2d46c5d619b88ab8b5b64"
+        "browser-carousel-nova-dark-horizontal-next.png": "16be3b182f74c6a86659eef4736b53969dd9568c4f4bb3329a477ebb4a026739",
+        "native-carousel-nova-dark-horizontal-next.png": "fec55b223280862f472728dcf1fb28bbd927ceb7967f712462aed43c1caeb2c1"
       }
     },
     {
@@ -2205,8 +2205,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-horizontal-drag.png": "0fda508310eb018b9f130fd8bc5cfaece63012c0577758089423dcc4498a1b9f",
-        "native-carousel-nova-dark-horizontal-drag.png": "1e0f4db903fe11e03fd43f835483a7457ebd228836dd78a119ed420e3b3cc23b"
+        "browser-carousel-nova-dark-horizontal-drag.png": "3941199bebca73f26042d599a9266d15ec17eb30419214fc984add821a529f8a",
+        "native-carousel-nova-dark-horizontal-drag.png": "6834dc1aba8bbdb662ceb168693bc5f13f7c2452c16540a4dd32ab079bb9acea"
       }
     },
     {
@@ -2228,8 +2228,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-grouped-initial.png": "23acf2d4493d1250226c0e7749c12f4be9a02cffe8f2f92205127084ffe9904a",
-        "native-carousel-nova-dark-grouped-initial.png": "355ad91b702271ff874ed17ae2601425a6afc61bc61e5973ab7039b7e1cde150"
+        "browser-carousel-nova-dark-grouped-initial.png": "6943fe8c7d5ccc9663f3c1fca81f54161bc7cc107f2f7dad7e14a49be03c5393",
+        "native-carousel-nova-dark-grouped-initial.png": "9b3fd6c061b93ccf87e76f6c0a61f26d5e749c68f620026abfffa271d205794f"
       }
     },
     {
@@ -2251,8 +2251,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-grouped-next.png": "f328b30eb419d1ad595c75db8fc2eda026ca9b546e7e91499147a81b86b0e5b3",
-        "native-carousel-nova-dark-grouped-next.png": "5b9a7a3dc9c37fe0c5dba7a26d044da178b9eb3d084d84977cf5780eff8a3913"
+        "browser-carousel-nova-dark-grouped-next.png": "c38a995d389aaab597330d473020a9c808d6a3513e41556b14a0e727d9e5b950",
+        "native-carousel-nova-dark-grouped-next.png": "fde4e7191da0701d26591bf59d206b6d4f2642550b4d1ba5dc82523322203444"
       }
     },
     {
@@ -2274,8 +2274,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-grouped-resize.png": "d5cf0bf4d4909ed03ac0332918122e3ad27ed3dac17ad6166b2a252d7f6998dd",
-        "native-carousel-nova-dark-grouped-resize.png": "efdb4d678c545762071a6d4a833dd95e5db373310c57a0b24452e11cd47e182c"
+        "browser-carousel-nova-dark-grouped-resize.png": "ce737d2e022c42494ad357418bf3bcd46b826c207cdd62c26b91f715460c389c",
+        "native-carousel-nova-dark-grouped-resize.png": "ec57b0ed800c154727c42dfb7b3af3e8516a1f09048e08dc653f558bba77469f"
       }
     },
     {
@@ -2297,8 +2297,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-vertical-initial.png": "b53a64579b8c1f3903ece632a03dc30132997c93b59d5ee522304d2a4e40ab8d",
-        "native-carousel-nova-dark-vertical-initial.png": "e72223e9d6c8c4e794483ce8d9dd9c60e1e543e10530ab8784f9f3bfa63a4622"
+        "browser-carousel-nova-dark-vertical-initial.png": "0804ff3dbe502fa11fe35ddf2eb882ad09d00e5f13fdcf441fce41d32004e985",
+        "native-carousel-nova-dark-vertical-initial.png": "b0c9db6625685af93405db8da5a9cdefa24419e33364a5b51364e32a4ae504d9"
       }
     },
     {
@@ -2324,8 +2324,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-vertical-next.png": "68f8ae7d3275da6532683282b9f143216c3ce5eac5b6fd6282573565214aa06c",
-        "native-carousel-nova-dark-vertical-next.png": "8a740c0b22f724c007979638c2caede1add7ed18230aa497538a432566a74bb1"
+        "browser-carousel-nova-dark-vertical-next.png": "df8fdf79bdcdec56c504fba2a5bbb722f0958da5a2fcdcabcfd6c699b4b1db39",
+        "native-carousel-nova-dark-vertical-next.png": "60b2cd2d29b5f2f340db4cad0afd8c899ac61c92ed875b0006209f719837a1f7"
       }
     },
     {
@@ -2351,8 +2351,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-rtl-loop-initial.png": "5629f6fab83035af4e60d4e0aacc962d432d5e494d1e879beac17473eedd8c7f",
-        "native-carousel-nova-dark-rtl-loop-initial.png": "d42adeed721aaf25befb8bd7c087c7f44d85849201462db9d7bd69e2727a76ca"
+        "browser-carousel-nova-dark-rtl-loop-initial.png": "6d79886d6fe37e6620483f38eae173c2a7f3fc9e320ad7f3f8a6c30dd50d84d1",
+        "native-carousel-nova-dark-rtl-loop-initial.png": "a432a1d201698e8a5a651b008e31d5e9af15c8cb45b3e4807aa197bc87e19271"
       }
     },
     {
@@ -2378,8 +2378,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-rtl-loop-wrapped.png": "f29b277c39f544e9db7a048dcbf6a2baaf0561f4ce152a41408710dab11929cc",
-        "native-carousel-nova-dark-rtl-loop-wrapped.png": "c7d1648d614ea813cb453749bdacfd5bb93468e1dc78a441ee10348d808beacc"
+        "browser-carousel-nova-dark-rtl-loop-wrapped.png": "5e2eed4e722b01852756b88a2b84cd92b2027a13f88aaef479017dd57469d814",
+        "native-carousel-nova-dark-rtl-loop-wrapped.png": "49a02f7a3414664f4df1f736ddd6594fe8a003a3f9413d3c8d5eec0c6a85830f"
       }
     },
     {
@@ -2397,8 +2397,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-nova-dark-one-initial.png": "542dce860e210f5908d2f36c22adfe993e1a947b3965c9394976b38fd6d5714a",
-        "native-carousel-nova-dark-one-initial.png": "47dbe0d0fed57f02a27a085ccd916d458997035555301862441e61539229247b"
+        "browser-carousel-nova-dark-one-initial.png": "454ece489dca1690f064bb5a9ceceb6f1874caab2e05aae04883cf0df559db8f",
+        "native-carousel-nova-dark-one-initial.png": "36a96014cd56643179928ed3c9cdf07ff489892d820880b110009dd933907282"
       }
     },
     {
@@ -2416,8 +2416,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-horizontal-initial.png": "df62527f1c7193ee2de687c5ae987b0cb46b2566790487755bce53f558f8e858",
-        "native-carousel-vega-light-horizontal-initial.png": "b66ac7bedb7d8b40c3046d4b14b0a86410fc76b4ce072ececa16b2b787bc5558"
+        "browser-carousel-vega-light-horizontal-initial.png": "c18b1587d9130ac28b1521b1e21b0826607c37232a16b0cf5f042961b816df91",
+        "native-carousel-vega-light-horizontal-initial.png": "cdbccc38d568ec78ec2c1b3688fa8ecca8f8df363ba0fc499bafd0de6d23dd03"
       }
     },
     {
@@ -2435,8 +2435,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-horizontal-next.png": "aa6c5e312e2dd94c247121737750450e0f9e311684c372e1f533ea3420fddf37",
-        "native-carousel-vega-light-horizontal-next.png": "4be070f6800a593fac7571c234c41f30452487175f5d5bc5c84edba920b76a84"
+        "browser-carousel-vega-light-horizontal-next.png": "73e376d3cba2a38885ae8bfab0c32f5fc68ecb85d40af5ae65769996e3bc8eee",
+        "native-carousel-vega-light-horizontal-next.png": "be6b7cb9ea889e0e8cfdb68165bbf2d394138152432ac91e9c84b4e66f7007ad"
       }
     },
     {
@@ -2454,8 +2454,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-horizontal-drag.png": "7d3daac4b8300b43dc0538717009890e9afe6cd6e8600ba944a475fcd681a4a2",
-        "native-carousel-vega-light-horizontal-drag.png": "737b52a076af96da58551d3d173015983687a4e88cc65763f36378fa2a9b9529"
+        "browser-carousel-vega-light-horizontal-drag.png": "f754f06d0d09533df7f5b9ba92e425e2e2bd711eecd10905fb7149f327f105bd",
+        "native-carousel-vega-light-horizontal-drag.png": "df452d339cd7d5ec4f42048c3a55fe9bb714c970dcf3976ad1981770c09697ee"
       }
     },
     {
@@ -2477,8 +2477,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-grouped-initial.png": "ecb8b5e4000e035b79958265ad2f73c8851a5328cde7a471522ca2164a535685",
-        "native-carousel-vega-light-grouped-initial.png": "e426f6385cb42fa159d5bdd90a9eaa7b1915321fe9a288a73c37da8dd18adf33"
+        "browser-carousel-vega-light-grouped-initial.png": "7a77a244c2c85ab28c646746f017693485c53a8351ca9db18c2d7726f31b1daf",
+        "native-carousel-vega-light-grouped-initial.png": "5caf039e0414dfe9bda29707206b1d95b8c4f4e40bb77d697d312d2f10dc91cc"
       }
     },
     {
@@ -2500,8 +2500,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-grouped-next.png": "69dcfa49bff4cc4a38487cdeaa70a43ddfc102c4f9396f84d1f9f2239080b00f",
-        "native-carousel-vega-light-grouped-next.png": "31f359dbdb3f160287e98b3d9f6addbac40ca7fdd78f74d83dbb929b7661f60b"
+        "browser-carousel-vega-light-grouped-next.png": "f8ed143c3f6581ebe9c560b78c421e0ff247732fba7945271186b34d2a72eaaf",
+        "native-carousel-vega-light-grouped-next.png": "06a7ec418e825823af92b6123d438aa387aaee2b87b5beb8653286ff4e32875b"
       }
     },
     {
@@ -2523,8 +2523,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-grouped-resize.png": "db64ba17bb78301c27ff7b0b02adbc3d47ff4fe42a1d09664878e1c26a81f4c7",
-        "native-carousel-vega-light-grouped-resize.png": "dc30e6647de7f453df232de282d223c087222be4e82f502ea06b5b6948d541aa"
+        "browser-carousel-vega-light-grouped-resize.png": "cb0d377f15bbf37a9de3a86daedce705b4afebe497a1d1f192a25102a12fd512",
+        "native-carousel-vega-light-grouped-resize.png": "348cf05d7565737953b51e1ffd09bcdf38850d6f1da431131843dd8ff849b66a"
       }
     },
     {
@@ -2546,8 +2546,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-vertical-initial.png": "4bcebfda9c9ca24166da424983f1bca77b2d1b20285a79b09317bf1a9d5d9f21",
-        "native-carousel-vega-light-vertical-initial.png": "e2371859cbd5faca85645664e4890328b11b412f25dbf51b43c8acc7d4f6d8f7"
+        "browser-carousel-vega-light-vertical-initial.png": "c29df18710bdb4ded2b000c3d8caea76a7b1fc79cbbed7f9644e09b05e67ef14",
+        "native-carousel-vega-light-vertical-initial.png": "4afbb55434f6167766be0eae8c09278bb1b3554dd5d4fb46af91202d5effbb4d"
       }
     },
     {
@@ -2573,8 +2573,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-vertical-next.png": "0459849c5393c528239d94f8e39bceaf4fbc91ee457eda6a48583ccfa06d7554",
-        "native-carousel-vega-light-vertical-next.png": "235d15bdd0e7e278e04c928ea0d08a4e02341b2aca1d83faa0445ebca1aab31b"
+        "browser-carousel-vega-light-vertical-next.png": "52402c59908052dcc216142d143dab40549c9dafba01647f764cf8fee8d547f2",
+        "native-carousel-vega-light-vertical-next.png": "099160f3927567e6b025407c24e1027f979965167f27dcc7b7d28def0e515bde"
       }
     },
     {
@@ -2600,8 +2600,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-rtl-loop-initial.png": "e2564b42e39d3df6eae0e4099942ac81500dee45253498f25b5f7a59283e5cfb",
-        "native-carousel-vega-light-rtl-loop-initial.png": "2582d99e6f764e2e3c9e8b637b7e443cd236ffc7bd90d9c8bdd10976331df215"
+        "browser-carousel-vega-light-rtl-loop-initial.png": "f58fc9a9c27a9ac225dff3ebda346c2c4d84290d22e23bb74290699beb33af28",
+        "native-carousel-vega-light-rtl-loop-initial.png": "e4355754005fcf08028a29181645791b9be2b82c626ab8f861419c40ef612a23"
       }
     },
     {
@@ -2627,8 +2627,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-rtl-loop-wrapped.png": "4c0758a1627e4ca94a924ec61e4c7471c7320924217319fdd44b73273c74840b",
-        "native-carousel-vega-light-rtl-loop-wrapped.png": "3ee954b4a820289adbc8f876473f7e480d6c41514f283cb5aa7a0b3b58828423"
+        "browser-carousel-vega-light-rtl-loop-wrapped.png": "a44e32b7e3f0f0349500185dc18397c2f7bf553a509f8c0f292a7e77cd7522e9",
+        "native-carousel-vega-light-rtl-loop-wrapped.png": "4fff11653347deb4e3c369464234e56ae1df04807500fed083223307638593e4"
       }
     },
     {
@@ -2646,8 +2646,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-light-one-initial.png": "bb89d28abad8b2e33fc46d50daf581aa9726a7247321c8fa85a3aa1a049f1d8c",
-        "native-carousel-vega-light-one-initial.png": "c3a59baf5dbc0fc1a281062d5818e1f0e52823db37c7125b3804f34acf170b0b"
+        "browser-carousel-vega-light-one-initial.png": "1893031a1f3d646d2887131856af497587f7f35c81440f0fb7bf3eb8ba58d932",
+        "native-carousel-vega-light-one-initial.png": "45aebd10681c164b5991d9f74618d6435fc58fc9f9ef80929d157844abd2169b"
       }
     },
     {
@@ -2665,8 +2665,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-horizontal-initial.png": "f1c5c9cc10c93bfd7ac9678c90b0cf6ad9afcee86451bdc6f1964933ef459d64",
-        "native-carousel-vega-dark-horizontal-initial.png": "c056925c9970dde82b6918bfdf7ca55de8564774915a054fea70ee513e771bd9"
+        "browser-carousel-vega-dark-horizontal-initial.png": "9cf236179899de951b229236bc7f853ddaf7b68da7e0554c5690b3be0d8adfd6",
+        "native-carousel-vega-dark-horizontal-initial.png": "d7ff00c4d8442a6475e98a9c5a2c1c2768d0ef023fb16825e5e1c81a984cb9ae"
       }
     },
     {
@@ -2684,8 +2684,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-horizontal-next.png": "e050b54c2d0694c7c462ab4136533b302bccee4177ae712e561ff757c464614e",
-        "native-carousel-vega-dark-horizontal-next.png": "9c685d95e04585204e0b4ccba3e8c4b8d824aecc4d493ae094e06376c391e465"
+        "browser-carousel-vega-dark-horizontal-next.png": "f9fb5890114d2abdfdc243d002c921360af04ba2fda198ae897b7cded24f2e1c",
+        "native-carousel-vega-dark-horizontal-next.png": "07716d3f9d2eeab4746b8e276cf9fbdbd7188267081411c6ba0dca283f730e5e"
       }
     },
     {
@@ -2703,8 +2703,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-horizontal-drag.png": "a3a878afbead3d68a4fe0843bd773c8bc3c7f992768dd01ddb709f643e6b866b",
-        "native-carousel-vega-dark-horizontal-drag.png": "2c15d89fb8930bc029d8d3ba55c8b2e41b461a9616b3be0171243de74fe076e8"
+        "browser-carousel-vega-dark-horizontal-drag.png": "7e207ac517018f88e321f088d10845203912f61518e7cb1ee9d9e9a2cce50cda",
+        "native-carousel-vega-dark-horizontal-drag.png": "0e4f2704f070819e9dfe6fe9eb2e4ed7dd9737c22d1c466ffd81e3d71e8e2306"
       }
     },
     {
@@ -2726,8 +2726,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-grouped-initial.png": "3888e7b395301f3e298f9ea95cc1804a7470db13ff9ebe659c21e88d754146e0",
-        "native-carousel-vega-dark-grouped-initial.png": "f9a9fcfd1cd10479357d60ba309807ea32c44431d4aae2439a7c11233693113c"
+        "browser-carousel-vega-dark-grouped-initial.png": "f0d8777ff6ad846f48b2aeb8efa9e5b9856e4c6c04753620f2f071fb1f30e271",
+        "native-carousel-vega-dark-grouped-initial.png": "5c1da21a4b1f9f8eeddc8fb457ff3fcbc41b480c93db9389b7563a7d83c381da"
       }
     },
     {
@@ -2749,8 +2749,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-grouped-next.png": "30383bb8bf78eeb5afe0b956a2e57856105410e27df71a838c1167d9d524d165",
-        "native-carousel-vega-dark-grouped-next.png": "62024124f9c8782543274d5d19c778fb40a63ea60e905298c0375ec75d5e029e"
+        "browser-carousel-vega-dark-grouped-next.png": "03a2eb54dc0199dd742b753336b593008a81fb5e6952b4ac0aff813c0a03d949",
+        "native-carousel-vega-dark-grouped-next.png": "c2c0ee20d1671f43f880fca8cadf6a8e8ec37ea5082d465e01348b2488c8739d"
       }
     },
     {
@@ -2772,8 +2772,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-grouped-resize.png": "6dffb0a291e5b73c58693a2d902e11019e0e8cc1edcdb1259dc71932b3a8c1db",
-        "native-carousel-vega-dark-grouped-resize.png": "0576da48e4347ac9171dedfcaa35acb3c3aaccad5a99a6471b175c6b38441c30"
+        "browser-carousel-vega-dark-grouped-resize.png": "17f63dc517484d3fed0a8d6bf7ea674fe49ffb62c83e5b09568c20980f2d789f",
+        "native-carousel-vega-dark-grouped-resize.png": "cb6dab2e2b3fb60f4fd20ae461c284c4f8a188449cec02d27e79eeb45d15067f"
       }
     },
     {
@@ -2795,8 +2795,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-vertical-initial.png": "0e16b485329170e6cb6f6bfd8896fc9b9bf419236dd377cd37290d438e7b144c",
-        "native-carousel-vega-dark-vertical-initial.png": "2fe66c6b6e684e59c6d8aa5d7fba48a57393b2f2905f4796cf67520561f077a4"
+        "browser-carousel-vega-dark-vertical-initial.png": "e36e8f5eb7a1c8d8478614eef8e5bfe16fba0aeb72b98c5eec27302eb070207b",
+        "native-carousel-vega-dark-vertical-initial.png": "560bb616bb94fe79abe3673c39947851d9439312dad3ada3022528362cd16b5a"
       }
     },
     {
@@ -2822,8 +2822,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-vertical-next.png": "2015facec7c1d4559642d83bc42f293c1b2bd3f644765f14904d926dc1e16d43",
-        "native-carousel-vega-dark-vertical-next.png": "d337a0ca8524ec4384429cdd50325be490f683f0b8ba59bb8fd55d89cd813e30"
+        "browser-carousel-vega-dark-vertical-next.png": "3e64e60f9ff2580b9c34088354ecbf5d1ae1c33a02ce37438349edfc972a14f0",
+        "native-carousel-vega-dark-vertical-next.png": "375fdb6e4db2f138a46593127b4bdf96de3e398a9bb2931076db2668089d34a7"
       }
     },
     {
@@ -2849,8 +2849,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-rtl-loop-initial.png": "f026362fa89b6921d9097d2b74d09e4d7525cb70217f4d7d2f0f09a8c4ee534f",
-        "native-carousel-vega-dark-rtl-loop-initial.png": "cc6f3c247f1106c27805e8014a3a80141e09e956773970269b0023ae650a6041"
+        "browser-carousel-vega-dark-rtl-loop-initial.png": "1bb108c27052e0de26301c2c282104bb5ad412666dd64f9d293652e67c185d7f",
+        "native-carousel-vega-dark-rtl-loop-initial.png": "699bd442344014f160e53f2f86cc7f4d97159c8538a9be6dcd7d3ce3f4e0917d"
       }
     },
     {
@@ -2876,8 +2876,8 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-rtl-loop-wrapped.png": "fdd5cd25fd41c96f4b5c68dc6ca6baaf7f2c3aaee039b65f93d22f2e72458a9d",
-        "native-carousel-vega-dark-rtl-loop-wrapped.png": "2e96a97150feef64764e86e77d0a58a26aae3b0af0c0b81b2dbb90d535437654"
+        "browser-carousel-vega-dark-rtl-loop-wrapped.png": "5c055e9c79cdf29315e529077c314fc3387ac767f63b335bf19ee2a396f03d89",
+        "native-carousel-vega-dark-rtl-loop-wrapped.png": "916baea7f6cfe26093f4fdf0e4005fcdc0306ff8d796cb5cada4ddd4a6fa6c81"
       }
     },
     {
@@ -2895,36 +2895,36 @@
       ],
       "maximum_color_channel_delta": 0,
       "sha256": {
-        "browser-carousel-vega-dark-one-initial.png": "d3289605877c1e3fd90fc68350d23261429ad513b6f0bfd3faff902a6e1f63e3",
-        "native-carousel-vega-dark-one-initial.png": "58a209318fa6339b3be4c8f07b93404c261193cecb923b3b3b1d7167b252ab87"
+        "browser-carousel-vega-dark-one-initial.png": "0d82242af8555de457144983f8ebc8d3c4e4bcd31fbd3a38b8da8f71f25bdbfe",
+        "native-carousel-vega-dark-one-initial.png": "36a58ce257bda313ae06c44fbb1b4165d32653bda4d8aec632cafb116162a30a"
       }
     }
   ],
   "sources": {
-    "Cargo.lock": "2eb8a969f48738390440f2e09f7252ee11214c419905e2b58efe5f8fbad12a01",
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
     "assets/MIT-Embla-Carousel.txt": "992490064b90ec94c302fe5f29dcc14cb44145857064e46f9ffe6c8f511c1093",
     "examples/carousel.rs": "c99c21c118c32059b900cc7beff4b40c0541c9f182e2c5cea0b47ed8f8d895dc",
     "examples/carousel/capture.rs": "29aef8ed901a802b6ebbd3a23b8a4bed75e236af406b835bff9736d6be97af1c",
-    "examples/carousel/scene.rs": "f2e44d2ec831743588843cb8f26ae00a16531efc05cf74d3287ec9d5eb74d343",
-    "reference/capture-carousel.mjs": "851860147b0dbcc3a32c3d0663ccd310b086cddab66ba905c1584339fbff1dc2",
+    "examples/carousel/scene.rs": "5ed83490910c5c2990d56f4dadc172d7ffac241ab6fae589ef3a4bf832502460",
+    "reference/capture-carousel.mjs": "bbdb5ad32a4aa9c4ba73e5c587d2b32a337e37f6878de8c1eec6c1b7357fc51e",
     "reference/carousel-deps/package-lock.json": "0f85a4096b2170ba9b83c1d592c9b078da8970c903e22927052a11da6c244059",
     "reference/carousel.html": "c68e9fd1c9bf02668416ff0ed39d2445e92ae9200231141d5c8bce91a60df171",
-    "reference/carousel.tsx": "2525b2ee4d9abcd8272c36b537764098c2eddbcf27f3e8774930395465014e3a",
+    "reference/carousel.tsx": "92e0f19bec268085a8e2409683ca40e6c588384dc6b674157a01a8bed9ff36be",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "src/button.rs": "c79215f3fb12a9d7e2a7de327fe7ae821854668e018e1bba78a2bbf1bed8c05d",
-    "src/button/appearance.rs": "692eb372122afd09a20fb1948eaf45813538fd9b6e20b9cdbcf6797c0b1e8caa",
+    "src/button.rs": "b3c4d92bca23418490eda82734eb74573acf556a5994300eee633f5c3ce0e5db",
+    "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
     "src/carousel.rs": "2ff5c4d47f46d9fa89b784ce04b7a7554aaec845ed97cbfda6804ac6e114b14f",
     "src/carousel/content.rs": "974562a3ffb0fda8da62f712e917877d57db10d5d7dfa08e3004818fd0daffa9",
     "src/carousel/controls.rs": "9a07f0dee4b4b61118865678a67d4b0955a350399cc63d4516e1434e24cba3a5",
-    "src/carousel/dynamics.rs": "3f4db246bafb1a51c98b127f36989af2b251629ddd48be09d70fcd29e6f4eab5",
+    "src/carousel/dynamics.rs": "b615d5ec5f5d2e802a8870e7558d04ceb870692e76f073164bcb2e101b17a5c0",
     "src/carousel/geometry.rs": "90e238591fed5916410b74c264e48bc1a75b36842275b13c9e22ae5143df7e57",
-    "src/carousel/item.rs": "e056b877a0edc2cc0c33061719bbaf066e2edc964cec74a3c32db77c7cd30407",
+    "src/carousel/item.rs": "62e90b548363c594fc0baf622ff89ec2ec867dc510408c89cc480ba8e2a598b1",
     "src/carousel/model.rs": "4fd992cb192abdfa827353c1a6283143cbedf283e0cf35afeae7a4c7d5c13daf",
-    "src/carousel/model/input.rs": "46db06e277e86c974af67595d2d4f2e1b9b49c98785a8b90523818b67fb7f616",
+    "src/carousel/model/input.rs": "e7e7d8162e5a7fb7a3cacaf12ae13bc59cc8e374f64c0675fa85abda06ff591a",
     "src/carousel/model/motion.rs": "54f690e22af620e8060f752e18e162420bd86f160bbee4a11170badf930fa67c",
-    "src/carousel/root.rs": "d0bfa1aeabe51b33ffcb285dd27e3dd36be199372795e405402268ca6cc4c27b",
-    "src/carousel/tests.rs": "ed7e60328255167ed4a5f57d45218d28702e9a2364eb1d678a3327c4e365d301",
-    "tools/compare_carousel.py": "afc9dfa98eaf4fceca2846882135ce6ffb38e2b0539e6530fb096b8511e6214c",
+    "src/carousel/root.rs": "12e13ff4f97369e7d4c1bae0b9c9b9bacc32a6eb47d37882ef46abf9d7156567",
+    "src/carousel/tests.rs": "b41856c5819e585d3c9a17184ef878b15802641960660de489521684d46f7c9b",
+    "tools/compare_carousel.py": "10c87618849e9bf82260def7d91b0a94581ab0ba1882bce07269d25c86fb0873",
     "upstream/base/carousel.tsx": "d2c33f0ae6b64f5d6ba8d6ad467322008008621fff6b09e9f6d8e21011849123",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"

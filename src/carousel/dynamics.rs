@@ -105,29 +105,64 @@ fn resist(response: &mut Response, position: f64, geometry: &Geometry) {
 }
 
 #[derive(Clone, Copy)]
+enum DragAxis {
+    Mouse,
+    UndecidedTouch(f64),
+    Touch,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum DragUpdate {
+    Moved,
+    StationaryTouch,
+    CrossAxisTouch,
+}
+
+#[derive(Clone, Copy)]
 pub(super) struct Drag {
     origin: f64,
+    axis: DragAxis,
     start: (f64, Instant),
     last: (f64, Instant),
     pub target: f64,
 }
 impl Drag {
-    pub fn new(point: f64, position: f64, now: Instant) -> Self {
+    pub fn new((point, cross): (f64, f64), position: f64, now: Instant, touch: bool) -> Self {
         Self {
             origin: point,
+            axis: if touch {
+                DragAxis::UndecidedTouch(cross)
+            } else {
+                DragAxis::Mouse
+            },
             start: (point, now),
             last: (point, now),
             target: position,
         }
     }
-    pub fn update(&mut self, point: f64, sign: f64, now: Instant) {
+
+    pub fn update(&mut self, (point, cross): (f64, f64), sign: f64, now: Instant) -> DragUpdate {
         const MAX_HISTORY: Duration = Duration::from_millis(170);
+        if let DragAxis::UndecidedTouch(cross_origin) = self.axis {
+            let main_distance = (point - self.origin).abs();
+            let cross_distance = (cross - cross_origin).abs();
+            // Win32 can promote a mouse move at exactly the touch-down position.
+            if main_distance == 0.0 && cross_distance == 0.0 {
+                return DragUpdate::StationaryTouch;
+            }
+            if main_distance <= cross_distance {
+                return DragUpdate::CrossAxisTouch;
+            }
+            self.axis = DragAxis::Touch;
+        }
         self.target += (point - self.last.0) * sign;
         self.last = (point, now);
         if now.saturating_duration_since(self.start.1) > MAX_HISTORY {
             self.start = self.last;
         }
+        DragUpdate::Moved
     }
+
     pub fn moved(&self, threshold: f64) -> bool {
         (self.last.0 - self.origin).abs() > threshold
     }
@@ -141,7 +176,13 @@ impl Drag {
         if velocity.abs() <= 0.1 {
             return 0.0;
         }
-        velocity * sign * if options.drag_free { 500.0 } else { 300.0 }
+        let boost = match (matches!(self.axis, DragAxis::Mouse), options.drag_free) {
+            (true, false) => 300.0,
+            (true, true) => 500.0,
+            (false, false) => 400.0,
+            (false, true) => 600.0,
+        };
+        velocity * sign * boost
     }
 }
 
