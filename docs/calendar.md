@@ -75,6 +75,10 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   the current date, selection modifiers and native button interaction state. Declared
   color dependencies update the paint of retained date slots without changing geometry.
   The Calendar example's `custom` case shows an authored highlight that changes on selection.
+  `CalendarProps::day_button_content` accepts a typed native widget factory for interactive
+  dates. The factory receives a reactive `CalendarDay` for each retained slot. The mounted
+  visual replaces the day number while the native button supplies the date name, pointer
+  target and roving focus. The `custom-days` example exercises selection and month navigation.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
   model. Its calendar caption supplies the text and chevron.
 - `CalendarProps::chevrons` takes optional parsed SVG documents for left, right and down.

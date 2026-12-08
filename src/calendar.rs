@@ -9,7 +9,9 @@ mod motion;
 mod root;
 mod selection;
 
-pub use day::{CalendarDayButton, CalendarDayButtonProps, CalendarDayButtonStyle};
+pub use day::{
+    CalendarDayButton, CalendarDayButtonContent, CalendarDayButtonProps, CalendarDayButtonStyle,
+};
 pub use jiff::{
     civil::{Date as CalendarDate, Weekday as CalendarWeekday},
     tz::TimeZone as CalendarTimeZone,
@@ -97,6 +99,8 @@ pub struct CalendarProps {
     pub chevrons: CalendarChevrons,
     /// Optional application palette for the date buttons.
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
+    /// Optional native content for each interactive date.
+    pub day_button_content: Option<CalendarDayButtonContent>,
     pub auto_focus: bool,
     /// Animate month changes when the theme allows motion.
     pub animate: bool,
@@ -132,6 +136,7 @@ impl Default for CalendarProps {
             button_variant: ButtonVariant::Ghost,
             chevrons: CalendarChevrons::default(),
             day_button_style: None,
+            day_button_content: None,
             auto_focus: false,
             animate: false,
             iso_week: false,

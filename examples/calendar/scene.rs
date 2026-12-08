@@ -77,6 +77,18 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "custom-days" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.day_button_content =
+                    Some(CalendarDayButtonContent::new::<Text, _>(|label, _, day| {
+                        label
+                            .text(day.map_state(|day| format!("{} *", day.date.day())))
+                            .color(Color::rgba(14, 146, 93, 1.))
+                            .font_size(12.)
+                            .line_height(14.);
+                        Ok(())
+                    }));
+            }
             "custom" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.day_button_style = Some(Rc::new(HighlightDate(date("2025-10-20"))));

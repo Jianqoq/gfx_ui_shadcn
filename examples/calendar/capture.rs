@@ -158,6 +158,23 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-days" => {
+            click(&ui, "month-0.day-2025-10-20").await?;
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2025-10-20")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    == Some(true)
+            );
+            record!("selected", true);
+            key(&ui, NamedKey::PageDown).await?;
+            ui.wait_for_id("month-0.day-2025-11-20")
+                .focused(true)
+                .await?;
+            record!("next-month", true);
+        }
         "custom-footer" => {
             ui.wait_for_name("Market closed").visible().await?;
             click(&ui, "next").await?;

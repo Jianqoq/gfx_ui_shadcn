@@ -668,3 +668,71 @@ fn native_footer_content_publishes_live_text_and_restores_the_text_fallback_afte
         assert_eq!(restored.name.as_deref(), Some("Exchange calendar"));
     });
 }
+
+#[test]
+fn authored_date_button_content_follows_retained_dates_and_preserves_the_button_owner() {
+    use gfx_ui::elements::Text;
+
+    with_build_context(|ctx| {
+        let observed = Rc::new(RefCell::new(Vec::new()));
+        let slots = observed.clone();
+        let content = CalendarDayButtonContent::new::<Text, _>(move |text, _, day| {
+            text.text(day.map_state(|day| format!("Day {}", day.date.day())));
+            slots.borrow_mut().push(day);
+            Ok(())
+        });
+        let initial_month = date("2025-10-01");
+        let target = date("2025-10-20");
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(initial_month),
+                CalendarProps {
+                    mode: CalendarMode::Single { required: false },
+                    today: Some(target),
+                    day_button_content: Some(content),
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let size = (880., 640.);
+        let initial = idle(calendar.as_mut(), ctx, size).unwrap();
+        let button = initial
+            .unique_node_by_automation_id("month-0.day-2025-10-20")
+            .unwrap();
+        assert!(button.focusable && button.invokable);
+        assert!(
+            initial
+                .nodes
+                .iter()
+                .all(|node| node.name.as_deref() != Some("Day 20"))
+        );
+        let factory_calls = observed.borrow().len();
+        let slot = observed
+            .borrow()
+            .iter()
+            .find(|slot| slot.get_val().date == target)
+            .unwrap()
+            .clone();
+        let context = calendar.context();
+        assert!(context.select_date(target).unwrap());
+        let selected = idle(calendar.as_mut(), ctx, size).unwrap();
+        assert!(slot.get_val().modifiers.selected);
+        assert_eq!(
+            selected
+                .unique_node_by_automation_id("month-0.day-2025-10-20")
+                .unwrap()
+                .id,
+            button.id
+        );
+
+        context.next_month().unwrap();
+        idle(calendar.as_mut(), ctx, size).unwrap();
+        assert_eq!(observed.borrow().len(), factory_calls);
+        assert_eq!(slot.get_val().display_month, date("2025-11-01"));
+        assert_ne!(slot.get_val().date, target);
+    });
+}

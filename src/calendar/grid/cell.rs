@@ -287,6 +287,9 @@ impl DayCell {
             edges.as_state(),
             view.config.props.day_button_style.clone(),
         )?;
+        if let Some(content) = &view.config.props.day_button_content {
+            content.install(&self.button.content(), day.as_state())?;
+        }
         self.button.root.root.width(pct(100.)).height(pct(100.));
         let button = &mut self.button.root.root;
         if view.frozen_selection.is_some() {
