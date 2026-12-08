@@ -45,7 +45,9 @@ fn an_early_hover_click_sticks_and_a_patient_click_closes() {
         .request(true, DialogChangeReason::TriggerHover, Some(id), None, None)
         .unwrap();
     assert!(model.is_hover_open());
-    model.trigger(id, ActivationSource::Programmatic).unwrap();
+    model
+        .trigger(id, ActivationSource::Programmatic, None)
+        .unwrap();
     assert!(model.state().open.get_val());
     assert!(!model.is_hover_open());
     model
@@ -55,7 +57,9 @@ fn an_early_hover_click_sticks_and_a_patient_click_closes() {
         .request(true, DialogChangeReason::TriggerHover, Some(id), None, None)
         .unwrap();
     model.0.hover.borrow_mut().patient = Instant::now().checked_sub(Duration::from_millis(600));
-    model.trigger(id, ActivationSource::Programmatic).unwrap();
+    model
+        .trigger(id, ActivationSource::Programmatic, None)
+        .unwrap();
     assert!(!model.state().open.get_val());
 }
 #[test]

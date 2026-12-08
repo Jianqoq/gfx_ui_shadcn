@@ -517,7 +517,7 @@ component to verified parity.
 | combobox | verified | src/combobox.rs | 22 | 74 |
 | command | verified | src/command.rs | 8 | 65 |
 | context-menu | verified | src/context_menu.rs | 8 | 18 |
-| dialog | in_progress | src/dialog.rs | 12 | 22 |
+| dialog | verified | src/dialog.rs | 14 | 25 |
 | direction | verified | src/direction.rs | 5 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
@@ -1460,9 +1460,8 @@ the latter remounts a fresh input and emits [true, false, false] through a later
 
 Failed-first regressions fixed stale managed trigger ownership and closing deferral state, and
 removed the incorrect persistent suppression of remounting while logical open remains true.
-Eight final style/mode/width windows retain all 72 source geometry matches. Full focus-out, scroll
-lock, advanced handle/render/inheritance/accessibility/touch and raster parity remain open;
-this expanded native evidence does not promote the component or registry to verified.
+Eight style/mode/width windows retained all 72 source geometry matches in that checkpoint.
+The latest Dialog scope and evidence are recorded in [Dialog](dialog.md).
 
 
 ## Dialog Portal focus continuation
@@ -1477,9 +1476,8 @@ prevents confusing programmatic focus visibility with keyboard navigation.
 
 All 167 crate release tests and strict all-targets Clippy pass against published SDK 8ede6263.
 The SDK passes 1,181 library tests (one ignored), integration/doc tests and strict release Clippy.
-Eight native style/mode/width windows retain the 72 corresponding official geometry checks.
-Remaining scroll-lock, advanced focus/handle/render/accessibility/touch and raster work keeps Dialog
-in_progress. This checkpoint does not mark the 64-component registry complete.
+Eight native style/mode/width windows retained the 72 corresponding geometry checks. Later
+acceptance added scroll routing and native touch focus. [Current Dialog evidence](dialog.md)
 
 ## Accordion root checkpoint
 
@@ -1898,6 +1896,11 @@ browser and Windows interaction evidence and open fidelity gaps.
 Context Menu shares the native menu parts with Dropdown Menu. The Windows desktop acceptance
 covers right-click, keyboard and long-press entry, focus containment and return, edge placement,
 and touch release. See [Context Menu](context-menu.md) for the comparison and scope differences.
+
+Dialog passed the Windows desktop acceptance for modal, nonmodal and focus-trap policies,
+portal lifecycle, scroll locking and default focus on touch. The reference checks cover 24
+policy and lifecycle scenarios, 144 layout boxes, 25 scrolling offset pairs and 44 paired touch
+focus states. See [Dialog](dialog.md) for the accepted scope and remaining differences.
 
 Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
 for the Windows and browser comparison, including the optional translucent recipe.

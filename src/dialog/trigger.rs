@@ -93,7 +93,8 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
                     return Ok(());
                 }
                 if !guard.get_val() {
-                    weak.model()?.trigger(id, e.event.source)?;
+                    weak.model()?
+                        .trigger(id, e.event.source, e.pointer_device())?;
                 }
                 Ok(())
             }),

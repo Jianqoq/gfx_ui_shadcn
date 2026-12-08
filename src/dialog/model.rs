@@ -9,7 +9,7 @@ use crate::{bindings::Bindings, button::ButtonEvents, theme::Theme};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
-    interaction::component_event::ActivationSource,
+    interaction::{PointerDevice, component_event::ActivationSource},
     layout::LayoutTreeScope,
     semantics::SemanticsHandle,
     var::{StateCell, batch},
@@ -388,6 +388,18 @@ impl<P: Clone + 'static> Model<P> {
         payload: Option<P>,
         source: Option<ActivationSource>,
     ) -> anyhow::Result<bool> {
+        self.request_from_device(next, reason, trigger, payload, source, None)
+    }
+
+    fn request_from_device(
+        &self,
+        next: bool,
+        reason: DialogChangeReason,
+        trigger: Option<ElementId>,
+        payload: Option<P>,
+        source: Option<ActivationSource>,
+        device: Option<PointerDevice>,
+    ) -> anyhow::Result<bool> {
         let state = self.state();
         let events = self.0.events.borrow().clone();
         let generation = self.0.generation.get();
@@ -442,6 +454,10 @@ impl<P: Clone + 'static> Model<P> {
             }
             self.0.lifecycle.reason.set(reason);
             self.0.lifecycle.source.set(source);
+            self.0
+                .lifecycle
+                .opening_device
+                .set(if next { device } else { None });
             if next {
                 self.0.lifecycle.keep_mounted.set(false);
             }
@@ -471,7 +487,9 @@ impl<P: Clone + 'static> Model<P> {
         // Drop configuration borrows before invoking application focus resolvers. They may
         // publish state or replace configuration reentrantly, just like open-change callbacks.
         let policy = self.0.props.borrow().initial_focus.clone();
-        let initial = policy.initial(&self.focus_context(popup, focused));
+        let touch_default = self.0.kind.get() == super::PopupKind::Dialog
+            && self.0.lifecycle.opening_device.get() == Some(PointerDevice::Touch);
+        let initial = policy.initial(&self.focus_context(popup, focused), touch_default);
         self.0.lifecycle.initial_focus.set(initial);
         self.live_scope_options()
     }
@@ -664,7 +682,12 @@ impl<P: Clone + 'static> Model<P> {
             }
         });
     }
-    pub fn trigger(&self, id: ElementId, source: ActivationSource) -> anyhow::Result<bool> {
+    pub fn trigger(
+        &self,
+        id: ElementId,
+        source: ActivationSource,
+        device: Option<PointerDevice>,
+    ) -> anyhow::Result<bool> {
         let entry = self
             .0
             .triggers
@@ -681,12 +704,13 @@ impl<P: Clone + 'static> Model<P> {
         let next = !state.open.get_val()
             || state.trigger.get_val() != Some(id)
             || self.patient_hover_click();
-        self.request(
+        self.request_from_device(
             next,
             DialogChangeReason::TriggerPress,
             Some(id),
             payload,
             Some(source),
+            device,
         )
     }
     pub fn retire(&self) {
@@ -757,10 +781,81 @@ mod tests {
                     hover: None,
                 },
             );
-            assert!(model.trigger(id, ActivationSource::Programmatic).unwrap());
+            assert!(
+                model
+                    .trigger(id, ActivationSource::Programmatic, None)
+                    .unwrap()
+            );
             assert!(model.state().payload.get_ref().is_none());
         });
     }
+    #[test]
+    fn touch_default_focus_is_scoped_to_the_opening_and_explicit_policy_takes_precedence() {
+        use super::super::{DialogFocus, DialogFocusTarget};
+        use gfx_ui::{
+            input::{ModifiersState, MouseButton},
+            scene::focus_scope::FocusScopeInitialFocus,
+        };
+
+        let model = Model::<()>::default();
+        let popup = ElementId::new(1701);
+        let target = ElementId::new(1702);
+        let source = ActivationSource::Pointer {
+            x: 21.,
+            y: 42.,
+            button: MouseButton::Left,
+            modifiers: ModifiersState::empty(),
+        };
+        assert!(
+            model
+                .request_from_device(
+                    true,
+                    DialogChangeReason::TriggerPress,
+                    None,
+                    None,
+                    Some(source),
+                    Some(PointerDevice::Touch)
+                )
+                .unwrap()
+        );
+        assert_eq!(
+            model.entry_scope_options(popup, None).initial_focus,
+            FocusScopeInitialFocus::Target(popup)
+        );
+        model.0.props.borrow_mut().initial_focus = DialogFocus::Target(target);
+        assert_eq!(
+            model.entry_scope_options(popup, None).initial_focus,
+            FocusScopeInitialFocus::Target(target)
+        );
+        model.0.props.borrow_mut().initial_focus =
+            DialogFocus::Resolve(Rc::new(|_| DialogFocusTarget::Auto));
+        assert_eq!(
+            model.entry_scope_options(popup, None).initial_focus,
+            FocusScopeInitialFocus::FirstTabbable
+        );
+        model.0.props.borrow_mut().initial_focus = DialogFocus::default();
+        assert!(
+            model
+                .request(false, DialogChangeReason::EscapeKey, None, None, None)
+                .unwrap()
+        );
+        assert!(
+            model
+                .request(
+                    true,
+                    DialogChangeReason::TriggerPress,
+                    None,
+                    None,
+                    Some(ActivationSource::Accessibility)
+                )
+                .unwrap()
+        );
+        assert_eq!(
+            model.entry_scope_options(popup, None).initial_focus,
+            FocusScopeInitialFocus::FirstTabbable
+        );
+    }
+
     #[test]
     fn focus_resolvers_can_replace_configuration_without_a_live_props_borrow() {
         with_build_context(|ctx| {

@@ -5,7 +5,9 @@ import path from "node:path";
 import { createServer } from "vite";
 import { chromium } from "playwright-core";
 const root=import.meta.dirname, evidence=[];
-const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});
+const artifacts=path.join(root,"../artifacts");
+const server=await createServer({root,configFile:path.join(root,"vite.config.mjs"),configLoader:"native",
+  cacheDir:path.join(artifacts,"dialog-scroll-vite-cache"),optimizeDeps:{entries:["dialogs.tsx"]}});
 let browser;
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;
     await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});
@@ -63,7 +65,7 @@ try {
     evidence.push({kind,points,closedDocument:expected,state:JSON.parse(await page.getByTestId("state").textContent())});
     await page.close();
   }
-  await fs.mkdir(path.join(root,"../artifacts"),{recursive:true});
-  await fs.writeFile(path.join(root,"../artifacts/browser-dialog-scroll.json"),JSON.stringify(evidence,null,2)+"\n");
+  await fs.mkdir(artifacts,{recursive:true});
+  await fs.writeFile(path.join(artifacts,"browser-dialog-scroll.json"),JSON.stringify(evidence,null,2)+"\n");
   console.log(`Dialog scroll reference: ${evidence.length} actual browser cases passed`);
 } finally { await browser?.close();await server.close(); }

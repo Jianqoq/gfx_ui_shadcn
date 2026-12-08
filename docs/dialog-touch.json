@@ -1,0 +1,732 @@
+{
+  "browser": {
+    "browser": "158.0.8127.108",
+    "cases": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "modal",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-close"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-close"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "modal",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-close"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-close"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "mouse",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "executable": "c04f1348c3b74164259d6b61096ef9ddcce9dc29f34a4955106a2d24b9a25d43",
+    "cases": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "modal",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "content"
+          },
+          {
+            "operation": "tab",
+            "focus": "name"
+          },
+          {
+            "operation": "nested",
+            "focus": "nested-content"
+          },
+          {
+            "operation": "escape-nested",
+            "focus": "nested-trigger"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "name"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "kind": "initial-target",
+        "device": "touch",
+        "states": [
+          {
+            "operation": "open",
+            "focus": "save"
+          },
+          {
+            "operation": "escape",
+            "focus": "trigger"
+          },
+          {
+            "operation": "reopen",
+            "focus": "save"
+          },
+          {
+            "operation": "escape-after-reopen",
+            "focus": "trigger"
+          }
+        ]
+      }
+    ],
+    "sources": {
+      "Cargo.lock": "1f033fb6dae56eabd9800409e24c54bd600045818b2927ac383c2a7a6c613714",
+      "Cargo.toml": "7d258f57c01d2af9be1cc261952b585bb00da1aba86447c5362d48243e37f4ec",
+      "examples/dialogs.rs": "c1015dcc334a242f531848def8d79bf119bfdd370f3049359626ddea61ef0c1e",
+      "examples/dialogs/scenario.rs": "e4288f12ef90b5865ea6ee2e366d6c5706182b94ae263e1bc73ecd24931dfc48",
+      "reference/capture-dialog-touch.mjs": "9c373031974b3db28dbfb9a7958122ead613162cf6f15a67f1c9dd346c508d47",
+      "reference/dialogs.tsx": "31b7076d8648ca7a00155069ce2bf57401e497513897e2a82d96efe2bc560298",
+      "src/dialog/focus.rs": "2e212fe91da48924e5e3374a9403b118a57fd10486487611e44404e8d7cef2ab",
+      "src/dialog/lifecycle.rs": "3457f0aafd063298ae31916c8856f542af72e8d7a578cb0697662ad5a7cb2760",
+      "src/dialog/model.rs": "c94abae6bb6e3d073c3afd51ffb43dc5d53a0dce3e0c3c98b8db34e890fa6b1f",
+      "src/dialog/root.rs": "5de572eb976e452f4b4b716e7e7bf453b0b18b112e264c9f9e78f9da67668b42",
+      "src/dialog/trigger.rs": "4661a595d618cc6ba2edf0ea59da095a5af0384df873d79f5c64ec1e64b96d89",
+      "tools/capture_dialog_touch.ps1": "8b3c29a35fc6843e627f1b2d6cf8f9e346a833401b4464ef0589e0cf819ac23a",
+      "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+      "upstream/base/dialog.tsx": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff"
+    }
+  }
+}

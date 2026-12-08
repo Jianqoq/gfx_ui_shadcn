@@ -2,8 +2,8 @@
 
 All ten named parts now have native implementations: Dialog, DialogTrigger, DialogClose,
 DialogContent, DialogPortal, DialogOverlay, DialogHeader, DialogFooter, DialogTitle and
-DialogDescription. Dialog remains **in_progress**, with the remaining parity cases below.
-The implementation uses renderer primitives directly and has no browser/React runtime.
+DialogDescription. The Windows desktop path has passed the scope below. The implementation
+uses renderer primitives directly and has no browser/React runtime.
 
 ## Native composition
 
@@ -66,6 +66,12 @@ Initial resolvers run on focus entry/reentry and their resolved policy is retain
 updates, so replacing events/chrome never repeats application callbacks. Final resolvers run at
 actual popup unmount, not at exit-start.
 
+A native touch opening with the default initial-focus policy focuses the popup itself. Mouse,
+keyboard and accessibility openings focus the first tabbable control when present. Explicit targets,
+preserved focus and custom resolvers take precedence. The trigger reads the device from the
+matching native release, and the model carries it through the accepted opening. This fixes the
+old path where touch used the same initial target as a mouse and focused the editor immediately.
+
 prevent_unmount_on_close holds the completed exit for an externally owned closing animation;
 context.unmount later removes it and emits close completion. Actual popup teardown clears managed
 trigger ownership, even if an imperative unmount leaves logical open true; application-controlled
@@ -117,7 +123,7 @@ sequences. `cargo test --release --features dx12` passes 168 tests; formatting a
 release clippy pass. The original 24 behavior scenarios and all eight layout captures were rerun;
 72 default boxes still match the official reference within 0.02 logical pixels.
 
-## Verification and remaining parity
+## Windows desktop verification
 
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
 light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,
@@ -154,12 +160,23 @@ and resolved entry policy). Generation-only/chrome updates need no scope work; l
 cannot leave the old dismissal policy installed. No render-time focus polling, hidden guard widgets,
 body reconstruction or repeated initial-focus callbacks implement this behavior.
 
-Remaining work includes advanced mode/focus-policy replacement, focused-target
-removal, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
-complete nativeButton/render/empty-content and inherited rich-content behavior, touch interaction
-policy and broader raster review.
-All remain within the original full-registry objective; the current scenes do not mark Dialog
-or the full port verified.
+The locked Windows version passed eight real touch profiles across Nova and Vega, light and dark.
+Its 44 focus states match the pinned Chromium touch cases, including initial focus, Tab into the
+editor, nested opening, Escape restoration, explicit focus and reopening through UI Automation.
+The browser replay also covers eight mouse profiles. Build the native example and run
+`pwsh -File tools/capture_dialog_touch.ps1 -Executable` with its executable path. Run
+`node reference/capture-dialog-touch.mjs` for the browser side. [Dialog touch receipt](dialog-touch.json)
+
+The current desktop replay passed all 24 policy and lifecycle scenarios. The eight full Dialog
+layouts and eight standalone part layouts matched 144 measured boxes within 0.02 logical pixels.
+The five scrolling cases matched 25 actual offset pairs and equal open Popup bounds.
+
+## Remaining differences
+
+Advanced mode and focus-policy replacement, focused-target removal, rapid reopening, broader
+controlled-trigger and payload matrices, pre-Root handles, authored nativeButton/render and
+empty-content combinations, inherited rich content, touch gestures beyond the covered paths,
+other platforms and cross-platform font rasterization remain outside this desktop acceptance.
 
 
 Sheet reuses this native controller rather than duplicating its focus, proposal or mount state.

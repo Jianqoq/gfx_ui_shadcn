@@ -1974,9 +1974,14 @@
         "examples/dialogs/scroll.rs",
         "reference/capture-dialog-scroll.mjs",
         "reference/compare-dialog-scroll.mjs",
-        "tests/portal_css_boundaries.rs"
+        "tests/portal_css_boundaries.rs",
+        "tools/capture_dialog_touch.ps1",
+        "reference/capture-dialog-touch.mjs"
       ],
       "visual_captures": [
+        "docs/dialog-touch.json",
+        "docs/screenshots/browser-dialogs.json",
+        "docs/screenshots/browser-dialog-scroll.json",
         "docs/screenshots/label-popups-comparison.json",
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
         "docs/screenshots/native-dialog-parts-nova-dark.png",
@@ -2000,7 +2005,7 @@
         "docs/screenshots/native-dialog-scroll-Held.png",
         "docs/screenshots/native-dialog-scroll-ForceOpen.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

@@ -430,7 +430,10 @@ impl<P: Clone + 'static> Dialog<P> {
             })));
         let model = self.model.clone();
         let reporter = ctx.error_reporter();
-        self.bindings.watch(&state.open, move |_| {
+        self.bindings.watch(&state.open, move |open| {
+            if !open {
+                model.0.lifecycle.opening_device.set(None);
+            }
             model.refresh();
             if let Err(error) = model.sync_availability() {
                 reporter.report(error);

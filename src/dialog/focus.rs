@@ -37,7 +37,16 @@ impl DialogFocus {
             Self::Resolve(f) => f(context),
         }
     }
-    pub(super) fn initial(&self, context: &DialogFocusContext) -> FocusScopeInitialFocus {
+    pub(super) fn initial(
+        &self,
+        context: &DialogFocusContext,
+        touch_default: bool,
+    ) -> FocusScopeInitialFocus {
+        // Base's omitted initialFocus focuses the popup on touch. An authored resolver
+        // returning Auto is a deliberate request to enter the first tabbable control.
+        if touch_default && matches!(self, Self::Auto) {
+            return FocusScopeInitialFocus::Target(context.popup);
+        }
         match self.resolve(context) {
             DialogFocusTarget::Auto => FocusScopeInitialFocus::FirstTabbable,
             DialogFocusTarget::None => FocusScopeInitialFocus::Preserve,

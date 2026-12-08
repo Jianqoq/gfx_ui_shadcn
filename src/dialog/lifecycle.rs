@@ -4,7 +4,7 @@ use gfx_ui::{
     build::BuildContext,
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
     ids::ElementId,
-    interaction::component_event::ActivationSource,
+    interaction::{PointerDevice, component_event::ActivationSource},
     motion::{
         Ease, MotionPolicy,
         binding::{NumberMotion, property::Keyframe},
@@ -62,6 +62,7 @@ pub(super) struct Lifecycle {
     opened: Cell<bool>,
     pub reason: Cell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
+    pub opening_device: Cell<Option<PointerDevice>>,
     pub(super) scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
 }
 impl Default for Lifecycle {
@@ -94,6 +95,7 @@ impl Default for Lifecycle {
             opened: Cell::new(false),
             reason: Cell::new(DialogChangeReason::None),
             source: Cell::new(None),
+            opening_device: Cell::new(None),
             scope_options: Cell::new(None),
         }
     }
