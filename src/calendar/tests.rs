@@ -598,3 +598,73 @@ fn authored_date_colors_follow_retained_days_and_never_change_selection_rules() 
         assert_eq!(style.seen.borrow().len(), retired);
     });
 }
+
+#[test]
+fn native_footer_content_publishes_live_text_and_restores_the_text_fallback_after_clear() {
+    use gfx_ui::{elements::Text, semantics::SemanticRole, var::State};
+
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(date("2025-10-01")),
+                CalendarProps {
+                    footer: Some("Exchange calendar".into()),
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let size = (880., 640.);
+        let fallback = idle(calendar.as_mut(), ctx, size).unwrap();
+        let fallback = fallback
+            .unique_node_by_automation_id("calendar-footer")
+            .unwrap();
+        assert_eq!(fallback.name.as_deref(), Some("Exchange calendar"));
+        let footer = calendar.footer_content();
+        let text = State::new(String::from("Market closed"));
+        let displayed = text.clone();
+        footer
+            .set_with::<Text, _>(move |label, _| {
+                label.text(&displayed);
+                Ok(())
+            })
+            .unwrap();
+        let authored_snapshot = idle(calendar.as_mut(), ctx, size).unwrap();
+        let authored = authored_snapshot
+            .unique_node_by_automation_id("calendar-footer")
+            .unwrap();
+        assert_ne!(authored.id, fallback.id);
+        assert_eq!(authored.role, SemanticRole::Status);
+        assert!(!authored.focusable);
+        let [text_id] = authored.children.as_slice() else {
+            panic!("Calendar footer should expose the authored text child");
+        };
+        assert_eq!(
+            authored_snapshot.node(*text_id).unwrap().name.as_deref(),
+            Some("Market closed")
+        );
+
+        text.set("Market open".into());
+        let updated_snapshot = idle(calendar.as_mut(), ctx, size).unwrap();
+        let updated = updated_snapshot
+            .unique_node_by_automation_id("calendar-footer")
+            .unwrap();
+        assert_eq!(updated.id, authored.id);
+        assert_eq!(updated.children.as_slice(), [*text_id]);
+        assert_eq!(
+            updated_snapshot.node(*text_id).unwrap().name.as_deref(),
+            Some("Market open")
+        );
+
+        footer.clear().unwrap();
+        let restored = idle(calendar.as_mut(), ctx, size).unwrap();
+        let restored = restored
+            .unique_node_by_automation_id("calendar-footer")
+            .unwrap();
+        assert_eq!(restored.id, fallback.id);
+        assert_eq!(restored.name.as_deref(), Some("Exchange calendar"));
+    });
+}

@@ -6,10 +6,11 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         Color, Command as WindowCommand,
         build::{BuildContext, Widget},
-        elements::{Rect, SvgDocument},
+        elements::{Rect, SvgDocument, Text},
         layout::StyleExt,
         macros::component,
         prelude::*,
+        var::State,
     },
 };
 use serde_json::{Value, json};
@@ -151,7 +152,7 @@ impl Scene {
                     props.number_of_months = 2;
                 }
             }
-            "static" => {
+            "static" | "custom-footer" => {
                 initial = date("2025-09-15");
                 props.nav_layout = CalendarNavigationLayout::AroundCaption;
                 props.show_week_number = true;
@@ -161,6 +162,34 @@ impl Scene {
             _ => anyhow::bail!("Unknown Calendar case {}", case.kind),
         }
         let state = CalendarState::new(initial).with_selection(selected);
+        let mut next = month_event("next");
+        if case.kind == "custom-footer" {
+            let text = State::new(String::from("Market closed"));
+            let displayed = text.clone();
+            let foreground = theme.tokens.get_val().foreground;
+            let slot = self.calendar.footer_content();
+            slot.set_with::<Text, _>(move |label, _| {
+                label.text(&displayed).color(foreground);
+                Ok(())
+            })
+            .map_err(anyhow::Error::new)?;
+            let record = next;
+            next = Rc::new(move |month| {
+                text.set("Market open".into());
+                record(month)
+            });
+            ctx.register_command(
+                self.root.id(),
+                &WindowCommand::new(
+                    "calendar.clear-footer",
+                    "Clear Calendar footer content",
+                    move |_| {
+                        slot.clear().map_err(anyhow::Error::new)?;
+                        Ok(())
+                    },
+                ),
+            )?;
+        }
         self.calendar.configure(
             ctx,
             &theme,
@@ -177,7 +206,7 @@ impl Scene {
                 })),
                 on_month_change: Some(month_event("month")),
                 on_previous: Some(month_event("previous")),
-                on_next: Some(month_event("next")),
+                on_next: Some(next),
                 ..Default::default()
             },
         )?;

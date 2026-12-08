@@ -158,6 +158,15 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-footer" => {
+            ui.wait_for_name("Market closed").visible().await?;
+            click(&ui, "next").await?;
+            ui.wait_for_name("Market open").visible().await?;
+            record!("footer-update", true);
+            ui.invoke_command("calendar.clear-footer").await?;
+            ui.wait_for_name("Exchange calendar").visible().await?;
+            record!("footer-fallback", true);
+        }
         "custom-icons" | "custom-icons-rtl" => {
             click(&ui, "next").await?;
             ui.wait_for_id("month-0.day-2025-11-15").visible().await?;

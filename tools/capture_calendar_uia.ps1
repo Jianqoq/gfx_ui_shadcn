@@ -7,6 +7,7 @@ $automation = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]
 $statusType = [System.Windows.Automation.ControlType]::StatusBar
 $statusCondition = [System.Windows.Automation.PropertyCondition]::new($automation::ControlTypeProperty, $statusType)
+$textCondition = [System.Windows.Automation.PropertyCondition]::new($automation::ControlTypeProperty, [System.Windows.Automation.ControlType]::Text)
 
 function Find-Part($Root, [string]$Id) {
     $condition = [System.Windows.Automation.PropertyCondition]::new($automation::AutomationIdProperty, $Id)
@@ -17,6 +18,7 @@ $cases = [ordered]@{
     single = @('October 2025', 'November 2025')
     dropdown = @('October 2025', 'November 2025')
     static = @('September 2025', 'October 2025')
+    'custom-footer' = @('September 2025', 'October 2025')
 }
 $results = foreach ($style in 'nova', 'vega') {
     foreach ($mode in 'light', 'dark') {
@@ -54,10 +56,19 @@ $results = foreach ($style in 'nova', 'vega') {
                     throw "Unexpected caption status in $case ($($month.Current.Name))"
                 }
                 $footer = Find-Part $window 'calendar-footer'
-                if ($case -eq 'static') {
-                    if (!$footer -or $footer.Current.Name -ne 'Exchange calendar' -or
-                        $footer.Current.ControlType -ne $statusType -or $footer.Current.IsKeyboardFocusable) {
-                        throw 'Missing readable, nonfocusable static footer'
+                $footerName = switch ($case) {
+                    'static' { 'Exchange calendar' }
+                    'custom-footer' { 'Market closed' }
+                }
+                if ($footerName) {
+                    if (!$footer -or $footer.Current.ControlType -ne $statusType -or $footer.Current.IsKeyboardFocusable) {
+                        throw "Missing readable, nonfocusable footer in $case"
+                    }
+                    $footerText = if ($case -eq 'custom-footer') {
+                        $footer.FindFirst($scope::Descendants, $textCondition)
+                    } else { $footer }
+                    if (!$footerText -or $footerText.Current.Name -ne $footerName -or $footerText.Current.IsKeyboardFocusable) {
+                        throw "Missing footer text in $case"
                     }
                 } elseif ($footer) { throw "Unexpected footer in $case" }
                 $id = $month.GetRuntimeId() -join ','
@@ -71,6 +82,9 @@ $results = foreach ($style in 'nova', 'vega') {
                 if (!$following -or $following.Current.Name -ne $after -or
                     ($following.GetRuntimeId() -join ',') -ne $id -or $following.Current.IsKeyboardFocusable) {
                     throw "Caption status did not update on its existing node in $case"
+                }
+                if ($case -eq 'custom-footer' -and $footerText.Current.Name -ne 'Market open') {
+                    throw 'Authored footer text did not update on its existing node'
                 }
                 [ordered]@{ style = $style; mode = $mode; case = $case; before = $before; after = $after; stable = $true }
             } finally {

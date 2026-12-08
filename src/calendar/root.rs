@@ -17,7 +17,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Text},
+    elements::{DynChildren, DynSlot, DynSlotHandle, Rect, Text},
     layout::StyleExt,
     lib::taffy::{Dimension, Display, FlexDirection, LengthPercentage},
     macros::component,
@@ -31,7 +31,7 @@ use std::rc::Rc;
 const LEFT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>"#;
 const RIGHT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>"#;
 
-#[component(hierarchy:root {body {before months} footer},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {body {before months} footer footer_content},initialize:initialize,prepare:prepare)]
 pub struct Calendar {
     #[child]
     pub root: Rect,
@@ -44,6 +44,12 @@ pub struct Calendar {
     months: DynChildren,
     #[child]
     pub footer: Text,
+    #[child]
+    footer_content: DynSlot,
+    #[default(false)]
+    has_text_footer: bool,
+    #[default(false)]
+    has_native_footer: bool,
     #[default(None)]
     model: Option<Model>,
     #[default(None)]
@@ -68,10 +74,20 @@ impl Calendar {
             Rc::downgrade(&self.root.get_base().get_redraw_signal()),
         );
         self.data = Some((provider, reading));
+        self.footer_content
+            .display(Display::None)
+            .visible(false)
+            .semantic_role(SemanticRole::Status)
+            .automation_id("calendar-footer")
+            .semantics_handle()
+            .set_name_from_descendant_text(true);
         Ok(())
     }
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if self.has_native_footer != self.footer_content.child_id().is_some() {
+            self.update_footer_visibility();
+        }
         // The viewport becomes available after the initial widget configuration.
         if let Some((width, _)) = ctx.viewport_size() {
             self.wide.set_if_changed(width >= 768.);
@@ -95,6 +111,30 @@ impl Calendar {
 
     pub fn context(&self) -> CalendarContext {
         self.model.as_ref().unwrap().context()
+    }
+
+    /// The native footer slot replaces the configured text while its child is mounted.
+    pub fn footer_content(&self) -> DynSlotHandle {
+        self.footer_content.handle()
+    }
+
+    fn update_footer_visibility(&mut self) {
+        self.has_native_footer = self.footer_content.child_id().is_some();
+        let text_visible = self.has_text_footer && !self.has_native_footer;
+        self.footer
+            .display(if text_visible {
+                Display::Flex
+            } else {
+                Display::None
+            })
+            .visible(text_visible);
+        self.footer_content
+            .display(if self.has_native_footer {
+                Display::Flex
+            } else {
+                Display::None
+            })
+            .visible(self.has_native_footer);
     }
 
     pub fn configure(
@@ -203,12 +243,6 @@ impl Calendar {
         let footer = config.props.footer.as_deref();
         let footer_text = footer.unwrap_or_default();
         self.footer
-            .display(if footer.is_some() {
-                Display::Flex
-            } else {
-                Display::None
-            })
-            .visible(footer.is_some())
             .semantic_role(SemanticRole::Status)
             .automation_id("calendar-footer")
             .accessible_name(footer_text)
@@ -219,6 +253,8 @@ impl Calendar {
             .color(b.value([t.dependency()], move || {
                 Brush::Solid(t.get_val().foreground)
             }));
+        self.has_text_footer = footer.is_some();
+        self.update_footer_visibility();
         Ok(())
     }
 }

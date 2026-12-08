@@ -58,6 +58,12 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   [Windows UI Automation check](../tools/capture_calendar_uia.ps1) covers the two caption
   layouts, a static calendar with a footer, and retaining the provider across navigation.
   All 12 windows also emitted a UI Automation LiveRegionChanged event with the new month.
+- `Calendar::footer_content()` exposes a native widget slot. While a child is committed,
+  the slot supplies the footer and publishes its readable children inside the status region.
+  Clearing the slot restores the `CalendarProps::footer` text. The `custom-footer` example
+  demonstrates a native footer that changes with month navigation. The Windows UI Automation
+  check exercises those updates on the retained text node. All four authored footer windows
+  emitted a LiveRegionChanged event with the updated text.
 - Static date cells use block layout. The previous flex container sized a narrow cell
   to its text line's height even after the row resolved a smaller width. The source's
   blockified cell transfers that width across the aspect ratio. Static cells now remain
