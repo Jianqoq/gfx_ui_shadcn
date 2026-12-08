@@ -55,6 +55,9 @@ public static class WindowsTouch
     [DllImport("user32.dll")]
     public static extern IntPtr GetForegroundWindow();
 
+    [DllImport("user32.dll")]
+    public static extern uint GetDpiForWindow(IntPtr window);
+
     [DllImport("user32.dll", SetLastError = true)]
     static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
 
@@ -77,17 +80,22 @@ public static class WindowsTouch
 
     public static void Tap(int x, int y)
     {
-        Gesture(new[] { x }, new[] { y }, 65, 0, -1);
+        Gesture(new[] { x }, new[] { y }, 65, 0, -1, null);
     }
 
     public static void Swipe(int[] xs, int[] ys, int secondContactStep)
+    {
+        Swipe(xs, ys, secondContactStep, null);
+    }
+
+    public static void Swipe(int[] xs, int[] ys, int secondContactStep, Action beforeRelease)
     {
         if (xs.Length < 2 || xs.Length != ys.Length)
             throw new ArgumentException("A swipe needs matching x and y points");
 
         if (secondContactStep == 0 || secondContactStep >= xs.Length)
             throw new ArgumentException("A second contact must start during the swipe");
-        Gesture(xs, ys, 20, 10, secondContactStep);
+        Gesture(xs, ys, 20, 10, secondContactStep, beforeRelease);
     }
 
     static TouchInfo Contact(uint id, uint flags, int x, int y)
@@ -104,27 +112,36 @@ public static class WindowsTouch
         };
     }
 
-    static void Gesture(int[] xs, int[] ys, int delay, int hold, int secondContactStep)
+    static void Gesture(int[] xs, int[] ys, int delay, int hold, int secondContactStep, Action beforeRelease)
     {
         bool overlap = secondContactStep > 0;
         var contacts = new TouchInfo[overlap ? 2 : 1];
-        for (int i = 0; i < xs.Length + hold; i++)
+        uint active = 0;
+        try
         {
-            int point = Math.Min(i, xs.Length - 1);
-            int x = xs[point], y = ys[point];
-            uint flags = InRange | InContact;
-            contacts[0] = Contact(0, flags | (i == 0 ? Down : Update), x, y);
-            uint count = 1;
-            if (overlap && i >= secondContactStep)
+            for (int i = 0; i < xs.Length + hold; i++)
             {
-                contacts[1] = Contact(1, flags | (i == secondContactStep ? Down : Update), x, y + 16);
-                count = 2;
+                int point = Math.Min(i, xs.Length - 1);
+                int x = xs[point], y = ys[point];
+                uint flags = InRange | InContact;
+                contacts[0] = Contact(0, flags | (i == 0 ? Down : Update), x, y);
+                uint count = 1;
+                if (overlap && i >= secondContactStep)
+                {
+                    contacts[1] = Contact(1, flags | (i == secondContactStep ? Down : Update), x, y + 16);
+                    count = 2;
+                }
+                Check(InjectTouchInput(count, contacts), i == 0 ? "Touch down" : "Touch move");
+                active = count;
+                Thread.Sleep(delay);
             }
-            Check(InjectTouchInput(count, contacts), i == 0 ? "Touch down" : "Touch move");
-            Thread.Sleep(delay);
+            if (beforeRelease != null) beforeRelease();
         }
-        for (int i = 0; i < contacts.Length; i++)
-            contacts[i].pointer.flags = Up;
-        Check(InjectTouchInput((uint)contacts.Length, contacts), "Touch up");
+        finally
+        {
+            for (int i = 0; i < active; i++)
+                contacts[i].pointer.flags = Up;
+            if (active > 0) Check(InjectTouchInput(active, contacts), "Touch up");
+        }
     }
 }

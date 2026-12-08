@@ -6,7 +6,12 @@ import { createServer } from "vite"
 import { chromium } from "playwright-core"
 
 const root = import.meta.dirname, repo = path.resolve(root, "..")
-const server = await createServer({ root, configFile: path.join(root, "vite.config.mjs"), server: { port: 4225, strictPort: true } })
+const server = await createServer({
+  root, configFile: path.join(root, "vite.config.mjs"), configLoader: "native",
+  cacheDir: path.join(repo, "artifacts", "drawer-vite-cache"),
+  optimizeDeps: { entries: ["drawer.tsx"] },
+  server: { port: 4225, strictPort: true },
+})
 const sizes = { down: [720, 620], up: [430, 620], left: [600, 560], right: [880, 620], trap: [720, 620], snap: [720, 620], nested: [880, 620] }
 const selection = process.argv.slice(2)
 const assert = (ok, message) => { if (!ok) throw Error(message) }

@@ -38,7 +38,8 @@ impl Case {
             },
             scene: std::env::var("SHADCN_CASE").unwrap_or_else(|_| "down".into()),
             motion: std::env::var_os("SHADCN_MOTION").is_some()
-                || std::env::var_os("SHADCN_CAPTURE").is_none(),
+                || (std::env::var_os("SHADCN_CAPTURE").is_none()
+                    && std::env::var_os("SHADCN_DRAWER_INSTANT").is_none()),
         }
     }
     fn theme(&self) -> Theme {

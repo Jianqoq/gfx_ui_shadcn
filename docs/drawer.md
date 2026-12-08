@@ -57,18 +57,22 @@ pointer transaction. Drawer trigger and close hosts register that exclusion auto
   and the adjacent stop rule. Other releases use velocity projection. A list without
   applicable stops uses the distance threshold. A superseding
   controlled publication or a veto wins over the old snap proposal.
-- A mouse move updates a paint and hit-test transform and the backdrop alpha. It does not
-  resize the popup, rebuild body children or compute the snap list. Settle and close
-  use the existing Motion engine. The shared lifecycle samples the current popup and
-  backdrop independently when it reverses. A rejected swipe rebounds to the current
-  stop and a release that is accepted keeps its sampled offset for the exit.
+- A drag updates the paint and hit-test transform and backdrop alpha without resizing the
+  popup, rebuilding body children or recomputing the snap list. Mouse and pen use the
+  native pointer path. Raw contact owns the Windows touch transaction, so capture loss
+  or a second contact rebounds instead of committing a swipe through a promoted mouse
+  release. Only a tracked drag consumes its compatibility click, keeping ordinary taps
+  on the trigger and close part. Both paths settle and close through Motion. The shared
+  lifecycle samples the current popup and backdrop independently when it reverses. A
+  rejected swipe rebounds to the current stop. An accepted release keeps its sampled
+  offset for the exit.
 - A nested Drawer publishes its frontmost height and swipe progress through logical
   ancestry. The parent tucks behind the child. Portal placement must invert the entire
   affine basis of its neutral owner. The former translation-only placement leaked the
   parent's scale into the foreground Drawer, including its painted text and pointer
   geometry. The regression covers scale and rotation under the same Portal entry point.
 
-## Windows and Chromium evidence
+## Windows desktop acceptance
 
 Run `node reference/capture-drawer.mjs` for the pinned reference. Build the native example
 with DX12 and set SHADCN_CAPTURE=1. SHADCN_STYLE accepts nova or vega, SHADCN_MODE accepts
@@ -81,7 +85,18 @@ checks focus and the Close action when the window starts with the Drawer open.
 
 The comparison covered 28 scenes and 196 states. Across 1,232 measured bounds the
 largest difference was 0.008789 logical px. The largest sampled RGB channel
-difference was one level.
+difference was one level. Twelve additional Motion-enabled runs matched 88 settled
+states against the direct-manipulation baseline. The initially open native fixture
+also accepted its Close action before any trigger interaction.
+
+Run `node reference/capture-drawer-touch.mjs`, then
+`pwsh -File tools/capture_drawer_touch.ps1 -Executable <release-example>` and
+`python tools/compare_drawer.py --touch` for the raw-touch comparison. Each fixture
+checks the physical drag before lifting the contact. The 24 profiles compare 96
+states covering all directions, short-drag rebound, sequential snaps, nested
+dismissal, focus return and ordinary trigger and close taps. Four Windows cases
+also check that a second contact cancels a swipe while the contacts are still held.
+The [touch receipt](drawer-touch.json) identifies the Windows executable and captured states.
 
 | Scene | Native | Chromium |
 | --- | --- | --- |
@@ -89,9 +104,13 @@ difference was one level.
 | Nova light, nested | [Native](screenshots/native-drawer-nova-light-nested-nested.png) | [Browser](screenshots/browser-drawer-nova-light-nested-nested.png) |
 | Vega dark, snapped | [Native](screenshots/native-drawer-vega-dark-snap-snap.png) | [Browser](screenshots/browser-drawer-vega-dark-snap-snap.png) |
 
-The pinned native input path uses a mouse transaction. Touch scroll handoff, pinch,
-virtual-keyboard inset changes, other platforms and per-frame animation comparison
-remain open. Native description wraps at ordinary text boundaries. The browser also
-balances wrapped lines. The nested rear surface approximates brightness on its fill
-and uses a discrete height change. A full subtree filter and intermediate height
-comparison remain open.
+### Remaining differences
+
+Touch scroll handoff, system pinch handling, virtual-keyboard insets, other platforms
+and per-frame animation comparison remain open. Windows cancels the primary swipe
+when another finger arrives. Pinned Base yields overlapping touch scrolling and
+pinch to the browser. Inter glyph rasterization differs by platform. Native
+description text wraps at ordinary boundaries. The browser also balances wrapped
+lines. The nested rear surface approximates brightness on its fill and uses a
+discrete height change. A subtree filter and intermediate height comparison remain
+open.

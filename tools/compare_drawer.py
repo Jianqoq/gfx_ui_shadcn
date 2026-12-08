@@ -1,5 +1,6 @@
 """Compare measured Windows Drawer states with the pinned Chromium fixture."""
 import argparse
+import hashlib
 import json
 import math
 import shutil
@@ -98,10 +99,52 @@ def compare(case):
     return {"scene": key, "viewport": size, "states": states}, captures
 
 
+def compare_touch(document):
+    browser = load(ARTIFACTS / "browser-drawer-touch.json")
+    native = load(ARTIFACTS / "native-drawer-touch.json")
+    assert len(native["executable"]) == 64
+    expected = {
+        f"{style}-{mode}-{case}"
+        for style in ("nova", "vega") for mode in ("light", "dark")
+        for case in CASES if case != "trap"
+    }
+    pairs = list(zip(browser, native["profiles"], strict=True))
+    assert len(pairs) == len(expected)
+    assert {case["profile"] for case in browser} == expected
+    for web, desktop in pairs:
+        assert web["profile"] == desktop["profile"], (web, desktop)
+        assert web["states"] == desktop["states"], (web, desktop)
+        assert desktop["interrupted"] == desktop["profile"].endswith("-down"), desktop
+    counts = {
+        "profiles": len(pairs),
+        "matched_states": sum(len(web["states"]) for web, _ in pairs),
+        "native_contact_interruptions": sum(desktop["interrupted"] for _, desktop in pairs),
+    }
+    if document:
+        paths = (
+            "Cargo.lock", "Cargo.toml", "examples/drawer.rs", "examples/drawer/scene.rs",
+            "reference/capture-drawer-touch.mjs", "reference/drawer.tsx",
+            "src/drawer.rs", "src/drawer/content.rs", "src/drawer/swipe.rs",
+            "tools/capture_drawer_touch.ps1", "tools/compare_drawer.py", "tools/windows_touch.cs",
+            "upstream/base/drawer.tsx",
+        )
+        sources = {
+            name: hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name in paths
+        }
+        report = {**counts, "executable": native["executable"], "sources": sources, "cases": native["profiles"]}
+        (ROOT / "docs/drawer-touch.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(counts))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--document", action="store_true")
+    parser.add_argument("--touch", action="store_true")
     args = parser.parse_args()
+    if args.touch:
+        compare_touch(args.document)
+        return
     browser = load(ARTIFACTS / "browser-drawer.json")
     assert {case["key"] for case in browser} == {
         f"{style}-{mode}-{case}"

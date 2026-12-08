@@ -1,4 +1,4 @@
-//! Native mouse transactions drive paint-only displacement and delegate settling to Motion.
+//! Native pointer transactions drive paint-only displacement and delegate settling to Motion.
 use super::{
     DrawerChangeReason, DrawerContext,
     model::{Controller, Geometry},
@@ -10,7 +10,10 @@ use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
     input::MouseButton,
-    interaction::{PointerButtonChange, PointerButtonEvent, PointerObserver, WindowPointer},
+    interaction::{
+        PointerButtonChange, PointerButtonEvent, PointerDevice, PointerObserver, TouchPhase,
+        WindowTouch,
+    },
     motion::{Ease, MotionPolicy},
     var::{StateCell, batch},
 };
@@ -46,6 +49,7 @@ pub(super) fn exclude(ctx: &mut BuildContext, owner: ElementId) -> gfx_ui::error
 
 #[derive(Clone, Copy)]
 struct Drag {
+    input: DragInput,
     origin: (f32, f32),
     start: Instant,
     base: f32,
@@ -56,9 +60,17 @@ struct Drag {
     moved: bool,
     intended: bool,
 }
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum DragInput {
+    Pointer,
+    Touch,
+}
+
 impl Drag {
-    fn new(origin: (f32, f32), base: f32, start: Instant) -> Self {
+    fn new(input: DragInput, origin: (f32, f32), base: f32, start: Instant) -> Self {
         Self {
+            input,
             origin,
             start,
             base,
@@ -265,23 +277,38 @@ impl Motion {
         let list = ctx.window_shared(Exclusions::default);
         let weak = Rc::downgrade(self);
         let moves = ctx.pointer_observer(popup, move |event| {
-            if let Some(motion) = weak.upgrade() {
-                motion.movement(event);
+            if let Some(motion) = weak.upgrade()
+                && event.buttons.contains(&MouseButton::Left)
+            {
+                motion.movement(DragInput::Pointer, event.position, || {
+                    event.suppress_primary_click();
+                });
             }
             Ok(())
         })?;
         self.moves.replace(Some(moves.clone()));
         let weak = Rc::downgrade(self);
+        let pointer_context = context.clone();
+        let pointer_exclusions = list.clone();
         let buttons = ctx.pointer_button_observer(popup, move |event| {
             if let Some(motion) = weak.upgrade() {
-                motion.button(event, popup, &context, &list)?;
+                motion.button(event, popup, &pointer_context, &pointer_exclusions)?;
+            }
+            Ok(())
+        })?;
+        let weak = Rc::downgrade(self);
+        let touches = ctx.touch_observer(popup, move |event| {
+            if let Some(motion) = weak.upgrade() {
+                motion.touch(event, popup, &context, &list)?;
             }
             Ok(())
         })?;
         buttons.set_enabled(true);
+        touches.set_enabled(true);
         scope.on_retire(move || {
             moves.set_enabled(false);
             buttons.set_enabled(false);
+            touches.set_enabled(false);
         });
         Ok(())
     }
@@ -293,60 +320,99 @@ impl Motion {
         context: &DrawerContext<P>,
         list: &Weak<Exclusions>,
     ) -> anyhow::Result<()> {
+        // Drawers use the raw contact lifetime. Touch-promoted mouse messages
+        // cannot report a second finger or lost raw capture as a release.
+        if event.device() == Some(PointerDevice::Touch) {
+            return Ok(());
+        }
         match event.change {
             PointerButtonChange::Pressed {
                 button: MouseButton::Left,
                 first: true,
-            } if self.open.get_val()
-                && self.stack.stack.get_val().count == 0
-                && event.pointer.is_within(popup) =>
-            {
-                if list.upgrade().is_some_and(|list| {
-                    list.0
-                        .borrow()
-                        .iter()
-                        .any(|id| event.pointer.is_within(*id))
-                }) {
-                    return Ok(());
-                }
-                self.drag.set(Some(Drag::new(
-                    event.pointer.position,
-                    self.offset.get_val(),
-                    Instant::now(),
-                )));
-                if let Some(moves) = self.moves.borrow().as_ref() {
-                    moves.set_enabled(true);
-                }
+            } => self.start(
+                DragInput::Pointer,
+                event.pointer.position,
+                popup,
+                list,
+                |id| event.pointer.is_within(id),
+            ),
+            PointerButtonChange::Released { last: true, .. } => {
+                self.release(DragInput::Pointer, context)?;
             }
-            PointerButtonChange::Released { last: true, .. } => self.release(context)?,
             PointerButtonChange::Cancelled {
                 button: None | Some(MouseButton::Left),
-            } => {
-                self.cancel();
-                self.settle(false);
-            }
+            } => self.interrupt(DragInput::Pointer),
             _ => {}
         }
         Ok(())
     }
 
-    fn movement(&self, pointer: WindowPointer<'_>) {
-        let Some(mut drag) = self.drag.get() else {
-            return;
-        };
-        if !pointer.buttons.contains(&MouseButton::Left) || !self.open.get_val() {
+    fn touch<P: Clone + 'static>(
+        &self,
+        event: WindowTouch<'_>,
+        popup: ElementId,
+        context: &DrawerContext<P>,
+        list: &Weak<Exclusions>,
+    ) -> anyhow::Result<()> {
+        match event.phase {
+            TouchPhase::Started => {
+                self.start(DragInput::Touch, event.position, popup, list, |id| {
+                    event.started_within(id)
+                });
+            }
+            TouchPhase::Moved => self.movement(DragInput::Touch, event.position, || {
+                event.contact().claim();
+            }),
+            TouchPhase::Ended => self.release(DragInput::Touch, context)?,
+            TouchPhase::Cancelled => self.interrupt(DragInput::Touch),
+        }
+        Ok(())
+    }
+
+    fn start(
+        &self,
+        input: DragInput,
+        position: (f32, f32),
+        popup: ElementId,
+        list: &Weak<Exclusions>,
+        within: impl Fn(ElementId) -> bool,
+    ) {
+        if self.drag.get().is_some()
+            || !self.open.get_val()
+            || self.stack.stack.get_val().count != 0
+            || !within(popup)
+            || list
+                .upgrade()
+                .is_some_and(|list| list.0.borrow().iter().copied().any(within))
+        {
             return;
         }
+        self.drag.set(Some(Drag::new(
+            input,
+            position,
+            self.offset.get_val(),
+            Instant::now(),
+        )));
+        if input == DragInput::Pointer
+            && let Some(moves) = self.moves.borrow().as_ref()
+        {
+            moves.set_enabled(true);
+        }
+    }
+
+    fn movement(&self, input: DragInput, position: (f32, f32), consume_click: impl FnOnce()) {
+        let Some(mut drag) = self.drag.get().filter(|drag| drag.input == input) else {
+            return;
+        };
         if self.stack.stack.get_val().count != 0 {
-            self.cancel();
-            self.settle(false);
+            self.interrupt(input);
             return;
         }
         let geometry = self.controller.geometry.get_val();
         let (offset, progress) = {
             let stops = self.stops.borrow();
             let snaps = stops.available();
-            drag.record(pointer.position, geometry, snaps, Instant::now());
+            drag.record(position, geometry, snaps, Instant::now());
             let progress = if snaps {
                 stops.progress(drag.offset, drag.delta)
             } else {
@@ -357,7 +423,7 @@ impl Motion {
         };
         self.drag.set(Some(drag));
         if drag.moved {
-            pointer.suppress_primary_click();
+            consume_click();
             batch(|| {
                 self.dragging.set_if_changed(true);
                 self.position_target
@@ -376,6 +442,13 @@ impl Motion {
         }
     }
 
+    fn interrupt(&self, input: DragInput) {
+        if self.drag.get().is_some_and(|drag| drag.input == input) {
+            self.cancel();
+            self.settle(false);
+        }
+    }
+
     fn cancel(&self) -> Option<Drag> {
         if let Some(moves) = self.moves.borrow().as_ref() {
             moves.set_enabled(false);
@@ -385,7 +458,14 @@ impl Motion {
         self.drag.take()
     }
 
-    fn release<P: Clone + 'static>(&self, context: &DrawerContext<P>) -> anyhow::Result<()> {
+    fn release<P: Clone + 'static>(
+        &self,
+        input: DragInput,
+        context: &DrawerContext<P>,
+    ) -> anyhow::Result<()> {
+        if !self.drag.get().is_some_and(|drag| drag.input == input) {
+            return Ok(());
+        }
         let Some(drag) = self
             .cancel()
             .filter(|drag| drag.moved && self.open.get_val())

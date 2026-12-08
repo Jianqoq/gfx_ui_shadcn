@@ -1,0 +1,551 @@
+{
+  "profiles": 24,
+  "matched_states": 96,
+  "native_contact_interruptions": 4,
+  "executable": "a073c66fc85f306f8191d9204cafcb661c50637f7e7f2a928171f694dde1fcb4",
+  "sources": {
+    "Cargo.lock": "1f033fb6dae56eabd9800409e24c54bd600045818b2927ac383c2a7a6c613714",
+    "Cargo.toml": "7d258f57c01d2af9be1cc261952b585bb00da1aba86447c5362d48243e37f4ec",
+    "examples/drawer.rs": "741ba9e5b32c64d45884d347507a7d5b69a37e1605b8ca3cfe843e9d5fe102e3",
+    "examples/drawer/scene.rs": "018c64e1e7767b17c8f6c45b142976501135197f451fefd3f110d1722c0ff220",
+    "reference/capture-drawer-touch.mjs": "e78c9cf7b473a7847c767f250ea24c0618dc04323667845155bd9acaafcfbd8a",
+    "reference/drawer.tsx": "7dcb0ac5521fa8690a20d4e2f85cd601a7c049e2fe40e25867607d2c90419333",
+    "src/drawer.rs": "4f52606754b9058abd61835822ae525e89d0139f682d09e9bc16d07fca962dbb",
+    "src/drawer/content.rs": "f536808412f194409aa6979cbce0b9e37932154e2386d4e2ecde94855adbb545",
+    "src/drawer/swipe.rs": "05c2f8809c42ce8115af88daee7af0611dce744aa5c8df3afaa8ccee8e1d633d",
+    "tools/capture_drawer_touch.ps1": "b7c07ae8653c534b0eb82e1cfdd83c27bae304c90f714c18b25a18d71117f456",
+    "tools/compare_drawer.py": "dcadc2d1836173d67080f54abc85247538b8a83e765cc13f374ec1e301997e8b",
+    "tools/windows_touch.cs": "ecb226dbe5042ac0217ce658f5c35f48a41c8fca3924ab66a66ceb8749ed8fb3",
+    "upstream/base/drawer.tsx": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060"
+  },
+  "cases": [
+    {
+      "profile": "nova-light-down",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": true
+    },
+    {
+      "profile": "nova-light-up",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-light-left",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-light-right",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-light-snap",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "snap",
+          "selected": 0.56
+        },
+        {
+          "operation": "snap-full",
+          "selected": 1
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-light-nested",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "nested",
+          "focus": "nested-popup"
+        },
+        {
+          "operation": "nested-dismiss",
+          "focus": "nested-trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-dark-down",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": true
+    },
+    {
+      "profile": "nova-dark-up",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-dark-left",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-dark-right",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-dark-snap",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "snap",
+          "selected": 0.56
+        },
+        {
+          "operation": "snap-full",
+          "selected": 1
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "nova-dark-nested",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "nested",
+          "focus": "nested-popup"
+        },
+        {
+          "operation": "nested-dismiss",
+          "focus": "nested-trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-light-down",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": true
+    },
+    {
+      "profile": "vega-light-up",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-light-left",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-light-right",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-light-snap",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "snap",
+          "selected": 0.56
+        },
+        {
+          "operation": "snap-full",
+          "selected": 1
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-light-nested",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "nested",
+          "focus": "nested-popup"
+        },
+        {
+          "operation": "nested-dismiss",
+          "focus": "nested-trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-dark-down",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": true
+    },
+    {
+      "profile": "vega-dark-up",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-dark-left",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-dark-right",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "rebound",
+          "open": true
+        },
+        {
+          "operation": "dismiss",
+          "focus": "trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-dark-snap",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "snap",
+          "selected": 0.56
+        },
+        {
+          "operation": "snap-full",
+          "selected": 1
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    },
+    {
+      "profile": "vega-dark-nested",
+      "states": [
+        {
+          "operation": "open",
+          "focus": "popup"
+        },
+        {
+          "operation": "nested",
+          "focus": "nested-popup"
+        },
+        {
+          "operation": "nested-dismiss",
+          "focus": "nested-trigger"
+        },
+        {
+          "operation": "tap-close",
+          "focus": "trigger"
+        }
+      ],
+      "interrupted": false
+    }
+  ]
+}

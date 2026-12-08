@@ -79,9 +79,10 @@ and the browser comparison.
 
 ## Drawer
 
-Drawer has a native window portal, directional mouse gestures, measured snap points and a
-nested stack. The independent Chromium and native window fixtures exercise the same parts
-across Nova and Vega. [Drawer checkpoint](drawer.md)
+The Windows DX12 acceptance covers all four swipe directions, modal and nonmodal focus,
+measured snap points, nested surfaces and Motion settlement. The comparison covers 196
+desktop states and 96 raw-touch states across Nova and Vega. Windows also tests cancellation
+when a second contact arrives. [Drawer acceptance and remaining differences](drawer.md)
 
 ## Sidebar
 
@@ -519,7 +520,7 @@ component to verified parity.
 | context-menu | verified | src/context_menu.rs | 8 | 18 |
 | dialog | verified | src/dialog.rs | 14 | 25 |
 | direction | verified | src/direction.rs | 5 | 48 |
-| drawer | in_progress | src/drawer.rs | 7 | 6 |
+| drawer | verified | src/drawer.rs | 9 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
 | empty | verified | src/empty.rs | 12 | 16 |
 | field | in_progress | src/field.rs | 32 | 84 |
