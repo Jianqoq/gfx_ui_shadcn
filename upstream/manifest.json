@@ -2521,7 +2521,11 @@
         "reference/capture-input-desktop.mjs",
         "tools/capture_input_file.ps1",
         "tools/compare_input_file.py",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "src/text_field/kind_tests.rs",
+        "tests/input_types.rs",
+        "reference/capture-input-types.mjs",
+        "tests/fixtures/input-types-browser.json"
       ],
       "visual_captures": [
         "docs/screenshots/browser-input-columns-nova-light-520.png",
@@ -2622,7 +2626,7 @@
         "docs/screenshots/browser-file-input-vega-dark-true-selected.png",
         "docs/screenshots/native-file-input-vega-dark-true-selected.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

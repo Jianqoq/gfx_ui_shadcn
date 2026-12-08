@@ -56,7 +56,7 @@ impl Geometry {
     fn maximum<E>(&self, e: &mut EventCtx<E>, (width, height): (f32, f32)) -> anyhow::Result<f32> {
         let (content_width, content_height) = e.size(self.measure)?;
         Ok(match self.model.mode {
-            Mode::SingleLine => (content_width - width + 2.0).max(0.0),
+            Mode::SingleLine | Mode::Typed(_) => (content_width - width + 2.0).max(0.0),
             Mode::Multiline => (content_height - height).max(0.0),
         })
     }
@@ -91,7 +91,7 @@ impl Geometry {
         let x = x + 1.0 - cx;
         let y = y - cy;
         let (start, end, length) = match self.model.mode {
-            Mode::SingleLine => (x, x + 1.0, width),
+            Mode::SingleLine | Mode::Typed(_) => (x, x + 1.0, width),
             Mode::Multiline => (y, y + height, viewport_height),
         };
         let mut next = self.scroll.get_val();
@@ -108,7 +108,7 @@ impl Geometry {
             self.scroll.set_if_changed(next);
         }
         let (x, y) = match self.model.mode {
-            Mode::SingleLine => ((x - next).clamp(0.0, (width - 1.0).max(0.0)), y),
+            Mode::SingleLine | Mode::Typed(_) => ((x - next).clamp(0.0, (width - 1.0).max(0.0)), y),
             Mode::Multiline => (x, y - next),
         };
         self.caret

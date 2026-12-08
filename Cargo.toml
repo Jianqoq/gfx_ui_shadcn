@@ -35,6 +35,7 @@ icu_locale_fallback = "=2.4.0"
 icu_provider_blob = "=2.4.0"
 icu_provider_adapters = "=2.4.0"
 sys-locale = "0.3.2"
+url = "=2.5.9"
 
 [dev-dependencies]
 # Differential browser oracles must retain the exact IEEE-754 input, not an adjacent float.

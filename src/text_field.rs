@@ -1,6 +1,9 @@
 //! Shared state and callback contracts for native Input and Textarea.
 use gfx_ui::var::{State, StateCell};
-use std::{num::NonZeroU32, rc::Rc};
+use std::{borrow::Cow, num::NonZeroU32, rc::Rc};
+
+mod kind;
+pub use kind::InputType;
 
 /// The HTML default preferred column count for a single-line text input.
 pub const DEFAULT_INPUT_COLUMNS: NonZeroU32 = NonZeroU32::new(20).unwrap();
@@ -88,21 +91,56 @@ impl TextFieldEvents {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Mode {
     SingleLine,
+    Typed(InputType),
     Multiline,
 }
 impl Mode {
-    pub fn source(self, value: &str) -> String {
-        match self {
-            Self::SingleLine => value
-                .chars()
-                .filter(|c| !matches!(c, '\r' | '\n'))
-                .collect(),
-            Self::Multiline => value.replace("\r\n", "\n").replace('\r', "\n"),
+    pub fn for_input(kind: InputType) -> Self {
+        match kind {
+            InputType::Text | InputType::Telephone => Self::SingleLine,
+            _ => Self::Typed(kind),
         }
     }
+
+    pub fn is_single_line(self) -> bool {
+        self != Self::Multiline
+    }
+
+    pub fn source(self, value: &str) -> String {
+        match self {
+            Self::Multiline => value.replace("\r\n", "\n").replace('\r', "\n"),
+            _ => {
+                let clean: String = value
+                    .chars()
+                    .filter(|c| !matches!(c, '\r' | '\n'))
+                    .collect();
+                if let Self::Typed(kind) = self {
+                    kind.assigned_value(&clean).into_owned()
+                } else {
+                    clean
+                }
+            }
+        }
+    }
+
+    pub fn edited_value(self, text: &str) -> Cow<'_, str> {
+        if let Self::Typed(kind) = self {
+            kind.edited_value(text)
+        } else {
+            Cow::Borrowed(text)
+        }
+    }
+
+    pub fn type_mismatch(self, value: &str) -> Option<&'static str> {
+        match self {
+            Self::Typed(kind) => kind.mismatch(value),
+            _ => None,
+        }
+    }
+
     fn inserted(self, value: &str) -> String {
         let value = value.replace("\r\n", "\n").replace('\r', "\n");
-        if self == Self::SingleLine {
+        if self.is_single_line() {
             value.replace('\n', " ")
         } else {
             value
@@ -123,6 +161,8 @@ pub(crate) use view::EditorProjection;
 pub use view::{TextControl, TextFieldProps};
 #[cfg(test)]
 mod availability_tests;
+#[cfg(test)]
+mod kind_tests;
 #[cfg(test)]
 mod password_tests;
 #[cfg(test)]

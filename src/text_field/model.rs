@@ -145,7 +145,7 @@ impl Editor {
         handle.replace(&value);
         // Input initially places its caret at the end; Textarea starts at the beginning.
         // This is independent of focus, readonly or disabled presentation.
-        if mode == Mode::SingleLine {
+        if mode.is_single_line() {
             handle
                 .selection()
                 .set(TextSelection::collapsed(cursor(&value, value.len())));
@@ -215,7 +215,7 @@ impl Editor {
         let entering = !self.focused.get_val();
         let policy = self.policy.as_ref().filter(|_| entering);
         let select_value = entering
-            && self.mode == Mode::SingleLine
+            && self.mode.is_single_line()
             && matches!(origin, FocusOrigin::KeyboardNavigation { .. });
         if let Some(policy) = policy {
             self.handle
@@ -338,24 +338,30 @@ impl Editor {
                 return Ok(false);
             }
         }
-        let mut change = TextChange {
-            value: &after.text,
-            reason,
-            cancelled: false,
-        };
-        let result = self
-            .events
-            .on_change
-            .as_ref()
-            .map_or(Ok(()), |f| f(&mut change));
-        if !self.active.get_val() || self.state.value.revision() != revision {
-            result?;
-            return Ok(false);
-        }
-        if result.is_err() || change.cancelled || !self.editable() {
-            self.restore(&before);
-            result?;
-            return Ok(false);
+        // Email can change its editable buffer without changing the submitted value.
+        // Keeping both prevents a trailing space from turning Backspace into data loss.
+        let value = self.mode.edited_value(&after.text);
+        let value_changed = self.mode.edited_value(&before.text) != value;
+        if value_changed || publication == Publication::FormattedPaste {
+            let mut change = TextChange {
+                value: &value,
+                reason,
+                cancelled: false,
+            };
+            let result = self
+                .events
+                .on_change
+                .as_ref()
+                .map_or(Ok(()), |f| f(&mut change));
+            if !self.active.get_val() || self.state.value.revision() != revision {
+                result?;
+                return Ok(false);
+            }
+            if result.is_err() || change.cancelled || !self.editable() {
+                self.restore(&before);
+                result?;
+                return Ok(false);
+            }
         }
         if !changed {
             // The formatter's accepted paste can notify onChange even for the same value.
@@ -363,18 +369,20 @@ impl Editor {
             self.refresh();
             return Ok(false);
         }
-        // The source's own observer need not replace the buffer that already contains this value.
-        self.publishing.set(true);
-        self.state.value.set_if_changed(after.text.clone());
-        self.publishing.set(false);
-        if !self.active.get_val() {
-            return Ok(false);
-        }
-        // A reentrant application observer owns any newer publication and its display state.
-        if self.state.value.revision() != revision.wrapping_add(1) {
-            self.history.borrow_mut().clear();
-            self.sync_source();
-            return Ok(false);
+        if value_changed && self.state.value.get_ref().as_str() != value.as_ref() {
+            // The source's own observer need not replace the buffer that already contains this value.
+            self.publishing.set(true);
+            self.state.value.set(value.into_owned());
+            self.publishing.set(false);
+            if !self.active.get_val() {
+                return Ok(false);
+            }
+            // A reentrant application observer owns any newer publication and its display state.
+            if self.state.value.revision() != revision.wrapping_add(1) {
+                self.history.borrow_mut().clear();
+                self.sync_source();
+                return Ok(false);
+            }
         }
         if publication != Publication::History {
             self.history
@@ -523,8 +531,8 @@ impl Editor {
         // Up and Down reach the endpoints in a browser's single-line input. The
         // glyph buffer's vertical motion needs an adjacent rendered line instead.
         let motion = match (self.mode, motion) {
-            (Mode::SingleLine, Motion::Up) => Motion::BufferStart,
-            (Mode::SingleLine, Motion::Down) => Motion::BufferEnd,
+            (Mode::SingleLine | Mode::Typed(_), Motion::Up) => Motion::BufferStart,
+            (Mode::SingleLine | Mode::Typed(_), Motion::Down) => Motion::BufferEnd,
             (_, motion) => motion,
         };
         let previous = self.handle.selection().get();
@@ -616,7 +624,11 @@ impl Editor {
         {
             // Controlled submit handlers can synchronously normalize or replace this source.
             // Release its borrow before application code runs rather than deferring the commit.
-            let value = self.state.value.get_ref().clone();
+            let value = if matches!(self.mode, Mode::Typed(_)) {
+                self.mode.edited_value(&self.handle.text()).into_owned()
+            } else {
+                self.state.value.get_ref().clone()
+            };
             f(&value)?;
         }
         Ok(())

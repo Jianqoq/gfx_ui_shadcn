@@ -22,7 +22,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    semantics::{AutomationValue, SemanticRole},
+    semantics::{AutomationValue, SemanticRole, SemanticValue},
     text::{Family, TextWeight, TextWrap},
     var::StateCell,
 };
@@ -155,7 +155,7 @@ impl TextControl {
                     "input-otp"
                 } else if self.input_group {
                     "input-group-control"
-                } else if mode == Mode::SingleLine {
+                } else if mode.is_single_line() {
                     "input"
                 } else {
                     "textarea"
@@ -234,7 +234,7 @@ impl TextControl {
             .color(Color::TRANSPARENT)
             .default_width(pct(100.0))
             .flex_direction(flex_column());
-        if mode == Mode::SingleLine {
+        if mode.is_single_line() {
             self.root.height(&height);
         } else {
             self.root
@@ -256,15 +256,15 @@ impl TextControl {
             .min_width(px(0.0))
             .flex_direction(flex_column())
             // A textarea's first line stays at its top padding; only a single-line input centers.
-            .justify_content(if mode == Mode::SingleLine {
+            .justify_content(if mode.is_single_line() {
                 justify_center()
             } else {
                 justify_flex_start()
             })
             .pad_left(px(10.0))
             .pad_right(px(10.0))
-            .pad_top(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
-            .pad_bottom(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
+            .pad_top(px(if mode.is_single_line() { 4.0 } else { 8.0 }))
+            .pad_bottom(px(if mode.is_single_line() { 4.0 } else { 8.0 }))
             .border_widths(BorderWidths::all(if self.input_group || unstyled {
                 0.0
             } else {
@@ -297,7 +297,7 @@ impl TextControl {
                 .pad_top(&self.bindings.cell([f.dependency()], move || {
                     gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_end {
                         12.0
-                    } else if mode == Mode::SingleLine {
+                    } else if mode.is_single_line() {
                         4.0
                     } else {
                         8.0
@@ -308,7 +308,7 @@ impl TextControl {
                 .pad_bottom(&self.bindings.cell([f.dependency()], move || {
                     gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_start {
                         12.0
-                    } else if mode == Mode::SingleLine {
+                    } else if mode.is_single_line() {
                         4.0
                     } else {
                         8.0
@@ -335,7 +335,7 @@ impl TextControl {
             self.viewport.min_height(px(0.0));
             self.content.flex_shrink(0.0).display(grid());
         }
-        if mode == Mode::SingleLine && !unstyled && !command_input {
+        if mode.is_single_line() && !unstyled && !command_input {
             // The first track gives the scrolling editor its intrinsic contribution. The
             // content spans both tracks so actual space can shrink or expand independently.
             let size = font.clone();
@@ -380,18 +380,18 @@ impl TextControl {
         }
         // Root cause: a single-line editor highlights font content, even with loose leading.
         // Paragraphs and multiline controls retain full-line continuation paint.
-        self.text.selection_paint_box(if mode == Mode::SingleLine {
+        self.text.selection_paint_box(if mode.is_single_line() {
             TextSelectionBox::Font
         } else {
             TextSelectionBox::Line
         });
-        self.text.wrap(if mode == Mode::SingleLine {
+        self.text.wrap(if mode.is_single_line() {
             TextWrap::None
         } else {
             TextWrap::Word
         });
         self.text
-            .width(if mode == Mode::SingleLine {
+            .width(if mode.is_single_line() {
                 gfx_ui::lib::taffy::Dimension::max_content()
             } else {
                 gfx_ui::lib::taffy::Dimension::percent(1.0)
@@ -417,7 +417,7 @@ impl TextControl {
             self.text.line_height_normal();
             self.placeholder.line_height_normal();
         }
-        self.placeholder.wrap(if mode == Mode::SingleLine {
+        self.placeholder.wrap(if mode.is_single_line() {
             TextWrap::None
         } else {
             TextWrap::Word
@@ -557,7 +557,7 @@ impl TextControl {
             });
         // Source flex-1 uses a percentage basis. A hand-written 0px basis changes intrinsic
         // sizing in auto-height column groups; keep this expansion shared with native layout.
-        if grouped || self.group.is_some() && mode == Mode::SingleLine {
+        if grouped || self.group.is_some() && mode.is_single_line() {
             self.root.flex(1.0);
         }
         let radius = if let Some(group) = self.group.as_ref().filter(|_| !grouped) {
@@ -633,9 +633,12 @@ impl TextControl {
         } else {
             semantics.set_placeholder(props.placeholder);
         }
+        let current_value = model.display.clone();
         self.root
             .semantic_role(SemanticRole::TextField)
-            .semantic_value(&model.display)
+            .semantic_value(SemanticValue::computed(move || {
+                AutomationValue::Text(mode.edited_value(&current_value.get_ref()).into_owned())
+            }))
             .semantic_invalid(&state.invalid)
             .semantic_read_only(&state.read_only)
             .semantic_protected(&state.obscured)
@@ -710,7 +713,7 @@ impl TextControl {
             model: model.clone(),
             viewport: self.viewport.id(),
             content: self.content.id(),
-            measure: if mode == Mode::SingleLine {
+            measure: if mode.is_single_line() {
                 self.text.id()
             } else {
                 self.content.id()
@@ -729,7 +732,7 @@ impl TextControl {
         self.content
             .translate(&self.bindings.cell([scroll.dependency()], move || {
                 let offset = -f64::from(scroll.get_val());
-                Affine::translate(if mode == Mode::SingleLine {
+                Affine::translate(if mode.is_single_line() {
                     (offset, 0.0)
                 } else {
                     (0.0, offset)

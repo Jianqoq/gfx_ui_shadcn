@@ -315,10 +315,14 @@ The official wrapper and native fixture match 44 states and 88 layout boxes, inc
 required field focus, disabled traversal, the accessible label, filename values and reset.
 Eight Windows cancellation sequences preserve the selection.
 
-Both remain `in_progress`: full input types/attributes and validation/form composition, full platform
-editing/deletion/IME presentation, textarea scrollbar presentation and broader overflow behavior,
-exact Vega shadows/transitions, inherited styles and system caret/motion policy still
-need implementation or verification. A close default screenshot is not full component parity.
+Input passed Windows desktop acceptance. The text, password and file scopes share the source
+styles and native form plumbing. The typed forms add 188 source assignments and 23 keyboard
+states. Two URL validation differences are recorded separately.
+[Input desktop scope and browser differences](input.md)
+
+Textarea remains `in_progress`. Scrollbar presentation, constrained and wrapped layouts,
+broader editing and IME presentation, Vega shadows and transitions, inherited styles and system
+caret and motion policies still need verification.
 
 ![Native editable baseline](screenshots/native-inputs.png)
 
@@ -541,7 +545,7 @@ component to verified parity.
 | hover-card | verified | src/hover_card.rs | 7 | 8 |
 | input-group | verified | src/input_group.rs | 18 | 10 |
 | input-otp | verified | src/input_otp.rs | 6 | 13 |
-| input | in_progress | src/input.rs | 24 | 97 |
+| input | verified | src/input.rs | 28 | 97 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | verified | src/label.rs | 32 | 320 |

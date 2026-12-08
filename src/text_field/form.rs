@@ -16,22 +16,24 @@ impl FormControl for TextControl {
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("Input is not configured"))?
             .mode
-            == super::Mode::SingleLine;
+            .is_single_line();
         Ok(Control::new(ctx, move |name| {
             let editor = current
                 .borrow()
                 .upgrade()
                 .filter(|m| m.active.get_val())
                 .ok_or_else(|| anyhow::anyhow!("Input has retired"))?;
-            let value = editor.display.get_ref().clone();
+            let display = editor.display.get_ref();
+            let value = editor.mode.edited_value(&display);
             let disabled = editor.state.disabled.get_val();
-            let missing = !disabled
-                && !editor.state.read_only.get_val()
-                && editor.state.required.get_val()
-                && value.is_empty();
-            let error = if missing {
+            let validates = !disabled && !editor.state.read_only.get_val();
+            let error = if !validates {
+                None
+            } else if editor.state.required.get_val() && value.is_empty() {
                 Some(ValidationError::ValueMissing)
-            } else if !disabled && !editor.state.read_only.get_val() && !editor.accepts(&value) {
+            } else if let Some(reason) = editor.mode.type_mismatch(&value) {
+                Some(ValidationError::Custom(reason.into()))
+            } else if !editor.accepts(&value) {
                 Some(ValidationError::Custom(
                     "The value does not match the input pattern".into(),
                 ))
@@ -41,7 +43,7 @@ impl FormControl for TextControl {
             Ok(FieldSnapshot {
                 entries: name
                     .filter(|name| !disabled && !name.is_empty())
-                    .map_or_else(Vec::new, |name| vec![(name.to_owned(), value)]),
+                    .map_or_else(Vec::new, |name| vec![(name.to_owned(), value.into_owned())]),
                 error,
                 focus_target: Some(target),
             })

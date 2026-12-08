@@ -1,0 +1,2803 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "reference/input-types.html": "c3e798d84d1bb8e47782bba7d5b2ceb839cea3fe01e05eb0849559f5e427e043",
+    "reference/input-types.tsx": "56a1df1d3c951f61b27313b263ec932ed152a52de4d8586abd5f5a619c608845",
+    "reference/capture-input-types.mjs": "8ad6b492fadbb6c7a4553b591d33841a898ea3a627ea13ad1204ec5dc0cf8a99",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "reference/node_modules/@base-ui/react/input/Input.mjs": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6"
+  },
+  "reports": [
+    {
+      "kind": "email",
+      "availability": "optional",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " user@example.com\r\n",
+          "display": "user@example.com",
+          "entries": [
+            [
+              "input",
+              "user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@y",
+          "display": "x@y",
+          "entries": [
+            [
+              "input",
+              "x@y"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "name+tag@example.org",
+          "display": "name+tag@example.org",
+          "entries": [
+            [
+              "input",
+              "name+tag@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a$b@localhost",
+          "display": "a$b@localhost",
+          "entries": [
+            [
+              "input",
+              "a$b@localhost"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a..b@example.org",
+          "display": "a..b@example.org",
+          "entries": [
+            [
+              "input",
+              "a..b@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@-work.com",
+          "display": "x@-work.com",
+          "entries": [
+            [
+              "input",
+              "x@-work.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a-.com",
+          "display": "x@a-.com",
+          "entries": [
+            [
+              "input",
+              "x@a-.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a..com",
+          "display": "x@a..com",
+          "entries": [
+            [
+              "input",
+              "x@a..com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "foo@@x.com",
+          "display": "foo@@x.com",
+          "entries": [
+            [
+              "input",
+              "foo@@x.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "@test.com",
+          "display": "@test.com",
+          "entries": [
+            [
+              "input",
+              "@test.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@host:90",
+          "display": "a@host:90",
+          "entries": [
+            [
+              "input",
+              "a@host:90"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "ü@example.com",
+          "display": "ü@example.com",
+          "entries": [
+            [
+              "input",
+              "ü@example.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "person@bücher.example",
+          "display": "person@bücher.example",
+          "entries": [
+            [
+              "input",
+              "person@bücher.example"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@例え.テスト",
+          "display": "a@例え.テスト",
+          "entries": [
+            [
+              "input",
+              "a@例え.テスト"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,c@d",
+          "display": "a@b,c@d",
+          "entries": [
+            [
+              "input",
+              "a@b,c@d"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a\u000b",
+          "display": "x@a\u000b",
+          "entries": [
+            [
+              "input",
+              "x@a\u000b"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "email",
+      "availability": "required",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": null
+        },
+        {
+          "source": " user@example.com\r\n",
+          "display": "user@example.com",
+          "entries": [
+            [
+              "input",
+              "user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@y",
+          "display": "x@y",
+          "entries": [
+            [
+              "input",
+              "x@y"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "name+tag@example.org",
+          "display": "name+tag@example.org",
+          "entries": [
+            [
+              "input",
+              "name+tag@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a$b@localhost",
+          "display": "a$b@localhost",
+          "entries": [
+            [
+              "input",
+              "a$b@localhost"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a..b@example.org",
+          "display": "a..b@example.org",
+          "entries": [
+            [
+              "input",
+              "a..b@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@-work.com",
+          "display": "x@-work.com",
+          "entries": [
+            [
+              "input",
+              "x@-work.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a-.com",
+          "display": "x@a-.com",
+          "entries": [
+            [
+              "input",
+              "x@a-.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a..com",
+          "display": "x@a..com",
+          "entries": [
+            [
+              "input",
+              "x@a..com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "foo@@x.com",
+          "display": "foo@@x.com",
+          "entries": [
+            [
+              "input",
+              "foo@@x.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "@test.com",
+          "display": "@test.com",
+          "entries": [
+            [
+              "input",
+              "@test.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@host:90",
+          "display": "a@host:90",
+          "entries": [
+            [
+              "input",
+              "a@host:90"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "ü@example.com",
+          "display": "ü@example.com",
+          "entries": [
+            [
+              "input",
+              "ü@example.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "person@bücher.example",
+          "display": "person@bücher.example",
+          "entries": [
+            [
+              "input",
+              "person@bücher.example"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@例え.テスト",
+          "display": "a@例え.テスト",
+          "entries": [
+            [
+              "input",
+              "a@例え.テスト"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,c@d",
+          "display": "a@b,c@d",
+          "entries": [
+            [
+              "input",
+              "a@b,c@d"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a\u000b",
+          "display": "x@a\u000b",
+          "entries": [
+            [
+              "input",
+              "x@a\u000b"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "email",
+      "availability": "readonly",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " user@example.com\r\n",
+          "display": "user@example.com",
+          "entries": [
+            [
+              "input",
+              "user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@y",
+          "display": "x@y",
+          "entries": [
+            [
+              "input",
+              "x@y"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "name+tag@example.org",
+          "display": "name+tag@example.org",
+          "entries": [
+            [
+              "input",
+              "name+tag@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a$b@localhost",
+          "display": "a$b@localhost",
+          "entries": [
+            [
+              "input",
+              "a$b@localhost"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a..b@example.org",
+          "display": "a..b@example.org",
+          "entries": [
+            [
+              "input",
+              "a..b@example.org"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@-work.com",
+          "display": "x@-work.com",
+          "entries": [
+            [
+              "input",
+              "x@-work.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a-.com",
+          "display": "x@a-.com",
+          "entries": [
+            [
+              "input",
+              "x@a-.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a..com",
+          "display": "x@a..com",
+          "entries": [
+            [
+              "input",
+              "x@a..com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "foo@@x.com",
+          "display": "foo@@x.com",
+          "entries": [
+            [
+              "input",
+              "foo@@x.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "@test.com",
+          "display": "@test.com",
+          "entries": [
+            [
+              "input",
+              "@test.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@host:90",
+          "display": "a@host:90",
+          "entries": [
+            [
+              "input",
+              "a@host:90"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "ü@example.com",
+          "display": "ü@example.com",
+          "entries": [
+            [
+              "input",
+              "ü@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "person@bücher.example",
+          "display": "person@bücher.example",
+          "entries": [
+            [
+              "input",
+              "person@bücher.example"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@例え.テスト",
+          "display": "a@例え.テスト",
+          "entries": [
+            [
+              "input",
+              "a@例え.テスト"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,c@d",
+          "display": "a@b,c@d",
+          "entries": [
+            [
+              "input",
+              "a@b,c@d"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [
+            [
+              "input",
+              "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a\u000b",
+          "display": "x@a\u000b",
+          "entries": [
+            [
+              "input",
+              "x@a\u000b"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "email",
+      "availability": "disabled",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " user@example.com\r\n",
+          "display": "user@example.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@y",
+          "display": "x@y",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "name+tag@example.org",
+          "display": "name+tag@example.org",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a$b@localhost",
+          "display": "a$b@localhost",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a..b@example.org",
+          "display": "a..b@example.org",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@-work.com",
+          "display": "x@-work.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a-.com",
+          "display": "x@a-.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a..com",
+          "display": "x@a..com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "foo@@x.com",
+          "display": "foo@@x.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "@test.com",
+          "display": "@test.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@host:90",
+          "display": "a@host:90",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "ü@example.com",
+          "display": "ü@example.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "person@bücher.example",
+          "display": "person@bücher.example",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@例え.テスト",
+          "display": "a@例え.テスト",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,c@d",
+          "display": "a@b,c@d",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "display": "x@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x@a\u000b",
+          "display": "x@a\u000b",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "emails",
+      "availability": "optional",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " a@b  , \t b@c ",
+          "display": "a@b,b@c",
+          "entries": [
+            [
+              "input",
+              "a@b,b@c"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " ,  ",
+          "display": ",",
+          "entries": [
+            [
+              "input",
+              ","
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,",
+          "display": "a@b,",
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,bad",
+          "display": "a@b,bad",
+          "entries": [
+            [
+              "input",
+              "a@b,bad"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@bücher.example,c@d",
+          "display": "a@bücher.example,c@d",
+          "entries": [
+            [
+              "input",
+              "a@bücher.example,c@d"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "emails",
+      "availability": "required",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": null
+        },
+        {
+          "source": " a@b  , \t b@c ",
+          "display": "a@b,b@c",
+          "entries": [
+            [
+              "input",
+              "a@b,b@c"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " ,  ",
+          "display": ",",
+          "entries": [
+            [
+              "input",
+              ","
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,",
+          "display": "a@b,",
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,bad",
+          "display": "a@b,bad",
+          "entries": [
+            [
+              "input",
+              "a@b,bad"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@bücher.example,c@d",
+          "display": "a@bücher.example,c@d",
+          "entries": [
+            [
+              "input",
+              "a@bücher.example,c@d"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "emails",
+      "availability": "readonly",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " a@b  , \t b@c ",
+          "display": "a@b,b@c",
+          "entries": [
+            [
+              "input",
+              "a@b,b@c"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " ,  ",
+          "display": ",",
+          "entries": [
+            [
+              "input",
+              ","
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,",
+          "display": "a@b,",
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,bad",
+          "display": "a@b,bad",
+          "entries": [
+            [
+              "input",
+              "a@b,bad"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@bücher.example,c@d",
+          "display": "a@bücher.example,c@d",
+          "entries": [
+            [
+              "input",
+              "a@bücher.example,c@d"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "emails",
+      "availability": "disabled",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " a@b  , \t b@c ",
+          "display": "a@b,b@c",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " ,  ",
+          "display": ",",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,",
+          "display": "a@b,",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@b,bad",
+          "display": "a@b,bad",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "a@bücher.example,c@d",
+          "display": "a@bücher.example,c@d",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "url",
+      "availability": "optional",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "  https://example.com/a\r\nb ",
+          "display": "https://example.com/ab",
+          "entries": [
+            [
+              "input",
+              "https://example.com/ab"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://例え.テスト/資料",
+          "display": "https://例え.テスト/資料",
+          "entries": [
+            [
+              "input",
+              "https://例え.テスト/資料"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "example.com",
+          "display": "example.com",
+          "entries": [
+            [
+              "input",
+              "example.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "/path",
+          "display": "/path",
+          "entries": [
+            [
+              "input",
+              "/path"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "mailto:user@example.com",
+          "display": "mailto:user@example.com",
+          "entries": [
+            [
+              "input",
+              "mailto:user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "urn:isbn:0451450523",
+          "display": "urn:isbn:0451450523",
+          "entries": [
+            [
+              "input",
+              "urn:isbn:0451450523"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://",
+          "display": "https://",
+          "entries": [
+            [
+              "input",
+              "https://"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://[::1]",
+          "display": "https://[::1]",
+          "entries": [
+            [
+              "input",
+              "https://[::1]"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com:99999",
+          "display": "https://example.com:99999",
+          "entries": [
+            [
+              "input",
+              "https://example.com:99999"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://example.com/a b",
+          "display": "https://example.com/a b",
+          "entries": [
+            [
+              "input",
+              "https://example.com/a b"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com/%xx",
+          "display": "https://example.com/%xx",
+          "entries": [
+            [
+              "input",
+              "https://example.com/%xx"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://exa mple.com",
+          "display": "https://exa mple.com",
+          "entries": [
+            [
+              "input",
+              "https://exa mple.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https:example.com",
+          "display": "https:example.com",
+          "entries": [
+            [
+              "input",
+              "https:example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        }
+      ]
+    },
+    {
+      "kind": "url",
+      "availability": "required",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": true
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": true
+        },
+        {
+          "source": "  https://example.com/a\r\nb ",
+          "display": "https://example.com/ab",
+          "entries": [
+            [
+              "input",
+              "https://example.com/ab"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://例え.テスト/資料",
+          "display": "https://例え.テスト/資料",
+          "entries": [
+            [
+              "input",
+              "https://例え.テスト/資料"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "example.com",
+          "display": "example.com",
+          "entries": [
+            [
+              "input",
+              "example.com"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "/path",
+          "display": "/path",
+          "entries": [
+            [
+              "input",
+              "/path"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "mailto:user@example.com",
+          "display": "mailto:user@example.com",
+          "entries": [
+            [
+              "input",
+              "mailto:user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "urn:isbn:0451450523",
+          "display": "urn:isbn:0451450523",
+          "entries": [
+            [
+              "input",
+              "urn:isbn:0451450523"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://",
+          "display": "https://",
+          "entries": [
+            [
+              "input",
+              "https://"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://[::1]",
+          "display": "https://[::1]",
+          "entries": [
+            [
+              "input",
+              "https://[::1]"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com:99999",
+          "display": "https://example.com:99999",
+          "entries": [
+            [
+              "input",
+              "https://example.com:99999"
+            ]
+          ],
+          "valid": false,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://example.com/a b",
+          "display": "https://example.com/a b",
+          "entries": [
+            [
+              "input",
+              "https://example.com/a b"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com/%xx",
+          "display": "https://example.com/%xx",
+          "entries": [
+            [
+              "input",
+              "https://example.com/%xx"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://exa mple.com",
+          "display": "https://exa mple.com",
+          "entries": [
+            [
+              "input",
+              "https://exa mple.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https:example.com",
+          "display": "https:example.com",
+          "entries": [
+            [
+              "input",
+              "https:example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        }
+      ]
+    },
+    {
+      "kind": "url",
+      "availability": "readonly",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "  https://example.com/a\r\nb ",
+          "display": "https://example.com/ab",
+          "entries": [
+            [
+              "input",
+              "https://example.com/ab"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://例え.テスト/資料",
+          "display": "https://例え.テスト/資料",
+          "entries": [
+            [
+              "input",
+              "https://例え.テスト/資料"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "example.com",
+          "display": "example.com",
+          "entries": [
+            [
+              "input",
+              "example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "/path",
+          "display": "/path",
+          "entries": [
+            [
+              "input",
+              "/path"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "mailto:user@example.com",
+          "display": "mailto:user@example.com",
+          "entries": [
+            [
+              "input",
+              "mailto:user@example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "urn:isbn:0451450523",
+          "display": "urn:isbn:0451450523",
+          "entries": [
+            [
+              "input",
+              "urn:isbn:0451450523"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://",
+          "display": "https://",
+          "entries": [
+            [
+              "input",
+              "https://"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://[::1]",
+          "display": "https://[::1]",
+          "entries": [
+            [
+              "input",
+              "https://[::1]"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com:99999",
+          "display": "https://example.com:99999",
+          "entries": [
+            [
+              "input",
+              "https://example.com:99999"
+            ]
+          ],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://example.com/a b",
+          "display": "https://example.com/a b",
+          "entries": [
+            [
+              "input",
+              "https://example.com/a b"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com/%xx",
+          "display": "https://example.com/%xx",
+          "entries": [
+            [
+              "input",
+              "https://example.com/%xx"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://exa mple.com",
+          "display": "https://exa mple.com",
+          "entries": [
+            [
+              "input",
+              "https://exa mple.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https:example.com",
+          "display": "https:example.com",
+          "entries": [
+            [
+              "input",
+              "https:example.com"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        }
+      ]
+    },
+    {
+      "kind": "url",
+      "availability": "disabled",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "   ",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "  https://example.com/a\r\nb ",
+          "display": "https://example.com/ab",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://例え.テスト/資料",
+          "display": "https://例え.テスト/資料",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "example.com",
+          "display": "example.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "/path",
+          "display": "/path",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "mailto:user@example.com",
+          "display": "mailto:user@example.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "urn:isbn:0451450523",
+          "display": "urn:isbn:0451450523",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://",
+          "display": "https://",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://[::1]",
+          "display": "https://[::1]",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com:99999",
+          "display": "https://example.com:99999",
+          "entries": [],
+          "valid": true,
+          "mismatch": true,
+          "missing": false,
+          "parsedUrl": false
+        },
+        {
+          "source": "https://example.com/a b",
+          "display": "https://example.com/a b",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://example.com/%xx",
+          "display": "https://example.com/%xx",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https://exa mple.com",
+          "display": "https://exa mple.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        },
+        {
+          "source": "https:example.com",
+          "display": "https:example.com",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": true
+        }
+      ]
+    },
+    {
+      "kind": "tel",
+      "availability": "optional",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "+1 (555) 123-4567",
+          "display": "+1 (555) 123-4567",
+          "entries": [
+            [
+              "input",
+              "+1 (555) 123-4567"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " office\r\n ext  ",
+          "display": " office ext  ",
+          "entries": [
+            [
+              "input",
+              " office ext  "
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x",
+          "display": "x",
+          "entries": [
+            [
+              "input",
+              "x"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "\t",
+          "display": "\t",
+          "entries": [
+            [
+              "input",
+              "\t"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "tel",
+      "availability": "required",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": false,
+          "mismatch": false,
+          "missing": true,
+          "parsedUrl": null
+        },
+        {
+          "source": "+1 (555) 123-4567",
+          "display": "+1 (555) 123-4567",
+          "entries": [
+            [
+              "input",
+              "+1 (555) 123-4567"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " office\r\n ext  ",
+          "display": " office ext  ",
+          "entries": [
+            [
+              "input",
+              " office ext  "
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x",
+          "display": "x",
+          "entries": [
+            [
+              "input",
+              "x"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "\t",
+          "display": "\t",
+          "entries": [
+            [
+              "input",
+              "\t"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "tel",
+      "availability": "readonly",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "+1 (555) 123-4567",
+          "display": "+1 (555) 123-4567",
+          "entries": [
+            [
+              "input",
+              "+1 (555) 123-4567"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " office\r\n ext  ",
+          "display": " office ext  ",
+          "entries": [
+            [
+              "input",
+              " office ext  "
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x",
+          "display": "x",
+          "entries": [
+            [
+              "input",
+              "x"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "\t",
+          "display": "\t",
+          "entries": [
+            [
+              "input",
+              "\t"
+            ]
+          ],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    },
+    {
+      "kind": "tel",
+      "availability": "disabled",
+      "entries": [
+        {
+          "source": "",
+          "display": "",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "+1 (555) 123-4567",
+          "display": "+1 (555) 123-4567",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": " office\r\n ext  ",
+          "display": " office ext  ",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "x",
+          "display": "x",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        },
+        {
+          "source": "\t",
+          "display": "\t",
+          "entries": [],
+          "valid": true,
+          "mismatch": false,
+          "missing": false,
+          "parsedUrl": null
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "kind": "email",
+      "entries": [
+        {
+          "key": " ",
+          "value": "",
+          "changes": 0,
+          "entries": [
+            [
+              "input",
+              ""
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": "a",
+          "value": "a",
+          "changes": 1,
+          "entries": [
+            [
+              "input",
+              "a"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "@",
+          "value": "a@",
+          "changes": 2,
+          "entries": [
+            [
+              "input",
+              "a@"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "b",
+          "value": "a@b",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              "a@b"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": " ",
+          "value": "a@b",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              "a@b"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": "Backspace",
+          "value": "a@b",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              "a@b"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": ",",
+          "value": "a@b,",
+          "changes": 4,
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": false
+        }
+      ]
+    },
+    {
+      "kind": "emails",
+      "entries": [
+        {
+          "key": "a",
+          "value": "a",
+          "changes": 1,
+          "entries": [
+            [
+              "input",
+              "a"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "@",
+          "value": "a@",
+          "changes": 2,
+          "entries": [
+            [
+              "input",
+              "a@"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "b",
+          "value": "a@b",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              "a@b"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": ",",
+          "value": "a@b,",
+          "changes": 4,
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": " ",
+          "value": "a@b,",
+          "changes": 4,
+          "entries": [
+            [
+              "input",
+              "a@b,"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "c",
+          "value": "a@b,c",
+          "changes": 5,
+          "entries": [
+            [
+              "input",
+              "a@b,c"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "@",
+          "value": "a@b,c@",
+          "changes": 6,
+          "entries": [
+            [
+              "input",
+              "a@b,c@"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "d",
+          "value": "a@b,c@d",
+          "changes": 7,
+          "entries": [
+            [
+              "input",
+              "a@b,c@d"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": " ",
+          "value": "a@b,c@d",
+          "changes": 7,
+          "entries": [
+            [
+              "input",
+              "a@b,c@d"
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "kind": "url",
+      "entries": [
+        {
+          "key": " ",
+          "value": " ",
+          "changes": 1,
+          "entries": [
+            [
+              "input",
+              " "
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": ":",
+          "value": " :",
+          "changes": 2,
+          "entries": [
+            [
+              "input",
+              " :"
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": " ",
+          "value": " : ",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              " : "
+            ]
+          ],
+          "valid": false
+        },
+        {
+          "key": "Backspace",
+          "value": " :",
+          "changes": 4,
+          "entries": [
+            [
+              "input",
+              " :"
+            ]
+          ],
+          "valid": false
+        }
+      ]
+    },
+    {
+      "kind": "tel",
+      "entries": [
+        {
+          "key": " ",
+          "value": " ",
+          "changes": 1,
+          "entries": [
+            [
+              "input",
+              " "
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": "x",
+          "value": " x",
+          "changes": 2,
+          "entries": [
+            [
+              "input",
+              " x"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "key": " ",
+          "value": " x ",
+          "changes": 3,
+          "entries": [
+            [
+              "input",
+              " x "
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

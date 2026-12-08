@@ -325,7 +325,7 @@ struct NativeSplit {
 }
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::{px, flex_row}};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
-use widgets::{form::{Form,FieldProps},input::{FileInput,FileInputProps,FileInputState,Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
+use widgets::{form::{Form,FieldProps},input::{FileInput,FileInputProps,FileInputState,Input,InputState,InputProps,InputEvents,InputType},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
 #[component(hierarchy:root {form {input otp file}})]
 struct NativeForm {
     #[child] root:Rect,
@@ -851,6 +851,12 @@ fn main() {
         let owner=form.form.context();
         owner.bind(ctx,form.input.as_ref(),FieldProps{name:Some("note")}).unwrap();
         assert_eq!(owner.data(ctx).unwrap().get("note"),Some("owned value"));
+        let email = InputState::new("invalid email");
+        form.input.configure_typed(ctx,&theme,&email,InputProps::default(),InputEvents::default(),InputType::Email{multiple:false}).unwrap();
+        assert!(!owner.check_validity(ctx).unwrap());
+        email.value.set(" user@example.com ".into());
+        assert_eq!(owner.data(ctx).unwrap().get("note"),Some("user@example.com"));
+        assert!(owner.check_validity(ctx).unwrap());
         let file = FileInputState::default();
         file.required.set(true);
         form.file.configure(ctx,&theme,&file,FileInputProps{accessible_name:"Picture",..Default::default()},None).unwrap();

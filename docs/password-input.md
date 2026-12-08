@@ -1,8 +1,7 @@
 # Native password Input
 
-Input remains **in progress** in the full registry audit. This checkpoint adds password
-presentation and repairs the shared editor; it does not claim every HTML input type or
-default browser font/raster parity.
+This earlier checkpoint added password presentation and repaired the shared editor.
+The current [Windows Input acceptance](input.md) records the broader desktop scope.
 
 ```rust
 let password = InputState::password("");
