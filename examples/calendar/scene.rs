@@ -48,6 +48,34 @@ impl CalendarArithmetic for PlanningCalendar {
     }
 }
 
+struct BillingCalendar;
+
+impl CalendarArithmetic for BillingCalendar {
+    fn today(&self, _: Option<&CalendarTimeZone>) -> CalendarDate {
+        date("2025-11-04")
+    }
+
+    fn start_of_month(&self, date: CalendarDate) -> CalendarDate {
+        let start = date.with().day(26).build().unwrap();
+        if date < start {
+            GregorianCalendarArithmetic
+                .add_months(start, -1)
+                .unwrap_or(CalendarDate::MIN)
+        } else {
+            start
+        }
+    }
+
+    fn end_of_month(&self, date: CalendarDate) -> CalendarDate {
+        self.add_months(self.start_of_month(date), 1)
+            .map_or(CalendarDate::MAX, |next| self.add_days(next, -1))
+    }
+
+    fn date_in_month(&self, year: i16, month: i8) -> Option<CalendarDate> {
+        CalendarDate::new(year, month, 26).ok()
+    }
+}
+
 struct HighlightDate(CalendarDate);
 
 impl CalendarDayButtonStyle for HighlightDate {
@@ -91,6 +119,20 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "billing-periods" => {
+                initial = date("2025-10-29");
+                props.today = None;
+                props.mode = CalendarMode::Range {
+                    required: false,
+                    min: 2,
+                    max: Some(7),
+                    exclude_disabled: false,
+                };
+                props.caption_layout = CalendarCaption::Dropdown;
+                props.start_month = Some(date("2025-09-26"));
+                props.end_month = Some(date("2026-12-29"));
+                props.arithmetic = Rc::new(BillingCalendar);
+            }
             "arithmetic" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.show_week_number = true;

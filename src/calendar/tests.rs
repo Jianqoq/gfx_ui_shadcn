@@ -99,7 +99,10 @@ fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates()
     assert_eq!(grid[1].weeks.last().unwrap().days.len(), 6);
     let nav = Navigation::new(first, bounds, &p);
     assert_eq!(nav.previous, Some(date("2025-07-01")));
-    assert_eq!(bounds.month(nav.previous.unwrap()), date("2025-08-01"));
+    assert_eq!(
+        bounds.month(nav.previous.unwrap(), p.arithmetic.as_ref()),
+        date("2025-08-01")
+    );
     assert_eq!(nav.next, None);
 }
 
@@ -127,30 +130,31 @@ fn range_min_max_and_excluded_days_restart_the_range_on_the_trigger() {
     let b = date("2025-10-16");
     let c = date("2025-10-19");
     let disabled = [CalendarMatcher::Date(date("2025-10-15"))];
-    let selection = select(mode, &CalendarSelection::None, a, &disabled).unwrap();
+    let arithmetic = GregorianCalendarArithmetic;
+    let selection = select(mode, &CalendarSelection::None, a, &disabled, &arithmetic).unwrap();
     assert_eq!(
         selection,
         CalendarSelection::Range(CalendarRange::starting(a))
     );
-    let selection = select(mode, &selection, b, &disabled).unwrap();
+    let selection = select(mode, &selection, b, &disabled, &arithmetic).unwrap();
     assert_eq!(
         selection,
         CalendarSelection::Range(CalendarRange::starting(b))
     );
-    let selection = select(mode, &selection, c, &disabled).unwrap();
+    let selection = select(mode, &selection, c, &disabled, &arithmetic).unwrap();
     assert_eq!(
         selection,
         CalendarSelection::Range(CalendarRange::complete(b, c))
     );
     assert_eq!(
-        select(mode, &selection, date("2025-10-28"), &disabled),
+        select(mode, &selection, date("2025-10-28"), &disabled, &arithmetic),
         Some(CalendarSelection::Range(CalendarRange::starting(date(
             "2025-10-28"
         ))))
     );
     let short = CalendarSelection::Range(CalendarRange::starting(b));
     assert_eq!(
-        select(mode, &short, date("2025-10-17"), &disabled),
+        select(mode, &short, date("2025-10-17"), &disabled, &arithmetic),
         Some(CalendarSelection::Range(CalendarRange::starting(date(
             "2025-10-17"
         ))))
@@ -197,6 +201,7 @@ fn closed_form_matchers_agree_with_individual_days_on_ranges() {
                     &CalendarSelection::Range(CalendarRange::starting(from)),
                     to,
                     std::slice::from_ref(&matcher),
+                    &GregorianCalendarArithmetic,
                 )
                 .unwrap();
                 let expected = if disabled {
@@ -221,9 +226,123 @@ fn multiple_selection_resets_at_max_and_refuses_to_remove_at_min() {
     let b = date("2026-01-15");
     let c = date("2026-01-14");
     let start = CalendarSelection::Multiple(vec![a, b]);
-    let selection = select(mode, &start, c, &[]).unwrap();
+    let selection = select(mode, &start, c, &[], &GregorianCalendarArithmetic).unwrap();
     assert_eq!(selection, CalendarSelection::Multiple(vec![c]));
-    assert_eq!(select(mode, &selection, c, &[]), None);
+    assert_eq!(
+        select(mode, &selection, c, &[], &GregorianCalendarArithmetic),
+        None
+    );
+}
+
+#[test]
+fn calendar_uses_authored_today_and_month_boundaries_across_calendar_cells() {
+    struct MonthStartsOn26;
+    impl CalendarArithmetic for MonthStartsOn26 {
+        fn today(&self, _: Option<&CalendarTimeZone>) -> CalendarDate {
+            date("2025-11-04")
+        }
+
+        fn start_of_month(&self, day: CalendarDate) -> CalendarDate {
+            let anchor = day.with().day(26).build().unwrap();
+            if day < anchor {
+                GregorianCalendarArithmetic
+                    .add_months(anchor, -1)
+                    .unwrap_or(CalendarDate::MIN)
+            } else {
+                anchor
+            }
+        }
+
+        fn end_of_month(&self, day: CalendarDate) -> CalendarDate {
+            GregorianCalendarArithmetic
+                .add_months(self.start_of_month(day), 1)
+                .map_or(CalendarDate::MAX, |next| dates::days(next, -1))
+        }
+    }
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let theme = Theme::default();
+        let props = CalendarProps {
+            arithmetic: Rc::new(MonthStartsOn26),
+            show_outside_days: true,
+            ..Default::default()
+        };
+        let state = CalendarState::new(date("2025-10-29"));
+        assert_eq!(state.month.get_val(), date("2025-10-01"));
+        calendar
+            .configure(
+                ctx,
+                &theme,
+                &state,
+                props.clone(),
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let context = calendar.context();
+        let october = date("2025-10-26");
+        let november = date("2025-11-26");
+        assert_eq!(state.month.get_val(), october);
+        let day = context
+            .day_at(date("2025-11-04"), october)
+            .unwrap()
+            .unwrap();
+        assert!(day.modifiers.today);
+        assert!(!day.modifiers.outside);
+        assert!(
+            context
+                .day_at(november, october)
+                .unwrap()
+                .unwrap()
+                .modifiers
+                .outside
+        );
+        assert!(context.go_to_month(date("2025-12-01")).unwrap());
+        assert_eq!(state.month.get_val(), november);
+
+        let default = CalendarState::default();
+        calendar
+            .configure(ctx, &theme, &default, props, CalendarEvents::default())
+            .unwrap();
+        assert_eq!(default.month.get_val(), october);
+    });
+}
+
+#[test]
+fn calendar_range_length_uses_the_authored_calendar_distance() {
+    struct ClosedMarketWeekend;
+    impl CalendarArithmetic for ClosedMarketWeekend {
+        fn days_between(&self, from: CalendarDate, to: CalendarDate) -> i64 {
+            let span = dates::days_between(from, to);
+            (1..=span)
+                .filter(|offset| {
+                    !matches!(
+                        dates::days(from, *offset).weekday(),
+                        CalendarWeekday::Saturday | CalendarWeekday::Sunday
+                    )
+                })
+                .count() as i64
+        }
+    }
+    let mode = CalendarMode::Range {
+        required: false,
+        min: 2,
+        max: Some(2),
+        exclude_disabled: false,
+    };
+    let friday = date("2025-10-17");
+    let monday = date("2025-10-20");
+    let tuesday = date("2025-10-21");
+    let state = CalendarSelection::Range(CalendarRange::starting(friday));
+    assert_eq!(
+        select(mode, &state, monday, &[], &ClosedMarketWeekend),
+        Some(CalendarSelection::Range(CalendarRange::starting(monday)))
+    );
+    assert_eq!(
+        select(mode, &state, tuesday, &[], &ClosedMarketWeekend),
+        Some(CalendarSelection::Range(CalendarRange::complete(
+            friday, tuesday
+        )))
+    );
 }
 
 #[test]

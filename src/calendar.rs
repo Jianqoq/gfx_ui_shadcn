@@ -137,7 +137,7 @@ pub struct CalendarProps {
     pub disabled: Vec<CalendarMatcher>,
     pub hidden: Vec<CalendarMatcher>,
     pub locale: Rc<dyn CalendarLocale>,
-    /// Date operations for month display, navigation and keyboard focus.
+    /// Date operations for the displayed periods, range length, and navigation.
     pub arithmetic: Rc<dyn CalendarArithmetic>,
     pub numerals: CalendarNumerals,
     pub accessible_name: Option<String>,
@@ -200,6 +200,7 @@ pub fn today_in(time_zone: Option<&CalendarTimeZone>) -> CalendarDate {
 pub struct CalendarState {
     pub month: StateCell<CalendarDate>,
     pub selected: State<CalendarSelection>,
+    initial_date: CalendarDate,
     month_controlled: bool,
     selection_controlled: bool,
     use_today: bool,
@@ -209,6 +210,7 @@ impl CalendarState {
         Self {
             month: StateCell::new(default_month.first_of_month()),
             selected: State::new(CalendarSelection::None),
+            initial_date: default_month,
             month_controlled: false,
             selection_controlled: false,
             use_today: false,

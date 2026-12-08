@@ -10,7 +10,7 @@ use super::{
     dates::{Bounds, Month, Navigation},
     motion::MonthMotion,
     numerals::numbered_locale,
-    selection, today_in,
+    selection,
 };
 use crate::{bindings::Bindings, owner::Owner};
 use gfx_ui::{
@@ -52,7 +52,7 @@ impl Config {
     }
 
     pub fn slot(&self, month: Date, date: Date, column: usize, count: usize) -> Slot {
-        let outside = month != date.first_of_month();
+        let outside = month != self.props.arithmetic.start_of_month(date);
         Slot {
             key: DayKey { date, month },
             flags: CalendarDayModifiers {
@@ -73,7 +73,7 @@ impl Config {
         if self.state.month_controlled {
             self.bounds.initial_month(authored, &self.props)
         } else {
-            authored.first_of_month()
+            self.props.arithmetic.start_of_month(authored)
         }
     }
 }
@@ -258,7 +258,7 @@ impl Model {
         );
         let today = props
             .today
-            .unwrap_or_else(|| today_in(props.time_zone.as_ref()));
+            .unwrap_or_else(|| props.arithmetic.today(props.time_zone.as_ref()));
         let bounds = Bounds::from_props(&props, today);
         anyhow::ensure!(
             !bounds
@@ -268,10 +268,12 @@ impl Model {
             "Calendar start month follows its end month"
         );
 
-        let initial = if state.use_today && !state.month_controlled && state.month.revision() == 0 {
+        let initial = if state.month_controlled || state.month.revision() != 0 {
+            state.month.get_val()
+        } else if state.use_today {
             today
         } else {
-            state.month.get_val()
+            state.initial_date
         };
         let first = bounds.initial_month(initial, &props);
         bindings.clear();
@@ -422,9 +424,13 @@ impl Model {
         let c = self.config()?;
         let day = self.describe(slot);
         let selected = self.0.selected.get_ref().clone();
-        if let Some(next) =
-            selection::select(c.props.mode, &selected, slot.key.date, &c.props.disabled)
-        {
+        if let Some(next) = selection::select(
+            c.props.mode,
+            &selected,
+            slot.key.date,
+            &c.props.disabled,
+            c.props.arithmetic.as_ref(),
+        ) {
             if !c.state.selection_controlled {
                 c.state.selected.set_if_changed(next.clone());
             }
@@ -443,7 +449,7 @@ impl Model {
         if c.props.disable_navigation {
             return Ok(false);
         }
-        let month = c.bounds.month(date);
+        let month = c.bounds.month(date, c.props.arithmetic.as_ref());
         if !c.state.month_controlled {
             c.state.month.set_if_changed(month);
         }

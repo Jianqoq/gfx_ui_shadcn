@@ -194,6 +194,28 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "billing-periods" => {
+            assert_caption_status(&ui, "October 2025").await?;
+            anyhow::ensure!(phases[0]["state"]["month"] == "2025-10-26");
+            let today = ui
+                .find_by_id("month-0.day-2025-11-04")
+                .await?
+                .snapshot()
+                .await?;
+            anyhow::ensure!(today.name.as_deref() == Some("Today, Tuesday, November 4th, 2025"));
+            choose(&ui, "month-0.month-dropdown", "Nov").await?;
+            assert_caption_status(&ui, "November 2025").await?;
+            click(&ui, "month-0.day-2025-11-29").await?;
+            click(&ui, "month-0.day-2025-12-01").await?;
+            record!("billing-range", true);
+            let reading = &phases.last().unwrap()["state"];
+            anyhow::ensure!(reading["month"] == "2025-11-26");
+            anyhow::ensure!(reading["selected"] == json!(["2025-11-29", "2025-12-01"]));
+            choose(&ui, "month-0.year-dropdown", "2026").await?;
+            assert_caption_status(&ui, "November 2026").await?;
+            record!("billing-year", true);
+            anyhow::ensure!(phases.last().unwrap()["state"]["month"] == "2026-11-26");
+        }
         "arithmetic" => {
             let week = ui
                 .find_by_id("month-0.week-0.number")

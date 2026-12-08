@@ -114,6 +114,7 @@ impl DayCell {
         let s = slot.clone();
         let m = model.clone();
         let fallback = view.config.today;
+        let fallback_month = view.config.props.arithmetic.start_of_month(fallback);
         let frozen_selection = view.frozen_selection.clone();
         let day = b.cell(
             [
@@ -125,7 +126,7 @@ impl DayCell {
                 s.get_val().map_or_else(
                     || CalendarDay {
                         date: fallback,
-                        display_month: fallback.first_of_month(),
+                        display_month: fallback_month,
                         modifiers: Default::default(),
                     },
                     |slot| {

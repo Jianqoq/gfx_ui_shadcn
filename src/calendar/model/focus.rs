@@ -31,10 +31,8 @@ impl Move {
             Self::Weeks(n) => arithmetic.add_weeks(date, n),
             Self::Months(n) => arithmetic.add_months(date, n).unwrap_or(limit),
             Self::Years(n) => arithmetic.add_years(date, n).unwrap_or(limit),
-            Self::WeekStart if props.broadcast_calendar => arithmetic.start_of_broadcast_week(date),
-            Self::WeekEnd if props.broadcast_calendar => arithmetic.end_of_broadcast_week(date),
-            Self::WeekStart => arithmetic.start_of_week(date, dates::week_rules(props).starts_on),
-            Self::WeekEnd => arithmetic.end_of_week(date, dates::week_rules(props).starts_on),
+            Self::WeekStart => dates::start_of_display_week(date, props, dates::week_rules(props)),
+            Self::WeekEnd => dates::end_of_display_week(date, props, dates::week_rules(props)),
         }
     }
 }
@@ -185,7 +183,7 @@ impl Model {
         movement: Move,
     ) -> anyhow::Result<()> {
         if let Some(date) = next_day(config, from, movement) {
-            let month = date.first_of_month();
+            let month = config.props.arithmetic.start_of_month(date);
             let is_displayed = self
                 .0
                 .month_data

@@ -1,5 +1,8 @@
 //! Selection is a civil-day operation. A range's minimum and maximum count nights.
-use super::{CalendarDate as Date, CalendarDayModifiers, CalendarWeekday, dates::days_between};
+use super::{
+    CalendarArithmetic, CalendarDate as Date, CalendarDayModifiers, CalendarWeekday,
+    dates::days_between,
+};
 use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -167,6 +170,7 @@ pub(super) fn select(
     selection: &CalendarSelection,
     day: Date,
     disabled: &[CalendarMatcher],
+    arithmetic: &dyn CalendarArithmetic,
 ) -> Option<CalendarSelection> {
     match mode {
         CalendarMode::None => None,
@@ -203,7 +207,7 @@ pub(super) fn select(
                 CalendarSelection::Range(range) => *range,
                 _ => CalendarRange::default(),
             };
-            let Some(mut range) = add_to_range(initial, day, min, max, required) else {
+            let Some(mut range) = add_to_range(initial, day, min, max, required, arithmetic) else {
                 return Some(CalendarSelection::None);
             };
             if exclude_disabled && let (Some(from), Some(to)) = (range.from, range.to) {
@@ -233,6 +237,7 @@ fn add_to_range(
     min: u32,
     max: Option<u32>,
     required: bool,
+    arithmetic: &dyn CalendarArithmetic,
 ) -> Option<CalendarRange> {
     let start = |day| CalendarRange {
         from: Some(day),
@@ -249,7 +254,7 @@ fn add_to_range(
         (Some(from), Some(_)) => CalendarRange::complete(from, day),
     };
     if let (Some(from), Some(to)) = (proposed.from, proposed.to) {
-        let nights = days_between(from, to);
+        let nights = arithmetic.days_between(from, to);
         if max.is_some_and(|max| max > 0 && nights > i64::from(max))
             || (min > 1 && nights < i64::from(min))
         {

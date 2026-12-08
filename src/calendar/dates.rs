@@ -1,5 +1,8 @@
 //! Month and week layout uses the same date windows as the pinned React DayPicker.
-use super::{CalendarDate as Date, CalendarProps, CalendarWeekRules, CalendarWeekday as Weekday};
+use super::{
+    CalendarArithmetic, CalendarDate as Date, CalendarProps, CalendarWeekRules,
+    CalendarWeekday as Weekday,
+};
 use jiff::Span;
 
 pub(super) fn days_between(a: Date, b: Date) -> i64 {
@@ -15,7 +18,7 @@ pub(super) fn days(date: Date, offset: i64) -> Date {
 pub(super) fn months(date: Date, offset: i64) -> Option<Date> {
     date.checked_add(Span::new().try_months(offset).ok()?).ok()
 }
-fn month_difference(a: Date, b: Date) -> i64 {
+pub(super) fn months_between(a: Date, b: Date) -> i64 {
     (i64::from(b.year()) - i64::from(a.year())) * 12 + i64::from(b.month()) - i64::from(a.month())
 }
 
@@ -26,40 +29,43 @@ pub(super) struct Bounds {
 }
 impl Bounds {
     pub fn from_props(p: &CalendarProps, today: Date) -> Self {
+        let arithmetic = p.arithmetic.as_ref();
         let default_start = || {
-            today
-                .first_of_year()
-                .saturating_sub(Span::new().years(100))
-                .first_of_year()
+            let start = arithmetic.start_of_year(today);
+            arithmetic
+                .add_years(start, -100)
+                .map_or(Date::MIN, |date| arithmetic.start_of_year(date))
         };
         let start = p
             .start_month
-            .map(Date::first_of_month)
+            .map(|date| arithmetic.start_of_month(date))
             .or_else(|| p.caption_layout.years().then(default_start));
         let end = p
             .end_month
-            .map(Date::last_of_month)
-            .or_else(|| p.caption_layout.years().then(|| today.last_of_year()));
+            .map(|date| arithmetic.end_of_month(date))
+            .or_else(|| {
+                p.caption_layout
+                    .years()
+                    .then(|| arithmetic.end_of_year(today))
+            });
         Self { start, end }
     }
-    pub fn month(self, date: Date) -> Date {
+    pub fn month(self, date: Date, arithmetic: &dyn CalendarArithmetic) -> Date {
         let date = self.start.map_or(date, |start| date.max(start));
-        self.end.map_or(date, |end| date.min(end)).first_of_month()
+        arithmetic.start_of_month(self.end.map_or(date, |end| date.min(end)))
     }
     pub fn initial_month(self, date: Date, props: &CalendarProps) -> Date {
-        let mut month = date.first_of_month();
+        let arithmetic = props.arithmetic.as_ref();
+        let mut month = arithmetic.start_of_month(date);
         let offset = i64::try_from(props.number_of_months.saturating_sub(1)).unwrap_or(i64::MAX);
         if let Some(end) = self.end
-            && month_difference(month, end) < offset
+            && arithmetic.months_between(month, end) < offset
         {
-            month = props
-                .arithmetic
-                .add_months(end.first_of_month(), -offset)
+            month = arithmetic
+                .add_months(arithmetic.start_of_month(end), -offset)
                 .unwrap_or(Date::MIN);
         }
-        self.start
-            .map_or(month, |start| month.max(start))
-            .first_of_month()
+        arithmetic.start_of_month(self.start.map_or(month, |start| month.max(start)))
     }
     pub fn contains(self, date: Date) -> bool {
         self.start.is_none_or(|d| date >= d) && self.end.is_none_or(|d| date <= d)
@@ -96,7 +102,9 @@ impl Navigation {
                 .flatten(),
             next: bounds
                 .end
-                .is_none_or(|end| month_difference(month, end) >= p.number_of_months as i64)
+                .is_none_or(|end| {
+                    p.arithmetic.months_between(month, end) >= p.number_of_months as i64
+                })
                 .then(|| p.arithmetic.add_months(month, offset))
                 .flatten(),
         }
@@ -118,11 +126,27 @@ pub(super) fn week_start(date: Date, first: Weekday) -> Date {
     let n = (date.weekday().to_sunday_zero_offset() - first.to_sunday_zero_offset()).rem_euclid(7);
     days(date, -i64::from(n))
 }
-pub(super) fn broadcast_start(date: Date) -> Date {
-    week_start(date.first_of_month(), Weekday::Monday)
+pub(super) fn start_of_display_week(
+    date: Date,
+    p: &CalendarProps,
+    rules: CalendarWeekRules,
+) -> Date {
+    if p.broadcast_calendar {
+        p.arithmetic.start_of_broadcast_week(date)
+    } else if p.iso_week {
+        p.arithmetic.start_of_iso_week(date)
+    } else {
+        p.arithmetic.start_of_week(date, rules.starts_on)
+    }
 }
-pub(super) fn broadcast_end(date: Date) -> Date {
-    months(date.first_of_month(), 1).map_or(Date::MAX, |next| days(broadcast_start(next), -1))
+pub(super) fn end_of_display_week(date: Date, p: &CalendarProps, rules: CalendarWeekRules) -> Date {
+    if p.broadcast_calendar {
+        p.arithmetic.end_of_broadcast_week(date)
+    } else if p.iso_week {
+        p.arithmetic.end_of_iso_week(date)
+    } else {
+        p.arithmetic.end_of_week(date, rules.starts_on)
+    }
 }
 pub(super) fn week_number(date: Date, rules: CalendarWeekRules, iso: bool) -> u8 {
     if iso {
@@ -169,25 +193,14 @@ pub(super) fn display(month: Date, bounds: Bounds, p: &CalendarProps) -> Vec<Mon
         return Vec::new();
     };
     let rules = week_rules(p);
-    let start = |date| {
-        if p.broadcast_calendar {
-            arithmetic.start_of_broadcast_week(date)
-        } else {
-            arithmetic.start_of_week(date, rules.starts_on)
-        }
-    };
-    let end = |date: Date| {
-        if p.broadcast_calendar {
-            arithmetic.end_of_broadcast_week(date)
-        } else {
-            arithmetic.end_of_week(date.last_of_month(), rules.starts_on)
-        }
-    };
+    let start = |date| start_of_display_week(date, p, rules);
+    let end = |date| end_of_display_week(arithmetic.end_of_month(date), p, rules);
     // The authored endMonth truncates the global date collection. A bound inferred
     // from a year dropdown only controls which months can be visited.
-    let mut available = p
-        .end_month
-        .map_or(end(last), |max| end(last).min(max.last_of_month()));
+    let last_week_end = end(last);
+    let mut available = p.end_month.map_or(last_week_end, |max| {
+        last_week_end.min(arithmetic.end_of_month(max))
+    });
     let fixed_count = if p.broadcast_calendar {
         35
     } else {

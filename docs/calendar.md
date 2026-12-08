@@ -35,12 +35,15 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
 year options and displayed week numbers. IDs and dropdown values retain the underlying civil
 dates. Week-number accessibility labels use the locale's own week label, as in the source.
 
-`CalendarProps::arithmetic` accepts a `CalendarArithmetic` implementation for month paging,
-week boundaries and numbering, and day, week, month and year keyboard steps. Each default
-method uses civil Gregorian dates. Callers can override individual operations and compose
-them with `CalendarLocale`. The grid keeps its civil date identities, bounds, and maximum of
-six seven-day rows per month. The native `arithmetic` case checks a two-year keyboard step,
-an ordinary one-month step, custom week labels, and Enter selection on the focused date.
+`CalendarProps::arithmetic` accepts a `CalendarArithmetic` implementation for today's date,
+month and year boundaries, range length, caption choices, week numbering and keyboard steps.
+Each default method uses civil Gregorian dates. Callers can override operations and compose
+them with `CalendarLocale`. The grid keeps civil date identities and at most six seven-day
+rows per month. Custom month boundaries and `date_in_month` must agree with each other for
+the caption's twelve month choices. The native `arithmetic` case checks a two-year key step
+and custom week labels. The `billing-periods` case displays periods that run from the 26th
+through the 25th, selects a range across a civil month boundary, and exercises both caption
+selectors using the same period calendar.
 
 `CalendarContext::grid()` reads the displayed months, numbered weeks and their date
 modifiers from the same model as the native grid. Reserved slots remain in the snapshot
@@ -167,8 +170,8 @@ single selection, tapping a disabled date, tapping Next, and completing a date r
 [Capture script](../tools/capture_calendar_uia.ps1) ·
 [Windows touch injection](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-injecttouchinput)
 
-The full parity audit still tracks arbitrary structural replacement, the rest of the
-experimental DayPicker DateLib interface and native validation on other platforms.
+The native evidence is from Windows DX12. Structural replacement and the remaining
+experimental DayPicker DateLib operations are still open.
 
 ## Month transitions
 

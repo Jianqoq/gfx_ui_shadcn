@@ -84,7 +84,7 @@ impl CalendarContext {
 
 impl Model {
     fn slot_at(&self, config: &Config, date: Date, display_month: Date) -> Option<Slot> {
-        let month = display_month.first_of_month();
+        let month = config.props.arithmetic.start_of_month(display_month);
         let months = self.0.month_data.borrow();
         let entry = months.iter().find(|entry| entry.date == Some(month))?;
         entry.weeks.iter().find_map(|week| {

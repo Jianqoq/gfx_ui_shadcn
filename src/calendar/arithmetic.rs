@@ -1,12 +1,48 @@
 //! The overridable date operations used by Calendar paging and focus.
-use super::{CalendarDate, CalendarWeekRules, CalendarWeekday, dates};
+use super::{CalendarDate, CalendarTimeZone, CalendarWeekRules, CalendarWeekday, dates, today_in};
 
-/// Override individual operations used by the retained Gregorian calendar.
+/// Override individual operations used by the retained civil calendar.
 ///
-/// Month offsets preserve a first-of-month input. Day offsets enumerate distinct,
-/// chronological calendar days. A month view has up to six seven-day rows.
+/// The defaults implement the Gregorian calendar. Month boundaries and offsets
+/// must agree, and day offsets enumerate distinct, chronological civil days.
+/// A month view has up to six seven-day rows.
 /// Returning `None` from month or year addition signals a date outside the supported range.
 pub trait CalendarArithmetic: 'static {
+    fn today(&self, time_zone: Option<&CalendarTimeZone>) -> CalendarDate {
+        today_in(time_zone)
+    }
+
+    fn start_of_month(&self, date: CalendarDate) -> CalendarDate {
+        date.first_of_month()
+    }
+
+    fn end_of_month(&self, date: CalendarDate) -> CalendarDate {
+        date.last_of_month()
+    }
+
+    fn start_of_year(&self, date: CalendarDate) -> CalendarDate {
+        date.first_of_year()
+    }
+
+    fn end_of_year(&self, date: CalendarDate) -> CalendarDate {
+        date.last_of_year()
+    }
+
+    /// The year value used by the retained caption selector.
+    fn year_number(&self, date: CalendarDate) -> i16 {
+        date.year()
+    }
+
+    /// The one-based month value used by the retained caption selector.
+    fn month_number(&self, date: CalendarDate) -> i8 {
+        date.month()
+    }
+
+    /// Resolve the start of a month chosen through the caption selector.
+    fn date_in_month(&self, year: i16, month: i8) -> Option<CalendarDate> {
+        CalendarDate::new(year, month, 1).ok()
+    }
+
     fn add_days(&self, date: CalendarDate, amount: i64) -> CalendarDate {
         dates::days(date, amount)
     }
@@ -32,15 +68,31 @@ pub trait CalendarArithmetic: 'static {
     }
 
     fn start_of_broadcast_week(&self, date: CalendarDate) -> CalendarDate {
-        dates::broadcast_start(date)
+        let first = self.start_of_month(date);
+        self.start_of_iso_week(first)
     }
 
     fn end_of_broadcast_week(&self, date: CalendarDate) -> CalendarDate {
-        dates::broadcast_end(date)
+        self.add_months(self.start_of_month(date), 1)
+            .map_or(CalendarDate::MAX, |next| {
+                self.add_days(self.start_of_broadcast_week(next), -1)
+            })
+    }
+
+    fn start_of_iso_week(&self, date: CalendarDate) -> CalendarDate {
+        dates::week_start(date, CalendarWeekday::Monday)
+    }
+
+    fn end_of_iso_week(&self, date: CalendarDate) -> CalendarDate {
+        dates::days(self.start_of_iso_week(date), 6)
     }
 
     fn days_between(&self, from: CalendarDate, to: CalendarDate) -> i64 {
         dates::days_between(from, to)
+    }
+
+    fn months_between(&self, from: CalendarDate, to: CalendarDate) -> i64 {
+        dates::months_between(self.start_of_month(from), self.start_of_month(to))
     }
 
     fn week_number(&self, date: CalendarDate, rules: CalendarWeekRules, iso: bool) -> u8 {

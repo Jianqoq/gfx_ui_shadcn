@@ -173,7 +173,7 @@ impl Dropdown {
             if month {
                 locale.month(date, true)
             } else {
-                locale.year(date.year())
+                locale.year(v.config.props.arithmetic.year_number(date))
             }
         }));
         self.select.display(if with_select {
@@ -209,16 +209,16 @@ impl Dropdown {
             .current_color(&b.cell([t.dependency()], move || t.get_val().muted_foreground))
             .exclude_from_semantics();
         self.arrow.interaction_handle().set_enabled(false);
-        let month_value = move |date: Date| {
-            if month {
-                i16::from(date.month()) - 1
-            } else {
-                date.year()
-            }
-        };
         let v = view.clone();
         let value = b.value([view.month.dependency()], move || {
-            NativeSelectValue::Single(Some(month_value(v.date()).to_string()))
+            let arithmetic = v.config.props.arithmetic.as_ref();
+            let date = v.date();
+            let value = if month {
+                i16::from(arithmetic.month_number(date)) - 1
+            } else {
+                arithmetic.year_number(date)
+            };
+            NativeSelectValue::Single(Some(value.to_string()))
         });
         let state = NativeSelectState::controlled(value.as_state().clone());
         state.disabled.set(props.disable_navigation);
@@ -240,13 +240,16 @@ impl Dropdown {
                 on_change: Some(Rc::new(move |event| {
                     let value: i16 = event.value.parse()?;
                     let date = v.date();
+                    let arithmetic = v.config.props.arithmetic.as_ref();
                     let next = if month {
-                        Date::new(date.year(), (value + 1) as i8, 1)?
+                        arithmetic.date_in_month(arithmetic.year_number(date), (value + 1) as i8)
                     } else {
-                        Date::new(value, date.month(), 1)?
+                        arithmetic.date_in_month(value, arithmetic.month_number(date))
                     };
                     let model = v.calendar.model()?;
-                    if model.matches_generation(v.config.generation) {
+                    if let Some(next) = next
+                        && model.matches_generation(v.config.generation)
+                    {
                         model.navigate(next, NavigationReason::Programmatic)?;
                     }
                     Ok(())
@@ -257,10 +260,12 @@ impl Dropdown {
         self.select.automation_id(id);
         let focus = self.select.use_embedded_trigger();
         let bounds = view.config.bounds;
+        let arithmetic = props.arithmetic.as_ref();
         let entries = if month {
             0..=11
         } else {
-            bounds.start.unwrap_or(Date::MIN).year()..=bounds.end.unwrap_or(Date::MAX).year()
+            arithmetic.year_number(bounds.start.unwrap_or(Date::MIN))
+                ..=arithmetic.year_number(bounds.end.unwrap_or(Date::MAX))
         };
         let select = self.select.context();
         let body = self.select.body_mut().handle();
@@ -271,15 +276,19 @@ impl Dropdown {
             let disabled = month.then(|| {
                 let m = view.month.clone();
                 let fallback = view.config.today;
+                let arithmetic = props.arithmetic.clone();
                 b.cell([m.dependency()], move || {
-                    let year = m.get_ref().date.unwrap_or(fallback).year();
-                    Date::new(year, (entry + 1) as i8, 1).is_ok_and(|date| !bounds.contains(date))
+                    let year = arithmetic.year_number(m.get_ref().date.unwrap_or(fallback));
+                    arithmetic
+                        .date_in_month(year, (entry + 1) as i8)
+                        .is_none_or(|date| !bounds.contains(date))
                 })
             });
             let text = if month {
                 locale.month(
-                    Date::new(view.date().year(), (entry + 1) as i8, 1)
-                        .map_err(anyhow::Error::new)?,
+                    arithmetic
+                        .date_in_month(arithmetic.year_number(view.date()), (entry + 1) as i8)
+                        .ok_or_else(|| anyhow::anyhow!("Missing Calendar month {}", entry + 1))?,
                     true,
                 )
             } else {
