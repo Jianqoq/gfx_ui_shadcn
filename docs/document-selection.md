@@ -57,10 +57,13 @@ ctx.provide_text_selection_style(button.id(), TextSelectionStyle::default())?;
 ```
 
 An absent declaration inherits. Explicit Text can override inherited None.
-A Button permits initiating a pointer range only under explicit Text, including
-an inherited declaration. A linked anchor requires Alt even with Text. Those
-initiation rules are distinct from programmatic range membership. Isolate is a
-separate selection authority, not a declaration that a descendant can override.
+A Button permits initiating a pointer range under explicit Text or All,
+including an inherited declaration. A linked anchor requires Alt for ordinary
+character selection. An authored All scope lets a pointer hit on prepared text
+select the full subtree. The outermost consecutive All owns that range. A
+Text override starts ordinary selection when hit and still participates when
+another hit selects the outer subtree. Programmatic ranges retain their
+explicit endpoints. Isolate has its own selection authority.
 
 Fragment boundaries use the shared `TextSelectionSeparator`: LF is the default
 for native blockified text, an empty literal joins inline continuations, and
@@ -133,11 +136,10 @@ gate; the new default policy and membership tests do not claim to resolve it.
 
 Explicit selected-glyph foreground now has a shared native Text paint path; see
 the selection-ink checkpoint below. This is not full browser selection parity.
-Whitespace-start and general container-to-glyph
-resolution, automatic handoff between independent read-only surfaces,
-partial-click atomic user-select:all, rendered portal order/ancestry, and the
-remaining source hosts need broader integration. The full-label All source case
-does not prove atomic selection. Button, Badge and the full port remain in progress.
+The All pointer comparison covers clicks and partial drags on prepared Badge
+text. Whitespace starts and general container-to-glyph resolution, automatic
+handoff between independent read-only surfaces, rendered portal ancestry and
+remaining source hosts need broader integration. Button and Badge remain in progress.
 
 ## Explicit selected glyph ink
 

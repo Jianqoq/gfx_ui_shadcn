@@ -17,7 +17,10 @@
     "link default requires Alt",
     "link Alt selects text",
     "anchor placeholder selects text",
-    "prepared source update"
+    "prepared source update",
+    "click selects authored atomic Badge",
+    "partial forward and reverse atomic Badge drags",
+    "removing All restores ordinary Badge selection"
   ],
   "mode": "light",
   "style": "vega"

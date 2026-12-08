@@ -46,6 +46,46 @@ async fn no_copy(ui: &UiAutomation) -> anyhow::Result<()> {
     chord(ui, "c").await?;
     assert_clipboard("selection-policy-sentinel")
 }
+
+async fn atomic_badge(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Result<()> {
+    let source: serde_json::Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/badge-selection-policy-browser.json"
+    ))?;
+    let source_case = source["reports"]
+        .as_array()
+        .and_then(|reports| {
+            reports
+                .iter()
+                .find(|p| p["style"] == style && p["mode"] == mode)
+        })
+        .and_then(|report| report["cases"].as_array())
+        .and_then(|cases| cases.iter().find(|c| c["request"]["id"] == "span-all"))
+        .ok_or_else(|| anyhow::anyhow!("Missing pinned Badge style/policy reference"))?;
+
+    ui.invoke_command("selection.first_all").await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let b = ui.find_by_id("first-text").await?.snapshot().await?.bounds;
+    let y = b.y + b.height / 2.;
+    let left = (b.x + b.width * 0.31, y);
+    let right = (b.x + b.width * 0.67, y);
+    ui.invoke_command("selection.clear").await?;
+    ui.click(left, MouseButton::Left).await?;
+    chord(ui, "c").await?;
+    assert_clipboard(source_case["clicked"].as_str().unwrap())?;
+    for (from, to, result) in [(left, right, "selected"), (right, left, "reverseSelected")] {
+        ui.invoke_command("selection.clear").await?;
+        ui.drag(from, to, 8).await?;
+        chord(ui, "c").await?;
+        assert_clipboard(source_case[result].as_str().unwrap())?;
+    }
+
+    ui.invoke_command("selection.first_default").await?;
+    ui.invoke_command("selection.clear").await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    ui.click(left, MouseButton::Left).await?;
+    no_copy(ui).await
+}
+
 async fn policies(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Result<()> {
     ui.invoke_command("selection.clear").await?;
     drag_label(ui, "button-text", ModifiersState::empty()).await?;
@@ -153,6 +193,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     clipboard::set_text("selection-test-sentinel")?;
     chord(&ui, "c").await?;
     assert_clipboard("selection-test-sentinel")?;
+    atomic_badge(&ui, &style, &mode).await?;
     policies(&ui, &style, &mode).await?;
     ui.invoke_command("selection.rename").await?;
     chord(&ui, "a").await?;
@@ -167,7 +208,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
                 "input priority","disabled input claim","retained document selection","clear disables copy",
                 "button default excludes pointer","button explicit text allows pointer",
                 "cleared style preserves button host","link default requires Alt","link Alt selects text",
-                "anchor placeholder selects text","prepared source update"]
+                "anchor placeholder selects text","prepared source update",
+                "click selects authored atomic Badge","partial forward and reverse atomic Badge drags",
+                "removing All restores ordinary Badge selection"]
         }))?,
     )?;
     drop(restore);

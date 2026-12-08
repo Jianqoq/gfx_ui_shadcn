@@ -1,6 +1,6 @@
 {
   "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "platform": "win32",
   "reports": [
     {
@@ -75,7 +75,8 @@
           "request": {
             "id": "span-all",
             "label": "plain-label",
-            "select": "all"
+            "select": "all",
+            "partial": true
           },
           "tag": "SPAN",
           "role": null,
@@ -85,7 +86,9 @@
           "childSelect": "all",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "clicked": "Verified",
+          "reverseSelected": "Verified"
         },
         {
           "request": {
@@ -500,7 +503,8 @@
           "request": {
             "id": "span-all",
             "label": "plain-label",
-            "select": "all"
+            "select": "all",
+            "partial": true
           },
           "tag": "SPAN",
           "role": null,
@@ -510,7 +514,9 @@
           "childSelect": "all",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "clicked": "Verified",
+          "reverseSelected": "Verified"
         },
         {
           "request": {
@@ -925,7 +931,8 @@
           "request": {
             "id": "span-all",
             "label": "plain-label",
-            "select": "all"
+            "select": "all",
+            "partial": true
           },
           "tag": "SPAN",
           "role": null,
@@ -935,7 +942,9 @@
           "childSelect": "all",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "clicked": "Verified",
+          "reverseSelected": "Verified"
         },
         {
           "request": {
@@ -1350,7 +1359,8 @@
           "request": {
             "id": "span-all",
             "label": "plain-label",
-            "select": "all"
+            "select": "all",
+            "partial": true
           },
           "tag": "SPAN",
           "role": null,
@@ -1360,7 +1370,9 @@
           "childSelect": "all",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "clicked": "Verified",
+          "reverseSelected": "Verified"
         },
         {
           "request": {

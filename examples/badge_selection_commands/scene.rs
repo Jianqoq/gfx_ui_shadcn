@@ -34,6 +34,8 @@ pub struct Scene {
     #[default(Theme::default())]
     theme: Theme,
     #[default(StateCell::new(false))]
+    first_atomic: StateCell<bool>,
+    #[default(StateCell::new(false))]
     button_text: StateCell<bool>,
     #[default(StateCell::new(false))]
     placeholder: StateCell<bool>,
@@ -59,6 +61,13 @@ pub fn appearance() -> (String, String, Theme) {
 }
 impl Scene {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        ctx.provide_text_selection_style(
+            self.first.id(),
+            TextSelectionStyle {
+                user_select: self.first_atomic.get_val().then_some(TextUserSelect::All),
+                ..Default::default()
+            },
+        )?;
         ctx.provide_text_selection_style(
             self.button.id(),
             TextSelectionStyle {
@@ -181,6 +190,18 @@ impl WidgetInit for Scene {
             }),
         )?;
         for (id, label, state, value) in [
+            (
+                "selection.first_all",
+                "Select first Badge as a whole",
+                self.first_atomic.clone(),
+                true,
+            ),
+            (
+                "selection.first_default",
+                "Restore first Badge selection",
+                self.first_atomic.clone(),
+                false,
+            ),
             (
                 "selection.button_text",
                 "Allow button text",

@@ -13,7 +13,7 @@ const cases=[
   {id:"span-role-button",label:"plain-label",role:"button"},
   {id:"span-none",label:"plain-label",select:"none"},
   {id:"span-none-child-text",label:"plain-label",select:"none",childSelect:"text"},
-  {id:"span-all",label:"plain-label",select:"all"},
+  {id:"span-all",label:"plain-label",select:"all",partial:true},
   {id:"placeholder",label:"placeholder-label"},
   {id:"link",label:"link-default-label"},
   {id:"link-alt",label:"link-default-label",alt:true},
@@ -72,23 +72,39 @@ try {
           childSelect:getComputedStyle(label).userSelect,text:label.textContent};
       },spec);
       const b=await page.getByTestId(spec.label).boundingBox();
+      const start=spec.partial ? b.x+b.width*.31 : b.x+.1;
+      const end=spec.partial ? b.x+b.width*.67 : b.x+b.width-.1;
+      const middle=b.y+b.height/2;
       if(spec.alt) await page.keyboard.down("Alt");
       try {
-        await page.mouse.move(b.x+.1,b.y+b.height/2);
+        await page.mouse.move(start,middle);
         await page.mouse.down();
-        await page.mouse.move(b.x+b.width-.1,b.y+b.height/2,{steps:16});
+        await page.mouse.move(end,middle,{steps:16});
         await page.mouse.up();
       } finally {
         if(spec.alt) await page.keyboard.up("Alt");
       }
       const selected=await page.evaluate(()=>getSelection().toString());
+      let clicked;
+      let reverseSelected;
+      if(spec.partial) {
+        await page.evaluate(()=>getSelection().removeAllRanges());
+        await page.mouse.click(start,middle);
+        clicked=await page.evaluate(()=>getSelection().toString());
+        await page.evaluate(()=>getSelection().removeAllRanges());
+        await page.mouse.move(end,middle);
+        await page.mouse.down();
+        await page.mouse.move(start,middle,{steps:16});
+        await page.mouse.up();
+        reverseSelected=await page.evaluate(()=>getSelection().toString());
+      }
       const programmatic=await page.evaluate(id=>{
         const label=document.querySelector('[data-testid="'+id+'"]');
         const s=getSelection();
         s.setBaseAndExtent(label.firstChild,0,label.firstChild,label.firstChild.length);
         return s.toString();
       },spec.label);
-      results.push({request:spec,...before,selected,programmatic});
+      results.push({request:spec,...before,selected,programmatic,clicked,reverseSelected});
     }
     reports.push({style,mode,cases:results});
   }
@@ -110,6 +126,10 @@ try {
     const [pointer,programmatic]=expected[c.request.id];
     assert.equal(c.selected,pointer?c.text:"",c.request.id+" pointer selection");
     assert.equal(c.programmatic,programmatic?c.text:"",c.request.id+" programmatic selection");
+    if(c.request.partial) {
+      assert.equal(c.clicked,c.text,c.request.id+" partial click selection");
+      assert.equal(c.reverseSelected,c.text,c.request.id+" partial reverse selection");
+    }
   }
   const {commit}=JSON.parse(await fs.readFile(path.resolve(root,"../upstream/manifest.json"),"utf8"));
   await fs.writeFile(path.resolve(root,"../tests/fixtures/badge-selection-policy-browser.json"),
