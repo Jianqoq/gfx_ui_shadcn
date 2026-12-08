@@ -194,6 +194,42 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "arithmetic" => {
+            let week = ui
+                .find_by_id("month-0.week-0.number")
+                .await?
+                .snapshot()
+                .await?;
+            anyhow::ensure!(week.name.as_deref() == Some("Week 140"));
+            focus(&ui, "month-0.day-2025-10-15").await?;
+            key(&ui, NamedKey::ArrowDown).await?;
+            ui.wait_for_id("month-0.day-2025-10-22")
+                .focused(true)
+                .await?;
+            ui.set_modifiers(ModifiersState::SHIFT).await?;
+            key(&ui, NamedKey::ArrowDown).await?;
+            ui.set_modifiers(ModifiersState::empty()).await?;
+            ui.wait_for_id("month-0.day-2027-10-22")
+                .focused(true)
+                .await?;
+            assert_caption_status(&ui, "October 2027").await?;
+            record!("year-cycle", true);
+            key(&ui, NamedKey::PageDown).await?;
+            ui.wait_for_id("month-0.day-2027-11-22")
+                .focused(true)
+                .await?;
+            assert_caption_status(&ui, "November 2027").await?;
+            key(&ui, NamedKey::Enter).await?;
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2027-11-22")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    == Some(true)
+            );
+            record!("month-and-selection", true);
+        }
         "numerals-arab" | "numerals-deva" => {
             let (year, day, next_year) = if case.kind == "numerals-arab" {
                 ("٢٠٢٥", "١٥", "٢٠٢٦")

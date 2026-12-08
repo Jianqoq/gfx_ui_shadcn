@@ -27,6 +27,59 @@ fn civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary() {
 }
 
 #[test]
+fn calendar_arithmetic_supplies_displayed_months_and_week_numbers() {
+    struct AlternateMonths;
+    impl CalendarArithmetic for AlternateMonths {
+        fn add_months(&self, date: CalendarDate, amount: i64) -> Option<CalendarDate> {
+            GregorianCalendarArithmetic.add_months(date, amount.saturating_mul(2))
+        }
+
+        fn week_number(&self, date: CalendarDate, rules: CalendarWeekRules, iso: bool) -> u8 {
+            GregorianCalendarArithmetic.week_number(date, rules, iso) + 100
+        }
+    }
+    let p = CalendarProps {
+        arithmetic: Rc::new(AlternateMonths),
+        number_of_months: 2,
+        ..Default::default()
+    };
+    let month = date("2025-10-01");
+    let grid = dates::display(month, Bounds::default(), &p);
+    assert_eq!(grid[0].date, Some(month));
+    assert_eq!(grid[0].weeks[0].number, 140);
+    assert_eq!(grid[0].weeks[0].days[0], date("2025-09-28"));
+    assert_eq!(grid[1].date, Some(date("2025-12-01")));
+    let nav = Navigation::new(month, Bounds::default(), &p);
+    assert_eq!(nav.previous, Some(date("2025-08-01")));
+    assert_eq!(nav.next, Some(date("2025-12-01")));
+}
+
+#[test]
+fn calendar_arithmetic_limits_extreme_offsets_to_the_civil_range_and_grid_size() {
+    let current = date("2025-10-01");
+    let gregorian = GregorianCalendarArithmetic;
+    assert_eq!(gregorian.add_days(current, i64::MIN), CalendarDate::MIN);
+    assert_eq!(gregorian.add_weeks(current, i64::MAX), CalendarDate::MAX);
+    assert_eq!(gregorian.add_months(current, i64::MAX), None);
+    assert_eq!(gregorian.add_years(current, i64::MIN), None);
+
+    struct OversizedDistance;
+    impl CalendarArithmetic for OversizedDistance {
+        fn days_between(&self, _: CalendarDate, _: CalendarDate) -> i64 {
+            i64::MAX
+        }
+    }
+    let p = CalendarProps {
+        arithmetic: Rc::new(OversizedDistance),
+        fixed_weeks: true,
+        ..Default::default()
+    };
+    let grid = dates::display(current, Bounds::default(), &p);
+    let last = grid[0].weeks.last().unwrap().days.last().copied();
+    assert_eq!(last, Some(date("2025-11-01")));
+}
+
+#[test]
 fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates() {
     let p = CalendarProps {
         start_month: Some(date("2025-08-23")),
@@ -36,7 +89,7 @@ fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates()
         ..Default::default()
     };
     let bounds = Bounds::from_props(&p, date("2025-10-15"));
-    let first = bounds.initial_month(date("2025-10-16"), p.number_of_months);
+    let first = bounds.initial_month(date("2025-10-16"), &p);
     assert_eq!(first, date("2025-09-01"));
     let grid = dates::display(first, bounds, &p);
     assert_eq!(

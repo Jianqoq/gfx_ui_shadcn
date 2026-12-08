@@ -1,4 +1,7 @@
-param([Parameter(Mandatory = $true)][string]$Executable)
+param(
+    [Parameter(Mandatory = $true)][string]$Executable,
+    [switch]$Touch
+)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -14,11 +17,75 @@ function Find-Part($Root, [string]$Id) {
     $Root.FindFirst($scope::Descendants, $condition)
 }
 
+function Wait-Until([scriptblock]$Check, [string]$Message) {
+    $deadline = [DateTime]::UtcNow.AddSeconds(5)
+    do {
+        if (& $Check) { return }
+        Start-Sleep -Milliseconds 30
+    } while ([DateTime]::UtcNow -lt $deadline)
+    throw $Message
+}
+
+function Tap-Part($Window, [string]$Id) {
+    $part = Find-Part $Window $Id
+    if (!$part) { throw "Missing touch target $Id" }
+    $bounds = $part.Current.BoundingRectangle
+    if ($bounds.IsEmpty -or $bounds.Width -le 0 -or $bounds.Height -le 0) {
+        throw "Touch target has empty bounds $Id"
+    }
+    $x = [int]($bounds.X + $bounds.Width / 2)
+    $y = [int]($bounds.Y + $bounds.Height / 2)
+    $target = $automation::FromPoint([Windows.Point]::new($x, $y))
+    if ($target.Current.ProcessId -ne $Window.Current.ProcessId) {
+        throw "Touch target is covered $Id"
+    }
+    [CalendarTouch]::Tap($x, $y)
+}
+
+function Test-DateSelected($Window, [string]$Date) {
+    $part = Find-Part $Window "month-0.day-$Date"
+    $part -and $part.Current.Name.EndsWith(', selected')
+}
+
+function Test-CalendarTouch($Window, [string]$Case) {
+    Wait-Until { Find-Part $Window 'month-0.day-2025-10-20' } "Missing date grid for $Case touch"
+    if ($Case -eq 'single') {
+        Tap-Part $Window 'month-0.day-2025-10-21'
+        Wait-Until { Test-DateSelected $Window '2025-10-21' } 'Tap did not select October 21'
+        $disabled = Find-Part $Window 'month-0.day-2025-10-25'
+        if (!$disabled -or $disabled.Current.IsEnabled) { throw 'Expected a disabled Saturday' }
+        Tap-Part $Window 'month-0.day-2025-10-25'
+        Start-Sleep -Milliseconds 140
+        if (!(Test-DateSelected $Window '2025-10-21') -or (Test-DateSelected $Window '2025-10-25')) {
+            throw 'A disabled Saturday changed the selection'
+        }
+        Tap-Part $Window 'next'
+        Wait-Until { Find-Part $Window 'month-0.day-2025-11-14' } 'Tap did not advance the calendar'
+    } else {
+        Tap-Part $Window 'month-0.day-2025-10-20'
+        Wait-Until { Test-DateSelected $Window '2025-10-20' } 'Tap did not start the range'
+        Tap-Part $Window 'month-0.day-2025-10-22'
+        Wait-Until {
+            (Test-DateSelected $Window '2025-10-20') -and
+                (Test-DateSelected $Window '2025-10-21') -and
+                (Test-DateSelected $Window '2025-10-22')
+        } 'Tap did not complete the three-date range'
+    }
+}
+
 $cases = [ordered]@{
     single = @('October 2025', 'November 2025')
     dropdown = @('October 2025', 'November 2025')
     static = @('September 2025', 'October 2025')
     'custom-footer' = @('September 2025', 'October 2025')
+}
+if ($Touch) {
+    Add-Type -AssemblyName WindowsBase
+    if (!('CalendarTouch' -as [type])) {
+        Add-Type -Path (Join-Path $PSScriptRoot 'calendar_touch.cs')
+    }
+    [CalendarTouch]::Initialize()
+    $cases = [ordered]@{ single = $null; range = $null }
 }
 $results = foreach ($style in 'nova', 'vega') {
     foreach ($mode in 'light', 'dark') {
@@ -47,6 +114,13 @@ $results = foreach ($style in 'nova', 'vega') {
                     if (!$caption) { Start-Sleep -Milliseconds 50 }
                 } while (!$caption -and [DateTime]::UtcNow -lt $deadline)
                 if (!$caption) { throw "Missing caption in $case" }
+
+                if ($Touch) {
+                    [void][CalendarTouch]::SetForegroundWindow($process.MainWindowHandle)
+                    Test-CalendarTouch $window $case
+                    [ordered]@{ style = $style; mode = $mode; case = $case; touched = $true }
+                    continue
+                }
 
                 $statuses = $caption.FindAll($scope::Children, $statusCondition)
                 if ($statuses.Count -ne 1) { throw "Expected one caption status in $case" }

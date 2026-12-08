@@ -1,4 +1,5 @@
 //! Native Calendar and CalendarDayButton, composed from the pinned Base wrapper.
+mod arithmetic;
 mod caption;
 mod content;
 mod dates;
@@ -11,6 +12,7 @@ mod numerals;
 mod root;
 mod selection;
 
+pub use arithmetic::{CalendarArithmetic, GregorianCalendarArithmetic};
 pub use content::CalendarVisual;
 pub use day::{CalendarDayButton, CalendarDayButtonProps, CalendarDayButtonStyle};
 pub use jiff::{
@@ -135,6 +137,8 @@ pub struct CalendarProps {
     pub disabled: Vec<CalendarMatcher>,
     pub hidden: Vec<CalendarMatcher>,
     pub locale: Rc<dyn CalendarLocale>,
+    /// Date operations for month display, navigation and keyboard focus.
+    pub arithmetic: Rc<dyn CalendarArithmetic>,
     pub numerals: CalendarNumerals,
     pub accessible_name: Option<String>,
     pub footer: Option<String>,
@@ -176,6 +180,7 @@ impl Default for CalendarProps {
             disabled: Vec::new(),
             hidden: Vec::new(),
             locale: Rc::new(EnglishCalendarLocale),
+            arithmetic: Rc::new(GregorianCalendarArithmetic),
             numerals: CalendarNumerals::Latin,
             accessible_name: None,
             footer: None,

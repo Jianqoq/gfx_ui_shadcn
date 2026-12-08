@@ -932,6 +932,8 @@
         "authored_passive_dates_and_headings_keep_their_native_grid_semantics",
         "calendar_grid_reports_each_months_instance_of_a_day_in_display_order",
         "calendar_numerals_match_the_numbering_systems_and_preserve_native_date_ids",
+        "calendar_arithmetic_supplies_displayed_months_and_week_numbers",
+        "calendar_arithmetic_limits_extreme_offsets_to_the_civil_range_and_grid_size",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",

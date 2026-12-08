@@ -34,6 +34,20 @@ fn authored_chevrons() -> anyhow::Result<CalendarChevrons> {
     })
 }
 
+struct PlanningCalendar;
+
+impl CalendarArithmetic for PlanningCalendar {
+    fn add_years(&self, date: CalendarDate, amount: i64) -> Option<CalendarDate> {
+        // This comparison view jumps one two-year planning cycle at a time.
+        GregorianCalendarArithmetic.add_years(date, amount.saturating_mul(2))
+    }
+
+    fn week_number(&self, date: CalendarDate, rules: CalendarWeekRules, iso: bool) -> u8 {
+        // Distinguish planning week labels from the ordinary calendar week labels.
+        GregorianCalendarArithmetic.week_number(date, rules, iso) + 100
+    }
+}
+
 struct HighlightDate(CalendarDate);
 
 impl CalendarDayButtonStyle for HighlightDate {
@@ -77,6 +91,11 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "arithmetic" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.show_week_number = true;
+                props.arithmetic = Rc::new(PlanningCalendar);
+            }
             "numerals-arab" | "numerals-deva" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.caption_layout = CalendarCaption::Dropdown;

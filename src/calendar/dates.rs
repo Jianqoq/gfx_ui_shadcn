@@ -6,10 +6,14 @@ pub(super) fn days_between(a: Date, b: Date) -> i64 {
     a.duration_until(b).as_secs() / 86_400
 }
 pub(super) fn days(date: Date, offset: i64) -> Date {
-    date.saturating_add(Span::new().days(offset))
+    match Span::new().try_days(offset) {
+        Ok(span) => date.saturating_add(span),
+        Err(_) if offset < 0 => Date::MIN,
+        Err(_) => Date::MAX,
+    }
 }
 pub(super) fn months(date: Date, offset: i64) -> Option<Date> {
-    date.checked_add(Span::new().months(offset)).ok()
+    date.checked_add(Span::new().try_months(offset).ok()?).ok()
 }
 fn month_difference(a: Date, b: Date) -> i64 {
     (i64::from(b.year()) - i64::from(a.year())) * 12 + i64::from(b.month()) - i64::from(a.month())
@@ -42,13 +46,16 @@ impl Bounds {
         let date = self.start.map_or(date, |start| date.max(start));
         self.end.map_or(date, |end| date.min(end)).first_of_month()
     }
-    pub fn initial_month(self, date: Date, count: usize) -> Date {
+    pub fn initial_month(self, date: Date, props: &CalendarProps) -> Date {
         let mut month = date.first_of_month();
-        let offset = i64::try_from(count.saturating_sub(1)).unwrap_or(i64::MAX);
+        let offset = i64::try_from(props.number_of_months.saturating_sub(1)).unwrap_or(i64::MAX);
         if let Some(end) = self.end
             && month_difference(month, end) < offset
         {
-            month = months(end.first_of_month(), -offset).unwrap_or(Date::MIN);
+            month = props
+                .arithmetic
+                .add_months(end.first_of_month(), -offset)
+                .unwrap_or(Date::MIN);
         }
         self.start
             .map_or(month, |start| month.max(start))
@@ -85,12 +92,12 @@ impl Navigation {
             previous: bounds
                 .start
                 .is_none_or(|start| start < month)
-                .then(|| months(month, -offset))
+                .then(|| p.arithmetic.add_months(month, -offset))
                 .flatten(),
             next: bounds
                 .end
                 .is_none_or(|end| month_difference(month, end) >= p.number_of_months as i64)
-                .then(|| months(month, offset))
+                .then(|| p.arithmetic.add_months(month, offset))
                 .flatten(),
         }
     }
@@ -117,7 +124,7 @@ pub(super) fn broadcast_start(date: Date) -> Date {
 pub(super) fn broadcast_end(date: Date) -> Date {
     months(date.first_of_month(), 1).map_or(Date::MAX, |next| days(broadcast_start(next), -1))
 }
-fn week_number(date: Date, rules: CalendarWeekRules, iso: bool) -> u8 {
+pub(super) fn week_number(date: Date, rules: CalendarWeekRules, iso: bool) -> u8 {
     if iso {
         return date.iso_week_date().week() as u8;
     }
@@ -147,9 +154,16 @@ pub(super) struct Month {
     pub date: Option<Date>,
     pub weeks: Vec<Week>,
 }
+const MAX_MONTH_GRID_DAYS: i64 = 42;
+
 pub(super) fn display(month: Date, bounds: Bounds, p: &CalendarProps) -> Vec<Month> {
+    let arithmetic = p.arithmetic.as_ref();
     let visible: Vec<_> = (0..p.number_of_months)
-        .map_while(|i| months(month, i as i64).filter(|m| bounds.end.is_none_or(|end| *m <= end)))
+        .map_while(|i| {
+            arithmetic
+                .add_months(month, i as i64)
+                .filter(|m| bounds.end.is_none_or(|end| *m <= end))
+        })
         .collect();
     let Some((&first, &last)) = visible.first().zip(visible.last()) else {
         return Vec::new();
@@ -157,16 +171,16 @@ pub(super) fn display(month: Date, bounds: Bounds, p: &CalendarProps) -> Vec<Mon
     let rules = week_rules(p);
     let start = |date| {
         if p.broadcast_calendar {
-            broadcast_start(date)
+            arithmetic.start_of_broadcast_week(date)
         } else {
-            week_start(date, rules.starts_on)
+            arithmetic.start_of_week(date, rules.starts_on)
         }
     };
     let end = |date: Date| {
         if p.broadcast_calendar {
-            broadcast_end(date)
+            arithmetic.end_of_broadcast_week(date)
         } else {
-            days(week_start(date.last_of_month(), rules.starts_on), 6)
+            arithmetic.end_of_week(date.last_of_month(), rules.starts_on)
         }
     };
     // The authored endMonth truncates the global date collection. A bound inferred
@@ -174,24 +188,41 @@ pub(super) fn display(month: Date, bounds: Bounds, p: &CalendarProps) -> Vec<Mon
     let mut available = p
         .end_month
         .map_or(end(last), |max| end(last).min(max.last_of_month()));
-    let fixed_count = if p.broadcast_calendar { 35 } else { 42 };
+    let fixed_count = if p.broadcast_calendar {
+        35
+    } else {
+        MAX_MONTH_GRID_DAYS
+    };
     if p.fixed_weeks {
-        available = available.max(days(start(first), fixed_count * visible.len() as i64 - 1));
+        available = available
+            .max(arithmetic.add_days(start(first), fixed_count * visible.len() as i64 - 1));
     }
     let mut result = Vec::with_capacity(visible.len());
     for month in visible {
         let first = start(month);
         let natural = end(month);
-        let natural_count = (days_between(first, natural.min(available)) + 1).max(0);
+        let natural_count = arithmetic
+            .days_between(first, natural.min(available))
+            .saturating_add(1)
+            .max(0);
         let last = if p.fixed_weeks {
-            days(natural, (fixed_count - natural_count).max(0)).min(available)
+            arithmetic
+                .add_days(natural, (fixed_count - natural_count).max(0))
+                .min(available)
         } else {
             natural.min(available)
         };
         let mut weeks: Vec<Week> = Vec::new();
-        for offset in 0..=days_between(first, last) {
-            let day = days(first, offset);
-            let number = week_number(day, rules, p.iso_week);
+        // A Gregorian month needs at most six rows. Authored arithmetic must not
+        // expand a retained month into an unbounded number of dates.
+        let offsets = 0..=arithmetic
+            .days_between(first, last)
+            .min(MAX_MONTH_GRID_DAYS - 1);
+        let days = offsets
+            .map(|offset| arithmetic.add_days(first, offset))
+            .take_while(|&day| day <= last);
+        for day in days {
+            let number = arithmetic.week_number(day, rules, p.iso_week);
             if weeks.last().is_none_or(|week| week.number != number) {
                 weeks.push(Week {
                     number,

@@ -71,8 +71,7 @@ impl Config {
     fn month(&self) -> Date {
         let authored = self.state.month.get_val();
         if self.state.month_controlled {
-            self.bounds
-                .initial_month(authored, self.props.number_of_months)
+            self.bounds.initial_month(authored, &self.props)
         } else {
             authored.first_of_month()
         }
@@ -274,7 +273,7 @@ impl Model {
         } else {
             state.month.get_val()
         };
-        let first = bounds.initial_month(initial, props.number_of_months);
+        let first = bounds.initial_month(initial, &props);
         bindings.clear();
         if !state.month_controlled {
             state.month.set_if_changed(first);

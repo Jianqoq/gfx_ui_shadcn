@@ -35,6 +35,13 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
 year options and displayed week numbers. IDs and dropdown values retain the underlying civil
 dates. Week-number accessibility labels use the locale's own week label, as in the source.
 
+`CalendarProps::arithmetic` accepts a `CalendarArithmetic` implementation for month paging,
+week boundaries and numbering, and day, week, month and year keyboard steps. Each default
+method uses civil Gregorian dates. Callers can override individual operations and compose
+them with `CalendarLocale`. The grid keeps its civil date identities, bounds, and maximum of
+six seven-day rows per month. The native `arithmetic` case checks a two-year keyboard step,
+an ordinary one-month step, custom week labels, and Enter selection on the focused date.
+
 `CalendarContext::grid()` reads the displayed months, numbered weeks and their date
 modifiers from the same model as the native grid. Reserved slots remain in the snapshot
 with `hidden` set. `day_at(date, display_month)` reads one instance, including when a date
@@ -154,8 +161,14 @@ browser dropdown class resolves to a borderless 20 px trigger with an invisible 
 
 Native intrinsic measurement and Chromium's rounding can yield small position and width
 differences in static cells. Interactive day and grid geometry is compared separately.
-Arbitrary replacement parts and date adapters, touch and other platforms remain open in the
-full parity audit.
+The Windows capture script has a `-Touch` option. It uses Win32 touch injection in the
+native Calendar window and reads the resulting accessible date labels. Eight runs cover
+single selection, tapping a disabled date, tapping Next, and completing a date range.
+[Capture script](../tools/capture_calendar_uia.ps1) ·
+[Windows touch injection](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-injecttouchinput)
+
+The full parity audit still tracks arbitrary structural replacement, the rest of the
+experimental DayPicker DateLib interface and native validation on other platforms.
 
 ## Month transitions
 

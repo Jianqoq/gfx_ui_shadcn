@@ -8,29 +8,33 @@ use gfx_ui::{
 #[derive(Clone, Copy)]
 enum Move {
     Days(i64),
+    Weeks(i64),
     Months(i64),
+    Years(i64),
     WeekStart,
     WeekEnd,
 }
 impl Move {
     fn forward(self) -> bool {
         match self {
-            Self::Days(n) | Self::Months(n) => n > 0,
+            Self::Days(n) | Self::Weeks(n) | Self::Months(n) | Self::Years(n) => n > 0,
             Self::WeekStart => false,
             Self::WeekEnd => true,
         }
     }
     fn apply(self, date: Date, config: &Config) -> Date {
-        let rules = dates::week_rules(&config.props);
+        let props = &config.props;
+        let arithmetic = props.arithmetic.as_ref();
+        let limit = if self.forward() { Date::MAX } else { Date::MIN };
         match self {
-            Self::Days(n) => dates::days(date, n),
-            Self::Months(n) => {
-                dates::months(date, n).unwrap_or(if n < 0 { Date::MIN } else { Date::MAX })
-            }
-            Self::WeekStart if config.props.broadcast_calendar => dates::broadcast_start(date),
-            Self::WeekEnd if config.props.broadcast_calendar => dates::broadcast_end(date),
-            Self::WeekStart => dates::week_start(date, rules.starts_on),
-            Self::WeekEnd => dates::days(dates::week_start(date, rules.starts_on), 6),
+            Self::Days(n) => arithmetic.add_days(date, n),
+            Self::Weeks(n) => arithmetic.add_weeks(date, n),
+            Self::Months(n) => arithmetic.add_months(date, n).unwrap_or(limit),
+            Self::Years(n) => arithmetic.add_years(date, n).unwrap_or(limit),
+            Self::WeekStart if props.broadcast_calendar => arithmetic.start_of_broadcast_week(date),
+            Self::WeekEnd if props.broadcast_calendar => arithmetic.end_of_broadcast_week(date),
+            Self::WeekStart => arithmetic.start_of_week(date, dates::week_rules(props).starts_on),
+            Self::WeekEnd => arithmetic.end_of_week(date, dates::week_rules(props).starts_on),
         }
     }
 }
@@ -141,17 +145,25 @@ impl Model {
                 Move::Days(right)
             }),
             Key::Named(NamedKey::ArrowDown) => Some(if shift {
-                Move::Months(12)
+                Move::Years(1)
             } else {
-                Move::Days(7)
+                Move::Weeks(1)
             }),
             Key::Named(NamedKey::ArrowUp) => Some(if shift {
-                Move::Months(-12)
+                Move::Years(-1)
             } else {
-                Move::Days(-7)
+                Move::Weeks(-1)
             }),
-            Key::Named(NamedKey::PageDown) => Some(Move::Months(if shift { 12 } else { 1 })),
-            Key::Named(NamedKey::PageUp) => Some(Move::Months(if shift { -12 } else { -1 })),
+            Key::Named(NamedKey::PageDown) => Some(if shift {
+                Move::Years(1)
+            } else {
+                Move::Months(1)
+            }),
+            Key::Named(NamedKey::PageUp) => Some(if shift {
+                Move::Years(-1)
+            } else {
+                Move::Months(-1)
+            }),
             Key::Named(NamedKey::Home) => Some(Move::WeekStart),
             Key::Named(NamedKey::End) => Some(Move::WeekEnd),
             _ => None,
