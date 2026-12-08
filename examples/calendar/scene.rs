@@ -1,9 +1,10 @@
 use super::Case;
 use gfx_ui_shadcn::{
+    button::{ButtonVisualState, ControlColors},
     calendar::*,
     direction::Direction,
     gfx_ui::{
-        Command as WindowCommand,
+        Color, Command as WindowCommand,
         build::{BuildContext, Widget},
         elements::Rect,
         layout::StyleExt,
@@ -19,6 +20,27 @@ static EVENTS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 fn date(value: &str) -> CalendarDate {
     value.parse().unwrap()
+}
+
+struct HighlightDate(CalendarDate);
+
+impl CalendarDayButtonStyle for HighlightDate {
+    fn colors(
+        &self,
+        day: CalendarDay,
+        _: ButtonVisualState,
+        mut base: ControlColors,
+    ) -> ControlColors {
+        if day.date == self.0 {
+            base.background = if day.modifiers.selected {
+                Color::rgba(138, 31, 76, 1.)
+            } else {
+                Color::rgba(13, 82, 201, 1.)
+            };
+            base.foreground = Color::WHITE;
+        }
+        base
+    }
 }
 
 #[component(hierarchy:root {calendar})]
@@ -43,6 +65,10 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "custom" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.day_button_style = Some(Rc::new(HighlightDate(date("2025-10-20"))));
+            }
             "single" => {
                 props.mode = CalendarMode::Single { required: false };
                 selected = CalendarSelection::Single(date("2025-10-20"));

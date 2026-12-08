@@ -285,6 +285,7 @@ impl DayCell {
             },
             events,
             edges.as_state(),
+            view.config.props.day_button_style.clone(),
         )?;
         self.button.root.root.width(pct(100.)).height(pct(100.));
         let button = &mut self.button.root.root;

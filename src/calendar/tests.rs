@@ -502,3 +502,99 @@ fn month_and_footer_publish_readable_status_without_taking_focus() {
         });
     }
 }
+
+#[test]
+fn authored_date_colors_follow_retained_days_and_never_change_selection_rules() {
+    use crate::button::{ButtonVisualState, ControlColors};
+    use gfx_ui::{Color, motion::MotionPolicy, var::Dependency};
+
+    #[derive(Clone)]
+    struct DatesStyle {
+        target: CalendarDate,
+        tint: StateCell<Color>,
+        seen: Rc<RefCell<Vec<(CalendarDay, Color, Color)>>>,
+    }
+    impl CalendarDayButtonStyle for DatesStyle {
+        fn color_dependencies(&self) -> Vec<Dependency> {
+            vec![self.tint.dependency()]
+        }
+
+        fn colors(
+            &self,
+            day: CalendarDay,
+            _: ButtonVisualState,
+            mut base: ControlColors,
+        ) -> ControlColors {
+            if day.date == self.target {
+                let tint = self.tint.get_val();
+                self.seen.borrow_mut().push((day, base.background, tint));
+                base.background = tint;
+            }
+            base
+        }
+    }
+
+    with_build_context(|ctx| {
+        let target = date("2025-10-20");
+        let blocked = date("2025-10-22");
+        let style = DatesStyle {
+            target,
+            tint: StateCell::new(Color::BLACK),
+            seen: Rc::new(RefCell::new(Vec::new())),
+        };
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let state = CalendarState::new(date("2025-10-01"))
+            .with_selection(CalendarSelection::Single(target));
+        let mut props = CalendarProps {
+            mode: CalendarMode::Single { required: false },
+            today: Some(date("2025-10-15")),
+            disabled: vec![CalendarMatcher::Date(blocked)],
+            day_button_style: Some(Rc::new(style.clone())),
+            ..Default::default()
+        };
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &theme,
+                &state,
+                props.clone(),
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let size = (880., 640.);
+        let id = "month-0.day-2025-10-20";
+        let initial = idle(calendar.as_mut(), ctx, size).unwrap();
+        let initial = initial.unique_node_by_automation_id(id).unwrap();
+        let (day, base, tint) = *style.seen.borrow().last().unwrap();
+        assert!(day.modifiers.selected);
+        assert_eq!(base, theme.tokens.get_val().primary);
+        assert_eq!(tint, Color::BLACK);
+
+        style.tint.set(Color::WHITE);
+        let recolored = idle(calendar.as_mut(), ctx, size).unwrap();
+        let recolored = recolored.unique_node_by_automation_id(id).unwrap();
+        assert_eq!(recolored.id, initial.id);
+        assert_eq!(recolored.bounds, initial.bounds);
+        assert_eq!(style.seen.borrow().last().unwrap().2, Color::WHITE);
+
+        let context = calendar.context();
+        assert!(!context.select_date(blocked).unwrap());
+        assert!(context.select_date(target).unwrap());
+        idle(calendar.as_mut(), ctx, size).unwrap();
+        let (day, base, _) = *style.seen.borrow().last().unwrap();
+        assert!(!day.modifiers.selected);
+        assert_ne!(base, theme.tokens.get_val().primary);
+
+        props.day_button_style = None;
+        calendar
+            .configure(ctx, &theme, &state, props, CalendarEvents::default())
+            .unwrap();
+        idle(calendar.as_mut(), ctx, size).unwrap();
+        let retired = style.seen.borrow().len();
+        style.tint.set(Color::BLACK);
+        idle(calendar.as_mut(), ctx, size).unwrap();
+        assert_eq!(style.seen.borrow().len(), retired);
+    });
+}

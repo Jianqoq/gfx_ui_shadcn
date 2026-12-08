@@ -23,6 +23,21 @@ pub struct CalendarDayButtonProps<'a> {
     pub locale: Rc<dyn CalendarLocale>,
 }
 
+/// Refines the Calendar palette after resolving the date, range and native Button state.
+/// Colors are recomputed when these inputs or a declared dependency changes.
+pub trait CalendarDayButtonStyle: 'static {
+    fn color_dependencies(&self) -> Vec<Dependency> {
+        Vec::new()
+    }
+
+    fn colors(
+        &self,
+        day: CalendarDay,
+        state: ButtonVisualState,
+        base: ControlColors,
+    ) -> ControlColors;
+}
+
 #[component(hierarchy:root,initialize:initialize)]
 pub struct CalendarDayButton {
     #[child]
@@ -43,7 +58,25 @@ impl CalendarDayButton {
         props: CalendarDayButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.bind(ctx, theme, props, events, &StateCell::default())
+        self.bind(ctx, theme, props, events, &StateCell::default(), None)
+    }
+
+    pub fn configure_with_style(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: CalendarDayButtonProps<'_>,
+        events: ButtonEvents,
+        style: impl CalendarDayButtonStyle,
+    ) -> gfx_ui::errors::Result<()> {
+        self.bind(
+            ctx,
+            theme,
+            props,
+            events,
+            &StateCell::default(),
+            Some(Rc::new(style)),
+        )
     }
 
     pub(super) fn bind(
@@ -53,6 +86,7 @@ impl CalendarDayButton {
         props: CalendarDayButtonProps<'_>,
         events: ButtonEvents,
         edges: &StateCell<(bool, bool)>,
+        style: Option<Rc<dyn CalendarDayButtonStyle>>,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let b = &self.bindings;
@@ -76,6 +110,7 @@ impl CalendarDayButton {
             DayStyle {
                 day: day.clone(),
                 tokens: theme.tokens.clone(),
+                style,
             },
         )?;
         let d = day.clone();
@@ -142,15 +177,21 @@ impl CalendarDayButton {
 struct DayStyle {
     day: StateCell<CalendarDay>,
     tokens: StateCell<Tokens>,
+    style: Option<Rc<dyn CalendarDayButtonStyle>>,
 }
 impl ButtonStyle for DayStyle {
     fn color_dependencies(&self) -> Vec<Dependency> {
-        vec![self.day.dependency()]
+        let mut dependencies = vec![self.day.dependency()];
+        if let Some(style) = &self.style {
+            dependencies.extend(style.color_dependencies());
+        }
+        dependencies
     }
 
     fn colors(&self, state: ButtonVisualState, mut color: ControlColors) -> ControlColors {
         let tokens = self.tokens.get_val();
-        let flags = self.day.get_val().modifiers;
+        let day = self.day.get_val();
+        let flags = day.modifiers;
         // The installed dark hover selector wins over the range and selected
         // data selectors. Preserve the already resolved Ghost hover palette.
         if !(state.hovered && !state.disabled && tokens.mode == Mode::Dark) {
@@ -167,6 +208,8 @@ impl ButtonStyle for DayStyle {
         if flags.focused && !state.disabled {
             color.ring = alpha(tokens.ring, 0.5);
         }
-        color
+        self.style
+            .as_ref()
+            .map_or(color, |style| style.colors(day, state, color))
     }
 }

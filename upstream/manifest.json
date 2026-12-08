@@ -925,6 +925,7 @@
         "static_dates_remain_square_when_a_new_caption_changes_the_grid_width",
         "month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction",
         "month_and_footer_publish_readable_status_without_taking_focus",
+        "authored_date_colors_follow_retained_days_and_never_change_selection_rules",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",

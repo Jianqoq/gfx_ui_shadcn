@@ -64,6 +64,11 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   square when navigation changes the intrinsic width of the calendar.
 - Day buttons reuse the Button's native activation and Motion. A reactive
   `ButtonStyle` supplies selected, range and focus colors to the same paint binding.
+  Use `CalendarProps::day_button_style` or `CalendarDayButton::configure_with_style`
+  to supply a typed palette. The style resolves after the built-in palette and receives
+  the current date, selection modifiers and native button interaction state. Declared
+  color dependencies update the paint of retained date slots without changing geometry.
+  The Calendar example's `custom` case shows an authored highlight that changes on selection.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
   model. Its calendar caption supplies the text and chevron.
 

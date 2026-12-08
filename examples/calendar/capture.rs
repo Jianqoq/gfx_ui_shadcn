@@ -158,6 +158,19 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom" => {
+            focus(&ui, "month-0.day-2025-10-20").await?;
+            key(&ui, NamedKey::Enter).await?;
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2025-10-20")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    == Some(true)
+            );
+            record!("selected", true);
+        }
         "single" => {
             focus(&ui, "month-0.day-2025-10-20").await?;
             record!("selected-focus", false);
