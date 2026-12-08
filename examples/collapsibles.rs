@@ -10,7 +10,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
-        build::{BuildContext, WidgetInit},
+        build::{BuildContext, Widget, WidgetInit},
         elements::DynChildren,
         input::{Key, MouseButton, NamedKey},
         macros::{app, component},
@@ -28,6 +28,15 @@ impl WidgetInit for Scene {
     type Args<'a> = Story;
     fn init(self: &mut Box<Self>, _ctx: &mut BuildContext, story: Story) -> anyhow::Result<()> {
         fixture::populate(&mut self.root, style(), &story)?;
+        if std::env::var_os("SHADCN_TEST_DISCLOSURE_TOUCH").is_some() {
+            use gfx_ui::semantics::{AutomationValue, SemanticValue};
+            self.root
+                .automation_id("collapsible-touch-events")
+                .semantic_value(SemanticValue::computed(move || {
+                    let events = story.events.lock().unwrap();
+                    AutomationValue::Text(serde_json::to_string(&*events).unwrap())
+                }));
+        }
         Ok(())
     }
 }

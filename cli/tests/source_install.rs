@@ -190,12 +190,14 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(app.join("src/widgets/code_block/content/body.rs").is_file());
     assert!(app.join("src/widgets/scroll_area/bar/thin.rs").is_file());
     assert!(!app.join("src/widgets/code_block/tests.rs").exists());
-    success(installed(root, &["add", "-p", "app", "trace"]));
-    assert!(app.join("src/widgets/trace/title.rs").is_file());
+    success(installed(root, &["add", "-p", "app", "collapsible"]));
     assert!(
         app.join("src/widgets/collapsible/content/model/size.rs")
             .is_file()
     );
+    assert!(!app.join("src/widgets/collapsible/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "trace"]));
+    assert!(app.join("src/widgets/trace/title.rs").is_file());
     assert!(app.join("src/widgets/dialog_action.rs").is_file());
     assert!(!app.join("src/widgets/dialog.rs").exists());
     assert!(!app.join("src/widgets/trace/tests.rs").exists());

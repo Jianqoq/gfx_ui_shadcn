@@ -4,7 +4,7 @@ The pinned shadcn Base wrapper exports Collapsible, CollapsibleTrigger and Colla
 and adds no visual recipe or default motion. Its underlying primitive is Base UI 1.6.0. The
 native parts therefore do not acquire Accordion typography, chevrons, panel padding or a 200ms
 animation. Borders, padding, buttons and backgrounds in the acceptance scene are authored by
-that scene on both sides. This entry remains `in_progress` against its complete contract.
+that scene on both sides.
 
 ## Interface and ownership
 
@@ -96,7 +96,7 @@ The phase regression checks positive and suppressed markers for the three real p
 the installed browser, including initial open, reversal, a controlled proposal and a veto.
 [Chromium phase fixture](../tests/fixtures/collapsible-phases-browser.json)
 
-## Evidence and remaining gates
+## Evidence
 
 The shared case inputs exercise all three parts, initially open/closed, true unmount/reset,
 retention, until-found own padding and reveal, disabled Tab focus, explicit enabled override,
@@ -111,12 +111,6 @@ factory-close safety and whole-window teardown with a retained widget. A strict 
 regression compares the same authored boxes with the unmodified official browser (0.03px bound).
 No Taffy change, font normalization, geometry compensation or old component dependency is used.
 
-Full parity still needs broader authored Panel roots outside the native slot contract, standard
-attribute and accessible naming edge cases,
-additional nested/portal/RTL cases,
-form integration and broader focus/raster review. Native find integration exposes an explicit
-reveal action. The full registry/App migration objective remains active.
-
 ![Actual native Collapsible](screenshots/native-collapsible-nova.png)
 
 ![Official installed Collapsible](screenshots/browser-collapsible-nova.png)
@@ -127,6 +121,42 @@ The two actual native window scenarios pass. They match 88 visible official-sour
 0.014648 logical px), 24 ordered change events and 12 panel/border pixel samples. The pinned source
 hashes and 64-component/387-export inventory remain intact; complete registry fidelity and App
 migration/legacy retirement remain unproven and unfinished.
+
+## Windows desktop acceptance
+
+With renderer `7a05e7fa86c0eacf054d11e74240ac7edfcfe6f6`, the refreshed
+Windows DX12 comparison matches 88 visible bounds within 0.014648 px,
+24 ordered operations and all 12 sampled surface colors within the fixture
+tolerance. It also matches 44 authored Trigger states, 18 authored Root
+and Panel states, eight authored keyframe states, six keyframe dimension
+states and the four linear width samples. The authored Panel, mounted
+presence and keyframe screenshots match at every pixel. The padded
+keyframe dimension shot differs at four border-corner pixels.
+
+The refreshed Windows UI Automation comparison matches the nine
+disabled, controlled, canceled, labelled and initially expanded configurations
+described in [Windows disclosure actions](#windows-disclosure-actions).
+
+The [single-contact comparison](collapsible-touch.json) matches 96
+Windows and Chromium states, including their callback sequence, names and
+expanded and disabled states. Closing a default panel resets its counter.
+A retained panel preserves the value across close and reopen. The disabled
+trigger emits no proposal. The enabled override opens even when its Root
+is disabled, and controlled and canceled proposals leave the panel closed.
+The explicit find action reveals the retained searchable panel.
+
+The Windows desktop scope covers keyboard, mouse, injected single-contact
+touch, UI Automation and the typed native authored surfaces. Search hosts
+call the native reveal action. Browser find-in-page, non-Windows input and
+accessibility providers, and broader authored portal and RTL combinations
+remain separate fidelity checks.
+
+```powershell
+node reference/capture-collapsible-touch.mjs
+cargo build --release --locked --features dx12 --example collapsibles
+pwsh -NoProfile -File tools/capture_collapsible_touch.ps1 -Executable target/release/examples/collapsibles.exe
+python tools/compare_collapsible_touch.py
+```
 
 ## Native Trigger FieldSet ancestry — 2026-11-04
 

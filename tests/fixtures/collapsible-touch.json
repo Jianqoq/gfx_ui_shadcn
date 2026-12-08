@@ -1,0 +1,10 @@
+[
+  {"id":"default","actions":["trigger","increment","trigger","trigger"]},
+  {"id":"initial","actions":["trigger","trigger"]},
+  {"id":"retained","actions":["trigger","increment","trigger","trigger"]},
+  {"id":"found","actions":["trigger","find"]},
+  {"id":"disabled","actions":["trigger"]},
+  {"id":"override","actions":["trigger"]},
+  {"id":"controlled","actions":["trigger"]},
+  {"id":"veto","actions":["trigger"]}
+]

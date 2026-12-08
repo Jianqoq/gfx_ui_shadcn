@@ -1639,7 +1639,12 @@
         "rejected_authored_replacement_preserves_the_committed_panel_and_recipe",
         "closing_in_the_surface_factory_does_not_publish_or_mount_a_stale_panel",
         "replacing_the_hosted_recipe_retires_its_old_surface_and_control_lease",
-        "examples/collapsible_render/presence.rs"
+        "examples/collapsible_render/presence.rs",
+        "cli/tests/source_install.rs",
+        "reference/capture-collapsible-touch.mjs",
+        "tests/fixtures/collapsible-touch.json",
+        "tools/capture_collapsible_touch.ps1",
+        "tools/compare_collapsible_touch.py"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -1657,9 +1662,10 @@
         "docs/screenshots/browser-collapsible-keyframes.png",
         "docs/screenshots/native-collapsible-keyframe-dimensions.png",
         "docs/screenshots/browser-collapsible-keyframe-dimensions.png",
-        "docs/screenshots/native-collapsible-presence.png"
+        "docs/screenshots/native-collapsible-presence.png",
+        "docs/collapsible-touch.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

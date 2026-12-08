@@ -1,0 +1,1372 @@
+{
+  "browser": "158.0.8127.108",
+  "scenes": [
+    {
+      "style": "nova",
+      "states": [
+        {
+          "key": "light-default",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-initial",
+          "action": "initial",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": []
+        },
+        {
+          "key": "light-initial",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-initial",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-initial",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-initial",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-initial",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-found",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-found",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-found",
+          "action": "find",
+          "expanded": true,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-found",
+              "open": true,
+              "reason": "none"
+            }
+          ]
+        },
+        {
+          "key": "light-disabled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-disabled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-override",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-override",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-override",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-controlled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-controlled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-controlled",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-veto",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-veto",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-veto",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-initial",
+          "action": "initial",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": []
+        },
+        {
+          "key": "dark-initial",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-initial",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-initial",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-initial",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-initial",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-found",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-found",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-found",
+          "action": "find",
+          "expanded": true,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-found",
+              "open": true,
+              "reason": "none"
+            }
+          ]
+        },
+        {
+          "key": "dark-disabled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-disabled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-override",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-override",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-override",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-controlled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-controlled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-controlled",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-veto",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-veto",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-veto",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "states": [
+        {
+          "key": "light-default",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-initial",
+          "action": "initial",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": []
+        },
+        {
+          "key": "light-initial",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-initial",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-initial",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-initial",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-initial",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "light-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-found",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-found",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-found",
+          "action": "find",
+          "expanded": true,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-found",
+              "open": true,
+              "reason": "none"
+            }
+          ]
+        },
+        {
+          "key": "light-disabled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-disabled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-override",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-override",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": "0",
+          "events": [
+            {
+              "id": "light-override",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-controlled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-controlled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-controlled",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "light-veto",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "light-veto",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "light-veto",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-default",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Default disclosure",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-default",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-initial",
+          "action": "initial",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": []
+        },
+        {
+          "key": "dark-initial",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-initial",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-initial",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Initially open",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-initial",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-initial",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "increment",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": false,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-retained",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Keep mounted",
+          "counter": "1",
+          "events": [
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": false,
+              "reason": "trigger-press"
+            },
+            {
+              "id": "dark-retained",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-found",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-found",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-found",
+          "action": "find",
+          "expanded": true,
+          "enabled": false,
+          "name": "Searchable content",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-found",
+              "open": true,
+              "reason": "none"
+            }
+          ]
+        },
+        {
+          "key": "dark-disabled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-disabled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": false,
+          "name": "Disabled disclosure",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-override",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-override",
+          "action": "trigger",
+          "expanded": true,
+          "enabled": true,
+          "name": "Enabled override",
+          "counter": "0",
+          "events": [
+            {
+              "id": "dark-override",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-controlled",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-controlled",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Controlled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-controlled",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        },
+        {
+          "key": "dark-veto",
+          "action": "initial",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": []
+        },
+        {
+          "key": "dark-veto",
+          "action": "trigger",
+          "expanded": false,
+          "enabled": true,
+          "name": "Canceled proposal",
+          "counter": null,
+          "events": [
+            {
+              "id": "dark-veto",
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "cli/tests/source_install.rs": "1bad86b6e8d4f6699891ec5e0ff504c74b7c36cd37b02177b9a7342656462551",
+    "examples/collapsibles.rs": "398eac28ec3ff81d6678c6f9294f77508a3709f776faf1c4faded9bac43355a8",
+    "examples/support/collapsible_fixture.rs": "16874a1f83a849d0085712d8ac888ab72772cb168e9180d720d4f80a44863093",
+    "reference/capture-collapsible-touch.mjs": "8c2a2b6d496ea1f8cff30df34746c635a3b87029e7e7a07e7569bd0f400662dc",
+    "reference/collapsibles.tsx": "0dff171ab3e59f8a94543ccdc029f8460e3d8d1bea76a0e27b71b244e101dec2",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/collapsible.rs": "4674c81ff56c1bfbc16c6c00431e85f514271d1a4a3da1ae9434bd2adbf708d4",
+    "src/collapsible/trigger.rs": "94ceceabf938f12a5681600624f4245d8eccb1553039a0cf7a2dc31cde43356d",
+    "tests/fixtures/collapsible-cases.json": "3c0ed7aa5e30ed19810eb0e977ac9aed011be9dbf7911c429a0f46a31f840984",
+    "tests/fixtures/collapsible-touch.json": "e6fec9d1aaffc981bcf54709bfb13de77705eb53b42cc120bf4f0f84cc3dd46b",
+    "tools/capture_collapsible_touch.ps1": "ee94bbfd9a39c2ae4ae51acb65934a05c6d708cf9cca6cb68bdc7988e7ffe1f8",
+    "tools/compare_collapsible_touch.py": "fbe4284a255752d920b02599cbeda18e77aa72e0a3da3e5f35572efb18f6899e",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/collapsible.tsx": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065"
+  }
+}
