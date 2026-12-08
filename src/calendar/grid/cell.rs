@@ -7,7 +7,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Text},
     layout::StyleExt,
-    lib::taffy::{Dimension, LengthPercentageAuto},
+    lib::taffy::{Dimension, Display, LengthPercentageAuto},
     macros::component,
     prelude::*,
     props::BorderRadius,
@@ -43,6 +43,13 @@ impl DayCell {
     ) -> gfx_ui::errors::Result<()> {
         let b = &self.bindings;
         let interactive = view.config.interactive();
+        // A passive source cell is a blockified table cell. Block layout carries its
+        // resolved flex width through the aspect ratio instead of sizing to the text line.
+        let cell_display = if interactive {
+            Display::Flex
+        } else {
+            Display::Block
+        };
         let model = view.calendar.model()?;
         let month = view.month.clone();
         let v = view.clone();
@@ -63,7 +70,11 @@ impl DayCell {
             .justify_content(justify_center())
             .align_items(align_center())
             .display(&b.cell([present.dependency()], move || {
-                display(present.get_val().is_some())
+                if present.get_val().is_some() {
+                    cell_display
+                } else {
+                    Display::None
+                }
             }))
             .semantic_role(SemanticRole::GridCell);
         if interactive {

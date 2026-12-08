@@ -922,6 +922,7 @@
         "examples/calendar/capture.rs",
         "reference/capture-calendar.mjs",
         "after_caption_navigation_follows_the_last_caption_and_spans_the_months_row",
+        "static_dates_remain_square_when_a_new_caption_changes_the_grid_width",
         "reference/check-calendar-tab-order.mjs",
         "tools/compare_calendar.py",
         "cli/tests/source_install.rs"

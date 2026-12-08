@@ -316,3 +316,52 @@ fn initial_viewport_and_resize_change_month_flow_without_exposing_empty_weeks() 
         assert!(second.bounds.x > first.bounds.x);
     });
 }
+
+#[test]
+fn static_dates_remain_square_when_a_new_caption_changes_the_grid_width() {
+    use crate::{
+        style::Style,
+        theme::{FONT_INTER, Mode},
+    };
+
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let mut calendar = Calendar::build(ctx).unwrap();
+            calendar
+                .configure(
+                    ctx,
+                    &Theme::new(Mode::Light, style),
+                    &CalendarState::new(date("2025-09-15")),
+                    CalendarProps {
+                        today: Some(date("2025-10-15")),
+                        nav_layout: CalendarNavigationLayout::AroundCaption,
+                        show_week_number: true,
+                        hide_weekdays: true,
+                        ..Default::default()
+                    },
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+            let viewport = (880., 640.);
+            let september = idle(calendar.as_mut(), ctx, viewport).unwrap();
+            let initial = september
+                .unique_node_by_automation_id("month-0.cell-2025-09-05")
+                .unwrap()
+                .bounds;
+            calendar.context().go_to_month(date("2025-10-01")).unwrap();
+            let october = idle(calendar.as_mut(), ctx, viewport).unwrap();
+            let changed = october
+                .unique_node_by_automation_id("month-0.cell-2025-10-31")
+                .unwrap()
+                .bounds;
+            assert!(changed.width < initial.width && changed.width < 19.0);
+            for bounds in [initial, changed] {
+                assert!(
+                    (bounds.width - bounds.height).abs() < 0.03,
+                    "{style:?}: {bounds:?}"
+                );
+            }
+        });
+    }
+}

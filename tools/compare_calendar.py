@@ -56,8 +56,8 @@ def compare_scene(scene, native, key):
             for field in BOX_FIELDS:
                 delta = abs(node["box"][field] - other["box"][field])
                 if kind == "static" and ".cell-" in id:
-                    # Compare the actual static box separately from shared grid geometry.
-                    assert delta < 3.0, (key, phase, id, "static cell", field, delta)
+                    # Allow intrinsic width and rounding differences in the passive cells.
+                    assert delta < 0.30, (key, phase, id, "static cell", field, delta)
                     static_cell_geometry = max(static_cell_geometry, delta)
                 else:
                     assert delta < 0.04, (key, phase, id, field, node["box"][field], other["box"][field])

@@ -50,6 +50,10 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   one month, two months and a right-to-left layout. [Chromium order test](../reference/check-calendar-tab-order.mjs)
 - Hidden dates preserve their grid space. Their content and accessible targets are
   absent. Empty weeks and optional rows are removed from layout and semantics.
+- Static date cells use block layout. The previous flex container sized a narrow cell
+  to its text line's height even after the row resolved a smaller width. The source's
+  blockified cell transfers that width across the aspect ratio. Static cells now remain
+  square when navigation changes the intrinsic width of the calendar.
 - Day buttons reuse the Button's native activation and Motion. A reactive
   `ButtonStyle` supplies selected, range and focus colors to the same paint binding.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
@@ -82,9 +86,10 @@ python tools/compare_calendar.py
 
 The comparison checks date cells, selected and disabled states, names, navigation and
 selection events, actual dropdown option order and availability, keyboard focus, and
-layout. The 20 scenes cover 100 states and 12,492 measured bounds. The largest
-ordinary geometry difference was 0.017578 px. Static cell geometry differed by up to
-2.84375 px. Sampled surface colors matched across 48 pairs of screenshots, and the
+layout. The 20 scenes cover 100 states and 12,492 measured bounds. The archived report
+recorded ordinary geometry within 0.017578 px and static cell geometry within 2.84375 px.
+The static block layout brings the latter within 0.248047 px in a replay of the same
+matrix. Sampled surface colors match across 48 pairs of screenshots, and the
 initial arrows pointed in the same directions. The report retains source and image hashes. [Comparison report](calendar-native.json)
 
 The pinned DayButton updates DayPicker's logical focus but drops its DOM ref. The
@@ -93,11 +98,10 @@ Native navigation transfers actual focus and keeps it through a selection update
 Native keyboard focus also remains visible on a month or year dropdown. The installed
 browser dropdown class resolves to a borderless 20 px trigger with an invisible input.
 
-Static day boxes use native flex sizing with their text line boxes. Their intrinsic
-width and height can differ slightly from Chromium. Interactive day and grid geometry
-is compared separately. Arbitrary replacement
-parts and date adapters, month transition animation, touch
-and other platforms remain open in the full parity audit.
+Native intrinsic measurement and Chromium's rounding can yield small position and width
+differences in static cells. Interactive day and grid geometry is compared separately.
+Arbitrary replacement parts and date adapters, month transition animation, touch and other
+platforms remain open in the full parity audit.
 
 ![Native Nova Calendar range](screenshots/native-calendar-nova-dark-range-complete.png)
 ![Pinned browser Nova Calendar range](screenshots/browser-calendar-nova-dark-range-complete.png)
