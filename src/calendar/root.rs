@@ -309,6 +309,12 @@ pub(super) fn configure_nav(
     });
     let calendar = model.context();
     let generation = config.generation;
+    let points_right = next != (config.props.direction == Direction::Rtl);
+    let custom_icon = if points_right {
+        &config.props.chevrons.right
+    } else {
+        &config.props.chevrons.left
+    };
     button.configure(
         ctx,
         theme,
@@ -317,11 +323,7 @@ pub(super) fn configure_nav(
             variant: config.props.button_variant,
             size: ButtonSize::IconSm,
             disabled: Some(disabled.as_state()),
-            leading_icon: Some(if next != (config.props.direction == Direction::Rtl) {
-                RIGHT
-            } else {
-                LEFT
-            }),
+            leading_icon: Some(if points_right { RIGHT } else { LEFT }),
             ..Default::default()
         },
         ButtonEvents::new(move |_| {
@@ -332,6 +334,9 @@ pub(super) fn configure_nav(
             Ok(())
         }),
     )?;
+    if let Some(document) = custom_icon {
+        button.leading.document(document.clone());
+    }
     button
         .root
         .automation_id(if next { "next" } else { "previous" });

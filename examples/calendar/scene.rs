@@ -6,7 +6,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         Color, Command as WindowCommand,
         build::{BuildContext, Widget},
-        elements::Rect,
+        elements::{Rect, SvgDocument},
         layout::StyleExt,
         macros::component,
         prelude::*,
@@ -20,6 +20,17 @@ static EVENTS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 fn date(value: &str) -> CalendarDate {
     value.parse().unwrap()
+}
+
+fn authored_chevrons() -> anyhow::Result<CalendarChevrons> {
+    const LEFT: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 4 7 12l10 8Z" fill="#176ee5"/></svg>"##;
+    const RIGHT: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m7 4 10 8-10 8Z" fill="#cb2c49"/></svg>"##;
+    const DOWN: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 7h16l-8 10Z" fill="#119753"/></svg>"##;
+    Ok(CalendarChevrons {
+        left: Some(SvgDocument::parse(LEFT, Color::BLACK)?),
+        right: Some(SvgDocument::parse(RIGHT, Color::BLACK)?),
+        down: Some(SvgDocument::parse(DOWN, Color::BLACK)?),
+    })
 }
 
 struct HighlightDate(CalendarDate);
@@ -116,17 +127,20 @@ impl Scene {
                 props.show_outside_days = false;
                 props.auto_focus = true;
             }
-            "dropdown" | "dropdown-wide" | "dropdown-rtl" => {
+            "dropdown" | "dropdown-wide" | "dropdown-rtl" | "custom-icons" | "custom-icons-rtl" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.caption_layout = CalendarCaption::Dropdown;
                 props.nav_layout = CalendarNavigationLayout::AfterCaption;
                 props.start_month = Some(date("2024-05-01"));
                 props.end_month = Some(date("2026-02-01"));
-                if case.kind != "dropdown" {
+                if matches!(case.kind.as_str(), "dropdown-wide" | "dropdown-rtl") {
                     props.number_of_months = 2;
                 }
-                if case.kind == "dropdown-rtl" {
+                if matches!(case.kind.as_str(), "dropdown-rtl" | "custom-icons-rtl") {
                     props.direction = Direction::Rtl;
+                }
+                if case.kind.starts_with("custom-icons") {
+                    props.chevrons = authored_chevrons()?;
                 }
             }
             "motion-ltr" | "motion-rtl" | "motion-reduced" | "motion-focus" => {

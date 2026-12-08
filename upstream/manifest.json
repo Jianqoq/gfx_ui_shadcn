@@ -929,6 +929,7 @@
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",
+        "tools/compare_calendar_chevrons.py",
         "tools/capture_calendar_uia.ps1",
         "tools/compare_calendar.py",
         "cli/tests/source_install.rs"

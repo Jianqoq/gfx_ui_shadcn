@@ -20,7 +20,10 @@ pub use root::Calendar;
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
 
 use crate::{button::ButtonVariant, direction::Direction};
-use gfx_ui::var::{State, StateCell};
+use gfx_ui::{
+    elements::SvgDocument,
+    var::{State, StateCell},
+};
 use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -46,6 +49,15 @@ pub enum CalendarNavigationLayout {
     BeforeCaption,
     AfterCaption,
     AroundCaption,
+}
+
+/// Optional vector drawings for the arrows that physically point left, right and down.
+/// Navigation picks the horizontal drawing according to the Calendar's direction.
+#[derive(Clone, Default)]
+pub struct CalendarChevrons {
+    pub left: Option<SvgDocument>,
+    pub right: Option<SvgDocument>,
+    pub down: Option<SvgDocument>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -82,6 +94,7 @@ pub struct CalendarProps {
     pub caption_layout: CalendarCaption,
     pub nav_layout: CalendarNavigationLayout,
     pub button_variant: ButtonVariant,
+    pub chevrons: CalendarChevrons,
     /// Optional application palette for the date buttons.
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
     pub auto_focus: bool,
@@ -117,6 +130,7 @@ impl Default for CalendarProps {
             caption_layout: CalendarCaption::Label,
             nav_layout: CalendarNavigationLayout::BeforeCaption,
             button_variant: ButtonVariant::Ghost,
+            chevrons: CalendarChevrons::default(),
             day_button_style: None,
             auto_focus: false,
             animate: false,

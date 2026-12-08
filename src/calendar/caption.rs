@@ -177,7 +177,11 @@ impl Dropdown {
             return Ok(());
         }
         self.text.exclude_from_semantics();
-        self.arrow.data(DOWN)?;
+        if let Some(document) = &props.chevrons.down {
+            self.arrow.document(document.clone());
+        } else {
+            self.arrow.data(DOWN)?;
+        }
         let tokens = view.theme.tokens.clone();
         let t = tokens.clone();
         self.arrow

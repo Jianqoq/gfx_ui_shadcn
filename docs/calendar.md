@@ -71,6 +71,11 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   The Calendar example's `custom` case shows an authored highlight that changes on selection.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
   model. Its calendar caption supplies the text and chevron.
+- `CalendarProps::chevrons` takes optional parsed SVG documents for left, right and down.
+  The caption and navigation retain their native controls, names and icon sizes. In RTL,
+  Previous displays the right-pointing document and Next displays the left-pointing one.
+  The `custom-icons` and `custom-icons-rtl` cases demonstrate the mapping and dropdowns.
+  [Native chevron check](../tools/compare_calendar_chevrons.py)
 
 ## Comparison
 

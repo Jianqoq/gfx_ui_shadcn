@@ -158,6 +158,15 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-icons" | "custom-icons-rtl" => {
+            click(&ui, "next").await?;
+            ui.wait_for_id("month-0.day-2025-11-15").visible().await?;
+            click(&ui, "previous").await?;
+            ui.wait_for_id("month-0.day-2025-10-15").visible().await?;
+            choose(&ui, "month-0.month-dropdown", "Sep").await?;
+            ui.wait_for_id("month-0.day-2025-09-15").visible().await?;
+            record!("month", true);
+        }
         "custom" => {
             focus(&ui, "month-0.day-2025-10-20").await?;
             key(&ui, NamedKey::Enter).await?;
