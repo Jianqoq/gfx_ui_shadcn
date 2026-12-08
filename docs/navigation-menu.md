@@ -28,6 +28,14 @@ accept typed widget bodies and expose their native style roots. See the real nat
   browser's aria-disabled button. The opening arrow focuses the first popup link. The
   nonmodal portal inserts its Tab order immediately after the current trigger. Escape
   restores the trigger when focus was inside. Outside presses reach their own targets.
+- A nested list participates in its enclosing keyboard group. The nested Content owns
+  a separate group when its own popup opens. The root uses a generic container for nested
+  menus and keeps navigation landmark semantics for outer roots. Independently typed
+  menus share logical, window-local ancestry across portals.
+- A nested link configured to close runs the routing callback, then requests closure
+  inside out. The same cancelable link request reaches each ancestor until one rejects it.
+  Escape closes the innermost popup. Focus returns to the trigger of the outermost menu
+  that committed its closure and contained the focus.
 - A selection handoff retains the outgoing panel until its successor is committed.
   The active panel supplies the intrinsic size. Departing panels can paint through
   Motion but are removed from pointer, keyboard and accessibility navigation.
@@ -59,8 +67,45 @@ The 16-scene matrix matches 372 interaction states and covers Nova and Vega in b
 behavior, RTL key direction, collision at the right edge, pointer handoffs, the hover
 corridor, link activation and changing content width. The early hover sample compares
 behavior while the browser is still animating. The remaining geometry samples are settled.
-Nested inline navigation, touch, full frame-by-frame raster comparison and non-Windows
-acceptance remain part of the parity work. [Native and browser evidence](navigation-menu-native.json)
+[Native and browser evidence](navigation-menu-native.json)
+
+## Nested menus
+
+The original native model scoped its keyboard members and link closures to one typed root.
+That prevented roving from crossing a nested List and ended close-on-click at the inner
+root. Runtime ownership now follows the logical widget tree. Weak, window-local registrations
+track the actual roots, groups and actions. Arrow navigation looks up the affected composite
+on demand, and inactive and independent popup groups are pruned. No application callback or
+value type needs to know about the enclosing menu.
+
+Items now follow the source's block layout. A regular link fills a stretched item, while the
+trigger recipe retains its intrinsic width. The panel's source scope supplies link radius,
+foreground and focus styling to direct links inside a nested list as well as to immediate
+panel children. The native regression catches the former intrinsic-width link.
+
+Each queued panel removal owns its descendants. When both menus exit together, the parent
+marks its panel as retiring before the child's layout runs. The child leaves teardown to that
+native transaction. A retained or still-open parent lets the child retire its own popup.
+This prevents rejected mutations from being left behind in a destroyed dynamic host.
+
+Run `node reference/capture-navigation-menu-nested.mjs`, build the Release
+`navigation_menu_nested` example with the DX12 backend, then run
+`python tools/compare_navigation_menu_nested.py --exe <absolute executable path>`.
+The fixture covers nested keyboard handoff, keeping a popup open, Escape, reopening,
+and accepting or canceling the link closure at each level.
+
+Six Windows DX12 scenes and their Chromium counterparts agreed on 48 interaction
+states and 465 element bounds, with a maximum geometry difference of 0.00684 logical
+pixels. The focused Settings link matched inside and outside its bounds. Both the
+16-scene ordinary matrix and eight scoped direction cases passed after the layout and
+keyboard changes. [Nested verification evidence](screenshots/navigation-menu-nested/evidence.json)
+
+Chromium sometimes returns focus to the document when both animated popups unmount
+together. Windows consistently restores the outer trigger. When either request is
+canceled, both implementations keep focus on the corresponding surviving control.
+Raw Base UI composition without the shadcn Positioner, nesting inside other floating
+component types, touch, non-Windows backends and full per-frame raster equivalence are
+outside this desktop acceptance scope.
 
 ## Nested direction providers
 

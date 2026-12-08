@@ -1,46 +1,30 @@
-use crate::{
-    bindings::Bindings,
-    direction::{Direction, DirectionReading, use_direction},
-    scoped,
-};
-use gfx_ui::{
-    build::{BuildContext, Widget},
-    ids::ElementId,
-};
+use super::hierarchy::Hierarchy;
+use crate::direction::{DirectionReading, use_direction};
+use gfx_ui::build::{BuildContext, Widget};
+use std::{cell::Cell, rc::Rc};
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) struct KeyboardGroup {
-    pub owner: ElementId,
-    pub direction: Direction,
-}
-
-/// Each list and popup content owns its own roving group. A nested provider on
-/// an action controls that action's behavior without changing its group.
 pub(super) struct KeyboardScope {
-    direction: DirectionReading,
-    _provider: scoped::Provider<Option<KeyboardGroup>>,
-    _bindings: Bindings,
+    pub direction: DirectionReading,
+    pub is_content: bool,
+    pub retiring: Cell<bool>,
 }
 
 impl KeyboardScope {
-    pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
-        let provider = scoped::Provider::new(ctx, owner)?;
-        let direction = use_direction(ctx, owner)?;
-        let bindings = Bindings::default();
-        bindings.attach(ctx, owner.id())?;
-        let id = owner.id();
-        let value = provider.value();
-        bindings.watch(&direction.source(), move |direction| {
-            value.set_if_changed(Some(KeyboardGroup {
-                owner: id,
-                direction,
-            }));
+    pub fn new(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+        is_content: bool,
+    ) -> gfx_ui::errors::Result<Rc<Self>> {
+        let scope = Rc::new(Self {
+            direction: use_direction(ctx, owner)?,
+            is_content,
+            retiring: Cell::new(false),
         });
-        Ok(Self {
-            direction,
-            _provider: provider,
-            _bindings: bindings,
-        })
+        let hierarchy = ctx.window_shared(Hierarchy::default);
+        if let Some(hierarchy) = hierarchy.upgrade() {
+            hierarchy.register_group(ctx, owner.id(), &scope)?;
+        }
+        Ok(scope)
     }
 
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {

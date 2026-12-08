@@ -5,8 +5,7 @@ mod mount;
 use super::{
     AnchorRect, NavigationMenuActivationDirection as ActivationDirection,
     NavigationMenuChangeEvent, NavigationMenuChangeReason as Reason, NavigationMenuEvents,
-    NavigationMenuProps, NavigationMenuState, Orientation, Placement,
-    keyboard_scope::KeyboardGroup,
+    NavigationMenuProps, NavigationMenuState, Orientation, Placement, hierarchy::Hierarchy,
 };
 use crate::{bindings::Bindings, direction::DirectionReading, owner::Owner};
 use gfx_ui::{
@@ -69,8 +68,7 @@ pub(super) enum MemberKind<T> {
 pub(super) struct Member<T> {
     pub id: ElementId,
     pub kind: MemberKind<T>,
-    pub disabled: StateCell<bool>,
-    pub group: StateCell<Option<KeyboardGroup>>,
+    pub disabled: Rc<StateCell<bool>>,
     pub geometry: Cell<Option<AnchorRect>>,
 }
 
@@ -119,6 +117,8 @@ pub(super) struct Model<T: Clone + PartialEq + 'static> {
     epoch: Cell<u64>,
     bindings: Bindings,
     entries: RefCell<Entries<T>>,
+    hierarchy: Weak<Hierarchy>,
+    nesting: Cell<(Option<u64>, bool)>,
     sources: RefCell<Vec<Rc<mount::Source<T>>>>,
     pub direction: DirectionReading,
     pub orientation: StateCell<Orientation>,
@@ -151,6 +151,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     ) -> gfx_ui::errors::Result<Rc<Self>> {
         let bindings = Bindings::default();
         bindings.attach(ctx, root.id())?;
+        let hierarchy = ctx.window_shared(Hierarchy::default);
         let alive = Rc::new(Cell::new(true));
         let lease = Lifetime(alive.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -167,6 +168,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             epoch: Cell::new(0),
             bindings,
             entries: RefCell::default(),
+            hierarchy: hierarchy.clone(),
+            nesting: Cell::default(),
             sources: RefCell::default(),
             direction,
             orientation: StateCell::new(Orientation::Horizontal),
@@ -180,8 +183,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             focus: focus::Focus::default(),
             hover: hover::Hover::default(),
         });
+        hierarchy
+            .upgrade()
+            .expect("window owns Navigation Menu hierarchy")
+            .register_root(ctx, root.id(), model.clone())?;
         model.install_hover(ctx)?;
         Ok(model)
+    }
+
+    pub fn nesting_change(&self, ctx: &BuildContext) -> Option<bool> {
+        let generation = ctx.tree.structure_generation();
+        let (current, previous) = self.nesting.get();
+        if current == Some(generation) {
+            return None;
+        }
+        let nested = self.hierarchy.upgrade()?.parent(ctx, self.root).is_some();
+        self.nesting.set((Some(generation), nested));
+        (previous != nested).then_some(nested)
     }
 
     pub fn context(self: &Rc<Self>) -> NavigationMenuContext<T> {
@@ -260,29 +278,39 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         trigger: Option<ElementId>,
         source: Option<ActivationSource>,
     ) -> anyhow::Result<bool> {
+        let mut event = NavigationMenuChangeEvent::new(reason, trigger, source);
+        Ok(self.request_change(next, &mut event)? == Request::Committed)
+    }
+
+    fn request_change(
+        &self,
+        next: Option<T>,
+        event: &mut NavigationMenuChangeEvent,
+    ) -> anyhow::Result<Request> {
         let config = self.config()?;
         let prior = config.state.value.get_ref().clone();
         if prior == next {
-            return Ok(true);
+            return Ok(Request::Committed);
         }
         let epoch = self.advance();
-        let mut event = NavigationMenuChangeEvent::new(reason, trigger, source);
+        let reason = event.reason;
         if let Some(change) = &config.events.on_value_change {
-            change(next.as_ref(), &mut event)?;
+            change(next.as_ref(), event)?;
         }
         if event.is_canceled() || !self.alive.get() || self.epoch.get() != epoch {
-            return Ok(false);
+            return Ok(Request::Rejected);
         }
         // A host may commit synchronously, defer a controlled update, or replace this proposal.
         // Preserve that decision instead of writing the stale uncontrolled value over it.
         if !config.state.controlled && *config.state.value.get_ref() == prior {
             config.state.value.set_if_changed(next.clone());
         }
-        let committed = *config.state.value.get_ref() == next;
-        if committed {
+        if *config.state.value.get_ref() == next {
             self.accept_hover_transition(reason, next.is_some());
+            Ok(Request::Committed)
+        } else {
+            Ok(Request::Pending)
         }
-        Ok(committed)
     }
 
     pub fn register_member(
@@ -291,15 +319,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         id: ElementId,
         kind: MemberKind<T>,
         disabled: StateCell<bool>,
-        group: StateCell<Option<KeyboardGroup>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         self.owner.validate(ctx)?;
         let entry = Rc::new(Member {
             id,
             kind,
-            disabled,
-            group,
+            disabled: Rc::new(disabled),
             geometry: Cell::new(None),
         });
         {
@@ -307,9 +333,17 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             entries.members.insert(id, entry.clone());
             entries.generation = None;
         }
+        let hierarchy = self.hierarchy.clone();
+        if let Some(hierarchy) = hierarchy.upgrade() {
+            hierarchy.register_action(id, &entry.disabled);
+        }
+        let action = Rc::downgrade(&entry.disabled);
         let menu = self.context();
         let lease = Rc::downgrade(&entry);
         bindings.on_retire(move || {
+            if let Some(hierarchy) = hierarchy.upgrade() {
+                hierarchy.retire_action(id, &action);
+            }
             if let Ok(model) = menu.model() {
                 let mut entries = model.entries.borrow_mut();
                 if entries
@@ -399,7 +433,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         };
         self.refresh_order(ctx)?;
         let value = config.state.value.get_ref().clone();
-        if self.sync_sources(value.as_ref())? {
+        if self.sync_sources(ctx, value.as_ref())? {
             return Ok(());
         }
         let (member, panel) = value.as_ref().map_or((None, None), |value| {
@@ -475,4 +509,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(())
     }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Request {
+    Rejected,
+    Pending,
+    Committed,
 }

@@ -3445,7 +3445,10 @@
         "tools/compare_navigation_menu.py",
         "src/hover_corridor.rs",
         "tests/portal_css_boundaries.rs",
-        "src/bubble/tests/navigation_source_tags.rs"
+        "src/bubble/tests/navigation_source_tags.rs",
+        "examples/navigation_menu_nested.rs",
+        "reference/capture-navigation-menu-nested.mjs",
+        "tools/compare_navigation_menu_nested.py"
       ],
       "visual_captures": [
         "docs/screenshots/label-popups-comparison.json",
@@ -3464,9 +3467,11 @@
         "docs/screenshots/native-navigation-menu-vega-light-keyboard-open.png",
         "docs/screenshots/native-navigation-menu-vega-light-hover-switch.png",
         "docs/screenshots/native-navigation-menu-vega-dark-keyboard-open.png",
-        "docs/screenshots/native-navigation-menu-vega-dark-hover-switch.png"
+        "docs/screenshots/native-navigation-menu-vega-dark-hover-switch.png",
+        "docs/screenshots/navigation-indicator/evidence.json",
+        "docs/screenshots/navigation-menu-nested/evidence.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "navigationMenuTriggerStyle"
       ]

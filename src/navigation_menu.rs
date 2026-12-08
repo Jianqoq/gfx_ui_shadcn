@@ -1,6 +1,7 @@
 //! Native shadcn Base navigation with one shared, anchored link viewport.
 mod action;
 mod content;
+mod hierarchy;
 mod indicator;
 mod keyboard_scope;
 mod model;
@@ -97,7 +98,16 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> NavigationM
     }
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        Ok(self.model.as_ref().unwrap().prepare(ctx)?)
+        let model = self.model.as_ref().unwrap();
+        model.prepare(ctx)?;
+        if let Some(nested) = model.nesting_change(ctx) {
+            self.root.semantics_handle().set_role(if nested {
+                SemanticRole::Generic
+            } else {
+                SemanticRole::Navigation
+            });
+        }
+        Ok(())
     }
 
     pub fn configure(
@@ -148,12 +158,12 @@ pub struct NavigationMenuList<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     body: W,
     #[default(None)]
-    keyboard_scope: Option<KeyboardScope>,
+    keyboard_scope: Option<Rc<KeyboardScope>>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuList<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref())?);
+        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref(), false)?);
         self.root
             .color(Color::TRANSPARENT)
             .semantic_role(SemanticRole::List);
@@ -195,7 +205,8 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuItem<W> {
         self.root
             .color(Color::TRANSPARENT)
             .semantic_role(SemanticRole::ListItem)
-            .align_items(align_start());
+            .flex_direction(flex_column())
+            .align_items(align_stretch());
         Ok(())
     }
 

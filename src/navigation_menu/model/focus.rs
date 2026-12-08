@@ -1,6 +1,7 @@
 //! Native sequential order follows the active trigger and shares one nonmodal dismiss scope.
-use super::{MemberKind, Model, Orientation, Reason};
+use super::{MemberKind, Model, NavigationMenuChangeEvent, Orientation, Reason, Request};
 use crate::direction::Direction;
+use crate::navigation_menu::hierarchy::Root;
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
@@ -90,17 +91,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 if self.bounds.get_val().is_none() {
                     return Ok(());
                 }
-                let target = self
-                    .entries
-                    .borrow()
-                    .order
-                    .iter()
-                    .find(|entry| {
-                        entry.content() == Some(panel)
-                            && !entry.disabled.get_val()
-                            && ctx.tree.node(entry.id).is_ok_and(|node| node.is_visible())
-                    })
-                    .map(|entry| entry.id);
+                let target = match self.hierarchy.upgrade() {
+                    Some(hierarchy) => hierarchy
+                        .ordered_actions(&ctx.build_context(), panel, None)?
+                        .first()
+                        .copied(),
+                    None => None,
+                };
                 if let Some(target) = target {
                     if ctx.request_focus(target, visible) {
                         self.focus.intent.set(None);
@@ -179,12 +176,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         };
         let fallback = self.direction.source().get_val();
         let orientation = self.orientation.get_val();
+        let hierarchy = self.hierarchy.upgrade().expect("live menu has a hierarchy");
         let enter = match (orientation, trigger_direction.unwrap_or(fallback)) {
             (Orientation::Horizontal, _) => NamedKey::ArrowDown,
             (Orientation::Vertical, Direction::Ltr) => NamedKey::ArrowRight,
             (Orientation::Vertical, Direction::Rtl) => NamedKey::ArrowLeft,
         };
         if *key == enter
+            && hierarchy.parent(ctx, self.root).is_none()
             && let MemberKind::Trigger(value) = &member.kind
             && !member.disabled.get_val()
         {
@@ -195,44 +194,50 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(None);
         }
         let panel = member.content();
-        let group = member.group.get_val();
-        let dir = group.map_or(fallback, |group| group.direction);
-        let group_owner = group.map(|group| group.owner);
+        let group = hierarchy.keyboard_group(ctx, id);
+        let (dir, axis) = group.map_or(
+            (fallback, panel.is_none().then_some(orientation)),
+            |(_, direction, orientation)| (direction, orientation),
+        );
         let forward = match *key {
-            NamedKey::ArrowRight if panel.is_some() || orientation == Orientation::Horizontal => {
+            NamedKey::ArrowRight if axis != Some(Orientation::Vertical) => {
                 Some(dir == Direction::Ltr)
             }
-            NamedKey::ArrowLeft if panel.is_some() || orientation == Orientation::Horizontal => {
+            NamedKey::ArrowLeft if axis != Some(Orientation::Vertical) => {
                 Some(dir == Direction::Rtl)
             }
-            NamedKey::ArrowDown if panel.is_some() || orientation == Orientation::Vertical => {
-                Some(true)
-            }
-            NamedKey::ArrowUp if panel.is_some() || orientation == Orientation::Vertical => {
-                Some(false)
-            }
+            NamedKey::ArrowDown if axis != Some(Orientation::Horizontal) => Some(true),
+            NamedKey::ArrowUp if axis != Some(Orientation::Horizontal) => Some(false),
             _ => None,
         };
         let Some(forward) = forward else {
             return Ok(None);
         };
-        self.refresh_order(ctx)?;
-        let entries = self.entries.borrow();
-        let candidates = |entry: &&std::rc::Rc<super::Member<T>>| {
-            entry.content() == panel
-                && entry.group.get_val().map(|group| group.owner) == group_owner
-                && !entry.disabled.get_val()
-                && ctx.tree.node(entry.id).is_ok_and(|node| node.is_visible())
+        let order = if let Some((owner, _, _)) = group {
+            hierarchy.ordered_actions(ctx, owner, Some(id))?
+        } else {
+            self.refresh_order(ctx)?;
+            self.entries
+                .borrow()
+                .order
+                .iter()
+                .filter(|entry| {
+                    entry.content() == panel
+                        && (entry.id == id || !entry.disabled.get_val())
+                        && ctx.tree.node(entry.id).is_ok_and(|node| node.is_visible())
+                })
+                .map(|entry| entry.id)
+                .collect()
         };
-        let Some(index) = entries.order.iter().position(|entry| entry.id == id) else {
+        let Some(index) = order.iter().position(|&action| action == id) else {
             return Ok(None);
         };
         let next = if forward {
-            entries.order[index + 1..].iter().find(candidates)
+            order.get(index + 1)
         } else {
-            entries.order[..index].iter().rev().find(candidates)
+            index.checked_sub(1).and_then(|prev| order.get(prev))
         };
-        Ok(next.map(|entry| entry.id))
+        Ok(next.copied())
     }
 
     pub fn blur(&self, event: &mut EventCtx<Blurred>) -> anyhow::Result<()> {
@@ -271,18 +276,54 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 
     pub fn close_from_link(&self, event: &mut EventCtx<Activated>) -> anyhow::Result<()> {
+        let mut change = NavigationMenuChangeEvent::new(
+            Reason::LinkPress,
+            self.active_trigger.get_val(),
+            Some(event.event.source),
+        );
+        let focused = event.focused_element();
+        self.close_link(&event.build_context()?, focused, &mut change)?;
+        Ok(())
+    }
+}
+
+impl<T: Clone + PartialEq + 'static> Root for Model<T> {
+    fn orientation(&self) -> Orientation {
+        self.orientation.get_val()
+    }
+
+    fn close_link(
+        &self,
+        ctx: &BuildContext,
+        focused: Option<ElementId>,
+        change: &mut NavigationMenuChangeEvent,
+    ) -> anyhow::Result<bool> {
         let trigger = self.active_trigger.get_val();
-        let restore = self.focus_was_in_popup(event)?;
-        let source = event.event.source;
-        if self.request(None, Reason::LinkPress, trigger, Some(source))?
+        let restore = focused.is_none_or(|id| contains(ctx, self.popup, id));
+        let request = self.request_change(None, change)?;
+        if request == Request::Rejected {
+            return Ok(false);
+        }
+        // The same cancelable link request reaches the enclosing root even when this
+        // controlled root's accepted change will be committed by its host later.
+        if let Some(parent) = self
+            .hierarchy
+            .upgrade()
+            .and_then(|h| h.parent(ctx, self.root))
+            && parent.close_link(ctx, focused, change)?
+        {
+            return Ok(true);
+        }
+        if request == Request::Committed
             && restore
             && let Some(trigger) = trigger
         {
-            self.focus.intent.set(Some(Intent::Restore(
-                trigger,
-                matches!(source, super::ActivationSource::Keyboard),
-            )));
+            let visible = change.source == Some(super::ActivationSource::Keyboard);
+            self.focus
+                .intent
+                .set(Some(Intent::Restore(trigger, visible)));
+            return Ok(true);
         }
-        Ok(())
+        Ok(false)
     }
 }

@@ -98,6 +98,7 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     key(ui, previous).await?;
     key(ui, previous).await?;
     key(ui, open).await?;
+    check_settled_focus(ui, "overview").await?;
     record(ui, phases, case, "keyboard-open").await?;
     key(ui, NamedKey::ArrowDown).await?;
     record(ui, phases, case, "content-next").await?;
@@ -106,6 +107,7 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     key(ui, NamedKey::Tab).await?;
     record(ui, phases, case, "tab-next-trigger").await?;
     key(ui, open).await?;
+    check_settled_focus(ui, "start").await?;
     record(ui, phases, case, "guide-keyboard-open").await?;
     ui.set_modifiers(ModifiersState::SHIFT).await?;
     key(ui, NamedKey::Tab).await?;
@@ -124,13 +126,14 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     record(ui, phases, case, "focus-out").await?;
     let explore = point(ui, "explore").await?;
     ui.move_mouse(explore).await?;
-    std::thread::sleep(Duration::from_millis(75));
+    ui.wait_for_id("overview").visible().await?;
     record(ui, phases, case, "hover-open").await?;
     if !vertical {
         ui.click(explore, MouseButton::Left).await?;
         record(ui, phases, case, "patient-click").await?;
         let guide = point(ui, "guides").await?;
         ui.move_mouse(guide).await?;
+        check_settled_focus(ui, "start").await?;
         record(ui, phases, case, "hover-switch").await?;
         ui.move_mouse((guide.0, guide.1 + 22.0)).await?;
         ui.move_mouse(point(ui, "start").await?).await?;
@@ -142,7 +145,7 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
             .await?;
         record(ui, phases, case, "link-closes").await?;
         ui.move_mouse(explore).await?;
-        std::thread::sleep(Duration::from_millis(75));
+        ui.wait_for_id("overview").visible().await?;
         ui.invoke_command("navigation.grow").await?;
         record(ui, phases, case, "content-resized").await?;
         ui.click(point(ui, "after").await?, MouseButton::Left)

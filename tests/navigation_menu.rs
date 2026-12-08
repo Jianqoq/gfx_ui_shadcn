@@ -1,6 +1,8 @@
 //! Release coverage of typed ownership, live geometry and the nonmodal shared popup.
 #[path = "support/frames.rs"]
 mod frames;
+#[path = "support/navigation_menu_nested.rs"]
+mod nested;
 
 use gfx_ui_shadcn::{
     direction::{Direction, DirectionProvider, DirectionReading, use_direction},
@@ -334,4 +336,63 @@ fn relocated_content_tracks_its_source_item_and_respects_nested_overrides() {
         assert_eq!(child.get_val(), Direction::Ltr);
         assert_eq!(ctx.tree.structure_generation(), topology);
     });
+}
+
+#[test]
+fn nested_menu_in_lazy_native_content_does_not_add_a_navigation_landmark() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let mut scene = nested::NestedScene::build(ctx).unwrap();
+        let _set_panels = scene
+            .configure(ctx, &theme, nested::Cancel::Neither, true, false)
+            .unwrap();
+        let snapshot = frames::idle(scene.as_mut(), ctx, (760.0, 540.0)).unwrap();
+        assert_eq!(visible(&snapshot, "primary").role, SemanticRole::Navigation);
+        assert_eq!(visible(&snapshot, "nested").role, SemanticRole::Generic);
+        let versions = visible(&snapshot, "versions").bounds;
+        let settings = visible(&snapshot, "settings").bounds;
+        assert_eq!(settings.width, versions.width);
+    });
+}
+
+#[test]
+fn simultaneous_panel_close_has_one_native_retirement_per_subtree() {
+    for keep_outer_mounted in [false, true] {
+        with_build_context(|ctx| {
+            let theme = Theme::default();
+            theme.motion.set(MotionPolicy::Instant);
+            let mut scene = nested::NestedScene::build(ctx).unwrap();
+            let set_panels = scene
+                .configure(
+                    ctx,
+                    &theme,
+                    nested::Cancel::Neither,
+                    true,
+                    keep_outer_mounted,
+                )
+                .unwrap();
+            let open = frames::idle(scene.as_mut(), ctx, (760.0, 540.0)).unwrap();
+            let child_menu = visible(&open, "nested").id;
+            visible(&open, "history");
+
+            set_panels(false, false);
+            let closed = frames::idle(scene.as_mut(), ctx, (760.0, 540.0)).unwrap();
+            assert_eq!(visible(&closed, "browse").expanded, Some(false));
+
+            set_panels(true, false);
+            let reopened = frames::idle(scene.as_mut(), ctx, (760.0, 540.0)).unwrap();
+            assert_eq!(
+                visible(&reopened, "nested").id == child_menu,
+                keep_outer_mounted
+            );
+            assert_eq!(visible(&reopened, "versions").expanded, Some(false));
+            assert!(
+                !reopened
+                    .nodes
+                    .iter()
+                    .any(|node| node.visible && node.automation_id.as_deref() == Some("history"))
+            );
+        });
+    }
 }

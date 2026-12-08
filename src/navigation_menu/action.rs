@@ -2,7 +2,7 @@
 mod skin;
 use super::{
     AnchorRect, NavigationMenuContentContext, NavigationMenuContext, NavigationMenuItemContext,
-    keyboard_scope::KeyboardGroup, model::MemberKind,
+    content::PanelStyle, model::MemberKind,
 };
 use crate::{
     bindings::Bindings,
@@ -93,7 +93,6 @@ pub struct NavigationMenuTrigger<W: Widget + StyleExt + 'static = Text> {
     skin: skin::ActionSkin,
     geometry: Option<GeometryCallback>,
     direction: DirectionReading,
-    keyboard_scope: scoped::Reading<Option<KeyboardGroup>>,
 }
 type GeometryCallback = Rc<dyn Fn(Option<AnchorRect>)>;
 
@@ -103,14 +102,12 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let direction = use_direction(ctx, inner.root.as_ref())?;
-        let keyboard_scope = scoped::Reading::new(ctx, inner.root.as_ref())?;
         Ok(Box::new(Self {
             inner,
             bindings,
             skin: skin::ActionSkin::default(),
             geometry: None,
             direction,
-            keyboard_scope,
         }))
     }
 
@@ -147,7 +144,6 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
             id,
             MemberKind::Trigger(item.value.clone()),
             disabled.clone(),
-            self.keyboard_scope.value(),
             &self.bindings,
         )?;
         let menu = item.menu.clone();
@@ -182,7 +178,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
         let root = self.inner.root.as_mut();
         skin::ActionStyle {
             active: expanded.as_state().clone(),
-            content: false,
+            content: StateCell::default(),
             trigger: Some(props.style),
         }
         .bind(
@@ -252,7 +248,6 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuTrigger<W> {
 
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
         self.direction.prepare(ctx)?;
-        self.keyboard_scope.prepare(ctx)?;
         let visible = self.inner.before_compute_layout(ctx, visible)?;
         if !visible && let Some(read) = &self.geometry {
             read(None);
@@ -293,7 +288,7 @@ impl NavigationMenuTrigger {
             theme,
             label,
             true,
-            false,
+            StateCell::default(),
         );
     }
 }
@@ -350,14 +345,14 @@ pub struct NavigationMenuLink<W: Widget + StyleExt + 'static = Text> {
     bindings: Bindings,
     #[default(skin::ActionSkin::default())]
     skin: skin::ActionSkin,
-    #[default(false)]
-    content: bool,
+    #[default(StateCell::default())]
+    content: StateCell<bool>,
+    #[default(None)]
+    panel_style: Option<scoped::Reading<PanelStyle>>,
     #[default(false)]
     trigger_style: bool,
     #[default(None)]
     source_element: Option<data::Provider>,
-    #[default(None)]
-    keyboard_scope: Option<scoped::Reading<Option<KeyboardGroup>>>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
@@ -369,7 +364,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
             &State::new(data::Attributes::default().with("slot", "navigation-menu-link")),
         )?;
         self.source_element = Some(source);
-        self.keyboard_scope = Some(scoped::Reading::new(ctx, self.root.as_ref())?);
+        self.panel_style = Some(scoped::Reading::new_source(ctx, self.root.as_ref())?);
         self.root.cursor_icon(CursorIcon::Pointer);
         self.root
             .semantic_role(SemanticRole::Link)
@@ -379,7 +374,7 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
     }
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.keyboard_scope.as_ref().unwrap().prepare(ctx)
+        self.panel_style.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn configure<T: Clone + PartialEq + 'static>(
@@ -399,10 +394,17 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
         };
         let model = menu.validate(ctx)?;
         let id = self.id();
-        self.content = panel.is_some();
         self.trigger_style = props.style.is_some();
         self.bindings.clear();
         self.root.drop_events(ctx)?;
+        // Content styling follows the source ancestor even for a nested root's List links.
+        let content = self.content.clone();
+        self.bindings.watch(
+            &self.panel_style.as_ref().unwrap().value(),
+            move |in_panel| {
+                content.set_if_changed(panel.is_some() || in_panel.0);
+            },
+        );
         let active = props.active.cloned().unwrap_or_default();
         self.root
             .accessible_name(props.accessible_name)
@@ -411,17 +413,10 @@ impl<W: Widget + StyleExt + 'static> NavigationMenuLink<W> {
         self.bindings
             .watch(&active, move |active| sem.set_current_page(active));
         let disabled = StateCell::new(false);
-        model.register_member(
-            ctx,
-            id,
-            MemberKind::Link(panel),
-            disabled,
-            self.keyboard_scope.as_ref().unwrap().value(),
-            &self.bindings,
-        )?;
+        model.register_member(ctx, id, MemberKind::Link(panel), disabled, &self.bindings)?;
         skin::ActionStyle {
             active,
-            content: self.content,
+            content: self.content.clone(),
             trigger: props.style,
         }
         .bind(
@@ -464,7 +459,7 @@ impl NavigationMenuLink {
             theme,
             label,
             self.trigger_style,
-            self.content,
+            self.content.clone(),
         );
     }
 }

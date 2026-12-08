@@ -1,0 +1,819 @@
+{
+  "cancel": "",
+  "mode": "light",
+  "phases": [
+    {
+      "events": [
+        "primary:browse:list-navigation"
+      ],
+      "expanded": [
+        true,
+        false
+      ],
+      "focus": "overview",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "outer-open",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation"
+      ],
+      "expanded": [
+        true,
+        false
+      ],
+      "focus": "settings",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "nested-right",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation"
+      ],
+      "expanded": [
+        true,
+        false
+      ],
+      "focus": "support",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "nested-down",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation",
+        "nested:versions:trigger-press"
+      ],
+      "expanded": [
+        true,
+        true
+      ],
+      "focus": "current",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 88.0,
+            "width": 190.0,
+            "x": 32.0,
+            "y": 156.0
+          },
+          "id": "versions-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 164.0
+          },
+          "id": "current"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 200.0
+          },
+          "id": "history"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "nested-enter",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation",
+        "nested:versions:trigger-press",
+        "link:/current"
+      ],
+      "expanded": [
+        true,
+        true
+      ],
+      "focus": "current",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 88.0,
+            "width": 190.0,
+            "x": 32.0,
+            "y": 156.0
+          },
+          "id": "versions-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 164.0
+          },
+          "id": "current"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 200.0
+          },
+          "id": "history"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "keep-open",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation",
+        "nested:versions:trigger-press",
+        "link:/current",
+        "nested:-:escape-key"
+      ],
+      "expanded": [
+        true,
+        false
+      ],
+      "focus": "versions",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "nested-escape",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation",
+        "nested:versions:trigger-press",
+        "link:/current",
+        "nested:-:escape-key",
+        "nested:versions:trigger-press"
+      ],
+      "expanded": [
+        true,
+        true
+      ],
+      "focus": "current",
+      "nested": "Generic",
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        },
+        {
+          "box": {
+            "height": 160.0,
+            "width": 245.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "browse-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 76.0
+          },
+          "id": "overview"
+        },
+        {
+          "box": {
+            "height": 72.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "nested"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 112.0
+          },
+          "id": "versions"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 106.2900390625,
+            "x": 32.0,
+            "y": 148.0
+          },
+          "id": "settings"
+        },
+        {
+          "box": {
+            "height": 88.0,
+            "width": 190.0,
+            "x": 32.0,
+            "y": 156.0
+          },
+          "id": "versions-panel"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 164.0
+          },
+          "id": "current"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 172.0,
+            "x": 40.0,
+            "y": 200.0
+          },
+          "id": "history"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 227.0,
+            "x": 32.0,
+            "y": 184.0
+          },
+          "id": "support"
+        }
+      ],
+      "phase": "nested-reopen",
+      "primary": "Navigation"
+    },
+    {
+      "events": [
+        "primary:browse:list-navigation",
+        "nested:versions:trigger-press",
+        "link:/current",
+        "nested:-:escape-key",
+        "nested:versions:trigger-press",
+        "link:/history",
+        "nested:-:link-press",
+        "primary:-:link-press"
+      ],
+      "expanded": [
+        false,
+        false
+      ],
+      "focus": "browse",
+      "nested": null,
+      "nodes": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 164.0576171875,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "primary"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 97.9365234375,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "id": "browse"
+        },
+        {
+          "box": {
+            "height": 36.0,
+            "width": 66.12109375,
+            "x": 121.9365234375,
+            "y": 24.0
+          },
+          "id": "archive"
+        }
+      ],
+      "phase": "cascade-close",
+      "primary": "Navigation"
+    }
+  ],
+  "style": "vega"
+}

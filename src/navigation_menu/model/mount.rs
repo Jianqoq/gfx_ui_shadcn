@@ -1,6 +1,10 @@
 //! Keep a live panel until its replacement is committed and its exit has settled.
 use super::{Model, NavigationMenuContext};
-use gfx_ui::elements::{DynChildId, DynMutationOutcome, DynMutationTicket};
+use crate::navigation_menu::keyboard_scope::KeyboardScope;
+use gfx_ui::{
+    build::BuildContext,
+    elements::{DynChildId, DynMutationOutcome, DynMutationTicket},
+};
 use std::{cell::Cell, rc::Rc};
 
 pub(in crate::navigation_menu) type Factory =
@@ -56,18 +60,41 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 
     /// True while the current requested panel has a queued structural transaction.
-    pub(super) fn sync_sources(self: &Rc<Self>, value: Option<&T>) -> anyhow::Result<bool> {
+    pub(super) fn sync_sources(
+        self: &Rc<Self>,
+        ctx: &BuildContext,
+        value: Option<&T>,
+    ) -> anyhow::Result<bool> {
+        let sources = self.sources.borrow().clone();
+        if sources.is_empty() {
+            return Ok(false);
+        }
+        let hierarchy = self.hierarchy.upgrade().expect("live menu has a hierarchy");
+        // The ancestor's native removal already owns this subtree. A child mutation queued
+        // in the same layout pass would be rejected when the ancestor destroys its host.
+        if hierarchy.retiring_ancestor(ctx, self.root) {
+            return Ok(false);
+        }
         let pose = self.presentation.panels.get_val();
         let context = self.context();
-        let sources = self.sources.borrow().clone();
         let mut waiting = false;
         for source in sources {
             let selected = value == Some(&source.value);
-            let visible = self.entries.borrow().panels.iter().any(|(id, value)| {
-                *value == source.value && (pose.active == Some(*id) || pose.outgoing == Some(*id))
-            });
+            let panel = self
+                .entries
+                .borrow()
+                .panels
+                .iter()
+                .find_map(|(&id, value)| (*value == source.value).then_some(id));
+            let visible =
+                panel.is_some_and(|id| pose.active == Some(id) || pose.outgoing == Some(id));
             let desired = source.keep_mounted || selected || visible;
-            if source.sync(desired, &context)? && selected {
+            let retiring = if desired {
+                None
+            } else {
+                panel.and_then(|id| hierarchy.panel(id))
+            };
+            if source.sync(desired, &context, retiring)? && selected {
                 waiting = true;
             }
         }
@@ -80,6 +107,7 @@ impl<T: Clone + PartialEq + 'static> Source<T> {
         self: &Rc<Self>,
         desired: bool,
         menu: &NavigationMenuContext<T>,
+        retiring: Option<Rc<KeyboardScope>>,
     ) -> anyhow::Result<bool> {
         match self.status.get() {
             Status::Idle if desired => {
@@ -106,9 +134,15 @@ impl<T: Clone + PartialEq + 'static> Source<T> {
             Status::Mounted(child) if !desired => {
                 let ticket = (self.remove)(child)?;
                 self.status.set(Status::Removing);
+                if let Some(panel) = &retiring {
+                    panel.retiring.set(true);
+                }
                 let source = Rc::downgrade(self);
                 let menu = menu.clone();
                 ticket.on_complete(move |outcome| {
+                    if let Some(panel) = retiring {
+                        panel.retiring.set(false);
+                    }
                     if let Some(source) = source.upgrade() {
                         source.status.set(
                             if matches!(outcome, DynMutationOutcome::Committed { .. }) {

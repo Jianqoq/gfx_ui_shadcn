@@ -11,7 +11,7 @@ use gfx_ui::{
     elements::{Rect, Text},
     interaction::ActivationKeys,
     layout::StyleExt,
-    lib::taffy::LengthPercentage,
+    lib::taffy::{Dimension, LengthPercentage},
     motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, RectShadow},
@@ -52,7 +52,7 @@ pub(super) struct ActionSkin {
 }
 pub(super) struct ActionStyle {
     pub active: StateCell<bool>,
-    pub content: bool,
+    pub content: StateCell<bool>,
     pub trigger: Option<NavigationMenuTriggerStyle>,
 }
 
@@ -100,22 +100,30 @@ impl ActionStyle {
         root.pad_left(&horizontal).pad_right(&horizontal);
         if let Some(style) = self.trigger {
             root.height(px(style.height))
+                .width(Dimension::max_content())
                 .justify_content(justify_center());
         } else {
             root.pad_top(px(8.0)).pad_bottom(px(8.0));
         }
-        let content = self.content;
+        let content = self.content.clone();
         let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
-        root.border_radius(&b.cell([tokens.dependency(), style.dependency()], move || {
-            BorderRadius::all(
-                tokens.get_val().radius
-                    * match (style.get_val(), content) {
-                        (Style::Nova, false) => 1.0,
-                        (Style::Nova, true) | (Style::Vega, false) => 0.8,
-                        (Style::Vega, true) => 0.6,
-                    },
-            )
-        }));
+        root.border_radius(&b.cell(
+            [
+                tokens.dependency(),
+                style.dependency(),
+                content.dependency(),
+            ],
+            move || {
+                BorderRadius::all(
+                    tokens.get_val().radius
+                        * match (style.get_val(), content.get_val()) {
+                            (Style::Nova, false) => 1.0,
+                            (Style::Nova, true) | (Style::Vega, false) => 0.8,
+                            (Style::Vega, true) => 0.6,
+                        },
+                )
+            },
+        ));
         let (active, focused, interaction, tokens) = (
             self.active,
             skin.focused.clone(),
@@ -151,15 +159,23 @@ impl ActionStyle {
         // Base uses aria-disabled for focusable triggers. The CSS :disabled
         // opacity rule does not match those triggers, while focus styling still applies.
         let (state, tokens) = (skin.control.state.clone(), theme.tokens.clone());
+        let content = self.content;
         root.shadow(
             RectShadow::new(0.0, 0.0, 0.0).spread(3.0).outer(),
-            b.value([state.dependency(), tokens.dependency()], move || {
-                Brush::Solid(if !content && state.get_val().focused {
-                    alpha(tokens.get_val().ring, 0.5)
-                } else {
-                    Color::TRANSPARENT
-                })
-            }),
+            b.value(
+                [
+                    state.dependency(),
+                    tokens.dependency(),
+                    content.dependency(),
+                ],
+                move || {
+                    Brush::Solid(if !content.get_val() && state.get_val().focused {
+                        alpha(tokens.get_val().ring, 0.5)
+                    } else {
+                        Color::TRANSPARENT
+                    })
+                },
+            ),
         );
     }
 }
@@ -170,7 +186,7 @@ pub(super) fn label(
     theme: &Theme,
     label: &str,
     medium: bool,
-    content: bool,
+    content: StateCell<bool>,
 ) {
     let tokens = theme.tokens.clone();
     text.wrap(TextWrap::None);
@@ -182,12 +198,14 @@ pub(super) fn label(
         } else {
             TextWeight::NORMAL
         })
-        .color(&b.cell([tokens.dependency()], move || {
-            let tokens = tokens.get_val();
-            if content {
-                tokens.popover_foreground
-            } else {
-                tokens.foreground
-            }
-        }));
+        .color(
+            &b.cell([tokens.dependency(), content.dependency()], move || {
+                let tokens = tokens.get_val();
+                if content.get_val() {
+                    tokens.popover_foreground
+                } else {
+                    tokens.foreground
+                }
+            }),
+        );
 }

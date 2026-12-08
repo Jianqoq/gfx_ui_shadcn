@@ -18,6 +18,10 @@ use gfx_ui::{
     prelude::*,
     var::StateCell,
 };
+use std::rc::Rc;
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) struct PanelStyle(pub bool);
 
 #[derive(Clone)]
 pub struct NavigationMenuContentContext<T: Clone + PartialEq + 'static = usize> {
@@ -40,14 +44,19 @@ pub struct NavigationMenuContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[default(None)]
     inherited_direction: Option<scoped::Provider<Direction>>,
     #[default(None)]
-    keyboard_scope: Option<KeyboardScope>,
+    _panel_style: Option<scoped::Provider<PanelStyle>>,
+    #[default(None)]
+    keyboard_scope: Option<Rc<KeyboardScope>>,
 }
 
 impl<W: Widget + StyleExt + 'static> NavigationMenuContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         self.inherited_direction = Some(scoped::Provider::inherited(ctx, self.root.as_ref())?);
-        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref())?);
+        let panel_style = scoped::Provider::new(ctx, self.root.as_ref())?;
+        panel_style.value().set(PanelStyle(true));
+        self._panel_style = Some(panel_style);
+        self.keyboard_scope = Some(KeyboardScope::new(ctx, self.root.as_ref(), true)?);
         self.root
             .color(Color::TRANSPARENT)
             .visible(false)
