@@ -268,9 +268,13 @@ impl<W: CalendarSurface> CalendarRender<W> {
                 motion: motion.clone(),
                 frozen_selection: None,
             });
-            batch
-                .push_with::<MonthWidget, _>(move |month, ctx| month.configure(ctx, &view))
-                .map_err(anyhow::Error::new)?;
+            if let Some(template) = &config.props.month_template {
+                template.install(&mut batch, view)?;
+            } else {
+                batch
+                    .push_with::<MonthWidget, _>(move |month, ctx| month.configure(ctx, &view))
+                    .map_err(anyhow::Error::new)?;
+            }
         }
         host.submit(batch).map_err(anyhow::Error::new)?;
         let t = theme.tokens.clone();

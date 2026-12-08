@@ -1,5 +1,5 @@
 //! Assemble the picked month's outgoing paint from the same native visual parts.
-use super::{Caption, MonthView, MonthWidget};
+use super::{CalendarSurface, Caption, MonthView, MonthWidget};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
@@ -11,7 +11,7 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
-impl MonthWidget {
+impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
     pub(super) fn configure_motion(
         &mut self,
         ctx: &mut BuildContext,

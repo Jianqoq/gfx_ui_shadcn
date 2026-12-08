@@ -1,6 +1,9 @@
-//! Authored native Calendar root, its own children, and its own pointer handler.
+//! Authored native Calendar, month and grid roots retain their contents and interaction.
 use gfx_ui_shadcn::{
-    calendar::{CalendarEvents, CalendarMode, CalendarProps, CalendarRender, CalendarState},
+    calendar::{
+        CalendarEvents, CalendarMode, CalendarMonthTemplate, CalendarProps, CalendarRender,
+        CalendarState,
+    },
     gfx_ui::{
         Color,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -66,12 +69,38 @@ impl WidgetInit for Scene {
             CalendarProps {
                 mode: CalendarMode::Single { required: false },
                 today: Some(day),
+                month_template: Some(venue_month()),
                 ..Default::default()
             },
             CalendarEvents::default(),
         )?;
         Ok(())
     }
+}
+
+fn venue_month() -> CalendarMonthTemplate {
+    CalendarMonthTemplate::new::<DynChildren, DynChildren, _>(|month, grid, _, context| {
+        month.surface_mut().color(Color::rgba(231, 240, 251, 1.));
+        grid.surface_mut().color(Color::rgba(213, 238, 219, 1.));
+        let heading = context.month.map_state(|date| {
+            date.map(|date| format!("Period {date}"))
+                .unwrap_or_default()
+        });
+        let id = format!("period-{}", context.index);
+        month
+            .handle()
+            .push_with::<Text, _>(move |text, _| {
+                text.text(heading.clone())
+                    .font_size(13.)
+                    .color(Color::rgba(36, 57, 83, 1.))
+                    .automation_id(id)
+                    .semantic_role(SemanticRole::Heading)
+                    .accessible_name(&heading);
+                Ok(())
+            })
+            .map_err(anyhow::Error::new)?;
+        Ok(())
+    })
 }
 
 async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
@@ -81,6 +110,13 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     let before = calendar.snapshot().await?;
     anyhow::ensure!(before.role == SemanticRole::Group);
     anyhow::ensure!(before.name.as_deref() == Some("Exchange sessions"));
+    let month = ui.find_by_id("month-0").await?;
+    let grid = ui.find_by_id("month-0.grid").await?;
+    let month_id = month.snapshot().await?.id;
+    let first_grid = grid.snapshot().await?;
+    anyhow::ensure!(first_grid.role == SemanticRole::Grid);
+    anyhow::ensure!(first_grid.name.as_deref() == Some("October 2025"));
+    ui.wait_for_name("Period 2025-10-01").visible().await?;
     ui.click(
         (before.bounds.x + 3., before.bounds.y + 3.),
         MouseButton::Left,
@@ -107,7 +143,17 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     );
     let after = calendar.snapshot().await?;
     anyhow::ensure!(after.id == before.id && after.name == before.name);
+    anyhow::ensure!(month.snapshot().await?.id == month_id);
+    let current_grid = grid.snapshot().await?;
+    anyhow::ensure!(current_grid.id == first_grid.id);
+    anyhow::ensure!(current_grid.name.as_deref() == Some("November 2025"));
+    ui.wait_for_name("Period 2025-11-01").visible().await?;
     ui.wait_until_idle(Duration::from_secs(4)).await?;
+    let bounds = current_grid.bounds;
+    let grid_fill = ui
+        .screenshot_logical((bounds.x as u32 + 1, bounds.y as u32 + 1, 1, 1))
+        .await?;
+    anyhow::ensure!(grid_fill.rgba8() == [213, 238, 219, 255]);
     let heading = ui
         .find_by_id("exchange-heading")
         .await?
@@ -156,7 +202,8 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER])
     .spawn_automation_test(
         1,
-        AutomationScenario::new("calendar-render").step("Use an authored Calendar root", compare),
+        AutomationScenario::new("calendar-render")
+            .step("Use authored Calendar containers", compare),
     );
     AppRunner::new(Demo { window }).run(())
 }

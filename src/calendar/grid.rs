@@ -3,8 +3,8 @@ mod cell;
 mod motion;
 
 use super::{
-    CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarNavigationLayout,
-    CalendarSelection, CalendarVisual, CalendarWeek,
+    CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarMonthContext,
+    CalendarNavigationLayout, CalendarSelection, CalendarSurface, CalendarVisual, CalendarWeek,
     caption::Caption,
     content::VisualSlot,
     dates::{self, Month},
@@ -75,9 +75,9 @@ fn cell_size(style: Style) -> f32 {
 }
 
 #[component(hierarchy:root {previous caption_host {outgoing_caption caption} next after_nav grid {head weeks_host {outgoing_weeks weeks}}},initialize:initialize,prepare:prepare_motion)]
-pub(super) struct MonthWidget {
+pub(super) struct MonthWidget<M: CalendarSurface = Rect, G: CalendarSurface = Rect> {
     #[child]
-    root: Rect,
+    root: M,
     #[child]
     previous: Button,
     #[child]
@@ -92,7 +92,7 @@ pub(super) struct MonthWidget {
     #[overlay]
     after_nav: DynChildren,
     #[child]
-    grid: Rect,
+    grid: G,
     #[child]
     head: DynChildren,
     #[child]
@@ -112,9 +112,45 @@ pub(super) struct MonthWidget {
     #[default(None)]
     drawn_outgoing: Option<Rc<MonthTransition>>,
 }
-impl MonthWidget {
+impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let root = self.root.id();
+        let grid = self.grid.id();
+        if root != self.root.calendar_surface_mut().id()
+            || grid != self.grid.calendar_surface_mut().id()
+        {
+            return Err(anyhow::anyhow!(
+                "Calendar month and grid surfaces must be their native roots"
+            )
+            .into());
+        }
         self.bindings.attach(ctx, self.id())
+    }
+
+    pub(super) fn configure_authored_roots(
+        &mut self,
+        ctx: &mut BuildContext,
+        view: &MonthView,
+        configure: &impl Fn(
+            &mut M,
+            &mut G,
+            &mut BuildContext,
+            CalendarMonthContext,
+        ) -> gfx_ui::errors::Result<()>,
+    ) -> gfx_ui::errors::Result<()> {
+        let dates = view.month.clone();
+        let month = self
+            .bindings
+            .cell([dates.dependency()], move || dates.get_ref().date);
+        configure(
+            self.root.as_mut(),
+            self.grid.as_mut(),
+            ctx,
+            CalendarMonthContext {
+                index: view.index,
+                month: month.as_state().clone(),
+            },
+        )
     }
 
     pub fn configure(

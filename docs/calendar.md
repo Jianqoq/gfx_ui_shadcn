@@ -63,6 +63,11 @@ the activation callback and native focus.
   The focus hook belongs to the Calendar's internal body, so setup and reconfiguration
   preserve the authored root's input handlers. The `calendar_render` example checks
   the authored child, pointer activation and keyboard focus across a month change.
+- `CalendarProps::month_template` accepts a `CalendarMonthTemplate` with typed native
+  containers for a month and its date grid. Its callback runs after the component
+  applies its layout and accessibility settings. It receives the live period and index.
+  The month and grid keep their native identities across navigation. The
+  `calendar_render` example supplies a custom grid fill and a live period label.
 - Month navigation updates retained day slots. Native focus tracks the civil day
   separately from its slot. Keyboard navigation preserves the focused day across
   selection and transfers focus when the target moves. External month changes clear

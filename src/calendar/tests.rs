@@ -4,31 +4,29 @@ use super::{
     *,
 };
 use crate::{test_frames::idle, theme::Theme};
-use gfx_ui::{build::Widget, testing::with_build_context};
+use gfx_ui::{build::Widget, elements::Rect, macros::component, testing::with_build_context};
 use std::{cell::RefCell, rc::Rc};
 
 fn date(value: &str) -> CalendarDate {
     value.parse().unwrap()
 }
 
+#[component(hierarchy:root {inner})]
+struct NestedSurface {
+    #[child]
+    root: Rect,
+    #[child]
+    inner: Rect,
+}
+
+impl CalendarSurface for NestedSurface {
+    fn calendar_surface_mut(&mut self) -> &mut Rect {
+        self.inner.as_mut()
+    }
+}
+
 #[test]
 fn authored_calendar_surface_must_be_the_native_root() {
-    use gfx_ui::{elements::Rect, macros::component};
-
-    #[component(hierarchy:root {inner})]
-    struct NestedSurface {
-        #[child]
-        root: Rect,
-        #[child]
-        inner: Rect,
-    }
-
-    impl CalendarSurface for NestedSurface {
-        fn calendar_surface_mut(&mut self) -> &mut Rect {
-            self.inner.as_mut()
-        }
-    }
-
     with_build_context(|ctx| {
         let error = CalendarRender::<NestedSurface>::build(ctx)
             .err()
@@ -37,6 +35,30 @@ fn authored_calendar_surface_must_be_the_native_root() {
             error
                 .to_string()
                 .contains("CalendarRender requires a surface on the authored root")
+        );
+    });
+}
+
+#[test]
+fn authored_month_and_grid_surfaces_must_be_their_native_roots() {
+    with_build_context(|ctx| {
+        let error = grid::MonthWidget::<NestedSurface>::build(ctx)
+            .err()
+            .expect("an authored month cannot expose a foreign surface");
+        assert!(
+            error
+                .to_string()
+                .contains("Calendar month and grid surfaces must be their native roots")
+        );
+    });
+    with_build_context(|ctx| {
+        let error = grid::MonthWidget::<Rect, NestedSurface>::build(ctx)
+            .err()
+            .expect("an authored grid cannot expose a foreign surface");
+        assert!(
+            error
+                .to_string()
+                .contains("Calendar month and grid surfaces must be their native roots")
         );
     });
 }

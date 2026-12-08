@@ -7,6 +7,7 @@ mod day;
 mod grid;
 mod locale;
 mod model;
+mod month_template;
 mod motion;
 mod numerals;
 mod root;
@@ -21,6 +22,7 @@ pub use jiff::{
 };
 pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
 pub use model::{CalendarContext, CalendarGridMonth, CalendarGridWeek, CalendarSnapshot};
+pub use month_template::{CalendarMonthContext, CalendarMonthTemplate};
 pub use numerals::CalendarNumerals;
 pub use root::{Calendar, CalendarRender, CalendarSurface};
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
@@ -121,6 +123,7 @@ pub struct CalendarProps {
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
     /// Optional native content for each interactive date.
     pub day_button_content: Option<CalendarDayButtonContent>,
+    pub month_template: Option<CalendarMonthTemplate>,
     /// Optional native content for passive dates.
     pub day_cell_content: Option<CalendarDayCellContent>,
     pub caption_content: Option<CalendarCaptionContent>,
@@ -166,6 +169,7 @@ impl Default for CalendarProps {
             chevrons: CalendarChevrons::default(),
             day_button_style: None,
             day_button_content: None,
+            month_template: None,
             day_cell_content: None,
             caption_content: None,
             week_number_content: None,
