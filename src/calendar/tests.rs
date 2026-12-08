@@ -64,6 +64,20 @@ fn authored_month_and_grid_surfaces_must_be_their_native_roots() {
 }
 
 #[test]
+fn authored_week_surface_must_be_its_native_root() {
+    with_build_context(|ctx| {
+        let error = grid::WeekRow::<NestedSurface>::build(ctx)
+            .err()
+            .expect("an authored week cannot expose a foreign surface");
+        assert!(
+            error
+                .to_string()
+                .contains("Calendar week surface must be its native root")
+        );
+    });
+}
+
+#[test]
 fn civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary() {
     let p = CalendarProps {
         iso_week: true,

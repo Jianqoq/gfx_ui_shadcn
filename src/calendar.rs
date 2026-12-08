@@ -12,6 +12,7 @@ mod motion;
 mod numerals;
 mod root;
 mod selection;
+mod week_template;
 
 pub use arithmetic::{CalendarArithmetic, GregorianCalendarArithmetic};
 pub use content::CalendarVisual;
@@ -26,6 +27,7 @@ pub use month_template::{CalendarMonthContext, CalendarMonthTemplate};
 pub use numerals::CalendarNumerals;
 pub use root::{Calendar, CalendarRender, CalendarSurface};
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
+pub use week_template::{CalendarWeekContext, CalendarWeekTemplate};
 
 use crate::{button::ButtonVariant, direction::Direction};
 use gfx_ui::{
@@ -124,6 +126,7 @@ pub struct CalendarProps {
     /// Optional native content for each interactive date.
     pub day_button_content: Option<CalendarDayButtonContent>,
     pub month_template: Option<CalendarMonthTemplate>,
+    pub week_template: Option<CalendarWeekTemplate>,
     /// Optional native content for passive dates.
     pub day_cell_content: Option<CalendarDayCellContent>,
     pub caption_content: Option<CalendarCaptionContent>,
@@ -170,6 +173,7 @@ impl Default for CalendarProps {
             day_button_style: None,
             day_button_content: None,
             month_template: None,
+            week_template: None,
             day_cell_content: None,
             caption_content: None,
             week_number_content: None,

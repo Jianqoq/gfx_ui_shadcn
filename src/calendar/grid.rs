@@ -5,12 +5,14 @@ mod motion;
 use super::{
     CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarMonthContext,
     CalendarNavigationLayout, CalendarSelection, CalendarSurface, CalendarVisual, CalendarWeek,
+    CalendarWeekContext,
     caption::Caption,
     content::VisualSlot,
     dates::{self, Month},
     model::Config,
     motion::{MonthMotion, MonthTransition},
     root::{Nav, configure_nav, position_nav_overlay, row},
+    week_template::ConfigureWeek,
 };
 use crate::{
     bindings::Bindings,
@@ -266,9 +268,13 @@ impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
         let mut batch = weeks.batch();
         for row in 0..6 {
             let v = view.clone();
-            batch
-                .push_with::<WeekRow, _>(move |week, ctx| week.configure(ctx, &v, row))
-                .map_err(anyhow::Error::new)?;
+            if let Some(template) = &view.config.props.week_template {
+                template.install(&mut batch, v, row)?;
+            } else {
+                batch
+                    .push_with::<WeekRow, _>(move |week, ctx| week.configure(ctx, &v, row, None))
+                    .map_err(anyhow::Error::new)?;
+            }
         }
         weeks.submit(batch).map_err(anyhow::Error::new)?;
         Ok(())
@@ -354,9 +360,9 @@ impl Heading {
 }
 
 #[component(hierarchy:root {number {label custom} cells},initialize:initialize)]
-struct WeekRow {
+pub(super) struct WeekRow<W: CalendarSurface = Rect> {
     #[child]
-    root: Rect,
+    root: W,
     #[child]
     number: Rect,
     #[child]
@@ -368,15 +374,21 @@ struct WeekRow {
     #[default(Bindings::default())]
     bindings: Bindings,
 }
-impl WeekRow {
+impl<W: CalendarSurface> WeekRow<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let root = self.root.id();
+        if root != self.root.calendar_surface_mut().id() {
+            return Err(anyhow::anyhow!("Calendar week surface must be its native root").into());
+        }
         self.bindings.attach(ctx, self.id())
     }
-    fn configure(
+
+    pub(super) fn configure(
         &mut self,
-        _ctx: &mut BuildContext,
+        ctx: &mut BuildContext,
         view: &Rc<MonthView>,
         row: usize,
+        authored: Option<&ConfigureWeek<W>>,
     ) -> gfx_ui::errors::Result<()> {
         let b = &self.bindings;
         let week_number = view.config.props.show_week_number;
@@ -405,9 +417,9 @@ impl WeekRow {
             .align_items(align_center())
             .automation_id(format!("month-{}.week-{row}.number", view.index))
             .semantic_role(SemanticRole::RowHeader);
-        if week_number {
+        let data = (week_number || authored.is_some()).then(|| {
             let m = view.month.clone();
-            let n = b.cell([m.dependency()], move || {
+            b.cell([m.dependency()], move || {
                 let month = m.get_ref();
                 let week = month.weeks.get(row)?;
                 Some(CalendarWeek {
@@ -415,7 +427,10 @@ impl WeekRow {
                     first: *week.days.first()?,
                     last: *week.days.last()?,
                 })
-            });
+            })
+        });
+        if week_number {
+            let n = data.as_ref().unwrap();
             let source = n.clone();
             let locale = view.config.props.locale.clone();
             self.number
@@ -457,6 +472,17 @@ impl WeekRow {
                 .map_err(anyhow::Error::new)?;
         }
         host.submit(batch).map_err(anyhow::Error::new)?;
+        if let (Some(configure), Some(data)) = (authored, data) {
+            configure(
+                self.root.as_mut(),
+                ctx,
+                CalendarWeekContext {
+                    month_index: view.index,
+                    row_index: row,
+                    week: data.as_state().clone(),
+                },
+            )?;
+        }
         Ok(())
     }
 }

@@ -2,7 +2,7 @@
 use gfx_ui_shadcn::{
     calendar::{
         CalendarEvents, CalendarMode, CalendarMonthTemplate, CalendarProps, CalendarRender,
-        CalendarState,
+        CalendarState, CalendarWeekTemplate,
     },
     gfx_ui::{
         Color,
@@ -14,7 +14,7 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::{app, component},
         prelude::{pct, px},
-        semantics::{AutomationValue, SemanticRole},
+        semantics::{AutomationValue, SemanticRole, SemanticText},
         var::StateCell,
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
@@ -70,6 +70,7 @@ impl WidgetInit for Scene {
                 mode: CalendarMode::Single { required: false },
                 today: Some(day),
                 month_template: Some(venue_month()),
+                week_template: Some(venue_week()),
                 ..Default::default()
             },
             CalendarEvents::default(),
@@ -103,6 +104,22 @@ fn venue_month() -> CalendarMonthTemplate {
     })
 }
 
+fn venue_week() -> CalendarWeekTemplate {
+    CalendarWeekTemplate::new::<DynChildren, _>(|row, _, context| {
+        if context.row_index == 0 {
+            row.surface_mut().color(Color::rgba(245, 236, 205, 1.));
+            row.accessible_name(SemanticText::computed(move || {
+                context
+                    .week
+                    .get_val()
+                    .map(|week| format!("Week beginning {}", week.first))
+                    .unwrap_or_default()
+            }));
+        }
+        Ok(())
+    })
+}
+
 async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("exchange-heading").visible().await?;
     ui.wait_until_idle(Duration::from_secs(4)).await?;
@@ -112,10 +129,14 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     anyhow::ensure!(before.name.as_deref() == Some("Exchange sessions"));
     let month = ui.find_by_id("month-0").await?;
     let grid = ui.find_by_id("month-0.grid").await?;
+    let week = ui.find_by_id("month-0.week-0").await?;
     let month_id = month.snapshot().await?.id;
     let first_grid = grid.snapshot().await?;
     anyhow::ensure!(first_grid.role == SemanticRole::Grid);
     anyhow::ensure!(first_grid.name.as_deref() == Some("October 2025"));
+    let first_week = week.snapshot().await?;
+    anyhow::ensure!(first_week.role == SemanticRole::Row);
+    anyhow::ensure!(first_week.name.as_deref() == Some("Week beginning 2025-09-28"));
     ui.wait_for_name("Period 2025-10-01").visible().await?;
     ui.click(
         (before.bounds.x + 3., before.bounds.y + 3.),
@@ -147,6 +168,9 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     let current_grid = grid.snapshot().await?;
     anyhow::ensure!(current_grid.id == first_grid.id);
     anyhow::ensure!(current_grid.name.as_deref() == Some("November 2025"));
+    let current_week = week.snapshot().await?;
+    anyhow::ensure!(current_week.id == first_week.id);
+    anyhow::ensure!(current_week.name.as_deref() == Some("Week beginning 2025-10-26"));
     ui.wait_for_name("Period 2025-11-01").visible().await?;
     ui.wait_until_idle(Duration::from_secs(4)).await?;
     let bounds = current_grid.bounds;
@@ -154,6 +178,11 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
         .screenshot_logical((bounds.x as u32 + 1, bounds.y as u32 + 1, 1, 1))
         .await?;
     anyhow::ensure!(grid_fill.rgba8() == [213, 238, 219, 255]);
+    let bounds = current_week.bounds;
+    let week_fill = ui
+        .screenshot_logical((bounds.x as u32 + 1, bounds.y as u32 + 1, 1, 1))
+        .await?;
+    anyhow::ensure!(week_fill.rgba8() == [245, 236, 205, 255]);
     let heading = ui
         .find_by_id("exchange-heading")
         .await?

@@ -938,6 +938,7 @@
         "calendar_range_length_uses_the_authored_calendar_distance",
         "authored_calendar_surface_must_be_the_native_root",
         "authored_month_and_grid_surfaces_must_be_their_native_roots",
+        "authored_week_surface_must_be_its_native_root",
         "examples/calendar_render.rs",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",

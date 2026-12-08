@@ -68,6 +68,10 @@ the activation callback and native focus.
   applies its layout and accessibility settings. It receives the live period and index.
   The month and grid keep their native identities across navigation. The
   `calendar_render` example supplies a custom grid fill and a live period label.
+- `CalendarProps::week_template` accepts a `CalendarWeekTemplate` with an authored
+  native row container. The callback receives the month and row indices and the
+  live week number and date bounds. The row keeps its native role and uses the
+  same template for outgoing paint during a month transition.
 - Month navigation updates retained day slots. Native focus tracks the civil day
   separately from its slot. Keyboard navigation preserves the focused day across
   selection and transfers focus when the target moves. External month changes clear
