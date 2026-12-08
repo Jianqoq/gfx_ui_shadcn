@@ -3,6 +3,7 @@ use crate::{bindings::Bindings, scoped};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
+    ids::ElementId,
     layout::StyleExt,
     macros::component,
     text::{TextDirection, TextStyle, TextStyleOverlay},
@@ -103,6 +104,16 @@ pub fn use_layout_direction(
 ) -> gfx_ui::errors::Result<LayoutDirectionReading> {
     Ok(LayoutDirectionReading(scoped::Reading::new_source(
         ctx, owner,
+    )?))
+}
+
+pub(crate) fn use_layout_direction_at(
+    ctx: &mut BuildContext,
+    host: &impl Widget,
+    id: ElementId,
+) -> gfx_ui::errors::Result<LayoutDirectionReading> {
+    Ok(LayoutDirectionReading(scoped::Reading::new_source_at(
+        ctx, host, id,
     )?))
 }
 

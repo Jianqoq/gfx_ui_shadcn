@@ -191,11 +191,19 @@ coordinate compensation. Two opposite intersection corners still differ by up to
 this capture because browser/native stroke contour antialiasing differs; complete raster parity
 remains open. No Tileink pixel-fitting contract or global App alignment is changed.
 
-Groups overlap non-last direct children by 8px and give only direct Avatar roots the source's
-2px background ring. Count uses 32px normally, 40px for a large descendant and 24px for any small
-descendant (small wins when mixed). Hidden DOM-equivalent avatar descendants still participate in
-`:has` size selectors. Structural facts are cached by actual membership/source revisions; they do
-not rescan the tree on stable frames. Theme tokens and content typography stay reactive.
+Groups apply an 8px negative inline-end margin to every non-last source element child,
+including ordinary wrappers. The previous per-Avatar physical right margin skipped wrappers
+and stayed on the wrong side in RTL. The group now projects normal owner-scoped margins
+through the native layout transaction. Each child's nearest `LayoutDirectionProvider`
+determines its inline-end side. Explicit child margins, including zero, take precedence.
+Hidden source elements still participate in last-child selection.
+
+Direct Avatar roots receive the source's 2px background ring. Count uses 32px normally,
+40px for a large descendant and 24px for any small descendant. Small wins when both sizes
+match. The source selector reads effective `data-size` on any mounted descendant, including
+hidden nodes and ordinary wrappers. Authored data attributes take precedence over the
+typed Avatar size declaration. Structural facts and margin targets are cached by their
+source revisions. Theme tokens and content typography stay reactive.
 
 Source Portal boundaries now stop the Avatar size, Group descendant and
 direct-child rules. Previously the selectors walked logical parents, so a
@@ -253,14 +261,19 @@ wrapped SVGs in Badge and Count, and independent Badge sizing. The matching
 Chromium fixture uses the same live size changes in Nova and Vega light/dark.
 The Portal fixture moves one real React Portal target in and out of a small
 Avatar and verifies that the same badge, SVG and fallback update. The native
-regressions exercise a real DialogPortal and verify Group sizing and last-child
-updates when a source boundary changes without a logical tree mutation.
+regressions exercise a real DialogPortal and verify Group sizing when a source boundary
+changes without a logical tree mutation. `tests/avatar/group_layout.rs` tests live direction
+changes, local direction overrides, ordinary wrappers, hidden last children, explicit zero
+margins, and live size attributes with their authored removal. A native layout test
+also moves the source boundary without reparenting the underlying Taffy nodes and
+verifies that the previous last-child margin returns.
 `reference/capture-avatars.mjs` mounts all six actual pinned official parts, both Nova/Vega styles
-and light/dark themes. `examples/avatars.rs` opens real native windows from the same 20 authored
-cases; it checks passive semantics and records actual pixels/boxes. `tools/verify_avatars.py`
-compares 404 nonempty native/browser boxes (maximum deviation 0.010406px) and
-444 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
-stroke transect samples, 36 overlap pixels and 32 visible Badge stroke samples. The overlap
+and light/dark themes. `examples/avatars.rs` opens real native windows from the same 22 authored
+cases and records passive semantics, pixels and layout bounds. `tools/verify_avatars.py`
+compares 476 nonempty native/browser boxes (maximum deviation 0.010406px) and
+452 paint samples, including 56 text-free image/border/blend pixels, 320 SVG
+stroke transect samples, 36 overlap pixels, 32 visible Badge stroke samples and eight
+LTR/RTL Count fills. The overlap
 cases cover a group, independent Avatars, adjacent groups, a hard-clipped row, zero and nonzero
 translation, full opacity, and zero-radius blur with and without a transformed translucent
 ancestor. Each overlap pixel distinguishes the foreground badge from the following Avatar's
@@ -269,11 +282,16 @@ Fractional side edges use geometry comparison because native and browser pixel
 coverage differs there. The renderer regression validates pixels and hit targets in immediate
 and retained DX12 recordings and checks redraws when the identity effects are added or removed.
 
+For each style, the native example also shrinks, enlarges and restores the real window
+through `resize_logical`. It verifies the presented backing size and checks that all four
+LTR/RTL Count IDs, bounds and paint samples survive each resize.
+
 An offscreen DX12 comparison using `CaptureSize` and Chromium device scale at 125%, 150% and
-200% covered all 20 cases in Nova/Vega light and dark. It matched 1,212 geometry boxes within
-0.010407px, 108 overlap samples within one RGB code value, and all 96 Badge stroke-arm
-visibility checks. Static transforms and filters are set on the first native frame. SVG
-intersection coverage and fractional raster phase still differ at individual pixels.
+200% covered all 22 cases in Nova/Vega light and dark. It matched 1,428 geometry boxes within
+0.010407px, 108 overlap samples within one RGB code value, 24 LTR/RTL Count fills within three
+levels, and all 96 Badge stroke-arm visibility checks. Static transforms and filters are set
+on the first native frame. SVG intersection coverage and fractional raster phase still differ
+at individual pixels.
 
 ```text
 cargo test --release --features dx12
@@ -314,6 +332,11 @@ cropped a wide replacement and restored the full fallback slot after removal.
 The nested effect update passed 1,793 workspace Release tests across 184 suites, including
 the independent source-install consumer, with seven ignored. Documentation tests, Rustfmt,
 strict Release Clippy, and all four native Avatar and UI Automation profiles passed.
+
+The group layout update passed 1,798 workspace Release tests across 184 suites, with seven
+ignored. The standalone CLI consumer installed Avatar and its direction dependencies from
+source, compiled with warnings denied, and verified both ordinary child margins in native
+layout.
 
 ## Remaining fidelity gates
 

@@ -9,7 +9,7 @@ const server=await createServer({
 });let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
- const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
+ const page=await browser.newPage({viewport:{width:1040,height:1080},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"]) {
   await page.goto(`http://127.0.0.1:4185/?scene=avatars&style=${style}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
   const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n),after=getComputedStyle(n,"::after");return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},display:s.display,font:s.fontSize,line:s.lineHeight,color:s.color,background:s.backgroundColor,radius:s.borderRadius,margin:[s.marginLeft,s.marginRight],status:n.getAttribute('data-image-loading-status'),after:{blend:after.mixBlendMode,border:after.borderWidth,color:after.borderColor}}}));
@@ -20,6 +20,12 @@ try {
   assert.equal(get("badge-small-badge-icon").display,"none");assert.equal(get("group-mixed-count").box.width,24);assert.equal(get("group-hidden-count").box.width,24);
   assert.equal(get("default").after.blend,"darken");assert.equal(rows.find(r=>r.id==='dark-default').after.blend,"lighten");
   for (const mode of ["light", "dark"]) {
+    for (const [direction, offsets, countWidth] of [["ltr", [0,24,48], 40], ["rtl", [108,84,68], 24]]) {
+      const box = part => rows.find(row => row.id === `${mode}-${direction}-wrapped-${part}`).box;
+      const origin = box("group").x;
+      assert.deepEqual(["first", "wrapper", "count"].map(part => box(part).x - origin), offsets);
+      assert.equal(box("count").width, countWidth);
+    }
     const promoted = ["group-default", "standalone-overlap", "cross-group-overlap", "clipped-overlap", "opaque-overlap"];
     const isolated = ["identity-transform-overlap", "translated-overlap", "identity-blur-overlap", "nested-filter-overlap"];
     for (const group of [...promoted, ...isolated]) {

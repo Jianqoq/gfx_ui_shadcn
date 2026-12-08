@@ -375,6 +375,23 @@ impl<V: Value> Reading<V> {
         )
     }
 
+    /// Caller prepares the scope after registering the complete set of element readings.
+    pub(crate) fn new_source_at(
+        ctx: &mut BuildContext,
+        host: &impl Widget,
+        id: ElementId,
+    ) -> gfx_ui::errors::Result<Self> {
+        ctx.validate_owner(id)?;
+        Self::register_at(
+            ctx,
+            host,
+            id,
+            Lookup::Source {
+                ancestors_only: false,
+            },
+        )
+    }
+
     /// First matching authored declaration in the physical source chain. All candidates are
     /// observed, including shadowed declarations and values that do not currently match.
     pub fn new_source_matching(
@@ -397,25 +414,34 @@ impl<V: Value> Reading<V> {
         owner: &impl Widget,
         lookup: Lookup<V>,
     ) -> gfx_ui::errors::Result<Self> {
-        let registry = Registry::<V>::get(ctx, owner)?;
+        let reading = Self::register_at(ctx, owner, owner.id(), lookup)?;
+        reading.prepare(ctx)?;
+        Ok(reading)
+    }
+
+    fn register_at(
+        ctx: &mut BuildContext,
+        host: &impl Widget,
+        owner: ElementId,
+        lookup: Lookup<V>,
+    ) -> gfx_ui::errors::Result<Self> {
+        let registry = Registry::<V>::get(ctx, host)?;
         let shared = registry.upgrade().expect("window owns context registry");
-        shared.ensure_cleanup(ctx, owner.id())?;
+        shared.ensure_cleanup(ctx, owner)?;
         let lease = shared.lease();
+        let redraw = Rc::downgrade(&host.get_base().get_redraw_signal());
         if !matches!(lookup, Lookup::Logical) && shared.source.borrow().is_none() {
-            let projection = crate::data::Reading::new(
-                ctx,
-                Rc::downgrade(&owner.get_base().get_redraw_signal()),
-            );
+            let projection = crate::data::Reading::new(ctx, redraw.clone());
             shared.source.replace(Some(projection));
         }
         let entry = Rc::new(ReadingEntry {
-            owner: owner.id(),
+            owner,
             lookup,
             lease,
             alive: Cell::new(true),
             provider: Cell::new(None),
             value: StateCell::default(),
-            redraw: Rc::downgrade(&owner.get_base().get_redraw_signal()),
+            redraw,
             bindings: Bindings::default(),
         });
         shared
@@ -425,21 +451,19 @@ impl<V: Value> Reading<V> {
         shared
             .owners
             .borrow_mut()
-            .get_mut(&owner.id())
+            .get_mut(&owner)
             .unwrap()
             .readings
             .push(lease);
         shared.changed();
-        let reading = Self {
+        Ok(Self {
             _retirement: Retirement::new(&entry, &registry),
             member: Membership {
                 entry,
                 registry,
                 window: ctx.tree.scope().clone(),
             },
-        };
-        reading.prepare(ctx)?;
-        Ok(reading)
+        })
     }
     pub fn value(&self) -> StateCell<V> {
         self.member.entry.value.clone()

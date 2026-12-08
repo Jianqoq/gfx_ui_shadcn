@@ -12,6 +12,8 @@ use std::{
 };
 #[path = "support/frames.rs"]
 mod frames;
+#[path = "avatar/group_layout.rs"]
+mod group_layout;
 #[path = "avatar/render.rs"]
 mod render;
 #[path = "avatar/scope.rs"]

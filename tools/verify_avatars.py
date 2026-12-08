@@ -27,6 +27,11 @@ for case in references:
                     assert max(abs(x-y) for x,y in zip(a.getpixel(point),b.getpixel(point)))<=5,(style,name,'SVG stroke width/phase',point,a.getpixel(point),b.getpixel(point))
                     pixels+=1
     for mode in ['light','dark']:
+        for direction in ['ltr', 'rtl']:
+            box = source[f'{mode}-{direction}-wrapped-count']['box']
+            point = (round(box['x'] + 3), round(box['y'] + box['height'] / 2))
+            assert max(abs(x-y) for x,y in zip(a.getpixel(point),b.getpixel(point))) <= 3, (style,mode,direction,point)
+            pixels += 1
         for name in ('badge-default', 'badge-large'):
             icon = source[f'{mode}-{name}-badge-icon']['box']
             badge = source[f'{mode}-{name}-badge']['box']

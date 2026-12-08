@@ -2,6 +2,7 @@ use super::{
     AvatarContext, AvatarProps,
     children::{AvatarChildrenHandle, Layers},
     context,
+    group_spacing::GroupSpacing,
     outline::Outline,
     skin,
     structure::{Kind, Part},
@@ -10,6 +11,7 @@ use crate::theme::{Mode, Theme, Tokens};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Svg},
+    layout::StyleExt,
     macros::component,
 };
 use std::rc::Rc;
@@ -159,8 +161,51 @@ macro_rules! plain {
     };
 }
 plain!(AvatarBadge, Badge);
-plain!(AvatarGroup, Group);
 plain!(AvatarGroupCount, Count);
+
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
+pub struct AvatarGroup {
+    #[child]
+    pub root: DynChildren,
+    #[default(None)]
+    part: Option<Part>,
+    #[default(None)]
+    spacing: Option<GroupSpacing>,
+}
+
+impl AvatarGroup {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Group)?);
+        self.spacing = Some(GroupSpacing::new(ctx, self.root.as_ref())?);
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.part.as_ref().unwrap().prepare(ctx)?;
+        self.spacing
+            .as_ref()
+            .unwrap()
+            .prepare(ctx, self.root.as_ref())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+    ) -> gfx_ui::errors::Result<()> {
+        let part = self.part.as_ref().unwrap();
+        part.validate(ctx)?;
+        part.bindings.clear();
+        skin::install(ctx, &mut self.root, part, &theme.tokens)?;
+        let source = self.spacing.as_ref().unwrap().configure();
+        self.root
+            .layout_direction(&part.bindings.cell([source.dependency()], move || {
+                source.get_val().unwrap_or_default()
+            }));
+        Ok(())
+    }
+}
+
 /// Native SVG content helper for the source's direct-child SVG selectors; not a registry export.
 #[component(hierarchy:root)]
 pub struct AvatarIcon {

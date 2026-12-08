@@ -7,9 +7,11 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
+        automation::{Screenshot, UiAutomation},
         build::{BuildContext, WidgetInit},
         elements::DynChildren,
         macros::{app, component},
+        semantics::AutomationSnapshot,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER},
@@ -38,11 +40,65 @@ impl WidgetInit for Scene {
 struct Demo {
     window: Window<Scene>,
 }
+
+fn count_sample(frame: &Screenshot, client_width: u32, point: (f32, f32)) -> [u8; 4] {
+    let scale = frame.width() as f32 / client_width as f32;
+    let x = (point.0 * scale).round() as usize;
+    let y = (point.1 * scale).round() as usize;
+    assert!(x < frame.width() as usize && y < frame.height() as usize);
+    let index = (y * frame.width() as usize + x) * 4;
+    frame.rgba8()[index..index + 4].try_into().unwrap()
+}
+
+async fn verify_resize(
+    ui: &UiAutomation,
+    style: &str,
+    original: &AutomationSnapshot,
+    frame: &Screenshot,
+) -> anyhow::Result<()> {
+    let names = [
+        "light-ltr-wrapped-count",
+        "light-rtl-wrapped-count",
+        "dark-ltr-wrapped-count",
+        "dark-rtl-wrapped-count",
+    ];
+    let markers = names.map(|name| {
+        let node = original.unique_node_by_automation_id(name).unwrap();
+        let point = (node.bounds.x + 3., node.bounds.y + node.bounds.height / 2.);
+        (
+            name,
+            node.id,
+            node.bounds,
+            point,
+            count_sample(frame, 1040, point),
+        )
+    });
+    for (width, height) in [(900, 1040), (1160, 1140), (1040, fixture::HEIGHT)] {
+        let physical = ui.resize_logical(width, height).await?;
+        let snapshot = ui.semantics_snapshot().await?;
+        let resized = ui.screenshot_full().await?;
+        assert_eq!((resized.width(), resized.height()), physical);
+        for (name, id, bounds, point, pixel) in markers {
+            let node = snapshot.unique_node_by_automation_id(name).unwrap();
+            assert_eq!((node.id, node.bounds), (id, bounds), "{name} after resize");
+            assert_eq!(
+                count_sample(&resized, width, point),
+                pixel,
+                "{name} after resize"
+            );
+        }
+    }
+    println!(
+        "AvatarGroup resize {style}: three client sizes, four stable count bounds and paint samples"
+    );
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Avatar".into(),
         width: 1040,
-        height: 1000,
+        height: fixture::HEIGHT,
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -82,9 +138,9 @@ fn main() -> anyhow::Result<()> {
                     format!("artifacts/native-avatars-{style}.json"),
                     serde_json::to_string_pretty(&capture::metrics(&snapshot))?,
                 )?;
-                ui.screenshot_full()
-                    .await?
-                    .save(format!("artifacts/native-avatars-{style}.png"))?;
+                let frame = ui.screenshot_full().await?;
+                frame.save(format!("artifacts/native-avatars-{style}.png"))?;
+                verify_resize(&ui, style, &snapshot, &frame).await?;
                 Ok(())
             },
         );

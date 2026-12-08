@@ -29,10 +29,6 @@ pub(super) fn install(
         .flex_shrink(0.0)
         .position(Position::Relative);
     root.surface_mut().color(Color::TRANSPARENT);
-    let a = f.clone();
-    root.margin_right(&b.cell([a.dependency()], move || {
-        taffy::LengthPercentageAuto::length(if a.get_val().overlap { -8.0 } else { 0.0 })
-    }));
     if kind == Kind::Group {
         return Ok(());
     }

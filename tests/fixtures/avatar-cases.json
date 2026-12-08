@@ -238,5 +238,35 @@
       {"kind":"avatar","id":"nested-filter-overlap-a","size":"default","fallback":"AL","badge":true,"margin_right":-8,"blur":0},
       {"kind":"avatar","id":"nested-filter-overlap-b","size":"default","fallback":"AL"}
     ]
+  },
+  {
+    "kind": "row",
+    "id": "ltr-wrapped-row",
+    "width": 140,
+    "height": 40,
+    "children": [
+      {"kind":"group","id":"ltr-wrapped-group","direction":"ltr","width":140,"children":[
+        {"kind":"avatar","id":"ltr-wrapped-first","size":"default","fallback":"AL","badge":true},
+        {"kind":"wrapper","id":"ltr-wrapped-wrapper","data_size":"lg","children":[
+          {"kind":"avatar","id":"ltr-wrapped-second","size":"default","fallback":"AL"}
+        ]},
+        {"kind":"count","id":"ltr-wrapped-count","text":"+3"}
+      ]}
+    ]
+  },
+  {
+    "kind": "row",
+    "id": "rtl-wrapped-row",
+    "width": 140,
+    "height": 40,
+    "children": [
+      {"kind":"group","id":"rtl-wrapped-group","direction":"rtl","width":140,"children":[
+        {"kind":"avatar","id":"rtl-wrapped-first","size":"default","fallback":"AL","badge":true},
+        {"kind":"wrapper","id":"rtl-wrapped-wrapper","data_size":"sm","children":[
+          {"kind":"avatar","id":"rtl-wrapped-second","size":"default","fallback":"AL"}
+        ]},
+        {"kind":"count","id":"rtl-wrapped-count","text":"+3"}
+      ]}
+    ]
   }
 ]

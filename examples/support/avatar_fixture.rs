@@ -1,6 +1,7 @@
 //! Independent native composition of the same immutable Avatar source cases.
 use gfx_ui_shadcn::{
     avatar::*,
+    data::{Attributes, DataAttributes},
     gfx_ui::{
         build::{BuildContext, Widget},
         elements::{DynChildren, DynChildrenHandle, Text},
@@ -9,12 +10,15 @@ use gfx_ui_shadcn::{
         motion::{Motion, MotionProps, visual},
         prelude::*,
         utils::brush::ImageBrush,
+        var::State,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     style::Style,
     theme::{Mode, Theme},
 };
 use serde_json::Value;
 pub const ICON: &str = r#"<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8M8 4v8"/></svg>"#;
+pub const HEIGHT: u32 = 1080;
 pub fn cases() -> Value {
     serde_json::from_str(include_str!("../../tests/fixtures/avatar-cases.json")).unwrap()
 }
@@ -70,8 +74,8 @@ fn node(
             let motion_props = motion_props(&v);
             let configure = move |row: &mut Box<DynChildren>, _: &mut BuildContext<'_>| {
                 row.flex_direction(flex_row())
-                    .width(px(56.0))
-                    .height(px(32.0));
+                    .width(px(v["width"].as_f64().unwrap_or(56.0) as f32))
+                    .height(px(v["height"].as_f64().unwrap_or(32.0) as f32));
                 row.clip_children(v["clip"] == true).automation_id(id);
                 for child in v["children"].as_array().unwrap() {
                     node(&row.handle(), child, &theme, &mode)?;
@@ -90,14 +94,45 @@ fn node(
             .map_err(anyhow::Error::from)?;
         }
         "group" => {
-            host.push_with::<AvatarGroup, _>(move |g, ctx| {
+            let direction = match v["direction"].as_str() {
+                Some("ltr") => Some(LayoutDirection::Ltr),
+                Some("rtl") => Some(LayoutDirection::Rtl),
+                _ => None,
+            };
+            let configure = move |g: &mut Box<AvatarGroup>, ctx: &mut BuildContext<'_>| {
                 g.configure(ctx, &theme)?;
                 g.automation_id(id);
+                if let Some(width) = v["width"].as_f64() {
+                    g.width(px(width as f32));
+                }
                 if let Some(margin) = v["margin_right"].as_f64() {
                     g.margin_right(px(margin as f32));
                 }
                 for child in v["children"].as_array().unwrap() {
                     node(&g.root.handle(), child, &theme, &mode)?;
+                }
+                Ok(())
+            };
+            if let Some(direction) = direction {
+                host.push_with::<LayoutDirectionProvider<AvatarGroup>, _>(move |provider, ctx| {
+                    configure(&mut provider.root, ctx)?;
+                    provider.configure(ctx, direction)?;
+                    Ok(())
+                })
+            } else {
+                host.push_with::<AvatarGroup, _>(configure)
+            }
+            .map_err(anyhow::Error::from)?;
+        }
+        "wrapper" => {
+            host.push_with::<DataAttributes<DynChildren>, _>(move |wrapper, ctx| {
+                wrapper.automation_id(id);
+                let attributes = State::new(
+                    Attributes::default().with("size", v["data_size"].as_str().unwrap()),
+                );
+                wrapper.configure(ctx, &attributes)?;
+                for child in v["children"].as_array().unwrap() {
+                    node(&wrapper.root.handle(), child, &theme, &mode)?;
                 }
                 Ok(())
             })
@@ -230,7 +265,7 @@ fn node(
 }
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
     root.width(px(1040.0))
-        .min_height(px(1000.0))
+        .min_height(px(HEIGHT as f32))
         .flex_direction(flex_row())
         .align_items(align_stretch());
     for (mode, prefix) in [(Mode::Light, "light"), (Mode::Dark, "dark")] {
@@ -239,7 +274,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
             .push_with::<DynChildren, _>(move |panel, _ctx| {
                 panel
                     .width(px(520.0))
-                    .min_height(px(1000.0))
+                    .min_height(px(HEIGHT as f32))
                     .flex_direction(flex_column())
                     .align_items(align_start());
                 panel.surface_mut().color(theme.tokens.get_val().background);
