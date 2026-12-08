@@ -73,6 +73,7 @@ impl Caption {
             .semantic_role(SemanticRole::Group);
         let padding = view.length(b, |cell| cell);
         self.root.pad_left(&padding).pad_right(&padding);
+        options.style_layout(super::CalendarLayoutPart::MonthCaption, &mut self.root, ctx)?;
         let source = view.month.clone();
         let locale = options.locale.clone();
         let v = view.clone();
@@ -120,7 +121,7 @@ impl Caption {
     }
 }
 
-#[component(hierarchy:root {text arrow select ring},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {text arrow custom select ring},initialize:initialize,prepare:prepare)]
 struct Dropdown {
     #[child]
     root: Rect,
@@ -128,6 +129,8 @@ struct Dropdown {
     text: Text,
     #[child]
     arrow: Svg,
+    #[child]
+    custom: VisualSlot,
     #[child]
     select: NativeSelect,
     #[child]
@@ -174,27 +177,41 @@ impl Dropdown {
             .flex_direction(view.direction())
             .align_items(align_center())
             .gap(px(4.));
+        props.style_layout(
+            if month {
+                super::CalendarLayoutPart::MonthDropdown
+            } else {
+                super::CalendarLayoutPart::YearDropdown
+            },
+            &mut self.root,
+            ctx,
+        )?;
         caption_text(&mut self.text, view);
         let locale = props.locale.clone();
         let v = view.clone();
-        self.text.text(b.value([view.month.dependency()], move || {
-            let date = v.date();
-            if month {
-                locale.month(date, true)
-            } else {
-                locale.year(v.config.props.arithmetic.year_number(date))
-            }
-        }));
+        self.text.display(Display::Flex).visible(true).text(b.value(
+            [view.month.dependency()],
+            move || {
+                let date = v.date();
+                if month {
+                    locale.month(date, true)
+                } else {
+                    locale.year(v.config.props.arithmetic.year_number(date))
+                }
+            },
+        ));
         self.select.display(if with_select {
             Display::Flex
         } else {
             Display::None
         });
-        self.arrow.display(if with_select {
-            Display::Flex
-        } else {
-            Display::None
-        });
+        self.arrow
+            .display(if with_select {
+                Display::Flex
+            } else {
+                Display::None
+            })
+            .visible(with_select);
         self.ring.display(if with_select {
             Display::Flex
         } else {
@@ -272,6 +289,28 @@ impl Dropdown {
         let focus = self.select.use_embedded_trigger();
         self.choices
             .configure(&mut self.select, view, month, selected)?;
+        if let Some(content) = if month {
+            props.month_dropdown_content.as_ref()
+        } else {
+            props.year_dropdown_content.as_ref()
+        } {
+            let v = view.clone();
+            let date = b.cell([view.month.dependency()], move || v.date());
+            let ready = self.custom.ready.clone();
+            let stock = b.cell([ready.dependency()], move || !ready.get_val());
+            let show = stock.clone();
+            let display = b.cell([stock.dependency()], move || {
+                if show.get_val() {
+                    Display::Flex
+                } else {
+                    Display::None
+                }
+            });
+            self.text.display(&display).visible(&stock);
+            self.arrow.display(&display).visible(&stock);
+            self.custom.root.align_items(align_center());
+            content.install(&self.custom.root.handle(), date.as_state())?;
+        }
         let t = tokens.clone();
         let radius = b.cell([t.dependency()], move || {
             BorderRadius::all(t.get_val().radius * 0.8)

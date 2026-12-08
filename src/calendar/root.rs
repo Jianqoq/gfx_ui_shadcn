@@ -249,6 +249,11 @@ impl<W: CalendarSurface> CalendarRender<W> {
                     FlexDirection::Column
                 }
             }));
+        config.props.style_layout(
+            super::CalendarLayoutPart::Months,
+            self.months.surface_mut(),
+            ctx,
+        )?;
         let show_before = config.props.nav_layout == CalendarNavigationLayout::BeforeCaption
             && !config.props.hide_navigation;
         position_nav_overlay(self.before.root.as_mut(), show_before);
@@ -339,6 +344,9 @@ impl Nav {
         self.root.set_pointer_events(PointerEvents::None);
         self.previous.root.set_pointer_events(PointerEvents::Auto);
         self.next.root.set_pointer_events(PointerEvents::Auto);
+        config
+            .props
+            .style_layout(super::CalendarLayoutPart::Navigation, &mut self.root, ctx)?;
         Ok(())
     }
 }
@@ -449,6 +457,15 @@ pub(super) fn configure_nav(
         .border_radius(&b.cell([r.dependency()], move || {
             crate::button_group::ring_radius(r.get_val())
         }));
+    config.props.style_layout(
+        if next {
+            super::CalendarLayoutPart::Next
+        } else {
+            super::CalendarLayoutPart::Previous
+        },
+        &mut button.surface,
+        ctx,
+    )?;
     Ok(())
 }
 

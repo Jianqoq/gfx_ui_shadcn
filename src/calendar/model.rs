@@ -5,7 +5,7 @@ mod projection;
 pub use projection::{CalendarGridMonth, CalendarGridWeek};
 
 use super::{
-    CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents,
+    CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents, CalendarModifiers,
     CalendarNavigationTargets, CalendarProps, CalendarSelection, CalendarState, dates,
     dates::{Bounds, Month},
     motion::MonthMotion,
@@ -123,6 +123,11 @@ pub(super) struct Model(pub Rc<Inner>);
 #[derive(Clone)]
 pub struct CalendarContext(Weak<Inner>);
 impl CalendarContext {
+    /// Read the current configuration's authored date rules from a callback or native widget.
+    pub fn modifiers(&self) -> anyhow::Result<CalendarModifiers> {
+        Ok(self.model()?.config()?.props.modifiers.clone())
+    }
+
     pub(super) fn model(&self) -> anyhow::Result<Model> {
         self.0
             .upgrade()

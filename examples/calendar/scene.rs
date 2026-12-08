@@ -4,7 +4,7 @@ use gfx_ui_shadcn::{
     calendar::*,
     direction::Direction,
     gfx_ui::{
-        Color, Command as WindowCommand,
+        Brush, Color, Command as WindowCommand,
         build::{BuildContext, Widget},
         elements::{Rect, SvgDocument, Text},
         layout::StyleExt,
@@ -142,16 +142,43 @@ impl CalendarLocale for ReportingLocale {
     }
 }
 
-struct HighlightDate(CalendarDate);
+struct HighlightDate;
+
+fn authored_dropdown(month: bool) -> CalendarDropdownContent {
+    CalendarDropdownContent::new::<Text, _>(move |text, _, date| {
+        let labels = date.map_state(move |date| {
+            if month {
+                format!("Period {}", date.month())
+            } else {
+                format!("Reporting {}", date.year())
+            }
+        });
+        let colors = date.map_state(move |date| {
+            Brush::Solid(if !month {
+                Color::rgba(36, 123, 236, 1.)
+            } else if date.month() == 10 {
+                Color::rgba(14, 146, 93, 1.)
+            } else {
+                Color::rgba(205, 59, 102, 1.)
+            })
+        });
+        text.text(labels)
+            .color(colors)
+            .font_size(14.)
+            .line_height(20.);
+        Ok(())
+    })
+}
 
 impl CalendarDayButtonStyle for HighlightDate {
-    fn colors(
+    fn colors_with_modifiers(
         &self,
         day: CalendarDay,
+        modifiers: CalendarDateModifiers<'_>,
         _: ButtonVisualState,
         mut base: ControlColors,
     ) -> ControlColors {
-        if day.date == self.0 {
+        if modifiers.contains("booked") {
             base.background = if day.modifiers.selected {
                 Color::rgba(138, 31, 76, 1.)
             } else {
@@ -185,6 +212,14 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "custom-dropdown" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.caption_layout = CalendarCaption::Dropdown;
+                props.start_month = Some(date("2024-01-01"));
+                props.end_month = Some(date("2026-12-31"));
+                props.month_dropdown_content = Some(authored_dropdown(true));
+                props.year_dropdown_content = Some(authored_dropdown(false));
+            }
             "reporting-periods" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.caption_layout = CalendarCaption::Dropdown;
@@ -316,7 +351,9 @@ impl Scene {
             }
             "custom" => {
                 props.mode = CalendarMode::Single { required: false };
-                props.day_button_style = Some(Rc::new(HighlightDate(date("2025-10-20"))));
+                props.modifiers = CalendarModifiers::default()
+                    .with("booked", [CalendarMatcher::Date(date("2025-10-20"))]);
+                props.day_button_style = Some(Rc::new(HighlightDate));
             }
             "single" => {
                 props.mode = CalendarMode::Single { required: false };

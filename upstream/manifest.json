@@ -943,6 +943,8 @@
         "calendar_rejects_repeated_caption_month_values",
         "year_options_stop_when_the_authored_date_does_not_advance",
         "reference/check-calendar-date-choices.mjs",
+        "calendar_layout_style_runs_on_caption_controls_and_navigation_in_their_active_layout",
+        "named_date_modifiers_use_the_same_civil_day_in_both_displayed_months",
         "examples/calendar_render.rs",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",

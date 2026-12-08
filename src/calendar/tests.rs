@@ -78,6 +78,122 @@ fn authored_week_surface_must_be_its_native_root() {
 }
 
 #[test]
+fn calendar_layout_style_runs_on_caption_controls_and_navigation_in_their_active_layout() {
+    use CalendarLayoutPart::{
+        MonthCaption, MonthDropdown, Months, Navigation, Next, Previous, Weekdays, Weeks,
+        YearDropdown,
+    };
+
+    for (caption_layout, nav_layout, hide_navigation, expected) in [
+        (
+            CalendarCaption::Label,
+            CalendarNavigationLayout::AroundCaption,
+            false,
+            &[Months, Previous, Next, MonthCaption, Weekdays, Weeks][..],
+        ),
+        (
+            CalendarCaption::DropdownYears,
+            CalendarNavigationLayout::AfterCaption,
+            false,
+            &[
+                Months,
+                MonthCaption,
+                MonthDropdown,
+                YearDropdown,
+                Weekdays,
+                Weeks,
+                Previous,
+                Next,
+                Navigation,
+            ],
+        ),
+        (
+            CalendarCaption::Label,
+            CalendarNavigationLayout::BeforeCaption,
+            true,
+            &[Months, MonthCaption, Weekdays, Weeks],
+        ),
+    ] {
+        with_build_context(|ctx| {
+            let routed = Rc::new(RefCell::new(Vec::new()));
+            let record = routed.clone();
+            let mut calendar = Calendar::build(ctx).unwrap();
+            calendar
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &CalendarState::new(date("2025-10-01")),
+                    CalendarProps {
+                        caption_layout,
+                        nav_layout,
+                        hide_navigation,
+                        layout_style: Some(CalendarLayoutStyle::new(move |part, _, _| {
+                            record.borrow_mut().push(part);
+                            Ok(())
+                        })),
+                        ..Default::default()
+                    },
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+            idle(calendar.as_mut(), ctx, (880., 640.)).unwrap();
+            let routed = routed.borrow();
+            assert_eq!(routed.len(), expected.len(), "{routed:?}");
+            for &part in expected {
+                assert_eq!(
+                    routed.iter().filter(|&&seen| seen == part).count(),
+                    1,
+                    "{routed:?}"
+                );
+            }
+        });
+    }
+}
+
+#[test]
+fn named_date_modifiers_use_the_same_civil_day_in_both_displayed_months() {
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let target = date("2025-11-01");
+        let previous = date("2025-10-01");
+        let configuration = CalendarModifiers::default()
+            .with("booked", [CalendarMatcher::Date(target)])
+            .with(
+                "weekend",
+                [CalendarMatcher::Weekdays(vec![CalendarWeekday::Saturday])],
+            )
+            .with("empty", []);
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(previous),
+                CalendarProps {
+                    number_of_months: 2,
+                    modifiers: configuration,
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let cx = calendar.context();
+        let names = cx.modifiers().unwrap();
+        let outside = cx.day_at(target, previous).unwrap().unwrap();
+        let inside = cx.day_at(target, target).unwrap().unwrap();
+        assert!(outside.modifiers.outside);
+        assert!(!inside.modifiers.outside);
+        for day in [outside, inside] {
+            let matched = names.on(day.date);
+            assert!(matched.contains("booked"));
+            assert!(matched.contains("weekend"));
+            assert!(!matched.contains("empty"));
+            assert_eq!(matched.names().collect::<Vec<_>>(), ["booked", "weekend"]);
+        }
+        assert!(names.on(date("2025-10-31")).names().next().is_none());
+    });
+}
+
+#[test]
 fn calendar_rejects_repeated_caption_month_values() {
     struct RepeatedMonth;
 
@@ -693,13 +809,15 @@ fn static_dates_remain_square_when_a_new_caption_changes_the_grid_width() {
 #[test]
 fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
     use gfx_ui::motion::MotionPolicy;
-    use std::time::Duration;
+    use std::{cell::Cell, time::Duration};
 
     for (direction, sign) in [(Direction::Ltr, 1.0), (Direction::Rtl, -1.0)] {
         with_build_context(|ctx| {
             let theme = Theme::default();
             let mut calendar = Calendar::build(ctx).unwrap();
             let state = CalendarState::new(date("2025-10-15"));
+            let styled_weeks = Rc::new(Cell::new(0));
+            let styled = styled_weeks.clone();
             calendar
                 .configure(
                     ctx,
@@ -709,6 +827,12 @@ fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
                         mode: CalendarMode::Single { required: false },
                         today: Some(date("2025-10-15")),
                         animate: true,
+                        layout_style: Some(CalendarLayoutStyle::new(move |part, _, _| {
+                            if part == CalendarLayoutPart::Weeks {
+                                styled.set(styled.get() + 1);
+                            }
+                            Ok(())
+                        })),
                         direction,
                         ..Default::default()
                     },
@@ -717,6 +841,7 @@ fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
                 .unwrap();
             let viewport = (880., 640.);
             idle(calendar.as_mut(), ctx, viewport).unwrap();
+            assert_eq!(styled_weeks.get(), 1);
             calendar.context().next_month().unwrap();
             ctx.motion_manager.update_animations().unwrap();
             for id in ctx.motion_manager.get_component_animations(&calendar.id()) {
@@ -727,6 +852,7 @@ fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
                 .unwrap();
             ctx.motion_manager.update_animations().unwrap();
             let middle = idle(calendar.as_mut(), ctx, viewport).unwrap();
+            assert_eq!(styled_weeks.get(), 2);
             assert!(
                 middle
                     .unique_node_by_automation_id("month-0.day-2025-10-15")

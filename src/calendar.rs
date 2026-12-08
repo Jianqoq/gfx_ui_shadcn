@@ -5,8 +5,10 @@ mod content;
 mod dates;
 mod day;
 mod grid;
+mod layout_style;
 mod locale;
 mod model;
+mod modifiers;
 mod month_template;
 mod motion;
 mod numerals;
@@ -22,8 +24,10 @@ pub use jiff::{
     civil::{Date as CalendarDate, Weekday as CalendarWeekday},
     tz::TimeZone as CalendarTimeZone,
 };
+pub use layout_style::{CalendarLayoutPart, CalendarLayoutStyle};
 pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
 pub use model::{CalendarContext, CalendarGridMonth, CalendarGridWeek, CalendarSnapshot};
+pub use modifiers::{CalendarDateModifiers, CalendarModifiers};
 pub use month_template::{CalendarMonthContext, CalendarMonthTemplate};
 pub use numerals::CalendarNumerals;
 pub use root::{Calendar, CalendarRender, CalendarSurface};
@@ -42,6 +46,7 @@ use std::rc::Rc;
 pub type CalendarDayButtonContent = CalendarVisual<CalendarDay>;
 pub type CalendarDayCellContent = CalendarVisual<CalendarDay>;
 pub type CalendarCaptionContent = CalendarVisual<CalendarDate>;
+pub type CalendarDropdownContent = CalendarVisual<CalendarDate>;
 pub type CalendarWeekNumberContent = CalendarVisual<Option<CalendarWeek>>;
 pub type CalendarWeekdayContent = CalendarVisual<CalendarWeekday>;
 pub type CalendarWeekNumberHeaderContent = CalendarVisual<CalendarLabel>;
@@ -122,6 +127,7 @@ pub struct CalendarProps {
     pub nav_layout: CalendarNavigationLayout,
     pub button_variant: ButtonVariant,
     pub chevrons: CalendarChevrons,
+    pub layout_style: Option<CalendarLayoutStyle>,
     /// Optional application palette for the date buttons.
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
     /// Optional native content for each interactive date.
@@ -131,6 +137,8 @@ pub struct CalendarProps {
     /// Optional native content for passive dates.
     pub day_cell_content: Option<CalendarDayCellContent>,
     pub caption_content: Option<CalendarCaptionContent>,
+    pub month_dropdown_content: Option<CalendarDropdownContent>,
+    pub year_dropdown_content: Option<CalendarDropdownContent>,
     pub week_number_content: Option<CalendarWeekNumberContent>,
     pub weekday_content: Option<CalendarWeekdayContent>,
     pub week_number_header_content: Option<CalendarWeekNumberHeaderContent>,
@@ -143,6 +151,7 @@ pub struct CalendarProps {
     pub direction: Direction,
     pub disabled: Vec<CalendarMatcher>,
     pub hidden: Vec<CalendarMatcher>,
+    pub modifiers: CalendarModifiers,
     pub locale: Rc<dyn CalendarLocale>,
     /// Date operations for the displayed periods, range length, and navigation.
     pub arithmetic: Rc<dyn CalendarArithmetic>,
@@ -171,12 +180,15 @@ impl Default for CalendarProps {
             nav_layout: CalendarNavigationLayout::BeforeCaption,
             button_variant: ButtonVariant::Ghost,
             chevrons: CalendarChevrons::default(),
+            layout_style: None,
             day_button_style: None,
             day_button_content: None,
             month_template: None,
             week_template: None,
             day_cell_content: None,
             caption_content: None,
+            month_dropdown_content: None,
+            year_dropdown_content: None,
             week_number_content: None,
             weekday_content: None,
             week_number_header_content: None,
@@ -188,12 +200,26 @@ impl Default for CalendarProps {
             direction: Direction::Ltr,
             disabled: Vec::new(),
             hidden: Vec::new(),
+            modifiers: CalendarModifiers::default(),
             locale: Rc::new(EnglishCalendarLocale),
             arithmetic: Rc::new(GregorianCalendarArithmetic),
             numerals: CalendarNumerals::Latin,
             accessible_name: None,
             footer: None,
         }
+    }
+}
+
+impl CalendarProps {
+    fn style_layout(
+        &self,
+        part: CalendarLayoutPart,
+        rect: &mut gfx_ui::elements::Rect,
+        ctx: &mut gfx_ui::build::BuildContext,
+    ) -> gfx_ui::errors::Result<()> {
+        self.layout_style
+            .as_ref()
+            .map_or(Ok(()), |style| style.apply(part, rect, ctx))
     }
 }
 

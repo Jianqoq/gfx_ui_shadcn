@@ -72,6 +72,9 @@ impl CalendarLocale for NumberedLocale {
     fn caption(&self, date: CalendarDate) -> String {
         self.numerals.apply(self.locale.caption(date))
     }
+    fn grid_label(&self, date: CalendarDate) -> String {
+        self.numerals.apply(self.locale.grid_label(date))
+    }
     fn day(&self, date: CalendarDate) -> String {
         self.numerals.apply(self.locale.day(date))
     }

@@ -1,5 +1,7 @@
 //! The date button keeps native Button activation while projecting calendar-specific paint.
-use super::{CalendarDay, CalendarLocale, content::VisualSlot};
+use super::{
+    CalendarDateModifiers, CalendarDay, CalendarLocale, CalendarModifiers, content::VisualSlot,
+};
 use crate::{
     bindings::Bindings,
     button::{
@@ -34,10 +36,27 @@ pub trait CalendarDayButtonStyle: 'static {
 
     fn colors(
         &self,
+        _day: CalendarDay,
+        _state: ButtonVisualState,
+        base: ControlColors,
+    ) -> ControlColors {
+        base
+    }
+
+    fn colors_with_modifiers(
+        &self,
         day: CalendarDay,
+        _modifiers: CalendarDateModifiers<'_>,
         state: ButtonVisualState,
         base: ControlColors,
-    ) -> ControlColors;
+    ) -> ControlColors {
+        self.colors(day, state, base)
+    }
+}
+
+pub(super) struct AuthoredDayStyle {
+    pub palette: Rc<dyn CalendarDayButtonStyle>,
+    pub modifiers: CalendarModifiers,
 }
 
 #[component(hierarchy:root {content},initialize:initialize)]
@@ -91,7 +110,10 @@ impl CalendarDayButton {
             props,
             events,
             &StateCell::default(),
-            Some(Rc::new(style)),
+            Some(AuthoredDayStyle {
+                palette: Rc::new(style),
+                modifiers: CalendarModifiers::default(),
+            }),
         )
     }
 
@@ -102,7 +124,7 @@ impl CalendarDayButton {
         props: CalendarDayButtonProps<'_>,
         events: ButtonEvents,
         edges: &StateCell<(bool, bool)>,
-        style: Option<Rc<dyn CalendarDayButtonStyle>>,
+        style: Option<AuthoredDayStyle>,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let b = &self.bindings;
@@ -205,13 +227,13 @@ impl CalendarDayButton {
 struct DayStyle {
     day: StateCell<CalendarDay>,
     tokens: StateCell<Tokens>,
-    style: Option<Rc<dyn CalendarDayButtonStyle>>,
+    style: Option<AuthoredDayStyle>,
 }
 impl ButtonStyle for DayStyle {
     fn color_dependencies(&self) -> Vec<Dependency> {
         let mut dependencies = vec![self.day.dependency()];
         if let Some(style) = &self.style {
-            dependencies.extend(style.color_dependencies());
+            dependencies.extend(style.palette.color_dependencies());
         }
         dependencies
     }
@@ -236,8 +258,10 @@ impl ButtonStyle for DayStyle {
         if flags.focused && !state.disabled {
             color.ring = alpha(tokens.ring, 0.5);
         }
-        self.style
-            .as_ref()
-            .map_or(color, |style| style.colors(day, state, color))
+        self.style.as_ref().map_or(color, |style| {
+            style
+                .palette
+                .colors_with_modifiers(day, style.modifiers.on(day.date), state, color)
+        })
     }
 }

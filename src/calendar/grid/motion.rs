@@ -134,7 +134,7 @@ impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
                     Ok(())
                 })
                 .map_err(anyhow::Error::new)?;
-            Self::mount_weeks(&mut self.outgoing_weeks, &frozen)?;
+            Self::mount_weeks(&mut self.outgoing_weeks, &frozen, ctx)?;
         }
         Ok(())
     }

@@ -58,6 +58,10 @@ pub trait CalendarLocale: 'static {
     fn caption(&self, date: CalendarDate) -> String {
         format!("{} {}", self.month(date, false), self.year(date.year()))
     }
+    /// The spoken name of a displayed date grid.
+    fn grid_label(&self, date: CalendarDate) -> String {
+        self.caption(date)
+    }
     fn day(&self, date: CalendarDate) -> String {
         date.day().to_string()
     }

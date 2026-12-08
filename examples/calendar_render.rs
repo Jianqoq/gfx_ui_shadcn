@@ -1,8 +1,9 @@
 //! Authored native Calendar, month and grid roots retain their contents and interaction.
 use gfx_ui_shadcn::{
     calendar::{
-        CalendarDate, CalendarEvents, CalendarLocale, CalendarMode, CalendarMonthTemplate,
-        CalendarProps, CalendarRender, CalendarState, CalendarWeekTemplate,
+        CalendarDate, CalendarEvents, CalendarLayoutPart, CalendarLayoutStyle, CalendarLocale,
+        CalendarMode, CalendarMonthTemplate, CalendarProps, CalendarRender, CalendarState,
+        CalendarWeekTemplate,
     },
     gfx_ui::{
         Color,
@@ -24,6 +25,10 @@ use std::{rc::Rc, time::Duration};
 struct VenueLocale;
 
 impl CalendarLocale for VenueLocale {
+    fn grid_label(&self, date: CalendarDate) -> String {
+        format!("Trading dates for {}", self.caption(date))
+    }
+
     fn previous_month_label(&self, target: Option<CalendarDate>) -> String {
         target.map_or_else(String::new, |date| {
             format!("Previous month {}", self.caption(date))
@@ -91,6 +96,12 @@ impl WidgetInit for Scene {
                 locale: Rc::new(VenueLocale),
                 month_template: Some(venue_month()),
                 week_template: Some(venue_week()),
+                layout_style: Some(CalendarLayoutStyle::new(|part, surface, _| {
+                    if part == CalendarLayoutPart::MonthCaption {
+                        surface.color(Color::rgba(222, 234, 249, 1.));
+                    }
+                    Ok(())
+                })),
                 ..Default::default()
             },
             CalendarEvents::default(),
@@ -149,6 +160,7 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     anyhow::ensure!(before.name.as_deref() == Some("Exchange sessions"));
     let month = ui.find_by_id("month-0").await?;
     let grid = ui.find_by_id("month-0.grid").await?;
+    let caption = ui.find_by_id("month-0.caption").await?;
     let week = ui.find_by_id("month-0.week-0").await?;
     let previous = ui.find_by_id("previous").await?;
     let next = ui.find_by_id("next").await?;
@@ -157,9 +169,11 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     anyhow::ensure!(first_previous.name.as_deref() == Some("Previous month September 2025"));
     anyhow::ensure!(first_next.name.as_deref() == Some("Next month November 2025"));
     let month_id = month.snapshot().await?.id;
+    let first_caption = caption.snapshot().await?;
+    anyhow::ensure!(first_caption.role == SemanticRole::Group);
     let first_grid = grid.snapshot().await?;
     anyhow::ensure!(first_grid.role == SemanticRole::Grid);
-    anyhow::ensure!(first_grid.name.as_deref() == Some("October 2025"));
+    anyhow::ensure!(first_grid.name.as_deref() == Some("Trading dates for October 2025"));
     let first_week = week.snapshot().await?;
     anyhow::ensure!(first_week.role == SemanticRole::Row);
     anyhow::ensure!(first_week.name.as_deref() == Some("Week beginning 2025-09-28"));
@@ -200,7 +214,14 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     anyhow::ensure!(month.snapshot().await?.id == month_id);
     let current_grid = grid.snapshot().await?;
     anyhow::ensure!(current_grid.id == first_grid.id);
-    anyhow::ensure!(current_grid.name.as_deref() == Some("November 2025"));
+    let current_caption = caption.snapshot().await?;
+    anyhow::ensure!(current_caption.id == first_caption.id);
+    let bounds = current_caption.bounds;
+    let caption_fill = ui
+        .screenshot_logical((bounds.x as u32 + 38, bounds.y as u32 + 2, 1, 1))
+        .await?;
+    anyhow::ensure!(caption_fill.rgba8() == [222, 234, 249, 255]);
+    anyhow::ensure!(current_grid.name.as_deref() == Some("Trading dates for November 2025"));
     let current_week = week.snapshot().await?;
     anyhow::ensure!(current_week.id == first_week.id);
     anyhow::ensure!(current_week.name.as_deref() == Some("Week beginning 2025-10-26"));

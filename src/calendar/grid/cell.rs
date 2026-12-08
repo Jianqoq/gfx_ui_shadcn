@@ -2,6 +2,7 @@
 use super::{MonthView, cell_size, display};
 use crate::calendar::{
     CalendarDay, CalendarDayButton, CalendarDayButtonProps, content::VisualSlot,
+    day::AuthoredDayStyle,
 };
 use crate::{bindings::Bindings, button::ButtonEvents, theme::FONT_FAMILY};
 use gfx_ui::{
@@ -304,7 +305,14 @@ impl DayCell {
             },
             events,
             edges.as_state(),
-            view.config.props.day_button_style.clone(),
+            view.config
+                .props
+                .day_button_style
+                .clone()
+                .map(|palette| AuthoredDayStyle {
+                    palette,
+                    modifiers: view.config.props.modifiers.clone(),
+                }),
         )?;
         if let Some(content) = &view.config.props.day_button_content {
             content.install(&self.button.content(), day.as_state())?;

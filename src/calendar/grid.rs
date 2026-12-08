@@ -217,7 +217,7 @@ impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
         }
         let v = view.clone();
         let name = b.value([view.month.dependency()], move || {
-            v.config.props.locale.caption(v.date())
+            v.config.props.locale.grid_label(v.date())
         });
         self.grid
             .width(pct(100.))
@@ -238,6 +238,11 @@ impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
             .visible(!props.hide_weekdays)
             .automation_id(format!("month-{}.weekdays", view.index))
             .semantic_role(SemanticRole::Row);
+        props.style_layout(
+            super::CalendarLayoutPart::Weekdays,
+            self.head.surface_mut(),
+            ctx,
+        )?;
         if !props.hide_weekdays {
             let head = self.head.handle();
             let mut batch = head.batch();
@@ -258,12 +263,21 @@ impl<M: CalendarSurface, G: CalendarSurface> MonthWidget<M, G> {
             }
             head.submit(batch).map_err(anyhow::Error::new)?;
         }
-        Self::mount_weeks(&mut self.weeks, view)?;
+        Self::mount_weeks(&mut self.weeks, view, ctx)?;
         self.configure_motion(ctx, view)
     }
 
-    fn mount_weeks(host: &mut DynChildren, view: &Rc<MonthView>) -> gfx_ui::errors::Result<()> {
+    fn mount_weeks(
+        host: &mut DynChildren,
+        view: &Rc<MonthView>,
+        ctx: &mut BuildContext,
+    ) -> gfx_ui::errors::Result<()> {
         host.width(pct(100.)).flex_direction(flex_column());
+        view.config.props.style_layout(
+            super::CalendarLayoutPart::Weeks,
+            host.surface_mut(),
+            ctx,
+        )?;
         let weeks = host.handle();
         let mut batch = weeks.batch();
         for row in 0..6 {

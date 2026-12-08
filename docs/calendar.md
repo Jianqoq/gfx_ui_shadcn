@@ -92,6 +92,14 @@ retains the full-width 196 px square measured in the pinned Nova fixture in Chro
   native row container. The callback receives the month and row indices and the
   live week number and date bounds. The row keeps its native role and uses the
   same template for outgoing paint during a month transition.
+- `CalendarProps::layout_style` exposes the retained months, caption, dropdown frames,
+  navigation surfaces, headings row and weeks through `CalendarLayoutStyle`. The callback
+  runs after the recipe is applied to the surface. The controls keep their native input
+  behavior. The moving and outgoing weeks use the same style. The `calendar_render`
+  example checks caption paint and retains the caption and grid owners across navigation.
+- `CalendarLocale::grid_label` supplies each date grid's accessible name independently
+  from the visible caption. It defaults to the localized caption and uses the same numeral
+  system. The `calendar_render` example checks the live authored name after changing months.
 - Month navigation updates retained day slots. Native focus tracks the civil day
   separately from its slot. Keyboard navigation preserves the focused day across
   selection and transfers focus when the target moves. External month changes clear
@@ -139,6 +147,11 @@ retains the full-width 196 px square measured in the pinned Nova fixture in Chro
   the current date, selection modifiers and native button interaction state. Declared
   color dependencies update the paint of retained date slots without changing geometry.
   The Calendar example's `custom` case shows an authored highlight that changes on selection.
+  `CalendarProps::modifiers` assigns names to `CalendarMatcher` rules. A palette can read them
+  through `colors_with_modifiers`, and event handlers or authored content can read the
+  active set through `CalendarContext::modifiers`. The same civil date matches the same
+  names when it appears in two months. Built-in selection and availability use their
+  corresponding typed inputs. The example marks a booked day with its named rule.
   `CalendarProps::day_button_content` accepts a typed native widget factory for interactive
   dates. The factory receives a reactive `CalendarDay` for each retained slot. The mounted
   visual replaces the day number while the native button supplies the date name, pointer
@@ -151,8 +164,10 @@ retains the full-width 196 px square measured in the pinned Nova fixture in Chro
   `day_cell_content`, `weekday_content` and `week_number_header_content` apply the interface
   to passive dates and the two column-header roles. Authored visuals follow each cell's
   visibility and leave localized names on the real grid cells and headers.
-  The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
-  model. Its calendar caption supplies the text and chevron.
+  `month_dropdown_content` and `year_dropdown_content` supply native trigger visuals.
+  They receive the displayed date. The trigger still uses NativeSelect's keyboard,
+  pointer and popup model, including accessible names and option states. The
+  `custom-dropdown` example verifies authored paint, both selectors and owner identity.
 - `CalendarProps::chevrons` takes optional parsed SVG documents for left, right and down.
   The caption and navigation retain their native controls, names and icon sizes. In RTL,
   Previous displays the right-pointing document and Next displays the left-pointing one.

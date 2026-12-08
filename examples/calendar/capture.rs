@@ -40,6 +40,28 @@ async fn assert_caption_status(ui: &UiAutomation, name: &str) -> anyhow::Result<
     );
     Ok(())
 }
+
+async fn assert_trigger_paint(ui: &UiAutomation, id: &str, color: [u8; 3]) -> anyhow::Result<()> {
+    let rect = ui.find_by_id(id).await?.snapshot().await?.bounds;
+    let image = ui
+        .screenshot_logical((
+            rect.x as u32,
+            rect.y as u32,
+            rect.width.ceil() as u32,
+            rect.height.ceil() as u32,
+        ))
+        .await?;
+    anyhow::ensure!(
+        image.rgba8().as_chunks::<4>().0.iter().any(|rgba| {
+            rgba[..3]
+                .iter()
+                .zip(color)
+                .all(|(&actual, expected)| actual.abs_diff(expected) < 8)
+        }),
+        "authored Calendar selector {id} did not paint {color:?}",
+    );
+    Ok(())
+}
 async fn assert_tab_target(ui: &UiAutomation, expected: &str) -> anyhow::Result<()> {
     key(ui, NamedKey::Tab).await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
@@ -217,6 +239,24 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-dropdown" => {
+            let month = "month-0.month-dropdown";
+            let year = "month-0.year-dropdown";
+            let first_month = ui.find_by_id(month).await?.snapshot().await?;
+            let first_year = ui.find_by_id(year).await?.snapshot().await?;
+            anyhow::ensure!(first_month.name.as_deref() == Some("Choose the Month"));
+            anyhow::ensure!(first_year.name.as_deref() == Some("Choose the Year"));
+            assert_trigger_paint(&ui, "month-0.month-dropdown-frame", [14, 146, 93]).await?;
+            assert_trigger_paint(&ui, "month-0.year-dropdown-frame", [36, 123, 236]).await?;
+            choose(&ui, month, "Nov").await?;
+            assert_caption_status(&ui, "November 2025").await?;
+            assert_trigger_paint(&ui, "month-0.month-dropdown-frame", [205, 59, 102]).await?;
+            choose(&ui, year, "2026").await?;
+            assert_caption_status(&ui, "November 2026").await?;
+            anyhow::ensure!(ui.find_by_id(month).await?.snapshot().await?.id == first_month.id);
+            anyhow::ensure!(ui.find_by_id(year).await?.snapshot().await?.id == first_year.id);
+            record!("custom-selectors", true);
+        }
         "reporting-periods" => {
             assert_caption_status(&ui, "Period 11 2025").await?;
             let options = open_options(&ui, "month-0.month-dropdown", "P13 2025", None).await?;
