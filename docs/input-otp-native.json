@@ -1,5 +1,5 @@
 {
-  "chromium": "156.0.8078.82",
+  "chromium": "158.0.8127.108",
   "reports": [
     {
       "style": "nova",
@@ -38,7 +38,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "focus",
@@ -66,7 +67,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "partial",
@@ -97,7 +99,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-character",
@@ -128,7 +131,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "complete",
@@ -165,7 +169,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "left",
@@ -202,7 +207,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "shift-left",
@@ -240,7 +246,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "delete-selection",
@@ -278,7 +285,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-limited",
@@ -318,7 +326,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-paste",
@@ -358,7 +367,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-transformed",
@@ -399,7 +409,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-same-value",
@@ -441,7 +452,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-newline",
@@ -483,7 +495,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "blur",
@@ -519,7 +532,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-second-slot",
@@ -561,7 +575,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-left-edge",
@@ -603,7 +618,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-near-start",
@@ -645,7 +661,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-past-text",
@@ -687,7 +704,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "drag-selection",
@@ -733,7 +751,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-partial",
@@ -775,7 +794,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-complete",
@@ -818,7 +838,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "invalid",
@@ -863,7 +884,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "read-only",
@@ -908,7 +930,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "disabled",
@@ -947,7 +970,8 @@
           ],
           "valid": true,
           "disabled": true,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         }
       ],
       "paint": [
@@ -955,67 +979,67 @@
           "phase": "empty",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-empty.png": "59683d761464b99eeefd85b6661d32a1589efa4ed8c272f3f9a524291349acfb",
-            "browser-input-otp-nova-light-empty.png": "9d81ab41ff094858e73b07d59d5671ff3882ef72892c70328c855b1b4b6cf54e"
+            "native-input-otp-nova-light-empty.png": "326c7926063d7b9f0dd7aa04be8e088fc80d0ecf54ff67c1f5562cbeef683c7d",
+            "browser-input-otp-nova-light-empty.png": "1134e55e552eb30466047058dd5dc01d2ac19985d3112b13e33f3bbbf9a2da8e"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.0361,
-          "pixels_over_12": 8
+          "mean_max_rgb_error": 0.0423,
+          "pixels_over_12": 4
         },
         {
           "phase": "focus",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-focus.png": "c4f34891f546eda08309c87aceff967c484400d681e234f624a1a1ddfe20ff94",
-            "browser-input-otp-nova-light-focus.png": "6749935de1583bce661bdb77e5fe20228041bed941b978c82007fd0ad458b4d0"
+            "native-input-otp-nova-light-focus.png": "bc6458701dd5a37efbc0f0e8769b13a63264dbef05d76aa3db672f40737b7382",
+            "browser-input-otp-nova-light-focus.png": "84b8a22da1df211ff18452c890887c14f38c24d607f6af2abdd1f5be90df089c"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.1001,
-          "pixels_over_12": 12
+          "mean_max_rgb_error": 0.0488,
+          "pixels_over_12": 6
         },
         {
           "phase": "partial",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-partial.png": "f35e40ec5bbe8f6c0450b2d106b924a5f7b8d2e751ff4181251b616435145d48",
-            "browser-input-otp-nova-light-partial.png": "c9b4d8a0f328f2eca6894c8079980d3003b80c139970a9ba379d551f1fe3ad22"
+            "native-input-otp-nova-light-partial.png": "8383e7b848dc13c62133850761ab47d58e5f03f0d21f6a2cc4898355d446c7f7",
+            "browser-input-otp-nova-light-partial.png": "07f4af762e0b7f7dbb6a41e607db0a7952d0601bae05f7b0c13cded95ce9fa0d"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.933,
-          "pixels_over_12": 95
+          "mean_max_rgb_error": 0.632,
+          "pixels_over_12": 86
         },
         {
           "phase": "complete",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-complete.png": "e477e86752e58d6203bcea50be023bf997c3b4767cdd9c7c90a9400f8a2c7f2d",
-            "browser-input-otp-nova-light-complete.png": "95828c73693b4fdc47fdfa58e01c9447c4677bb6fa0ab8c3dff7a1f63c799051"
+            "native-input-otp-nova-light-complete.png": "97035cbdbbc48b1dc0926dfb1fbde804855ea9b6c766af63e0f4e82fbf8df975",
+            "browser-input-otp-nova-light-complete.png": "33dbe78f4bc520a93cfc4c6d80f5020194185f021894b4c0880a259e3c7adc1b"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 3.1241,
-          "pixels_over_12": 320
+          "mean_max_rgb_error": 2.1534,
+          "pixels_over_12": 305
         },
         {
           "phase": "invalid",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-invalid.png": "0691199e2f9448f409a7d59c2658261d3f3141b33fb32458f63a1c563ed3eb14",
-            "browser-input-otp-nova-light-invalid.png": "66575256acf8999badcb57f2207db15d7915323a5cb409ec23edb2a01a5d9e73"
+            "native-input-otp-nova-light-invalid.png": "1e152dd9c7d1f2798b6908487ec43c29f1052396fe4ab4eb0c44d17e8e85d447",
+            "browser-input-otp-nova-light-invalid.png": "cab8eded0c17e4a7e65c8943c0ba2652d9d1d0ee3d88fb95dc4a88b8b8eaf2eb"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 2.4041,
-          "pixels_over_12": 312
+          "mean_max_rgb_error": 2.1688,
+          "pixels_over_12": 305
         },
         {
           "phase": "disabled",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-light-disabled.png": "c8d8d7e8cc0b36431a899f0aa24e5599f5db41edfaf3d70ac7b735484c2d2c23",
-            "browser-input-otp-nova-light-disabled.png": "549292065c321ba005b2da9d1ce69bc0740b6155d3a90a592d16d3cdf3afd0af"
+            "native-input-otp-nova-light-disabled.png": "10ca09091503f54adb1e5602dc484ebfa4007a32ca38bc8bd3162a48305e6288",
+            "browser-input-otp-nova-light-disabled.png": "bec56b1597eef71a1d7c94f0acfe137d40fa4139b7d5b0384504745e4d40f9a4"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.473,
-          "pixels_over_12": 130
+          "mean_max_rgb_error": 0.4342,
+          "pixels_over_12": 68
         }
       ]
     },
@@ -1056,7 +1080,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "focus",
@@ -1084,7 +1109,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "partial",
@@ -1115,7 +1141,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-character",
@@ -1146,7 +1173,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "complete",
@@ -1183,7 +1211,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "left",
@@ -1220,7 +1249,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "shift-left",
@@ -1258,7 +1288,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "delete-selection",
@@ -1296,7 +1327,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-limited",
@@ -1336,7 +1368,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-paste",
@@ -1376,7 +1409,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-transformed",
@@ -1417,7 +1451,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-same-value",
@@ -1459,7 +1494,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-newline",
@@ -1501,7 +1537,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "blur",
@@ -1537,7 +1574,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-second-slot",
@@ -1579,7 +1617,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-left-edge",
@@ -1621,7 +1660,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-near-start",
@@ -1663,7 +1703,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-past-text",
@@ -1705,7 +1746,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "drag-selection",
@@ -1751,7 +1793,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-partial",
@@ -1793,7 +1836,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-complete",
@@ -1836,7 +1880,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "invalid",
@@ -1881,7 +1926,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "read-only",
@@ -1926,7 +1972,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "disabled",
@@ -1965,7 +2012,8 @@
           ],
           "valid": true,
           "disabled": true,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         }
       ],
       "paint": [
@@ -1973,67 +2021,67 @@
           "phase": "empty",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-empty.png": "59e6221a30fc9e50722ecae8f72bae1f9beffb7475b5aecc145be0d0363c71ba",
-            "browser-input-otp-nova-dark-empty.png": "aa435a64697f7e578261121947feab0459fa69ec2136b49fc7e2fa49b6ec0454"
+            "native-input-otp-nova-dark-empty.png": "1fde321e5eb4ee33fe6e4f32363683f80a0c1d8510938e49d753c1f986ab2d0e",
+            "browser-input-otp-nova-dark-empty.png": "3cff7acee9be09379ae3f561cc4b3f20a21d1ff49d5ef187a455d436e085eec3"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.0636,
-          "pixels_over_12": 8
+          "mean_max_rgb_error": 0.0845,
+          "pixels_over_12": 4
         },
         {
           "phase": "focus",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-focus.png": "ada9e6aa40f486cf36d1dab525f4085a4df8a5567cf660937dc8ce197a7db7ab",
-            "browser-input-otp-nova-dark-focus.png": "7b8d5842a6e78c5b22c7cb055f701a86415a43ba20c2e8799c4303aa4d15fa01"
+            "native-input-otp-nova-dark-focus.png": "44d445a6e05649f2f41da0b618f0d33798d5328357b4f05adabd0e2463711cc1",
+            "browser-input-otp-nova-dark-focus.png": "a7979f511aa4005766b52acff8ff3634ffcb90fced01d0543405fa3b27a85363"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.0876,
-          "pixels_over_12": 12
+          "mean_max_rgb_error": 0.0951,
+          "pixels_over_12": 6
         },
         {
           "phase": "partial",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-partial.png": "4cd3079a775a5b0786ffc9e905c94cc9228432b4a97d911f35e6991461efd4fe",
-            "browser-input-otp-nova-dark-partial.png": "673ca925f4596bc8b699d05d83a42d9d904e35d52bbd3e4cc86fa7547a9b873b"
+            "native-input-otp-nova-dark-partial.png": "add8bc5fdcd7357153360d86956a0c5f86682f01d8421f33f3ce1161ef3178d7",
+            "browser-input-otp-nova-dark-partial.png": "e6c88e437c60f49efcc57c45bf4854644ba9c4fce63832bb94222030a726143b"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 0.8363,
-          "pixels_over_12": 99
+          "mean_max_rgb_error": 0.686,
+          "pixels_over_12": 93
         },
         {
           "phase": "complete",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-complete.png": "20a98ea015dbde6aafb8ee7218f53aa399b45c21a377a0303b9e3ca42770d75f",
-            "browser-input-otp-nova-dark-complete.png": "693f84c05d1f909622d7ff23ec6bb7f9ba81bd7113dcdaed26937684cd41c2fa"
+            "native-input-otp-nova-dark-complete.png": "9d12b0e54e5385e2e90326a075d19527143817f37a64333df739ea672401b26c",
+            "browser-input-otp-nova-dark-complete.png": "f5ff6aa94f32d608b78af8235ffea41e243462c09da3cab360d14d60e27b810a"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 2.9838,
-          "pixels_over_12": 332
+          "mean_max_rgb_error": 2.2591,
+          "pixels_over_12": 319
         },
         {
           "phase": "invalid",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-invalid.png": "d3c4c222a04b966c3b8e5ba4d94549923b9f87b873d737eb9e85e16375f84a0e",
-            "browser-input-otp-nova-dark-invalid.png": "c44837525cb6e27598aef1271a8215b3c7c4f0997723b13d0fdadd5c5e35a49e"
+            "native-input-otp-nova-dark-invalid.png": "8530ffbd7c1e7fc723eae7c972970f26b054f37742296c192ddfaa1accbb0488",
+            "browser-input-otp-nova-dark-invalid.png": "6e6987cfad2293e9ee098342203bfffffe57911c0ab3b2ad7b837bd0e03e9c96"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 2.735,
-          "pixels_over_12": 318
+          "mean_max_rgb_error": 2.5296,
+          "pixels_over_12": 314
         },
         {
           "phase": "disabled",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-nova-dark-disabled.png": "4999fa0fd6e3c0fa0ed42fc4fa9f9f80c4e272fd484b0f876078bb04747a3324",
-            "browser-input-otp-nova-dark-disabled.png": "a62544adfcbaf3db9d2f4b334c004a91eeb9a7acecaf3d2b011ce380b7121595"
+            "native-input-otp-nova-dark-disabled.png": "53cf454e7540962cd77142c966f3e4f85adc4c15b6c5113b4b7632a72f73c00a",
+            "browser-input-otp-nova-dark-disabled.png": "cda69c3d22c339c2845ca8761bd5e58c5b0c15fc9668ad2586acc80449be8f21"
           },
           "area_pixels": 8897,
-          "mean_max_rgb_error": 1.1632,
-          "pixels_over_12": 145
+          "mean_max_rgb_error": 1.1313,
+          "pixels_over_12": 93
         }
       ]
     },
@@ -2074,7 +2122,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "focus",
@@ -2102,7 +2151,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "partial",
@@ -2133,7 +2183,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-character",
@@ -2164,7 +2215,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "complete",
@@ -2201,7 +2253,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "left",
@@ -2238,7 +2291,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "shift-left",
@@ -2276,7 +2330,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "delete-selection",
@@ -2314,7 +2369,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-limited",
@@ -2354,7 +2410,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-paste",
@@ -2394,7 +2451,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-transformed",
@@ -2435,7 +2493,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-same-value",
@@ -2477,7 +2536,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-newline",
@@ -2519,7 +2579,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "blur",
@@ -2555,7 +2616,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-second-slot",
@@ -2597,7 +2659,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-left-edge",
@@ -2639,7 +2702,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-near-start",
@@ -2681,7 +2745,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-past-text",
@@ -2723,7 +2788,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "drag-selection",
@@ -2769,7 +2835,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-partial",
@@ -2811,7 +2878,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-complete",
@@ -2854,7 +2922,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "invalid",
@@ -2899,7 +2968,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "read-only",
@@ -2944,7 +3014,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "disabled",
@@ -2983,7 +3054,8 @@
           ],
           "valid": true,
           "disabled": true,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         }
       ],
       "paint": [
@@ -2991,67 +3063,67 @@
           "phase": "empty",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-empty.png": "9e622ccb55371b28e73b8b0e6f5da4416b86887c5f5f2605a397cd04d09c1f39",
-            "browser-input-otp-vega-light-empty.png": "7c8c808771466048aabf5ce071c37bba36bc5f7d30401ce4f5ea60a18e16ff8e"
+            "native-input-otp-vega-light-empty.png": "4c15a1d37af97443810c7723e3ad58867101d2cf3e4427b06dbbe179c8eb2bbb",
+            "browser-input-otp-vega-light-empty.png": "a3fc0a96c5a4f4a9b782751dc22dccd9752339fd64c87a11167953cf5b53ade6"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.0767,
-          "pixels_over_12": 8
+          "mean_max_rgb_error": 0.038,
+          "pixels_over_12": 4
         },
         {
           "phase": "focus",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-focus.png": "be9120f136f05cdc0eab42efc4fc4ab9c1587be5e8f3ce63667b99e039e46f56",
-            "browser-input-otp-vega-light-focus.png": "848f0f6a64772794d15bc954ba3e5a8c08d336a7b6c9e6e1e7e596f16b7357a4"
+            "native-input-otp-vega-light-focus.png": "5699dae66ed484a38a152c4515c8762d44d46ff80c67288f1e28d0e6d9c24a4d",
+            "browser-input-otp-vega-light-focus.png": "4962ab3c9b932a08731edcf203611e429fef782f1a19f2251439316ac0a5fc47"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.1055,
-          "pixels_over_12": 12
+          "mean_max_rgb_error": 0.0471,
+          "pixels_over_12": 6
         },
         {
           "phase": "partial",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-partial.png": "7057cd811e5992170ef43ed1f50fb3dceadda7cbc79027ba31c602165c3295d3",
-            "browser-input-otp-vega-light-partial.png": "acda4c106652bf96e30b3013b84f454fbbd399ed97bd41730365fedb17ad3ca8"
+            "native-input-otp-vega-light-partial.png": "241908f7422fe1660bc9d7da5a0862df8a171cbbf75474b69ea340329a5c16d4",
+            "browser-input-otp-vega-light-partial.png": "368fae21665908ad54dc76af0c7ff3a45f55baf11b04502e9e142e68a5f26cc7"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.7889,
-          "pixels_over_12": 95
+          "mean_max_rgb_error": 0.5231,
+          "pixels_over_12": 86
         },
         {
           "phase": "complete",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-complete.png": "6a05b98a8165a3cb562fa29e8f7e82bf37db7b99372e680e862fd4f1ce65993c",
-            "browser-input-otp-vega-light-complete.png": "11b5fcf0817d371fdc62e8f57b2e34ed81de76710421bf3207879687856555ec"
+            "native-input-otp-vega-light-complete.png": "44353be7468ac41bdd4aed695e60946022c02ee19353afffa41d8bd15b4e8743",
+            "browser-input-otp-vega-light-complete.png": "b2fc1f21136b98ba35edac58f7cc54156ef1fd19f340a340bca968fd840d3c12"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 2.587,
-          "pixels_over_12": 321
+          "mean_max_rgb_error": 1.7712,
+          "pixels_over_12": 305
         },
         {
           "phase": "invalid",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-invalid.png": "da7cacdcde4f663b1ee0e1b331bb6183747c3201a929e652907adf71ca666ba4",
-            "browser-input-otp-vega-light-invalid.png": "59d5cd1961700806a5347f3cb0175ccdd3fee3d058bcfb584a5e7baf1d41c2b0"
+            "native-input-otp-vega-light-invalid.png": "aac27c61a55cd5fb30644d02fa6b995d21b92b2e803e1f47b21b5ebae4e54988",
+            "browser-input-otp-vega-light-invalid.png": "ac4da5a556906660a5d819b54af6f48b5f749b3e539c02a720efee4685b6b14e"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 1.9854,
+          "mean_max_rgb_error": 1.7776,
           "pixels_over_12": 313
         },
         {
           "phase": "disabled",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-light-disabled.png": "17563dccaeb6a97275fdd767c495e73a87b6afdad39e1edd6f48d5d24cc56ecd",
-            "browser-input-otp-vega-light-disabled.png": "6151ac18efce73f0adab0468117f2b84df99d9692f9db7c4cfe8e0ec8f8a57d6"
+            "native-input-otp-vega-light-disabled.png": "e63d244573069411c3b3e0bc6196e79b6651e42ebd10c18c6d36f5264c92ac99",
+            "browser-input-otp-vega-light-disabled.png": "a1d657e34a14151bb648a54591db3491c54c47d30d4e5262a8303b4f6d7674c3"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.4633,
-          "pixels_over_12": 129
+          "mean_max_rgb_error": 0.3991,
+          "pixels_over_12": 66
         }
       ]
     },
@@ -3092,7 +3164,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "focus",
@@ -3120,7 +3193,8 @@
           "submissions": [],
           "valid": false,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "partial",
@@ -3151,7 +3225,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-character",
@@ -3182,7 +3257,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "complete",
@@ -3219,7 +3295,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "left",
@@ -3256,7 +3333,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "shift-left",
@@ -3294,7 +3372,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "delete-selection",
@@ -3332,7 +3411,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-limited",
@@ -3372,7 +3452,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "reject-paste",
@@ -3412,7 +3493,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-transformed",
@@ -3453,7 +3535,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-same-value",
@@ -3495,7 +3578,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "paste-newline",
@@ -3537,7 +3621,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "blur",
@@ -3573,7 +3658,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-second-slot",
@@ -3615,7 +3701,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-left-edge",
@@ -3657,7 +3744,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-near-start",
@@ -3699,7 +3787,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "click-past-text",
@@ -3741,7 +3830,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "drag-selection",
@@ -3787,7 +3877,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-partial",
@@ -3829,7 +3920,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "external-complete",
@@ -3872,7 +3964,8 @@
           "submissions": [],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "invalid",
@@ -3917,7 +4010,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": false
+          "readOnly": false,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "read-only",
@@ -3962,7 +4056,8 @@
           ],
           "valid": true,
           "disabled": false,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         },
         {
           "phase": "disabled",
@@ -4001,7 +4096,8 @@
           ],
           "valid": true,
           "disabled": true,
-          "readOnly": true
+          "readOnly": true,
+          "placeholder": "Six-digit code"
         }
       ],
       "paint": [
@@ -4009,86 +4105,192 @@
           "phase": "empty",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-empty.png": "f3e39ff11ce8d215f6a19d6a54007f9757890732fc7f2a940129c93363e1e64e",
-            "browser-input-otp-vega-dark-empty.png": "0af80f46e87e46fef63f16e6b2748bfeb3a6505ae9b88c3ecaf4cf52ab650b05"
+            "native-input-otp-vega-dark-empty.png": "d1fa4e876209ec84d606706ee697afd102e8d76ae83d30d5ae7bbe9650031711",
+            "browser-input-otp-vega-dark-empty.png": "c894172caa86c3443acc43b0d9c7c5c30b255f5b49d32f5807143cc2253339f2"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.0579,
-          "pixels_over_12": 8
+          "mean_max_rgb_error": 0.0712,
+          "pixels_over_12": 4
         },
         {
           "phase": "focus",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-focus.png": "2da10d749a99255fc06d626f67a3c5fd16a6be03322d217c438c2aac52a86177",
-            "browser-input-otp-vega-dark-focus.png": "930a81650225105961c119617e3487ab024c352256b025b99e4e943dd955756b"
+            "native-input-otp-vega-dark-focus.png": "ac0a3e065b3c2693692b233e1dc9290313f78042f4ad0f0a320ccaab022797de",
+            "browser-input-otp-vega-dark-focus.png": "a41ac6d124ed81b1efd11f5802cc04509fafe1da1721264e488bbff972efef20"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.0774,
-          "pixels_over_12": 12
+          "mean_max_rgb_error": 0.0746,
+          "pixels_over_12": 6
         },
         {
           "phase": "partial",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-partial.png": "11886b3c04de8fe75d80d87e043e58be09cacfabee3039cc00755290be18ad19",
-            "browser-input-otp-vega-dark-partial.png": "4ae8f154502de4ee3887274be9210ffe67135f56a8cafd55ff865ff3f718d908"
+            "native-input-otp-vega-dark-partial.png": "4d1733d4dc9177fa32a72599e35987e02c9d4fcb2f4480ac8d0595de1e4fed1f",
+            "browser-input-otp-vega-dark-partial.png": "6f7e4cea676014d1124b1983e1f6d213075778f4fdf5e93c63f83890f462d6ab"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 0.6912,
-          "pixels_over_12": 99
+          "mean_max_rgb_error": 0.5638,
+          "pixels_over_12": 93
         },
         {
           "phase": "complete",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-complete.png": "9688246f0d3ca0c96e9310c8be4750b19ef230f124df57a04b9a09a88b1c438c",
-            "browser-input-otp-vega-dark-complete.png": "ced77ebe2ed89c02810693fe171d4c5c447ccfc48816dd12f5bb10619894e4af"
+            "native-input-otp-vega-dark-complete.png": "1980502a8e1d7f3ad23f03ea55709e4e31dfc0f60e3d3934d8b489acb971f4ee",
+            "browser-input-otp-vega-dark-complete.png": "b15021f24590e2e8e85aa45e88dd785e079f3c7160d76ffb8cdfc69c963b788b"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 2.4529,
-          "pixels_over_12": 332
+          "mean_max_rgb_error": 1.8541,
+          "pixels_over_12": 319
         },
         {
           "phase": "invalid",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-invalid.png": "e7e8199d29aaea6d49bd8863b03b82eb48bb99105f5d994518afc6788f342ee0",
-            "browser-input-otp-vega-dark-invalid.png": "a7c677a01b2d4a6560b5701086a3faff77f9abe787fd97473dda093807fddc7a"
+            "native-input-otp-vega-dark-invalid.png": "07222f0db12bd39ed5ca0d6f59cdaa8505ef53f1919dd22d00771f5365e5964b",
+            "browser-input-otp-vega-dark-invalid.png": "0c956d480f360c78803c5e8107910b4c747c229b437acc33a071db91885a0a28"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 2.2698,
-          "pixels_over_12": 318
+          "mean_max_rgb_error": 2.0771,
+          "pixels_over_12": 317
         },
         {
           "phase": "disabled",
           "geometry_matches": 10,
           "files": {
-            "native-input-otp-vega-dark-disabled.png": "181ceb31293867d9c9844e0b6a6d47c49a276127a8883f4a3d1fba0f94f6e47c",
-            "browser-input-otp-vega-dark-disabled.png": "08a06d73e8e79a6662f31d6380dc5335f71d12e468b56408788b26d1f1a7dd62"
+            "native-input-otp-vega-dark-disabled.png": "b910baff4e6738c4f6698e0fd62463226681dcf26f0dc80619546f8fee40dd5b",
+            "browser-input-otp-vega-dark-disabled.png": "0c47bab01c14c71ee841fd0ec610bce4ae0cfd53498a35569895e56e0598f2ce"
           },
           "area_pixels": 10845,
-          "mean_max_rgb_error": 1.1127,
-          "pixels_over_12": 144
+          "mean_max_rgb_error": 1.0891,
+          "pixels_over_12": 94
         }
       ]
     }
   ],
+  "windows_help_text": {
+    "executable": "751791555e38d18f0a3dea063891ffe91e7eb3cf58b90f321f3b78c29fde69e4",
+    "profiles": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "states": [
+          {
+            "phase": "empty",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          },
+          {
+            "phase": "entered",
+            "name": "Verification code",
+            "help_text": "",
+            "value": "12"
+          },
+          {
+            "phase": "cleared",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "states": [
+          {
+            "phase": "empty",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          },
+          {
+            "phase": "entered",
+            "name": "Verification code",
+            "help_text": "",
+            "value": "12"
+          },
+          {
+            "phase": "cleared",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "states": [
+          {
+            "phase": "empty",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          },
+          {
+            "phase": "entered",
+            "name": "Verification code",
+            "help_text": "",
+            "value": "12"
+          },
+          {
+            "phase": "cleared",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "states": [
+          {
+            "phase": "empty",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          },
+          {
+            "phase": "entered",
+            "name": "Verification code",
+            "help_text": "",
+            "value": "12"
+          },
+          {
+            "phase": "cleared",
+            "name": "Verification code",
+            "help_text": "Six-digit code",
+            "value": ""
+          }
+        ]
+      }
+    ]
+  },
   "sources": {
+    "Cargo.toml": "e662655927830722a6e8651b32135fdb2760b2fdaa7d18284e4690d2800574fb",
+    "Cargo.lock": "5d3e27aa07702b92def8e39bd3b49edd186e71fa8f331ef46ec395ab3aee3d01",
     "src/input_otp.rs": "970892b69dbc5b0521e19ea84364ead6fb6c46d1afaa4d0ea8294c9d4b705c33",
     "src/input_otp/edit.rs": "04595e06738aab694c2826e9de4d2e141b36fbe4fd461ea3550052366979fd20",
     "src/input_otp/parts.rs": "8d0b8be19dabbf76f791db6530e22f4adc69f90090e694b069c701ae41dc9939",
-    "src/text_field/model.rs": "36b0b5c735ffaab2bb5f81b4d57be888fb5b68b0c5f5129cac47352dc897b757",
-    "src/text_field/events.rs": "a55647521f8057a7d52acc66e174cfc5ced46bdf8792fb2dda37ee5b7b28ee07",
-    "src/text_field/view.rs": "7dff0c04fee2a79dc19e379dc7ee412ec0043ebfe1426f9cbc3e25c509a47ed4",
-    "examples/input_otp.rs": "cf1dbfb2bca7d31871fccb938bccb30af684945fe2fe5543961dcbdc25df347e",
-    "examples/input_otp/capture.rs": "3f4ff736b720b4303072a08915bb34917b0418a0a59198886754d58ddb233536",
+    "src/input_otp/tests.rs": "85cd6bc07158725dd44ab9e985127f10e5fb9e3ab34750c6e544a6c5acdc31f2",
+    "src/text_field/model.rs": "e744036139e60cd4f58ab03f2fcd8a51643ec963a5b262c360351276ed207b32",
+    "src/text_field/events.rs": "460fe6ce0efeee9b7f0c933fc82fa04c149f88de45d58e8c0612d5b296c30b39",
+    "src/text_field/view.rs": "da284804d10d0ac00afe3a972903c6b9eb9719555ee56f9aad9144f8983ce0d1",
+    "examples/input_otp.rs": "b8e10730f9a1ba98a082c24c95b28602dfa22554fb32bd9205efca78aa045af0",
+    "examples/input_otp/capture.rs": "234c5efd867979a03b479cc1b03d707d22e38fc77bc0e13be9f5d743eaa8f2de",
     "examples/input_otp/scene.rs": "df25437d7d82a62bfd90652953afcd2942621bba741c1e72ad8d6065c267474f",
     "reference/input-otp.tsx": "515f6824f7609d3a9af213b66bbf3df2c54b9ea3be5cea34e81837961426b3cd",
-    "reference/input-otp.html": "c7f1614e080a51f0e353686323a486b35884e237921c797d53a0844f5296d679",
-    "reference/capture-input-otp.mjs": "421a4aeb6cc25afee6c4ea3ca82aabbc81a21fbc299531ab8eb6775ce452ab95",
+    "reference/input-otp.html": "86efd6cabbb05b880dfa6a9ba0f8675fe31cdbc0bbfd0bf32f4055cb6b24a185",
+    "reference/capture-input-otp.mjs": "120c46dc5fd4aaed2802ba94f9663ae19716ef90d132c4956947104635d06522",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/input-otp-deps/package-lock.json": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e",
-    "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922"
+    "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
+    "tools/capture_input_otp_placeholder.ps1": "2f07678a2c02f899e0cd73fa6d3c1bb4466cdb9fc078102dbb0f4d432177b6e5",
+    "tools/compare_input_otp.py": "b74379fee06ecb87243ad5bf7f8cb2ca1b3e9fa04e3c699917946ccf80714ab8"
   }
 }

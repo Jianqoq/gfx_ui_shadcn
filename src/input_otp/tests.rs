@@ -82,6 +82,8 @@ fn one_editor_keeps_the_otp_selection_on_fill_arrows_deletion_and_value_updates(
         selected(&otp, 2, 2, false);
         state.value.set("701234".into());
         selected(&otp, 5, 6, true);
+        editor.focus(FocusOrigin::KeyboardInput);
+        selected(&otp, 5, 6, true);
         state.value.set("761234".into());
         assert_eq!(&*completions.borrow(), &["123456", "123456", "701234"]);
 
@@ -285,6 +287,7 @@ fn visual_parts_leave_one_editable_form_control_and_use_the_live_group_edges() {
         assert_eq!(textboxes.len(), 1);
         assert!(textboxes[0].focusable);
         assert_eq!(textboxes[0].name.as_deref(), Some("Verification code"));
+        assert_eq!(textboxes[0].placeholder.as_deref(), Some("Six-digit code"));
         assert_eq!(
             textboxes[0].value,
             Some(AutomationValue::Text("12".to_owned()))

@@ -12,7 +12,7 @@ ARTIFACTS = ROOT / "artifacts"
 EVIDENCE = ROOT / "docs/input-otp-native.json"
 STATES = (
     "value", "selection", "slots", "active", "caret", "changes", "completions",
-    "submitted", "submissions", "valid", "disabled", "readOnly",
+    "submitted", "submissions", "valid", "disabled", "readOnly", "placeholder",
 )
 BOX_FIELDS = ("x", "y", "width", "height")
 
@@ -42,7 +42,7 @@ def compare_paint(native, browser, bounds):
     }
 
 
-def compare(freeze):
+def compare(freeze, executable):
     browser = load(ARTIFACTS / "browser-input-otp.json")
     summary = {"chromium": browser["browser"], "reports": []}
     expected_themes = {(style, mode) for style in ("nova", "vega") for mode in ("light", "dark")}
@@ -88,19 +88,43 @@ def compare(freeze):
         })
         print(f"{theme}: {len(states)} matching interaction states, {len(measurements)} matching geometry states")
     if freeze:
+        help_text = load(ARTIFACTS / "native-input-otp-placeholder.json")
+        assert help_text["executable"] == sha(executable)
+        assert len(help_text["profiles"]) == len(expected_themes)
+        assert {(case["style"], case["mode"]) for case in help_text["profiles"]} == expected_themes
+        expected_help = [
+            {"phase": phase, "name": "Verification code", "help_text": hint, "value": value}
+            for phase, hint, value in (
+                ("empty", "Six-digit code", ""),
+                ("entered", "", "12"),
+                ("cleared", "Six-digit code", ""),
+            )
+        ]
+        assert all(case["states"] == expected_help for case in help_text["profiles"])
+        summary["windows_help_text"] = help_text
         sources = [
+            "Cargo.toml", "Cargo.lock",
             "src/input_otp.rs", "src/input_otp/edit.rs", "src/input_otp/parts.rs",
+            "src/input_otp/tests.rs",
             "src/text_field/model.rs", "src/text_field/events.rs", "src/text_field/view.rs",
             "examples/input_otp.rs", "examples/input_otp/capture.rs", "examples/input_otp/scene.rs",
             "reference/input-otp.tsx", "reference/input-otp.html", "reference/capture-input-otp.mjs",
             "reference/package-lock.json", "reference/input-otp-deps/package-lock.json",
             "upstream/base/input-otp.tsx",
+            "tools/capture_input_otp_placeholder.ps1", "tools/compare_input_otp.py",
         ]
-        summary["sources"] = {path: sha(ROOT / path) for path in sources}
+        summary["sources"] = {
+            path: hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for path in sources
+        }
         EVIDENCE.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freeze", action="store_true", help="Save the measured comparison and four pairs of screenshots")
-    compare(parser.parse_args().freeze)
+    parser.add_argument("--executable", type=Path, help="The native fixture executable used for all captures")
+    args = parser.parse_args()
+    if args.freeze and args.executable is None:
+        parser.error("--freeze requires --executable")
+    compare(args.freeze, args.executable)

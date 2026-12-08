@@ -2467,7 +2467,9 @@
         "tests/label_specialized_controls.rs",
         "examples/label_specialized_controls.rs",
         "src/input_otp/tests.rs",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "examples/input_otp.rs",
+        "tools/capture_input_otp_placeholder.ps1"
       ],
       "visual_captures": [
         "docs/screenshots/label-specialized-controls.json",
@@ -2484,7 +2486,7 @@
         "docs/screenshots/browser-input-otp-vega-dark-partial.png",
         "docs/screenshots/native-input-otp-vega-dark-partial.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

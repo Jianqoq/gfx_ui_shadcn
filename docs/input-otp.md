@@ -21,6 +21,9 @@ observes application value updates from a shorter value to the requested length.
   Group and slot decoration projects that editor's state. Focused selection uses
   the source's UTF-16 positions. Native edit boundaries preserve complete Rust
   Unicode scalars.
+- The projected editor applies its initial selection only when focus enters. A
+  keyboard modality update for the already focused editor once reapplied that
+  selection and reversed the active range before Enter submitted the form.
 - The root cause of pointer divergence was the transparent text run's font
   advance. A generic native monospace face differs from the browser's Consolas
   after subtracting half an em from each advance. Use the already available
@@ -45,27 +48,40 @@ updates its slots after the next digit. A wrapping Label shares its flex row
 with the OTP, preserving the editor's intrinsic width and the caption gap.
 [Specialized native controls](label.md#specialized-native-controls)
 
-## Verification
+## Native editing hint
+
+The shared editor publishes its authored placeholder separately from the accessible name and
+editable value. The browser wrapper supplies the hint through aria-placeholder. Windows UI
+Automation exposes it through HelpText while the field is empty.
+Entering text clears the help text and clearing the value restores it. The same editor keeps
+its accessible name and Value Pattern throughout. [Windows UI Automation edit controls](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-supporteditcontroltype)
+
+## Windows desktop acceptance
 
 Install the isolated reference dependency with
 npm ci --prefix reference/input-otp-deps --legacy-peer-deps. Run the browser
 oracle with node reference/capture-input-otp.mjs. Build the
-input_otp example in release mode with dx12 and run it with SHADCN_CAPTURE=1
+input_otp example in release mode with dx12,native-window-tests and run it with SHADCN_CAPTURE=1
 for SHADCN_STYLE=nova and vega and SHADCN_MODE=light and dark. Run
 python tools/compare_input_otp.py to compare interactions and screenshot geometry.
-Use --freeze to retain measured evidence and the paired partial-value captures.
+Use --freeze with --executable pointing to the release example to retain measured evidence
+and the paired partial-value captures.
 
-The four tested combinations compare 96 interactive states and 24 screenshot
-geometry states. Actions include typing, keyboard selection, pointer selection
-and dragging, ordinary and formatted paste, application value updates and form
-submission. The tracked evidence records color-raster differences separately
-from measured geometry. [Native and browser evidence](input-otp-native.json)
+Paste evidence triggers the real editor command with synthetic text in a process-local clipboard.
+Run tools/capture_input_otp_placeholder.ps1 with the same executable to check Windows HelpText,
+the accessible name and the Value Pattern for an empty, populated and cleared field.
 
-The inventory remains in_progress. The default Windows interaction is verified for
-the captured input. Other platform font metrics, IME and bidirectional edge cases,
-non-default hidden text alignment, and browser-specific behavior such as SMS
-autofill, password-manager overlays and script-disabled fallback remain outside
-this verified surface. The reference can represent lone UTF-16 surrogates and
-formatted values containing line breaks. The native editor keeps valid UTF-8 and a
-single-line buffer. Native semantics expose the name and value, with placeholder
-metadata still pending.
+The four Windows desktop profiles match 96 interactive states and 240 geometry boxes in 24
+painted states. Actions include typing, keyboard selection, pointer selection and dragging,
+ordinary and formatted paste, application value updates and form submission. Twelve additional
+Windows UI Automation records cover transitions between empty and entered values. The evidence
+includes each paired screenshot and the exact fixture and source hashes.
+[Native and browser evidence](input-otp-native.json)
+
+## Remaining differences
+
+The browser can represent lone UTF-16 surrogates and formatted values containing line breaks.
+Native text retains valid UTF-8 and a single-line buffer. Desktop font and raster differences,
+IME and bidirectional edge cases, non-default hidden text alignment and other platforms remain
+outside the measured scope. SMS autofill, password-manager overlays and script-disabled fallbacks
+belong to the browser integration.

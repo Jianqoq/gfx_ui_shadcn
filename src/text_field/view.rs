@@ -662,6 +662,13 @@ impl TextControl {
         } else {
             semantics.clear_name();
         }
+        // The placeholder is an independent editing hint, even when the painted editor is
+        // transparent and another control provides the accessible name.
+        if props.placeholder.is_empty() {
+            semantics.clear_placeholder();
+        } else {
+            semantics.set_placeholder(props.placeholder);
+        }
         self.root
             .semantic_role(SemanticRole::TextField)
             .semantic_value(&model.display)

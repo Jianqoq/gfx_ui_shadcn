@@ -535,7 +535,7 @@ component to verified parity.
 | field | verified | src/field.rs | 33 | 88 |
 | hover-card | verified | src/hover_card.rs | 7 | 8 |
 | input-group | verified | src/input_group.rs | 18 | 10 |
-| input-otp | in_progress | src/input_otp.rs | 4 | 13 |
+| input-otp | verified | src/input_otp.rs | 6 | 13 |
 | input | in_progress | src/input.rs | 17 | 64 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
@@ -1888,10 +1888,10 @@ for evidence and the remaining text, performance and interaction gates.
 
 ## Input OTP
 
-Input OTP has all four native parts, one editable and form-associated field, and
-a source-install path. The four Nova and Vega light and dark comparisons cover
-96 interaction states. The inventory has 48 in progress, 16 pending and zero
-verified. See [Input OTP](input-otp.md) for the verified scope and remaining gaps.
+Input OTP passed Windows desktop acceptance for all four parts. Four Nova and Vega light
+and dark profiles match 96 editing states and 240 geometry boxes. Twelve Windows UI Automation
+readings check the name, value and editing hint through empty, populated and cleared states.
+[Input OTP Windows scope and remaining differences](input-otp.md#windows-desktop-acceptance)
 
 Dropdown Menu passed Windows desktop acceptance across the Nova and Vega recipes. The
 comparison covers 252 mouse and keyboard states and 72 touch states, including automatic

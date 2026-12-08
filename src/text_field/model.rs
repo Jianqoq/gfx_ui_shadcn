@@ -210,12 +210,14 @@ impl Editor {
     }
     pub fn focus(&self, origin: FocusOrigin) {
         self.close_typing();
-        // Keyboard traversal into a single-line input selects its value. Visual focus
-        // changes and addon/programmatic focus keep the existing caret and selection.
-        let select_value = !self.focused.get_val()
+        // The same focused owner can receive a modality update before Enter. Apply the
+        // projected editor's entry rule only on actual focus entry to preserve its selection.
+        let entering = !self.focused.get_val();
+        let policy = self.policy.as_ref().filter(|_| entering);
+        let select_value = entering
             && self.mode == Mode::SingleLine
             && matches!(origin, FocusOrigin::KeyboardNavigation { .. });
-        if let Some(policy) = &self.policy {
+        if let Some(policy) = policy {
             self.handle
                 .selection()
                 .set(policy.focus_selection(&self.handle.text()));
@@ -223,7 +225,7 @@ impl Editor {
             self.handle.selection().select_all();
         }
         self.focused.set(true);
-        if self.policy.is_some() || select_value {
+        if policy.is_some() || select_value {
             self.selection_changed();
         }
     }

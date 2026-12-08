@@ -70,6 +70,7 @@ try {
           const focused = input === document.activeElement
           return {
             value: input.value,
+            placeholder: input.getAttribute("aria-placeholder"),
             selection: focused ? [input.selectionStart, input.selectionEnd, input.selectionDirection] : null,
             slots: slots.map((slot) => slot.textContent),
             active: slots.flatMap((slot, index) => slot.dataset.active === "true" ? [index] : []),

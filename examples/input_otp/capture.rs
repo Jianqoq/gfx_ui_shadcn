@@ -21,13 +21,8 @@ async fn shortcut(ui: &UiAutomation, name: Key, modifiers: ModifiersState) -> an
 }
 
 async fn paste(ui: &UiAutomation, text: &str) -> anyhow::Result<()> {
-    let saved = clipboard::get_text().ok();
     clipboard::set_text(text.to_owned())?;
-    let result = shortcut(ui, Key::Character("v".into()), ModifiersState::CONTROL).await;
-    if let Some(saved) = saved {
-        clipboard::set_text(saved)?;
-    }
-    result
+    shortcut(ui, Key::Character("v".into()), ModifiersState::CONTROL).await
 }
 
 async fn record(
@@ -66,6 +61,7 @@ async fn record(
     };
     let mut value: Value = serde_json::from_str(report)?;
     value["phase"] = json!(phase);
+    value["placeholder"] = json!(input.placeholder);
     value["semanticFocused"] = json!(input.focused);
     value["semanticEditable"] = json!(input.value_settable);
     if capture {

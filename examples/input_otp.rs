@@ -52,6 +52,16 @@ struct Demo {
 }
 
 fn main() -> anyhow::Result<()> {
+    let capture = std::env::var_os("SHADCN_CAPTURE").is_some();
+    #[cfg(not(feature = "native-window-tests"))]
+    anyhow::ensure!(
+        !capture,
+        "Input OTP capture requires the native-window-tests feature"
+    );
+    #[cfg(feature = "native-window-tests")]
+    let _isolated_clipboard = capture
+        .then(gfx_ui_shadcn::gfx_ui::testing::TextClipboardIsolation::install)
+        .transpose()?;
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Input OTP".into(),
         width: 600,
@@ -62,7 +72,7 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if capture {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,
