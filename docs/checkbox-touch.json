@@ -1,0 +1,1342 @@
+{
+  "browser": "158.0.8127.108",
+  "scenes": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "surface",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "false",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "hit-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "disabled",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "read-only",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "inside-clip-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "outside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "inside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "phase": "near-outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "group",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "platform-toggle",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-all-to-none",
+          "checked": [
+            "mixed",
+            "false",
+            "false",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-partial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "disabled-child",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "surface",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "false",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "hit-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "disabled",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "read-only",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "inside-clip-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "outside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "inside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "phase": "near-outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "group",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "platform-toggle",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-all-to-none",
+          "checked": [
+            "mixed",
+            "false",
+            "false",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-partial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "disabled-child",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "surface",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "false",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "hit-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "disabled",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "read-only",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "inside-clip-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "outside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "inside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "phase": "near-outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "group",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "platform-toggle",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-all-to-none",
+          "checked": [
+            "mixed",
+            "false",
+            "false",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-partial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "disabled-child",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "surface",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "false",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "hit-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "disabled",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "read-only",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "phase": "inside-clip-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "outside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "phase": "inside-clip",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "phase": "near-outside-extension",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "false"
+          ],
+          "enabled": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "changes": [
+            1,
+            0,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "group",
+      "states": [
+        {
+          "phase": "initial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "platform-toggle",
+          "checked": [
+            "true",
+            "true",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-all-to-none",
+          "checked": [
+            "mixed",
+            "false",
+            "false",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "touch-partial",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        },
+        {
+          "phase": "disabled-child",
+          "checked": [
+            "mixed",
+            "false",
+            "true",
+            "true"
+          ],
+          "enabled": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "changes": null
+        }
+      ]
+    }
+  ],
+  "matchingStates": 52,
+  "browserTouchAdjustments": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "browser": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "windows": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "browser": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "windows": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "browser": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "windows": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "browser": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "false",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "windows": {
+        "phase": "near-outside-extension",
+        "checked": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "enabled": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "changes": [
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "cli/tests/source_install.rs": "a0f122e001627ba23324194249fcbbc8d70510279567126f68e228ca35cd27ae",
+    "examples/checkbox_surface.rs": "b54146a7f4f4e27de63f1fc963d5f93c9da71ad34600e2581f437da79df81e4b",
+    "examples/checkbox_group.rs": "61e8dd5a29d95d2085590a720afee1124dfc988d09fbe743cd8d8bc2f683ecf3",
+    "reference/capture-checkbox-touch.mjs": "6203d3d9fb943b8cb5368afa441a1ddf43296ff46226289e22ae0a3baffe0edb",
+    "reference/checkbox-surface.tsx": "e50d5020f191a90dfab2acbca3a2ee3d1c4fe013532a175dddf7882516e96903",
+    "reference/checkbox-group.tsx": "e86b7b7f22fd3fc8334064ed66f4376bdd00d8dabdbfe778a61203e59246c879",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/checkbox.rs": "214b7bae604e53371facb950820e841a0b92271aeb83cbb6303d288c5b9dc939",
+    "src/checkbox/root.rs": "9cd1fa4bb078bc0def8a410f9e39d86646b28f38a99929a8d813e25647e5e584",
+    "src/checkbox/group/selection.rs": "dc9501876f2497b8d3c2aae3e2f2bf56cc90203b4b545ac89b43d854256db74c",
+    "tests/fixtures/checkbox-touch.json": "fbe680921b6b93cf7a6a420f98bdef05a7dadc2589fd9a7a6d297de365eed320",
+    "tools/capture_checkbox_touch.ps1": "81e31a801f195594125956bb4c631c118950a09b7ea25860746c47e3297d05b8",
+    "tools/compare_checkbox_touch.py": "b1320e2290bc1c12fc5bccdfdc9cbacc454c5e0b9cc98c2d8b9bb3b9aabef0dc",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a"
+  }
+}

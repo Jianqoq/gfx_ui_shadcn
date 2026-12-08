@@ -218,6 +218,12 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "toast"]));
     success(installed(root, &["add", "-p", "app", "sonner"]));
     success(installed(root, &["add", "-p", "app", "chart"]));
+    success(installed(root, &["add", "-p", "app", "checkbox"]));
+    assert!(
+        app.join("src/widgets/checkbox/group/selection.rs")
+            .is_file()
+    );
+    assert!(app.join("src/widgets/checkable/hit_area.rs").is_file());
     assert!(app.join("src/widgets/chart/content/tooltip.rs").is_file());
     assert!(app.join("src/widgets/chart/layout/cartesian.rs").is_file());
     assert!(
@@ -550,6 +556,32 @@ fn verify_chart(ctx: &mut BuildContext, theme: &Theme) {
     let view = settled_semantic_snapshot(chart.as_mut(), ctx, (520.0, 320.0)).unwrap();
     assert_eq!(view.unique_node_by_automation_id("installed-chart").unwrap().name.as_deref(), Some("Installed chart"));
 }
+fn verify_checkbox(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::{
+        checkable::CheckableState,
+        checkbox::{Checkbox, CheckboxProps},
+    };
+    let mut checkbox = Checkbox::build(ctx).unwrap();
+    let state = CheckableState::new(false);
+    let indeterminate = gfx_ui::var::StateCell::new(true);
+    checkbox.configure(ctx, theme, &state, CheckboxProps {
+        accessible_name: "Installed checkbox",
+        indeterminate: Some(&indeterminate),
+        ..Default::default()
+    }, Default::default()).unwrap();
+    checkbox.automation_id("installed-checkbox");
+    let mixed = settled_semantic_snapshot(checkbox.as_mut(), ctx, (120., 90.)).unwrap();
+    let node = mixed.unique_node_by_automation_id("installed-checkbox").unwrap();
+    assert_eq!(node.role, gfx_ui::semantics::SemanticRole::Checkbox);
+    assert_eq!(node.name.as_deref(), Some("Installed checkbox"));
+    assert_eq!(node.indeterminate, Some(true));
+    state.checked.set(true);
+    indeterminate.set(false);
+    let checked = settled_semantic_snapshot(checkbox.as_mut(), ctx, (120., 90.)).unwrap();
+    let node = checked.unique_node_by_automation_id("installed-checkbox").unwrap();
+    assert_eq!(node.checked, Some(true));
+    assert_eq!(node.indeterminate, Some(false));
+}
 fn verify_sonner(ctx: &mut BuildContext, theme: &Theme) {
     use widgets::sonner::{CloseReason, SonnerKind, SonnerManager, SonnerOptions, Toaster};
     let manager = SonnerManager::new();
@@ -749,6 +781,7 @@ fn main() {
         verify_toast(ctx);
         verify_sonner(ctx, &theme);
         verify_chart(ctx, &theme);
+        verify_checkbox(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

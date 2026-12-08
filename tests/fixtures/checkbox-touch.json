@@ -1,0 +1,28 @@
+{
+  "surface": {
+    "viewport": [240, 132],
+    "ids": ["primary", "disabled", "read-only", "clipped"],
+    "steps": [
+      {"phase": "initial"},
+      {"phase": "hit-extension", "point": [48, 40]},
+      {"phase": "outside-extension", "point": [25, 40]},
+      {"phase": "disabled", "point": [128, 40]},
+      {"phase": "read-only", "point": [192, 40]},
+      {"phase": "inside-clip-extension", "point": [98, 100]},
+      {"phase": "outside-clip", "point": [105, 100]},
+      {"phase": "inside-clip", "point": [88, 100]},
+      {"phase": "near-outside-extension", "point": [43, 40]}
+    ]
+  },
+  "group": {
+    "viewport": [200, 122],
+    "ids": ["parent", "alpha", "beta", "gamma"],
+    "steps": [
+      {"phase": "initial"},
+      {"phase": "platform-toggle", "activate": "parent"},
+      {"phase": "touch-all-to-none", "point": [32, 38]},
+      {"phase": "touch-partial", "point": [32, 38]},
+      {"phase": "disabled-child", "point": [140, 38]}
+    ]
+  }
+}

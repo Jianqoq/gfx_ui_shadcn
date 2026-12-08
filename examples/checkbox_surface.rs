@@ -189,7 +189,7 @@ struct App {
 }
 
 fn main() -> anyhow::Result<()> {
-    let window = Window::new(WindowConfig {
+    let mut window = Window::new(WindowConfig {
         title: "Checkbox surface".into(),
         width: 240,
         height: 132,
@@ -197,10 +197,12 @@ fn main() -> anyhow::Result<()> {
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()
     })
-    .load_fonts(&[FONT_INTER])
-    .spawn_automation_test(
-        1,
-        AutomationScenario::new("checkbox-surface").step("pointer route", capture),
-    );
+    .load_fonts(&[FONT_INTER]);
+    if std::env::var_os("SHADCN_CHECKBOX_ARTIFACTS").is_some() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("checkbox-surface").step("pointer route", capture),
+        );
+    }
     AppRunner::new(App { window }).run(())
 }

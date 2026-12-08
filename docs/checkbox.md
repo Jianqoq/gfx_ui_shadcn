@@ -27,6 +27,42 @@ and actual change callbacks. The disabled span also receives programmatic
 focus and ignores a subsequent Space. The shared Switch geometry has its
 own release and actual-window regression.
 
+## Windows desktop acceptance
+
+Windows DX12 acceptance covers the authored and default roots, checked and
+mixed group selection, form/field validation, and native motion in Nova and
+Vega light and dark. The current renderer passed the four-profile comparison
+again with 80 mouse and keyboard states and 72 group states. All 440 sampled
+solid colors match. The maximum edge-channel delta across 120 group crops is
+45. The CLI also installs the Checkbox and CheckboxGroup sources into an
+independent project, which compiles and exercises controlled mixed state.
+
+The [touch and UI Automation receipt](checkbox-touch.json) records 52 matching
+states across eight Windows and Chromium scenes. A native touch activates the
+expanded hit area once, respects ancestor clipping, and preserves disabled
+and readonly values. Windows UI Automation exposes the effective names,
+enabled state and TogglePattern for all controls in the matrix. Invoking
+TogglePattern on the mixed parent selects all enabled members. Subsequent
+taps clear and select them with the disabled member preserved.
+
+Four observations capture one platform difference. A touch centered 2 px
+outside the expanded area toggles in Chromium, while Windows keeps the
+previous value. This is consistent with Chromium's contact-area adjustment.
+The native Checkbox uses the delivered center and its existing half-open
+geometry. [Chromium touch adjustment](https://chromium.googlesource.com/chromium/src/%2B/af3159f6b882f925733a6dae791cd2f075937e80/third_party/blink/renderer/core/page/touch_adjustment.cc)
+
+The native evidence covers injected single-contact touch through the Win32
+input route, mouse, keyboard and Windows UI Automation. Other operating
+systems, hardware gesture recognition and browser contact adjustment are
+outside this desktop receipt.
+
+```powershell
+cargo build --release --locked --features dx12 --example checkbox_surface --example checkbox_group
+node reference/capture-checkbox-touch.mjs
+pwsh -NoProfile -File tools/capture_checkbox_touch.ps1 -SurfaceExecutable target/release/examples/checkbox_surface.exe -GroupExecutable target/release/examples/checkbox_group.exe
+python tools/compare_checkbox_touch.py
+```
+
 ## Disabled fill in a Field
 
 The pinned Checkbox renders a span beside a native checkbox input. A

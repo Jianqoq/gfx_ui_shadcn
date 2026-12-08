@@ -23,7 +23,8 @@ Other component families retain their own parity gates.
 ## Native checkable controls and progress
 
 Checkbox, Switch and every exported Progress part now have native implementations, release
-semantic/edge tests and a real light/dark window acceptance scene. These entries remain
+semantic/edge tests and a real light/dark window acceptance scene. Checkbox passed
+[Windows desktop acceptance](checkbox.md#windows-desktop-acceptance). Switch and Progress remain
 `in_progress`. The native scenario checks pointer/Space/Enter activation, disabled Tab skipping,
 read-only state, mixed semantics, progress independence, group opacity and the uncropped outer
 validation ring. The [Checkbox pointer surface](checkbox.md) covers the expansion from the
@@ -510,7 +511,7 @@ component to verified parity.
 | card | verified | src/card.rs | 43 | 294 |
 | carousel | verified | src/carousel.rs | 5 | 8 |
 | chart | verified | src/chart.rs | 11 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 35 | 49 |
+| checkbox | verified | src/checkbox.rs | 40 | 50 |
 | code-block | in_progress | src/code_block.rs | 22 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 68 | 16 |
 | combobox | in_progress | src/combobox.rs | 20 | 73 |

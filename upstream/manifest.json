@@ -1444,7 +1444,12 @@
         "examples/checkbox_field_validation.rs",
         "examples/checkbox_async_validation.rs",
         "src/checkbox/field/task/tests.rs",
-        "src/form/validation.rs"
+        "src/form/validation.rs",
+        "cli/tests/source_install.rs",
+        "reference/capture-checkbox-touch.mjs",
+        "tests/fixtures/checkbox-touch.json",
+        "tools/capture_checkbox_touch.ps1",
+        "tools/compare_checkbox_touch.py"
       ],
       "visual_captures": [
         "docs/screenshots/field-child-width/summary.json",
@@ -1495,9 +1500,10 @@
         "docs/screenshots/checkbox-field-validation/native-custom.png",
         "docs/screenshots/checkbox-async-validation/summary.json",
         "docs/screenshots/checkbox-async-validation/browser-settled.png",
-        "docs/screenshots/checkbox-async-validation/native-settled.png"
+        "docs/screenshots/checkbox-async-validation/native-settled.png",
+        "docs/checkbox-touch.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

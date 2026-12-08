@@ -427,7 +427,7 @@ struct App {
 }
 
 fn main() -> anyhow::Result<()> {
-    let window = Window::new(WindowConfig {
+    let mut window = Window::new(WindowConfig {
         title: "CheckboxGroup".into(),
         width: 200,
         height: 122,
@@ -435,10 +435,12 @@ fn main() -> anyhow::Result<()> {
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()
     })
-    .load_fonts(&[FONT_INTER])
-    .spawn_automation_test(
-        1,
-        AutomationScenario::new("checkbox-group").step("Selection, form, and focus", capture),
-    );
+    .load_fonts(&[FONT_INTER]);
+    if std::env::var_os("SHADCN_CHECKBOX_GROUP_ARTIFACTS").is_some() {
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("checkbox-group").step("Selection, form, and focus", capture),
+        );
+    }
     AppRunner::new(App { window }).run(())
 }
