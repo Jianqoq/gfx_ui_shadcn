@@ -1,0 +1,2536 @@
+{
+  "chromium": "158.0.8127.108",
+  "viewport": {
+    "width": 520,
+    "height": 320
+  },
+  "sources": {
+    "reference/capture-native-select-placement.mjs": "069226d2b363a4f5a794b151d0d409e1c0f729fd8b186d8367e6e052538def0f",
+    "reference/native-selects.tsx": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+    "reference/native-select-placement.html": "fb9799fc3bfe61aa0f6408bc595b5508a33db0c84a12fe6167ca767809dbb72a",
+    "reference/native-select-placement.tsx": "e923bca9e689a91408c4d331e2db4c12ce4c573ac260441993ab7f8d7d63f9b4",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "upstream/base/native-select.tsx": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "tests/fixtures/native-select-cases.json": "14a9f80b2155a62c2dda89e5a417d9ad876a0a983b7681d8925213e465d3e4cb"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "edge": "top",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 94,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 56,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "edge": "top",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 56.0
+        },
+        "style": "nova",
+        "painted_popup": {
+          "x": 24,
+          "y": 56,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "edge": "bottom",
+      "anchor": {
+        "x": 24,
+        "y": 260,
+        "width": 94,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 183,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 260.0
+        },
+        "edge": "bottom",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 183.0
+        },
+        "style": "nova",
+        "painted_popup": {
+          "x": 24,
+          "y": 183,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "edge": "top",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 94,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 56,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "edge": "top",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 56.0
+        },
+        "style": "nova",
+        "painted_popup": {
+          "x": 24,
+          "y": 56,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "edge": "bottom",
+      "anchor": {
+        "x": 24,
+        "y": 260,
+        "width": 94,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 183,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 260.0
+        },
+        "edge": "bottom",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 32.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 183.0
+        },
+        "style": "nova",
+        "painted_popup": {
+          "x": 24,
+          "y": 183,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "edge": "top",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 94,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 60,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "edge": "top",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 60.0
+        },
+        "style": "vega",
+        "painted_popup": {
+          "x": 24,
+          "y": 60,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "edge": "bottom",
+      "anchor": {
+        "x": 24,
+        "y": 260,
+        "width": 94,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 183,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 260.0
+        },
+        "edge": "bottom",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 183.0
+        },
+        "style": "vega",
+        "painted_popup": {
+          "x": 24,
+          "y": 183,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "edge": "top",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 94,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 60,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "edge": "top",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 24.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 60.0
+        },
+        "style": "vega",
+        "painted_popup": {
+          "x": 24,
+          "y": 60,
+          "width": 94,
+          "height": 77
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "edge": "bottom",
+      "anchor": {
+        "x": 24,
+        "y": 260,
+        "width": 94,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          520,
+          320
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "preview",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Banana"
+        },
+        {
+          "phase": "accepted",
+          "value": "b",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "b",
+              "index": 1,
+              "values": [
+                "b"
+              ]
+            }
+          ],
+          "caption": "Banana"
+        }
+      ],
+      "browser_popup": {
+        "x": 24,
+        "y": 183,
+        "width": 94,
+        "height": 77
+      },
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 260.0
+        },
+        "edge": "bottom",
+        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "preview",
+            "value": "a"
+          },
+          {
+            "caption": "Banana",
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "b"
+          }
+        ],
+        "pointer": {
+          "accepted": {
+            "caption": "Cherry",
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 2,
+            "input_focus_events": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": false,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "c",
+            "valueMissing": false,
+            "values": [
+              "c"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          },
+          "hover": {
+            "caption": "Banana",
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "focused": true,
+            "index": 1,
+            "input_focus_events": [
+              true,
+              true
+            ],
+            "input_focused": true,
+            "open": true,
+            "popup_events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ]
+              }
+            ],
+            "valid": true,
+            "value": "b",
+            "valueMissing": false,
+            "values": [
+              "b"
+            ],
+            "willValidate": true,
+            "wrapper": {
+              "box": {
+                "height": 36.0,
+                "width": 94.0,
+                "x": 24.0,
+                "y": 260.0
+              }
+            }
+          }
+        },
+        "popup": {
+          "height": 77.0,
+          "width": 94.0,
+          "x": 24.0,
+          "y": 183.0
+        },
+        "style": "vega",
+        "painted_popup": {
+          "x": 24,
+          "y": 183,
+          "width": 94,
+          "height": 77
+        }
+      }
+    }
+  ],
+  "frame_hashes": {
+    "browser-native-select-placement-nova-light-top.png": "6e33b5d937eff50801235d996dcba6535b8927c97740dc7fddcca327630bcd73",
+    "native-select-placement-nova-light-top.png": "b15f67cb7f2fcdf3f74cf6e6d22b12e2e70ab43fe35b482beb41b516c5f1baee",
+    "browser-native-select-placement-nova-light-bottom.png": "3624b67ff8d8c49ddcf79cbb913d0aa1ee833b7acba9a594ae0a6cc30778cc5b",
+    "native-select-placement-nova-light-bottom.png": "1c71f4342948df4f77f654175e3bd00f14443173f29377c393902d89d87a729e",
+    "browser-native-select-placement-nova-dark-top.png": "18c3d1f3ca25cdf9d5bd0198a2749f49dd7bb66b48843f6514f99487f7bbd398",
+    "native-select-placement-nova-dark-top.png": "f90c8959ca1c607354343dcf42f87f0e56939d2519b40f43c3fc47032929cd2c",
+    "browser-native-select-placement-nova-dark-bottom.png": "8ed1389c19353fbb920f1598ecc28bb862ec7cd7197c98c31b52010bda23db51",
+    "native-select-placement-nova-dark-bottom.png": "28740f609d03aa222c6c63d74db32d29fdd5e0379e3df697202aafbc3b83e2f1",
+    "browser-native-select-placement-vega-light-top.png": "e964553ca46af67dd7d83eb3fd9e6af194bdd679b562112afb3925c00cbc3ed2",
+    "native-select-placement-vega-light-top.png": "59b9eb6d0f4ea23a5e3b416f5047220b145cedcdf551b44085549d1e1ef06964",
+    "browser-native-select-placement-vega-light-bottom.png": "7708b4033c8e7aee483e0a9c589e193fcb418a9ec46b9d4df77148937c0baa7c",
+    "native-select-placement-vega-light-bottom.png": "8c3d417efeb890154a924b9c531fdeec929eb9f5f9a24e61a429aecc26854849",
+    "browser-native-select-placement-vega-dark-top.png": "3092614c9158bf48b0a4cb268869f2ebad954acf5553a60994c005a636c8b4e6",
+    "native-select-placement-vega-dark-top.png": "378ff283817652e2a480c0ed47146d00fccb4d77b376145583ef056891ac7b64",
+    "browser-native-select-placement-vega-dark-bottom.png": "6058389d7e6b7b261b9cf9fad6fb153fc734c716e6eb063a32bbab053520d722",
+    "native-select-placement-vega-dark-bottom.png": "abcbdd078fc84b0bf0a5b142704fae2b3f24c72feded36d2ce44c6dcd3a896ae"
+  },
+  "native_sources": {
+    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
+    "examples/native_selects.rs": "9edb4340fbbe0cde0444cc5ac21db5f614e042934e604942a372c59da7d7e3bc",
+    "examples/support/native_select_placement.rs": "a97951fda2af8439830d7aa3fcbcee4caa1816be38d2b3889bd512841c039fa1",
+    "src/native_select/root/layout.rs": "83f1578d8c5a3f1e7a77de2d0f984ac25069005b8421b4d59258fe7db3cf7e0f",
+    "tools/compare_native_select_placement.py": "a634d599dcadfbfa69cfcc9d98dcb2d39ec7fe4cc436a880fbc2517bdfb197ba"
+  }
+}

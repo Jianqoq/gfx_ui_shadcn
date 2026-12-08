@@ -553,7 +553,7 @@ component to verified parity.
 | menubar | verified | src/menubar.rs | 8 | 50 |
 | message-scroller | verified | src/message_scroller.rs | 9 | 10 |
 | message | verified | src/message.rs | 7 | 13 |
-| native-select | in_progress | src/native_select.rs | 16 | 39 |
+| native-select | in_progress | src/native_select.rs | 20 | 24 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
@@ -1833,6 +1833,10 @@ Rust parts. The browser oracle uses the untouched installed source. The pure sel
 checks 510 actual HTML API/form states; actual native parts check all 34 initial identities, form
 readings and intrinsic widths, plus callback-failure, lifetime and owning-Form edge cases. The real
 window harness compares both official styles and modes, physical hover/Tab and keyboard sequences.
+The native popup follows the window work area. Eight browser and native captures verify the
+painted rectangle above and below the owner, with 24 matched keyboard states and eight native
+coordinate selections. The evidence is retained in the repository.
+[Native Select placement](native-select-placement.json)
 These are limited acceptance scopes, not full Native Select or registry verification. Source
 installation remains gated while normal listbox line metrics, inline wrapper baseline, complete
 popup/scroll/pointer, motion and platform/system-color acceptance remain. See [Native Select](native-select.md).

@@ -1,6 +1,8 @@
 //! Actual native HTML-select recipe paint and keyboard actions, driven by official-source cases.
 #[path = "support/native_select_fixture.rs"]
 mod fixture;
+#[path = "support/native_select_placement.rs"]
+mod placement;
 #[path = "support/native_select_popup.rs"]
 mod popup;
 use gfx_ui_shadcn::{
@@ -60,6 +62,9 @@ impl WidgetInit for Scene {
             .surface_mut()
             .color(theme.tokens.get_val().background);
         self.root.configure(ctx, &theme, spec)?;
+        if let Some((_, top)) = placement::edge()? {
+            placement::place(&mut self.root.select, top);
+        }
         if popup.is_some() {
             let changes = self.root.popup_mutations.clone();
             self.root
@@ -148,6 +153,9 @@ fn parse_key(chord: &str) -> (Key, ModifiersState) {
     )
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    if let Some((edge, _)) = placement::edge()? {
+        return placement::capture(&ui, edge).await;
+    }
     if let Some(scene) = popup::scene()? {
         return popup::capture(&ui, &scene).await;
     }
@@ -331,10 +339,15 @@ async fn capture_scroll(ui: &UiAutomation) -> anyhow::Result<Vec<Value>> {
     Ok(reports)
 }
 fn main() -> anyhow::Result<()> {
+    let (width, height) = if placement::edge()?.is_some() {
+        placement::VIEWPORT
+    } else {
+        (760, 540)
+    };
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native HTML Select".into(),
-        width: 760,
-        height: 540,
+        width,
+        height,
         default_font: Some(FONT_FAMILY),
         pixel_align: true,
         base_color: gfx_ui::Color::WHITE,

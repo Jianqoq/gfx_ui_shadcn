@@ -122,6 +122,21 @@ to that same state. `context().scroll_snapshot()` reads committed metrics withou
 `set_scroll_top()` clamps finite requests without changing selection or emitting input/change.
 Non-finite values fail before mutation; retired contexts reject reads and writes.
 
+The single popup uses the host's drawable client area as its work area. It opens below the
+current presented anchor when there is room, and above when below is too short and above
+offers more space. If neither side fits the full list, the chosen side caps the existing scroll
+viewport. The earlier fixed downward offset left only 28 of 77 popup pixels visible with an
+anchor near the bottom of a 320px window. Work-area placement changes the existing list
+translation and viewport extent while preserving option identities and measured row heights.
+The side-selection rule follows [Chromium's picker placement](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/html/forms/resources/picker_common.js).
+Eight window captures compare the two anchor positions in Nova and Vega light and dark. All
+actual popup border rectangles, 24 keyboard states and eight native coordinate selections
+passed. The retained-part regression also moves an open popup, reduces the viewport, and checks
+that the same option can be reached with the smaller scroll range.
+[Placement evidence](native-select-placement.json) ·
+[Native above-anchor popup](screenshots/native-select-placement-nova-light-bottom.png) ·
+[Official above-anchor popup](screenshots/browser-native-select-placement-nova-light-bottom.png)
+
 Keyboard cursor reveal remains independent of selectedness, including Ctrl navigation. Property
 value/index setters request the actual selected option. Hidden typeahead targets have empty scroll
 bounds and reveal the origin; removed/reparented targets have no row and are ignored. Scroll does
@@ -416,6 +431,7 @@ node reference/capture-native-select-availability.mjs
 node reference/capture-native-select-metrics.mjs
 node reference/capture-native-select-scroll.mjs
 node reference/capture-native-select-popup.mjs
+node reference/capture-native-select-placement.mjs
 node reference/capture-native-select-accessibility.mjs
 node reference/capture-native-select-uia.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
@@ -427,6 +443,7 @@ cargo build --release --locked --features dx12 --example native_selects
 python tools/check_native_select_captures.py
 # SHADCN_NATIVE_POPUP=<popup-oracle-scene> captures actual window popup traces.
 python tools/check_native_select_popup_captures.py
+python tools/compare_native_select_placement.py --capture --executable <release-native_selects.exe>
 # Real Windows UIA selection regression; the unfiltered gate additionally audits pending Invoke aliases.
 node tools/check_native_select_uia.mjs --scene '^(?!invoke-)'
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
