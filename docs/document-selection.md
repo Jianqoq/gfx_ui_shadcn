@@ -60,10 +60,21 @@ An absent declaration inherits. Explicit Text can override inherited None.
 A Button permits initiating a pointer range under explicit Text or All,
 including an inherited declaration. A linked anchor requires Alt for ordinary
 character selection. An authored All scope lets a pointer hit on prepared text
-select the full subtree. The outermost consecutive All owns that range. A
+or its containing surface select the full subtree. The outermost consecutive All owns that range. A
 Text override starts ordinary selection when hit and still participates when
 another hit selects the outer subtree. Programmatic ranges retain their
 explicit endpoints. Isolate has its own selection authority.
+
+For ordinary padding and container presses, the document resolves the nearest
+prepared caret in the actual hit subtree. It respects the hit surface's selection
+policy before visiting its text members and leaves caret positions with the
+existing text layout. Only a non-text press performs the search. Moves continue
+through glyph hits, cached All boundaries, and the last member in a gap.
+
+Starting a repeated press inside an existing All selection keeps it through
+mouse down. A stationary release clears it if its range is still current.
+Movement preserves it. Shift can trim inside the range and extends through a
+new All boundary as a whole.
 
 Fragment boundaries use the shared `TextSelectionSeparator`: LF is the default
 for native blockified text, an empty literal joins inline continuations, and
@@ -136,10 +147,10 @@ gate; the new default policy and membership tests do not claim to resolve it.
 
 Explicit selected-glyph foreground now has a shared native Text paint path; see
 the selection-ink checkpoint below. This is not full browser selection parity.
-The All pointer comparison covers clicks and partial drags on prepared Badge
-text. Whitespace starts and general container-to-glyph resolution, automatic
-handoff between independent read-only surfaces, rendered portal ancestry and
-remaining source hosts need broader integration. Button and Badge remain in progress.
+The Badge pointer comparison covers prepared text, horizontal padding, repeats,
+movement and Shift in all four profiles. Automatic handoff between independent
+read-only surfaces, rendered Portal ancestry and remaining source hosts need
+broader integration. Button and Badge remain in progress.
 
 ## Explicit selected glyph ink
 

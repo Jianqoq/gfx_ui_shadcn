@@ -41,6 +41,45 @@ const server=await createServer({
   cacheDir:path.join(artifacts,".vite-badge-selection-policy"),
   optimizeDeps:{entries:["badges.html"]},server:{port:4225,strictPort:true},
 });
+const selectedText = page => page.evaluate(() => getSelection().toString());
+const resetSelection = page => page.evaluate(() => getSelection().removeAllRanges());
+
+async function capturePadding(page, label, atomic) {
+  const host = await page.getByTestId("plain").boundingBox();
+  const y = label.y + label.height / 2;
+  const middle = label.x + label.width * .52;
+  const edges = [
+    ["left", (host.x + label.x) / 2],
+    ["right", (host.x + host.width + label.x + label.width) / 2],
+  ];
+  const results = [];
+  for (const [edge, x] of edges) {
+    assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.dataset.testid,
+      [x, y]), "plain");
+    await resetSelection(page);
+    await page.mouse.click(x,y);
+    const click = await selectedText(page);
+    await resetSelection(page);
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(middle,y,{steps:12});
+    await page.mouse.up();
+    const drag = await selectedText(page);
+    let repeat;
+    if (atomic) {
+      await resetSelection(page);
+      await page.mouse.click(middle,y);
+      await page.mouse.move(x,y);
+      await page.mouse.down();
+      const down = await selectedText(page);
+      await page.mouse.up();
+      repeat = {down,up:await selectedText(page)};
+    }
+    results.push({edge,click,drag,repeat});
+  }
+  return results;
+}
+
 let browser;
 try {
   await server.listen();
@@ -87,6 +126,7 @@ try {
       const selected=await page.evaluate(()=>getSelection().toString());
       let clicked;
       let reverseSelected;
+      let repeat;
       if(spec.partial) {
         await page.evaluate(()=>getSelection().removeAllRanges());
         await page.mouse.click(start,middle);
@@ -97,14 +137,36 @@ try {
         await page.mouse.move(start,middle,{steps:16});
         await page.mouse.up();
         reverseSelected=await page.evaluate(()=>getSelection().toString());
+        await page.mouse.move(end,middle);
+        await page.mouse.down();
+        const down=await selectedText(page);
+        await page.mouse.up();
+        const up=await selectedText(page);
+        await page.mouse.click(start,middle);
+        await page.mouse.move(end,middle);
+        await page.mouse.down();
+        await page.mouse.move(end+1,middle);
+        await page.mouse.up();
+        const moved=await selectedText(page);
+        await resetSelection(page);
+        await page.mouse.click(start,middle);
+        await page.keyboard.down("Shift");
+        try {
+          await page.mouse.click(end,middle);
+        } finally {
+          await page.keyboard.up("Shift");
+        }
+        repeat={down,up,moved,shifted:await selectedText(page)};
       }
+      const padding=spec.id==="span"||spec.id==="span-all"
+        ? await capturePadding(page,b,spec.partial) : undefined;
       const programmatic=await page.evaluate(id=>{
         const label=document.querySelector('[data-testid="'+id+'"]');
         const s=getSelection();
         s.setBaseAndExtent(label.firstChild,0,label.firstChild,label.firstChild.length);
         return s.toString();
       },spec.label);
-      results.push({request:spec,...before,selected,programmatic,clicked,reverseSelected});
+      results.push({request:spec,...before,selected,programmatic,clicked,reverseSelected,repeat,padding});
     }
     reports.push({style,mode,cases:results});
   }
@@ -129,6 +191,16 @@ try {
     if(c.request.partial) {
       assert.equal(c.clicked,c.text,c.request.id+" partial click selection");
       assert.equal(c.reverseSelected,c.text,c.request.id+" partial reverse selection");
+      assert.deepEqual(c.repeat,{down:c.text,up:"",moved:c.text,shifted:"Verifi"},
+        c.request.id+" repeated press and Shift selection");
+    }
+    if(c.padding) {
+      const click=c.request.partial ? c.text : "";
+      const repeat=c.request.partial ? {down:c.text,up:""} : undefined;
+      assert.deepEqual(c.padding, [
+        {edge:"left",click,drag:c.request.partial ? c.text : "Veri",repeat},
+        {edge:"right",click,drag:c.request.partial ? c.text : "fied",repeat},
+      ], c.request.id+" padding selection");
     }
   }
   const {commit}=JSON.parse(await fs.readFile(path.resolve(root,"../upstream/manifest.json"),"utf8"));

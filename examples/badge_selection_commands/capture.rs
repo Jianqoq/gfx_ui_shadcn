@@ -47,11 +47,49 @@ async fn no_copy(ui: &UiAutomation) -> anyhow::Result<()> {
     assert_clipboard("selection-policy-sentinel")
 }
 
+async fn compare_copy(ui: &UiAutomation, expected: &serde_json::Value) -> anyhow::Result<()> {
+    let expected = expected
+        .as_str()
+        .ok_or_else(|| anyhow::anyhow!("Missing Chromium clipboard text"))?;
+    if expected.is_empty() {
+        return no_copy(ui).await;
+    }
+    chord(ui, "c").await?;
+    assert_clipboard(expected)
+}
+
+async fn padding_badge(
+    ui: &UiAutomation,
+    case: &serde_json::Value,
+    edges: [(f32, f32); 2],
+    middle: (f32, f32),
+) -> anyhow::Result<()> {
+    for (index, (edge, point)) in ["left", "right"].into_iter().zip(edges).enumerate() {
+        let expected = &case["padding"][index];
+        anyhow::ensure!(expected["edge"] == edge);
+        ui.invoke_command("selection.clear").await?;
+        ui.click(point, MouseButton::Left).await?;
+        compare_copy(ui, &expected["click"]).await?;
+        ui.invoke_command("selection.clear").await?;
+        ui.drag(point, middle, 12).await?;
+        compare_copy(ui, &expected["drag"]).await?;
+        if let Some(repeat) = expected.get("repeat") {
+            ui.invoke_command("selection.clear").await?;
+            ui.click(middle, MouseButton::Left).await?;
+            ui.mouse_down_at(point, MouseButton::Left).await?;
+            compare_copy(ui, &repeat["down"]).await?;
+            ui.mouse_up_at(point, MouseButton::Left).await?;
+            compare_copy(ui, &repeat["up"]).await?;
+        }
+    }
+    Ok(())
+}
+
 async fn atomic_badge(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Result<()> {
     let source: serde_json::Value = serde_json::from_str(include_str!(
         "../../tests/fixtures/badge-selection-policy-browser.json"
     ))?;
-    let source_case = source["reports"]
+    let cases = source["reports"]
         .as_array()
         .and_then(|reports| {
             reports
@@ -59,8 +97,14 @@ async fn atomic_badge(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Res
                 .find(|p| p["style"] == style && p["mode"] == mode)
         })
         .and_then(|report| report["cases"].as_array())
-        .and_then(|cases| cases.iter().find(|c| c["request"]["id"] == "span-all"))
         .ok_or_else(|| anyhow::anyhow!("Missing pinned Badge style/policy reference"))?;
+    let source_case = |id: &str| {
+        cases
+            .iter()
+            .find(|case| case["request"]["id"] == id)
+            .ok_or_else(|| anyhow::anyhow!("Missing Badge policy case {id}"))
+    };
+    let atomic = source_case("span-all")?;
 
     ui.invoke_command("selection.first_all").await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
@@ -68,22 +112,48 @@ async fn atomic_badge(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Res
     let y = b.y + b.height / 2.;
     let left = (b.x + b.width * 0.31, y);
     let right = (b.x + b.width * 0.67, y);
+    let root = ui.find_by_id("first").await?.snapshot().await?.bounds;
+    anyhow::ensure!(root.x < b.x && root.x + root.width > b.x + b.width);
+    let edges = [
+        ((root.x + b.x) / 2., y),
+        ((root.x + root.width + b.x + b.width) / 2., y),
+    ];
+    let middle = (b.x + b.width * 0.52, y);
     ui.invoke_command("selection.clear").await?;
     ui.click(left, MouseButton::Left).await?;
-    chord(ui, "c").await?;
-    assert_clipboard(source_case["clicked"].as_str().unwrap())?;
+    compare_copy(ui, &atomic["clicked"]).await?;
     for (from, to, result) in [(left, right, "selected"), (right, left, "reverseSelected")] {
         ui.invoke_command("selection.clear").await?;
         ui.drag(from, to, 8).await?;
-        chord(ui, "c").await?;
-        assert_clipboard(source_case[result].as_str().unwrap())?;
+        compare_copy(ui, &atomic[result]).await?;
     }
+
+    let repeat = &atomic["repeat"];
+    ui.mouse_down_at(right, MouseButton::Left).await?;
+    compare_copy(ui, &repeat["down"]).await?;
+    ui.mouse_up_at(right, MouseButton::Left).await?;
+    compare_copy(ui, &repeat["up"]).await?;
+    ui.click(left, MouseButton::Left).await?;
+    ui.mouse_down_at(right, MouseButton::Left).await?;
+    ui.move_mouse((right.0 + 1., right.1)).await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    compare_copy(ui, &repeat["moved"]).await?;
+
+    ui.invoke_command("selection.clear").await?;
+    ui.click(left, MouseButton::Left).await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    let shifted = ui.click(right, MouseButton::Left).await;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    shifted?;
+    compare_copy(ui, &repeat["shifted"]).await?;
+    padding_badge(ui, atomic, edges, middle).await?;
 
     ui.invoke_command("selection.first_default").await?;
     ui.invoke_command("selection.clear").await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     ui.click(left, MouseButton::Left).await?;
-    no_copy(ui).await
+    no_copy(ui).await?;
+    padding_badge(ui, source_case("span")?, edges, middle).await
 }
 
 async fn policies(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Result<()> {
@@ -210,6 +280,8 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
                 "cleared style preserves button host","link default requires Alt","link Alt selects text",
                 "anchor placeholder selects text","prepared source update",
                 "click selects authored atomic Badge","partial forward and reverse atomic Badge drags",
+                "repeat release timing, move and Shift match Chromium",
+                "ordinary and atomic horizontal padding clicks and drags",
                 "removing All restores ordinary Badge selection"]
         }))?,
     )?;

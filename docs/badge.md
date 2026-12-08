@@ -207,18 +207,19 @@ Selection ranges; those are different capabilities.
 | Span with user-select:none; child user-select:text | Selects text | Selects text |
 | Draggable span under source preflight | Excluded, including Alt | Excluded |
 
-The `user-select: all` span selects the complete label on one click inside its text and on forward
-or reverse drags confined to the middle of the label. The native application can declare
-`TextUserSelect::All` on the Badge's actual root. The shared document expands a glyph hit to the
-first and last selectable text members of the authored scope. It reuses their paint and Copy
-commands. The source fixture records browser version, platform, actual tag, inherited computed
-policy, draggable state and the pinned source commit.
+The native application can declare `TextUserSelect::All` on the Badge's actual root. A click or
+partial drag starting inside the label or on either side of its padding selects the complete
+label. Ordinary drags from the padding start at the nearest prepared glyph edge. Pressing inside
+an existing All selection preserves it until a stationary release. Moving retains the selection,
+and Shift can trim a range already covering the All scope. The source fixture records these
+gestures with the actual tag, inherited policy, platform and pinned source commit.
 
 The native example contains real Badge, Button, TextLink and Input components under one
 TextSelectionDocument. Its checks include inherited membership, forward/reverse
 drags, Shift-click, command priority, explicit Button Text policy, style reset, linked-anchor Alt,
-a keyboard-focused Link, a placeholder and live source changes. The All checks compare native
-clipboard text directly with the pinned Nova/Vega light/dark results for click and partial drags.
+a keyboard-focused Link, a placeholder and live source changes. The actual Windows windows in
+Nova/Vega light/dark compare native clipboard text with Chromium for text and padding clicks,
+forward and reverse partial drags, repeat timing, movement and Shift.
 Clearing the declaration restores ordinary selection. The native document replaces the
 former component-local pointer adapter and manual member list. Pure focus paint is pointer-inert;
 Input pseudo-content is fenced by the actual editor root. The source-installed consumer exercises
@@ -226,10 +227,5 @@ the same API. [Shared document contract and remaining work](document-selection.m
 
 The 104 source policy cases include ancestor declarations and child overrides. Explicit selected
 glyph ink has a separate 20-case source/native checkpoint in the shared document contract.
-Font-range extents and highlight decorations, pointer starts in non-text areas,
-independent-surface handoff, portal ancestry and broader formatting remain open before verified
-parity. Chromium also starts selection in the Badge's left and right padding. A padding click
-selects the complete label under All, and a padding drag into ordinary text selects to the
-nearest text edge. The native path above covers prepared text hits. Starting inside an existing
-selection is another pending gesture. Chromium preserves it while pressed, clears on a
-stationary release, and keeps it after movement. Shift can trim an already selected All scope.
+Font-range extents and highlight decorations, independent-surface handoff, Portal ancestry and
+broader formatting remain open before verified parity.

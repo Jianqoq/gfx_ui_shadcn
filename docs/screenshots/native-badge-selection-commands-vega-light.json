@@ -20,6 +20,8 @@
     "prepared source update",
     "click selects authored atomic Badge",
     "partial forward and reverse atomic Badge drags",
+    "repeat release timing, move and Shift match Chromium",
+    "ordinary and atomic horizontal padding clicks and drags",
     "removing All restores ordinary Badge selection"
   ],
   "mode": "light",

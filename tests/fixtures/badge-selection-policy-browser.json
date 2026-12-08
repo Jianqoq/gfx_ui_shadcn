@@ -20,7 +20,19 @@
           "childSelect": "auto",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "padding": [
+            {
+              "edge": "left",
+              "click": "",
+              "drag": "Veri"
+            },
+            {
+              "edge": "right",
+              "click": "",
+              "drag": "fied"
+            }
+          ]
         },
         {
           "request": {
@@ -88,7 +100,33 @@
           "selected": "Verified",
           "programmatic": "Verified",
           "clicked": "Verified",
-          "reverseSelected": "Verified"
+          "reverseSelected": "Verified",
+          "repeat": {
+            "down": "Verified",
+            "up": "",
+            "moved": "Verified",
+            "shifted": "Verifi"
+          },
+          "padding": [
+            {
+              "edge": "left",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            },
+            {
+              "edge": "right",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            }
+          ]
         },
         {
           "request": {
@@ -448,7 +486,19 @@
           "childSelect": "auto",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "padding": [
+            {
+              "edge": "left",
+              "click": "",
+              "drag": "Veri"
+            },
+            {
+              "edge": "right",
+              "click": "",
+              "drag": "fied"
+            }
+          ]
         },
         {
           "request": {
@@ -516,7 +566,33 @@
           "selected": "Verified",
           "programmatic": "Verified",
           "clicked": "Verified",
-          "reverseSelected": "Verified"
+          "reverseSelected": "Verified",
+          "repeat": {
+            "down": "Verified",
+            "up": "",
+            "moved": "Verified",
+            "shifted": "Verifi"
+          },
+          "padding": [
+            {
+              "edge": "left",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            },
+            {
+              "edge": "right",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            }
+          ]
         },
         {
           "request": {
@@ -876,7 +952,19 @@
           "childSelect": "auto",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "padding": [
+            {
+              "edge": "left",
+              "click": "",
+              "drag": "Veri"
+            },
+            {
+              "edge": "right",
+              "click": "",
+              "drag": "fied"
+            }
+          ]
         },
         {
           "request": {
@@ -944,7 +1032,33 @@
           "selected": "Verified",
           "programmatic": "Verified",
           "clicked": "Verified",
-          "reverseSelected": "Verified"
+          "reverseSelected": "Verified",
+          "repeat": {
+            "down": "Verified",
+            "up": "",
+            "moved": "Verified",
+            "shifted": "Verifi"
+          },
+          "padding": [
+            {
+              "edge": "left",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            },
+            {
+              "edge": "right",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            }
+          ]
         },
         {
           "request": {
@@ -1304,7 +1418,19 @@
           "childSelect": "auto",
           "text": "Verified",
           "selected": "Verified",
-          "programmatic": "Verified"
+          "programmatic": "Verified",
+          "padding": [
+            {
+              "edge": "left",
+              "click": "",
+              "drag": "Veri"
+            },
+            {
+              "edge": "right",
+              "click": "",
+              "drag": "fied"
+            }
+          ]
         },
         {
           "request": {
@@ -1372,7 +1498,33 @@
           "selected": "Verified",
           "programmatic": "Verified",
           "clicked": "Verified",
-          "reverseSelected": "Verified"
+          "reverseSelected": "Verified",
+          "repeat": {
+            "down": "Verified",
+            "up": "",
+            "moved": "Verified",
+            "shifted": "Verifi"
+          },
+          "padding": [
+            {
+              "edge": "left",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            },
+            {
+              "edge": "right",
+              "click": "Verified",
+              "drag": "Verified",
+              "repeat": {
+                "down": "Verified",
+                "up": ""
+              }
+            }
+          ]
         },
         {
           "request": {
