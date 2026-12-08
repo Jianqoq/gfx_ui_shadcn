@@ -1,0 +1,154 @@
+[
+  {
+    "style": "nova",
+    "initial_mode": "light",
+    "controls": {
+      "name": {
+        "name": "Project name",
+        "role": "ControlType.Edit"
+      },
+      "private": {
+        "name": "Keep project private",
+        "role": "ControlType.CheckBox"
+      },
+      "notifications": {
+        "name": "Email notifications",
+        "role": "ControlType.Button"
+      },
+      "save": {
+        "name": "Save changes",
+        "role": "ControlType.Button"
+      },
+      "reset": {
+        "name": "Reset",
+        "role": "ControlType.Button"
+      },
+      "size": {
+        "name": "Size",
+        "role": "ControlType.Button"
+      },
+      "mode": {
+        "name": "Theme",
+        "role": "ControlType.Button"
+      }
+    },
+    "set_value_and_toggle": true,
+    "size_reflow": true,
+    "reset": true,
+    "stable_providers": true
+  },
+  {
+    "style": "nova",
+    "initial_mode": "dark",
+    "controls": {
+      "name": {
+        "name": "Project name",
+        "role": "ControlType.Edit"
+      },
+      "private": {
+        "name": "Keep project private",
+        "role": "ControlType.CheckBox"
+      },
+      "notifications": {
+        "name": "Email notifications",
+        "role": "ControlType.Button"
+      },
+      "save": {
+        "name": "Save changes",
+        "role": "ControlType.Button"
+      },
+      "reset": {
+        "name": "Reset",
+        "role": "ControlType.Button"
+      },
+      "size": {
+        "name": "Size",
+        "role": "ControlType.Button"
+      },
+      "mode": {
+        "name": "Theme",
+        "role": "ControlType.Button"
+      }
+    },
+    "set_value_and_toggle": true,
+    "size_reflow": true,
+    "reset": true,
+    "stable_providers": true
+  },
+  {
+    "style": "vega",
+    "initial_mode": "light",
+    "controls": {
+      "name": {
+        "name": "Project name",
+        "role": "ControlType.Edit"
+      },
+      "private": {
+        "name": "Keep project private",
+        "role": "ControlType.CheckBox"
+      },
+      "notifications": {
+        "name": "Email notifications",
+        "role": "ControlType.Button"
+      },
+      "save": {
+        "name": "Save changes",
+        "role": "ControlType.Button"
+      },
+      "reset": {
+        "name": "Reset",
+        "role": "ControlType.Button"
+      },
+      "size": {
+        "name": "Size",
+        "role": "ControlType.Button"
+      },
+      "mode": {
+        "name": "Theme",
+        "role": "ControlType.Button"
+      }
+    },
+    "set_value_and_toggle": true,
+    "size_reflow": true,
+    "reset": true,
+    "stable_providers": true
+  },
+  {
+    "style": "vega",
+    "initial_mode": "dark",
+    "controls": {
+      "name": {
+        "name": "Project name",
+        "role": "ControlType.Edit"
+      },
+      "private": {
+        "name": "Keep project private",
+        "role": "ControlType.CheckBox"
+      },
+      "notifications": {
+        "name": "Email notifications",
+        "role": "ControlType.Button"
+      },
+      "save": {
+        "name": "Save changes",
+        "role": "ControlType.Button"
+      },
+      "reset": {
+        "name": "Reset",
+        "role": "ControlType.Button"
+      },
+      "size": {
+        "name": "Size",
+        "role": "ControlType.Button"
+      },
+      "mode": {
+        "name": "Theme",
+        "role": "ControlType.Button"
+      }
+    },
+    "set_value_and_toggle": true,
+    "size_reflow": true,
+    "reset": true,
+    "stable_providers": true
+  }
+]

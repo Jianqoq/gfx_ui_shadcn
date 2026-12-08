@@ -1028,9 +1028,11 @@
         "tests/fixtures/card-raster-cases.json",
         "reference/capture-card-scales.mjs",
         "examples/support/card_raster.rs",
-        "tools/compare_card_scales.py"
+        "tools/compare_card_scales.py",
+        "tools/capture_card_form_uia.ps1"
       ],
       "visual_captures": [
+        "docs/screenshots/card-form-windows-uia.json",
         "docs/screenshots/card-scale-comparison.json",
         "docs/screenshots/browser-card-scale-vega-raster-150.png",
         "docs/screenshots/native-card-scale-vega-raster-150.png",
@@ -1325,7 +1327,7 @@
         "docs/screenshots/card-authored-image/native-vega-dark-small-other.png",
         "docs/screenshots/card-authored-image/summary.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

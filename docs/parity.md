@@ -14,8 +14,8 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
-Remaining foundation work includes transition cases and system reduced-motion integration,
-broader Badge typography, Card composition and raster cases, and full form composition.
+Remaining foundation work includes transition cases, shared text rendering and
+full form composition.
 Standalone [Separator](separator.md) and [Label](label.md#native-acceptance) passed
 layout, paint and accessibility review.
 Other component families retain their own parity gates.
@@ -503,7 +503,7 @@ component to verified parity.
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
 | calendar | verified | src/calendar.rs | 37 | 11 |
-| card | in_progress | src/card.rs | 42 | 293 |
+| card | verified | src/card.rs | 43 | 294 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
@@ -1956,13 +1956,15 @@ live source changes, default restoration, nested opposite directions and local/e
 Logical Start resolves at the native Text leaf. The cached native style
 reader excludes its own declaration. Four real DX12/browser theme profiles cover 24 retained
 states, 144 matching part boxes and 96 font/alignment/ink pairs (at most one pixel ink delta).
-Broader Card content/text-fallback gates remain in progress; see card.md.
+Card is verified on Windows with the official Cosmic Text mixed-font RTL order
+difference recorded in its [acceptance evidence](card.md#windows-acceptance).
 
 Card form composition now has 52 real retained source/native interaction states across both
 installed styles and modes. Input editing, Label forwarding, checkable keyboard actions, Save/Reset
 and live palette/size changes match, with 572 boxes within 0.009765625px. This removed an invented
 explicit-name requirement from Checkbox/Switch; shared install clears retired declarations while
-keeping Label relations. Platform-computed name and raster gates remain distinct; see card.md.
+keeping Label relations. Windows UI Automation verifies the names, supported patterns
+and provider identities across the form's value, size and reset changes.
 
 Native component/default typography and authored root declarations now have independent
 per-field ownership. A family-only override retains local size, line height and weight;

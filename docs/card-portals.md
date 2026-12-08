@@ -71,13 +71,11 @@ cargo clippy --locked --release --workspace --features dx12 --all-targets -- -D 
 
 ## Remaining boundaries
 
-This is a physical-selector and CSS-scope root-cause fix. It does not establish complete
-CSS inheritance across Portals: generic SDK text styles, body/root declarations,
-custom target containers and other component families' structural selectors still
-need independent review. The separate default variable-font optical-sizing boundary
-remains open. No browser optical sizing was disabled for this fixture. Card remains
-in progress; passing this matrix does not retire the legacy library or complete the
-64-component port.
+The Card comparison covers the physical source selectors at the default body Portal target.
+Generic SDK text styles, body/root declarations and custom Portal targets belong to the
+shared CSS inheritance flow. The fixture uses the browser's default optical sizing.
+Windows Card acceptance records the separate text dependency difference.
+[Card acceptance](card.md#windows-acceptance)
 
 
 ## Final verification

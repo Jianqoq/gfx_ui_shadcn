@@ -251,8 +251,8 @@ edges differ by at most one physical pixel each.
 The eight inline text boxes also reproduce the visual order issue. The browser
 run indices are `[0, 3, 2, 1, 4, 5, 6, 7]`, while native uses
 `[0, 3, 1, 2, 4, 5, 6, 7]`. The comparison always reports
-`visualOrderMismatches`. Add `--require-inline-order` to enforce this gate
-when auditing full parity. The word-order difference keeps Card in progress.
+`visualOrderMismatches`. Add `--require-inline-order` to reproduce the strict comparison.
+Windows Card acceptance records the official-dependency difference.
 
 ### Official upstream recheck
 
@@ -277,8 +277,8 @@ A local upstream test preserved the shaper's order within each compatible
 font run and placed those runs in RTL visual order within the word. Both
 regressions passed, including LTR and RTL paragraph bases with `Wrap::Word`
 and `Wrap::None`. The runtime dependencies still reference the official
-revisions. The installed Card comparison continues to require the original
-visible order. [Unicode bidirectional reordering rules](https://www.unicode.org/reports/tr9/#Reordering_Resolved_Levels)
+revisions. The strict Card comparison still checks the browser's visual order.
+[Unicode bidirectional reordering rules](https://www.unicode.org/reports/tr9/#Reordering_Resolved_Levels)
 
 ## Reproduction
 

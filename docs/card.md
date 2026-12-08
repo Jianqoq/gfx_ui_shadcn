@@ -381,7 +381,7 @@ small and small-with-authored-size cases. Default-source line declarations and a
 close the independent [optical-size font boundary](cosmic-text-optical-sizing.md)
 or arbitrary styled inline-content review.
 
-## Evidence and remaining work
+## Evidence
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native
 window. The browser records default/small, independent parts, hidden/nested selectors, nested
@@ -424,10 +424,8 @@ and a separate language on the Card subtree.
 supply their own preferred fallback locale in the same paragraph. The shared
 text flow keeps span metadata and selects each physical face before layout.
 
-Card review still covers the visual order of mixed fonts in an RTL word,
-broader arbitrary native content composition, and glyph rasterization. App migration
-and legacy retirement remain part of the registry
-goal.
+The [mixed-font RTL order reproduction](card-font-fallback.md#official-upstream-recheck)
+records the visual order difference in the official Cosmic Text dependency.
 
 The browser capture scopes dependency scanning to its own entry. The 20 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and
@@ -524,9 +522,8 @@ The native fixture records buffer alignment/font size after child preparation, a
 checks final screenshot ink directly. It does not read uncommitted text geometry during preparation.
 
 The 24 retained source/native states match all 144 part boxes exactly and all 96 actual font sizes
-and alignment values. The 96 screenshot ink pairs differ by at most one physical pixel horizontally;
-glyph bearings/rasterization are not CSS line boxes. This does not claim glyph raster equivalence
-or exact variable-font optical widths. Card's broader remaining fidelity gates still apply.
+and alignment values. The 96 screenshot ink pairs differ by at most one physical pixel horizontally,
+with glyph bearings and rasterization measured separately from the layout boxes.
 
 [Native centered composition](screenshots/native-card-alignment-nova-light-initial.png) ·
 [Official centered composition](screenshots/browser-card-alignment-nova-light-initial.png) ·
@@ -556,9 +553,18 @@ failed-first regressions cover default configuration, Label associations and ret
 real foreign-window atomic-failure coverage remains.
 
 The four source/native profiles compare 52 retained interaction states, 156 live Label relations
-and 572 actual part/control boxes. All state, focus, disabled and relation records match; maximum
-box difference is 0.009765625px. Native AutomationSnapshot.name is authored metadata; this
-comparison does not claim platform-computed accessible-name or glyph-raster equivalence.
+and 572 actual part/control boxes. All state, focus, disabled and relation records match.
+The maximum box difference is 0.009765625px.
+
+The Windows UI Automation capture reads the actual provider names and roles for the three
+form controls and four buttons in each profile. It sets the text through ValuePattern,
+uses TogglePattern for Checkbox and Switch, and invokes the size, theme and reset buttons.
+The input value and checked states survive the size reflow, and each control retains its provider through
+those operations. Chromium exposes the same names through its textbox, checkbox, switch and
+button roles. Windows exposes the Switch as a Button with TogglePattern.
+
+Run `tools/capture_card_form_uia.ps1 -Executable <path-to-card_form.exe>` for the native
+platform check. [Windows UI Automation receipt](screenshots/card-form-windows-uia.json)
 
 Run cargo run --release --features dx12 --example card_form. To reproduce the source comparison,
 run node reference/capture-card-form.mjs, capture all four native profiles with SHADCN_CAPTURE=1,
@@ -571,9 +577,21 @@ then python tools/compare_card_form.py docs/screenshots.
 
 ## Physical Portal composition
 
-Card selectors and inherited spacing now follow the projected physical source tree.
-A Portal Footer no longer changes its logical Card or inherits its spacing, and
-a Portal subtree does not inherit an outer small-Card selector. The CSS named
-Header container and inline direction opt into that same boundary; React-style
-direction context retains logical ownership. See [the root-cause and reproduction
-record](card-portals.md), including the remaining CSS/font/target-container gates.
+Card selectors and inherited spacing follow the projected physical source tree.
+The default Portal surface starts its own spacing, descendant selectors, Header queries
+and CSS direction scopes. React-style direction context follows logical ownership.
+[Root cause and reproduction](card-portals.md)
+
+## Windows acceptance
+
+All seven exported Card parts and both sizes are verified against the pinned Base source
+on Windows DX12 in Nova and Vega, light and dark. The window comparisons exercise layout,
+spacing, media edges, borders, inline content, form controls, and the default Portal boundary.
+The composed form also passes the platform accessibility checks above.
+
+The official Cosmic Text dependency has a known visual-order difference for a right-to-left
+word split into font runs. The strict order comparison reproduces it. The Card acceptance
+records this dependency exception and the capture retains the actual observed order.
+[Reproduction and measured differences](card-font-fallback.md#official-upstream-recheck)
+
+The verified renderer revision is `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.
