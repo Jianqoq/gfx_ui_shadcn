@@ -103,8 +103,10 @@ def compare_touch():
         "reference/capture-chart.mjs", "reference/chart-deps/package-lock.json",
         "upstream/base/chart.tsx",
     )
-    result = {"cases": cases,
-              "sources": {file: sha256((source_root / file).read_bytes()).hexdigest() for file in sources}}
+    # The watched sources are text. Use their repository line endings on every checkout.
+    hashes = {file: sha256((source_root / file).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+              for file in sources}
+    result = {"cases": cases, "sources": hashes}
     (ARTIFACTS / "chart-touch-comparison.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n",
     )
