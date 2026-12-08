@@ -180,14 +180,14 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
         let children = build.tree.node(content)?.child_ids();
         let capacity = children.size_hint().0;
         let mut rows = Vec::with_capacity(capacity);
-        let mut observed =
-            (provider.0.visibility_readers.get() > 0).then(|| Vec::with_capacity(capacity));
+        let mut observed = (provider.0.visibility_readers.get() > 0)
+            .then(|| super::visibility::Observed::new(capacity));
         for id in children {
             if Some(id) != provider.0.spacer.get() && v.reading.is_mounted(&build, id) {
                 let (item, bounds) = row(v, &build, id, geometries.get(&id), inverse, rendered.y)?;
                 rows.push(item);
                 if let Some(observed) = &mut observed {
-                    observed.push(bounds.map(|bounds| bounds + rendered));
+                    observed.direct.push(bounds.map(|bounds| bounds + rendered));
                 }
             }
         }
@@ -203,8 +203,11 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
                 && node.ancestors().any(|ancestor| ancestor.id() == content)
                 && v.reading.is_mounted(&build, id)
             {
-                let (item, _) = row(v, &build, id, Some(source), inverse, rendered.y)?;
+                let (item, bounds) = row(v, &build, id, Some(source), inverse, rendered.y)?;
                 targets.insert(id, item);
+                if let (Some(observed), Some(bounds)) = (&mut observed, bounds) {
+                    observed.nested.push((id, bounds + rendered));
+                }
             }
         }
         (rows, targets, observed)
@@ -314,17 +317,14 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             provider.0.autoscrolling.get_val(),
         )?;
     }
-    let visibility = observed.map(|rows| {
+    let visibility = observed.map(|observed| {
         let model = provider.0.model.borrow();
         let horizontal = inline.position(horizontal.logical_offset());
-        super::visibility::project(
-            model
-                .layout()
-                .expect("the current viewport has reconciled its rows"),
-            model.options(),
+        observed.project(
+            &model,
+            &provider.0.targets.borrow(),
             rect,
             f64::from(horizontal),
-            &rows,
         )
     });
     provider.publish_viewport(visibility);

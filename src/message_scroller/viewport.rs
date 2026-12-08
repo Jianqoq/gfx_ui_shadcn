@@ -5,6 +5,8 @@ mod gutter;
 mod input;
 mod measure;
 mod motion;
+#[cfg(test)]
+mod performance_tests;
 mod visibility;
 use super::{
     MessageScrollerContent, MessageScrollerProvider, geometry::SCROLL_POSITION_EPSILON,

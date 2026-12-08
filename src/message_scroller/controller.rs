@@ -90,6 +90,9 @@ impl<K: Clone + Eq + Hash> Controller<K> {
     pub fn register(&mut self, id: impl Into<String>, key: K) {
         self.registered.insert(id.into(), key);
     }
+    pub(super) fn registered_key(&self, id: &str) -> Option<&K> {
+        self.registered.get(id)
+    }
     pub fn unregister(&mut self, id: &str, removed: &K) {
         // A late old-element cleanup must not erase a newer element with the same text id.
         if self.registered.get(id) == Some(removed) {

@@ -1,8 +1,10 @@
 # Message Scroller native port
 
 The native Provider, Root, Viewport, Content, Item and Button are available in the crate
-and through `cargo gfx-ui-shadcn add message-scroller`. The registry tracks the component as
-in progress while broader visual, behavior and performance acceptance continues.
+and through `cargo gfx-ui-shadcn add message-scroller`. Message Scroller passed Windows
+desktop acceptance on DX12. The four native windows match the browser's vertical and horizontal
+scrolling, buttons, visibility, pending paint and sampled fade. The duplicate-ID regression and
+long-transcript timing extend that evidence. Remaining differences are listed below.
 
 The Base registry wrapper imports @shadcn/react/message-scroller. The package at the same
 immutable registry commit is @shadcn/react 0.3.1. Its exact Message Scroller implementation,
@@ -407,6 +409,16 @@ controller, direct command resolution and the observed rectangle. The secondary 
 table now contains only nested targets, which retain real measured jumps after adoption.
 The layout and subscription regressions exercise this routing without using a timing bound.
 
+### Duplicate message IDs
+
+In the browser's initial registration, visibility for a message ID comes from the last
+registered element. The result then lists each direct child whose ID is visible, in document
+order. The previous viewport intersected every duplicate independently. It reported an older
+row as visible while the row used by `scroll_to_message` was still below the scrollport.
+The native viewport now intersects the registered element and uses its result for all matching
+direct rows. Registered nested items can supply visibility when their ID also appears on a
+direct row. The regression replays the pinned browser's Start, End and ID jump states.
+
 The [pinned browser cases](../reference/message-scroller-visibility-cases.mjs) and the
 [native report](message-scroller-viewport-native.json) compare visible IDs, current anchors,
 both scroll offsets, the client rectangle and target bounds. They exercise 40 observer
@@ -414,6 +426,30 @@ states across Nova and Vega in light and dark modes. The final four windows reta
 frames. The workspace passed 940 release tests, with five existing ignores. Source installation,
 format and strict all-target Clippy passed.
 
-Platform scrollbar raster parity, descendant RTL text, long-transcript performance
-and observer behavior with custom intermediate clips or duplicate registrations remain
-open.
+### Long transcript timing
+
+The opt-in Release test runs 64 steady scroll commits per size. It uses the real native viewport,
+simple retained rows, and a live visibility subscriber. It times the viewport's scene update
+after Taffy has computed layout, including any additional viewport passes for the same commit.
+
+| Rows | Median | p95 |
+| ---: | ---: | ---: |
+| 100 | 0.043 ms | 0.044 ms |
+| 500 | 0.246 ms | 0.261 ms |
+| 1,000 | 0.503 ms | 0.756 ms |
+| 2,000 | 1.051 ms | 1.395 ms |
+
+The Release regression uses a 16 ms median backstop. These samples describe this machine and
+this test composition. GPU presentation and heavy streaming content have separate costs.
+
+```sh
+cargo test --locked --release --features dx12,native-window-tests --lib message_scroller::viewport::performance_tests::steady_scroll_stays_sub_frame_with_two_thousand_native_rows -- --ignored --exact --nocapture
+```
+
+### Remaining differences
+
+The Windows measurements cover the measured client clip and the current registered message for
+each ID. Custom intermediate clipping and the callback ordering of React observers after repeated
+registration during an active subscription can produce different visibility histories. Platform
+scrollbar rasterization, descendant RTL text, rich streaming performance, touch and other native
+platforms remain outside the comparison.

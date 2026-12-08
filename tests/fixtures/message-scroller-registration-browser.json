@@ -1,0 +1,48 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "reference/message-scroller-registration.html": "8079e2a65fdc81bb162c080311f84d804eb0f0e57bea18244b4c1bceffac4ecb",
+    "reference/message-scroller-registration.tsx": "a14fb1cad583582676e4615a3be6a20e80f9414f3c34b3f0154a5da244fc1fa1",
+    "reference/capture-message-scroller-registration.mjs": "9bab24ba4263346e06b5d726d2adac36cd38da055a192081212c0a03ee0dba6c",
+    "upstream/base/message-scroller.tsx": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-controller.ts": "af5d68bb4b0d87336cab78947cc0f0638e72f5acf4ba4d6b3a7f947d76a883f8"
+  },
+  "states": [
+    {
+      "phase": "default",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "phase": "end",
+      "position": 228,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "phase": "start",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "phase": "id-jump",
+      "position": 272,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    }
+  ]
+}

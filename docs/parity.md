@@ -551,7 +551,7 @@ component to verified parity.
 | label | verified | src/label.rs | 32 | 320 |
 | marker | verified | src/marker.rs | 4 | 12 |
 | menubar | verified | src/menubar.rs | 8 | 50 |
-| message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
+| message-scroller | verified | src/message_scroller.rs | 9 | 10 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 16 | 39 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
@@ -1889,13 +1889,12 @@ in_progress. See [Message](message.md) and its exact
 
 ## Message Scroller
 
-Message Scroller now installs as owned native source and has all six composed parts with native
-commands, scroll-edge state and visibility subscriptions. The LTR and RTL comparison exercises
-measured gutters, signed offsets, overflow clipping and real keyboard, wheel and rail input.
-Visible rows use the measured two-axis scrollport and the pinned browser's inclusive observer
-edges. Four real windows compare reading-line contact, short viewports and horizontal reveal.
-See [Message Scroller](message-scroller.md)
-for evidence and the remaining text, performance and interaction gates.
+Message Scroller passed Windows desktop acceptance for all six parts, commands and subscriptions.
+Four native windows compare measured gutters, signed offsets, two-axis visibility, keyboard,
+wheel and rail input with the pinned browser. Duplicate IDs use the registered native element's
+visibility and appear in source order. A separate Release test exercises steady scroll with up to
+2,000 retained rows and a live visibility reader.
+[Message Scroller evidence and remaining differences](message-scroller.md)
 
 ## Input OTP
 
