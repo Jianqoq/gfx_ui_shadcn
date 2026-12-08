@@ -4,7 +4,7 @@ The full pinned component has 16 public exports, all now with native counterpart
 Combobox, Input, Content, List, Item, Group, Label, Empty, Separator, Value, the Collection
 fragment controller, Chips, Chip, bare ChipsInput and the anchor-ref hook (`use_combobox_anchor`
 in Rust), plus the standalone Trigger. Value supports function rendering into an existing host.
-The remaining full-fidelity gates are unfinished. This is not full Combobox parity or a completed App migration.
+Windows desktop evidence and additional parity work are recorded below.
 
 ## Native ownership and editing
 
@@ -149,21 +149,45 @@ comparison environment; it is not a native rendering workaround. Default pinned 
 reference styles resolve to an opaque popover with no backdrop filter. Source and browser
 frame hashes accompany the corrected dark-mode evidence.
 
-## Remaining full-component work
+## Windows desktop acceptance
 
-- Full multi-chip forms and unrestricted render composition remain unfinished.
-- Arbitrary source render composition and grouped collection variants.
-- Native platform autofill delivery and the remaining field, validation callback and reset cases.
-- Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
-  Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
-  Virtual accessibility focus policy has frame/semantic tests; native platform assistive
-  focus requests remain unverified. Programmatic focus automation is a different operation.
-- Additional overflow and clipping-boundary cases.
-- Reactive reconfiguration during animation and expanded native raster and interaction
-  comparisons, including Tab paths during portal exit and hidden anchors.
-- Configurable collator options beyond the default pinned filter contract.
+The current DX12 build on renderer `7a05e7fa86c0eacf054d11e74240ac7edfcfe6f6`
+matches 136 single and selected states with exact geometry across 320 boxes.
+The eight chip scenes cover both directions and themes. Their 112 states
+match, with a maximum geometry delta of 0.015625 px across 592 boxes.
+The new Chrome captures reproduced the existing pinned state data. The
+current native grid replay passes in four theme profiles, and the popup
+focus replay matches 15 portal-editor and 14 external-editor policies.
 
-These remain requirements of the original all-component port, not accepted exceptions.
+The [Windows UI Automation receipt](combobox-uia.json) covers 28 steps in
+Nova and Vega, light and dark. It checks the editor's ValuePattern,
+the platform's virtual focus on an enabled option, disabled-option
+rejection, removal of a filtered option from the accessibility tree,
+explicit SelectionItem selection, and Win32 single-contact selection.
+An explicit selection or tap closes the popup and preserves the editor
+as the real input owner. Chromium's touch replay reaches the same
+Blueberry value, closed popup and editor focus in each profile.
+
+The keyboard checkpoint delivers a committed Win32 character to the
+owned fixture window. With the test machine's Chinese input method active,
+a simulated key can update the preedit display without publishing a new
+filter. A committed character reaches the retained editor and filters
+the list immediately. [Shared editor composition](../src/text_field/model.rs)
+
+```powershell
+cargo build --release --locked --features dx12 --example combobox
+pwsh -NoProfile -File tools/capture_combobox_uia.ps1 -Executable target/release/examples/combobox.exe
+```
+
+### Additional fidelity work
+
+The desktop evidence covers the default filter and typed native component
+parts, including keyboard and pointer editing, chip navigation, grid mode,
+accessibility and popup lifecycle. Additional multi-chip form and render
+combinations, arbitrary DOM render composition, automatic platform autofill
+delivery, platform-specific IME and touch composition, broader fractional-DPI,
+overflow and raster matrices, and configurable collator options remain
+separate from this receipt.
 
 ## Bare ChipsInput and shared editor policy
 

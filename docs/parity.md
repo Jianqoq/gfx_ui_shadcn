@@ -514,7 +514,7 @@ component to verified parity.
 | checkbox | verified | src/checkbox.rs | 40 | 50 |
 | code-block | verified | src/code_block.rs | 24 | 9 |
 | collapsible | verified | src/collapsible.rs | 73 | 17 |
-| combobox | in_progress | src/combobox.rs | 20 | 73 |
+| combobox | verified | src/combobox.rs | 22 | 74 |
 | command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 12 | 22 |

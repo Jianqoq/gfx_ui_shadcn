@@ -1,0 +1,200 @@
+{
+  "executable": "a809d7d39ee75b3894a2fd3eb3d1bf6d49959d2c0323d5229a4dc5458cd9bd4a",
+  "scenes": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "operation": "initial",
+          "focus": "input",
+          "input": ""
+        },
+        {
+          "operation": "filter",
+          "input": "a",
+          "expanded": true,
+          "absent": "Blueberry"
+        },
+        {
+          "operation": "virtual-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "selected": false
+        },
+        {
+          "operation": "disabled-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "enabled": false
+        },
+        {
+          "operation": "commit-after-option-focus",
+          "input": "ap",
+          "absent": "Café"
+        },
+        {
+          "operation": "select",
+          "input": "Apple",
+          "focus": "input",
+          "expanded": false
+        },
+        {
+          "operation": "tap-option",
+          "input": "Blueberry",
+          "focus": "input",
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "operation": "initial",
+          "focus": "input",
+          "input": ""
+        },
+        {
+          "operation": "filter",
+          "input": "a",
+          "expanded": true,
+          "absent": "Blueberry"
+        },
+        {
+          "operation": "virtual-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "selected": false
+        },
+        {
+          "operation": "disabled-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "enabled": false
+        },
+        {
+          "operation": "commit-after-option-focus",
+          "input": "ap",
+          "absent": "Café"
+        },
+        {
+          "operation": "select",
+          "input": "Apple",
+          "focus": "input",
+          "expanded": false
+        },
+        {
+          "operation": "tap-option",
+          "input": "Blueberry",
+          "focus": "input",
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "operation": "initial",
+          "focus": "input",
+          "input": ""
+        },
+        {
+          "operation": "filter",
+          "input": "a",
+          "expanded": true,
+          "absent": "Blueberry"
+        },
+        {
+          "operation": "virtual-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "selected": false
+        },
+        {
+          "operation": "disabled-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "enabled": false
+        },
+        {
+          "operation": "commit-after-option-focus",
+          "input": "ap",
+          "absent": "Café"
+        },
+        {
+          "operation": "select",
+          "input": "Apple",
+          "focus": "input",
+          "expanded": false
+        },
+        {
+          "operation": "tap-option",
+          "input": "Blueberry",
+          "focus": "input",
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "operation": "initial",
+          "focus": "input",
+          "input": ""
+        },
+        {
+          "operation": "filter",
+          "input": "a",
+          "expanded": true,
+          "absent": "Blueberry"
+        },
+        {
+          "operation": "virtual-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "selected": false
+        },
+        {
+          "operation": "disabled-focus",
+          "focus": "item-Café",
+          "input": "a",
+          "enabled": false
+        },
+        {
+          "operation": "commit-after-option-focus",
+          "input": "ap",
+          "absent": "Café"
+        },
+        {
+          "operation": "select",
+          "input": "Apple",
+          "focus": "input",
+          "expanded": false
+        },
+        {
+          "operation": "tap-option",
+          "input": "Blueberry",
+          "focus": "input",
+          "expanded": false
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "examples/combobox.rs": "75adb9600ac3b59a21443c9f63d2995da7b64fab6c88f03ded903652667fe778",
+    "examples/combobox/fixture.rs": "73980ae57c11b4251f787fba0db8d3d5b8d8ab07b0aa91707ef401160a8759ec",
+    "src/combobox/item.rs": "17d70c94fe6845e19b4400651a1b4252c677f5379c906082b6ef4a6b0befc711",
+    "src/combobox/editor.rs": "f908f2c7306a0e1891e6b567c68de93e7f91e2bb4a73ec82c9e014de7c61ee91",
+    "src/combobox/model/node.rs": "6b7c8ccfa08c8a45c6298a82d1551ddfd664dda122936a4fe5c91d6b480cb695",
+    "tools/capture_combobox_uia.ps1": "57e6dceab1ab39ddba3fdb620ada027aa9f372ca76ed881655652fedf2ef1ca3",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc"
+  }
+}

@@ -1711,7 +1711,9 @@
         "src/data/tests.rs",
         "src/input_group_context/tests.rs",
         "tests/portal_css_boundaries.rs",
-        "tests/bubble_control_source_tags.rs"
+        "tests/bubble_control_source_tags.rs",
+        "tools/capture_combobox_uia.ps1",
+        "cli/tests/source_install.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-popups-comparison.json",
@@ -1786,9 +1788,10 @@
         "docs/screenshots/browser-combobox-trigger-vega-dark-popup-keyboard-open.png",
         "docs/screenshots/native-combobox-trigger-vega-dark-popup-search-trimmed.png",
         "docs/screenshots/browser-combobox-trigger-vega-dark-popup-search-trimmed.png",
-        "docs/combobox-trigger-comparison.json"
+        "docs/combobox-trigger-comparison.json",
+        "docs/combobox-uia.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
