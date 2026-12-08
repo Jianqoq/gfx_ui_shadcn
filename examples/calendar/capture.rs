@@ -194,6 +194,32 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "numerals-arab" | "numerals-deva" => {
+            let (year, day, next_year) = if case.kind == "numerals-arab" {
+                ("٢٠٢٥", "١٥", "٢٠٢٦")
+            } else {
+                ("२०२५", "१५", "२०२६")
+            };
+            assert_caption_status(&ui, &format!("October {year}")).await?;
+            let today = ui
+                .find_by_id("month-0.day-2025-10-15")
+                .await?
+                .snapshot()
+                .await?;
+            let expected = format!("Today, Wednesday, October {day}th, {year}");
+            anyhow::ensure!(today.name.as_deref() == Some(expected.as_str()));
+            let week = ui
+                .find_by_id("month-0.week-0.number")
+                .await?
+                .snapshot()
+                .await?;
+            anyhow::ensure!(week.name.as_deref() == Some("Week 40"));
+            choose(&ui, "month-0.year-dropdown", next_year).await?;
+            assert_caption_status(&ui, &format!("February {next_year}")).await?;
+            choose(&ui, "month-0.month-dropdown", "Jan").await?;
+            assert_caption_status(&ui, &format!("January {next_year}")).await?;
+            record!("localized-navigation", true);
+        }
         "grid-actions" => {
             ui.invoke_command("calendar.focus-cell").await?;
             ui.wait_for_id("month-0.day-2025-10-01")

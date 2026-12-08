@@ -1007,3 +1007,64 @@ fn calendar_grid_reports_each_months_instance_of_a_day_in_display_order() {
         );
     });
 }
+
+#[test]
+fn calendar_numerals_match_the_numbering_systems_and_preserve_native_date_ids() {
+    let systems = [
+        (CalendarNumerals::Latin, "0123456789"),
+        (CalendarNumerals::ArabicIndic, "٠١٢٣٤٥٦٧٨٩"),
+        (CalendarNumerals::ExtendedArabicIndic, "۰۱۲۳۴۵۶۷۸۹"),
+        (CalendarNumerals::Devanagari, "०१२३४५६७८९"),
+        (CalendarNumerals::Bengali, "০১২৩৪৫৬৭৮৯"),
+        (CalendarNumerals::Gurmukhi, "੦੧੨੩੪੫੬੭੮੯"),
+        (CalendarNumerals::Gujarati, "૦૧૨૩૪૫૬૭૮૯"),
+        (CalendarNumerals::Odia, "୦୧୨୩୪୫୬୭୮୯"),
+        (CalendarNumerals::TamilDecimal, "௦௧௨௩௪௫௬௭௮௯"),
+        (CalendarNumerals::Telugu, "౦౧౨౩౪౫౬౭౮౯"),
+        (CalendarNumerals::Kannada, "೦೧೨೩೪೫೬೭೮೯"),
+        (CalendarNumerals::Malayalam, "൦൧൨൩൪൫൬൭൮൯"),
+    ];
+    for (system, digits) in systems {
+        assert_eq!(
+            system.apply("Week 0123456789!".into()),
+            format!("Week {digits}!")
+        );
+    }
+
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(date("2025-10-15")),
+                CalendarProps {
+                    mode: CalendarMode::Single { required: false },
+                    today: Some(date("2025-10-15")),
+                    show_week_number: true,
+                    numerals: CalendarNumerals::ArabicIndic,
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let snapshot = idle(calendar.as_mut(), ctx, (880., 640.)).unwrap();
+        let name = |id| {
+            snapshot
+                .unique_node_by_automation_id(id)
+                .unwrap()
+                .name
+                .as_deref()
+        };
+        assert_eq!(name("month-0.grid"), Some("October ٢٠٢٥"));
+        assert_eq!(
+            name("month-0.day-2025-10-15"),
+            Some("Today, Wednesday, October ١٥th, ٢٠٢٥")
+        );
+        assert_eq!(name("month-0.week-0.number"), Some("Week 40"));
+        assert_eq!(
+            calendar.context().snapshot().unwrap().month,
+            date("2025-10-01")
+        );
+    });
+}

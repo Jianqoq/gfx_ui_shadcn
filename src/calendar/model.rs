@@ -9,6 +9,7 @@ use super::{
     CalendarSelection, CalendarState, dates,
     dates::{Bounds, Month, Navigation},
     motion::MonthMotion,
+    numerals::numbered_locale,
     selection, today_in,
 };
 use crate::{bindings::Bindings, owner::Owner};
@@ -244,7 +245,7 @@ impl Model {
     pub fn configure(
         &self,
         state: &CalendarState,
-        props: CalendarProps,
+        mut props: CalendarProps,
         events: CalendarEvents,
         bindings: &Bindings,
     ) -> anyhow::Result<Rc<Config>> {
@@ -284,6 +285,7 @@ impl Model {
             .borrow()
             .as_ref()
             .map_or(0, |c| c.generation.wrapping_add(1));
+        props.locale = numbered_locale(props.locale, props.numerals);
         let config = Rc::new(Config {
             state: state.clone(),
             months: (0..props.number_of_months)

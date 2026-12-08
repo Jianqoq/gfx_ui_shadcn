@@ -7,6 +7,7 @@ mod grid;
 mod locale;
 mod model;
 mod motion;
+mod numerals;
 mod root;
 mod selection;
 
@@ -18,6 +19,7 @@ pub use jiff::{
 };
 pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
 pub use model::{CalendarContext, CalendarGridMonth, CalendarGridWeek, CalendarSnapshot};
+pub use numerals::CalendarNumerals;
 pub use root::Calendar;
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
 
@@ -133,6 +135,7 @@ pub struct CalendarProps {
     pub disabled: Vec<CalendarMatcher>,
     pub hidden: Vec<CalendarMatcher>,
     pub locale: Rc<dyn CalendarLocale>,
+    pub numerals: CalendarNumerals,
     pub accessible_name: Option<String>,
     pub footer: Option<String>,
 }
@@ -173,6 +176,7 @@ impl Default for CalendarProps {
             disabled: Vec::new(),
             hidden: Vec::new(),
             locale: Rc::new(EnglishCalendarLocale),
+            numerals: CalendarNumerals::Latin,
             accessible_name: None,
             footer: None,
         }

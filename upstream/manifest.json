@@ -931,6 +931,7 @@
         "authored_caption_and_week_number_track_the_live_month_and_keep_their_names",
         "authored_passive_dates_and_headings_keep_their_native_grid_semantics",
         "calendar_grid_reports_each_months_instance_of_a_day_in_display_order",
+        "calendar_numerals_match_the_numbering_systems_and_preserve_native_date_ids",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",

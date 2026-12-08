@@ -77,6 +77,18 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "numerals-arab" | "numerals-deva" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.caption_layout = CalendarCaption::Dropdown;
+                props.start_month = Some(date("2024-05-01"));
+                props.end_month = Some(date("2026-02-01"));
+                props.show_week_number = true;
+                props.numerals = if case.kind == "numerals-arab" {
+                    CalendarNumerals::ArabicIndic
+                } else {
+                    CalendarNumerals::Devanagari
+                };
+            }
             "grid-actions" => {
                 initial = date("2025-09-15");
                 props.today = Some(initial);

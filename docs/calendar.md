@@ -31,6 +31,10 @@ range lengths and selection operate on dates across DST changes. A controlled so
 publishes through `CalendarState::controlled_month` or `controlled_selection`; the
 corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jiff/0.2.38/jiff/civil/struct.Date.html)
 
+`CalendarProps::numerals` selects a supported decimal digit system for dates, captions,
+year options and displayed week numbers. IDs and dropdown values retain the underlying civil
+dates. Week-number accessibility labels use the locale's own week label, as in the source.
+
 `CalendarContext::grid()` reads the displayed months, numbered weeks and their date
 modifiers from the same model as the native grid. Reserved slots remain in the snapshot
 with `hidden` set. `day_at(date, display_month)` reads one instance, including when a date
