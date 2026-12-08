@@ -100,10 +100,13 @@ still apply. A document outside the active modal does not acquire authority
 inside that modal.
 
 Editable Text and explicitly standalone selectable Text retain their own
-selection authority. A failed attempt to opt into standalone commands must leave
-the prior document membership and command registration intact. Failed document
-installation cannot leave half a command pair registered or retire an unrelated
-document installed later. The SDK regressions cover those atomic transitions.
+selection authority. For read-only captions that also run without a document,
+`Text::selectable_when_standalone` enables local selection outside a document
+and defers to the whole document inside it. AlertTitle and AlertDescription
+use this path. A failed attempt to opt into standalone commands leaves the prior
+document membership and command registration intact. Document installation
+registers both commands atomically and ties their lifetime to the owning document.
+The SDK regressions exercise those transitions.
 
 ## Input and preparation invariants
 
@@ -159,9 +162,11 @@ The Badge pointer comparison covers prepared text, horizontal padding, repeats,
 movement and Shift in all four profiles. A second [Portal oracle](../reference/capture-badge-portal-selection.mjs)
 records eight cases with inherited All/None, a nested Portal, a sibling Portal and
 stable mounting across a logical reorder. Four actual Windows windows match
-those clipboard results. Automatic handoff between independent read-only
-surfaces and remaining source hosts need broader integration. Button and Badge
-remain in progress.
+those clipboard results. The [read-only caption oracle](../reference/capture-badge-alert-selection.mjs)
+adds cross-component drag ranges through the Badge, AlertTitle and AlertDescription
+in every theme profile. Four DX12 profiles match those ranges and retain local
+Copy when the application has no document. Wider source formatting and remaining hosts still need
+integration coverage. Button and Badge remain in progress.
 
 ## Explicit selected glyph ink
 

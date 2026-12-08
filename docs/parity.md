@@ -497,7 +497,7 @@ component to verified parity.
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
 | avatar | verified | src/avatar.rs | 10 | 10 |
-| badge | in_progress | src/badge.rs | 10 | 51 |
+| badge | in_progress | src/badge.rs | 11 | 52 |
 | breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | verified | src/button_group.rs | 55 | 79 |

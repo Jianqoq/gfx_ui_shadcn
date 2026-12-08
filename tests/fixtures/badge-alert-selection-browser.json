@@ -1,0 +1,39 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "platform": "win32",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "badge-title": "fied\nAcc",
+      "title-badge": "fied\nAcc",
+      "title-description": "ount\nCha",
+      "badge-description": "fied\nAccount\nCha"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "badge-title": "fied\nAcc",
+      "title-badge": "fied\nAcc",
+      "title-description": "ount\nCha",
+      "badge-description": "fied\nAccount\nCha"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "badge-title": "fied\nAcc",
+      "title-badge": "fied\nAcc",
+      "title-description": "ount\nCha",
+      "badge-description": "fied\nAccount\nCha"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "badge-title": "fied\nAcc",
+      "title-badge": "fied\nAcc",
+      "title-description": "ount\nCha",
+      "badge-description": "fied\nAccount\nCha"
+    }
+  ]
+}

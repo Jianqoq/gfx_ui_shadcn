@@ -57,7 +57,7 @@ impl AlertProse {
             .semantic_role(SemanticRole::Label);
         text.width(pct(100.0)).visible(false);
         content.display(Display::Block).visible(false);
-        text.selectable(ctx)?;
+        text.selectable_when_standalone(ctx)?;
         Ok(Self {
             _scope: ProseScope::descendants(ctx, root, paragraph_spacing)?,
             _literal: Provider::children_host(ctx, text)?,

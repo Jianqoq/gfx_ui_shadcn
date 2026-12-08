@@ -235,5 +235,12 @@ drag in the Portal, and copied order before and after reordering the logical own
 Windows profiles match the source clipboard text. Before the renderer fix, clicking the local
 Badge copied the nested Portal labels too.
 
-Font-range extents, highlight decorations, independent read-only surface handoff and broader
-formatting remain open before verified parity.
+The [Badge and Alert oracle](../reference/capture-badge-alert-selection.mjs) covers 16 forward,
+reverse and multi-fragment drags. Alert captions now use document selection when embedded in its
+scope and preserve their local behavior elsewhere. The previous standalone path stopped the
+selection at the first caption boundary. The [native example](../examples/badge_read_only_selection.rs)
+matches the reference clipboard text in four actual Windows profiles. The same
+profiles retain independent Copy behavior without an installed document.
+
+Font-range extents, highlight decorations, broader formatting and remaining host combinations
+remain open before verified parity.
