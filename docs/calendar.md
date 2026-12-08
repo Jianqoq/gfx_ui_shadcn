@@ -249,6 +249,16 @@ widget contracts where the browser wrapper uses JavaScript dates, DOM parts and 
 
 The verified renderer revision is `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.
 
+### Scope differences
+
+- Native customization uses Jiff civil dates with typed `CalendarArithmetic` and
+  `CalendarLocale`. The browser's experimental custom `DateLib` adapters are outside
+  this Windows acceptance.
+- The Windows touch matrix verifies selection, disabled-day behavior, Next, and range
+  completion. Multi-contact gestures and hardware-specific touch input remain unverified.
+- Native validation covers Windows DX12. Other renderer backends and operating systems
+  need their own captures.
+
 ## Month transitions
 
 Set `CalendarProps::animate` to enable the source's 300 ms motion. Native Motion runs a single
