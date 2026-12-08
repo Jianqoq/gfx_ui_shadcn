@@ -1,8 +1,8 @@
 """Compare the pinned browser Chart captures with the native DX12 scenes."""
+import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
-
-from PIL import Image, ImageChops, ImageStat
 
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts"
@@ -22,6 +22,8 @@ def boxes(native, browser):
 
 
 def pixels(profile, kind, stage):
+    from PIL import Image, ImageChops, ImageStat
+
     stem = f"chart-{profile}-{kind}-{stage}.png"
     with Image.open(ARTIFACTS / f"native-{stem}") as native, Image.open(
         ARTIFACTS / f"browser-{stem}"
@@ -73,5 +75,43 @@ def main():
     print(f"Largest mean pixel channel delta: {result['largest_mean_channel_delta']:.4f} / 255")
 
 
+def compare_touch():
+    native = read_json(ARTIFACTS / "native-chart-touch.json")
+    expected = {(f"{style}-{mode}-{width}", kind)
+                for style in ("nova", "vega") for mode in ("light", "dark")
+                for width in (360, 700) for kind in KINDS}
+    browser = {}
+    for profile in {profile for profile, _ in expected}:
+        for case in read_json(ARTIFACTS / f"browser-chart-{profile}.json"):
+            browser[profile, case["kind"]] = case["touch"]
+    assert set(browser) == expected
+    cases = []
+    for scene in native["scenes"]:
+        key = scene["profile"], scene["kind"]
+        expected.remove(key)
+        reference = browser[key]
+        assert reference["application"] and reference["during"] == reference["after"], key
+        assert scene["name"] == "Chart tooltip" and scene["read_only"], key
+        assert scene["after"] == reference["after"], key
+        cases.append({**scene, "browser_role": "application", "browser_during": reference["during"]})
+    assert not expected, expected
+    source_root = ARTIFACTS.parent
+    sources = (
+        "Cargo.lock", "src/chart/plot.rs", "src/chart/plot/tooltip_visibility.rs",
+        "src/chart/content/tooltip.rs", "tools/windows_touch.cs", "tools/capture_chart_touch.ps1",
+        "tools/compare_chart.py", "examples/chart.rs", "reference/chart.tsx",
+        "reference/capture-chart.mjs", "reference/chart-deps/package-lock.json",
+        "upstream/base/chart.tsx",
+    )
+    result = {"cases": cases,
+              "sources": {file: sha256((source_root / file).read_bytes()).hexdigest() for file in sources}}
+    (ARTIFACTS / "chart-touch-comparison.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n",
+    )
+    print(f"{len(cases)} matching Chart touch states and Windows UIA read-only values")
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--touch", action="store_true")
+    (compare_touch if parser.parse_args().touch else main)()

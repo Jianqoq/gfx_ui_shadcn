@@ -2,7 +2,7 @@
   "chart_cases": 56,
   "image_pairs": 112,
   "largest_logical_box_delta": 0.5,
-  "largest_mean_channel_delta": 1.19303,
+  "largest_mean_channel_delta": 1.21456,
   "cases": [
     {
       "profile": "nova-light-360",
@@ -13,12 +13,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.33612,
-        "fraction_over_32": 0.005966
+        "mean_channel_delta": 0.28283,
+        "fraction_over_32": 0.005664
       },
       "hover": {
-        "mean_channel_delta": 0.649,
-        "fraction_over_32": 0.010447
+        "mean_channel_delta": 0.57856,
+        "fraction_over_32": 0.010006
       }
     },
     {
@@ -30,12 +30,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.32086,
-        "fraction_over_32": 0.0059
+        "mean_channel_delta": 0.28393,
+        "fraction_over_32": 0.005676
       },
       "hover": {
-        "mean_channel_delta": 0.64014,
-        "fraction_over_32": 0.010501
+        "mean_channel_delta": 0.58324,
+        "fraction_over_32": 0.010187
       }
     },
     {
@@ -47,12 +47,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.4624,
-        "fraction_over_32": 0.008472
+        "mean_channel_delta": 0.41853,
+        "fraction_over_32": 0.008412
       },
       "hover": {
-        "mean_channel_delta": 0.80805,
-        "fraction_over_32": 0.012977
+        "mean_channel_delta": 0.71828,
+        "fraction_over_32": 0.012748
       }
     },
     {
@@ -64,12 +64,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.34786,
-        "fraction_over_32": 0.005815
+        "mean_channel_delta": 0.30391,
+        "fraction_over_32": 0.005779
       },
       "hover": {
-        "mean_channel_delta": 0.68355,
-        "fraction_over_32": 0.010374
+        "mean_channel_delta": 0.59932,
+        "fraction_over_32": 0.010115
       }
     },
     {
@@ -81,12 +81,12 @@
         "tooltip": 7.62939453125e-06
       },
       "idle": {
-        "mean_channel_delta": 0.041,
-        "fraction_over_32": 1.8e-05
+        "mean_channel_delta": 0.06195,
+        "fraction_over_32": 0.000242
       },
       "hover": {
-        "mean_channel_delta": 0.29266,
-        "fraction_over_32": 0.003587
+        "mean_channel_delta": 0.3036,
+        "fraction_over_32": 0.003653
       }
     },
     {
@@ -98,12 +98,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.17152,
+        "mean_channel_delta": 0.19455,
         "fraction_over_32": 0.003563
       },
       "hover": {
-        "mean_channel_delta": 0.34974,
-        "fraction_over_32": 0.006099
+        "mean_channel_delta": 0.37414,
+        "fraction_over_32": 0.006063
       }
     },
     {
@@ -115,12 +115,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.07254,
-        "fraction_over_32": 5.4e-05
+        "mean_channel_delta": 0.1064,
+        "fraction_over_32": 0.000423
       },
       "hover": {
-        "mean_channel_delta": 0.25015,
-        "fraction_over_32": 0.002319
+        "mean_channel_delta": 0.28524,
+        "fraction_over_32": 0.00244
       }
     },
     {
@@ -132,12 +132,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.17456,
-        "fraction_over_32": 0.00314
+        "mean_channel_delta": 0.19507,
+        "fraction_over_32": 0.002978
       },
       "hover": {
-        "mean_channel_delta": 0.39392,
-        "fraction_over_32": 0.005913
+        "mean_channel_delta": 0.37296,
+        "fraction_over_32": 0.005522
       }
     },
     {
@@ -149,12 +149,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16649,
-        "fraction_over_32": 0.00309
+        "mean_channel_delta": 0.18887,
+        "fraction_over_32": 0.002969
       },
       "hover": {
-        "mean_channel_delta": 0.38253,
-        "fraction_over_32": 0.005807
+        "mean_channel_delta": 0.36258,
+        "fraction_over_32": 0.005453
       }
     },
     {
@@ -166,12 +166,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.27824,
-        "fraction_over_32": 0.004438
+        "mean_channel_delta": 0.27357,
+        "fraction_over_32": 0.004547
       },
       "hover": {
-        "mean_channel_delta": 0.45169,
-        "fraction_over_32": 0.006767
+        "mean_channel_delta": 0.42302,
+        "fraction_over_32": 0.006786
       }
     },
     {
@@ -183,12 +183,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.21024,
-        "fraction_over_32": 0.002994
+        "mean_channel_delta": 0.20222,
+        "fraction_over_32": 0.003081
       },
       "hover": {
-        "mean_channel_delta": 0.39165,
-        "fraction_over_32": 0.005304
+        "mean_channel_delta": 0.36544,
+        "fraction_over_32": 0.00527
       }
     },
     {
@@ -200,12 +200,12 @@
         "tooltip": 3.0517578125e-05
       },
       "idle": {
-        "mean_channel_delta": 0.04379,
-        "fraction_over_32": 3.1e-05
+        "mean_channel_delta": 0.06798,
+        "fraction_over_32": 0.00028
       },
       "hover": {
-        "mean_channel_delta": 0.19045,
-        "fraction_over_32": 0.002019
+        "mean_channel_delta": 0.20629,
+        "fraction_over_32": 0.002143
       }
     },
     {
@@ -217,12 +217,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.10122,
+        "mean_channel_delta": 0.12428,
         "fraction_over_32": 0.001593
       },
       "hover": {
-        "mean_channel_delta": 0.18715,
-        "fraction_over_32": 0.002944
+        "mean_channel_delta": 0.21074,
+        "fraction_over_32": 0.002922
       }
     },
     {
@@ -234,12 +234,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.45513,
-        "fraction_over_32": 7.8e-05
+        "mean_channel_delta": 0.48579,
+        "fraction_over_32": 0.000429
       },
       "hover": {
-        "mean_channel_delta": 0.52415,
-        "fraction_over_32": 0.001047
+        "mean_channel_delta": 0.55242,
+        "fraction_over_32": 0.001357
       }
     },
     {
@@ -251,12 +251,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.30438,
-        "fraction_over_32": 0.004909
+        "mean_channel_delta": 0.26953,
+        "fraction_over_32": 0.004354
       },
       "hover": {
-        "mean_channel_delta": 0.64264,
-        "fraction_over_32": 0.009656
+        "mean_channel_delta": 0.59177,
+        "fraction_over_32": 0.009064
       }
     },
     {
@@ -268,12 +268,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.26919,
-        "fraction_over_32": 0.00445
+        "mean_channel_delta": 0.21439,
+        "fraction_over_32": 0.004263
       },
       "hover": {
-        "mean_channel_delta": 0.60882,
-        "fraction_over_32": 0.009245
+        "mean_channel_delta": 0.53849,
+        "fraction_over_32": 0.008973
       }
     },
     {
@@ -285,12 +285,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.39823,
-        "fraction_over_32": 0.006401
+        "mean_channel_delta": 0.36007,
+        "fraction_over_32": 0.00657
       },
       "hover": {
-        "mean_channel_delta": 0.76138,
-        "fraction_over_32": 0.01131
+        "mean_channel_delta": 0.67476,
+        "fraction_over_32": 0.011171
       }
     },
     {
@@ -302,12 +302,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.41996,
-        "fraction_over_32": 0.004457
+        "mean_channel_delta": 0.37354,
+        "fraction_over_32": 0.00436
       },
       "hover": {
-        "mean_channel_delta": 0.75887,
-        "fraction_over_32": 0.009245
+        "mean_channel_delta": 0.67667,
+        "fraction_over_32": 0.008865
       }
     },
     {
@@ -319,12 +319,12 @@
         "tooltip": 7.62939453125e-06
       },
       "idle": {
-        "mean_channel_delta": 0.03366,
-        "fraction_over_32": 3e-05
+        "mean_channel_delta": 0.04828,
+        "fraction_over_32": 0.000133
       },
       "hover": {
-        "mean_channel_delta": 0.31154,
-        "fraction_over_32": 0.003895
+        "mean_channel_delta": 0.31205,
+        "fraction_over_32": 0.003762
       }
     },
     {
@@ -336,12 +336,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16579,
-        "fraction_over_32": 0.003424
+        "mean_channel_delta": 0.20817,
+        "fraction_over_32": 0.003545
       },
       "hover": {
-        "mean_channel_delta": 0.38511,
-        "fraction_over_32": 0.006371
+        "mean_channel_delta": 0.43046,
+        "fraction_over_32": 0.006479
       }
     },
     {
@@ -353,12 +353,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.05854,
-        "fraction_over_32": 6e-05
+        "mean_channel_delta": 0.09207,
+        "fraction_over_32": 0.000199
       },
       "hover": {
-        "mean_channel_delta": 0.25799,
-        "fraction_over_32": 0.002615
+        "mean_channel_delta": 0.29553,
+        "fraction_over_32": 0.002579
       }
     },
     {
@@ -370,12 +370,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16112,
-        "fraction_over_32": 0.002481
+        "mean_channel_delta": 0.22071,
+        "fraction_over_32": 0.002233
       },
       "hover": {
-        "mean_channel_delta": 0.38464,
-        "fraction_over_32": 0.005342
+        "mean_channel_delta": 0.39605,
+        "fraction_over_32": 0.004798
       }
     },
     {
@@ -387,12 +387,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.14308,
-        "fraction_over_32": 0.00228
+        "mean_channel_delta": 0.15696,
+        "fraction_over_32": 0.002696
       },
       "hover": {
-        "mean_channel_delta": 0.3707,
-        "fraction_over_32": 0.005146
+        "mean_channel_delta": 0.33207,
+        "fraction_over_32": 0.005003
       }
     },
     {
@@ -404,12 +404,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.28029,
-        "fraction_over_32": 0.003913
+        "mean_channel_delta": 0.26355,
+        "fraction_over_32": 0.003963
       },
       "hover": {
-        "mean_channel_delta": 0.46166,
-        "fraction_over_32": 0.006398
+        "mean_channel_delta": 0.42233,
+        "fraction_over_32": 0.006326
       }
     },
     {
@@ -421,12 +421,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.54049,
-        "fraction_over_32": 0.002376
+        "mean_channel_delta": 0.52816,
+        "fraction_over_32": 0.002335
       },
       "hover": {
-        "mean_channel_delta": 0.69659,
-        "fraction_over_32": 0.00487
+        "mean_channel_delta": 0.6657,
+        "fraction_over_32": 0.004689
       }
     },
     {
@@ -438,12 +438,12 @@
         "tooltip": 3.0517578125e-05
       },
       "idle": {
-        "mean_channel_delta": 0.03661,
-        "fraction_over_32": 4.7e-05
+        "mean_channel_delta": 0.054,
+        "fraction_over_32": 0.000174
       },
       "hover": {
-        "mean_channel_delta": 0.23198,
-        "fraction_over_32": 0.002429
+        "mean_channel_delta": 0.23729,
+        "fraction_over_32": 0.002404
       }
     },
     {
@@ -455,12 +455,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.10064,
-        "fraction_over_32": 0.001472
+        "mean_channel_delta": 0.14589,
+        "fraction_over_32": 0.001562
       },
       "hover": {
-        "mean_channel_delta": 0.20983,
-        "fraction_over_32": 0.00305
+        "mean_channel_delta": 0.25362,
+        "fraction_over_32": 0.003134
       }
     },
     {
@@ -472,12 +472,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 1.1387,
-        "fraction_over_32": 7.8e-05
+        "mean_channel_delta": 1.15996,
+        "fraction_over_32": 0.000155
       },
       "hover": {
-        "mean_channel_delta": 1.19303,
-        "fraction_over_32": 0.001165
+        "mean_channel_delta": 1.21456,
+        "fraction_over_32": 0.001258
       }
     },
     {
@@ -489,12 +489,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.33612,
-        "fraction_over_32": 0.005966
+        "mean_channel_delta": 0.28283,
+        "fraction_over_32": 0.005664
       },
       "hover": {
-        "mean_channel_delta": 0.649,
-        "fraction_over_32": 0.010447
+        "mean_channel_delta": 0.57857,
+        "fraction_over_32": 0.010006
       }
     },
     {
@@ -506,12 +506,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.32086,
-        "fraction_over_32": 0.0059
+        "mean_channel_delta": 0.28393,
+        "fraction_over_32": 0.005676
       },
       "hover": {
-        "mean_channel_delta": 0.64014,
-        "fraction_over_32": 0.010501
+        "mean_channel_delta": 0.58325,
+        "fraction_over_32": 0.010187
       }
     },
     {
@@ -523,12 +523,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.4624,
-        "fraction_over_32": 0.008472
+        "mean_channel_delta": 0.41853,
+        "fraction_over_32": 0.008412
       },
       "hover": {
-        "mean_channel_delta": 0.80805,
-        "fraction_over_32": 0.012977
+        "mean_channel_delta": 0.71831,
+        "fraction_over_32": 0.012748
       }
     },
     {
@@ -540,12 +540,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.34786,
-        "fraction_over_32": 0.005815
+        "mean_channel_delta": 0.30391,
+        "fraction_over_32": 0.005779
       },
       "hover": {
-        "mean_channel_delta": 0.68355,
-        "fraction_over_32": 0.010374
+        "mean_channel_delta": 0.5994,
+        "fraction_over_32": 0.010115
       }
     },
     {
@@ -557,12 +557,12 @@
         "tooltip": 7.62939453125e-06
       },
       "idle": {
-        "mean_channel_delta": 0.041,
-        "fraction_over_32": 1.8e-05
+        "mean_channel_delta": 0.06195,
+        "fraction_over_32": 0.000242
       },
       "hover": {
-        "mean_channel_delta": 0.29266,
-        "fraction_over_32": 0.003587
+        "mean_channel_delta": 0.3036,
+        "fraction_over_32": 0.003653
       }
     },
     {
@@ -574,12 +574,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.17152,
+        "mean_channel_delta": 0.19455,
         "fraction_over_32": 0.003563
       },
       "hover": {
-        "mean_channel_delta": 0.34974,
-        "fraction_over_32": 0.006099
+        "mean_channel_delta": 0.37414,
+        "fraction_over_32": 0.006063
       }
     },
     {
@@ -591,12 +591,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.07254,
-        "fraction_over_32": 5.4e-05
+        "mean_channel_delta": 0.1064,
+        "fraction_over_32": 0.000423
       },
       "hover": {
-        "mean_channel_delta": 0.25015,
-        "fraction_over_32": 0.002319
+        "mean_channel_delta": 0.28524,
+        "fraction_over_32": 0.00244
       }
     },
     {
@@ -608,12 +608,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.17456,
-        "fraction_over_32": 0.00314
+        "mean_channel_delta": 0.19507,
+        "fraction_over_32": 0.002978
       },
       "hover": {
-        "mean_channel_delta": 0.39392,
-        "fraction_over_32": 0.005913
+        "mean_channel_delta": 0.37296,
+        "fraction_over_32": 0.005522
       }
     },
     {
@@ -625,12 +625,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16649,
-        "fraction_over_32": 0.00309
+        "mean_channel_delta": 0.18887,
+        "fraction_over_32": 0.002969
       },
       "hover": {
-        "mean_channel_delta": 0.38253,
-        "fraction_over_32": 0.005807
+        "mean_channel_delta": 0.36258,
+        "fraction_over_32": 0.005453
       }
     },
     {
@@ -642,12 +642,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.27824,
-        "fraction_over_32": 0.004438
+        "mean_channel_delta": 0.27357,
+        "fraction_over_32": 0.004547
       },
       "hover": {
-        "mean_channel_delta": 0.45169,
-        "fraction_over_32": 0.006767
+        "mean_channel_delta": 0.42302,
+        "fraction_over_32": 0.006786
       }
     },
     {
@@ -659,12 +659,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.21024,
-        "fraction_over_32": 0.002994
+        "mean_channel_delta": 0.20222,
+        "fraction_over_32": 0.003081
       },
       "hover": {
-        "mean_channel_delta": 0.39165,
-        "fraction_over_32": 0.005304
+        "mean_channel_delta": 0.36544,
+        "fraction_over_32": 0.00527
       }
     },
     {
@@ -676,12 +676,12 @@
         "tooltip": 3.0517578125e-05
       },
       "idle": {
-        "mean_channel_delta": 0.04379,
-        "fraction_over_32": 3.1e-05
+        "mean_channel_delta": 0.06798,
+        "fraction_over_32": 0.00028
       },
       "hover": {
-        "mean_channel_delta": 0.19045,
-        "fraction_over_32": 0.002019
+        "mean_channel_delta": 0.20629,
+        "fraction_over_32": 0.002143
       }
     },
     {
@@ -693,12 +693,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.10122,
+        "mean_channel_delta": 0.12428,
         "fraction_over_32": 0.001593
       },
       "hover": {
-        "mean_channel_delta": 0.18715,
-        "fraction_over_32": 0.002944
+        "mean_channel_delta": 0.21074,
+        "fraction_over_32": 0.002922
       }
     },
     {
@@ -710,12 +710,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.45513,
-        "fraction_over_32": 7.8e-05
+        "mean_channel_delta": 0.48579,
+        "fraction_over_32": 0.000429
       },
       "hover": {
-        "mean_channel_delta": 0.52415,
-        "fraction_over_32": 0.001047
+        "mean_channel_delta": 0.55241,
+        "fraction_over_32": 0.001357
       }
     },
     {
@@ -727,12 +727,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.30438,
-        "fraction_over_32": 0.004909
+        "mean_channel_delta": 0.26953,
+        "fraction_over_32": 0.004354
       },
       "hover": {
-        "mean_channel_delta": 0.64264,
-        "fraction_over_32": 0.009656
+        "mean_channel_delta": 0.59177,
+        "fraction_over_32": 0.009064
       }
     },
     {
@@ -744,12 +744,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.26919,
-        "fraction_over_32": 0.00445
+        "mean_channel_delta": 0.21439,
+        "fraction_over_32": 0.004263
       },
       "hover": {
-        "mean_channel_delta": 0.60882,
-        "fraction_over_32": 0.009245
+        "mean_channel_delta": 0.53846,
+        "fraction_over_32": 0.008973
       }
     },
     {
@@ -761,12 +761,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.39823,
-        "fraction_over_32": 0.006401
+        "mean_channel_delta": 0.36007,
+        "fraction_over_32": 0.00657
       },
       "hover": {
-        "mean_channel_delta": 0.76138,
-        "fraction_over_32": 0.01131
+        "mean_channel_delta": 0.67476,
+        "fraction_over_32": 0.011171
       }
     },
     {
@@ -778,12 +778,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.41996,
-        "fraction_over_32": 0.004457
+        "mean_channel_delta": 0.37354,
+        "fraction_over_32": 0.00436
       },
       "hover": {
-        "mean_channel_delta": 0.75887,
-        "fraction_over_32": 0.009245
+        "mean_channel_delta": 0.67664,
+        "fraction_over_32": 0.008865
       }
     },
     {
@@ -795,12 +795,12 @@
         "tooltip": 7.62939453125e-06
       },
       "idle": {
-        "mean_channel_delta": 0.03366,
-        "fraction_over_32": 3e-05
+        "mean_channel_delta": 0.04828,
+        "fraction_over_32": 0.000133
       },
       "hover": {
-        "mean_channel_delta": 0.31154,
-        "fraction_over_32": 0.003895
+        "mean_channel_delta": 0.31204,
+        "fraction_over_32": 0.003762
       }
     },
     {
@@ -812,12 +812,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16579,
-        "fraction_over_32": 0.003424
+        "mean_channel_delta": 0.20817,
+        "fraction_over_32": 0.003545
       },
       "hover": {
-        "mean_channel_delta": 0.38511,
-        "fraction_over_32": 0.006371
+        "mean_channel_delta": 0.43043,
+        "fraction_over_32": 0.006479
       }
     },
     {
@@ -829,12 +829,12 @@
         "tooltip": 1.52587890625e-05
       },
       "idle": {
-        "mean_channel_delta": 0.05854,
-        "fraction_over_32": 6e-05
+        "mean_channel_delta": 0.09207,
+        "fraction_over_32": 0.000199
       },
       "hover": {
-        "mean_channel_delta": 0.25799,
-        "fraction_over_32": 0.002615
+        "mean_channel_delta": 0.29553,
+        "fraction_over_32": 0.002579
       }
     },
     {
@@ -846,12 +846,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.16112,
-        "fraction_over_32": 0.002481
+        "mean_channel_delta": 0.22071,
+        "fraction_over_32": 0.002233
       },
       "hover": {
-        "mean_channel_delta": 0.38464,
-        "fraction_over_32": 0.005342
+        "mean_channel_delta": 0.39605,
+        "fraction_over_32": 0.004798
       }
     },
     {
@@ -863,12 +863,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.14308,
-        "fraction_over_32": 0.00228
+        "mean_channel_delta": 0.15696,
+        "fraction_over_32": 0.002696
       },
       "hover": {
-        "mean_channel_delta": 0.3707,
-        "fraction_over_32": 0.005146
+        "mean_channel_delta": 0.33207,
+        "fraction_over_32": 0.005003
       }
     },
     {
@@ -880,12 +880,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.28029,
-        "fraction_over_32": 0.003913
+        "mean_channel_delta": 0.26355,
+        "fraction_over_32": 0.003963
       },
       "hover": {
-        "mean_channel_delta": 0.46166,
-        "fraction_over_32": 0.006398
+        "mean_channel_delta": 0.42231,
+        "fraction_over_32": 0.006326
       }
     },
     {
@@ -897,12 +897,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.54049,
-        "fraction_over_32": 0.002376
+        "mean_channel_delta": 0.52816,
+        "fraction_over_32": 0.002335
       },
       "hover": {
-        "mean_channel_delta": 0.69659,
-        "fraction_over_32": 0.00487
+        "mean_channel_delta": 0.6657,
+        "fraction_over_32": 0.004689
       }
     },
     {
@@ -914,12 +914,12 @@
         "tooltip": 3.0517578125e-05
       },
       "idle": {
-        "mean_channel_delta": 0.03661,
-        "fraction_over_32": 4.7e-05
+        "mean_channel_delta": 0.054,
+        "fraction_over_32": 0.000174
       },
       "hover": {
-        "mean_channel_delta": 0.23198,
-        "fraction_over_32": 0.002429
+        "mean_channel_delta": 0.23729,
+        "fraction_over_32": 0.002404
       }
     },
     {
@@ -931,12 +931,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 0.10064,
-        "fraction_over_32": 0.001472
+        "mean_channel_delta": 0.14589,
+        "fraction_over_32": 0.001562
       },
       "hover": {
-        "mean_channel_delta": 0.20983,
-        "fraction_over_32": 0.00305
+        "mean_channel_delta": 0.25365,
+        "fraction_over_32": 0.003134
       }
     },
     {
@@ -948,12 +948,12 @@
         "tooltip": 0.0
       },
       "idle": {
-        "mean_channel_delta": 1.1387,
-        "fraction_over_32": 7.8e-05
+        "mean_channel_delta": 1.15996,
+        "fraction_over_32": 0.000155
       },
       "hover": {
-        "mean_channel_delta": 1.19303,
-        "fraction_over_32": 0.001165
+        "mean_channel_delta": 1.2145,
+        "fraction_over_32": 0.001258
       }
     }
   ]

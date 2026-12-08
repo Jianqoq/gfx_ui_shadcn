@@ -1,3 +1,5 @@
+mod tooltip_visibility;
+
 use super::{
     ChartGeometry, ChartLegend, ChartLegendOptions, ChartSpec, ChartStyle, ChartTooltip,
     ChartTooltipOptions,
@@ -9,7 +11,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{CanvasScene, CanvasView, Rect},
     input::{ElementState, Key, NamedKey},
-    interaction::PointerEvents,
+    interaction::{KeyboardObserver, PointerEvents, WindowKeyEvent},
     layout::StyleExt,
     lib::{
         peniko::kurbo::{Affine, Point},
@@ -21,6 +23,7 @@ use gfx_ui::{
     var::{Dependency, Derived, State, StateCell},
 };
 use std::rc::Rc;
+use tooltip_visibility::TooltipVisibility;
 
 #[derive(Clone)]
 pub struct ChartPlotProps {
@@ -80,11 +83,26 @@ pub struct ChartPlot {
     tooltip_size: StateCell<(f32, f32)>,
     #[default(None)]
     layout: Option<State<RetainedLayout>>,
+    #[default(TooltipVisibility::default())]
+    tooltip_visibility: TooltipVisibility,
+    #[default(None)]
+    escape_observer: Option<KeyboardObserver>,
 }
 
 impl ChartPlot {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        let tooltip = self.tooltip_visibility.clone();
+        self.escape_observer = Some(ctx.keyboard_observer(self.id(), move |event| {
+            if let WindowKeyEvent::Input { input, .. } = event
+                && input.state == ElementState::Pressed
+                && input.logical_key == Key::Named(NamedKey::Escape)
+            {
+                tooltip.dismiss();
+            }
+            Ok(())
+        })?);
+        Ok(())
     }
 
     /// Replace the data without recreating the chart, pointer handler, or any surrounding widgets.
@@ -114,6 +132,8 @@ impl ChartPlot {
         self.legend.root.drop_events(ctx)?;
         self.tooltip.root.drop_events(ctx)?;
         self.bindings.clear();
+        self.tooltip_visibility.reset();
+        self.escape_observer.as_ref().unwrap().set_enabled(false);
         self.spec.set_if_changed(Some(props.spec));
         let tracking = StateCell::new(Tracking::Inactive);
         let legend_top = props.legend.as_ref().is_some_and(|options| options.at_top);
@@ -250,6 +270,13 @@ impl ChartPlot {
                 } => l.get().0.at_index(index),
             },
         );
+        let visibility = self.tooltip_visibility.clone();
+        b.watch(selected.as_state(), move |selection| {
+            visibility.update(selection.map(|selection| selection.anchor));
+        });
+        let shown = self.tooltip_visibility.bind(b);
+        self.tooltip.root.visible(&shown);
+        self.escape_observer.as_ref().unwrap().set_enabled(true);
         let s = selected.clone();
         let active = b.cell([s.dependency()], move || {
             s.get_val().map(|selection| selection.index)
@@ -389,7 +416,6 @@ impl ChartPlot {
                             active: true,
                         })
                 }
-                Key::Named(NamedKey::Escape) => Some(Tracking::Inactive),
                 Key::Named(NamedKey::Enter) => previous.map(|index| Tracking::Keyboard {
                     index,
                     active: matches!(key.get_val(), Tracking::Keyboard { active: false, .. }),

@@ -98,9 +98,11 @@ and the remaining custom presentation, RTL text and assistive announcement gates
 
 ## Chart
 
-The six native Chart parts share a typed configuration and retained Canvas plot. The comparison
-covers grouped and stacked bars, lines, stacked areas, pies, radar, and radial bars with real
-pointer and keyboard input. See [Chart](chart.md) for fixture reproduction and remaining gates.
+The six native Chart parts share a typed configuration and retained Canvas plot. The Windows
+DX12 acceptance covers grouped and stacked bars, lines, stacked areas, pies, radar, and radial
+bars with 112 screenshot pairs, 336 keyboard states, and 56 real touch states. Windows UI
+Automation exposes the corresponding tooltip text as a read-only value. See [Chart](chart.md)
+for reproduction and scope differences.
 
 ## Independent official browser reference
 
@@ -507,7 +509,7 @@ component to verified parity.
 | calendar | verified | src/calendar.rs | 37 | 11 |
 | card | verified | src/card.rs | 43 | 294 |
 | carousel | verified | src/carousel.rs | 5 | 8 |
-| chart | in_progress | src/chart.rs | 8 | 7 |
+| chart | verified | src/chart.rs | 11 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 35 | 49 |
 | code-block | in_progress | src/code_block.rs | 22 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 68 | 16 |

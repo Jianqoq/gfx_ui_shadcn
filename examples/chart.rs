@@ -121,6 +121,14 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     );
     ui.move_mouse((4.0, 4.0)).await?;
     hidden(&ui).await?;
+    if let Some(expected) = reference["keyboard"].as_array() {
+        compare_keyboard(&ui, expected).await?;
+        println!(
+            "{} {}: pointer and Chromium keyboard states verified",
+            case.profile, case.kind
+        );
+        return Ok(());
+    }
     ui.press_key(Key::Named(NamedKey::Tab)).await?;
     ui.wait_for_id("tip").visible().await?;
     let first = tooltip_text(&ui).await?;
@@ -137,6 +145,39 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         "{} {}: chart, legend, pointer and keyboard verified",
         case.profile, case.kind
     );
+    Ok(())
+}
+
+async fn compare_keyboard(ui: &UiAutomation, expected: &[Value]) -> anyhow::Result<()> {
+    let actions = [
+        ("focus", NamedKey::Tab),
+        ("next", NamedKey::ArrowRight),
+        ("escape", NamedKey::Escape),
+        ("advance", NamedKey::ArrowRight),
+        ("off", NamedKey::Enter),
+        ("on", NamedKey::Enter),
+    ];
+    anyhow::ensure!(
+        expected.len() == actions.len(),
+        "Unexpected browser keyboard states"
+    );
+    for ((phase, key), reference) in actions.into_iter().zip(expected) {
+        anyhow::ensure!(
+            reference["phase"] == phase,
+            "Expected {phase} browser state"
+        );
+        ui.press_key(Key::Named(key)).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        if let Some(expected) = reference["text"].as_str() {
+            let actual = tooltip_text(ui).await?;
+            anyhow::ensure!(
+                actual == expected,
+                "{phase}: native {actual:?}, browser {expected:?}"
+            );
+        } else {
+            hidden(ui).await?;
+        }
+    }
     Ok(())
 }
 

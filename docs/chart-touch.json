@@ -1,0 +1,522 @@
+{
+  "cases": [
+    {
+      "profile": "nova-light-360",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "bar",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "stack",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "line",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "area",
+      "name": "Chart tooltip",
+      "after": "Mar\nDesktop\n237\nMobile\n120",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Mar\nDesktop\n237\nMobile\n120"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "pie",
+      "name": "Chart tooltip",
+      "after": "January\nJanuary\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\nJanuary\n186"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "radar",
+      "name": "Chart tooltip",
+      "after": "Jan\nDesktop\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "Jan\nDesktop\n186"
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "radial",
+      "name": "Chart tooltip",
+      "after": "January\n186",
+      "read_only": true,
+      "browser_role": "application",
+      "browser_during": "January\n186"
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "src/chart/plot.rs": "7a18ed4e68450952580c27c8f6fe730c1d1da9005510eeb3794848bfbb6b0f3d",
+    "src/chart/plot/tooltip_visibility.rs": "bf5ccc8190c86ec0753b004f6be904aa9191ab056e1801cc592e444bb5723c0a",
+    "src/chart/content/tooltip.rs": "8dd6e3d14106d6b67dd79d40ec1689cc00a81832c0ec9d39746e800fb9b2563c",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "tools/capture_chart_touch.ps1": "0d760a5f68d557cb78bec86702f2209049ca0f95ce7d8d523bc7fc0c4fa0165d",
+    "tools/compare_chart.py": "fea0c46b5329b1a02958782109599e488d81ac6859a9728b2070f9b3d060584a",
+    "examples/chart.rs": "14ae35615eb7e3c436a6585ce3ea544d2353f2c3ca8cca63439a4d521d19dfb0",
+    "reference/chart.tsx": "c55eea40c50dbf75d2ebe6ef2daaeb6fa3f140a8af3e47ca1c98791e0cd17f23",
+    "reference/capture-chart.mjs": "77e884753d2cd6598065c5ff075ded1781a0a7d30def8453e61057a4d5f15fdd",
+    "reference/chart-deps/package-lock.json": "1a794d80e292f48b8aa4854fad3e8ea01f099310edc93f319de535a65adc7d36",
+    "upstream/base/chart.tsx": "cdaa7c2e82aaf7b233c4764cf506cd9912aa1a49d5a02d4fd2f9a8c134687877"
+  }
+}

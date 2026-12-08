@@ -17,6 +17,9 @@ const server = await createServer({
   server: {port: 4232, strictPort: true, hmr: {overlay:false}},
 })
 const kinds = ["bar", "stack", "line", "area", "pie", "radar", "radial"]
+const keyboard = process.argv.includes("--keyboard")
+const touch = process.argv.includes("--touch")
+const profiles = process.argv.slice(2).filter(argument => argument !== "--keyboard" && argument !== "--touch")
 const check = (ok, message) => { if (!ok) throw Error(message) }
 let browser
 try {
@@ -28,8 +31,8 @@ try {
   })
   for (const style of ["nova","vega"]) for (const mode of ["light","dark"]) for (const width of [360, 700]) {
     const key = [style,mode,width].join("-")
-    if (process.argv.length > 2 && !process.argv.slice(2).includes(key)) continue
-    const page = await browser.newPage({viewport: {width,height: 460}, locale:"en-US", reducedMotion:"reduce"})
+    if (profiles.length && !profiles.includes(key)) continue
+    const page = await browser.newPage({viewport: {width,height: 460}, locale:"en-US", reducedMotion:"reduce", hasTouch:touch})
     const errors = []
     page.on("pageerror", error => errors.push(error.message))
     const scenes = []
@@ -108,7 +111,9 @@ try {
       check(hover.tooltip?.text.length, key+" "+kind+" has no tooltip content")
       await page.screenshot({path: path.join(artifacts, "browser-chart-" + key + "-" + kind + "-hover.png")})
       await page.mouse.move(4,4)
-      scenes.push({kind,pointer,idle,hover})
+      const keys = keyboard ? await readKeyboard(page) : undefined
+      const contact = touch ? await readTouch(page, pointer) : undefined
+      scenes.push({kind,pointer,idle,hover,keyboard:keys,touch:contact})
     }
     check(!errors.length, errors.join("\n"))
     await fs.writeFile(path.join(artifacts, "browser-chart-" + key + ".json"), JSON.stringify(scenes,null,2))
@@ -118,4 +123,58 @@ try {
 } finally {
   await browser?.close()
   await server.close()
+}
+
+async function readKeyboard(page) {
+  const root = page.getByTestId("chart")
+  const surface = root.locator(".recharts-surface")
+  const states = []
+  for (const [phase, key] of [
+    ["focus", "Tab"], ["next", "ArrowRight"], ["escape", "Escape"],
+    ["advance", "ArrowRight"], ["off", "Enter"], ["on", "Enter"],
+  ]) {
+    await page.keyboard.press(key)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const state = await root.evaluate(element => {
+      const tip = element.querySelector(".chart-tooltip-content")
+      return {
+        text: tip && getComputedStyle(tip).visibility === "visible" ? tip.innerText : null,
+        cursor: element.querySelector(".recharts-tooltip-cursor") !== null,
+      }
+    })
+    states.push({phase, ...state})
+  }
+  check(await surface.getAttribute("tabindex") === "0", "Chart has no tab stop")
+  return states
+}
+
+async function readTouch(page, [x, y]) {
+  // Start without mouse-hover or keyboard state from the visual capture.
+  await page.reload()
+  const root = page.getByTestId("chart")
+  const surface = root.locator(".recharts-surface")
+  await surface.waitFor({state:"visible"})
+  const session = await page.context().newCDPSession(page)
+  const read = () => root.evaluate(element => {
+    const tip = element.querySelector(".chart-tooltip-content")
+    return tip && getComputedStyle(tip).visibility === "visible" ? tip.innerText : null
+  })
+  const initial = await read()
+  check(initial === null, "Chart already shows a tooltip before touch")
+  for (let i = 0; i <= 12; i++) {
+    await session.send("Input.dispatchTouchEvent", {
+      type: i === 0 ? "touchStart" : "touchMove",
+      touchPoints: [{ x: x - (12 - i) * 3, y }],
+    })
+    await page.waitForTimeout(20)
+  }
+  const during = await read()
+  await session.send("Input.dispatchTouchEvent", { type:"touchEnd", touchPoints:[] })
+  await page.waitForTimeout(220)
+  const after = await read()
+  const accessibility = await session.send("Accessibility.getFullAXTree")
+  const application = accessibility.nodes.some(node => node.role?.value === "application")
+  await session.detach()
+  check(during !== null && after === during && application, "Browser Chart touch and accessibility changed")
+  return { during, after, application }
 }

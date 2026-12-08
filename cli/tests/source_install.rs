@@ -220,6 +220,10 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "chart"]));
     assert!(app.join("src/widgets/chart/content/tooltip.rs").is_file());
     assert!(app.join("src/widgets/chart/layout/cartesian.rs").is_file());
+    assert!(
+        app.join("src/widgets/chart/plot/tooltip_visibility.rs")
+            .is_file()
+    );
     assert!(app.join("src/widgets/sonner/row/pose.rs").is_file());
     assert!(!app.join("src/widgets/sonner/model/tests.rs").exists());
     assert!(app.join("src/widgets/toast/row/pose.rs").is_file());
