@@ -3,9 +3,9 @@ mod font_context;
 use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     field::{
-        DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription, FieldError,
-        FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps, FieldProps,
-        FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
+        ControlKind, DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription,
+        FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps,
+        FieldProps, FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
     },
     gfx_ui::{
         build::Widget, elements::Rect, layout::StyleExt, macros::component, prelude::*,
@@ -458,6 +458,91 @@ struct AutomaticWidths {
     nested: Rect,
     #[child]
     other: Rect,
+}
+
+#[component(hierarchy:field {control tall content wrapper})]
+struct ContentAlignment {
+    #[child]
+    field: Field,
+    #[child]
+    control: Rect,
+    #[child]
+    tall: Rect,
+    #[child]
+    content: FieldContent,
+    #[child]
+    wrapper: Rect,
+}
+
+#[test]
+fn horizontal_field_aligns_from_committed_direct_content_and_preserves_authored_hint() {
+    use gfx_ui_shadcn::gfx_ui::testing::settled_semantic_snapshot;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut scene = ContentAlignment::build(ctx).unwrap();
+        let state = FieldState::default();
+        let horizontal = FieldProps {
+            orientation: Orientation::Horizontal,
+            ..Default::default()
+        };
+        scene.field.configure(&theme, &state, horizontal);
+        scene
+            .field
+            .style_control(scene.control.as_mut(), ControlKind::Checkbox);
+        scene.control.height(px(16.0));
+        scene.tall.width(px(24.0)).height(px(40.0));
+        scene.content.configure(&theme);
+        scene.content.height(px(36.0));
+        scene.wrapper.width(px(24.0)).height(px(0.0));
+
+        let field = scene.field.id();
+        let control = scene.control.id();
+        let tall = scene.tall.id();
+        let content = scene.content.id();
+        let wrapper = scene.wrapper.id();
+        let offset = |scene: &ContentAlignment| {
+            scene.control.get_base().world_bounds().y0 - scene.field.get_base().world_bounds().y0
+        };
+        settled_semantic_snapshot(scene.as_mut(), ctx, (360.0, 200.0)).unwrap();
+        assert!(scene.field.context().has_content.get_val());
+        assert_eq!(offset(&scene), 1.0);
+
+        ctx.tree.set_children(wrapper, &[content]).unwrap();
+        ctx.tree
+            .set_children(field, &[control, tall, wrapper])
+            .unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (360.0, 200.0)).unwrap();
+        assert!(!scene.field.context().has_content.get_val());
+        assert_eq!(offset(&scene), 12.0);
+
+        scene.field.configure(
+            &theme,
+            &state,
+            FieldProps {
+                has_content: true,
+                ..horizontal
+            },
+        );
+        scene
+            .field
+            .style_control(scene.control.as_mut(), ControlKind::Checkbox);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (360.0, 200.0)).unwrap();
+        assert!(scene.field.context().has_content.get_val());
+        assert_eq!(offset(&scene), 1.0);
+
+        scene.field.configure(&theme, &state, horizontal);
+        scene
+            .field
+            .style_control(scene.control.as_mut(), ControlKind::Checkbox);
+        ctx.tree.set_children(wrapper, &[]).unwrap();
+        ctx.tree
+            .set_children(field, &[control, tall, content, wrapper])
+            .unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (360.0, 200.0)).unwrap();
+        assert!(scene.field.context().has_content.get_val());
+        assert_eq!(offset(&scene), 1.0);
+    });
 }
 
 #[test]

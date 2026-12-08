@@ -2,7 +2,7 @@
 use super::{
     ControlKind, FieldContext, FieldGroupContext, FieldLegend, FieldProps, FieldSetContext,
     FieldState, GroupKind, Orientation,
-    child_width::ChildWidths,
+    children::{CONTENT_SLOT, ChildLayout},
     typography::{SNUG_LEADING, Typography},
 };
 use crate::{
@@ -18,7 +18,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
     text::TextStyle,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::{cell::Cell, rc::Rc};
 fn gap(
@@ -192,11 +192,19 @@ impl FieldGroup {
 pub struct FieldContent {
     #[child]
     pub root: Rect,
+    #[default(None)]
+    _slot: Option<data::Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl FieldContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let slot = data::Provider::new(ctx, self.root.as_ref())?;
+        slot.bind(
+            ctx,
+            &State::new(data::Attributes::default().with("slot", CONTENT_SLOT)),
+        )?;
+        self._slot = Some(slot);
         ctx.provide_default_text_style(
             self.id(),
             TextStyle {
@@ -231,7 +239,7 @@ pub struct Field {
     #[default(Typography::default())]
     typography: Typography,
     #[default(None)]
-    child_widths: Option<ChildWidths>,
+    children: Option<ChildLayout>,
     #[default(None)]
     nearest_row: Option<scoped::Reading<ResponsiveRow>>,
 }
@@ -243,7 +251,7 @@ impl Field {
         self._data = Some(provider);
         self.nearest_row = Some(scoped::Reading::new_source_ancestor(ctx, root)?);
 
-        self.child_widths = Some(ChildWidths::new(ctx, root, &self.context.horizontal)?);
+        self.children = Some(ChildLayout::new(ctx, root, &self.context)?);
         self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
     }
@@ -252,7 +260,7 @@ impl Field {
         if self.orientation.get_val() == Some(Orientation::Responsive) {
             self.nearest_row.as_ref().unwrap().prepare(ctx)?;
         }
-        self.child_widths.as_ref().unwrap().prepare(ctx)
+        self.children.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &FieldContext {
         &self.context
@@ -279,10 +287,12 @@ impl Field {
         let output = self.context.invalid.clone();
         self.bindings
             .watch(&state.invalid, move |v| output.set_if_changed(v));
-        self.context.has_content.set_if_changed(props.has_content);
         let orientation = props.orientation;
         self.orientation.set_if_changed(Some(orientation));
-        self.child_widths.as_ref().unwrap().configure(orientation);
+        self.children
+            .as_ref()
+            .unwrap()
+            .configure(orientation, props.has_content);
         let horizontal = match orientation {
             Orientation::Horizontal => self.bindings.cell([], || true),
             Orientation::Vertical => self.bindings.cell([], || false),
@@ -311,16 +321,18 @@ impl Field {
             }
         });
         let h = self.context.horizontal.clone();
-        let has_content = props.has_content;
-        let alignment = self.bindings.cell([h.dependency()], move || {
-            if !h.get_val() {
-                gfx_ui::lib::taffy::AlignItems::STRETCH
-            } else if has_content {
-                align_start()
-            } else {
-                align_center()
-            }
-        });
+        let has_content = self.context.has_content.clone();
+        let alignment = self
+            .bindings
+            .cell([h.dependency(), has_content.dependency()], move || {
+                if !h.get_val() {
+                    gfx_ui::lib::taffy::AlignItems::STRETCH
+                } else if has_content.get_val() {
+                    align_start()
+                } else {
+                    align_center()
+                }
+            });
         self.root
             .color(Color::TRANSPARENT)
             .default_width(pct(100.0))

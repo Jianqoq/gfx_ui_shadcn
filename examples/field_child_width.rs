@@ -2,7 +2,10 @@
 use gfx_ui_shadcn::{
     checkable::CheckableState,
     checkbox::{Checkbox, CheckboxProps},
-    field::{Field, FieldGroup, FieldProps, FieldState, GroupKind, Orientation},
+    field::{
+        ControlKind, Field, FieldContent, FieldGroup, FieldProps, FieldState, GroupKind,
+        Orientation,
+    },
     gfx_ui::{
         Command,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -34,13 +37,14 @@ const IDS: &[&str] = &[
     "vertical-default",
     "horizontal",
     "horizontal-default",
+    "horizontal-content",
 ];
 const FRAMES: &[&str] = &["vertical-447", "row-448", "row-checked", "return-to-column"];
 
 #[component(hierarchy:root { group {
     responsive { automatic explicit wrapper { nested } }
     vertical { vertical_default }
-    horizontal { horizontal_default }
+    horizontal { horizontal_default horizontal_content }
 } })]
 struct Scene {
     #[child]
@@ -65,6 +69,8 @@ struct Scene {
     horizontal: Field,
     #[child]
     horizontal_default: Checkbox,
+    #[child]
+    horizontal_content: FieldContent,
 }
 
 impl WidgetInit for Scene {
@@ -169,6 +175,12 @@ impl WidgetInit for Scene {
             )?;
             checkbox.automation_id(id);
         }
+        self.horizontal_content.configure(&theme);
+        self.horizontal_content
+            .height(px(40.0))
+            .automation_id("horizontal-content");
+        self.horizontal
+            .style_control(self.horizontal_default.as_mut(), ControlKind::Checkbox);
 
         for step in serde_json::from_str::<Vec<Value>>(STEPS)? {
             let phase = step["phase"].as_str().unwrap();

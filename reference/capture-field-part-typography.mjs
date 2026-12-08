@@ -67,6 +67,7 @@ async function browserStates(page, profile, output) {
 await fs.mkdir(output, { recursive: true })
 const server = await createServer({
   root: reference, configFile: path.join(reference, "vite.config.mjs"),
+  configLoader: "native",
   cacheDir: path.join(output, "vite"), optimizeDeps: { entries: ["field-part-typography.html"] },
   server: { host: "127.0.0.1", port, strictPort: true },
 })

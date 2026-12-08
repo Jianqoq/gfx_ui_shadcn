@@ -1,5 +1,5 @@
 //! Native, independently composable parts from the pinned Base Field source.
-mod child_width;
+mod children;
 mod container;
 mod error;
 mod item;
@@ -62,6 +62,7 @@ pub struct FieldContext {
     pub disabled: StateCell<bool>,
     pub invalid: StateCell<bool>,
     pub horizontal: StateCell<bool>,
+    /// Whether a direct FieldContent participates in the field's cross-axis layout.
     pub has_content: StateCell<bool>,
     pub foreground: StateCell<Color>,
 }
@@ -86,6 +87,7 @@ impl FieldContext {
 #[derive(Clone, Copy, Default)]
 pub struct FieldProps<'a> {
     pub orientation: Orientation,
+    /// Opt into content alignment for a custom body. Direct FieldContent is discovered automatically.
     pub has_content: bool,
     pub group: Option<&'a FieldGroupContext>,
     pub fieldset: Option<&'a FieldSetContext>,

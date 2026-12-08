@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useState } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import { Checkbox } from "./generated/components/checkbox"
-import { Field, FieldGroup } from "./generated/components/field"
+import { Field, FieldContent, FieldGroup } from "./generated/components/field"
 import { installDocumentTheme } from "./document-theme"
 import "./generated/reference.css"
 
@@ -35,6 +35,7 @@ function App() {
       </Field>
       <Field orientation="horizontal" data-testid="horizontal">
         <Checkbox data-testid="horizontal-default" aria-label="Horizontal" style={{ transition: "none" }} />
+        <FieldContent data-testid="horizontal-content" style={{ height: 40 }} />
       </Field>
     </FieldGroup>
   </main>

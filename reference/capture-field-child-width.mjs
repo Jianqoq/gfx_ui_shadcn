@@ -18,7 +18,7 @@ const port = 4468
 const run = promisify(execFile)
 const ids = [
   "group", "responsive", "automatic", "explicit", "wrapper", "nested",
-  "vertical", "vertical-default", "horizontal", "horizontal-default",
+  "vertical", "vertical-default", "horizontal", "horizontal-default", "horizontal-content",
 ]
 const frames = ["vertical-447", "row-448", "row-checked", "return-to-column"]
 const digest = bytes => createHash("sha256").update(bytes).digest("hex")
@@ -49,6 +49,9 @@ async function browserStates(page, profile, directory) {
     assert.equal(width("nested"), 16)
     assert.equal(width("vertical-default"), content)
     assert.equal(width("horizontal-default"), 16)
+    const top = id => entries.find(item => item.id === id).bounds[1]
+    assert.equal(top("horizontal-content"), top("horizontal"))
+    assert.equal(top("horizontal-default"), top("horizontal") + 1)
     states.push({ phase, entries })
     if (frames.includes(phase)) {
       await page.screenshot({ path: path.join(directory, "browser-" + phase + ".png") })
@@ -60,6 +63,7 @@ async function browserStates(page, profile, directory) {
 await fs.mkdir(output, { recursive: true })
 const server = await createServer({
   root: reference, configFile: path.join(reference, "vite.config.mjs"),
+  configLoader: "native",
   cacheDir: path.join(output, "vite"),
   optimizeDeps: { entries: ["field-child-width.html"] },
   server: { host: "127.0.0.1", port, strictPort: true },
@@ -116,7 +120,7 @@ try {
     ]),
     nativeSources: executable ? await hashes(repo, [
       "Cargo.lock", "examples/field_child_width.rs", "src/field.rs", "src/field/container.rs",
-      "src/field/child_width.rs", "src/data.rs", "src/scoped.rs",
+      "src/field/children.rs", "src/data.rs", "src/scoped.rs", "tests/field_layout.rs",
       "src/checkbox/root.rs", "src/checkbox/paint.rs", fixture,
     ]) : {},
     nativeExecutable: executable && digest(await fs.readFile(executable)),

@@ -673,7 +673,7 @@
           ]
         }
       ],
-      "nativeStateHash": "065815d49715b5aba24f7992b611c17c7a79fac0f63fbd47f9a0c44774a552a4",
+      "nativeStateHash": "469fdf3aaf8c07e367e139fc18c41c9f82b925951c3d471f5feb96c4fd0cdc09",
       "native": [
         {
           "bounds": {
@@ -698,13 +698,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -745,13 +745,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -786,19 +786,19 @@
             "error": [
               24,
               186,
-              183.626953125,
+              177.740234375,
               27
             ],
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -839,13 +839,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -866,13 +866,13 @@
       ],
       "frames": {
         "browser-initial.png": "36b2e3f2670b3b653625c87326dfb477636ca32f5eca6a809ae9c492d9a3ca5a",
-        "native-initial.png": "b731c95ae7b466ea263f5fb9214dd2f8d3fc480de17a04449eef7c70525bab04",
+        "native-initial.png": "cd3299b7f657a6d555cf455ada18bdeb8d6022f6a26665affa0755eac2c535a7",
         "browser-invalid.png": "2cd050f118e3123d3dbf47dc7c1e712b20270e2702b2d656bd5eae2e7d017f73",
-        "native-invalid.png": "29eff0032068e35ecbafbae95d40aa7464edd2d8db4e35d7bf67853b01021617",
+        "native-invalid.png": "9e709da62ed9427bfb720d09af11cc7c906c29e0af757517fbe212c96a5b68f8",
         "browser-override.png": "b1dffb820127f1219971b3d9993a02af25ce084b2bacb6af5f677d57755dfdfd",
-        "native-override.png": "3117b317a53bfa9ae05b0d28dd614a52b4f3966b0e630754ab3b621e80cb1831",
+        "native-override.png": "325263df6826afef7b7b812d98b968f5dc10e3ef6a5edd32208cef0d621c5307",
         "browser-theme.png": "0cd5a3552e860ed2565a728f43c53a532cf8fad7756835f8adf96a3ca634768f",
-        "native-theme.png": "7434e053eb51d38970d40fb09951d7fa45a48135f4eeeecb3f37f5a2d6c139d8"
+        "native-theme.png": "1ddb4ef6486ec31fd15ae560e759824d55e87a1a1ca350da92c32729be599bd1"
       }
     },
     {
@@ -1544,7 +1544,7 @@
           ]
         }
       ],
-      "nativeStateHash": "065815d49715b5aba24f7992b611c17c7a79fac0f63fbd47f9a0c44774a552a4",
+      "nativeStateHash": "469fdf3aaf8c07e367e139fc18c41c9f82b925951c3d471f5feb96c4fd0cdc09",
       "native": [
         {
           "bounds": {
@@ -1569,13 +1569,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -1616,13 +1616,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -1657,19 +1657,19 @@
             "error": [
               24,
               186,
-              183.626953125,
+              177.740234375,
               27
             ],
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -1710,13 +1710,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -1737,13 +1737,13 @@
       ],
       "frames": {
         "browser-initial.png": "0cd5a3552e860ed2565a728f43c53a532cf8fad7756835f8adf96a3ca634768f",
-        "native-initial.png": "7434e053eb51d38970d40fb09951d7fa45a48135f4eeeecb3f37f5a2d6c139d8",
+        "native-initial.png": "1ddb4ef6486ec31fd15ae560e759824d55e87a1a1ca350da92c32729be599bd1",
         "browser-invalid.png": "507b630ccc139baa75d2b3f37a10d7e1a6140a7beb2836baed2d4ba79aa488af",
-        "native-invalid.png": "79df43d2ebd421f2807423c2c0a790633afa6a4eaaa3971d2db5eb5e418b5f12",
+        "native-invalid.png": "069b65e372f67b6463b7ba28f2597a43227e07a7fabbd564d54fb958da192006",
         "browser-override.png": "d1978f25ff4dc5d377379093633495955f9c7c336fa7081261d03db848168976",
-        "native-override.png": "c9223b03b58cab388f3dbd656418a5150597de965b3c6c618f7f4ddab0e4debe",
+        "native-override.png": "040fb23c4b6248920fdbcb5057de7bc8a38d7902699ccea3fb073b59c8d4a20d",
         "browser-theme.png": "36b2e3f2670b3b653625c87326dfb477636ca32f5eca6a809ae9c492d9a3ca5a",
-        "native-theme.png": "b731c95ae7b466ea263f5fb9214dd2f8d3fc480de17a04449eef7c70525bab04"
+        "native-theme.png": "cd3299b7f657a6d555cf455ada18bdeb8d6022f6a26665affa0755eac2c535a7"
       }
     },
     {
@@ -2415,7 +2415,7 @@
           ]
         }
       ],
-      "nativeStateHash": "065815d49715b5aba24f7992b611c17c7a79fac0f63fbd47f9a0c44774a552a4",
+      "nativeStateHash": "469fdf3aaf8c07e367e139fc18c41c9f82b925951c3d471f5feb96c4fd0cdc09",
       "native": [
         {
           "bounds": {
@@ -2440,13 +2440,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -2487,13 +2487,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -2528,19 +2528,19 @@
             "error": [
               24,
               186,
-              183.626953125,
+              177.740234375,
               27
             ],
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -2581,13 +2581,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -2608,13 +2608,13 @@
       ],
       "frames": {
         "browser-initial.png": "36b2e3f2670b3b653625c87326dfb477636ca32f5eca6a809ae9c492d9a3ca5a",
-        "native-initial.png": "b731c95ae7b466ea263f5fb9214dd2f8d3fc480de17a04449eef7c70525bab04",
+        "native-initial.png": "cd3299b7f657a6d555cf455ada18bdeb8d6022f6a26665affa0755eac2c535a7",
         "browser-invalid.png": "2cd050f118e3123d3dbf47dc7c1e712b20270e2702b2d656bd5eae2e7d017f73",
-        "native-invalid.png": "29eff0032068e35ecbafbae95d40aa7464edd2d8db4e35d7bf67853b01021617",
+        "native-invalid.png": "9e709da62ed9427bfb720d09af11cc7c906c29e0af757517fbe212c96a5b68f8",
         "browser-override.png": "b1dffb820127f1219971b3d9993a02af25ce084b2bacb6af5f677d57755dfdfd",
-        "native-override.png": "3117b317a53bfa9ae05b0d28dd614a52b4f3966b0e630754ab3b621e80cb1831",
+        "native-override.png": "325263df6826afef7b7b812d98b968f5dc10e3ef6a5edd32208cef0d621c5307",
         "browser-theme.png": "0cd5a3552e860ed2565a728f43c53a532cf8fad7756835f8adf96a3ca634768f",
-        "native-theme.png": "7434e053eb51d38970d40fb09951d7fa45a48135f4eeeecb3f37f5a2d6c139d8"
+        "native-theme.png": "1ddb4ef6486ec31fd15ae560e759824d55e87a1a1ca350da92c32729be599bd1"
       }
     },
     {
@@ -3286,7 +3286,7 @@
           ]
         }
       ],
-      "nativeStateHash": "065815d49715b5aba24f7992b611c17c7a79fac0f63fbd47f9a0c44774a552a4",
+      "nativeStateHash": "469fdf3aaf8c07e367e139fc18c41c9f82b925951c3d471f5feb96c4fd0cdc09",
       "native": [
         {
           "bounds": {
@@ -3311,13 +3311,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -3358,13 +3358,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -3399,19 +3399,19 @@
             "error": [
               24,
               186,
-              183.626953125,
+              177.740234375,
               27
             ],
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -3452,13 +3452,13 @@
             "explicit": [
               61.1962890625,
               106,
-              120.01171875,
+              117.80712890625,
               30
             ],
             "legend": [
               24,
               20,
-              119.5859375,
+              119.578125,
               24
             ],
             "separator": [
@@ -3479,19 +3479,19 @@
       ],
       "frames": {
         "browser-initial.png": "0cd5a3552e860ed2565a728f43c53a532cf8fad7756835f8adf96a3ca634768f",
-        "native-initial.png": "7434e053eb51d38970d40fb09951d7fa45a48135f4eeeecb3f37f5a2d6c139d8",
+        "native-initial.png": "1ddb4ef6486ec31fd15ae560e759824d55e87a1a1ca350da92c32729be599bd1",
         "browser-invalid.png": "507b630ccc139baa75d2b3f37a10d7e1a6140a7beb2836baed2d4ba79aa488af",
-        "native-invalid.png": "79df43d2ebd421f2807423c2c0a790633afa6a4eaaa3971d2db5eb5e418b5f12",
+        "native-invalid.png": "069b65e372f67b6463b7ba28f2597a43227e07a7fabbd564d54fb958da192006",
         "browser-override.png": "d1978f25ff4dc5d377379093633495955f9c7c336fa7081261d03db848168976",
-        "native-override.png": "c9223b03b58cab388f3dbd656418a5150597de965b3c6c618f7f4ddab0e4debe",
+        "native-override.png": "040fb23c4b6248920fdbcb5057de7bc8a38d7902699ccea3fb073b59c8d4a20d",
         "browser-theme.png": "36b2e3f2670b3b653625c87326dfb477636ca32f5eca6a809ae9c492d9a3ca5a",
-        "native-theme.png": "b731c95ae7b466ea263f5fb9214dd2f8d3fc480de17a04449eef7c70525bab04"
+        "native-theme.png": "cd3299b7f657a6d555cf455ada18bdeb8d6022f6a26665affa0755eac2c535a7"
       }
     }
   ],
   "mismatches": [],
   "browserSources": {
-    "reference/capture-field-part-typography.mjs": "cb25b2dd723dfa2f3b65b73c1e4792691da6a94535edda0a892c33c489cfff1d",
+    "reference/capture-field-part-typography.mjs": "875de7e8a45acffce7e88b3a7a8510c58bc3487627b51ac5f3adaaf3f8778050",
     "reference/field-part-typography.html": "8cb93a4caff40fa7f1d3d1c4a04bd41513f0e62a5ad7897519a9c81d2c0a39a1",
     "reference/field-part-typography.tsx": "46aeddbb7136b8714be2aacbda5f91c6e96c41f0ca40c851e6a98fbcfb1d1d77",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
@@ -3503,16 +3503,16 @@
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
   },
   "nativeSources": {
-    "Cargo.lock": "de7e5387e352c9025a723d474643f6634fa150797d58534a54b6f57ba06013ba",
+    "Cargo.lock": "1f033fb6dae56eabd9800409e24c54bd600045818b2927ac383c2a7a6c613714",
     "examples/field_part_typography.rs": "90a52f0b02bc35e93875977d1b9df1a7ea7f781ef62bfa2076d29617a4d8998c",
-    "src/field/container.rs": "598a928d9509a86a476c3ac68c6a2b61120ab39054d116d71b2f81cc6c2d6c8c",
+    "src/field/container.rs": "bf5bf91b740ff97aab86cb147cfac5955f200277daa2ebf7cd8de651c243c3f7",
     "src/field/error.rs": "4437ce8a7c0b3b82299f65e1dedbeb50eb30167b4309b4fbf2f6668fb2cffbf5",
     "src/field/separator.rs": "76d6b29bf9c69529e66d2a07ee05f3f1f11f3432c3f9e583f4f53401744b48f7",
     "src/field/text.rs": "0d60a77f1221dbde40bd88ac14261f59377cf13c97b8909370a68ca1642d7706",
     "src/field/typography.rs": "764bbc9e7b01419dbdae6fdb018155a0e90832fe526c218d88b18ebbf342e63e",
     "tests/field_typography.rs": "433c3515425296845d4bfd62e7608005fe58f2ac913ccf0d21dd71bcf1062cc7"
   },
-  "nativeExecutable": "c4f5eff9f631fd5fc22d899f7e1a1168627672531e1daa7b9e0ecb36966c1ed3",
+  "nativeExecutable": "db75caf962fccf17d9ab589d1c77fdc68b317c93664fb98bcdb5bb0a19a25738",
   "ink": {
     "toolSha256": "e157a401aece250bbef0cbc2506815d9f20a46c97b4a15787d7aeac610984842",
     "samples": 112,

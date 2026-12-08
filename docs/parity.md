@@ -357,6 +357,12 @@ The native window and official browser scenes cover scalar and wrapped labels, n
 clicks, focus-before-activation, disabled scopes, responsive resizing and both Nova/Vega styles.
 A real-window regression also verifies that removing a focused wrapped control retires its link.
 
+Horizontal Field layout resolves its direct FieldContent from the committed source tree. It
+previously depended on callers supplying `has_content`, which centered controls in ordinary
+composition. The same cached traversal publishes child widths and cross-axis alignment before
+layout. Only immediate source children set the content-alignment state. Callers can also opt in
+for a custom body with `has_content`.
+
 The native screenshot exposed an underlying renderer root-alias position bug; the pinned renderer
 now fixes the actual coordinate propagation, with a multi-level hierarchy regression. Browser
 comparison also establishes the exact label/title line heights, fieldset legend/content geometry
@@ -377,11 +383,14 @@ node reference/capture-field-part-typography.mjs artifacts/field-inherited-typog
 python tools/compare_field_part_typography.py artifacts/field-inherited-typography/final
 ```
 
-Field remains `in_progress`. Arbitrary-child overflow, full static text selection,
-richer links, RTL and selector composition, and every input/group subtype still need
-work or verification.
-Native/browser font rasterization differences remain under review. Having every exported part
-implemented does not establish full component parity.
+The Windows desktop acceptance includes 220 layout readings across 20 responsive, direct-content
+and explicit-width states for Nova and Vega. The 560 sampled checkbox paint points differ by at
+most two channel levels. The fresh typography fixture covers 112 text readings across 16 states.
+[Field layout and color evidence](screenshots/field-child-width/summary.json)
+
+Advanced RTL and selector composition, arbitrary-child overflow, rich inline selection and links,
+and additional themes and platforms remain outside the measured scope. Glyph edge rasterization
+can differ across the Windows and browser pipelines.
 
 ![Native Field feedback](screenshots/native-field-feedback.png)
 
@@ -523,7 +532,7 @@ component to verified parity.
 | drawer | verified | src/drawer.rs | 9 | 6 |
 | dropdown-menu | verified | src/dropdown_menu.rs | 11 | 10 |
 | empty | verified | src/empty.rs | 12 | 16 |
-| field | in_progress | src/field.rs | 32 | 84 |
+| field | verified | src/field.rs | 33 | 88 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 4 | 13 |
@@ -1263,8 +1272,6 @@ Core underlines, carets and selection use the same resolved lines; empty-line ca
 hit regressions also fail before their fixes. An external native test matches 48 browser-measured
 size/weight/line-height pairs, preserving exact line-box heights and glyph advances. [Detailed
 evidence and limits](typography.md) distinguish this from complete raster/optical fidelity.
-Button and Field remain in_progress.
-
 After the shared rule change, all 122 release tests, strict Clippy/formatting and all 19 native
 Nova/Vega interaction/capture scenes pass. The 11 paired Nova Field nodes have equal Y positions
 and heights, including the 65px wrapper and y=476.5 following button. Fresh native and official

@@ -2240,6 +2240,7 @@
         "field_error_rows_keep_deduplicated_slot_identity_until_the_slot_disappears",
         "examples/field_child_width.rs",
         "field_width_projection_preserves_inline_children_and_restores_reparented_defaults",
+        "horizontal_field_aligns_from_committed_direct_content_and_preserves_authored_hint",
         "examples/field_label_focus.rs",
         "switching_base_field_label_modes_keeps_the_same_accessible_reference",
         "examples/checkbox_field_labels.rs",
@@ -2268,8 +2269,12 @@
       ],
       "visual_captures": [
         "docs/screenshots/field-part-typography/summary.json",
+        "docs/screenshots/field-part-typography/nova-light/browser-invalid.png",
+        "docs/screenshots/field-part-typography/nova-light/native-invalid.png",
         "docs/screenshots/field-error-rows/summary.json",
         "docs/screenshots/field-child-width/summary.json",
+        "docs/screenshots/field-child-width/vega-dark/browser-row-checked.png",
+        "docs/screenshots/field-child-width/vega-dark/native-row-checked.png",
         "docs/screenshots/field-label-focus/summary.json",
         "docs/screenshots/checkbox-field-labels/summary.json",
         "docs/screenshots/checkbox-standalone-field/summary.json",
@@ -2352,7 +2357,7 @@
         "docs/screenshots/checkbox-async-validation/browser-settled.png",
         "docs/screenshots/checkbox-async-validation/native-settled.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "implemented_exports": [
         "FieldSet",
         "FieldLegend",

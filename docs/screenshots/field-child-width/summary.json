@@ -2,7 +2,7 @@
   "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
   "chromium": "158.0.8127.108",
   "total": 20,
-  "elementStates": 200,
+  "elementStates": 220,
   "profiles": [
     {
       "style": "nova",
@@ -17,7 +17,7 @@
                 16,
                 16,
                 451,
-                136
+                160
               ],
               "checked": null
             },
@@ -97,7 +97,7 @@
                 20,
                 136,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -105,11 +105,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                136,
+                137,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                136,
+                423,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -122,7 +132,7 @@
                 16,
                 16,
                 452,
-                88
+                112
               ],
               "checked": null
             },
@@ -202,7 +212,7 @@
                 20,
                 88,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -210,11 +220,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                424,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -227,7 +247,7 @@
                 16,
                 16,
                 452,
-                88
+                112
               ],
               "checked": null
             },
@@ -307,7 +327,7 @@
                 20,
                 88,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -315,11 +335,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                424,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -332,7 +362,7 @@
                 16,
                 16,
                 476,
-                88
+                112
               ],
               "checked": null
             },
@@ -412,7 +442,7 @@
                 20,
                 88,
                 472,
-                16
+                40
               ],
               "checked": null
             },
@@ -420,11 +450,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                448,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -437,7 +477,7 @@
                 16,
                 16,
                 451,
-                136
+                160
               ],
               "checked": null
             },
@@ -517,7 +557,7 @@
                 20,
                 136,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -525,25 +565,35 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                136,
+                137,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                136,
+                423,
+                40
+              ],
+              "checked": null
             }
           ]
         }
       ],
-      "nativeStateHash": "fd4d910db70f964c9d7b9d3242461e3e2a3e322f252be92e3b6c16532ed47cfa",
+      "nativeStateHash": "0352798b870a399ac29a473677271b407c72d88ef8f574abefc17ab66b3aacd7",
       "frames": {
-        "browser-vertical-447.png": "db3094c18b4e40036f10cff191c5488fad812d0281804c03a22916946d867592",
-        "native-vertical-447.png": "b2b4f4356078a324496a9595373190537d8d7a21825f6d6f5ba52bd3ea3b15e9",
-        "browser-row-448.png": "407e0d76e45fa84340828c179cd9fd51d1941c15aa09febd1c42fe3eb6363059",
-        "native-row-448.png": "02c01f80bada7c58931d85df5b9c8c476e5b508f62370a9190ad966231a77425",
-        "browser-row-checked.png": "a6d15219dbd3198cf08eed0664a566e7c8b4ebb0c09b06ffa96d2cd2747167d5",
-        "native-row-checked.png": "258fc7d860556fc9865529f7aedc7942e1e4ff127b7752632e0544a836f8c813",
-        "browser-return-to-column.png": "b8791dca55b7cd0e55eab83565d477c31dfceac7a83ff38c526da281fc1d1e40",
-        "native-return-to-column.png": "4421b7795f3abefa52abe8decf74d56dbfb7169fb90fba7f47c3a9ed73ba629c"
+        "browser-vertical-447.png": "e29d2da5623293cbc07f2228d3ff2291f79fd1e86a89cac8a98adbb848db8047",
+        "native-vertical-447.png": "72834225d6e9986753a97790595f9ff4506afc3cae010a1146baa0dec3310b7b",
+        "browser-row-448.png": "9172cc439aa765bc2d6de306f0d3c9216f1ca43bc1d0066e6bc3e9684215832f",
+        "native-row-448.png": "73ccf23abeb82078174cfd35e04297b67e016d84d4e1de05573e4893653e28f1",
+        "browser-row-checked.png": "109b1632a567c09b8d6b7244c68007ea76555b9c746343719d232388cb012f3f",
+        "native-row-checked.png": "9f29ef3bd2c7c55170a6b4687ce895ea749487531bd0991e6b5322eec78e94ba",
+        "browser-return-to-column.png": "a5833eba46c8dd317ddc9630f27c77615d868fb95066d1a5c94a674242f320c6",
+        "native-return-to-column.png": "3e073dd3d4045b11ec9296bbb0fe03312844f994127bfe57f65a1e5fa8f0b1ec"
       }
     },
     {
@@ -559,7 +609,7 @@
                 16,
                 16,
                 451,
-                136
+                160
               ],
               "checked": null
             },
@@ -639,7 +689,7 @@
                 20,
                 136,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -647,11 +697,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                136,
+                137,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                136,
+                423,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -664,7 +724,7 @@
                 16,
                 16,
                 452,
-                88
+                112
               ],
               "checked": null
             },
@@ -744,7 +804,7 @@
                 20,
                 88,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -752,11 +812,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                424,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -769,7 +839,7 @@
                 16,
                 16,
                 452,
-                88
+                112
               ],
               "checked": null
             },
@@ -849,7 +919,7 @@
                 20,
                 88,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -857,11 +927,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                424,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -874,7 +954,7 @@
                 16,
                 16,
                 476,
-                88
+                112
               ],
               "checked": null
             },
@@ -954,7 +1034,7 @@
                 20,
                 88,
                 472,
-                16
+                40
               ],
               "checked": null
             },
@@ -962,11 +1042,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                88,
+                89,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                88,
+                448,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -979,7 +1069,7 @@
                 16,
                 16,
                 451,
-                136
+                160
               ],
               "checked": null
             },
@@ -1059,7 +1149,7 @@
                 20,
                 136,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -1067,25 +1157,35 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                136,
+                137,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                44,
+                136,
+                423,
+                40
+              ],
+              "checked": null
             }
           ]
         }
       ],
-      "nativeStateHash": "fd4d910db70f964c9d7b9d3242461e3e2a3e322f252be92e3b6c16532ed47cfa",
+      "nativeStateHash": "0352798b870a399ac29a473677271b407c72d88ef8f574abefc17ab66b3aacd7",
       "frames": {
-        "browser-vertical-447.png": "bd3422ed214f682ead0904784e6013651751c931aee77f1407e8655fc9a7f84c",
-        "native-vertical-447.png": "200dbdbcadac3112b585a84afac290c90564e9cb62faa9f7ff177298dbe493fb",
-        "browser-row-448.png": "165e40918ea8bce72477969f7e3ae7c30fd9fec4ac17d3f4dc4326aced5191f5",
-        "native-row-448.png": "2c1abd87f39585324a7f2fbe4b19e8aa6c8e066860c72dd063fc0a7bb2792aba",
-        "browser-row-checked.png": "99191e3a86a8844a9a87e2e54d64af134916d328c7bdd440f9f911f6f99b4c86",
-        "native-row-checked.png": "2427ba5a5d2f4235920c8bc72a6435ca7c160ab401e97ab313267cfc0dfdbdd3",
-        "browser-return-to-column.png": "f03abf9ae650a78fd34777dc47e89ff0c9a46e133caf61ec0aa5a61c3548bd1b",
-        "native-return-to-column.png": "4a092c425282aa340efa8472e92690bd14275bb873d0f8721db4d4161384b366"
+        "browser-vertical-447.png": "3430a10e1dca28aa2f6df40c11d39199fe16bade6c09e973303aa9b4a4122b13",
+        "native-vertical-447.png": "3940b557ae08626eed6147e2f50870ebd76f76f1329f855e1ad4a56c767ec585",
+        "browser-row-448.png": "badec8a6374fb3b103aa957ece7416fb21d85fd01b4bcf066eea991ba220034b",
+        "native-row-448.png": "592ce4e6221ad62955ee864f1697f8a4165f216665a3100df27e91d88ede00d0",
+        "browser-row-checked.png": "f73ce2ebfd4389f3308fc61475ebceb6d7b4e0eaa407cfb1ef79ab322f18ffa5",
+        "native-row-checked.png": "054b220a3d171559dc2073917857e7973b8f44152721e5a3287bbd6dad7a0863",
+        "browser-return-to-column.png": "77a12e42b59a90284963e16770e5aa91634ded0f3405d860290f9680fbd6da33",
+        "native-return-to-column.png": "2ba26de006a927836b20adaf25f21ca8e2f4684fcb5eca07ae1808e44e441af5"
       }
     },
     {
@@ -1101,7 +1201,7 @@
                 16,
                 16,
                 451,
-                160
+                184
               ],
               "checked": null
             },
@@ -1181,7 +1281,7 @@
                 20,
                 160,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -1189,11 +1289,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                160,
+                161,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                160,
+                419,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1206,7 +1316,7 @@
                 16,
                 16,
                 452,
-                104
+                128
               ],
               "checked": null
             },
@@ -1286,7 +1396,7 @@
                 20,
                 104,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -1294,11 +1404,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                420,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1311,7 +1431,7 @@
                 16,
                 16,
                 452,
-                104
+                128
               ],
               "checked": null
             },
@@ -1391,7 +1511,7 @@
                 20,
                 104,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -1399,11 +1519,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                420,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1416,7 +1546,7 @@
                 16,
                 16,
                 476,
-                104
+                128
               ],
               "checked": null
             },
@@ -1496,7 +1626,7 @@
                 20,
                 104,
                 472,
-                16
+                40
               ],
               "checked": null
             },
@@ -1504,11 +1634,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                444,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1521,7 +1661,7 @@
                 16,
                 16,
                 451,
-                160
+                184
               ],
               "checked": null
             },
@@ -1601,7 +1741,7 @@
                 20,
                 160,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -1609,25 +1749,35 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                160,
+                161,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                160,
+                419,
+                40
+              ],
+              "checked": null
             }
           ]
         }
       ],
-      "nativeStateHash": "0c3657354aea17be40514b1510e53a254540e11937ca2e251dce5ca98cd8c6bd",
+      "nativeStateHash": "3aac9ce95c70e865b5ada71993093fbb2f1802b8170872ba2cd86773f0886835",
       "frames": {
-        "browser-vertical-447.png": "9036478a2d13c9fdda91d353c18ed98964d96fc7f0e4a16c087dd73d9225aa19",
-        "native-vertical-447.png": "cced524b618eecf8ad938e04349bb9db02192770edf1fa81dfa01710b58ea3ae",
-        "browser-row-448.png": "523ddbec4ceb3a20e3bf4a0dd57d487576294edd9c10980b9d5fa9814909b25e",
-        "native-row-448.png": "590d2ba740d7a57b4547663e82174eb6b79d95df301545c535c23143fbfdf3a4",
-        "browser-row-checked.png": "edad52aa958cff8eaefec165759bb2194fa1f337e954de5de15ea904cb7d5e61",
-        "native-row-checked.png": "7b41550f0b895d88c180864b15141fd1de58fe9e14e33b1aa8a19fd81b1127ee",
-        "browser-return-to-column.png": "f5230908b4aa7c0ef760f5a20a93f8c263851ad4f5cc7db72e50871709c536c2",
-        "native-return-to-column.png": "c67ab1c4ccf28bf68cef5c4db8ff49b7c3dcb18bb0b9e959bafe232a1faadcd4"
+        "browser-vertical-447.png": "5b61652429687ccc7c69538b49015041c1c77ef08131c7d806ff556e22c4b675",
+        "native-vertical-447.png": "55a959127d63a5d636dc4d932161f884228557d22fb7873c00ee07b2a2d49980",
+        "browser-row-448.png": "612919eff88b03ac58b8d0440c4ed6a6c78bd35578e7f5fa101873bc29771988",
+        "native-row-448.png": "363ba81d1b357266a8b738dfd6c08c0f35ec4c11855bef58ea0ed1dec60cbad3",
+        "browser-row-checked.png": "61fa60c427bfdd7510b3d7b33a1225c246cad04a3616724096609b44a00325d0",
+        "native-row-checked.png": "9289615623bad38867a5788027f02c3293a5199d29cd60fb51d2219c9b83ea70",
+        "browser-return-to-column.png": "73480374401e6afe78234761c30e28c7c928f0d3f79eaff48c488603b8af29c0",
+        "native-return-to-column.png": "e3e962b1d0520414efa1fb6a9b15667bcd55177fbd5716bec286090b8603661c"
       }
     },
     {
@@ -1643,7 +1793,7 @@
                 16,
                 16,
                 451,
-                160
+                184
               ],
               "checked": null
             },
@@ -1723,7 +1873,7 @@
                 20,
                 160,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -1731,11 +1881,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                160,
+                161,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                160,
+                419,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1748,7 +1908,7 @@
                 16,
                 16,
                 452,
-                104
+                128
               ],
               "checked": null
             },
@@ -1828,7 +1988,7 @@
                 20,
                 104,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -1836,11 +1996,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                420,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1853,7 +2023,7 @@
                 16,
                 16,
                 452,
-                104
+                128
               ],
               "checked": null
             },
@@ -1933,7 +2103,7 @@
                 20,
                 104,
                 448,
-                16
+                40
               ],
               "checked": null
             },
@@ -1941,11 +2111,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                420,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -1958,7 +2138,7 @@
                 16,
                 16,
                 476,
-                104
+                128
               ],
               "checked": null
             },
@@ -2038,7 +2218,7 @@
                 20,
                 104,
                 472,
-                16
+                40
               ],
               "checked": null
             },
@@ -2046,11 +2226,21 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                104,
+                105,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                104,
+                444,
+                40
+              ],
+              "checked": null
             }
           ]
         },
@@ -2063,7 +2253,7 @@
                 16,
                 16,
                 451,
-                160
+                184
               ],
               "checked": null
             },
@@ -2143,7 +2333,7 @@
                 20,
                 160,
                 447,
-                16
+                40
               ],
               "checked": null
             },
@@ -2151,33 +2341,43 @@
               "id": "horizontal-default",
               "bounds": [
                 20,
-                160,
+                161,
                 16,
                 16
               ],
               "checked": false
+            },
+            {
+              "id": "horizontal-content",
+              "bounds": [
+                48,
+                160,
+                419,
+                40
+              ],
+              "checked": null
             }
           ]
         }
       ],
-      "nativeStateHash": "0c3657354aea17be40514b1510e53a254540e11937ca2e251dce5ca98cd8c6bd",
+      "nativeStateHash": "3aac9ce95c70e865b5ada71993093fbb2f1802b8170872ba2cd86773f0886835",
       "frames": {
-        "browser-vertical-447.png": "5ab6b3797f823a5923093a862135c67d634c1481d03e6caef4ada8d8ed550059",
-        "native-vertical-447.png": "4b9d70120877ecc4ee0a701a611ec203672f6ad0c9bc29e985d87f1baef9f8e8",
-        "browser-row-448.png": "e39b078f94c282e67800a31a764936c2b955f9c016db271065aa02a594ef4547",
-        "native-row-448.png": "8e34f3220588bec83e75ea2730a798604008f86636209befedf0760ca95a6332",
-        "browser-row-checked.png": "7588014a3db5b04abf6198e5583df0b4d57222ebee50e340c50de9c1a571e3aa",
-        "native-row-checked.png": "a17b8d6f3e2a61f82356c7920ac20d10b44adb1720d984e4272bc87a2087ad15",
-        "browser-return-to-column.png": "9960b1b7f02034a39464ac68751d30704c8754745b9089ef3823e3f04efd8d0d",
-        "native-return-to-column.png": "db154e0920451ebfba138659164354f95d480953e8248d7947d7aa4f7322a037"
+        "browser-vertical-447.png": "492148570907d0f55ffa8c56376fdb7b975f29b55a5ec5b1832ff9193f3592eb",
+        "native-vertical-447.png": "8eab924c1c8808ff6e3f8407896212e1e4ee498060d020474342b5270d1ca6f0",
+        "browser-row-448.png": "fa7d58b03b3a8c507225422cae9b0bf8ccd00f4b32fa9209f84409c014ee3f6d",
+        "native-row-448.png": "dff39554b4dcb7f56942f4edb68e3195f49318accf79901ea99f175f0aa45a85",
+        "browser-row-checked.png": "cd012b455bf37f3de8c233e6d88da28ff6034d909a80fe4778dc51eea442c259",
+        "native-row-checked.png": "aa8c0a80f69881652d13cd4ad5a28d0ebfbb890bc85934c49c617456e9ac17b3",
+        "browser-return-to-column.png": "315187eba07583230711543501d2a4939ba12d70be4cda5ba84f876f75912502",
+        "native-return-to-column.png": "1dc635ec28b0e108eb127049e80a40fbb4d39e4b256f82e15982045e9d1fae6b"
       }
     }
   ],
   "mismatches": [],
   "browserSources": {
-    "reference/capture-field-child-width.mjs": "3fb8972203e0044717d5098dcd621aebeeacf8476fa6f0cbf2d74a5fd0033899",
+    "reference/capture-field-child-width.mjs": "02ee3635666ba629bcf50d53c0aacd4e9e986fc3ddf7f7f4f2b400f7a68f1a04",
     "reference/field-child-width.html": "25ac7f58117061bc1ab88f5d58af56f513f6cd2244be306205bc9f0f4d651e18",
-    "reference/field-child-width.tsx": "8f2f77e93c367e8ab2eaf54158a96b1e039bc42d25c0e1b402ace6c9a0e0666a",
+    "reference/field-child-width.tsx": "56751634eaeb854faf5767aad60a4cca730e8753c2416a6f447386351f3b02aa",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
@@ -2189,18 +2389,19 @@
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
   },
   "nativeSources": {
-    "Cargo.lock": "de7e5387e352c9025a723d474643f6634fa150797d58534a54b6f57ba06013ba",
-    "examples/field_child_width.rs": "488c55249472e1397737ed0a0779f4a3b9d383c92f7f2dfcbf1677560df4fa08",
-    "src/field.rs": "6023e3602a05f0a6a83477e7adaea7b51680e08cb2d1318d0ed5ee420024ee69",
-    "src/field/container.rs": "e4720c3804a991ae65d07e0d0350afca74320377cc3203c5a6fa2e92908bb7c6",
-    "src/field/child_width.rs": "ed373356c64c3e90e457e86be8cf932df9b5d9b877ecd33f89fc6b8496470a30",
-    "src/data.rs": "f4e4a49b56b5826915b6f57efa99291e7f7bff66010a87182565e680f4e4af8f",
-    "src/scoped.rs": "81eb1c9ebd4401f6f20dbeed497dfe82844b1b7b1c8c36c9bb0546ea784650c9",
-    "src/checkbox/root.rs": "2e18fede359344cc71a73a7aaf4857d05be15fb3a0c0a269d2b19c9dff0eb9fb",
+    "Cargo.lock": "1f033fb6dae56eabd9800409e24c54bd600045818b2927ac383c2a7a6c613714",
+    "examples/field_child_width.rs": "a15a6056f2149a8bc99ca9d5e82ab9bf51ff0e32f7ad7a53fa8db3b720b4770c",
+    "src/field.rs": "a6163f589fcdc9e44406f0cb40dadf86e35d1f306b43f3105e4f025e89c93188",
+    "src/field/container.rs": "bf5bf91b740ff97aab86cb147cfac5955f200277daa2ebf7cd8de651c243c3f7",
+    "src/field/children.rs": "3e9a9e504ad63a39a23e54d51e04654baef68aa39d7c3bc756450bd20adb3f07",
+    "src/data.rs": "95e2cd744521ac61bf77c36b464ce90f7492fcc3ae4f0ae4c0108190a0ab093a",
+    "src/scoped.rs": "256bd1f5d04c0492be0c794415a5e7b4df5550ab4826a3c6ccaefc3d395b15bd",
+    "tests/field_layout.rs": "ef29ae57c1e50d61b6f98f449a54badf8426cb49b365433e238dd3fb5e671304",
+    "src/checkbox/root.rs": "9cd1fa4bb078bc0def8a410f9e39d86646b28f38a99929a8d813e25647e5e584",
     "src/checkbox/paint.rs": "6a5840b7e7efc52640a0c78965cf358cddc86ac10087effbddd68545e8c81c65",
     "tests/fixtures/field-child-width.json": "f8063750982677eabdf06eadecc509e56498a70b1d530d7858ea9eda8fd4981c"
   },
-  "nativeExecutable": "3bd47a211e3f57954eba052aa8cd0a7e42d2a480a54d9a6ac0d1191515d6eb0e",
+  "nativeExecutable": "9e0c3d3a43b4c95bc4023975c06bc2edbe3cd1613c219c409e0e97b88bc39f46",
   "paint": {
     "toolSha256": "6937dab23f0c5eae74c67f4f278926e676967de6202836969447be8d9a5215a4",
     "samples": 560,
