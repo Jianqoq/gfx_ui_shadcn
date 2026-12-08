@@ -332,6 +332,7 @@
         "examples/badge_selection_commands.rs",
         "examples/badge_portal_selection.rs",
         "examples/badge_read_only_selection.rs",
+        "tests/badge_inline_leading.rs",
         "tests/document_selection.rs"
       ],
       "visual_captures": [
@@ -379,6 +380,7 @@
         "tests/fixtures/badge-selection-policy-browser.json",
         "tests/fixtures/badge-portal-selection-browser.json",
         "tests/fixtures/badge-alert-selection-browser.json",
+        "tests/fixtures/badge-inline-leading-browser.json",
         "docs/screenshots/native-badge-selection-drag-nova-light.png",
         "docs/screenshots/native-badge-selection-drag-nova-dark.png",
         "docs/screenshots/native-badge-selection-drag-vega-light.png",

@@ -135,7 +135,7 @@ The verification covers the default installed themes on Windows. The dedicated f
 selection oracle confirms dragging across passive spans and anchor placeholders selects text;
 linked anchors and buttons retain their native drag behavior. A root-owned native document now
 automatically admits prepared text and applies inherited None/Text and actual host policy.
-Selected-glyph foreground parity remains open, alongside broader typography and complex inline formatting.
+Later checkpoints cover explicit selected glyph ink, host policy and mixed-size inline leading.
 
 ## Shared selection model checkpoint
 
@@ -158,9 +158,9 @@ leaf writes so a reentrant clear cannot leave a superseded disjoint highlight be
 unrelated member does not collapse/reselect retained text. This is shared selection infrastructure,
 not a Badge-specific copy buffer or a temporary drawing workaround.
 
-The native document now owns ordinary pointer registration and inherited selection policy for
-prepared Text, Button, TextLink and isolated editors. Selected-glyph foreground, general
-whitespace targeting and the broader formatting review remain open. Badge is still in progress.
+The native document owns ordinary pointer registration and inherited selection policy for
+prepared Text, Button, TextLink and isolated editors. The later pointer comparisons include
+horizontal padding, repeated presses and Shift extension. Broader formatting remains in review.
 
 ## Shared selection commands checkpoint
 
@@ -241,6 +241,14 @@ scope and preserve their local behavior elsewhere. The previous standalone path 
 selection at the first caption boundary. The [native example](../examples/badge_read_only_selection.rs)
 matches the reference clipboard text in four actual Windows profiles. The same
 profiles retain independent Copy behavior without an installed document.
+
+The [inline-leading oracle](../reference/capture-badge-inline-leading.mjs) compares 12 actual
+Badge layouts using fixed and unitless leading. In the fixed mixed-size case, the owning 14 px
+style and the 22 px span both specify 28 px leading. The browser's line measures 31 px and its
+baseline sits 16.5 px from the top of the fixed 20 px Badge. The old native row measured 28 px
+and placed the baseline at 18 px. The renderer combines each run's leading before measuring the
+row and shares that placement with paint, hit testing and selection. The native regression
+checks the same line height, baseline and offset against pinned Chromium.
 
 Font-range extents, highlight decorations, broader formatting and remaining host combinations
 remain open before verified parity.

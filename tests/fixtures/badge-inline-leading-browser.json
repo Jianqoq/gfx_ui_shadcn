@@ -1,0 +1,163 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "platform": "win32",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "measurements": [
+        {
+          "id": "uniform-pixels",
+          "geometry": [
+            20,
+            -4,
+            28,
+            19,
+            15
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-pixels",
+          "geometry": [
+            20,
+            -5.5,
+            31,
+            22,
+            16.5
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-unitless",
+          "geometry": [
+            20,
+            -12,
+            44,
+            30,
+            18
+          ],
+          "overflow": "hidden"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "measurements": [
+        {
+          "id": "uniform-pixels",
+          "geometry": [
+            20,
+            -4,
+            28,
+            19,
+            15
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-pixels",
+          "geometry": [
+            20,
+            -5.5,
+            31,
+            22,
+            16.5
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-unitless",
+          "geometry": [
+            20,
+            -12,
+            44,
+            30,
+            18
+          ],
+          "overflow": "hidden"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "measurements": [
+        {
+          "id": "uniform-pixels",
+          "geometry": [
+            20,
+            -4,
+            28,
+            19,
+            15
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-pixels",
+          "geometry": [
+            20,
+            -5.5,
+            31,
+            22,
+            16.5
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-unitless",
+          "geometry": [
+            20,
+            -12,
+            44,
+            30,
+            18
+          ],
+          "overflow": "hidden"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "measurements": [
+        {
+          "id": "uniform-pixels",
+          "geometry": [
+            20,
+            -4,
+            28,
+            19,
+            15
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-pixels",
+          "geometry": [
+            20,
+            -5.5,
+            31,
+            22,
+            16.5
+          ],
+          "overflow": "hidden"
+        },
+        {
+          "id": "mixed-unitless",
+          "geometry": [
+            20,
+            -12,
+            44,
+            30,
+            18
+          ],
+          "overflow": "hidden"
+        }
+      ]
+    }
+  ]
+}
