@@ -22,7 +22,7 @@ pub use jiff::{
 pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
 pub use model::{CalendarContext, CalendarGridMonth, CalendarGridWeek, CalendarSnapshot};
 pub use numerals::CalendarNumerals;
-pub use root::Calendar;
+pub use root::{Calendar, CalendarRender, CalendarSurface};
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
 
 use crate::{button::ButtonVariant, direction::Direction};

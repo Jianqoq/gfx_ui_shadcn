@@ -31,10 +31,31 @@ use std::rc::Rc;
 const LEFT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>"#;
 const RIGHT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>"#;
 
+/// The Calendar's stock Rect-backed root.
+pub type Calendar = CalendarRender<Rect>;
+
+/// A native host providing the Calendar's own layout and paint surface.
+pub trait CalendarSurface: Widget + StyleExt + 'static {
+    fn calendar_surface_mut(&mut self) -> &mut Rect;
+}
+
+impl CalendarSurface for Rect {
+    fn calendar_surface_mut(&mut self) -> &mut Rect {
+        self
+    }
+}
+
+impl CalendarSurface for DynChildren {
+    fn calendar_surface_mut(&mut self) -> &mut Rect {
+        self.surface_mut()
+    }
+}
+
+/// Mounts the Calendar's native grid and controls in an authored native root.
 #[component(hierarchy:root {body {before months} footer footer_content},initialize:initialize,prepare:prepare)]
-pub struct Calendar {
+pub struct CalendarRender<W: CalendarSurface = Rect> {
     #[child]
-    pub root: Rect,
+    pub root: W,
     #[child]
     body: Rect,
     #[child]
@@ -50,6 +71,8 @@ pub struct Calendar {
     has_text_footer: bool,
     #[default(false)]
     has_native_footer: bool,
+    #[default(false)]
+    has_configured_name: bool,
     #[default(None)]
     model: Option<Model>,
     #[default(None)]
@@ -64,8 +87,14 @@ pub struct Calendar {
     wide: StateCell<bool>,
 }
 
-impl Calendar {
+impl<W: CalendarSurface> CalendarRender<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let id = self.root.id();
+        if id != self.root.calendar_surface_mut().id() {
+            return Err(
+                anyhow::anyhow!("CalendarRender requires a surface on the authored root").into(),
+            );
+        }
         self.model = Some(Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())?;
         let provider = Provider::new(ctx, self.root.as_ref())?;
@@ -102,7 +131,9 @@ impl Calendar {
         model.refresh()?;
         if model.queue_focus_layout() {
             let context = model.context();
-            self.root.on_layout_update_after_visible(ctx, move |event| {
+            // The Calendar owns the body. Keep focus subscriptions off the authored
+            // root so a reconfiguration can retire them without clearing caller events.
+            self.body.on_layout_update_after_visible(ctx, move |event| {
                 context.model()?.settle_focus(event)
             });
         }
@@ -166,12 +197,13 @@ impl Calendar {
             ctx,
             &State::new(Attributes::default().with("slot", "calendar")),
         )?;
-        self.root.drop_events(ctx)?;
+        self.body.drop_events(ctx)?;
 
         let tokens = theme.tokens.clone();
         let embedded = self.embedded.clone();
         let style = theme.style.clone();
         self.root
+            .calendar_surface_mut()
             .width(Dimension::max_content())
             .flex_direction(flex_column())
             .align_items(align_stretch())
@@ -196,9 +228,11 @@ impl Calendar {
             self.root
                 .semantic_role(SemanticRole::Group)
                 .accessible_name(name.clone());
-        } else {
+            self.has_configured_name = true;
+        } else if self.has_configured_name {
             self.root.semantics_handle().set_role(SemanticRole::Generic);
             self.root.semantics_handle().clear_name();
+            self.has_configured_name = false;
         }
         self.body.width(Dimension::max_content());
         let horizontal = row(config.props.direction);

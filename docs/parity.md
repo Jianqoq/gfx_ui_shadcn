@@ -502,7 +502,7 @@ component to verified parity.
 | bubble | verified | src/bubble.rs | 18 | 19 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
-| calendar | in_progress | src/calendar.rs | 25 | 11 |
+| calendar | in_progress | src/calendar.rs | 27 | 11 |
 | card | in_progress | src/card.rs | 42 | 293 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
@@ -1939,6 +1939,7 @@ Localized number glyphs preserve the date identities and dropdown values of the 
 Optional arithmetic supplies week labels and navigation steps while the civil grid retains its bounds.
 The same date rules cover the Calendar's initial month, date bounds, range length, and caption choices.
 Windows touch injection exercises date selection, ranges and next-month navigation.
+An authored native container can keep its own children, semantic owner and pointer handlers.
 The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,

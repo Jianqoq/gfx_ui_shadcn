@@ -56,6 +56,13 @@ the activation callback and native focus.
 
 ## Native contracts
 
+- Use `CalendarRender<DynChildren>` to supply the Calendar's native container and add
+  authored children. A custom widget can implement `CalendarSurface` with its own root
+  paint surface. The Calendar mounts its controls in that same owner. It keeps the
+  application-defined name when `CalendarProps::accessible_name` is absent at setup.
+  The focus hook belongs to the Calendar's internal body, so setup and reconfiguration
+  preserve the authored root's input handlers. The `calendar_render` example checks
+  the authored child, pointer activation and keyboard focus across a month change.
 - Month navigation updates retained day slots. Native focus tracks the civil day
   separately from its slot. Keyboard navigation preserves the focused day across
   selection and transfers focus when the target moves. External month changes clear

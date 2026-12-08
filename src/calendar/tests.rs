@@ -12,6 +12,36 @@ fn date(value: &str) -> CalendarDate {
 }
 
 #[test]
+fn authored_calendar_surface_must_be_the_native_root() {
+    use gfx_ui::{elements::Rect, macros::component};
+
+    #[component(hierarchy:root {inner})]
+    struct NestedSurface {
+        #[child]
+        root: Rect,
+        #[child]
+        inner: Rect,
+    }
+
+    impl CalendarSurface for NestedSurface {
+        fn calendar_surface_mut(&mut self) -> &mut Rect {
+            self.inner.as_mut()
+        }
+    }
+
+    with_build_context(|ctx| {
+        let error = CalendarRender::<NestedSurface>::build(ctx)
+            .err()
+            .expect("a nested Calendar surface must be rejected");
+        assert!(
+            error
+                .to_string()
+                .contains("CalendarRender requires a surface on the authored root")
+        );
+    });
+}
+
+#[test]
 fn civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary() {
     let p = CalendarProps {
         iso_week: true,

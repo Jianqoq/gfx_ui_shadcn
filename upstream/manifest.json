@@ -936,6 +936,8 @@
         "calendar_arithmetic_limits_extreme_offsets_to_the_civil_range_and_grid_size",
         "calendar_uses_authored_today_and_month_boundaries_across_calendar_cells",
         "calendar_range_length_uses_the_authored_calendar_distance",
+        "authored_calendar_surface_must_be_the_native_root",
+        "examples/calendar_render.rs",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",
