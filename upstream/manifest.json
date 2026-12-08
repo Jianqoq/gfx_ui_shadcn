@@ -924,9 +924,11 @@
         "after_caption_navigation_follows_the_last_caption_and_spans_the_months_row",
         "static_dates_remain_square_when_a_new_caption_changes_the_grid_width",
         "month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction",
+        "month_and_footer_publish_readable_status_without_taking_focus",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",
+        "tools/capture_calendar_uia.ps1",
         "tools/compare_calendar.py",
         "cli/tests/source_install.rs"
       ],

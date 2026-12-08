@@ -50,6 +50,14 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   one month, two months and a right-to-left layout. [Chromium order test](../reference/check-calendar-tab-order.mjs)
 - Hidden dates preserve their grid space. Their content and accessible targets are
   absent. Empty weeks and optional rows are removed from layout and semantics.
+- The visible caption and an optional footer convey polite status text without taking
+  focus. Setting a Status role replaces the renderer's automatic Text semantics, so
+  setting only the drawn text previously left both Windows providers empty. The month
+  title now updates the existing status provider with the same localized text that is
+  displayed. The dropdown caption continues to announce through its existing provider.
+  [Windows UI Automation check](../tools/capture_calendar_uia.ps1) covers the two caption
+  layouts, a static calendar with a footer, and retaining the provider across navigation.
+  All 12 windows also emitted a UI Automation LiveRegionChanged event with the new month.
 - Static date cells use block layout. The previous flex container sized a narrow cell
   to its text line's height even after the row resolved a smaller width. The source's
   blockified cell transfers that width across the aspect ratio. Static cells now remain

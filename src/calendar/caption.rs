@@ -75,7 +75,10 @@ impl Caption {
         self.label
             .display(if label { Display::Flex } else { Display::None })
             .visible(label)
-            .semantic_role(SemanticRole::Status);
+            // Status replaces the automatic Text role. Publish the same value for the
+            // native live region so changes are readable when the month is updated.
+            .semantic_role(SemanticRole::Status)
+            .accessible_name(&text);
         caption_text(&mut self.label, view);
         self.label.text(&text);
         self.announcement

@@ -433,3 +433,72 @@ fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
         });
     }
 }
+
+#[test]
+fn month_and_footer_publish_readable_status_without_taking_focus() {
+    use gfx_ui::semantics::{AutomationNodeId, AutomationSnapshot, SemanticRole};
+
+    fn check_status(
+        snapshot: &AutomationSnapshot,
+        month_name: &str,
+        footer_name: Option<&str>,
+    ) -> AutomationNodeId {
+        let caption = snapshot
+            .unique_node_by_automation_id("month-0.caption")
+            .unwrap();
+        let mut months = snapshot.nodes.iter().filter(|node| {
+            node.visible && node.role == SemanticRole::Status && node.parent == Some(caption.id)
+        });
+        let month = months.next().unwrap();
+        assert!(months.next().is_none());
+        assert_eq!(month.name.as_deref(), Some(month_name));
+        assert!(!month.focusable && !month.invokable);
+        let footer = snapshot.unique_node_by_automation_id("calendar-footer");
+        assert_eq!(footer.and_then(|node| node.name.as_deref()), footer_name);
+        if let Some(footer) = footer {
+            assert_eq!(footer.role, SemanticRole::Status);
+            assert!(!footer.focusable && !footer.invokable);
+        }
+        month.id
+    }
+
+    for layout in [CalendarCaption::Label, CalendarCaption::Dropdown] {
+        with_build_context(|ctx| {
+            let mut calendar = Calendar::build(ctx).unwrap();
+            let theme = Theme::default();
+            let state = CalendarState::new(date("2025-10-15"));
+            let mut props = CalendarProps {
+                today: Some(date("2025-10-15")),
+                caption_layout: layout,
+                footer: Some("Exchange calendar".into()),
+                ..Default::default()
+            };
+            calendar
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    props.clone(),
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+            let size = (880., 640.);
+            let initial = idle(calendar.as_mut(), ctx, size).unwrap();
+            let month = check_status(&initial, "October 2025", Some("Exchange calendar"));
+
+            calendar.context().go_to_month(date("2025-11-01")).unwrap();
+            let next = idle(calendar.as_mut(), ctx, size).unwrap();
+            assert_eq!(
+                check_status(&next, "November 2025", Some("Exchange calendar")),
+                month
+            );
+
+            props.footer = None;
+            calendar
+                .configure(ctx, &theme, &state, props, CalendarEvents::default())
+                .unwrap();
+            let reset = idle(calendar.as_mut(), ctx, size).unwrap();
+            check_status(&reset, "November 2025", None);
+        });
+    }
+}

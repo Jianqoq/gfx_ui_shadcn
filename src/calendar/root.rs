@@ -200,16 +200,19 @@ impl Calendar {
         }
         host.submit(batch).map_err(anyhow::Error::new)?;
         let t = theme.tokens.clone();
+        let footer = config.props.footer.as_deref();
+        let footer_text = footer.unwrap_or_default();
         self.footer
-            .display(if config.props.footer.is_some() {
+            .display(if footer.is_some() {
                 Display::Flex
             } else {
                 Display::None
             })
-            .visible(config.props.footer.is_some())
+            .visible(footer.is_some())
             .semantic_role(SemanticRole::Status)
             .automation_id("calendar-footer")
-            .text(config.props.footer.clone().unwrap_or_default())
+            .accessible_name(footer_text)
+            .text(footer_text.to_owned())
             .family(FONT_FAMILY)
             .font_size(14.)
             .line_height(20.)
