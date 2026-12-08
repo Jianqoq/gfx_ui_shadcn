@@ -1,0 +1,218 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "nodes": {
+      "plain-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "leading-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "placeholder-label": {
+        "name": "Placeholder",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "invalid-label": {
+        "name": "Invalid",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "link-default": {
+        "name": "default",
+        "role": "ControlType.Hyperlink",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "custom": {
+        "name": "Custom button",
+        "role": "ControlType.Button",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "nodes": {
+      "plain-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "leading-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "placeholder-label": {
+        "name": "Placeholder",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "invalid-label": {
+        "name": "Invalid",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "link-default": {
+        "name": "default",
+        "role": "ControlType.Hyperlink",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "custom": {
+        "name": "Custom button",
+        "role": "ControlType.Button",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "nodes": {
+      "plain-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "leading-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "placeholder-label": {
+        "name": "Placeholder",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "invalid-label": {
+        "name": "Invalid",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "link-default": {
+        "name": "default",
+        "role": "ControlType.Hyperlink",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "custom": {
+        "name": "Custom button",
+        "role": "ControlType.Button",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "nodes": {
+      "plain-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "leading-label": {
+        "name": "Verified",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "placeholder-label": {
+        "name": "Placeholder",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "invalid-label": {
+        "name": "Invalid",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "link-default": {
+        "name": "default",
+        "role": "ControlType.Hyperlink",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      },
+      "custom": {
+        "name": "Custom button",
+        "role": "ControlType.Button",
+        "focusable": true,
+        "enabled": true,
+        "control": true,
+        "content": true
+      }
+    }
+  }
+]

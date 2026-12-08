@@ -337,6 +337,7 @@
         "examples/badge_default_selection.rs",
         "examples/badge_selection_only_underline.rs",
         "badge_text_is_read_as_text_without_adding_focus_or_invocation_targets",
+        "cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles_and_runs",
         "tests/document_selection.rs"
       ],
       "visual_captures": [
@@ -393,9 +394,12 @@
         "docs/screenshots/native-badge-selection-policy-nova-light.png",
         "docs/screenshots/native-badge-selection-policy-nova-dark.png",
         "docs/screenshots/native-badge-selection-policy-vega-light.png",
-        "docs/screenshots/native-badge-selection-policy-vega-dark.png"
+        "docs/screenshots/native-badge-selection-policy-vega-dark.png",
+        "docs/screenshots/badge-windows-uia.json",
+        "docs/screenshots/browser-badge-dpi-nova-light-125.png",
+        "docs/screenshots/native-badge-dpi-nova-light-125.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "badgeVariants"
       ]

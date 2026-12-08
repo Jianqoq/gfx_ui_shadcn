@@ -296,5 +296,21 @@ the existing native descendant text semantics. The caption becomes static text. 
 control names, roles, activation handlers and focus eligibility remain owned by the render
 target. The source installer regression also builds and reads the copied Badge independently.
 
-Other platform default highlights, font-range extents, broader formatting and remaining
-host combinations remain open before verified parity.
+## Windows acceptance
+
+Badge and its variant recipe are verified against the pinned Base source. The evidence covers
+the six variants, passive and authored interactive roots, live bindings, clipboard behavior,
+and independent compilation and execution of the copied source. The Windows accessibility
+and Chromium capture agree on the names and roles of all six cases across Nova and Vega in
+light and dark. [Windows UIA receipt](screenshots/badge-windows-uia.json)
+
+Native DX12 and Chromium render the plain, leading-icon and outline examples at 100%, 125%,
+150% and 200% in both styles and color modes. The sampled ink has matching vertical extents.
+Chromium and DirectWrite can produce different edge coverage at the same scale.
+[Chromium at 125%](screenshots/browser-badge-dpi-nova-light-125.png)
+[Native DX12 at 125%](screenshots/native-badge-dpi-nova-light-125.png)
+
+The accepted native code uses renderer revision
+`fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`. This record applies to the stock component
+and its supported native composition API on Windows. Shared selection and text layout
+capabilities are tracked in [Document selection](document-selection.md).

@@ -186,12 +186,12 @@ convenience label and SVG API. The Nova and Vega comparison covers six variants,
 passive, anchor and button roots, raw and aliased SVGs, both icon edges, RTL, invalid
 state, unwrapped clipping, in-flow Link decoration with originating color, anonymous literal
 whitespace and icon-only layout, actual focus outlines and live padding and radius transitions.
-[Badge evidence and remaining work](badge.md)
-The native document model now accepts real cross-buffer drags and Shift-click while preserving
-input command ownership. A 104-case source policy oracle separates pointer initiation from
-programmatic selection. One root-owned native document automatically admits prepared text,
-resolves inherited host policy and fences Input pseudo-content. Selection foreground, general
-whitespace starts, atomic All and portal integration remain open. [Document selection](document-selection.md).
+Badge is verified on Windows. Source installation, platform accessibility, four display scales,
+and authored selection paint are covered. [Badge contract and evidence](badge.md)
+The root-owned native document resolves inherited host policy, fences Input pseudo-content,
+and preserves command ownership during cross-buffer drags and Shift-click. Source cases
+exercise atomic All, Portal order, and active and inactive selection paint.
+[Document selection](document-selection.md)
 
 ## Ratio containers and keyboard hints
 
@@ -497,7 +497,7 @@ component to verified parity.
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
 | avatar | verified | src/avatar.rs | 10 | 10 |
-| badge | in_progress | src/badge.rs | 16 | 54 |
+| badge | verified | src/badge.rs | 17 | 57 |
 | breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
