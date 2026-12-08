@@ -76,6 +76,14 @@ mouse down. A stationary release clears it if its range is still current.
 Movement preserves it. Shift can trim inside the range and extends through a
 new All boundary as a whole.
 
+The document includes text rendered in independently mounted Portal roots. Their
+selection policy starts at the actual Portal surface. An All or None declaration
+on its logical owner applies to the owner's ordinary subtree. Copy follows ordinary
+document content with mounted Portal content in insertion order. Reordering
+existing logical owners reorders their ordinary content and keeps the mounted
+Portal order. The root fix uses the SDK's physical layout boundary for policy
+inheritance and retains mounted surface IDs for source order.
+
 Fragment boundaries use the shared `TextSelectionSeparator`: LF is the default
 for native blockified text, an empty literal joins inline continuations, and
 AfterText represents a trailing atomic boundary. A component with richer inline
@@ -148,9 +156,12 @@ gate; the new default policy and membership tests do not claim to resolve it.
 Explicit selected-glyph foreground now has a shared native Text paint path; see
 the selection-ink checkpoint below. This is not full browser selection parity.
 The Badge pointer comparison covers prepared text, horizontal padding, repeats,
-movement and Shift in all four profiles. Automatic handoff between independent
-read-only surfaces, rendered Portal ancestry and remaining source hosts need
-broader integration. Button and Badge remain in progress.
+movement and Shift in all four profiles. A second [Portal oracle](../reference/capture-badge-portal-selection.mjs)
+records eight cases with inherited All/None, a nested Portal, a sibling Portal and
+stable mounting across a logical reorder. Four actual Windows windows match
+those clipboard results. Automatic handoff between independent read-only
+surfaces and remaining source hosts need broader integration. Button and Badge
+remain in progress.
 
 ## Explicit selected glyph ink
 

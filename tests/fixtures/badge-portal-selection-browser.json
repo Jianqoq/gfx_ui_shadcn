@@ -1,0 +1,79 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "158.0.8127.108",
+  "platform": "win32",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "policy": "all",
+      "owner": "Local",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "policy": "none",
+      "owner": "",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "policy": "all",
+      "owner": "Local",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "policy": "none",
+      "owner": "",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "policy": "all",
+      "owner": "Local",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "policy": "none",
+      "owner": "",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "policy": "all",
+      "owner": "Local",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "policy": "none",
+      "owner": "",
+      "detached": "ort",
+      "order": "Local\nTail\nNested\nPortal\nSibling",
+      "reordered": "Tail\nLocal\nNested\nPortal\nSibling"
+    }
+  ]
+}

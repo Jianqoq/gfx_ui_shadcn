@@ -227,5 +227,13 @@ the same API. [Shared document contract and remaining work](document-selection.m
 
 The 104 source policy cases include ancestor declarations and child overrides. Explicit selected
 glyph ink has a separate 20-case source/native checkpoint in the shared document contract.
-Font-range extents and highlight decorations, independent-surface handoff, Portal ancestry and
-broader formatting remain open before verified parity.
+
+The [Portal capture](../reference/capture-badge-portal-selection.mjs) uses the official Badge
+inside actual React Portals in eight cases. The matching
+[native example](../examples/badge_portal_selection.rs) exercises two inherited policies, a partial
+drag in the Portal, and copied order before and after reordering the logical owners. All four
+Windows profiles match the source clipboard text. Before the renderer fix, clicking the local
+Badge copied the nested Portal labels too.
+
+Font-range extents, highlight decorations, independent read-only surface handoff and broader
+formatting remain open before verified parity.
