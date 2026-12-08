@@ -6,11 +6,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--case", help="compare one authored composition in all four themes")
 parser.add_argument("--pixels", action="store_true", help="also compare actual ready-image pixels (requires Pillow)")
 parser.add_argument("--strict", action="store_true", help="fail even the documented official Taffy fit-content difference")
 args = parser.parse_args()
 reference = ROOT / "tests/fixtures/items-browser.json"
 source = json.loads(reference.read_text(encoding="utf-8"))
+if args.case:
+    source = [case for case in source if case["name"] == args.case]
+    if not source:
+        parser.error(f"unknown Item composition: {args.case}")
 digest = hashlib.sha256(reference.read_bytes()).hexdigest()
 if args.pixels:
     from PIL import Image, ImageChops, ImageStat
@@ -64,7 +69,8 @@ report = {"reference_sha256": digest, "cases": len(source), "states": states,
           "rectangles": rectangles, "accepted_taffy_differences": known,
           "image_frames": image_frames, "worst_image_mean_rgb_delta": worst_image_mean,
           "full_raster_parity": False}
-(ROOT / "artifacts/items-comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+report_name = f"items-{args.case}-comparison.json" if args.case else "items-comparison.json"
+(ROOT / "artifacts" / report_name).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(f'{len(source)} cases, {states} states, {rectangles} rectangles; {len(known)} documented Taffy differences')
 if args.pixels:
     print(f'{image_frames} actual image frames; worst mean RGB delta {worst_image_mean:.5f}/255')

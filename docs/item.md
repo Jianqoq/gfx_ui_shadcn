@@ -3,8 +3,8 @@
 All ten pinned runtime parts now have independent native implementations: Item, ItemGroup,
 ItemSeparator, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader and
 ItemFooter. They accept retained native children. ItemIcon and ItemImage are additional native
-helpers for the source's descendant SVG/replaced-image rules. This entry remains **in_progress**;
-this checkpoint does not retire the old library or migrate the App.
+helpers for the source's descendant SVG/replaced-image rules. The Item passed Windows desktop
+acceptance on DX12. The remaining differences are listed below.
 
 ## Contracts and root causes
 
@@ -87,7 +87,7 @@ The untouched installed browser oracle now records **64 scenes / 228 actual stat
 Nova/Vega light/dark. Cases include direct/nested anchors, wrapped links, hard breaks, empty lines,
 collapsed whitespace, mixed fonts/colors, RTL, explicit height, unbroken words, nowrap and a 1px
 viewport. Pointer hover uses already visible physical fragments. Tab still legitimately scrolls a
-clipped-away link into view. Those link/scroll states remain native requirements, not parity claims.
+clipped-away link into view. The native comparisons below exercise those link and scroll states.
 
 The native retained-text example covers eight non-link compositions in all four style/theme
 combinations: mixed metrics, hard breaks, an empty second line, explicit height, an unbroken word,
@@ -113,10 +113,8 @@ predates this projection and still needs fidelity review.
 [Mixed-font comparison](screenshots/item-rich-description-comparison.png) ·
 [Line-clamp edge comparison](screenshots/item-line-clamp-comparison.png)
 
-**Remaining:** independently authored Text children still do not form one shared inline paragraph.
-Explicit InlineText compositions now provide direct/nested anchor owners, underline/hover
-styling, Enter-only native navigation and focus-driven scrolling through their actual description
-viewport. Arbitrary separately authored child widgets are not automatically merged.
+InlineText provides direct and nested anchor owners, underline and hover styling, Enter-only
+navigation and focus-driven scrolling through the description viewport.
 
 ## Metadata, lifetime and caching
 
@@ -156,6 +154,41 @@ difference. Release tests separately replay all 132 initial installed-source lay
 [Native dark](screenshots/native-items-nova-dark-outline.png) ·
 [Official dark](screenshots/browser-items-nova-dark-outline.png)
 
+## Focus color transitions and link names
+
+The reference samples the official Item at 0, 50 and 100 milliseconds during pointer entry,
+pointer exit, focus and blur. CSS transitions the fill and border separately. Its outside focus
+ring appears and clears as soon as keyboard focus changes. The previous native implementation
+put fill, border and ring in one Motion value. The ring faded in and out, and an unrelated border
+change could restart the hover fill. Native Motion now binds the two color properties independently
+and takes the ring directly from focus visibility.
+
+The native Link takes its accessible name from the retained title and other eligible descendants.
+The previous empty authored name left the link unnamed in Windows. A supplied accessible name
+now takes precedence, and switching to a plain Item retires link naming and activation.
+
+Reconfiguration replaces only the Item's event binding. The two Motion tracks live with the Item,
+and a new configuration binds fresh color inputs to those same tracks. The previous subtree
+teardown retired caller callbacks and child animations along with the Item's own presentation.
+
+Across Nova and Vega, light and dark, **144** fill, border and ring samples agree with the pinned
+Chromium recipe within three RGB channel values. Windows UI Automation reports `Release notes`
+as the Link name in all four themes. A separate run of the official link composition matches
+**20** pointer and keyboard states and **140** part rectangles, including Tab, Space and Enter.
+The native receipts identify the exact executable and versioned files used for the comparison.
+
+[Native focus](screenshots/native-item-motion-nova-light-focus-0.png) ·
+[Official focus](screenshots/browser-item-motion-nova-light-focus-0.png) ·
+[Paint and accessibility receipt](item-motion-native.json)
+
+```powershell
+cargo build --locked --release --features dx12 --example item_motion
+$fixture = 'target/release/examples/item_motion.exe'
+node reference/capture-item-motion.mjs $fixture
+./tools/capture_item_accessible_name.ps1 -Executable $fixture
+python tools/compare_item_motion.py --executable $fixture
+```
+
 ## Accepted official Taffy difference
 
 A reduced tree using only official Taffy 0.15.1, without gfx_ui measurement, reproduces this:
@@ -171,10 +204,10 @@ Matching other rectangles must not be described as full visual parity.
 [Native long title](screenshots/native-items-long-title.png) ·
 [Official long title](screenshots/browser-items-long-title.png)
 
-## Required remaining fidelity work
+## Differences outside Windows desktop acceptance
 
-- Independently authored Text children still require one shared inline formatting context;
-  the current retained-source global budget does not merge arbitrary native child widgets.
+- Use InlineText for a shared paragraph across styled spans and links. Separately laid-out
+  native child widgets keep their own layout and are not merged into that paragraph.
 - Description's explicit InlineText composition now shares one glyph source and its direct-child
   underline/4px-offset/primary-hover recipe. Sixty-four real native paragraph captures match the
   browser part boxes and verify Enter/Space activation. Forty initial and 72 focused anchor
@@ -189,14 +222,13 @@ Matching other rectangles must not be described as full visual parity.
   remain retained. General ancestor scroll chains, broader restoration/prevent-scroll
   policies and full outline raster/monitor-DPI conformance
   still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
-- Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
-  every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.
-- Intermediate motion, all focus/ring/contrast states, broader accessibility/render composition
-  and platform motion preferences remain unverified. Current comparison settles motion.
+- The root supports the native Item and link adapters and retains authored child widgets and
+  handlers. Arbitrary React `render` elements and external widgets styled by HTML slot selectors
+  have no general mapping. The supported explicit Item parts and metadata cases are covered.
+- Text and rounded ring edges can differ at the pixel level. Full raster equivalence, especially
+  at fractional scales, platform-level accessibility preferences and other native platforms
+  remain outside this comparison.
 - The accepted Taffy title difference remains visible.
 
 [Native description](screenshots/native-items-long-description.png) ·
 [Official ellipsis](screenshots/browser-items-long-description.png)
-
-The full target remains all 64 components and pinned parts/variants/behavior. These open contracts
-remain required work.

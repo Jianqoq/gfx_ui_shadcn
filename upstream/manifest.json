@@ -2666,7 +2666,12 @@
         "examples/support/item_inline_focus.rs",
         "tools/compare_inline_modality.py",
         "tools/compare_item_inline.py",
-        "tests/item_rich_description.rs"
+        "tests/item_rich_description.rs",
+        "src/item/motion_tests.rs",
+        "examples/item_motion.rs",
+        "reference/capture-item-motion.mjs",
+        "tools/capture_item_accessible_name.ps1",
+        "tools/compare_item_motion.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",
@@ -2684,9 +2689,26 @@
         "docs/screenshots/items-description-comparison.png",
         "docs/screenshots/item-inline-links-comparison.png",
         "docs/screenshots/item-inline-focus-comparison.png",
-        "docs/screenshots/item-inline-outline-comparison.png"
+        "docs/screenshots/item-inline-outline-comparison.png",
+        "docs/item-motion-native.json",
+        "docs/screenshots/native-item-motion-nova-light-focus-0.png",
+        "docs/screenshots/browser-item-motion-nova-light-focus-0.png",
+        "docs/screenshots/native-item-motion-nova-light-blur-0.png",
+        "docs/screenshots/browser-item-motion-nova-light-blur-0.png",
+        "docs/screenshots/native-item-motion-nova-dark-focus-0.png",
+        "docs/screenshots/browser-item-motion-nova-dark-focus-0.png",
+        "docs/screenshots/native-item-motion-nova-dark-blur-0.png",
+        "docs/screenshots/browser-item-motion-nova-dark-blur-0.png",
+        "docs/screenshots/native-item-motion-vega-light-focus-0.png",
+        "docs/screenshots/browser-item-motion-vega-light-focus-0.png",
+        "docs/screenshots/native-item-motion-vega-light-blur-0.png",
+        "docs/screenshots/browser-item-motion-vega-light-blur-0.png",
+        "docs/screenshots/native-item-motion-vega-dark-focus-0.png",
+        "docs/screenshots/browser-item-motion-vega-dark-focus-0.png",
+        "docs/screenshots/native-item-motion-vega-dark-blur-0.png",
+        "docs/screenshots/browser-item-motion-vega-dark-blur-0.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

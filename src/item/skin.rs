@@ -12,13 +12,15 @@ use gfx_ui::{
     elements::DynChildren,
     layout::StyleExt,
     lib::{peniko::kurbo::Affine, taffy},
+    motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
     text::{TextAlign, TextEllipsize, TextLineHeight, TextStyle, TextWeight, TextWrap},
     var::StateCell,
 };
-use std::{cell::Cell, num::NonZeroUsize, rc::Rc, time::Duration};
+use std::{num::NonZeroUsize, time::Duration};
+
 fn pxlen(v: f32) -> taffy::LengthPercentage {
     taffy::LengthPercentage::length(v)
 }
@@ -208,13 +210,20 @@ pub(super) fn item(
         ItemRender::Anchor { href } => href,
         _ => None,
     };
-    control.install_with_keys(
-        root,
-        ctx,
-        b,
-        &StateCell::new(false),
-        gfx_ui::interaction::ActivationKeys::Enter,
-    );
+    {
+        let mut writer = ctx.replace_widget_event_bindings(root, &mut item.event_bindings)?;
+        control.install_with_keys(
+            root,
+            &mut writer,
+            b,
+            &StateCell::new(false),
+            gfx_ui::interaction::ActivationKeys::Enter,
+        );
+        if let (Some(href), Some(handler)) = (href, events.on_navigate) {
+            let href = href.to_owned();
+            writer.set_activation_default(move |event| handler(&href, event));
+        }
+    }
     root.interaction_handle()
         .set_activation_target(href.is_some());
     root.interaction_handle()
@@ -225,26 +234,22 @@ pub(super) fn item(
         SemanticRole::Link
     } else {
         SemanticRole::Generic
-    })
-    .accessible_name(props.accessible_name.unwrap_or(""));
+    });
+    let semantics = root.semantics_handle();
+    // The source anchor is named by its rendered children unless the author supplies a label.
+    // An empty explicit name left the visible Item title out of the Windows accessibility tree.
+    semantics.set_name_from_descendant_text(href.is_some());
+    if let Some(name) = props.accessible_name.filter(|name| !name.trim().is_empty()) {
+        semantics.set_name(name);
+    } else {
+        semantics.clear_name();
+    }
     if let Some(href) = href {
         root.semantic_url(href);
         root.cursor_icon(gfx_ui::input::CursorIcon::Pointer);
     } else {
         root.semantics_handle().clear_url();
         root.clear_cursor_icon();
-    }
-    if let (Some(href), Some(handler)) = (href, events.on_navigate) {
-        let active = Rc::new(Cell::new(true));
-        let live = active.clone();
-        b.on_retire(move || live.set(false));
-        let href = href.to_owned();
-        root.on_activated(ctx, move |event| {
-            if active.get() {
-                handler(&href, event)?;
-            }
-            Ok(())
-        });
     }
     root.width(pct(100.))
         .display(flex())
@@ -328,56 +333,65 @@ pub(super) fn item(
     let t = theme.tokens.clone();
     let state = control.state.clone();
     let v = variant.clone();
-    let colors = b.cell(
+    let fill = b.cell(
         [t.dependency(), state.dependency(), v.dependency()],
         move || {
             let t = t.get_val();
-            let state = state.get_val();
-            crate::style::ControlColors {
-                background: if anchor && state.hovered {
-                    t.muted
-                } else if v.get_val() == ItemVariant::Muted {
-                    alpha(t.muted, 0.5)
-                } else {
-                    Color::TRANSPARENT
-                },
-                foreground: t.foreground,
-                border: if state.focused {
-                    t.ring
-                } else if v.get_val() == ItemVariant::Outline {
-                    t.border
-                } else {
-                    Color::TRANSPARENT
-                },
-                ring: if state.focused {
-                    alpha(t.ring, 0.5)
-                } else {
-                    Color::TRANSPARENT
-                },
+            if anchor && state.get_val().hovered {
+                t.muted
+            } else if v.get_val() == ItemVariant::Muted {
+                alpha(t.muted, 0.5)
+            } else {
+                Color::TRANSPARENT
             }
         },
     );
+    let t = theme.tokens.clone();
+    let state = control.state.clone();
+    let border = b.cell(
+        [t.dependency(), state.dependency(), variant.dependency()],
+        move || {
+            let t = t.get_val();
+            if state.get_val().focused {
+                t.ring
+            } else if variant.get_val() == ItemVariant::Outline {
+                t.border
+            } else {
+                Color::TRANSPARENT
+            }
+        },
+    );
+    let t = theme.tokens.clone();
+    let state = control.state.clone();
+    let ring = b.value([t.dependency(), state.dependency()], move || {
+        Brush::Solid(if state.get_val().focused {
+            alpha(t.get_val().ring, 0.5)
+        } else {
+            Color::TRANSPARENT
+        })
+    });
     let transition = theme.motion.clone();
     let transition = b.cell([transition.dependency()], move || {
         match transition.get_val() {
-            gfx_ui::motion::MotionPolicy::Instant => gfx_ui::motion::MotionPolicy::Instant,
-            _ => gfx_ui::motion::MotionPolicy::Animated(Duration::from_millis(100)),
+            MotionPolicy::Instant => MotionPolicy::Instant,
+            _ => MotionPolicy::Animated(Duration::from_millis(100)),
         }
     });
-    let paint = crate::motion::bind(ctx, root.id(), b, colors.as_state(), transition.as_state());
-    let p = paint.clone();
-    root.surface_mut().color(b.value([p.dependency()], move || {
-        Brush::Solid(p.get_val().background)
-    }));
-    let p = paint.clone();
+    // The CSS color properties retarget independently. The outside ring is a box shadow
+    // and applies immediately, even while the background and borders are between colors.
+    let paint = item.paint.as_ref().unwrap();
+    paint.fill.bind(b, fill.as_state(), transition.as_state());
+    paint
+        .border
+        .bind(b, border.as_state(), transition.as_state());
+    let fill = paint.fill.output.clone();
+    let border = paint.border.output.clone();
     root.surface_mut()
-        .border_color(b.value([p.dependency()], move || Brush::Solid(p.get_val().border)));
-    root.surface_mut().ring(
-        3.,
-        b.value([paint.dependency()], move || {
-            Brush::Solid(paint.get_val().ring)
-        }),
-    );
+        .color(b.value([fill.dependency()], move || Brush::Solid(fill.get_val())))
+        .border_color(b.value([border.dependency()], move || {
+            Brush::Solid(border.get_val())
+        }))
+        .ring(3., ring);
     ctx.provide_default_text_style(
         root.id(),
         TextStyle {

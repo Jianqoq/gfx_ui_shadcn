@@ -214,7 +214,7 @@ impl Control {
     pub fn install_with_keys<W: Widget>(
         &self,
         widget: &mut W,
-        ctx: &mut BuildContext,
+        ctx: &mut impl EventHandler,
         scope: &Bindings,
         disabled: &StateCell<bool>,
         keys: gfx_ui::interaction::ActivationKeys,

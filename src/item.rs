@@ -1,6 +1,9 @@
 //! Ten independently composable parts of the pinned Base Item.
 mod context;
 mod media;
+#[cfg(test)]
+mod motion_tests;
+mod paint;
 mod skin;
 use crate::{
     data::{Attributes, Provider},
@@ -12,7 +15,7 @@ use crate::{
 };
 use context::{Kind, Part};
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::DynChildren,
     interaction::component_event::Activated,
     macros::component,
@@ -167,11 +170,16 @@ pub struct Item {
     data: Option<Provider>,
     #[default(Control::default())]
     control: Control,
+    #[default(WidgetEventBindings::default())]
+    event_bindings: WidgetEventBindings,
+    #[default(None)]
+    paint: Option<paint::Paint>,
 }
 impl Item {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Item)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.paint = Some(paint::Paint::new(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -197,9 +205,7 @@ impl Item {
         let part = self.part.as_ref().unwrap();
         part.validate(ctx)?;
         ctx.validate_owner(self.id())?;
-        self.root.drop_events(ctx)?;
         part.bindings.clear();
-        self.root.drop_animations(ctx)?;
         let size = props
             .size_source
             .cloned()

@@ -1820,9 +1820,11 @@ focus paint now follows the rounded union of expanded fragments. All 252 outline
 native/browser scenes and 612 states pass the strict font-box and interior contour checks.
 Fractional clip edges and full raster and physical monitor-DPI fidelity remain under review. A further
 148 actual native/browser input cases separate focus ownership, reveal and ring presence across
-hidden/visible programmatic focus, Tab and physical pointer actions. Item stays in progress. Intermediate motion/a11y/raster cases need review.
-The accepted official Taffy fit-content difference is visible in long-title text. See
-[Item](item.md) for evidence, executable gates and root causes.
+hidden/visible programmatic focus, Tab and physical pointer actions. Item passed Windows desktop
+acceptance. The official color-transition comparison checks 144 intermediate and settled paint
+samples, four Windows link names and 20 real link interaction states. The accepted official Taffy
+fit-content difference remains visible in long-title text. See [Item](item.md) for evidence,
+remaining differences and root causes.
 
 ## Native HTML Select checkpoint
 
