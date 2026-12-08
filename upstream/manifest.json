@@ -335,6 +335,8 @@
         "tests/badge_inline_leading.rs",
         "examples/badge_selection_decoration.rs",
         "examples/badge_default_selection.rs",
+        "examples/badge_selection_only_underline.rs",
+        "badge_text_is_read_as_text_without_adding_focus_or_invocation_targets",
         "tests/document_selection.rs"
       ],
       "visual_captures": [

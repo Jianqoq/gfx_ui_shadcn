@@ -281,6 +281,20 @@ letters remain the same. Prior native draws kept using the active colors on blur
 now chooses the paint palette from the recorded window focus state and preserves local color
 declarations, layout, selection cursors and copying.
 
-Other platform default highlights, font-range extents, decorations authored only for a
-highlight, broader formatting and remaining host combinations remain open before verified
-parity.
+An [authored selection-only underline](../reference/capture-badge-authored-selection-underline.mjs)
+uses `TextStyle::selection_underline`. The 20-case source and native comparison covers three
+offsets, an existing underline at a different offset, and an exact overlap. The added line is
+restricted to the selected text. In an overlap its ink is above the original line and beneath
+the text. Prepared layout and clipboard ownership are shared with the existing selection.
+
+The [accessibility oracle](../reference/capture-badge-accessibility.mjs) verifies four static
+captions, an authored link and an authored button in every style and mode. The
+[Windows UIA capture](../tools/capture_badge_uia.ps1) checks the same six surfaces in the actual
+native window. Ordinary Badge text had been absent from the platform accessibility tree because
+the Badge left passive descendants without a text naming scope. The render root now opts into
+the existing native descendant text semantics. The caption becomes static text. Explicit
+control names, roles, activation handlers and focus eligibility remain owned by the render
+target. The source installer regression also builds and reads the copied Badge independently.
+
+Other platform default highlights, font-range extents, broader formatting and remaining
+host combinations remain open before verified parity.

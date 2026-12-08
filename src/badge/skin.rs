@@ -132,6 +132,10 @@ impl Skin {
         let config = inputs.clone();
         let invalid = bindings.cell([config.dependency()], move || config.get_val().invalid);
         root.semantic_invalid(&invalid);
+        // Passive captions must reach the accessibility tree even on an unnamed render root.
+        root.badge_surface_mut()
+            .semantics_handle()
+            .set_name_from_descendant_text(true);
 
         let flow = direction.source();
         let edges = part.facts();

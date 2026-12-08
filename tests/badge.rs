@@ -452,3 +452,67 @@ fn badge_render_geometry_and_semantics_match_the_installed_reference() {
         });
     }
 }
+
+#[test]
+fn badge_text_is_read_as_text_without_adding_focus_or_invocation_targets() {
+    use gfx_ui_shadcn::gfx_ui::semantics::SemanticRole;
+
+    for (style, mode) in [
+        (Style::Nova, Mode::Light),
+        (Style::Nova, Mode::Dark),
+        (Style::Vega, Mode::Light),
+        (Style::Vega, Mode::Dark),
+    ] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::new(mode, style);
+            let mut root = DynChildren::build(ctx).unwrap();
+            let state = fixture::SceneState::new(&theme);
+            fixture::populate(root.as_mut(), ctx, &theme, &state).unwrap();
+            let snapshot = frames::idle(root.as_mut(), ctx, (860., 360.)).unwrap();
+            for (id, text) in [
+                ("plain-label", "Verified"),
+                ("leading-label", "Verified"),
+                ("placeholder-label", "Placeholder"),
+                ("invalid-label", "Invalid"),
+            ] {
+                let label = snapshot.unique_node_by_automation_id(id).unwrap();
+                assert_eq!(label.role, SemanticRole::Label, "{style:?}/{mode:?}/{id}");
+                assert_eq!(label.name.as_deref(), Some(text));
+                assert!(!label.focusable && !label.invokable);
+            }
+            for (id, name, role) in [
+                ("link-default", "default", SemanticRole::Link),
+                ("custom", "Custom button", SemanticRole::Button),
+            ] {
+                let control = snapshot.unique_node_by_automation_id(id).unwrap();
+                assert_eq!(control.role, role);
+                assert_eq!(control.name.as_deref(), Some(name));
+                assert!(control.focusable && control.invokable);
+            }
+            let invalid = snapshot.unique_node_by_automation_id("invalid").unwrap();
+            assert!(invalid.focusable);
+            assert_eq!(invalid.invalid, Some(true));
+            let mut badge = Badge::build(ctx).unwrap();
+            badge.label.automation_id("convenience-badge-label");
+            for text in ["Ready", "Updated"] {
+                badge
+                    .configure(
+                        &theme,
+                        BadgeProps {
+                            label: text,
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                let snapshot = settled_semantic_snapshot(badge.as_mut(), ctx, (200., 80.)).unwrap();
+                let label = snapshot
+                    .unique_node_by_automation_id("convenience-badge-label")
+                    .unwrap();
+                assert_eq!(label.role, SemanticRole::Label);
+                assert_eq!(label.name.as_deref(), Some(text));
+                assert!(!label.focusable && !label.invokable);
+            }
+        });
+    }
+}

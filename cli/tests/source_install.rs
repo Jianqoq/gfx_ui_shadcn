@@ -677,10 +677,32 @@ fn verify_document(ctx: &mut BuildContext, theme: &Theme) {
     ctx.remove(root.id()).unwrap();
     assert!(!document.is_alive());
 }
+fn verify_owned_badge(ctx: &mut BuildContext, theme: &Theme) {
+    use gfx_ui::semantics::SemanticRole;
+    use widgets::badge::{Badge, BadgeProps, BadgeRender, BadgeRenderProps, BadgeVariant, badge_variants};
+
+    let mut badge = Badge::build(ctx).unwrap();
+    badge.configure(theme, BadgeProps {
+        label: "Owned Badge", variant: BadgeVariant::Outline, ..Default::default()
+    }).unwrap();
+    badge.label.automation_id("owned-badge-label");
+    let snapshot = settled_semantic_snapshot(badge.as_mut(), ctx, (200., 80.)).unwrap();
+    let label = snapshot.unique_node_by_automation_id("owned-badge-label").unwrap();
+    assert_eq!(label.name.as_deref(), Some("Owned Badge"));
+    assert_eq!(label.role, SemanticRole::Label);
+    assert!(!label.focusable);
+    let mut custom = BadgeRender::<Rect>::build(ctx).unwrap();
+    custom.configure(ctx, theme, BadgeRenderProps {
+        variant: BadgeVariant::Link, anchor: true, ..Default::default()
+    }).unwrap();
+    assert_eq!(custom.id(), custom.root.id());
+    assert_eq!(badge_variants(BadgeVariant::Link).data_variant(), "link");
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_document(ctx, &theme);
+        verify_owned_badge(ctx, &theme);
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
         verify_accordion_inner(ctx, &theme);
