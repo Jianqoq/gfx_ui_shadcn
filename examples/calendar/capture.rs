@@ -178,6 +178,54 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "keys" => {
+            focus(&ui, "month-0.day-2025-10-15").await?;
+            key(&ui, NamedKey::ArrowRight).await?;
+            ui.wait_for_id("month-0.day-2025-10-16")
+                .focused(true)
+                .await?;
+            ui.set_modifiers(ModifiersState::SHIFT).await?;
+            key(&ui, NamedKey::ArrowRight).await?;
+            ui.set_modifiers(ModifiersState::empty()).await?;
+            ui.wait_for_id("month-0.day-2025-11-16")
+                .focused(true)
+                .await?;
+            key(&ui, NamedKey::F2).await?;
+            key(&ui, NamedKey::Enter).await?;
+            record!("keys", false);
+            let state = &phases.last().unwrap()["state"];
+            let events = state["events"].as_array().unwrap();
+            let keys: Vec<_> = events
+                .iter()
+                .filter(|event| event[0] == "key")
+                .cloned()
+                .collect();
+            anyhow::ensure!(
+                json!(keys)
+                    == json!([
+                        ["key", "2025-10-15", "Named(ArrowRight)", false, false],
+                        ["key", "2025-10-16", "Named(ArrowRight)", true, false],
+                        ["key", "2025-11-16", "Named(F2)", false, false],
+                        ["key", "2025-11-16", "Named(Enter)", false, false]
+                    ]),
+                "Unexpected date key events: {events:?}"
+            );
+            anyhow::ensure!(
+                events
+                    .iter()
+                    .all(|event| event[0] != "parent-key" || event[1] != "Named(ArrowRight)"),
+                "Calendar navigation key escaped to its parent: {events:?}"
+            );
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2025-11-16")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    != Some(true),
+                "The key observer's cancellation did not prevent Enter selection"
+            );
+        }
         "custom-caption-week" => {
             assert_caption_status(&ui, "October 2025").await?;
             click(&ui, "next").await?;

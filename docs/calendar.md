@@ -38,6 +38,11 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   selection and transfers focus when the target moves. External month changes clear
   focus when its date leaves the grid. A root focus check runs after committed layout
   when availability or month changes require it.
+- `CalendarEvents::on_day_key_down` observes key presses on the originating date, with
+  native key, modifier and repeat information. Arrow, Home, End and page navigation run
+  before the callback. The callback can suppress native Enter or Space activation through
+  `EventCtx::prevent_keyboard_activation`. The `keys` case checks the originating date,
+  Shift navigation, an ordinary function key and cancellation of selection.
 - The frame reads the viewport before layout, including the first frame, and switches
   from stacked months to a row at 768 px. Absolute previous and next buttons paint
   above the caption. The space between them passes pointer targeting to the caption.

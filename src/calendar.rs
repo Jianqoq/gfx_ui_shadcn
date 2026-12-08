@@ -24,6 +24,8 @@ pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelect
 use crate::{button::ButtonVariant, direction::Direction};
 use gfx_ui::{
     elements::SvgDocument,
+    input::{KeyInput, ModifiersState},
+    scene::event_ctx::EventCtx,
     var::{State, StateCell},
 };
 use std::rc::Rc;
@@ -238,6 +240,8 @@ pub struct CalendarDay {
 }
 
 pub type CalendarDayHandler = Rc<dyn Fn(CalendarDay) -> anyhow::Result<()>>;
+pub type CalendarDayKeyHandler =
+    Rc<dyn Fn(CalendarDay, ModifiersState, &mut EventCtx<KeyInput>) -> anyhow::Result<()>>;
 pub type CalendarSelectHandler = Rc<dyn Fn(&CalendarSelection, CalendarDay) -> anyhow::Result<()>>;
 pub type CalendarMonthHandler = Rc<dyn Fn(CalendarDate) -> anyhow::Result<()>>;
 
@@ -250,6 +254,8 @@ pub struct CalendarEvents {
     pub on_day_click: Option<CalendarDayHandler>,
     pub on_day_focus: Option<CalendarDayHandler>,
     pub on_day_blur: Option<CalendarDayHandler>,
+    /// Observe a focused date's key press after Calendar handles navigation.
+    pub on_day_key_down: Option<CalendarDayKeyHandler>,
     pub on_day_enter: Option<CalendarDayHandler>,
     pub on_day_leave: Option<CalendarDayHandler>,
 }

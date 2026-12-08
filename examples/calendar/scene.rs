@@ -77,6 +77,21 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "keys" => {
+                use gfx_ui::input::ElementState;
+
+                props.mode = CalendarMode::Single { required: false };
+                self.root.on_keyboard_input(ctx, |event, modifiers| {
+                    if event.event.state == ElementState::Pressed {
+                        EVENTS.lock().unwrap().push(json!([
+                            "parent-key",
+                            format!("{:?}", event.event.logical_key),
+                            modifiers.shift_key()
+                        ]));
+                    }
+                    Ok(())
+                });
+            }
             "custom-caption-week" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.show_week_number = true;
@@ -198,6 +213,23 @@ impl Scene {
         }
         let state = CalendarState::new(initial).with_selection(selected);
         let mut next = month_event("next");
+        let on_day_key_down = (case.kind == "keys").then(|| -> CalendarDayKeyHandler {
+            use gfx_ui::input::{Key, NamedKey};
+
+            Rc::new(|day, modifiers, event| {
+                if event.event.logical_key == Key::Named(NamedKey::Enter) {
+                    event.prevent_keyboard_activation();
+                }
+                EVENTS.lock().unwrap().push(json!([
+                    "key",
+                    day.date.to_string(),
+                    format!("{:?}", event.event.logical_key),
+                    modifiers.shift_key(),
+                    event.event.repeat,
+                ]));
+                Ok(())
+            })
+        });
         if case.kind == "custom-footer" {
             let text = State::new(String::from("Market closed"));
             let displayed = text.clone();
@@ -242,6 +274,7 @@ impl Scene {
                 on_month_change: Some(month_event("month")),
                 on_previous: Some(month_event("previous")),
                 on_next: Some(next),
+                on_day_key_down,
                 ..Default::default()
             },
         )?;

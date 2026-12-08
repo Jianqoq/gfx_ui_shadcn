@@ -1931,6 +1931,7 @@ Calendar also accepts validated SVG chevrons for navigation and caption dropdown
 An authored native footer publishes its own live text and can restore the configured text footer.
 Authored interactive date contents follow retained slots and preserve the native button owners.
 Caption and week-number visuals receive the current month and week through the same typed API.
+The focused date publishes native key presses and supports suppressing keyboard activation.
 The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,

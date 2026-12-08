@@ -118,6 +118,11 @@ impl Model {
             return Ok(());
         }
         let c = self.config()?;
+        let notification = c
+            .events
+            .on_day_key_down
+            .as_ref()
+            .map(|handler| (handler, self.describe(slot)));
         let shift = modifiers.shift_key();
         let right = if c.props.direction == crate::direction::Direction::Rtl {
             -1
@@ -125,21 +130,49 @@ impl Model {
             1
         };
         let movement = match e.event.logical_key {
-            Key::Named(NamedKey::ArrowLeft) if shift => Move::Months(-right),
-            Key::Named(NamedKey::ArrowRight) if shift => Move::Months(right),
-            Key::Named(NamedKey::ArrowLeft) => Move::Days(-right),
-            Key::Named(NamedKey::ArrowRight) => Move::Days(right),
-            Key::Named(NamedKey::ArrowDown) if shift => Move::Months(12),
-            Key::Named(NamedKey::ArrowUp) if shift => Move::Months(-12),
-            Key::Named(NamedKey::ArrowDown) => Move::Days(7),
-            Key::Named(NamedKey::ArrowUp) => Move::Days(-7),
-            Key::Named(NamedKey::PageDown) => Move::Months(if shift { 12 } else { 1 }),
-            Key::Named(NamedKey::PageUp) => Move::Months(if shift { -12 } else { -1 }),
-            Key::Named(NamedKey::Home) => Move::WeekStart,
-            Key::Named(NamedKey::End) => Move::WeekEnd,
-            _ => return Ok(()),
+            Key::Named(NamedKey::ArrowLeft) => Some(if shift {
+                Move::Months(-right)
+            } else {
+                Move::Days(-right)
+            }),
+            Key::Named(NamedKey::ArrowRight) => Some(if shift {
+                Move::Months(right)
+            } else {
+                Move::Days(right)
+            }),
+            Key::Named(NamedKey::ArrowDown) => Some(if shift {
+                Move::Months(12)
+            } else {
+                Move::Days(7)
+            }),
+            Key::Named(NamedKey::ArrowUp) => Some(if shift {
+                Move::Months(-12)
+            } else {
+                Move::Days(-7)
+            }),
+            Key::Named(NamedKey::PageDown) => Some(Move::Months(if shift { 12 } else { 1 })),
+            Key::Named(NamedKey::PageUp) => Some(Move::Months(if shift { -12 } else { -1 })),
+            Key::Named(NamedKey::Home) => Some(Move::WeekStart),
+            Key::Named(NamedKey::End) => Some(Move::WeekEnd),
+            _ => None,
         };
-        if let Some(date) = next_day(&c, slot.key.date, movement) {
+        if let Some(movement) = movement {
+            self.move_focus(e, &c, slot.key.date, movement)?;
+        }
+        if let Some((handler, day)) = notification {
+            handler(day, modifiers, e)?;
+        }
+        Ok(())
+    }
+
+    fn move_focus(
+        &self,
+        e: &mut EventCtx<KeyInput>,
+        config: &Config,
+        from: Date,
+        movement: Move,
+    ) -> anyhow::Result<()> {
+        if let Some(date) = next_day(config, from, movement) {
             let month = date.first_of_month();
             let is_displayed = self
                 .0
