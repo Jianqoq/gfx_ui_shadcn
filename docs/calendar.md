@@ -39,11 +39,20 @@ dates. Week-number accessibility labels use the locale's own week label, as in t
 month and year boundaries, range length, caption choices, week numbering and keyboard steps.
 Each default method uses civil Gregorian dates. Callers can override operations and compose
 them with `CalendarLocale`. The grid keeps civil date identities and at most six seven-day
-rows per month. Custom month boundaries and `date_in_month` must agree with each other for
-the caption's twelve month choices. The native `arithmetic` case checks a two-year key step
+rows per month. `months_in_year` supplies the month choices. Its dates must use distinct
+month numbers that resolve back through `date_in_month`. A year selection resolves
+through `month_in_year`. Caption options are derived from the displayed calendar year.
+The month dropdown used to capture twelve labels at setup and update only their disabled states.
+It now refreshes the choices when the displayed year changes and keeps option owners when their
+values, names and availability stay the same. New options read the latest selected month when
+they mount. A year change can leave that value unchanged, so relying on a value-change event
+would let the replaced options fall back to the first month. The native `arithmetic` case checks a two-year key step
 and custom week labels. The `billing-periods` case displays periods that run from the 26th
 through the 25th, selects a range across a civil month boundary, and exercises both caption
-selectors using the same period calendar.
+selectors using the same period calendar. The `reporting-periods` case selects period 13
+and checks that entering another year updates all 13 choices with the new year in their names.
+Run `node reference/check-calendar-date-choices.mjs` after installing the locked fixture
+dependencies to check the same date values in DayPicker.
 
 `CalendarContext::grid()` reads the displayed months, numbered weeks and their date
 modifiers from the same model as the native grid. Reserved slots remain in the snapshot

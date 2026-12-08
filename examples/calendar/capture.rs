@@ -90,6 +90,17 @@ async fn assert_after_caption_order(ui: &UiAutomation, two_months: bool) -> anyh
 }
 
 async fn choose(ui: &UiAutomation, id: &str, name: &str) -> anyhow::Result<Value> {
+    let options = open_options(ui, id, name, None).await?;
+    ui.find_by_name(name).await?.click().await?;
+    Ok(options)
+}
+
+async fn open_options(
+    ui: &UiAutomation,
+    id: &str,
+    name: &str,
+    expected_selected: Option<&str>,
+) -> anyhow::Result<Value> {
     click(ui, id).await?;
     ui.wait_for_name(name).visible().await?;
     let snapshot = ui.semantics_snapshot().await?;
@@ -100,13 +111,25 @@ async fn choose(ui: &UiAutomation, id: &str, name: &str) -> anyhow::Result<Value
         .filter_map(|&id| snapshot.node(id))
         .find(|node| node.role == SemanticRole::MenuListPopup)
         .unwrap();
+    if let Some(expected) = expected_selected {
+        let selected: Vec<_> = popup
+            .children
+            .iter()
+            .filter_map(|&id| snapshot.node(id))
+            .filter(|node| node.selected == Some(true))
+            .map(|node| node.name.as_deref())
+            .collect();
+        anyhow::ensure!(
+            selected == [Some(expected)],
+            "expected {expected}, got {selected:?}"
+        );
+    }
     let choices = popup
         .children
         .iter()
         .filter_map(|&id| snapshot.node(id))
         .map(|node| json!([node.name, node.disabled]))
         .collect::<Vec<_>>();
-    ui.find_by_name(name).await?.click().await?;
     Ok(json!(choices))
 }
 
@@ -194,6 +217,32 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "reporting-periods" => {
+            assert_caption_status(&ui, "Period 11 2025").await?;
+            let options = open_options(&ui, "month-0.month-dropdown", "P13 2025", None).await?;
+            let options = options.as_array().unwrap();
+            anyhow::ensure!(options.len() == 13);
+            anyhow::ensure!(options[12] == json!(["P13 2025", false]));
+            key(&ui, NamedKey::End).await?;
+            key(&ui, NamedKey::Enter).await?;
+            assert_caption_status(&ui, "Period 13 2025").await?;
+            record!("period-thirteen", true);
+            anyhow::ensure!(phases.last().unwrap()["state"]["month"] == "2025-12-03");
+            choose(&ui, "month-0.year-dropdown", "2026").await?;
+            assert_caption_status(&ui, "Period 13 2026").await?;
+            let options =
+                open_options(&ui, "month-0.month-dropdown", "P12 2026", Some("P13 2026")).await?;
+            let options = options.as_array().unwrap();
+            anyhow::ensure!(options.len() == 13);
+            anyhow::ensure!(options[0] == json!(["P01 2026", false]));
+            anyhow::ensure!(options[12] == json!(["P13 2026", false]));
+            key(&ui, NamedKey::End).await?;
+            key(&ui, NamedKey::ArrowUp).await?;
+            key(&ui, NamedKey::Enter).await?;
+            assert_caption_status(&ui, "Period 12 2026").await?;
+            record!("another-year", true);
+            anyhow::ensure!(phases.last().unwrap()["state"]["month"] == "2026-11-05");
+        }
         "billing-periods" => {
             assert_caption_status(&ui, "October 2025").await?;
             anyhow::ensure!(phases[0]["state"]["month"] == "2025-10-26");

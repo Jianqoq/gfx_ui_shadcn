@@ -43,6 +43,19 @@ pub trait CalendarArithmetic: 'static {
         CalendarDate::new(year, month, 1).ok()
     }
 
+    /// Month starts offered by the selector in the modeled year of the given date.
+    fn months_in_year(&self, date: CalendarDate) -> Vec<CalendarDate> {
+        let year = self.year_number(date);
+        (1..=12)
+            .filter_map(|month| self.date_in_month(year, month))
+            .collect()
+    }
+
+    /// Resolve the destination when switching the current month to another year.
+    fn month_in_year(&self, date: CalendarDate, year: i16) -> Option<CalendarDate> {
+        self.date_in_month(year, self.month_number(date))
+    }
+
     fn add_days(&self, date: CalendarDate, amount: i64) -> CalendarDate {
         dates::days(date, amount)
     }

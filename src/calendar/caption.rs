@@ -1,4 +1,6 @@
 //! The caption label and its month/year controls share the calendar's civil date source.
+mod options;
+
 use super::{
     CalendarCaption, CalendarDate as Date, CalendarLabel, content::VisualSlot, grid::MonthView,
     model::NavigationReason,
@@ -6,8 +8,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     native_select::{
-        NativeSelect, NativeSelectEvents, NativeSelectOption, NativeSelectOptionProps,
-        NativeSelectProps, NativeSelectState, NativeSelectValue,
+        NativeSelect, NativeSelectEvents, NativeSelectProps, NativeSelectState, NativeSelectValue,
     },
     theme::{FONT_FAMILY, alpha},
 };
@@ -23,6 +24,7 @@ use gfx_ui::{
     semantics::SemanticRole,
     text::{TextWeight, TextWrap},
 };
+use options::Choices;
 use std::rc::Rc;
 
 const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
@@ -107,6 +109,7 @@ impl Caption {
         } else {
             self.month.root.display(Display::None).visible(false);
             self.year.root.display(Display::None).visible(false);
+            self.month.choices.stop_refresh();
             if let Some(content) = &options.caption_content {
                 let v = view.clone();
                 let date = b.cell([view.month.dependency()], move || v.date());
@@ -117,7 +120,7 @@ impl Caption {
     }
 }
 
-#[component(hierarchy:root {text arrow select ring},initialize:initialize)]
+#[component(hierarchy:root {text arrow select ring},initialize:initialize,prepare:prepare)]
 struct Dropdown {
     #[child]
     root: Rect,
@@ -130,6 +133,8 @@ struct Dropdown {
     #[child]
     #[overlay]
     ring: Rect,
+    #[default(Choices::default())]
+    choices: Choices,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -137,6 +142,10 @@ struct Dropdown {
 impl Dropdown {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.choices.refresh(&mut self.select)
     }
 
     fn configure(
@@ -192,6 +201,7 @@ impl Dropdown {
             Display::None
         });
         if !with_select {
+            self.choices.stop_refresh();
             return Ok(());
         }
         self.text.exclude_from_semantics();
@@ -220,7 +230,8 @@ impl Dropdown {
             };
             NativeSelectValue::Single(Some(value.to_string()))
         });
-        let state = NativeSelectState::controlled(value.as_state().clone());
+        let selected = value.as_state().clone();
+        let state = NativeSelectState::controlled(selected.clone());
         state.disabled.set(props.disable_navigation);
         let label = props.locale.control_label(if month {
             CalendarLabel::MonthDropdown
@@ -244,7 +255,7 @@ impl Dropdown {
                     let next = if month {
                         arithmetic.date_in_month(arithmetic.year_number(date), (value + 1) as i8)
                     } else {
-                        arithmetic.date_in_month(value, arithmetic.month_number(date))
+                        arithmetic.month_in_year(date, value)
                     };
                     let model = v.calendar.model()?;
                     if let Some(next) = next
@@ -259,58 +270,8 @@ impl Dropdown {
         )?;
         self.select.automation_id(id);
         let focus = self.select.use_embedded_trigger();
-        let bounds = view.config.bounds;
-        let arithmetic = props.arithmetic.as_ref();
-        let entries = if month {
-            0..=11
-        } else {
-            arithmetic.year_number(bounds.start.unwrap_or(Date::MIN))
-                ..=arithmetic.year_number(bounds.end.unwrap_or(Date::MAX))
-        };
-        let select = self.select.context();
-        let body = self.select.body_mut().handle();
-        let mut batch = body.batch();
-        for entry in entries {
-            let select = select.clone();
-            let locale = &view.config.props.locale;
-            let disabled = month.then(|| {
-                let m = view.month.clone();
-                let fallback = view.config.today;
-                let arithmetic = props.arithmetic.clone();
-                b.cell([m.dependency()], move || {
-                    let year = arithmetic.year_number(m.get_ref().date.unwrap_or(fallback));
-                    arithmetic
-                        .date_in_month(year, (entry + 1) as i8)
-                        .is_none_or(|date| !bounds.contains(date))
-                })
-            });
-            let text = if month {
-                locale.month(
-                    arithmetic
-                        .date_in_month(arithmetic.year_number(view.date()), (entry + 1) as i8)
-                        .ok_or_else(|| anyhow::anyhow!("Missing Calendar month {}", entry + 1))?,
-                    true,
-                )
-            } else {
-                locale.year(entry)
-            };
-            batch
-                .push_with::<NativeSelectOption, _>(move |option, ctx| {
-                    option.configure(
-                        ctx,
-                        &select,
-                        NativeSelectOptionProps {
-                            text: &text,
-                            value: Some(&entry.to_string()),
-                            disabled: disabled.as_ref().map(|d| d.as_state()),
-                            ..Default::default()
-                        },
-                    )?;
-                    Ok(())
-                })
-                .map_err(anyhow::Error::new)?;
-        }
-        body.submit(batch).map_err(anyhow::Error::new)?;
+        self.choices
+            .configure(&mut self.select, view, month, selected)?;
         let t = tokens.clone();
         let radius = b.cell([t.dependency()], move || {
             BorderRadius::all(t.get_val().radius * 0.8)

@@ -76,6 +76,72 @@ impl CalendarArithmetic for BillingCalendar {
     }
 }
 
+struct ReportingCalendar;
+
+impl ReportingCalendar {
+    fn index(date: CalendarDate) -> i64 {
+        i64::from(date.year()) * 13 + i64::from(Self.month_number(date) - 1)
+    }
+}
+
+impl CalendarArithmetic for ReportingCalendar {
+    fn month_number(&self, date: CalendarDate) -> i8 {
+        let offset = GregorianCalendarArithmetic.days_between(date.first_of_year(), date);
+        (offset / 28 + 1).min(13) as i8
+    }
+
+    fn date_in_month(&self, year: i16, month: i8) -> Option<CalendarDate> {
+        if !(1..=13).contains(&month) {
+            return None;
+        }
+        let start = CalendarDate::new(year, 1, 1).ok()?;
+        Some(self.add_days(start, (i64::from(month) - 1) * 28))
+    }
+
+    fn months_in_year(&self, date: CalendarDate) -> Vec<CalendarDate> {
+        (1..=13)
+            .filter_map(|month| self.date_in_month(date.year(), month))
+            .collect()
+    }
+
+    fn start_of_month(&self, date: CalendarDate) -> CalendarDate {
+        self.date_in_month(date.year(), self.month_number(date))
+            .unwrap()
+    }
+
+    fn end_of_month(&self, date: CalendarDate) -> CalendarDate {
+        let month = self.month_number(date);
+        self.date_in_month(date.year(), month + 1)
+            .map_or_else(|| date.last_of_year(), |next| self.add_days(next, -1))
+    }
+
+    fn add_months(&self, date: CalendarDate, amount: i64) -> Option<CalendarDate> {
+        let index = Self::index(date).checked_add(amount)?;
+        let year = i16::try_from(index.div_euclid(13)).ok()?;
+        let month = index.rem_euclid(13) as i8 + 1;
+        let first = self.date_in_month(year, month)?;
+        let offset = self.days_between(self.start_of_month(date), date);
+        Some(self.add_days(first, offset).min(self.end_of_month(first)))
+    }
+
+    fn months_between(&self, from: CalendarDate, to: CalendarDate) -> i64 {
+        Self::index(to) - Self::index(from)
+    }
+}
+
+struct ReportingLocale;
+
+impl CalendarLocale for ReportingLocale {
+    fn month(&self, date: CalendarDate, short: bool) -> String {
+        let number = ReportingCalendar.month_number(date);
+        if short {
+            format!("P{number:02} {}", date.year())
+        } else {
+            format!("Period {number}")
+        }
+    }
+}
+
 struct HighlightDate(CalendarDate);
 
 impl CalendarDayButtonStyle for HighlightDate {
@@ -119,6 +185,14 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "reporting-periods" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.caption_layout = CalendarCaption::Dropdown;
+                props.start_month = Some(date("2025-01-01"));
+                props.end_month = Some(date("2026-12-31"));
+                props.arithmetic = Rc::new(ReportingCalendar);
+                props.locale = Rc::new(ReportingLocale);
+            }
             "billing-periods" => {
                 initial = date("2025-10-29");
                 props.today = None;

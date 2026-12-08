@@ -78,6 +78,39 @@ fn authored_week_surface_must_be_its_native_root() {
 }
 
 #[test]
+fn calendar_rejects_repeated_caption_month_values() {
+    struct RepeatedMonth;
+
+    impl CalendarArithmetic for RepeatedMonth {
+        fn months_in_year(&self, date: CalendarDate) -> Vec<CalendarDate> {
+            vec![date, date]
+        }
+    }
+
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let result = calendar.configure(
+            ctx,
+            &Theme::default(),
+            &CalendarState::new(date("2025-10-15")),
+            CalendarProps {
+                caption_layout: CalendarCaption::Dropdown,
+                arithmetic: Rc::new(RepeatedMonth),
+                ..Default::default()
+            },
+            CalendarEvents::default(),
+        );
+        let message = match result {
+            Ok(()) => idle(calendar.as_mut(), ctx, (880., 640.))
+                .unwrap_err()
+                .to_string(),
+            Err(err) => err.to_string(),
+        };
+        assert!(message.contains("repeated option values"), "{message}");
+    });
+}
+
+#[test]
 fn calendar_navigation_reports_live_bounded_targets_to_authored_controls() {
     with_build_context(|ctx| {
         let mut calendar = Calendar::build(ctx).unwrap();

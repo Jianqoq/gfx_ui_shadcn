@@ -502,7 +502,7 @@ component to verified parity.
 | bubble | verified | src/bubble.rs | 18 | 19 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
-| calendar | in_progress | src/calendar.rs | 30 | 11 |
+| calendar | in_progress | src/calendar.rs | 33 | 11 |
 | card | in_progress | src/card.rs | 42 | 293 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
@@ -1943,6 +1943,7 @@ An authored native container can keep its own children, semantic owner and point
 Authored month and grid containers retain native roles, date focus, and live period data.
 Authored week rows retain their selection and focus behavior and receive live week dates.
 Authored navigation and native button labels can use the same live month proposals.
+The native caption refreshes authored month choices across years and supports 13-period calendars.
 The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,
