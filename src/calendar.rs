@@ -1,5 +1,6 @@
 //! Native Calendar and CalendarDayButton, composed from the pinned Base wrapper.
 mod caption;
+mod content;
 mod dates;
 mod day;
 mod grid;
@@ -9,9 +10,8 @@ mod motion;
 mod root;
 mod selection;
 
-pub use day::{
-    CalendarDayButton, CalendarDayButtonContent, CalendarDayButtonProps, CalendarDayButtonStyle,
-};
+pub use content::CalendarVisual;
+pub use day::{CalendarDayButton, CalendarDayButtonProps, CalendarDayButtonStyle};
 pub use jiff::{
     civil::{Date as CalendarDate, Weekday as CalendarWeekday},
     tz::TimeZone as CalendarTimeZone,
@@ -27,6 +27,10 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 use std::rc::Rc;
+
+pub type CalendarDayButtonContent = CalendarVisual<CalendarDay>;
+pub type CalendarCaptionContent = CalendarVisual<CalendarDate>;
+pub type CalendarWeekNumberContent = CalendarVisual<Option<CalendarWeek>>;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CalendarCaption {
@@ -68,6 +72,13 @@ pub struct CalendarWeekRules {
     /// The day in January that must belong to the first numbered week.
     pub first_week_contains: u8,
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CalendarWeek {
+    pub number: u8,
+    pub first: CalendarDate,
+    pub last: CalendarDate,
+}
 impl Default for CalendarWeekRules {
     fn default() -> Self {
         Self {
@@ -101,6 +112,8 @@ pub struct CalendarProps {
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
     /// Optional native content for each interactive date.
     pub day_button_content: Option<CalendarDayButtonContent>,
+    pub caption_content: Option<CalendarCaptionContent>,
+    pub week_number_content: Option<CalendarWeekNumberContent>,
     pub auto_focus: bool,
     /// Animate month changes when the theme allows motion.
     pub animate: bool,
@@ -137,6 +150,8 @@ impl Default for CalendarProps {
             chevrons: CalendarChevrons::default(),
             day_button_style: None,
             day_button_content: None,
+            caption_content: None,
+            week_number_content: None,
             auto_focus: false,
             animate: false,
             iso_week: false,

@@ -77,6 +77,29 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "custom-caption-week" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.show_week_number = true;
+                props.caption_content =
+                    Some(CalendarCaptionContent::new::<Text, _>(|label, _, month| {
+                        label
+                            .text(month.map_state(|month| format!("Month {}", month.month())))
+                            .color(Color::rgba(36, 123, 236, 1.));
+                        Ok(())
+                    }));
+                props.week_number_content = Some(CalendarWeekNumberContent::new::<Text, _>(
+                    |label, _, week| {
+                        label
+                            .text(week.map_state(|week| {
+                                week.map(|week| format!("W{}", week.number))
+                                    .unwrap_or_default()
+                            }))
+                            .color(Color::rgba(205, 59, 102, 1.))
+                            .font_size(12.);
+                        Ok(())
+                    },
+                ));
+            }
             "custom-days" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.day_button_content =

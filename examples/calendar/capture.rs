@@ -20,6 +20,26 @@ async fn click(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
     ui.find_by_id(id).await?.click().await?;
     Ok(())
 }
+
+async fn assert_caption_status(ui: &UiAutomation, name: &str) -> anyhow::Result<()> {
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let caption = snapshot
+        .unique_node_by_automation_id("month-0.caption")
+        .unwrap();
+    let statuses: Vec<_> = caption
+        .children
+        .iter()
+        .filter_map(|&id| snapshot.node(id))
+        .filter(|node| node.role == SemanticRole::Status && node.visible)
+        .map(|node| node.name.as_deref())
+        .collect();
+    anyhow::ensure!(
+        statuses == [Some(name)],
+        "unexpected caption statuses: {statuses:?}"
+    );
+    Ok(())
+}
 async fn assert_tab_target(ui: &UiAutomation, expected: &str) -> anyhow::Result<()> {
     key(ui, NamedKey::Tab).await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
@@ -158,6 +178,13 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-caption-week" => {
+            assert_caption_status(&ui, "October 2025").await?;
+            click(&ui, "next").await?;
+            ui.wait_for_id("month-0.day-2025-11-15").visible().await?;
+            assert_caption_status(&ui, "November 2025").await?;
+            record!("next", true);
+        }
         "custom-days" => {
             click(&ui, "month-0.day-2025-10-20").await?;
             anyhow::ensure!(

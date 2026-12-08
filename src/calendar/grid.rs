@@ -4,8 +4,9 @@ mod motion;
 
 use super::{
     CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarNavigationLayout,
-    CalendarSelection,
+    CalendarSelection, CalendarWeek,
     caption::Caption,
+    content::VisualSlot,
     dates::{self, Month},
     model::Config,
     motion::{MonthMotion, MonthTransition},
@@ -280,7 +281,7 @@ impl Heading {
     }
 }
 
-#[component(hierarchy:root {number {label} cells},initialize:initialize)]
+#[component(hierarchy:root {number {label custom} cells},initialize:initialize)]
 struct WeekRow {
     #[child]
     root: Rect,
@@ -288,6 +289,8 @@ struct WeekRow {
     number: Rect,
     #[child]
     label: Text,
+    #[child]
+    custom: VisualSlot,
     #[child]
     cells: DynChildren,
     #[default(Bindings::default())]
@@ -333,7 +336,13 @@ impl WeekRow {
         if week_number {
             let m = view.month.clone();
             let n = b.cell([m.dependency()], move || {
-                m.get_ref().weeks.get(row).map(|week| week.number)
+                let month = m.get_ref();
+                let week = month.weeks.get(row)?;
+                Some(CalendarWeek {
+                    number: week.number,
+                    first: *week.days.first()?,
+                    last: *week.days.last()?,
+                })
             });
             let source = n.clone();
             let locale = view.config.props.locale.clone();
@@ -341,17 +350,25 @@ impl WeekRow {
                 .accessible_name(&b.value([n.dependency()], move || {
                     source
                         .get_val()
-                        .map(|week| locale.week_label(week))
+                        .map(|week| locale.week_label(week.number))
                         .unwrap_or_default()
                 }));
             let locale = view.config.props.locale.clone();
-            self.label.text(b.value([n.dependency()], move || {
-                n.get_val()
-                    .map(|week| locale.week(week))
-                    .unwrap_or_default()
-            }));
+            let formatted = n.clone();
+            let ready = self.custom.ready.clone();
+            self.label
+                .text(b.value([n.dependency()], move || {
+                    formatted
+                        .get_val()
+                        .map(|week| locale.week(week.number))
+                        .unwrap_or_default()
+                }))
+                .display(&b.cell([ready.dependency()], move || display(!ready.get_val())));
             muted_text(&mut self.label, b, &view.theme);
             self.label.exclude_from_semantics();
+            if let Some(content) = &view.config.props.week_number_content {
+                content.install(&self.custom.root.handle(), n.as_state())?;
+            }
         }
         self.cells
             .flex_basis(px(0.))

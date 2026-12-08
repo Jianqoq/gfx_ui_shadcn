@@ -1,6 +1,7 @@
 //! The caption label and its month/year controls share the calendar's civil date source.
 use super::{
-    CalendarCaption, CalendarDate as Date, CalendarLabel, grid::MonthView, model::NavigationReason,
+    CalendarCaption, CalendarDate as Date, CalendarLabel, content::VisualSlot, grid::MonthView,
+    model::NavigationReason,
 };
 use crate::{
     bindings::Bindings,
@@ -26,13 +27,15 @@ use std::rc::Rc;
 
 const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
 
-#[component(hierarchy:root {label month year announcement},initialize:initialize)]
+#[component(hierarchy:root {label custom month year announcement},initialize:initialize)]
 pub(super) struct Caption {
     #[child]
     #[opacity]
     pub root: Rect,
     #[child]
     label: Text,
+    #[child]
+    custom: VisualSlot,
     #[child]
     month: Dropdown,
     #[child]
@@ -72,20 +75,30 @@ impl Caption {
         let locale = options.locale.clone();
         let v = view.clone();
         let text = b.value([source.dependency()], move || locale.caption(v.date()));
+        let ready = self.custom.ready.clone();
+        let stock_label = b.cell([ready.dependency()], move || label && !ready.get_val());
+        let stock = stock_label.clone();
         self.label
-            .display(if label { Display::Flex } else { Display::None })
-            .visible(label)
+            .display(&b.cell([stock.dependency()], move || {
+                if stock.get_val() {
+                    Display::Flex
+                } else {
+                    Display::None
+                }
+            }))
+            .visible(&stock_label)
             // Status replaces the automatic Text role. Publish the same value for the
             // native live region so changes are readable when the month is updated.
             .semantic_role(SemanticRole::Status)
             .accessible_name(&text);
         caption_text(&mut self.label, view);
         self.label.text(&text);
+        let stock = stock_label.clone();
         self.announcement
             .position(absolute())
             .width(px(0.))
             .height(px(0.))
-            .visible(!label)
+            .visible(&b.cell([stock.dependency()], move || !stock.get_val()))
             .semantic_role(SemanticRole::Status)
             .accessible_name(&text);
         if !label {
@@ -94,6 +107,11 @@ impl Caption {
         } else {
             self.month.root.display(Display::None).visible(false);
             self.year.root.display(Display::None).visible(false);
+            if let Some(content) = &options.caption_content {
+                let v = view.clone();
+                let date = b.cell([view.month.dependency()], move || v.date());
+                content.install(&self.custom.root.handle(), date.as_state())?;
+            }
         }
         Ok(())
     }

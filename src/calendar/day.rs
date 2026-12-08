@@ -1,7 +1,5 @@
 //! The date button keeps native Button activation while projecting calendar-specific paint.
-mod content;
-
-use super::{CalendarDay, CalendarLocale};
+use super::{CalendarDay, CalendarLocale, content::VisualSlot};
 use crate::{
     bindings::Bindings,
     button::{
@@ -10,13 +8,10 @@ use crate::{
     },
     theme::{Mode, Theme, Tokens, alpha},
 };
-pub use content::CalendarDayButtonContent;
 use gfx_ui::{
     build::{BuildContext, Widget},
-    elements::{DynSlot, DynSlotHandle},
-    interaction::PointerEvents,
+    elements::DynSlotHandle,
     layout::StyleExt,
-    lib::taffy::Display,
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
@@ -45,15 +40,12 @@ pub trait CalendarDayButtonStyle: 'static {
     ) -> ControlColors;
 }
 
-#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {content},initialize:initialize)]
 pub struct CalendarDayButton {
     #[child]
     pub root: Button,
     #[child]
-    #[opacity]
-    content: DynSlot,
-    #[default(false)]
-    has_content: bool,
+    content: VisualSlot,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -62,37 +54,17 @@ impl CalendarDayButton {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         self.content
+            .root
             .position(absolute())
             .inset(px(0.))
             .justify_content(justify_center())
-            .align_items(align_center())
-            .display(Display::None)
-            .visible(false)
-            .exclude_from_semantics();
-        self.content.set_pointer_events(PointerEvents::None);
-        self.content.interaction_handle().set_enabled(false);
-        Ok(())
-    }
-
-    fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let has_content = !self.content.is_empty();
-        if self.has_content != has_content {
-            self.has_content = has_content;
-            self.root.label.visible(!has_content);
-            self.content
-                .display(if has_content {
-                    Display::Flex
-                } else {
-                    Display::None
-                })
-                .visible(has_content);
-        }
+            .align_items(align_center());
         Ok(())
     }
 
     /// Set custom visual contents while the native date button owns focus and activation.
     pub fn content(&self) -> DynSlotHandle {
-        self.content.handle()
+        self.content.root.handle()
     }
 
     pub fn configure(
@@ -166,15 +138,17 @@ impl CalendarDayButton {
                 locale.day_label(day.date, day.modifiers)
             }));
         let d = day.clone();
+        let ready = self.content.ready.clone();
         self.root
             .label
             .text(b.value([d.dependency()], move || props.locale.day(d.get_val().date)))
             .font_size(14.0)
             .line_height(14.0)
             .weight(TextWeight::NORMAL)
-            .visible(!self.has_content);
+            .visible(&b.cell([ready.dependency()], move || !ready.get_val()));
         let d = day.clone();
         self.content
+            .root
             .surface_mut()
             .opacity(&b.cell([d.dependency()], move || {
                 if d.get_val().modifiers.disabled {

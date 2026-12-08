@@ -736,3 +736,89 @@ fn authored_date_button_content_follows_retained_dates_and_preserves_the_button_
         assert_ne!(slot.get_val().date, target);
     });
 }
+
+#[test]
+fn authored_caption_and_week_number_track_the_live_month_and_keep_their_names() {
+    use gfx_ui::{elements::Text, semantics::SemanticRole};
+
+    with_build_context(|ctx| {
+        let months = Rc::new(RefCell::new(Vec::new()));
+        let weeks = Rc::new(RefCell::new(Vec::new()));
+        let month_sources = months.clone();
+        let week_sources = weeks.clone();
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(date("2025-10-01")),
+                CalendarProps {
+                    show_week_number: true,
+                    caption_content: Some(CalendarCaptionContent::new::<Text, _>(
+                        move |label, _, month| {
+                            label.text(month.map_state(|month| format!("Month {}", month.month())));
+                            month_sources.borrow_mut().push(month);
+                            Ok(())
+                        },
+                    )),
+                    week_number_content: Some(CalendarWeekNumberContent::new::<Text, _>(
+                        move |label, _, week| {
+                            label.text(week.map_state(|week| {
+                                week.map(|w| format!("W{}", w.number)).unwrap_or_default()
+                            }));
+                            week_sources.borrow_mut().push(week);
+                            Ok(())
+                        },
+                    )),
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let size = (880., 640.);
+        let before = idle(calendar.as_mut(), ctx, size).unwrap();
+        let header_id = "month-0.week-0.number";
+        let header = before.unique_node_by_automation_id(header_id).unwrap();
+        assert_eq!(header.role, SemanticRole::RowHeader);
+        assert!(header.name.as_deref().unwrap().starts_with("Week "));
+        assert!(
+            before.nodes.iter().any(
+                |n| n.role == SemanticRole::Status && n.name.as_deref() == Some("October 2025")
+            )
+        );
+        let month = months.borrow()[0].clone();
+        let week = weeks
+            .borrow()
+            .iter()
+            .find(|source| {
+                source
+                    .get_val()
+                    .is_some_and(|week| week.first == date("2025-09-28"))
+            })
+            .unwrap()
+            .clone();
+        let count = weeks.borrow().len();
+
+        calendar.context().next_month().unwrap();
+        let after = idle(calendar.as_mut(), ctx, size).unwrap();
+        assert_eq!(months.borrow().len(), 1);
+        assert_eq!(weeks.borrow().len(), count);
+        assert_eq!(month.get_val(), date("2025-11-01"));
+        let updated = week.get_val().unwrap();
+        assert_eq!(updated.first, date("2025-10-26"));
+        assert_eq!(updated.last, date("2025-11-01"));
+        let header_after = after.unique_node_by_automation_id(header_id).unwrap();
+        assert_eq!(header_after.id, header.id);
+        assert_eq!(
+            header_after.name.as_deref(),
+            Some(format!("Week {}", updated.number).as_str())
+        );
+        assert!(
+            after
+                .nodes
+                .iter()
+                .any(|n| n.role == SemanticRole::Status
+                    && n.name.as_deref() == Some("November 2025"))
+        );
+    });
+}

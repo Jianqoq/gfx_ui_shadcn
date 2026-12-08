@@ -79,6 +79,11 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   dates. The factory receives a reactive `CalendarDay` for each retained slot. The mounted
   visual replaces the day number while the native button supplies the date name, pointer
   target and roving focus. The `custom-days` example exercises selection and month navigation.
+  The same typed widget interface supports `caption_content` for label captions and
+  `week_number_content` for the optional week-number column. Caption widgets read the first
+  civil day of the month. Week-number widgets read the current number and first and last dates.
+  The native caption and row header continue to publish their localized names. Four Windows
+  windows emitted the updated month event and exposed the new name on the same week header.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
   model. Its calendar caption supplies the text and chevron.
 - `CalendarProps::chevrons` takes optional parsed SVG documents for left, right and down.
