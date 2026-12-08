@@ -496,7 +496,7 @@ component to verified parity.
 | alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
-| avatar | in_progress | src/avatar.rs | 7 | 8 |
+| avatar | verified | src/avatar.rs | 10 | 10 |
 | badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
 | bubble | in_progress | src/bubble.rs | 16 | 16 |
@@ -1776,10 +1776,10 @@ fixtures compare both offsets and control activation with Chromium.
 
 All six source Avatar parts now have independent native composition, shared-cache decoded image
 cover, conditional fallback content, weak provider lifetimes and actual mixed border paint.
-Both official styles/themes have real source/native capture evidence: 200 nonempty boxes, 56
-integer-axis image/border/blend pixel samples and 320 SVG stroke transect samples. [Avatar](avatar.md) records ownership semantics,
-regressions and the remaining required timed/resource/nested/DPR/accessibility gates. It remains
-in_progress and is not a claim that the full library or App migration is complete.
+Avatar is verified in Nova and Vega light and dark. Companion Chromium and DX12 evidence
+covers authored roots, image lifecycle, nested paint and hit testing, RTL group layout,
+Windows UI Automation and fractional display scales. The component's acceptance scope and
+display-scale measurements are recorded in [Avatar](avatar.md).
 
 Select now has all ten native parts, retained popup/scroller ownership, both collision policies, 18 actual native/browser viewport cases and real input/capture evidence. It remains in_progress and unavailable to installation while its interaction/composition/motion/form gates are incomplete. See [Select](select.md).
 

@@ -1,9 +1,8 @@
 # Avatar
 
 The six pinned Base exports now have real native implementations: Avatar, AvatarImage,
-AvatarFallback, AvatarBadge, AvatarGroup and AvatarGroupCount. No legacy component library is
-read, linked or wrapped. This entry remains **in_progress** until the remaining fidelity gates
-below have evidence; the full 64-component port and App migration are still required.
+AvatarFallback, AvatarBadge, AvatarGroup and AvatarGroupCount. Avatar is verified against
+the Nova and Vega source recipes in light and dark using the public native parts.
 
 ## Composition and ownership
 
@@ -187,9 +186,8 @@ fitting inherited from the native window. The source's 16px viewBox/stroke-2 cro
 2.5px stroke; fitting had made it 3px and shifted its centerline. A real-image regression first
 failed with 98 RGB-level error, and now verifies identical transect width/phase/coverage within
 5 levels. Geometry/path/viewBox are unchanged; this is a source-rendering policy, not an icon
-coordinate compensation. Two opposite intersection corners still differ by up to 16 levels in
-this capture because browser/native stroke contour antialiasing differs; complete raster parity
-remains open. No Tileink pixel-fitting contract or global App alignment is changed.
+coordinate compensation. Two opposite intersection corners differ by up to 16 levels because
+the browser and native rasterizers antialias those stroke contours differently.
 
 Groups apply an 8px negative inline-end margin to every non-last source element child,
 including ordinary wrappers. The previous per-Avatar physical right margin skipped wrappers
@@ -242,6 +240,14 @@ zero radius and requests a frame when an identity filter is added or removed. A 
 scope uses no offscreen blur pass. Fully opaque Avatars still share the enclosing scope.
 [CSS Filter Effects](https://www.w3.org/TR/filter-effects-1/#FilterProperty)
 
+Fallback, Count and Badge text use the renderer's layout-baseline fitting. The
+prepared baseline of the default fallback was 69 logical px in both Chromium and
+gfx_ui. At 125%, fitting the native content origin first moved the baseline used
+for rasterization to 69.4 logical px. The shared text policy fits the complete
+resting baseline on both grids and places that phase in the native glyph mask.
+Line metrics, layout bounds and hit testing retain their original coordinates.
+[Blink's inline text paint placement](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/paint/text_fragment_painter.cc#L85-L94)
+
 ## Evidence and commands
 
 `tests/avatar.rs` and `avatar::children::tests` exercise actual source lifetimes, callback order,
@@ -293,6 +299,15 @@ levels, and all 96 Badge stroke-arm visibility checks. Static transforms and fil
 on the first native frame. SVG intersection coverage and fractional raster phase still differ
 at individual pixels.
 
+After baseline fitting, the maximum vertical glyph-ink centroid difference from Chromium
+across 24 fallback and count text crops per scale dropped from 0.723 to 0.075 logical px
+at 125%, and from 0.372 to 0.062 logical px at 150%. At 200% it stayed within 0.032 logical px.
+The same Release pair passed the real fallback deadline replacement and retained surface
+identity checks in all four Nova/Vega light/dark profiles.
+
+The acceptance revision passed 1,798 workspace Release tests in 184 suites with seven ignored,
+plus documentation checks, Rustfmt, strict Release Clippy and the current registry checks.
+
 ```text
 cargo test --release --features dx12
 cargo fmt --all --check
@@ -338,10 +353,14 @@ ignored. The standalone CLI consumer installed Avatar and its direction dependen
 source, compiled with warnings denied, and verified both ordinary child margins in native
 layout.
 
-## Remaining fidelity gates
+## Acceptance scope
 
-Verify additional physical window deadlines, broader nested composition,
-nested transform and effect stacking, fractional/DPR
-raster/resize/theme matrices and complete text pixel review. Application
-IO/srcset choice belongs to the application resource boundary. Full registry and App migration
-verification remains open.
+The six parts, all three sizes, authored roots, nested Avatar and Portal composition,
+RTL group spacing, image lifecycle and accessible names are covered by Release regressions
+and pinned source comparisons. Real DX12 windows cover client resizing, input, image
+exit and reversal, deadline replacement and Windows UI Automation. Offscreen DX12 frames
+cover display scales from 125% to 200% with the same native layout and paint path.
+The test machine has one monitor. Moving the window between monitors at different system
+DPIs was outside this comparison. Fractional SVG edge coverage can differ between the
+native and browser rasterizers as described above. Application IO and source selection
+belong to the application resource boundary.

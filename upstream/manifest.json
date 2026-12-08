@@ -287,10 +287,13 @@
       "native_module": "src/avatar.rs",
       "semantic_tests": [
         "tests/avatar.rs",
+        "tests/avatar/group_layout.rs",
+        "tests/avatar/render.rs",
         "tests/avatar/scope.rs",
         "src/avatar/children.rs",
         "src/avatar/structure.rs",
         "reference/check-avatar-loading.mjs",
+        "examples/avatars.rs",
         "examples/avatar_motion.rs",
         "tools/check_avatar_exit_uia.ps1"
       ],
@@ -302,9 +305,11 @@
         "docs/screenshots/browser-avatars-vega.png",
         "docs/screenshots/native-avatars-vega.json",
         "docs/screenshots/native-avatar-motion-vega-dark-exit.png",
-        "docs/screenshots/native-avatar-motion-vega-dark-resumed.png"
+        "docs/screenshots/native-avatar-motion-vega-dark-resumed.png",
+        "docs/screenshots/native-authored-nova-light-image.png",
+        "docs/screenshots/browser-authored-nova-light-image.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

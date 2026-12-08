@@ -9,7 +9,7 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::px,
         semantics::AutomationSnapshot,
-        text::TextStyleScope,
+        text::{TextBaselineFit, TextStyleScope},
     },
 };
 
@@ -270,6 +270,10 @@ fn dialog_portal_stops_avatar_styles_but_preserves_loading_context() {
             .unwrap();
         style.prepare(ctx).unwrap();
         assert_eq!(style.source().get_ref().font_size, Some(14.0));
+        assert_eq!(
+            style.source().get_ref().baseline_fit,
+            Some(TextBaselineFit::LayoutThenDevice)
+        );
 
         size.set(AvatarSize::Lg);
         let changed = frames::idle(scene.as_mut(), ctx, viewport).unwrap();

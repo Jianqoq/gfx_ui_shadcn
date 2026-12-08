@@ -13,7 +13,7 @@ use gfx_ui::{
     lib::taffy::{self, Position},
     prelude::*,
     props::BorderRadius,
-    text::TextStyle,
+    text::{TextBaselineFit, TextStyle},
     var::StateCell,
 };
 pub(super) fn install(
@@ -83,6 +83,7 @@ pub(super) fn install(
                     family: Some(FONT_FAMILY),
                     font_size: Some(if small { 12.0 } else { 14.0 }),
                     line_height: Some((if small { 16.0 } else { 20.0 }).into()),
+                    baseline_fit: Some(TextBaselineFit::LayoutThenDevice),
                     color: Some(Brush::Solid(if kind == Kind::Badge {
                         t.get_val().primary_foreground
                     } else {
