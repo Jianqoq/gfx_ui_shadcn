@@ -1,0 +1,3989 @@
+{
+  "executable_sha256": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+  "reference_sha256": "629134382aa9dc8e4bd20d4ea1e86d0b34308e3c06d54e4e6ac8ea23dadfae92",
+  "first_pass_focus_differences": 0,
+  "independently_repeated_scenes": [],
+  "scenes": 18,
+  "states": 83,
+  "reports": [
+    {
+      "name": "single",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Cherry",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Cherry",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": [
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": true,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "managed",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Cherry",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Cherry",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "frozen",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": true,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "remove",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Apple"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-disabled",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-single",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-preview",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "Apple",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": []
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Apple",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "events": [],
+            "open": true,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "Banana",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": []
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-multiple",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-disabled",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Apple"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": false
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-multiple-owner",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Apple"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "input",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "input",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "focus-disabled-owner",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": false,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-then-key",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "input",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 2,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-focus-select",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 0,
+                "kind": "change",
+                "open": false,
+                "value": "a",
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-baseline-reset",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "mutate",
+            "target": "value-__missing__"
+          },
+          "state": {
+            "value": "",
+            "index": -1,
+            "values": [],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-after-blur",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "mutate",
+            "target": "blur"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b",
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b",
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    },
+    {
+      "name": "multiple-after-removal",
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": false,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "focus"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "events": [],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Banana",
+                  "focusable": true,
+                  "focused": true
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "mutate",
+            "target": "remove-b"
+          },
+          "state": {
+            "value": "",
+            "index": -1,
+            "values": [],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": true,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": false
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 1,
+            "values": [
+              "c"
+            ],
+            "events": [
+              {
+                "index": 1,
+                "kind": "input",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "b",
+                "values": [
+                  "b"
+                ],
+                "input_focused": true
+              },
+              {
+                "index": 1,
+                "kind": "change",
+                "open": false,
+                "value": "c",
+                "values": [
+                  "c"
+                ],
+                "input_focused": true
+              }
+            ],
+            "open": false,
+            "caption": "",
+            "input_focused": true,
+            "focus": {
+              "owner": false,
+              "options": [
+                {
+                  "name": "Apple",
+                  "focusable": true,
+                  "focused": false
+                },
+                {
+                  "name": "Cherry",
+                  "focusable": true,
+                  "focused": true
+                }
+              ]
+            }
+          },
+          "action_ok": true
+        }
+      ]
+    }
+  ]
+}

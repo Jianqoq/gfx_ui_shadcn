@@ -3364,7 +3364,10 @@
         "src/native_select/root/layout_tests.rs",
         "examples/support/native_select_placement.rs",
         "reference/capture-native-select-placement.mjs",
-        "tools/compare_native_select_placement.py"
+        "tools/compare_native_select_placement.py",
+        "examples/native_selects.rs",
+        "examples/support/native_select_long.rs",
+        "tools/compare_native_select_long.py"
       ],
       "visual_captures": [
         "docs/screenshots/label-native-select-comparison.json",
@@ -3390,9 +3393,32 @@
         "docs/screenshots/native-select-placement-vega-dark-bottom.png",
         "docs/screenshots/native-select-placement-vega-dark-top.png",
         "docs/screenshots/native-select-placement-vega-light-bottom.png",
-        "docs/screenshots/native-select-placement-vega-light-top.png"
+        "docs/screenshots/native-select-placement-vega-light-top.png",
+        "docs/native-select-popup-final.json",
+        "docs/native-select-uia-windows.json",
+        "docs/native-select-long.json",
+        "docs/screenshots/browser-native-select-long-nova-dark-14-end.png",
+        "docs/screenshots/browser-native-select-long-nova-dark-14-open.png",
+        "docs/screenshots/browser-native-select-long-nova-light-14-end.png",
+        "docs/screenshots/browser-native-select-long-nova-light-14-open.png",
+        "docs/screenshots/browser-native-select-long-nova-light-20-end.png",
+        "docs/screenshots/browser-native-select-long-nova-light-20-open.png",
+        "docs/screenshots/browser-native-select-long-vega-dark-14-end.png",
+        "docs/screenshots/browser-native-select-long-vega-dark-14-open.png",
+        "docs/screenshots/browser-native-select-long-vega-light-14-end.png",
+        "docs/screenshots/browser-native-select-long-vega-light-14-open.png",
+        "docs/screenshots/native-select-long-nova-dark-14-end.png",
+        "docs/screenshots/native-select-long-nova-dark-14-open.png",
+        "docs/screenshots/native-select-long-nova-light-14-end.png",
+        "docs/screenshots/native-select-long-nova-light-14-open.png",
+        "docs/screenshots/native-select-long-nova-light-20-end.png",
+        "docs/screenshots/native-select-long-nova-light-20-open.png",
+        "docs/screenshots/native-select-long-vega-dark-14-end.png",
+        "docs/screenshots/native-select-long-vega-dark-14-open.png",
+        "docs/screenshots/native-select-long-vega-light-14-end.png",
+        "docs/screenshots/native-select-long-vega-light-14-open.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

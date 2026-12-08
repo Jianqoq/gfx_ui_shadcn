@@ -5,7 +5,7 @@
     "height": 320
   },
   "sources": {
-    "reference/capture-native-select-placement.mjs": "069226d2b363a4f5a794b151d0d409e1c0f729fd8b186d8367e6e052538def0f",
+    "reference/capture-native-select-placement.mjs": "0933ed08cb22151c6d81d12c610542d196576fdfd82a19c9804072b137e29f3e",
     "reference/native-selects.tsx": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
     "reference/native-select-placement.html": "fb9799fc3bfe61aa0f6408bc595b5508a33db0c84a12fe6167ca767809dbb72a",
     "reference/native-select-placement.tsx": "e923bca9e689a91408c4d331e2db4c12ce4c573ac260441993ab7f8d7d63f9b4",
@@ -92,7 +92,7 @@
           "y": 24.0
         },
         "edge": "top",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "light",
         "phases": [
           {
@@ -403,7 +403,7 @@
           "y": 260.0
         },
         "edge": "bottom",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "light",
         "phases": [
           {
@@ -714,7 +714,7 @@
           "y": 24.0
         },
         "edge": "top",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "dark",
         "phases": [
           {
@@ -1025,7 +1025,7 @@
           "y": 260.0
         },
         "edge": "bottom",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "dark",
         "phases": [
           {
@@ -1336,7 +1336,7 @@
           "y": 24.0
         },
         "edge": "top",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "light",
         "phases": [
           {
@@ -1647,7 +1647,7 @@
           "y": 260.0
         },
         "edge": "bottom",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "light",
         "phases": [
           {
@@ -1958,7 +1958,7 @@
           "y": 24.0
         },
         "edge": "top",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "dark",
         "phases": [
           {
@@ -2269,7 +2269,7 @@
           "y": 260.0
         },
         "edge": "bottom",
-        "executable": "134cb2bb3337ceadece14b479dccb69ca35eca0ce33a5d5e6f9496798646149d",
+        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
         "mode": "dark",
         "phases": [
           {
@@ -2509,28 +2509,28 @@
     }
   ],
   "frame_hashes": {
-    "browser-native-select-placement-nova-light-top.png": "6e33b5d937eff50801235d996dcba6535b8927c97740dc7fddcca327630bcd73",
+    "browser-native-select-placement-nova-light-top.png": "716a355b6b4b56d1cb8203180892b75b7e90a53060fca85c34bf83b6a46bd582",
     "native-select-placement-nova-light-top.png": "b15f67cb7f2fcdf3f74cf6e6d22b12e2e70ab43fe35b482beb41b516c5f1baee",
-    "browser-native-select-placement-nova-light-bottom.png": "3624b67ff8d8c49ddcf79cbb913d0aa1ee833b7acba9a594ae0a6cc30778cc5b",
+    "browser-native-select-placement-nova-light-bottom.png": "60e0dc55d62aa30a50a9498960eca047535e2e224137e4f088a7f10d75d0aea2",
     "native-select-placement-nova-light-bottom.png": "1c71f4342948df4f77f654175e3bd00f14443173f29377c393902d89d87a729e",
-    "browser-native-select-placement-nova-dark-top.png": "18c3d1f3ca25cdf9d5bd0198a2749f49dd7bb66b48843f6514f99487f7bbd398",
+    "browser-native-select-placement-nova-dark-top.png": "975325bfe8cf7aa60063f9c3aabc638dfde24cc74333a72945f7b73d402cd7df",
     "native-select-placement-nova-dark-top.png": "f90c8959ca1c607354343dcf42f87f0e56939d2519b40f43c3fc47032929cd2c",
     "browser-native-select-placement-nova-dark-bottom.png": "8ed1389c19353fbb920f1598ecc28bb862ec7cd7197c98c31b52010bda23db51",
     "native-select-placement-nova-dark-bottom.png": "28740f609d03aa222c6c63d74db32d29fdd5e0379e3df697202aafbc3b83e2f1",
-    "browser-native-select-placement-vega-light-top.png": "e964553ca46af67dd7d83eb3fd9e6af194bdd679b562112afb3925c00cbc3ed2",
+    "browser-native-select-placement-vega-light-top.png": "55685c9ec4bed3d402d131797b6077c268fef47a7b5c7d1d19a62172bdca734c",
     "native-select-placement-vega-light-top.png": "59b9eb6d0f4ea23a5e3b416f5047220b145cedcdf551b44085549d1e1ef06964",
-    "browser-native-select-placement-vega-light-bottom.png": "7708b4033c8e7aee483e0a9c589e193fcb418a9ec46b9d4df77148937c0baa7c",
+    "browser-native-select-placement-vega-light-bottom.png": "ce78d9f1fab4aee511867455fbe27f31d64a8e5c3335791040a8349b48e2a29c",
     "native-select-placement-vega-light-bottom.png": "8c3d417efeb890154a924b9c531fdeec929eb9f5f9a24e61a429aecc26854849",
     "browser-native-select-placement-vega-dark-top.png": "3092614c9158bf48b0a4cb268869f2ebad954acf5553a60994c005a636c8b4e6",
     "native-select-placement-vega-dark-top.png": "378ff283817652e2a480c0ed47146d00fccb4d77b376145583ef056891ac7b64",
-    "browser-native-select-placement-vega-dark-bottom.png": "6058389d7e6b7b261b9cf9fad6fb153fc734c716e6eb063a32bbab053520d722",
+    "browser-native-select-placement-vega-dark-bottom.png": "e3a970de692ebdb64cb185eff03fbe02cd391d1c47f0ab9c3f5884b5047486f8",
     "native-select-placement-vega-dark-bottom.png": "abcbdd078fc84b0bf0a5b142704fae2b3f24c72feded36d2ce44c6dcd3a896ae"
   },
   "native_sources": {
     "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
-    "examples/native_selects.rs": "9edb4340fbbe0cde0444cc5ac21db5f614e042934e604942a372c59da7d7e3bc",
+    "examples/native_selects.rs": "a465f0932f607b24e05d83425e8086a99e3ff112b0baebd1f51b805f9c1b3feb",
     "examples/support/native_select_placement.rs": "a97951fda2af8439830d7aa3fcbcee4caa1816be38d2b3889bd512841c039fa1",
-    "src/native_select/root/layout.rs": "83f1578d8c5a3f1e7a77de2d0f984ac25069005b8421b4d59258fe7db3cf7e0f",
-    "tools/compare_native_select_placement.py": "a634d599dcadfbfa69cfcc9d98dcb2d39ec7fe4cc436a880fbc2517bdfb197ba"
+    "src/native_select/root/layout.rs": "e9b5a9bad83408cd8e7c95e5927a39109b84d16ea76a327b0b874d0fde96eaab",
+    "tools/compare_native_select_placement.py": "29fa0533ca1420389f37369a3210a85754157907f9474cf721cc30d27fa2055b"
   }
 }

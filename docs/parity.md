@@ -553,7 +553,7 @@ component to verified parity.
 | menubar | verified | src/menubar.rs | 8 | 50 |
 | message-scroller | verified | src/message_scroller.rs | 9 | 10 |
 | message | verified | src/message.rs | 7 | 13 |
-| native-select | in_progress | src/native_select.rs | 20 | 24 |
+| native-select | verified | src/native_select.rs | 23 | 47 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | in_progress | src/popover.rs | 12 | 10 |
@@ -1826,7 +1826,7 @@ samples, four Windows link names and 20 real link interaction states. The accept
 fit-content difference remains visible in long-title text. See [Item](item.md) for evidence,
 remaining differences and root causes.
 
-## Native HTML Select checkpoint
+## Native HTML Select
 
 NativeSelect, NativeSelectOption and NativeSelectOptGroup now have independently authored retained
 Rust parts. The browser oracle uses the untouched installed source. The pure selectedness engine
@@ -1837,9 +1837,11 @@ The native popup follows the window work area. Eight browser and native captures
 painted rectangle above and below the owner, with 24 matched keyboard states and eight native
 coordinate selections. The evidence is retained in the repository.
 [Native Select placement](native-select-placement.json)
-These are limited acceptance scopes, not full Native Select or registry verification. Source
-installation remains gated while normal listbox line metrics, inline wrapper baseline, complete
-popup/scroll/pointer, motion and platform/system-color acceptance remain. See [Native Select](native-select.md).
+Native Select passed Windows desktop acceptance for all three public parts and is available for
+source installation. Five long-picker profiles verify the font-relative viewport, committed
+scroll position and actual thumb dragging. The final Windows replay covers 541 popup input states
+and 83 standard UI Automation states. The inline baseline, Invoke alias and other remaining
+platform differences are recorded in [Native Select](native-select.md).
 
 ## Combobox native checkpoint
 

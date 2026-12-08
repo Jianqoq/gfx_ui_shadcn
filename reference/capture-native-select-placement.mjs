@@ -9,13 +9,14 @@ import "./generate.mjs"
 const root = import.meta.dirname
 const repo = path.dirname(root)
 const output = path.join(repo, "artifacts")
-const viewport = { width: 520, height: 320 }
+const long = process.argv.includes("--long")
+const viewport = long ? { width: 760, height: 900 } : { width: 520, height: 320 }
 const port = 4274
 const server = await createServer({ root, configFile: path.join(root, "vite.config.mjs"),
   cacheDir: path.join(output, ".vite-native-select-placement"),
   optimizeDeps: { entries: ["native-select-placement.html"] }, server: { port, strictPort: true } })
 
-async function observe(browser, style, mode, edge) {
+async function observe(browser, style, mode, sample) {
   const page = await browser.newPage({ viewport })
   try {
     // Set the actual Headless work area and window origin. Page-level screen emulation
@@ -26,22 +27,29 @@ async function observe(browser, style, mode, edge) {
     await page.goto(`http://127.0.0.1:${port}/native-select-placement.html?style=${style}&mode=${mode}&case=single-default`)
     const select = page.locator("select")
     await select.waitFor()
-    const top = edge === "bottom" ? 260 : 24
-    const anchor = await select.evaluate(async (control, top) => {
+    const top = sample === "bottom" ? 260 : 24
+    const anchor = await select.evaluate(async (control, { sample, top, viewport }) => {
       await document.fonts.ready
-      Object.assign(control.closest("main").style, { width: "520px", height: "320px" })
+      Object.assign(control.closest("main").style, { width: `${viewport.width}px`, height: `${viewport.height}px` })
       Object.assign(control.parentElement.style, { position: "absolute", left: "24px", top: `${top}px` })
+      if (typeof sample === "number") {
+        control.style.fontSize = `${sample}px`
+        for (let index = 3; index < 40; index++) {
+          const text = `Option ${String(index + 1).padStart(2, "0")}`
+          control.add(new Option(text, String(index)))
+        }
+      }
       const { x, y, width, height } = control.getBoundingClientRect()
       return { x, y, width, height, workArea: [screenX, screenY, screen.availWidth, screen.availHeight] }
-    }, top)
-    assert.deepEqual(anchor.workArea, [0, 0, 520, 320])
+    }, { sample, top, viewport })
+    assert.deepEqual(anchor.workArea, [0, 0, viewport.width, viewport.height])
     assert.equal(anchor.y, top)
     await select.focus()
     const phases = []
     for (const [phase, key, open, value, caption] of [
       ["open", "Alt+ArrowDown", true, "a", "Apple"],
-      ["preview", "ArrowDown", true, "a", "Banana"],
-      ["accepted", "Enter", false, "b", "Banana"],
+      long ? ["end", "End", true, "a", "Option 40"] : ["preview", "ArrowDown", true, "a", "Banana"],
+      long ? ["accepted", "Enter", false, "39", "Option 40"] : ["accepted", "Enter", false, "b", "Banana"],
     ]) {
       await page.keyboard.press(key)
       await page.waitForFunction(open => document.querySelector("select").matches(":open") === open, open)
@@ -53,11 +61,12 @@ async function observe(browser, style, mode, edge) {
       assert.deepEqual([state.value, state.open, state.focused, state.caption], [value, open, true, caption])
       assert.deepEqual(state.events.map(event => event.kind), phase === "accepted" ? ["input", "change"] : [])
       phases.push({ phase, ...state })
-      if (phase === "open") {
-        await page.screenshot({ path: path.join(output, `browser-native-select-placement-${style}-${mode}-${edge}.png`) })
+      if (phase === "open" || phase === "end") {
+        const name = long ? `long-${style}-${mode}-${sample}-${phase}` : `placement-${style}-${mode}-${sample}`
+        await page.screenshot({ path: path.join(output, `browser-native-select-${name}.png`) })
       }
     }
-    return { style, mode, edge, anchor, phases }
+    return { style, mode, ...(long ? { font: sample } : { edge: sample }), anchor, phases }
   } finally {
     await page.close()
   }
@@ -68,15 +77,17 @@ try {
   await fs.mkdir(output, { recursive: true })
   await server.listen()
   browser = await chromium.launch({ channel: "chrome", headless: true,
-    args: ["--screen-info={0,0 520x320}", "--window-position=0,0", "--window-size=520,320"] })
+    args: [`--screen-info={0,0 ${viewport.width}x${viewport.height}}`, "--window-position=0,0",
+      `--window-size=${viewport.width},${viewport.height}`] })
   const reports = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
-      for (const edge of ["top", "bottom"]) {
-        reports.push(await observe(browser, style, mode, edge))
+      for (const sample of long ? [14] : ["top", "bottom"]) {
+        reports.push(await observe(browser, style, mode, sample))
       }
     }
   }
+  if (long) reports.push(await observe(browser, "nova", "light", 20))
   const sources = Object.fromEntries(await Promise.all([
     "reference/capture-native-select-placement.mjs", "reference/native-selects.tsx",
     "reference/native-select-placement.html", "reference/native-select-placement.tsx", "reference/document-theme.ts",
@@ -84,9 +95,10 @@ try {
     "upstream/base/native-select.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
     "tests/fixtures/native-select-cases.json",
   ].map(async name => [name, createHash("sha256").update(await fs.readFile(path.join(repo, name))).digest("hex")])))
-  await fs.writeFile(path.join(output, "browser-native-select-placement.json"),
+  const suite = long ? "long" : "placement"
+  await fs.writeFile(path.join(output, `browser-native-select-${suite}.json`),
     JSON.stringify({ chromium: browser.version(), viewport, sources, reports }, null, 2) + "\n")
-  console.log(`Captured ${reports.length} browser work-area profiles`)
+  console.log(`Captured ${reports.length} browser ${suite} profiles`)
 } finally {
   await browser?.close()
   await server.close()

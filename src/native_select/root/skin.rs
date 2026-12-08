@@ -45,7 +45,11 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .opacity(0.)
         .overflow_x(Overflow::Visible)
         .overflow_y(Overflow::Visible);
-    s.inner.measurement.text(&view.measure).wrap(TextWrap::None);
+    s.inner
+        .measurement
+        .text(&view.measure)
+        .line_height_normal()
+        .wrap(TextWrap::None);
     s.inner
         .measurement
         .width(Dimension::max_content())
@@ -235,6 +239,14 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
             4.
         })
     });
+    let rail_visible = s.rail.visible.clone();
+    let rail_padding = b.cell([rail_visible.dependency()], move || {
+        gfx_ui::lib::taffy::LengthPercentage::length(if rail_visible.get_val() {
+            crate::scrollbar_chrome::GUTTER
+        } else {
+            0.
+        })
+    });
     s.inner
         .list
         .content
@@ -243,6 +255,7 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .flex_direction(flex_column())
         .pad_top(&padding)
         .pad_bottom(&padding)
+        .pad_right(&rail_padding)
         .translate(&s.model.scroll().matrix);
     s.inner
         .list

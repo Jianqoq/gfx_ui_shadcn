@@ -76,7 +76,7 @@ impl NativeSelectOption {
                 {
                     self.text.get_font_size() * 1.2
                 } else {
-                    24.
+                    super::POPUP_OPTION_MIN_HEIGHT
                 },
             ));
         Ok(())
@@ -134,7 +134,7 @@ impl NativeSelectOption {
                 gfx_ui::lib::taffy::LengthPercentage::length(if multiple.get_val() {
                     0.
                 } else {
-                    4.
+                    super::POPUP_OPTION_BLOCK_PADDING
                 })
             }
         });

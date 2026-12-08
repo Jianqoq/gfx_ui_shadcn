@@ -1,5 +1,6 @@
 //! Intrinsic control sizing and the separate native list viewport.
 use super::*;
+use crate::native_select::{POPUP_OPTION_BLOCK_PADDING, POPUP_OPTION_MIN_HEIGHT, POPUP_ROWS};
 
 fn popup_height_and_offset(ctx: &mut SceneCtx, owner: &Rect, preferred: f32) -> (f32, f64) {
     let anchor = owner.get_base();
@@ -65,7 +66,11 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         let (expected, offset) = if multiple {
             ((h - 2.).max(0.), (11., 1.))
         } else {
-            let preferred = (content + 2.).clamp(8., 300.);
+            // The default native picker is a twenty-row listbox. It uses the owner's
+            // normal font metrics and the same padding and minimum as the option rows.
+            let row = (self.inner.measurement.get_line_height() + 2. * POPUP_OPTION_BLOCK_PADDING)
+                .max(POPUP_OPTION_MIN_HEIGHT);
+            let preferred = (content + 2.).clamp(8., row * POPUP_ROWS as f32 + 2.);
             let (height, y) = if open {
                 popup_height_and_offset(ctx, self.inner.surface.as_ref(), preferred)
             } else {
@@ -77,9 +82,9 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         let matrix = Affine::translate(offset);
         let changed = self.matrix.get_val() != matrix;
         self.matrix.set_if_changed(matrix);
-        let visible = multiple || open;
         let viewport = self.inner.list.root.get_base().get_size().1;
-        let scrolled = if visible && (viewport - expected).abs() < 0.03 {
+        let viewport_ready = (multiple || open) && (viewport - expected).abs() < 0.03;
+        let scrolled = if viewport_ready {
             let changed = self.model.layout_scroll(
                 ctx.tree,
                 self.inner.list.content.id(),
@@ -96,6 +101,13 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         } else {
             false
         };
+        if viewport_ready || !open || multiple {
+            self.rail.update(
+                &mut self.inner.list.rail,
+                open && !multiple,
+                self.model.scroll().snapshot(),
+            )?;
+        }
         Ok(changed || scrolled)
     }
 }

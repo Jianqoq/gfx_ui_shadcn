@@ -124,7 +124,12 @@ impl Model {
                 Key::Named(NamedKey::End) => available.clone().next_back(),
                 Key::Named(NamedKey::PageDown | NamedKey::PageUp) => {
                     let forward = matches!(key, Key::Named(NamedKey::PageDown));
-                    self.page_target(&s, current, forward, if open { 19 } else { 3 })
+                    let step = if open {
+                        super::super::POPUP_ROWS - 1
+                    } else {
+                        3
+                    };
+                    self.page_target(&s, current, forward, step)
                 }
                 _ if typing_text.is_some()
                     && !modifiers.control_key()

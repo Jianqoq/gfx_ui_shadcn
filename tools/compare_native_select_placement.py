@@ -26,17 +26,18 @@ def capture_windows(executable):
         output.unlink(missing_ok=True)
         env = dict(os.environ, SHADCN_CAPTURE="1", SHADCN_NATIVE_SELECT="single-default",
                    SHADCN_NATIVE_PLACEMENT=edge, SHADCN_STYLE=style, SHADCN_MODE=mode)
-        env.pop("SHADCN_NATIVE_POPUP", None)
+        for name in ("SHADCN_NATIVE_POPUP", "SHADCN_NATIVE_LONG_FONT"):
+            env.pop(name, None)
         with output.with_suffix(".log").open("w", encoding="utf-8") as log:
             subprocess.run([str(executable)], cwd=ROOT, env=env, stdout=log,
                            stderr=subprocess.STDOUT, check=True, timeout=60)
         assert output.is_file(), output
 
 
-def popup_pixels(path, anchor, edge):
+def popup_pixels(path, anchor, edge, viewport=VIEWPORT):
     with Image.open(path) as raw:
         image = raw.convert("RGB")
-    assert image.size == VIEWPORT, path
+    assert image.size == viewport, path
     x = int(anchor["x"])
     y = int(anchor["y"])
     owner_height = int(anchor["height"])

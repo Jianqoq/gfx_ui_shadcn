@@ -1,9 +1,30 @@
-# Native Select — three native parts in progress
+# Native Select
 
 The pinned exports NativeSelect, NativeSelectOption and NativeSelectOptGroup have real Rust
-implementations in src/native_select. They use gfx_ui primitives directly, with no Base UI Select
-wrapper, legacy component dependency or browser runtime. They remain in_progress and unavailable
-for direct source installation until the remaining fidelity gates below pass.
+implementations in src/native_select built directly on gfx_ui primitives. NativeSelect supports
+single popup and inline multiple selection, logical option groups, forms, labels and native input.
+All three parts passed Windows desktop acceptance and are available through the source-install CLI.
+
+## Windows desktop acceptance
+
+The Windows captures use the default system palette at logical scale 1. They cover both native
+recipes, both theme modes, pointer and keyboard selection, and actual popup geometry. Thirteen
+browser/native window profiles check the rendered borders for top, bottom and long menus. In the
+five long profiles, 14px and 20px font sizes match the browser's 502px and 642px twenty-row caps.
+The measured thumb boundaries match in both the initial and End-revealed states. Native drags
+move the list while preserving the selected value and owner focus. [Long menu evidence](native-select-long.json)
+
+Sixty actual native popup scenarios match 541 browser input states across selection, preview,
+commits, controlled restoration, disabled and hidden options, and live mutations.
+[Final popup protocol run](native-select-popup-final.json)
+
+The final native binary passed all 83 standard UI Automation states across 18 scenarios.
+These cover selection, removal, owner and option focus, disabled rows, and actual popup expansion
+and collapse. [Windows UI Automation evidence](native-select-uia-windows.json)
+
+The library and affected integrations passed 1,051 Release tests, with one opt-in test ignored.
+The independent source consumer built and ran the copied components. A direct `add native-select`
+installation also resolved the shared Windows scrollbar source.
 
 ## State and actual selectedness
 
@@ -136,6 +157,13 @@ that the same option can be reached with the smaller scroll range.
 [Placement evidence](native-select-placement.json) ·
 [Native above-anchor popup](screenshots/native-select-placement-nova-light-bottom.png) ·
 [Official above-anchor popup](screenshots/browser-native-select-placement-nova-light-bottom.png)
+
+The picker uses the owner's normal font metrics and the same accessible option padding to size its
+twenty-row viewport. A fixed 300px cap had cut the standard 14px list before its native capacity.
+The window work area can reduce the preferred size. When rows overflow, the retained track and
+thumb share the Table scrollbar presentation. A thumb move goes through the list's existing scroll
+transaction. Model-driven reveals synchronize the rail to the committed offset and preserve the
+current thumb drag when both positions represent the same logical pixel.
 
 Keyboard cursor reveal remains independent of selectedness, including Ctrl navigation. Property
 value/index setters request the actual selected option. Hidden typeahead targets have empty scroll
@@ -297,9 +325,9 @@ The complete default UIA gate additionally includes browser Invoke aliases. Acce
 instead (`Node::is_invocable`); this browser exposes both. The full gate records that unresolved
 pattern difference and remains failing. It does not change expected source actions or substitute
 selection for an unavailable Invoke. Full platform property/pattern mapping, broader focus/dynamic
-composition, physical popup input and the other rendering/placement gates remain unfinished; Native Select stays
-in_progress and is not source-installable yet. Core separately verifies visual visibility versus
-logical ownership/native hiding, and visible waits must use presentation rather than mere presence.
+composition and platform pattern coverage are separate from the standard Windows selection and
+focus gate. Core separately verifies visual visibility and logical ownership. Visible waits use the
+presented bounds of the active popup.
 
 ### Owner, option and platform focus are separate contracts
 
@@ -346,8 +374,8 @@ removal. This independently authored bookkeeping follows the pinned
 Notification-time input focus is gated for the recorded system-selection and keyboard cases.
 Popup-blur commit notification focus ordering remains a separate unverified callback-order gate.
 
-Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
-fidelity gates remain unfinished.
+Actual native coordinate selection and thumb dragging are covered by the placement and long-menu
+window captures. The browser oracle for those captures supplies keyboard state and rendered pixels.
 
 ## Label activation and naming
 
@@ -417,12 +445,16 @@ executable for platform names.
   input/change history, focus, nonempty option-content paint and Vega's initial shadow pixels.
   Wrapper deltas stay explicit.
 
-The current browser multiple wrapper has a 2px inline-baseline gap that the native block wrapper
-does not yet reproduce. Full popup placement and interaction,
-per-option font intrinsic widths, font fallback/raster review, broader dynamic composition/reparenting,
-native system-color changes, disabled group compositing, motion, accessibility and monitor-DPI/raster
-parity remain required. No component verification or
-full-library completion is claimed. No local Taffy modification or geometry compensation is used.
+## Remaining differences
+
+Chromium leaves a 2px inline-baseline gap below the compact multiple wrapper. The native block
+wrapper measures its own box. The native popup uses the application client area. Chromium can
+place its own popup window outside the browser content area and use different placement in very
+small work areas. The Windows adapter exposes SelectionItem for options, while Chromium also
+exposes Invoke.
+
+Custom system colors, other display scales, touch, other operating systems, unrestricted font
+and group raster comparisons, and intermediate native wheel easing remain outside these captures.
 
 ```shell
 node reference/capture-native-selects.mjs
@@ -432,6 +464,7 @@ node reference/capture-native-select-metrics.mjs
 node reference/capture-native-select-scroll.mjs
 node reference/capture-native-select-popup.mjs
 node reference/capture-native-select-placement.mjs
+node reference/capture-native-select-placement.mjs --long
 node reference/capture-native-select-accessibility.mjs
 node reference/capture-native-select-uia.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
@@ -444,6 +477,7 @@ python tools/check_native_select_captures.py
 # SHADCN_NATIVE_POPUP=<popup-oracle-scene> captures actual window popup traces.
 python tools/check_native_select_popup_captures.py
 python tools/compare_native_select_placement.py --capture --executable <release-native_selects.exe>
+python tools/compare_native_select_long.py --capture --executable <release-native_selects.exe>
 # Real Windows UIA selection regression; the unfiltered gate additionally audits pending Invoke aliases.
 node tools/check_native_select_uia.mjs --scene '^(?!invoke-)'
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
@@ -470,7 +504,7 @@ separately checks the full control dimensions, values, form projection and nativ
 The independent release checkpoint uses the published Core f3e9efad with official Cosmic Text
 and Taffy dependencies: 682 release tests pass with three existing ignores, including the real
 source-install consumer, and formatting plus strict workspace/all-target Clippy pass. This is a
-measurement regression fix; Native Select remains in_progress until its other fidelity gates pass.
+measurement regression fix. The later desktop captures use the current renderer dependency.
 
 
 ## Inherited FieldSet availability and complete inline opacity — 2026-11-04

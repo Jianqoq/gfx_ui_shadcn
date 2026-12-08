@@ -1,5 +1,6 @@
 //! One retained option tree paints inline for multiple select and in the popup pass for single.
 mod layout;
+mod rail;
 mod scroll_events;
 mod semantics;
 mod skin;
@@ -10,7 +11,7 @@ use gfx_ui::{
     build::{
         BuildContext, Opacitable, RecordingResultExt, RecordingScopeExt, Widget, WidgetTraceNode,
     },
-    elements::{DynChildren, Rect, Svg, Text},
+    elements::{DynChildren, Rect, ScrollBarY, Svg, Text},
     interaction::component_event::ActivationSource,
     layout::StyleExt,
     lib::{
@@ -35,7 +36,7 @@ pub struct NativeSelectProps<'a> {
     pub size: NativeSelectSize,
     pub accessible_name: Option<&'a str>,
 }
-#[component(hierarchy:root {content {body}})]
+#[component(hierarchy:root {content {body} rail_track {rail}})]
 struct List<W: Widget + StyleExt + 'static> {
     #[child]
     #[view_transform]
@@ -46,6 +47,10 @@ struct List<W: Widget + StyleExt + 'static> {
     pub content: Rect,
     #[child]
     pub body: W,
+    #[child]
+    pub rail_track: Rect,
+    #[child]
+    pub rail: ScrollBarY,
 }
 #[component(hierarchy:root {surface {measure_host {measurement group_measurement grouped_measurement} value_clip {value}} list ring arrow})]
 struct Surface<W: Widget + StyleExt + 'static> {
@@ -87,15 +92,19 @@ pub struct NativeSelect<W: Widget + StyleExt + 'static = DynChildren> {
     list_width: StateCell<Dimension>,
     list_height: StateCell<Dimension>,
     matrix: StateCell<Affine>,
+    rail: rail::PopupRail,
     scope_open: bool,
     rows_dirty: bool,
 }
 impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let inner = Surface::<W>::build(ctx)?;
+        let mut inner = Surface::<W>::build(ctx)?;
         let model = Model::new(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let rail = rail::PopupRail::default();
+        let list = inner.list.as_mut();
+        rail.install(ctx, &mut list.rail_track, &mut list.rail, &model)?;
         Ok(Box::new(Self {
             inner,
             model,
@@ -105,6 +114,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             list_width: StateCell::new(Dimension::length(0.)),
             list_height: StateCell::new(Dimension::length(0.)),
             matrix: StateCell::new(Affine::IDENTITY),
+            rail,
             scope_open: false,
             rows_dirty: true,
         }))

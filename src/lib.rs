@@ -76,6 +76,7 @@ mod retained_collection;
 pub mod scroll_area;
 mod scroll_fade;
 mod scroll_geometry;
+mod scrollbar_chrome;
 pub mod select;
 mod selection;
 pub mod separator;

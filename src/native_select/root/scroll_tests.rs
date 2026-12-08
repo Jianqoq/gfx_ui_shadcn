@@ -136,6 +136,52 @@ fn assert_rows(snapshot: &AutomationSnapshot, expected: &Value, label: &str) {
         );
     }
 }
+
+#[test]
+fn long_popup_fits_twenty_font_sized_options_in_its_viewport() {
+    for (font, row_height) in [(14., 25.), (20., 32.)] {
+        with_build_context(|ctx| {
+            ctx.font_system
+                .db_mut()
+                .load_font_data(crate::theme::FONT_INTER.to_vec());
+            let mut scene = Scene::build(ctx).unwrap();
+            let nodes: Vec<_> = (0..40)
+                .map(|index| {
+                    serde_json::json!({"id":format!("row-{index}"),"text":format!("Option {:02}",index+1),
+                        "value":index.to_string()})
+                })
+                .collect();
+            configure(ctx, &mut scene, &serde_json::json!({"nodes":nodes}));
+            let context = scene.select.context();
+            context.state().unwrap().multiple.set(false);
+            ctx.provide_text_style(
+                scene.select.id(),
+                TextStyle {
+                    font_size: Some(font),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            frames::idle(scene.as_mut(), ctx, (760., 900.)).unwrap();
+            scene.select.model.toggle_open().unwrap();
+            frames::idle(scene.as_mut(), ctx, (760., 900.)).unwrap();
+            let metrics = context.scroll_snapshot().unwrap();
+            assert_eq!(metrics.viewport_extent, row_height * 20., "{font}px font");
+            assert_eq!(metrics.content_extent, row_height * 40., "{font}px font");
+            assert!(scene.select.rail.visible.get_val());
+            context.set_scroll_top(metrics.content_extent).unwrap();
+            frames::idle(scene.as_mut(), ctx, (760., 900.)).unwrap();
+            let scroll = context.scroll_snapshot().unwrap();
+            assert_eq!(scroll.offset, row_height * 20.);
+            assert_eq!(
+                f64::from(scene.select.inner.list.rail.controller().logical_offset()),
+                scroll.offset
+            );
+            assert_eq!(context.snapshot().unwrap().value, "0");
+        });
+    }
+}
+
 #[test]
 fn actual_listbox_rows_follow_browser_keyboard_and_property_reveal() {
     use gfx_ui::input::{Key, ModifiersState, NamedKey};

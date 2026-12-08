@@ -1,6 +1,8 @@
 //! Actual native HTML-select recipe paint and keyboard actions, driven by official-source cases.
 #[path = "support/native_select_fixture.rs"]
 mod fixture;
+#[path = "support/native_select_long.rs"]
+mod long;
 #[path = "support/native_select_placement.rs"]
 mod placement;
 #[path = "support/native_select_popup.rs"]
@@ -45,6 +47,9 @@ impl WidgetInit for Scene {
             .map(|r| &r["spec"])
             .or_else(|| cases.as_array().unwrap().iter().find(|c| c["name"] == name))
             .ok_or_else(|| anyhow::anyhow!("Unknown native select case {name}"))?;
+        let long_font = long::font()?;
+        let long_case = long_font.map(|_| long::case(spec));
+        let spec = long_case.as_ref().unwrap_or(spec);
         let theme = Theme::new(
             if mode == "dark" {
                 Mode::Dark
@@ -62,6 +67,9 @@ impl WidgetInit for Scene {
             .surface_mut()
             .color(theme.tokens.get_val().background);
         self.root.configure(ctx, &theme, spec)?;
+        if let Some(font) = long_font {
+            long::set_font(ctx, &self.root.select, font)?;
+        }
         if let Some((_, top)) = placement::edge()? {
             placement::place(&mut self.root.select, top);
         }
@@ -153,6 +161,9 @@ fn parse_key(chord: &str) -> (Key, ModifiersState) {
     )
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    if let Some(font) = long::font()? {
+        return long::capture(&ui, font).await;
+    }
     if let Some((edge, _)) = placement::edge()? {
         return placement::capture(&ui, edge).await;
     }
@@ -339,7 +350,9 @@ async fn capture_scroll(ui: &UiAutomation) -> anyhow::Result<Vec<Value>> {
     Ok(reports)
 }
 fn main() -> anyhow::Result<()> {
-    let (width, height) = if placement::edge()?.is_some() {
+    let (width, height) = if long::font()?.is_some() {
+        long::VIEWPORT
+    } else if placement::edge()?.is_some() {
         placement::VIEWPORT
     } else {
         (760, 540)
