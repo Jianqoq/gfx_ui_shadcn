@@ -1,5 +1,5 @@
 use super::{
-    dates::{self, Bounds, Navigation},
+    dates::{self, Bounds},
     selection::select,
     *,
 };
@@ -78,6 +78,59 @@ fn authored_week_surface_must_be_its_native_root() {
 }
 
 #[test]
+fn calendar_navigation_reports_live_bounded_targets_to_authored_controls() {
+    with_build_context(|ctx| {
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let context = calendar.context();
+        let targets = context.navigation_targets().unwrap();
+        assert_eq!(targets.get_val(), CalendarNavigationTargets::default());
+        let september = date("2025-09-01");
+        let october = date("2025-10-01");
+        let november = date("2025-11-01");
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(october),
+                CalendarProps {
+                    hide_navigation: true,
+                    start_month: Some(september),
+                    end_month: Some(november),
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        assert_eq!(
+            targets.get_val(),
+            CalendarNavigationTargets {
+                previous: Some(september),
+                next: Some(november),
+            }
+        );
+        assert!(context.next_month().unwrap());
+        assert_eq!(
+            targets.get_val(),
+            CalendarNavigationTargets {
+                previous: Some(october),
+                next: None,
+            }
+        );
+        assert!(!context.next_month().unwrap());
+        assert!(context.previous_month().unwrap());
+        assert!(context.previous_month().unwrap());
+        assert_eq!(
+            targets.get_val(),
+            CalendarNavigationTargets {
+                previous: None,
+                next: Some(october),
+            }
+        );
+        assert!(!context.previous_month().unwrap());
+    });
+}
+
+#[test]
 fn civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary() {
     let p = CalendarProps {
         iso_week: true,
@@ -115,7 +168,7 @@ fn calendar_arithmetic_supplies_displayed_months_and_week_numbers() {
     assert_eq!(grid[0].weeks[0].number, 140);
     assert_eq!(grid[0].weeks[0].days[0], date("2025-09-28"));
     assert_eq!(grid[1].date, Some(date("2025-12-01")));
-    let nav = Navigation::new(month, Bounds::default(), &p);
+    let nav = CalendarNavigationTargets::new(month, Bounds::default(), &p);
     assert_eq!(nav.previous, Some(date("2025-08-01")));
     assert_eq!(nav.next, Some(date("2025-12-01")));
 }
@@ -163,7 +216,7 @@ fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates()
         Some(&date("2025-10-31"))
     );
     assert_eq!(grid[1].weeks.last().unwrap().days.len(), 6);
-    let nav = Navigation::new(first, bounds, &p);
+    let nav = CalendarNavigationTargets::new(first, bounds, &p);
     assert_eq!(nav.previous, Some(date("2025-07-01")));
     assert_eq!(
         bounds.month(nav.previous.unwrap(), p.arithmetic.as_ref()),

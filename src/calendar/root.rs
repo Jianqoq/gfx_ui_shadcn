@@ -376,10 +376,24 @@ pub(super) fn configure_nav(
             n.previous.is_none()
         }
     });
-    let label = config.props.locale.control_label(if next {
-        CalendarLabel::Next
-    } else {
-        CalendarLabel::Previous
+    let locale = config.props.locale.clone();
+    let dependencies = [nav.dependency()];
+    let label = b.value(dependencies, move || {
+        let targets = nav.get_val();
+        let label = if next {
+            locale.next_month_label(targets.next)
+        } else {
+            locale.previous_month_label(targets.previous)
+        };
+        if label.trim().is_empty() {
+            locale.control_label(if next {
+                CalendarLabel::Next
+            } else {
+                CalendarLabel::Previous
+            })
+        } else {
+            label
+        }
     });
     let calendar = model.context();
     let generation = config.generation;
@@ -393,7 +407,7 @@ pub(super) fn configure_nav(
         ctx,
         theme,
         ButtonProps {
-            accessible_name: Some(&label),
+            accessible_name: Some(label.get().as_str()),
             variant: config.props.button_variant,
             size: ButtonSize::IconSm,
             disabled: Some(disabled.as_state()),
@@ -413,7 +427,9 @@ pub(super) fn configure_nav(
     }
     button
         .root
-        .automation_id(if next { "next" } else { "previous" });
+        .automation_id(if next { "next" } else { "previous" })
+        // Icon-only Button setup validates an initial name before this live binding is attached.
+        .accessible_name(&label);
     let t = theme.tokens.clone();
     let style = theme.style.clone();
     let radius = b.cell([style.dependency(), t.dependency()], move || {

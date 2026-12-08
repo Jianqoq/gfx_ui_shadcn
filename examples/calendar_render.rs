@@ -1,8 +1,8 @@
 //! Authored native Calendar, month and grid roots retain their contents and interaction.
 use gfx_ui_shadcn::{
     calendar::{
-        CalendarEvents, CalendarMode, CalendarMonthTemplate, CalendarProps, CalendarRender,
-        CalendarState, CalendarWeekTemplate,
+        CalendarDate, CalendarEvents, CalendarLocale, CalendarMode, CalendarMonthTemplate,
+        CalendarProps, CalendarRender, CalendarState, CalendarWeekTemplate,
     },
     gfx_ui::{
         Color,
@@ -19,7 +19,24 @@ use gfx_ui_shadcn::{
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
-use std::time::Duration;
+use std::{rc::Rc, time::Duration};
+
+struct VenueLocale;
+
+impl CalendarLocale for VenueLocale {
+    fn previous_month_label(&self, target: Option<CalendarDate>) -> String {
+        target.map_or_else(String::new, |date| {
+            format!("Previous month {}", self.caption(date))
+        })
+    }
+
+    fn next_month_label(&self, target: Option<CalendarDate>) -> String {
+        target.map_or_else(
+            || "No later month".into(),
+            |date| format!("Next month {}", self.caption(date)),
+        )
+    }
+}
 
 #[component(hierarchy:root {calendar})]
 struct Scene {
@@ -69,6 +86,9 @@ impl WidgetInit for Scene {
             CalendarProps {
                 mode: CalendarMode::Single { required: false },
                 today: Some(day),
+                start_month: Some("2025-09-01".parse()?),
+                end_month: Some("2025-11-30".parse()?),
+                locale: Rc::new(VenueLocale),
                 month_template: Some(venue_month()),
                 week_template: Some(venue_week()),
                 ..Default::default()
@@ -130,6 +150,12 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     let month = ui.find_by_id("month-0").await?;
     let grid = ui.find_by_id("month-0.grid").await?;
     let week = ui.find_by_id("month-0.week-0").await?;
+    let previous = ui.find_by_id("previous").await?;
+    let next = ui.find_by_id("next").await?;
+    let first_previous = previous.snapshot().await?;
+    let first_next = next.snapshot().await?;
+    anyhow::ensure!(first_previous.name.as_deref() == Some("Previous month September 2025"));
+    anyhow::ensure!(first_next.name.as_deref() == Some("Next month November 2025"));
     let month_id = month.snapshot().await?.id;
     let first_grid = grid.snapshot().await?;
     anyhow::ensure!(first_grid.role == SemanticRole::Grid);
@@ -164,6 +190,13 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     );
     let after = calendar.snapshot().await?;
     anyhow::ensure!(after.id == before.id && after.name == before.name);
+    let current_previous = previous.snapshot().await?;
+    let current_next = next.snapshot().await?;
+    anyhow::ensure!(current_previous.id == first_previous.id && current_next.id == first_next.id);
+    anyhow::ensure!(current_previous.name.as_deref() == Some("Previous month October 2025"));
+    anyhow::ensure!(
+        current_next.name.as_deref() == Some("No later month") && current_next.disabled
+    );
     anyhow::ensure!(month.snapshot().await?.id == month_id);
     let current_grid = grid.snapshot().await?;
     anyhow::ensure!(current_grid.id == first_grid.id);
@@ -173,6 +206,13 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     anyhow::ensure!(current_week.name.as_deref() == Some("Week beginning 2025-10-26"));
     ui.wait_for_name("Period 2025-11-01").visible().await?;
     ui.wait_until_idle(Duration::from_secs(4)).await?;
+    let last_day = ui
+        .find_by_id("month-0.cell-2025-11-30")
+        .await?
+        .snapshot()
+        .await?
+        .bounds;
+    anyhow::ensure!((last_day.width, last_day.height) == (196., 196.));
     let bounds = current_grid.bounds;
     let grid_fill = ui
         .screenshot_logical((bounds.x as u32 + 1, bounds.y as u32 + 1, 1, 1))
@@ -211,6 +251,12 @@ async fn compare(ui: UiAutomation) -> anyhow::Result<()> {
     ui.screenshot_full()
         .await?
         .save("artifacts/native-calendar-render.png")?;
+    previous.click().await?;
+    previous.click().await?;
+    ui.wait_for_name("Go to the Previous Month")
+        .visible()
+        .await?;
+    anyhow::ensure!(previous.snapshot().await?.disabled);
     Ok(())
 }
 
@@ -223,7 +269,8 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "shadcn/ui - Authored Calendar".into(),
         width: 460,
-        height: 410,
+        // The pinned Calendar gives its one-day final week the full row width.
+        height: 580,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

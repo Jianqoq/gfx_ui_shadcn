@@ -5,9 +5,9 @@ mod projection;
 pub use projection::{CalendarGridMonth, CalendarGridWeek};
 
 use super::{
-    CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents, CalendarProps,
-    CalendarSelection, CalendarState, dates,
-    dates::{Bounds, Month, Navigation},
+    CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents,
+    CalendarNavigationTargets, CalendarProps, CalendarSelection, CalendarState, dates,
+    dates::{Bounds, Month},
     motion::MonthMotion,
     numerals::numbered_locale,
     selection,
@@ -16,7 +16,7 @@ use crate::{bindings::Bindings, owner::Owner};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
-    var::{State, StateCell},
+    var::{DerivedCell, State, StateCell},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -100,7 +100,7 @@ pub(super) struct Inner {
     owner: Owner,
     alive: Cell<bool>,
     config: RefCell<Option<Rc<Config>>>,
-    pub navigation: StateCell<Navigation>,
+    pub navigation: StateCell<CalendarNavigationTargets>,
     pub selected: State<CalendarSelection>,
     pub focused: StateCell<Option<DayKey>>,
     pub tab: StateCell<Option<DayKey>>,
@@ -143,6 +143,10 @@ impl CalendarContext {
     }
     pub fn next_month(&self) -> anyhow::Result<bool> {
         self.model()?.step(true)
+    }
+    /// Live date-based navigation choices for a native authored control.
+    pub fn navigation_targets(&self) -> anyhow::Result<DerivedCell<CalendarNavigationTargets>> {
+        Ok(self.model()?.0.navigation.map(|targets| targets))
     }
     /// Activate a visible, enabled instance of a day, preferring its owning month.
     /// An accepted activation can retain the current selection, such as at the required minimum.
@@ -371,7 +375,7 @@ impl Model {
                 .set(self.0.focused_widget.get().is_some());
             self.0
                 .navigation
-                .set_if_changed(Navigation::new(month, c.bounds, &c.props));
+                .set_if_changed(CalendarNavigationTargets::new(month, c.bounds, &c.props));
         }
         self.0
             .selected

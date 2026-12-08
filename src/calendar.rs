@@ -16,6 +16,7 @@ mod week_template;
 
 pub use arithmetic::{CalendarArithmetic, GregorianCalendarArithmetic};
 pub use content::CalendarVisual;
+pub use dates::CalendarNavigationTargets;
 pub use day::{CalendarDayButton, CalendarDayButtonProps, CalendarDayButtonStyle};
 pub use jiff::{
     civil::{Date as CalendarDate, Weekday as CalendarWeekday},

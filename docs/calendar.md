@@ -54,6 +54,17 @@ use the active Calendar grid and reject dates that are hidden, disabled or passi
 When a date appears twice, a month's outside cell retains that month's identity in
 the activation callback and native focus.
 
+`CalendarContext::navigation_targets()` exposes live previous and next date proposals.
+An unavailable step has no target. An authored toolbar can read this source and call
+`previous_month` or `next_month` even when it supplies its own controls. When paging
+past a date bound, the proposal follows the source callback's date and the calendar
+clamps its displayed month to the bound.
+`CalendarLocale::previous_month_label` and `next_month_label` receive these same proposals.
+They update the accessible names of the retained native buttons, including at the range limits.
+An empty custom name uses the locale's ordinary direction label.
+The authored-navigation example ends in November 2025. Its last row has one date and
+retains the full-width 196 px square measured in the pinned Nova fixture in Chromium.
+
 ## Native contracts
 
 - Use `CalendarRender<DynChildren>` to supply the Calendar's native container and add

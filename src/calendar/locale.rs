@@ -81,6 +81,14 @@ pub trait CalendarLocale: 'static {
         }
         .to_owned()
     }
+    /// Accessible label for Previous. An unavailable step has no target.
+    fn previous_month_label(&self, _target: Option<CalendarDate>) -> String {
+        self.control_label(CalendarLabel::Previous)
+    }
+    /// Accessible label for Next. An unavailable step has no target.
+    fn next_month_label(&self, _target: Option<CalendarDate>) -> String {
+        self.control_label(CalendarLabel::Next)
+    }
     fn day_label(&self, date: CalendarDate, modifiers: CalendarDayModifiers) -> String {
         let day = date.day();
         let suffix = match day {

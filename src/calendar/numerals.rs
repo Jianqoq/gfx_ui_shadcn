@@ -88,6 +88,13 @@ impl CalendarLocale for NumberedLocale {
     fn control_label(&self, control: CalendarLabel) -> String {
         self.locale.control_label(control)
     }
+    fn previous_month_label(&self, target: Option<CalendarDate>) -> String {
+        self.numerals
+            .apply(self.locale.previous_month_label(target))
+    }
+    fn next_month_label(&self, target: Option<CalendarDate>) -> String {
+        self.numerals.apply(self.locale.next_month_label(target))
+    }
     fn day_label(&self, date: CalendarDate, modifiers: CalendarDayModifiers) -> String {
         self.numerals.apply(self.locale.day_label(date, modifiers))
     }

@@ -79,13 +79,14 @@ impl Bounds {
     }
 }
 
+/// The available date proposals for previous and next navigation.
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
-pub(super) struct Navigation {
+pub struct CalendarNavigationTargets {
     pub previous: Option<Date>,
     pub next: Option<Date>,
 }
-impl Navigation {
-    pub fn new(month: Date, bounds: Bounds, p: &CalendarProps) -> Self {
+impl CalendarNavigationTargets {
+    pub(super) fn new(month: Date, bounds: Bounds, p: &CalendarProps) -> Self {
         if p.disable_navigation {
             return Self::default();
         }
