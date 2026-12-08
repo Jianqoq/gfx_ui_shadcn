@@ -12,7 +12,7 @@ use gfx_ui_shadcn::{
     },
 };
 use serde_json::{Value, json};
-use std::{rc::Rc, sync::Mutex};
+use std::{rc::Rc, sync::Mutex, time::Duration};
 
 pub static READING: Mutex<Option<Value>> = Mutex::new(None);
 static EVENTS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
@@ -103,6 +103,14 @@ impl Scene {
                     props.direction = Direction::Rtl;
                 }
             }
+            "motion-ltr" | "motion-rtl" | "motion-reduced" | "motion-focus" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.animate = true;
+                if case.kind == "motion-rtl" {
+                    props.direction = Direction::Rtl;
+                    props.number_of_months = 2;
+                }
+            }
             "static" => {
                 initial = date("2025-09-15");
                 props.nav_layout = CalendarNavigationLayout::AroundCaption;
@@ -140,6 +148,68 @@ impl Scene {
             .inset_left(px(24.))
             .automation_id("calendar");
         let c = self.calendar.context();
+        if case.kind.starts_with("motion-") {
+            let calendar = self.calendar.id();
+            ctx.register_command(
+                self.root.id(),
+                &WindowCommand::new(
+                    "calendar.motion-inactive",
+                    "Verify no month transition started",
+                    move |event| {
+                        let ctx = event.build_context()?;
+                        ctx.motion_manager.update_animations()?;
+                        for id in ctx.motion_manager.get_component_animations(&calendar) {
+                            let state = ctx.motion_manager.get(id).unwrap().state();
+                            anyhow::ensure!(
+                                state == gfx_ui::motion::binding::BindingState::Pending,
+                                "unexpected month animation {state:?}"
+                            );
+                        }
+                        Ok(())
+                    },
+                ),
+            )?;
+            let advance = c.clone();
+            let reduced = case.kind == "motion-reduced";
+            ctx.register_command(
+                self.root.id(),
+                &WindowCommand::new(
+                    "calendar.motion-midpoint",
+                    "Go to and sample next month",
+                    move |event| {
+                        advance.next_month()?;
+                        if !reduced {
+                            let ctx = event.build_context()?;
+                            ctx.motion_manager.update_animations()?;
+                            let bindings = ctx.motion_manager.get_component_animations(&calendar);
+                            anyhow::ensure!(bindings.len() == 1);
+                            ctx.motion_manager.pause_animation(bindings[0]);
+                            ctx.motion_manager
+                                .seek_component_animations(&calendar, Duration::from_millis(150))?;
+                            ctx.motion_manager.update_animations()?;
+                        }
+                        Ok(())
+                    },
+                ),
+            )?;
+            ctx.register_command(
+                self.root.id(),
+                &WindowCommand::new(
+                    "calendar.motion-end",
+                    "Finish the month transition",
+                    move |event| {
+                        let ctx = event.build_context()?;
+                        for id in ctx.motion_manager.get_component_animations(&calendar) {
+                            ctx.motion_manager.resume_animation(id);
+                        }
+                        ctx.motion_manager
+                            .seek_component_animations(&calendar, Duration::from_millis(300))?;
+                        ctx.motion_manager.update_animations()?;
+                        Ok(())
+                    },
+                ),
+            )?;
+        }
         if case.kind == "single" {
             for (id, month) in [
                 ("calendar.start-focus-test", "2026-02-01"),

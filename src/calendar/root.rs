@@ -4,6 +4,7 @@ use super::{
     CalendarState,
     grid::{MonthView, MonthWidget},
     model::{Config, Model},
+    motion::MonthMotion,
 };
 use crate::{
     bindings::Bindings,
@@ -45,6 +46,8 @@ pub struct Calendar {
     pub footer: Text,
     #[default(None)]
     model: Option<Model>,
+    #[default(None)]
+    motion: Option<MonthMotion>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
@@ -106,6 +109,19 @@ impl Calendar {
         model.validate(ctx)?;
         let config = model.configure(state, props, events, &self.bindings)?;
         let b = &self.bindings;
+        let motion = if config.props.animate {
+            let id = self.root.id();
+            let motion = self
+                .motion
+                .get_or_insert_with(|| MonthMotion::new(ctx, id))
+                .clone();
+            let target = motion.clone();
+            b.watch(&theme.motion, move |policy| target.set_policy(policy));
+            Some(motion)
+        } else {
+            None
+        };
+        model.set_motion(motion.clone());
         self.data.as_ref().unwrap().0.bind(
             ctx,
             &State::new(Attributes::default().with("slot", "calendar")),
@@ -175,6 +191,8 @@ impl Calendar {
                 config: config.clone(),
                 calendar: model.context(),
                 theme: theme.clone(),
+                motion: motion.clone(),
+                frozen_selection: None,
             });
             batch
                 .push_with::<MonthWidget, _>(move |month, ctx| month.configure(ctx, &view))

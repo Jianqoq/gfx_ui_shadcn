@@ -502,7 +502,7 @@ component to verified parity.
 | bubble | verified | src/bubble.rs | 18 | 19 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
-| calendar | in_progress | src/calendar.rs | 8 | 11 |
+| calendar | in_progress | src/calendar.rs | 11 | 11 |
 | card | in_progress | src/card.rs | 42 | 293 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
@@ -1923,8 +1923,9 @@ Calendar and CalendarDayButton use retained civil-date grids, native Button and 
 The Windows and Chromium reference runs cover selection modes, keyboard focus, bounded navigation,
 responsive month flow, RTL and actual dropdown options. AfterCaption follows the last month
 caption in forward and reverse Tab order while spanning the full months row visually.
-Static date cells remain square across month changes. The current coverage and differences
-are recorded in [Calendar](calendar.md). The calendar entry remains `in_progress`.
+Static date cells remain square across month changes. The optional month transition matches
+the source caption fade and directional week slide, with focus and reduced-motion coverage.
+The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,
 live source changes, default restoration, nested opposite directions and local/explicit overrides.

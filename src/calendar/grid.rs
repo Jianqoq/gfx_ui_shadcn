@@ -1,11 +1,14 @@
 //! Retained months, week rows and day slots. Navigation updates their source dates in place.
 mod cell;
+mod motion;
 
 use super::{
     CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarNavigationLayout,
+    CalendarSelection,
     caption::Caption,
     dates::{self, Month},
     model::Config,
+    motion::{MonthMotion, MonthTransition},
     root::{Nav, configure_nav, position_nav_overlay, row},
 };
 use crate::{
@@ -25,7 +28,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
     text::{TextAlign, TextWeight, TextWrap},
-    var::{DerivedCell, State},
+    var::{DerivedCell, State, StateCell},
 };
 use std::rc::Rc;
 
@@ -35,6 +38,8 @@ pub(super) struct MonthView {
     pub config: Rc<Config>,
     pub calendar: CalendarContext,
     pub theme: Theme,
+    pub motion: Option<MonthMotion>,
+    pub frozen_selection: Option<Rc<CalendarSelection>>,
 }
 impl MonthView {
     pub fn date(&self) -> Date {
@@ -68,12 +73,16 @@ fn cell_size(style: Style) -> f32 {
     if style == Style::Nova { 28. } else { 32. }
 }
 
-#[component(hierarchy:root {previous caption next after_nav grid {head weeks}},initialize:initialize)]
+#[component(hierarchy:root {previous caption_host {outgoing_caption caption} next after_nav grid {head weeks_host {outgoing_weeks weeks}}},initialize:initialize,prepare:prepare_motion)]
 pub(super) struct MonthWidget {
     #[child]
     root: Rect,
     #[child]
     previous: Button,
+    #[child]
+    caption_host: Rect,
+    #[child]
+    outgoing_caption: DynChildren,
     #[child]
     caption: Caption,
     #[child]
@@ -86,9 +95,21 @@ pub(super) struct MonthWidget {
     #[child]
     head: DynChildren,
     #[child]
+    weeks_host: Rect,
+    #[child]
+    #[view_transform]
+    outgoing_weeks: DynChildren,
+    #[child]
+    #[view_transform]
     weeks: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    motion_view: Option<Rc<MonthView>>,
+    #[default(StateCell::default())]
+    motion_width: StateCell<f32>,
+    #[default(None)]
+    drawn_outgoing: Option<Rc<MonthTransition>>,
 }
 impl MonthWidget {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -178,7 +199,6 @@ impl MonthWidget {
             .visible(!props.hide_weekdays)
             .automation_id(format!("month-{}.weekdays", view.index))
             .semantic_role(SemanticRole::Row);
-        self.weeks.width(pct(100.)).flex_direction(flex_column());
         if !props.hide_weekdays {
             let head = self.head.handle();
             let mut batch = head.batch();
@@ -200,7 +220,13 @@ impl MonthWidget {
             }
             head.submit(batch).map_err(anyhow::Error::new)?;
         }
-        let weeks = self.weeks.handle();
+        Self::mount_weeks(&mut self.weeks, view)?;
+        self.configure_motion(ctx, view)
+    }
+
+    fn mount_weeks(host: &mut DynChildren, view: &Rc<MonthView>) -> gfx_ui::errors::Result<()> {
+        host.width(pct(100.)).flex_direction(flex_column());
+        let weeks = host.handle();
         let mut batch = weeks.batch();
         for row in 0..6 {
             let v = view.clone();

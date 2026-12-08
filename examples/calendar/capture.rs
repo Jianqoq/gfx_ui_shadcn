@@ -239,6 +239,46 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             record!("limit", true);
         }
         "dropdown-wide" | "dropdown-rtl" => assert_after_caption_order(&ui, true).await?,
+        "motion-focus" => {
+            focus(&ui, "month-0.day-2025-10-15").await?;
+            key(&ui, NamedKey::PageDown).await?;
+            ui.wait_for_id("month-0.day-2025-11-15")
+                .focused(true)
+                .await?;
+            ui.invoke_command("calendar.motion-inactive").await?;
+            record!("focused-navigation", false);
+        }
+        "motion-ltr" | "motion-rtl" | "motion-reduced" => {
+            ui.invoke_command("calendar.motion-midpoint").await?;
+            ui.wait_for_id("month-0.day-2025-11-12").visible().await?;
+            record!("motion-midpoint", true);
+            let sample = ui.semantics_snapshot().await?;
+            anyhow::ensure!(
+                sample
+                    .unique_node_by_automation_id("month-0.day-2025-10-15")
+                    .is_none()
+            );
+            if case.kind == "motion-reduced" {
+                ui.invoke_command("calendar.motion-inactive").await?;
+            } else {
+                ui.invoke_command("calendar.motion-end").await?;
+            }
+            record!("motion-settled", true);
+            let settled = ui.semantics_snapshot().await?;
+            let id = "month-0.day-2025-11-12";
+            let at_mid = sample.unique_node_by_automation_id(id).unwrap().bounds.x;
+            let at_end = settled.unique_node_by_automation_id(id).unwrap().bounds.x;
+            let grid = settled
+                .unique_node_by_automation_id("month-0.grid")
+                .unwrap()
+                .bounds;
+            let fraction = match case.kind.as_str() {
+                "motion-reduced" => 0.0,
+                "motion-rtl" => -0.224_439,
+                _ => 0.224_439,
+            };
+            anyhow::ensure!((at_mid - at_end - fraction * grid.width).abs() < 0.1);
+        }
         "static" => {
             click(&ui, "next").await?;
             record!("next", true);

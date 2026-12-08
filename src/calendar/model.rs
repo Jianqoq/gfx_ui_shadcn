@@ -5,6 +5,7 @@ use super::{
     CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents, CalendarProps,
     CalendarSelection, CalendarState, dates,
     dates::{Bounds, Month, Navigation},
+    motion::MonthMotion,
     selection, today_in,
 };
 use crate::{bindings::Bindings, owner::Owner};
@@ -108,6 +109,7 @@ pub(super) struct Inner {
     auto_focus: Cell<bool>,
     current_month: Cell<Option<Date>>,
     month_data: RefCell<Vec<Month>>,
+    motion: RefCell<Option<MonthMotion>>,
     focusable: RefCell<HashMap<ElementId, StateCell<Option<Slot>>>>,
     stamp: Cell<Option<(u64, u64, u64)>>,
     revision: Cell<u64>,
@@ -198,6 +200,7 @@ impl Model {
             auto_focus: Cell::default(),
             current_month: Cell::default(),
             month_data: RefCell::default(),
+            motion: RefCell::default(),
             focusable: RefCell::default(),
             stamp: Cell::default(),
             revision: Cell::default(),
@@ -215,6 +218,11 @@ impl Model {
     }
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.0.owner.validate(ctx)
+    }
+    pub fn set_motion(&self, motion: Option<MonthMotion>) {
+        if let Some(previous) = self.0.motion.replace(motion) {
+            previous.cancel();
+        }
     }
     pub fn config(&self) -> anyhow::Result<Rc<Config>> {
         self.0
@@ -326,8 +334,20 @@ impl Model {
             return Ok(());
         }
         let month = c.month();
-        if self.0.current_month.replace(Some(month)) != Some(month) {
+        let previous = self.0.current_month.replace(Some(month));
+        if previous != Some(month) {
             let grid = dates::display(month, c.bounds, &c.props);
+            if previous.is_some()
+                && let Some(motion) = self.0.motion.borrow().as_ref()
+            {
+                motion.start(
+                    &self.0.month_data.borrow(),
+                    &grid,
+                    &self.0.selected.get_ref(),
+                    self.0.focused.get_val().is_some(),
+                    c.props.direction,
+                );
+            }
             for (i, slot) in c.months.iter().enumerate() {
                 slot.set_if_changed(grid.get(i).cloned().unwrap_or_default());
             }

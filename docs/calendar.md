@@ -100,8 +100,30 @@ browser dropdown class resolves to a borderless 20 px trigger with an invisible 
 
 Native intrinsic measurement and Chromium's rounding can yield small position and width
 differences in static cells. Interactive day and grid geometry is compared separately.
-Arbitrary replacement parts and date adapters, month transition animation, touch and other
-platforms remain open in the full parity audit.
+Arbitrary replacement parts and date adapters, touch and other platforms remain open in the
+full parity audit.
+
+## Month transitions
+
+Set `CalendarProps::animate` to enable the source's 300 ms motion. Native Motion runs a single
+eased timeline for the retained month captions and the week-list offsets. The captions
+crossfade and the weeks slide horizontally inside the month, with the direction reversed
+under RTL. Outgoing content is drawn from the prior calendar dates and selection. It is
+excluded from the focus and accessibility trees. Existing navigation buttons and the active
+day slots retain their native owners.
+
+The transition is skipped when a date owns focus, if the first displayed month has not
+changed, or if the count of visible months changes. Navigation during a running transition
+keeps the live month current while the existing timeline finishes. An instant theme policy
+discards motion synchronously. The semantic test reads the layout tree's committed viewport
+width, which is also available during offscreen frames.
+
+The [Chromium oracle](../reference/check-calendar-motion.mjs) samples both navigation
+directions with LTR and RTL at 150 ms and exercises navigation from a focused day.
+The four Windows cases are `motion-ltr`, `motion-rtl`, `motion-focus` and
+`motion-reduced`. They use the same native Calendar example in Nova and Vega, light and dark.
+The [caption pixel check](../tools/compare_calendar_motion.py) verifies that both outgoing
+and incoming text appear at the midpoint in all eight animated window captures.
 
 ![Native Nova Calendar range](screenshots/native-calendar-nova-dark-range-complete.png)
 ![Pinned browser Nova Calendar range](screenshots/browser-calendar-nova-dark-range-complete.png)

@@ -365,3 +365,71 @@ fn static_dates_remain_square_when_a_new_caption_changes_the_grid_width() {
         });
     }
 }
+
+#[test]
+fn month_motion_keeps_outgoing_dates_out_of_semantics_and_respects_direction() {
+    use gfx_ui::motion::MotionPolicy;
+    use std::time::Duration;
+
+    for (direction, sign) in [(Direction::Ltr, 1.0), (Direction::Rtl, -1.0)] {
+        with_build_context(|ctx| {
+            let theme = Theme::default();
+            let mut calendar = Calendar::build(ctx).unwrap();
+            let state = CalendarState::new(date("2025-10-15"));
+            calendar
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    CalendarProps {
+                        mode: CalendarMode::Single { required: false },
+                        today: Some(date("2025-10-15")),
+                        animate: true,
+                        direction,
+                        ..Default::default()
+                    },
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+            let viewport = (880., 640.);
+            idle(calendar.as_mut(), ctx, viewport).unwrap();
+            calendar.context().next_month().unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            for id in ctx.motion_manager.get_component_animations(&calendar.id()) {
+                ctx.motion_manager.pause_animation(id);
+            }
+            ctx.motion_manager
+                .seek_component_animations(&calendar.id(), Duration::from_millis(150))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            let middle = idle(calendar.as_mut(), ctx, viewport).unwrap();
+            assert!(
+                middle
+                    .unique_node_by_automation_id("month-0.day-2025-10-15")
+                    .is_none()
+            );
+
+            theme.motion.set(MotionPolicy::Instant);
+            let settled = idle(calendar.as_mut(), ctx, viewport).unwrap();
+            let id = "month-0.day-2025-11-12";
+            let during = middle.unique_node_by_automation_id(id).unwrap().bounds;
+            let after = settled.unique_node_by_automation_id(id).unwrap().bounds;
+            let grid = settled
+                .unique_node_by_automation_id("month-0.grid")
+                .unwrap()
+                .bounds;
+            // Chromium's midpoint uses 77.5561% eased progress, leaving 22.4439% of
+            // the entering offset. The native transform keeps its subpixel position.
+            assert!(
+                (during.x - after.x - sign * grid.width * 0.224_439).abs() < 0.1,
+                "{direction:?}: moving x {}, settled x {}, grid width {}",
+                during.x,
+                after.x,
+                grid.width,
+            );
+            let before = middle.unique_node_by_automation_id("next").unwrap().bounds;
+            let after = settled.unique_node_by_automation_id("next").unwrap().bounds;
+            assert_eq!(before, after);
+        });
+    }
+}

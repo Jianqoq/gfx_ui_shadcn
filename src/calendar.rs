@@ -5,6 +5,7 @@ mod day;
 mod grid;
 mod locale;
 mod model;
+mod motion;
 mod root;
 mod selection;
 
@@ -82,6 +83,8 @@ pub struct CalendarProps {
     pub nav_layout: CalendarNavigationLayout,
     pub button_variant: ButtonVariant,
     pub auto_focus: bool,
+    /// Animate month changes when the theme allows motion.
+    pub animate: bool,
     pub iso_week: bool,
     pub broadcast_calendar: bool,
     pub week_rules: Option<CalendarWeekRules>,
@@ -113,6 +116,7 @@ impl Default for CalendarProps {
             nav_layout: CalendarNavigationLayout::BeforeCaption,
             button_variant: ButtonVariant::Ghost,
             auto_focus: false,
+            animate: false,
             iso_week: false,
             broadcast_calendar: false,
             week_rules: None,

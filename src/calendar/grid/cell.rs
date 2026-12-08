@@ -110,6 +110,7 @@ impl DayCell {
         let s = slot.clone();
         let m = model.clone();
         let fallback = view.config.today;
+        let frozen_selection = view.frozen_selection.clone();
         let day = b.cell(
             [
                 s.dependency(),
@@ -123,7 +124,19 @@ impl DayCell {
                         display_month: fallback.first_of_month(),
                         modifiers: Default::default(),
                     },
-                    |slot| m.describe(slot),
+                    |slot| {
+                        if let Some(selection) = &frozen_selection {
+                            let mut modifiers = slot.flags;
+                            selection.apply(slot.key.date, &mut modifiers);
+                            CalendarDay {
+                                date: slot.key.date,
+                                display_month: slot.key.month,
+                                modifiers,
+                            }
+                        } else {
+                            m.describe(slot)
+                        }
+                    },
                 )
             },
         );
@@ -253,6 +266,16 @@ impl DayCell {
         let s = slot.clone();
         let calendar = view.calendar.clone();
         let generation = view.config.generation;
+        let events = if view.frozen_selection.is_some() {
+            ButtonEvents::default()
+        } else {
+            ButtonEvents::new(move |_| {
+                if let Some(slot) = s.get_val() {
+                    calendar.model()?.activate(slot, generation)?;
+                }
+                Ok(())
+            })
+        };
         self.button.bind(
             ctx,
             &view.theme,
@@ -260,16 +283,15 @@ impl DayCell {
                 day: day.as_state(),
                 locale,
             },
-            ButtonEvents::new(move |_| {
-                if let Some(slot) = s.get_val() {
-                    calendar.model()?.activate(slot, generation)?;
-                }
-                Ok(())
-            }),
+            events,
             edges.as_state(),
         )?;
         self.button.root.root.width(pct(100.)).height(pct(100.));
         let button = &mut self.button.root.root;
+        if view.frozen_selection.is_some() {
+            button.interaction_handle().set_focus_target(false);
+            return Ok(());
+        }
         let semantics = button.semantics_handle();
         b.watch(slot.as_state(), move |slot| {
             if let Some(slot) = slot {

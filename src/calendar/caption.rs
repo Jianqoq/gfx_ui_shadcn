@@ -29,6 +29,7 @@ const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24
 #[component(hierarchy:root {label month year announcement},initialize:initialize)]
 pub(super) struct Caption {
     #[child]
+    #[opacity]
     pub root: Rect,
     #[child]
     label: Text,

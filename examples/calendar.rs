@@ -42,7 +42,12 @@ impl Case {
                 Style::Nova
             },
         );
-        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+        if std::env::var_os("SHADCN_CAPTURE").is_some()
+            && !matches!(
+                self.kind.as_str(),
+                "motion-ltr" | "motion-rtl" | "motion-focus"
+            )
+        {
             t.motion.set(MotionPolicy::Instant);
         }
         t
