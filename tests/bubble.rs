@@ -11,6 +11,7 @@ use gfx_ui_shadcn::{
         layout::StyleExt,
         macros::component,
         prelude::*,
+        semantics::SemanticRole,
         testing::with_build_context,
         var::StateCell,
     },
@@ -65,6 +66,49 @@ fn all_native_bubble_parts_match_the_actual_official_browser_boxes() {
         });
     }
 }
+
+#[test]
+fn bubble_text_and_visible_reaction_counts_are_readable_without_focus() {
+    for style in [Style::Nova, Style::Vega] {
+        for mode in [Mode::Light, Mode::Dark] {
+            with_build_context(|ctx| {
+                ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+                let mut native = fixture::Scene::build(ctx).unwrap();
+                native.configure(ctx, style, mode).unwrap();
+                let snapshot = frames::idle(native.as_mut(), ctx, (640.0, 840.0)).unwrap();
+                for (owner_id, expected) in [
+                    ("default-start-content", "default / start"),
+                    ("default-end-content", "default / end"),
+                    ("default-start-reactions", "+2"),
+                    ("default-end-reactions", "+2"),
+                ] {
+                    let owner = snapshot.unique_node_by_automation_id(owner_id).unwrap();
+                    let label = snapshot
+                        .nodes
+                        .iter()
+                        .find(|node| {
+                            node.parent == Some(owner.id) && node.name.as_deref() == Some(expected)
+                        })
+                        .unwrap_or_else(|| {
+                            panic!("{style:?}/{mode:?}/{owner_id}: missing text {expected}")
+                        });
+                    assert_eq!(label.role, SemanticRole::Label);
+                    assert!(!label.focusable && !label.invokable);
+                }
+                assert_eq!(
+                    snapshot
+                        .nodes
+                        .iter()
+                        .filter(|node| node.name.as_deref() == Some("+2"))
+                        .count(),
+                    4,
+                    "hidden reaction counts must be absent from the accessibility tree"
+                );
+            });
+        }
+    }
+}
+
 #[component(hierarchy:root {bubble {content {label}}})]
 struct Host {
     #[child]

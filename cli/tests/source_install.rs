@@ -698,11 +698,40 @@ fn verify_owned_badge(ctx: &mut BuildContext, theme: &Theme) {
     assert_eq!(custom.id(), custom.root.id());
     assert_eq!(badge_variants(BadgeVariant::Link).data_variant(), "link");
 }
+use widgets::bubble::{Bubble, BubbleContent, BubbleGroup, BubbleReactions};
+#[component(hierarchy:group {bubble {content {caption} reactions {reaction_caption}}})]
+struct CopiedBubble {
+    #[child] group: BubbleGroup,
+    #[child] bubble: Bubble,
+    #[child] content: BubbleContent,
+    #[child] caption: gfx_ui::elements::Text,
+    #[child] reactions: BubbleReactions,
+    #[child] reaction_caption: gfx_ui::elements::Text,
+}
+fn verify_owned_bubble(ctx: &mut BuildContext, theme: &Theme) {
+    use gfx_ui::semantics::SemanticRole;
+
+    let mut scene = CopiedBubble::build(ctx).unwrap();
+    scene.group.configure(ctx).unwrap();
+    scene.bubble.configure(ctx, Default::default()).unwrap();
+    scene.content.configure(ctx, theme).unwrap();
+    scene.reactions.configure(ctx, theme, Default::default()).unwrap();
+    scene.caption.text("Saved conversation".to_owned()).automation_id("owned-bubble-text");
+    scene.reaction_caption.text("+2".to_owned()).automation_id("owned-bubble-count");
+    let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (240., 140.)).unwrap();
+    for (id, name) in [("owned-bubble-text", "Saved conversation"), ("owned-bubble-count", "+2")] {
+        let text = snapshot.unique_node_by_automation_id(id).unwrap();
+        assert_eq!(text.name.as_deref(), Some(name));
+        assert_eq!(text.role, SemanticRole::Label);
+        assert!(!text.focusable && !text.invokable);
+    }
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_document(ctx, &theme);
         verify_owned_badge(ctx, &theme);
+        verify_owned_bubble(ctx, &theme);
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
         verify_accordion_inner(ctx, &theme);

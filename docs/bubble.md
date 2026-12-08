@@ -229,11 +229,30 @@ The constrained natural widths differ by up to 39.8340 px across this matrix.
 For example, a 100 px Chromium bubble becomes 87.981445 px for the ordinary-sentence sample
 in native layout. The reduced official dependency reproduction in [Message](message.md)
 fails with the same mechanism. The component continues to use its authored fit-content.
+Using max-content with a 100% cap fixes the stock wrapping matrix, but changes the authored
+margin behavior. With a 125 px host and 10 px inline margins, Chromium's original BubbleContent
+is 87.984375 px wide and the proposed max-content version is 100 px wide. Keep the pinned
+fit-content declaration and the regression for the existing dependency difference.
+[CSS intrinsic sizing rules](https://www.w3.org/TR/css-sizing-3/#fit-content-size)
 
 To reproduce, run node reference/check-bubble-wrap.mjs --capture and
 cargo test --release --locked --features dx12 --test bubble_wrapping. The ignored
 bubble_natural_fit_content_matches_browser_at_every_width test can be run explicitly
 to probe the upstream layout difference.
+
+## Accessibility
+
+BubbleContent and BubbleReactions supply a native text scope for visible passive descendants.
+Plain authored text and reaction counts were previously absent from Windows UI Automation
+because the container created no text scope. The captions now appear as static text without
+adding Tab stops or invocation. Hidden reactions remain outside the accessibility tree.
+An explicit control name and the control's activation remain owned by its rendered widget.
+
+The semantic regression reads ordinary content and visible counts under their respective
+owners. A separate consumer test compiles all four Bubble parts copied by the source installer
+and reads their text from the native tree. The [Chromium comparison](../reference/check-bubble-accessibility.mjs)
+and [Windows UIA capture](../tools/capture_bubble_uia.ps1) exercise the same four labels across
+Nova and Vega in both color modes.
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
@@ -287,9 +306,20 @@ scrollable layout bounds. Taffy's Hidden mode established a scroll container and
 a single line of block height for min-content cases with wrapped text. The renderer
 supplies paint and input clipping without changing the intrinsic text measurement.
 
-## Remaining completion gates
+## Windows acceptance
 
-The entry remains in_progress. Source tag coverage for remaining button-rendering parts, full arbitrary
-attribute/render precedence and additional DPR/RTL cases remain required.
-These are remaining fidelity work, not exemptions from the full port. App migration and legacy
-retirement are still separate required completion gates.
+All four native parts are verified against the pinned Base source on Windows. The supported
+custom render path retains the caller's native root, source tag, live attributes and handlers.
+The RTL oracle compares logical alignment, inherited text direction and the physical reaction
+insets. Browser and native tests also cover button-presence selectors and clipping for positioned
+children. The dependency difference in fit-content remains as described above.
+
+Four real Windows DX12 profiles match all 132 source part boxes to within 0.015 logical px.
+The 48 sampled fill colors differ by at most one channel level. A separate matrix at 100%,
+125%, 150% and 200% compares the content fill edges for start- and end-aligned bubbles.
+All 32 sampled fills differ by at most one device pixel at their edges.
+[Native DX12 at 125%](screenshots/native-bubble-dpi-nova-dark-125.png)
+[Chromium at 125%](screenshots/browser-bubble-dpi-nova-dark-125.png)
+[Windows UIA receipt](screenshots/bubble-windows-uia.json)
+
+The verified renderer revision is `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.

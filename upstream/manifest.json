@@ -627,7 +627,9 @@
         "examples/bubble_overflow_clips.rs",
         "reference/check-bubble-overflow-clips.mjs",
         "src/bubble/tests/navigation_source_tags.rs",
-        "reference/check-bubble-navigation-source-tags.mjs"
+          "reference/check-bubble-navigation-source-tags.mjs",
+          "bubble_text_and_visible_reaction_counts_are_readable_without_focus",
+          "cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles_and_runs"
       ],
       "visual_captures": [
         "docs/screenshots/native-bubbles-nova-light.png",
@@ -645,9 +647,12 @@
         "docs/screenshots/native-bubble-action-vega-light-disabled-button-hover.png",
         "docs/screenshots/browser-bubble-action-vega-light-disabled-button-hover.png",
         "docs/screenshots/native-bubble-action-vega-dark-disabled-button-hover.png",
-        "docs/screenshots/browser-bubble-action-vega-dark-disabled-button-hover.png"
+          "docs/screenshots/browser-bubble-action-vega-dark-disabled-button-hover.png",
+          "docs/screenshots/bubble-windows-uia.json",
+          "docs/screenshots/browser-bubble-dpi-nova-dark-125.png",
+          "docs/screenshots/native-bubble-dpi-nova-dark-125.png"
       ],
-      "status": "in_progress",
+        "status": "verified",
       "recipe_exports": []
     },
     {

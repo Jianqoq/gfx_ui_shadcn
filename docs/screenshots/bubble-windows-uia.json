@@ -1,0 +1,122 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "nodes": {
+      "default-start-content": {
+        "name": "default / start",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-content": {
+        "name": "default / end",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-start-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "nodes": {
+      "default-start-content": {
+        "name": "default / start",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-content": {
+        "name": "default / end",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-start-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "nodes": {
+      "default-start-content": {
+        "name": "default / start",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-content": {
+        "name": "default / end",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-start-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      }
+    }
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "nodes": {
+      "default-start-content": {
+        "name": "default / start",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-content": {
+        "name": "default / end",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-start-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      },
+      "default-end-reactions": {
+        "name": "+2",
+        "role": "ControlType.Text",
+        "focusable": false,
+        "content": true
+      }
+    }
+  }
+]

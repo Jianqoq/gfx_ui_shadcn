@@ -499,7 +499,7 @@ component to verified parity.
 | avatar | verified | src/avatar.rs | 10 | 10 |
 | badge | verified | src/badge.rs | 17 | 57 |
 | breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
-| bubble | in_progress | src/bubble.rs | 16 | 16 |
+| bubble | verified | src/bubble.rs | 18 | 19 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
@@ -1639,12 +1639,10 @@ source-install comparisons. Breadcrumb passes the component-level acceptance gat
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).
 
 
-Native Bubble parts and independent source evidence: [Bubble](bubble.md). The inline-direction
-oracle covers live logical alignment, physical reaction insets and nested direction scopes in
-Nova and Vega with both color modes. Select triggers and Combobox chip removal compose with
-Bubble reactions through source tag and presence declarations, with 40 browser cases.
-Nested reactions now honor static group and positioned custom wrappers. The 60-case browser
-fixture also compares absolute descendants of BubbleContent with the source clipping rules.
+Bubble is verified on Windows, including all four parts, authored render targets, live
+direction, positioned and clipped descendants, and standalone source installation. Native
+and Chromium captures cover Nova and Vega in both modes across four display scales.
+The official Taffy fit-content difference remains documented. [Bubble contract and evidence](bubble.md)
 
 
 ## Native Tooltip content and shared anchored placement

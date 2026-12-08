@@ -167,6 +167,10 @@ pub(super) fn content(
     let scope = &part.indexed.bindings;
     let facts = part.facts();
     let f = facts.clone();
+    // Ordinary authored captions need a native text scope to appear in platform accessibility.
+    root.bubble_surface_mut()
+        .semantics_handle()
+        .set_name_from_descendant_text(true);
     // The native surface owns paint/input clipping. Preserve text's intrinsic block height
     // while excluding overflow from the surrounding layout's scrollable bounds.
     root.position(taffy::Position::Static)
@@ -340,6 +344,8 @@ pub(super) fn reactions(
 ) -> gfx_ui::errors::Result<()> {
     part.bind_direction(root);
     let scope = &part.indexed.bindings;
+    // Plain reaction counts are exposed as text alongside any authored controls.
+    root.semantics_handle().set_name_from_descendant_text(true);
     // Match the source z-10 stacking level for both paint and hit testing.
     root.paint_layer(10)
         .position(absolute())
