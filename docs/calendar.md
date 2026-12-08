@@ -142,6 +142,13 @@ retains the full-width 196 px square measured in the pinned Nova fixture in Chro
   square when navigation changes the intrinsic width of the calendar.
 - Day buttons reuse the Button's native activation and Motion. A reactive
   `ButtonStyle` supplies selected, range and focus colors to the same paint binding.
+  The standalone `CalendarDayButton` requests actual keyboard focus when its
+  authored `focused` modifier turns on, after the button has visible layout.
+  It previously drew the focus ring while leaving keyboard input on the previous
+  control. Each false-to-true transition requests focus once.
+  The `calendar_day_button` example checks real focus, Enter and owner identity.
+  Range endpoints get the primary palette from their start or end flag, matching the
+  source's separate selectors for endpoints and single selection.
   Use `CalendarProps::day_button_style` or `CalendarDayButton::configure_with_style`
   to supply a typed palette. The style resolves after the built-in palette and receives
   the current date, selection modifiers and native button interaction state. Declared
@@ -221,8 +228,26 @@ single selection, tapping a disabled date, tapping Next, and completing a date r
 [Capture script](../tools/capture_calendar_uia.ps1) ·
 [Windows touch injection](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-injecttouchinput)
 
-The native evidence is from Windows DX12. Structural replacement and the remaining
-experimental DayPicker DateLib operations are still open.
+## Windows acceptance
+
+Both exported parts are verified against the pinned Base wrapper on Windows DX12,
+with the Nova and Vega recipes in light and dark. The comparison covers the
+standard selection modes, keyboard navigation, right-to-left layout, dropdowns,
+mouse and touch input, native accessibility, and the reduced-motion path.
+
+CalendarRender, CalendarMonthTemplate and CalendarWeekTemplate accept application-owned
+native containers. Date buttons, headings, captions and dropdown triggers expose typed
+visual slots, and the visible frames accept authored styles. The standalone day button
+shares the grid's date palette, native activation and accessible labeling. Its Windows
+example proves keyboard focus, Enter activation and the independent range endpoint color.
+The source installer builds and runs the copied component in an independent Rust project.
+
+Native date identity and chronological ordering use Jiff civil dates. Date operations
+for periods and navigation are supplied through `CalendarArithmetic`. Format and speech
+rules are supplied through `CalendarLocale`. The native APIs use these typed date and
+widget contracts where the browser wrapper uses JavaScript dates, DOM parts and CSS.
+
+The verified renderer revision is `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.
 
 ## Month transitions
 

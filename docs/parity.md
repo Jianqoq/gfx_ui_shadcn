@@ -502,7 +502,7 @@ component to verified parity.
 | bubble | verified | src/bubble.rs | 18 | 19 |
 | button-group | verified | src/button_group.rs | 55 | 79 |
 | button | verified | src/button.rs | 22 | 59 |
-| calendar | in_progress | src/calendar.rs | 35 | 11 |
+| calendar | verified | src/calendar.rs | 37 | 11 |
 | card | in_progress | src/card.rs | 42 | 293 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
@@ -1947,7 +1947,9 @@ The native caption refreshes authored month choices across years and supports 13
 Named date rules drive authored date palettes, and native layout surfaces accept application styles.
 The live grid name can be localized separately from the caption.
 Native month and year selector visuals retain their popup controls and date choices.
-The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
+The standalone date button responds to its authored focus modifier on the same native owner.
+Calendar and CalendarDayButton are verified against the pinned Base wrapper on Windows.
+[Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,
 live source changes, default restoration, nested opposite directions and local/explicit overrides.

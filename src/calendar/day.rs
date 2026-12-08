@@ -20,7 +20,7 @@ use gfx_ui::{
     text::TextWeight,
     var::{Dependency, StateCell},
 };
-use std::rc::Rc;
+use std::{cell::Cell, rc::Rc};
 
 pub struct CalendarDayButtonProps<'a> {
     pub day: &'a StateCell<CalendarDay>,
@@ -59,7 +59,13 @@ pub(super) struct AuthoredDayStyle {
     pub modifiers: CalendarModifiers,
 }
 
-#[component(hierarchy:root {content},initialize:initialize)]
+struct AuthoredDayFocus {
+    day: StateCell<CalendarDay>,
+    requested: bool,
+    pending: Rc<Cell<bool>>,
+}
+
+#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
 pub struct CalendarDayButton {
     #[child]
     pub root: Button,
@@ -67,6 +73,8 @@ pub struct CalendarDayButton {
     content: VisualSlot,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    authored_focus: Option<AuthoredDayFocus>,
 }
 
 impl CalendarDayButton {
@@ -93,7 +101,7 @@ impl CalendarDayButton {
         props: CalendarDayButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.bind(ctx, theme, props, events, &StateCell::default(), None)
+        self.bind_standalone(ctx, theme, props, events, None)
     }
 
     pub fn configure_with_style(
@@ -104,17 +112,64 @@ impl CalendarDayButton {
         events: ButtonEvents,
         style: impl CalendarDayButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.bind(
+        self.bind_standalone(
             ctx,
             theme,
             props,
             events,
-            &StateCell::default(),
             Some(AuthoredDayStyle {
                 palette: Rc::new(style),
                 modifiers: CalendarModifiers::default(),
             }),
         )
+    }
+
+    fn bind_standalone(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: CalendarDayButtonProps<'_>,
+        events: ButtonEvents,
+        style: Option<AuthoredDayStyle>,
+    ) -> gfx_ui::errors::Result<()> {
+        let day = props.day.clone();
+        self.bind(ctx, theme, props, events, &StateCell::default(), style)?;
+        let requested = self
+            .authored_focus
+            .as_ref()
+            .is_some_and(|prior| prior.requested && !prior.pending.get());
+        let redraw = self.root.root.get_base().get_redraw_signal();
+        self.bindings.watch(&day, move |_| redraw.set(true));
+        self.authored_focus = Some(AuthoredDayFocus {
+            day,
+            requested,
+            pending: Rc::default(),
+        });
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if let Some(focus) = &mut self.authored_focus {
+            let wants_focus = focus.day.get_val().modifiers.focused;
+            let was_requested = std::mem::replace(&mut focus.requested, wants_focus);
+            if wants_focus && !was_requested && !focus.pending.replace(true) {
+                let source = focus.day.clone();
+                let pending = focus.pending.clone();
+                let id = self.root.root.id();
+                // The standalone export implements DayPicker's focused modifier on its
+                // real button. The Calendar grid installs its own roving-focus coordinator.
+                self.root
+                    .root
+                    .on_layout_update_after_visible(ctx, move |event| {
+                        pending.set(false);
+                        if source.get_val().modifiers.focused {
+                            event.request_focus(id);
+                        }
+                        Ok(())
+                    });
+            }
+        }
+        Ok(())
     }
 
     pub(super) fn bind(
@@ -248,7 +303,7 @@ impl ButtonStyle for DayStyle {
             if flags.range_middle {
                 color.background = tokens.muted;
                 color.foreground = tokens.foreground;
-            } else if flags.selected {
+            } else if flags.selected || flags.range_start || flags.range_end {
                 color.background = tokens.primary;
                 color.foreground = tokens.primary_foreground;
             } else if (flags.outside || flags.disabled) && !state.hovered {
@@ -263,5 +318,58 @@ impl ButtonStyle for DayStyle {
                 .palette
                 .colors_with_modifiers(day, style.modifiers.on(day.date), state, color)
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        calendar::{CalendarDate, CalendarDayModifiers},
+        style::{Interaction, button_colors},
+    };
+
+    #[test]
+    fn authored_range_endpoint_has_primary_paint_independent_of_single_selection() {
+        let theme = Theme::default();
+        let tokens = theme.tokens.get_val();
+        let date = CalendarDate::new(2025, 10, 15).unwrap();
+        let base = button_colors(
+            tokens,
+            ButtonVariant::Ghost,
+            Interaction::default(),
+            false,
+            false,
+        );
+        let state = ButtonVisualState {
+            variant: ButtonVariant::Ghost,
+            size: ButtonSize::IconSm,
+            mode: tokens.mode,
+            hovered: false,
+            pressed: false,
+            focused: false,
+            focus_visible: false,
+            disabled: false,
+            expanded: false,
+            invalid: false,
+        };
+        for range_start in [true, false] {
+            let style = DayStyle {
+                day: StateCell::new(CalendarDay {
+                    date,
+                    display_month: date.first_of_month(),
+                    modifiers: CalendarDayModifiers {
+                        range_start,
+                        range_end: !range_start,
+                        ..Default::default()
+                    },
+                }),
+                tokens: theme.tokens.clone(),
+                style: None,
+            };
+            let endpoint = style.colors(state, base);
+            assert_eq!(endpoint.background, tokens.primary);
+            assert_eq!(endpoint.foreground, tokens.primary_foreground);
+        }
     }
 }
