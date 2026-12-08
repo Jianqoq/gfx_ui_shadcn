@@ -250,5 +250,18 @@ and placed the baseline at 18 px. The renderer combines each run's leading befor
 row and shares that placement with paint, hit testing and selection. The native regression
 checks the same line height, baseline and offset against pinned Chromium.
 
-Font-range extents, highlight decorations, broader formatting and remaining host combinations
-remain open before verified parity.
+The [selection-decoration oracle](../reference/capture-badge-selection-decoration.mjs)
+and [native window scenario](../examples/badge_selection_decoration.rs) exercise original,
+authored and transparent foreground in Nova/Vega light/dark. An existing underline keeps its
+normal ink outside the selected letters and follows the selection foreground inside. A clear
+foreground removes the covered stroke. The renderer previously drew one line with its original
+brush after painting the highlighted glyphs. It now partitions the stroke by visual row and the
+prepared horizontal range, including when the underline extends below the highlight background.
+
+Reproduce with `node reference/capture-badge-selection-decoration.mjs` and
+`cargo run --release --features dx12 --example badge_selection_decoration`, with
+`SHADCN_STYLE` set to `nova` or `vega` and `SHADCN_MODE` set to `light` or `dark`.
+
+Platform-default highlight paint, font-range extents, decorations authored only for a
+highlight, broader formatting and remaining host combinations remain open before verified
+parity.

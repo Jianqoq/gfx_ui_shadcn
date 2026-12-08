@@ -333,6 +333,7 @@
         "examples/badge_portal_selection.rs",
         "examples/badge_read_only_selection.rs",
         "tests/badge_inline_leading.rs",
+        "examples/badge_selection_decoration.rs",
         "tests/document_selection.rs"
       ],
       "visual_captures": [
