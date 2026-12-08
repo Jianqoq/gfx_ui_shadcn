@@ -5,7 +5,7 @@ use gfx_ui_shadcn::gfx_ui::{
     semantics::{AutomationValue, SemanticRole},
 };
 use serde_json::{Value, json};
-use std::time::Duration;
+use std::{collections::BTreeSet, time::Duration};
 
 async fn key(ui: &UiAutomation, key: NamedKey) -> anyhow::Result<()> {
     ui.press_key(Key::Named(key)).await?;
@@ -125,6 +125,22 @@ async fn record(
         .take()
         .expect("native calendar reading");
     let snapshot = ui.semantics_snapshot().await?;
+    let visible_cells: BTreeSet<_> = snapshot
+        .nodes
+        .iter()
+        .filter(|node| node.visible && node.role == SemanticRole::GridCell)
+        .filter_map(|node| node.automation_id.as_deref())
+        .collect();
+    let reported_cells: BTreeSet<_> = reading["gridCellIds"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(Value::as_str)
+        .collect();
+    anyhow::ensure!(
+        visible_cells == reported_cells,
+        "Calendar grid data disagrees with the native visible cells"
+    );
     let focused = snapshot
         .nodes
         .iter()

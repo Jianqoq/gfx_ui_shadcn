@@ -17,7 +17,7 @@ pub use jiff::{
     tz::TimeZone as CalendarTimeZone,
 };
 pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
-pub use model::{CalendarContext, CalendarSnapshot};
+pub use model::{CalendarContext, CalendarGridMonth, CalendarGridWeek, CalendarSnapshot};
 pub use root::Calendar;
 pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
 

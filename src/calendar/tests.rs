@@ -915,3 +915,92 @@ fn authored_passive_dates_and_headings_keep_their_native_grid_semantics() {
         );
     });
 }
+
+#[test]
+fn calendar_grid_reports_each_months_instance_of_a_day_in_display_order() {
+    with_build_context(|ctx| {
+        let october = date("2025-10-01");
+        let september = date("2025-09-01");
+        let disabled = date("2025-10-02");
+        let hidden = date("2025-10-03");
+        let selected = State::new(CalendarSelection::Single(october));
+        let state = CalendarState::new(september).controlled_selection(selected.clone());
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &state,
+                CalendarProps {
+                    mode: CalendarMode::Single { required: false },
+                    today: Some(october),
+                    number_of_months: 2,
+                    reverse_months: true,
+                    show_outside_days: false,
+                    disabled: vec![CalendarMatcher::Date(disabled)],
+                    hidden: vec![CalendarMatcher::Date(hidden)],
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let context = calendar.context();
+        let grid = context.grid().unwrap();
+        assert_eq!(
+            grid.iter().map(|month| month.month).collect::<Vec<_>>(),
+            [october, september]
+        );
+        let in_october = context
+            .day_at(october, date("2025-10-15"))
+            .unwrap()
+            .unwrap();
+        assert_eq!(in_october.display_month, october);
+        assert!(in_october.modifiers.today && in_october.modifiers.selected);
+        assert!(!in_october.modifiers.outside && !in_october.modifiers.hidden);
+        let in_september = context.day_at(october, september).unwrap().unwrap();
+        assert_eq!(in_september.display_month, september);
+        assert!(in_september.modifiers.outside && in_september.modifiers.hidden);
+        assert!(
+            context
+                .day_at(disabled, october)
+                .unwrap()
+                .unwrap()
+                .modifiers
+                .disabled
+        );
+        assert!(
+            context
+                .day_at(hidden, october)
+                .unwrap()
+                .unwrap()
+                .modifiers
+                .hidden
+        );
+        assert!(
+            context
+                .day_at(october, date("2025-08-01"))
+                .unwrap()
+                .is_none()
+        );
+        assert_eq!(
+            grid[1]
+                .weeks
+                .last()
+                .unwrap()
+                .days
+                .iter()
+                .find(|day| day.date == october),
+            Some(&in_september)
+        );
+
+        selected.set(CalendarSelection::None);
+        assert!(
+            !context
+                .day_at(october, october)
+                .unwrap()
+                .unwrap()
+                .modifiers
+                .selected
+        );
+    });
+}

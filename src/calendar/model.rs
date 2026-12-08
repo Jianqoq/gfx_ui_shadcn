@@ -1,5 +1,8 @@
 //! Navigation and selection are independent from the retained month and day widgets.
 mod focus;
+mod projection;
+
+pub use projection::{CalendarGridMonth, CalendarGridWeek};
 
 use super::{
     CalendarDate as Date, CalendarDay, CalendarDayModifiers, CalendarEvents, CalendarProps,

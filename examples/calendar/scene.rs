@@ -400,6 +400,15 @@ impl Scene {
             self.root.id(),
             &WindowCommand::new("calendar.read", "Read Calendar", move |_| {
                 let s = c.snapshot()?;
+                let grid = c.grid()?;
+                let mut cells = Vec::new();
+                for (index, month) in grid.iter().enumerate() {
+                    for day in month.weeks.iter().flat_map(|week| &week.days) {
+                        if !day.modifiers.hidden {
+                            cells.push(format!("month-{index}.cell-{}", day.date));
+                        }
+                    }
+                }
                 let slot = |day: CalendarDay| {
                     let index = s
                         .displayed_months
@@ -411,6 +420,7 @@ impl Scene {
                     "month":s.month.to_string(), "selected":selection_value(&s.selected),
                     "logicalFocus":s.focused_day.and_then(slot), "tab":s.tab_day.and_then(slot),
                     "events":&*EVENTS.lock().unwrap(),
+                    "gridCellIds":cells,
                 }));
                 Ok(())
             }),
