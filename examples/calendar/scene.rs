@@ -90,12 +90,18 @@ impl Scene {
                 props.show_outside_days = false;
                 props.auto_focus = true;
             }
-            "dropdown" => {
+            "dropdown" | "dropdown-wide" | "dropdown-rtl" => {
                 props.mode = CalendarMode::Single { required: false };
                 props.caption_layout = CalendarCaption::Dropdown;
                 props.nav_layout = CalendarNavigationLayout::AfterCaption;
                 props.start_month = Some(date("2024-05-01"));
                 props.end_month = Some(date("2026-02-01"));
+                if case.kind != "dropdown" {
+                    props.number_of_months = 2;
+                }
+                if case.kind == "dropdown-rtl" {
+                    props.direction = Direction::Rtl;
+                }
             }
             "static" => {
                 initial = date("2025-09-15");

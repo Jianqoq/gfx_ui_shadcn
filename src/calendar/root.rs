@@ -30,7 +30,7 @@ use std::rc::Rc;
 const LEFT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>"#;
 const RIGHT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>"#;
 
-#[component(hierarchy:root {body {before months after} footer},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {body {before months} footer},initialize:initialize,prepare:prepare)]
 pub struct Calendar {
     #[child]
     pub root: Rect,
@@ -41,9 +41,6 @@ pub struct Calendar {
     before: Nav,
     #[child]
     months: DynChildren,
-    #[child]
-    #[overlay]
-    after: Nav,
     #[child]
     pub footer: Text,
     #[default(None)]
@@ -151,6 +148,7 @@ impl Calendar {
         let horizontal = row(config.props.direction);
         let wide = self.wide.clone();
         self.months
+            .position(relative())
             .width(Dimension::max_content())
             .gap(px(16.))
             .align_items(align_start())
@@ -161,39 +159,11 @@ impl Calendar {
                     FlexDirection::Column
                 }
             }));
-        for (nav, placement) in [
-            (&mut self.before, CalendarNavigationLayout::BeforeCaption),
-            (&mut self.after, CalendarNavigationLayout::AfterCaption),
-        ] {
-            nav.root
-                .position(absolute())
-                .inset_top(px(0.))
-                .inset_left(px(0.))
-                .inset_right(px(0.))
-                .display(
-                    if config.props.nav_layout == placement && !config.props.hide_navigation {
-                        Display::Flex
-                    } else {
-                        Display::None
-                    },
-                )
-                .visible(config.props.nav_layout == placement && !config.props.hide_navigation)
-                .flex_direction(horizontal)
-                .align_items(align_center())
-                .justify_content(gfx_ui::lib::taffy::JustifyContent::SPACE_BETWEEN)
-                .gap(px(4.))
-                .semantic_role(SemanticRole::Navigation)
-                .accessible_name(config.props.locale.control_label(CalendarLabel::Navigation));
-            if config.props.nav_layout == placement && !config.props.hide_navigation {
-                configure_nav(&mut nav.previous, ctx, b, theme, model, &config, false)?;
-                configure_nav(&mut nav.next, ctx, b, theme, model, &config, true)?;
-                // The caption and its selects remain reachable through the empty space
-                // between the two buttons. The nav is above the passive caption for hit testing.
-                use gfx_ui::interaction::PointerEvents;
-                nav.root.set_pointer_events(PointerEvents::None);
-                nav.previous.root.set_pointer_events(PointerEvents::Auto);
-                nav.next.root.set_pointer_events(PointerEvents::Auto);
-            }
+        let show_before = config.props.nav_layout == CalendarNavigationLayout::BeforeCaption
+            && !config.props.hide_navigation;
+        position_nav_overlay(self.before.root.as_mut(), show_before);
+        if show_before {
+            self.before.configure(ctx, b, theme, model, &config)?;
         }
         let host = self.months.handle();
         let mut batch = host.batch();
@@ -233,13 +203,63 @@ impl Calendar {
 }
 
 #[component(hierarchy:root {previous next})]
-struct Nav {
+pub(super) struct Nav {
     #[child]
     root: Rect,
     #[child]
     previous: Button,
     #[child]
     next: Button,
+}
+
+impl Nav {
+    pub(super) fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        bindings: &Bindings,
+        theme: &Theme,
+        model: &Model,
+        config: &Config,
+    ) -> gfx_ui::errors::Result<()> {
+        use gfx_ui::interaction::PointerEvents;
+        self.root
+            .width(pct(100.))
+            .flex_direction(row(config.props.direction))
+            .align_items(align_center())
+            .justify_content(gfx_ui::lib::taffy::JustifyContent::SPACE_BETWEEN)
+            .gap(px(4.))
+            .semantic_role(SemanticRole::Navigation)
+            .accessible_name(config.props.locale.control_label(CalendarLabel::Navigation));
+        configure_nav(
+            &mut self.previous,
+            ctx,
+            bindings,
+            theme,
+            model,
+            config,
+            false,
+        )?;
+        configure_nav(&mut self.next, ctx, bindings, theme, model, config, true)?;
+        // The gap between the buttons passes pointer input to the caption controls.
+        self.root.set_pointer_events(PointerEvents::None);
+        self.previous.root.set_pointer_events(PointerEvents::Auto);
+        self.next.root.set_pointer_events(PointerEvents::Auto);
+        Ok(())
+    }
+}
+
+pub(super) fn position_nav_overlay(root: &mut impl StyleExt, visible: bool) {
+    root.position(absolute())
+        .inset_top(px(0.))
+        .inset_left(px(0.))
+        .inset_right(px(0.))
+        .display(if visible {
+            Display::Flex
+        } else {
+            Display::None
+        })
+        .visible(visible)
+        .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
 }
 
 pub(super) fn configure_nav(

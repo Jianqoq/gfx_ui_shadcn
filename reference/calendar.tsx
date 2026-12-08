@@ -47,7 +47,8 @@ function Multiple() {
 function Dropdown() {
   return <Calendar data-testid="calendar" mode="single" defaultMonth={today} today={today}
     captionLayout="dropdown" navLayout="after" startMonth={d("2024-05-01")}
-    endMonth={d("2026-02-01")} {...changes} />
+    endMonth={d("2026-02-01")} numberOfMonths={params.get("months") === "2" ? 2 : 1}
+    dir={params.get("dir") === "rtl" ? "rtl" : "ltr"} {...changes} />
 }
 
 function Static() {

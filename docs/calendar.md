@@ -41,6 +41,13 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
 - The frame reads the viewport before layout, including the first frame, and switches
   from stacked months to a row at 768 px. Absolute previous and next buttons paint
   above the caption. The space between them passes pointer targeting to the caption.
+- AfterCaption places the navigation after the final caption and before its date grid.
+  Previously the navigation followed the entire months container in the native tree,
+  so Tab entered the date grid directly from the year select. The navigation now lives
+  in the final month. The positioned months row still supplies the full visual width.
+  The read-order regression checks the semantic order and the navigation's horizontal
+  bounds. Chromium and twelve Windows DX12 windows cover forward and reverse Tab with
+  one month, two months and a right-to-left layout. [Chromium order test](../reference/check-calendar-tab-order.mjs)
 - Hidden dates preserve their grid space. Their content and accessible targets are
   absent. Empty weeks and optional rows are removed from layout and semantics.
 - Day buttons reuse the Button's native activation and Motion. A reactive
@@ -89,7 +96,7 @@ browser dropdown class resolves to a borderless 20 px trigger with an invisible 
 Static day boxes use native flex sizing with their text line boxes. Their intrinsic
 width and height can differ slightly from Chromium. Interactive day and grid geometry
 is compared separately. Arbitrary replacement
-parts and date adapters, exact AfterCaption tab order, month transition animation, touch
+parts and date adapters, month transition animation, touch
 and other platforms remain open in the full parity audit.
 
 ![Native Nova Calendar range](screenshots/native-calendar-nova-dark-range-complete.png)

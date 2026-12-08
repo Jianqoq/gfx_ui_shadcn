@@ -1,7 +1,7 @@
 use super::{Case, scene::READING};
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
-    input::{Key, NamedKey},
+    input::{Key, ModifiersState, NamedKey},
     semantics::{AutomationValue, SemanticRole},
 };
 use serde_json::{Value, json};
@@ -20,6 +20,55 @@ async fn click(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
     ui.find_by_id(id).await?.click().await?;
     Ok(())
 }
+async fn assert_tab_target(ui: &UiAutomation, expected: &str) -> anyhow::Result<()> {
+    key(ui, NamedKey::Tab).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let actual = snapshot
+        .nodes
+        .iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id.as_deref());
+    anyhow::ensure!(
+        actual == Some(expected),
+        "Calendar Tab expected {expected}, got {actual:?}"
+    );
+    Ok(())
+}
+
+async fn assert_after_caption_order(ui: &UiAutomation, two_months: bool) -> anyhow::Result<()> {
+    // DayPicker renders the navigation after the final caption and before its date grid.
+    let order: &[_] = if two_months {
+        &[
+            "month-0.month-dropdown",
+            "month-0.year-dropdown",
+            "month-0.day-2025-10-15",
+            "month-1.month-dropdown",
+            "month-1.year-dropdown",
+            "previous",
+            "next",
+        ]
+    } else {
+        &[
+            "month-0.month-dropdown",
+            "month-0.year-dropdown",
+            "previous",
+            "next",
+            "month-0.day-2025-10-15",
+        ]
+    };
+    focus(ui, order[0]).await?;
+    for expected in &order[1..] {
+        assert_tab_target(ui, expected).await?;
+    }
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    for expected in order[..order.len() - 1].iter().rev() {
+        assert_tab_target(ui, expected).await?;
+    }
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    Ok(())
+}
+
 async fn choose(ui: &UiAutomation, id: &str, name: &str) -> anyhow::Result<Value> {
     click(ui, id).await?;
     ui.wait_for_name(name).visible().await?;
@@ -179,6 +228,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             record!("week-start", false);
         }
         "dropdown" => {
+            assert_after_caption_order(&ui, false).await?;
             let years = choose(&ui, "month-0.year-dropdown", "2026").await?;
             record!("year", true);
             phases.last_mut().unwrap()["optionsBefore"] = years;
@@ -188,6 +238,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             click(&ui, "next").await?;
             record!("limit", true);
         }
+        "dropdown-wide" | "dropdown-rtl" => assert_after_caption_order(&ui, true).await?,
         "static" => {
             click(&ui, "next").await?;
             record!("next", true);

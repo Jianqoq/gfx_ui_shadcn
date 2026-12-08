@@ -6,7 +6,7 @@ use super::{
     caption::Caption,
     dates::{self, Month},
     model::Config,
-    root::{configure_nav, row},
+    root::{Nav, configure_nav, position_nav_overlay, row},
 };
 use crate::{
     bindings::Bindings,
@@ -20,7 +20,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
-    lib::taffy::{Dimension, Display, FlexDirection, LengthPercentage},
+    lib::taffy::{Dimension, Display, FlexDirection, LengthPercentage, Position},
     macros::component,
     prelude::*,
     semantics::SemanticRole,
@@ -68,7 +68,7 @@ fn cell_size(style: Style) -> f32 {
     if style == Style::Nova { 28. } else { 32. }
 }
 
-#[component(hierarchy:root {previous caption next grid {head weeks}},initialize:initialize)]
+#[component(hierarchy:root {previous caption next after_nav grid {head weeks}},initialize:initialize)]
 pub(super) struct MonthWidget {
     #[child]
     root: Rect,
@@ -78,6 +78,9 @@ pub(super) struct MonthWidget {
     caption: Caption,
     #[child]
     next: Button,
+    #[child]
+    #[overlay]
+    after_nav: DynChildren,
     #[child]
     grid: Rect,
     #[child]
@@ -106,6 +109,7 @@ impl MonthWidget {
         let visible = b.cell([m.dependency()], move || m.get_ref().date.is_some());
         let v = visible.clone();
         self.root
+            .position(Position::Static)
             .flex_direction(flex_column())
             .align_items(align_stretch())
             .flex_shrink(0.)
@@ -134,6 +138,23 @@ impl MonthWidget {
             }
         }
         self.caption.configure(ctx, view)?;
+        // The after-caption buttons belong to the final month, before its grid in Tab order.
+        // The month is static so the absolute slot still spans the full positioned months row.
+        let show_after = props.nav_layout == CalendarNavigationLayout::AfterCaption
+            && !props.hide_navigation
+            && view.index + 1 == props.number_of_months;
+        position_nav_overlay(self.after_nav.as_mut(), show_after);
+        if show_after {
+            let view = view.clone();
+            let bindings = b.clone();
+            self.after_nav
+                .handle()
+                .push_with(move |nav: &mut Box<Nav>, ctx| {
+                    let model = view.calendar.model()?;
+                    nav.configure(ctx, &bindings, &view.theme, &model, &view.config)
+                })
+                .map_err(anyhow::Error::new)?;
+        }
         let v = view.clone();
         let name = b.value([view.month.dependency()], move || {
             v.config.props.locale.caption(v.date())
