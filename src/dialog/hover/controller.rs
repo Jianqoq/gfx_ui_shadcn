@@ -4,7 +4,12 @@ use crate::{
     dialog::{DialogChangeReason, DialogStatus, PopupKind, model::Model},
     hover_corridor::{Corridor, Outcome, Sample},
 };
-use gfx_ui::{build::BuildContext, ids::ElementId, interaction::WindowPointer, var::StateCell};
+use gfx_ui::{
+    build::BuildContext,
+    ids::ElementId,
+    interaction::{PointerDevice, WindowPointer},
+    var::StateCell,
+};
 use std::time::{Duration, Instant};
 impl<P: Clone + 'static> Model<P> {
     pub(in crate::dialog) fn init_hover(
@@ -120,6 +125,9 @@ impl<P: Clone + 'static> Model<P> {
             if h.over_trigger == Some(id) {
                 h.over_trigger = None;
             }
+            if h.over_touch_trigger == Some(id) {
+                h.over_touch_trigger = None;
+            }
             if self.state().trigger.get_val() == Some(id) {
                 h.corridor = None;
                 h.over_popup = false;
@@ -132,6 +140,7 @@ impl<P: Clone + 'static> Model<P> {
         let h = self.0.hover.borrow();
         let id = h
             .over_trigger
+            .or(h.over_touch_trigger)
             .or(h.pending.map(|task| task.id))
             .or_else(|| {
                 (h.over_popup || h.corridor.is_some())
@@ -229,6 +238,24 @@ impl<P: Clone + 'static> Model<P> {
         self.update_hover_listener();
         Ok(())
     }
+    fn touch_hover(&self, pointer: WindowPointer<'_>) -> bool {
+        self.0.kind.get() == PopupKind::HoverCard && pointer.device() == PointerDevice::Touch
+    }
+
+    fn track_touch_hover(&self, trigger: Option<ElementId>) {
+        // Base PreviewCard accepts mouse-like motion (including pen). Windows can send the
+        // touch-promoted hover through the same hit path. Remember that target so the
+        // shared move fallback cannot turn it into a mouse entry without leaving it.
+        let mut h = self.0.hover.borrow_mut();
+        h.over_touch_trigger = trigger;
+        h.over_trigger = None;
+        if h.pending.is_some_and(|task| task.kind == TaskKind::Open) {
+            h.cancel_timer();
+        }
+        drop(h);
+        self.update_hover_listener();
+    }
+
     pub(super) fn hover_enter(
         &self,
         id: ElementId,
@@ -237,10 +264,15 @@ impl<P: Clone + 'static> Model<P> {
         let Some((_, options)) = self.hover_entry(id) else {
             return Ok(());
         };
+        if self.touch_hover(pointer) {
+            self.track_touch_hover(Some(id));
+            return Ok(());
+        }
         {
             let mut h = self.0.hover.borrow_mut();
             h.cancel_timer();
             h.corridor = None;
+            h.over_touch_trigger = None;
             h.over_trigger = Some(id);
             h.over_popup = false;
             h.last_point = Some((pointer.position.0.into(), pointer.position.1.into()));
@@ -270,8 +302,15 @@ impl<P: Clone + 'static> Model<P> {
         id: ElementId,
         pointer: WindowPointer<'_>,
     ) -> anyhow::Result<()> {
+        if self.touch_hover(pointer) {
+            self.track_touch_hover(self.hover_trigger_at(pointer));
+            return Ok(());
+        }
         let left = {
             let mut h = self.0.hover.borrow_mut();
+            if h.over_touch_trigger == Some(id) {
+                h.over_touch_trigger = None;
+            }
             let left = h.over_trigger == Some(id);
             if left {
                 h.over_trigger = None;
@@ -323,7 +362,15 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     fn hover_move(&self, pointer: WindowPointer<'_>) -> anyhow::Result<()> {
-        if let Some(id) = self.hover_trigger_at(pointer) {
+        let trigger = self.hover_trigger_at(pointer);
+        if self.touch_hover(pointer) {
+            self.track_touch_hover(trigger);
+            return Ok(());
+        }
+        if let Some(id) = trigger {
+            if self.0.hover.borrow().over_touch_trigger == Some(id) {
+                return Ok(());
+            }
             if self.0.hover.borrow().over_trigger != Some(id) {
                 self.hover_enter(id, pointer)?;
             }

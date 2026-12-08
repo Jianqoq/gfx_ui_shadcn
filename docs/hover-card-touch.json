@@ -1,0 +1,208 @@
+{
+  "scenes": 4,
+  "matched_states": 20,
+  "chromium": "158.0.8127.108",
+  "executable": "960fd42dc37b1cc9892ebf3ba531a6e09d4be9c52fedb5b19d3cbec5727a97af",
+  "sources": {
+    "Cargo.toml": "777d25106213e311f6fb1559baaf786362dfeb31ba1d7f21f896d9a1d5f834bf",
+    "Cargo.lock": "06bf7aef274eb89a6304b792548435a66185b0d1bca9eacc2cff825f3672d3e4",
+    "examples/hover_cards.rs": "727d07aa6c39a8ec7be3edf0741996c97466b21d4894940501d4e7053b8e09f8",
+    "examples/support/hover_card_fixture.rs": "da008364238924647d9ae92ceba2057fb04586b0370b0ba5966c056c06709017",
+    "reference/capture-hover-card-touch.mjs": "dfbfbd00df4c43f6f4a6a762f7141ac0ae6c2f945281a5d7ce9997074191947c",
+    "reference/hover-cards.tsx": "7a20b83a62a2cde10b481803d79b17a3f81d48fac7c131f536c9fbc95ca4b578",
+    "src/hover_card/trigger.rs": "2ce6ddc6aca8f5c66b70c33b3ed157fa17bd72ce7c454ba4a4f1fe746f9bfd2d",
+    "src/dialog/hover.rs": "c876f9f1861b88087874213532c82eeffd7bc3d0ebd8d20de3c81c9ffb4b0bc9",
+    "src/dialog/hover/controller.rs": "982baa298d7cdd6300802a3f153b88e8d931dbb9edb2a808d5eb0c99bfb62592",
+    "src/passive_trigger.rs": "8f600492bdfb0d3b6db9635032ba7f30121fc5321b3b68088a281aa530fe1bf2",
+    "tools/capture_hover_card_touch.ps1": "b41061d8d2f395e44c4e2b3edd3db794b0b3b095da318279b23ee7129d13cc34",
+    "tools/compare_hover_cards.py": "de6511633ef1a436028d737e5bc920d4db0a30cd8fa6198593adb134d617f45e",
+    "tools/windows_touch.cs": "9d1db70bc9a312ab4ce0f67b4456b43ce7f279a81c4c4b34db57682c2a0e4ac3",
+    "upstream/base/hover-card.tsx": "9c1412f06a968da1a5f7fd6d30d0f615445ac8e48b04fcc40bd70c8dfdfc7cb5"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "operation": "tap",
+          "open": false,
+          "events": [],
+          "navigations": 1
+        },
+        {
+          "operation": "held",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "released",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "keyboard",
+          "open": true,
+          "events": [
+            {
+              "open": false,
+              "reason": "trigger-focus"
+            },
+            {
+              "open": true,
+              "reason": "trigger-focus"
+            }
+          ]
+        },
+        {
+          "operation": "mouse-reentry",
+          "open": true,
+          "events": [
+            {
+              "open": true,
+              "reason": "trigger-hover"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "operation": "tap",
+          "open": false,
+          "events": [],
+          "navigations": 1
+        },
+        {
+          "operation": "held",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "released",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "keyboard",
+          "open": true,
+          "events": [
+            {
+              "open": false,
+              "reason": "trigger-focus"
+            },
+            {
+              "open": true,
+              "reason": "trigger-focus"
+            }
+          ]
+        },
+        {
+          "operation": "mouse-reentry",
+          "open": true,
+          "events": [
+            {
+              "open": true,
+              "reason": "trigger-hover"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "operation": "tap",
+          "open": false,
+          "events": [],
+          "navigations": 1
+        },
+        {
+          "operation": "held",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "released",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "keyboard",
+          "open": true,
+          "events": [
+            {
+              "open": false,
+              "reason": "trigger-focus"
+            },
+            {
+              "open": true,
+              "reason": "trigger-focus"
+            }
+          ]
+        },
+        {
+          "operation": "mouse-reentry",
+          "open": true,
+          "events": [
+            {
+              "open": true,
+              "reason": "trigger-hover"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "operation": "tap",
+          "open": false,
+          "events": [],
+          "navigations": 1
+        },
+        {
+          "operation": "held",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "released",
+          "open": false,
+          "events": []
+        },
+        {
+          "operation": "keyboard",
+          "open": true,
+          "events": [
+            {
+              "open": false,
+              "reason": "trigger-focus"
+            },
+            {
+              "open": true,
+              "reason": "trigger-focus"
+            }
+          ]
+        },
+        {
+          "operation": "mouse-reentry",
+          "open": true,
+          "events": [
+            {
+              "open": true,
+              "reason": "trigger-hover"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

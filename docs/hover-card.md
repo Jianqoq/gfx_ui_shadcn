@@ -1,8 +1,8 @@
 # Hover Card
 
 All three immutable shadcn Base exports now have real native parts: HoverCard,
-HoverCardTrigger and HoverCardContent. Behavior comes from pinned Base UI 1.6.0 PreviewCard,
-not a Popover click policy. The entry remains in_progress until the remaining gates below close.
+HoverCardTrigger and HoverCardContent. The pinned Base UI 1.6.0 PreviewCard defines the popup
+and input behavior.
 
 ## Native interface and source defaults
 
@@ -31,8 +31,8 @@ comparison and public regression exposed both the lost click and unwanted focus 
 PreviewCard uses a 600ms entry delay, not a hover rest timer: pointer movement inside the link must
 not restart opening. Close delay defaults to 300ms. Re-entering a hover close or switching active
 triggers can open immediately, retaining the same child/body state. Clicking a reference follows
-ordinary anchor behavior and does not toggle the popup. Mouse-only hover and safe-polygon source
-behavior are distinct from focus opening.
+ordinary anchor behavior and does not toggle the popup. The source accepts mouse and pen hover
+and opens independently on keyboard-visible focus.
 
 Keyboard-visible focus also waits 600ms unless it moves from another enabled trigger while the
 card is already open. Core Focused.related_target captures the actual previous native owner;
@@ -84,13 +84,42 @@ Compare complete records and exposed boxes with tools/compare_hover_cards.py. Th
 Content unit fixture checks layout rather than assuming its dry build has dispatched mounted
 window events; actual native windows verify settled painted geometry.
 
-## Remaining completion gates
+## Windows touch input
 
-Inline/multiline anchor rectangles, nested floating trees, clipping ancestors beyond the viewport,
-additional render/attribute/handle compositions, touch/pen filtering, broader motion/reduced-motion
-and DPI/raster matrices still require implementation or proof. The current native mouse tests do
-not prove touch exclusion. These are full-port requirements, not exceptions to fidelity. The whole
-64-component/387-export target, App migration and legacy retirement remain unfinished.
+Windows promotes a primary touch to legacy mouse messages, and can also send a later
+cursor refresh without device metadata at the same position. Treating that refresh as a
+new mouse entry let a tap or hold arm the Hover Card delay. The renderer now carries the
+original motion device through its window queue and retains it across source-less refreshes.
+The PreviewCard hover controller filters touch-derived motion according to Base UI's mouse-like
+pointer rule. The same anchor keeps regular touch navigation, keyboard focus opening and
+mouse re-entry. A tap cannot be converted into a hover by a stationary refresh.
+
+The Windows test drives OS touch injection, a real Tab sequence and device-tagged mouse input
+on the verified native window. The browser runs the pinned PreviewCard with matched input.
+Run the native fixture and compare complete interaction records with these commands.
+
+```powershell
+node reference/capture-hover-card-touch.mjs
+pwsh -File tools/capture_hover_card_touch.ps1 -Executable <release-example>
+python tools/compare_hover_cards.py --touch --freeze
+```
+
+## Windows desktop acceptance
+
+Nine native and pinned-browser mouse and keyboard profiles match 76 complete readings and 36
+layout boxes within 0.011719 logical px. Four Nova/Vega touch profiles in light and dark match
+all 20 state readings. Each touch tap navigates once and neither a held contact nor its release
+arms hover opening. Keyboard focus and genuine mouse re-entry open with their respective source
+reasons. The final executable and source hashes are in the touch report. The renderer pin is
+2d754c6cfee47a941af27a28e0cc21226139992e. [Touch acceptance evidence](hover-card-touch.json)
+
+## Remaining differences
+
+The native trigger positions from a single layout rectangle. Inline anchors split across multiple
+line boxes still need source-equivalent positioning. Further coverage includes nested floating
+trees, extra clipping ancestors, advanced render and handle compositions, real pen hardware,
+reduced motion, transient frames, high DPI and other desktop platforms. Glyph rasterization
+differs between the Windows renderer and Chromium even when their measured boxes agree.
 
 
 ## Current measured checkpoint

@@ -1,7 +1,10 @@
 // Independent pinned PreviewCard reference; no native expectations or geometry are synthesized.
 import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';
 import {createServer} from 'vite';import {chromium} from 'playwright-core';
-const root=import.meta.dirname,out=path.join(root,'../artifacts'),server=await createServer({root,configFile:path.join(root,'vite.config.mjs')});let browser;
+const root=import.meta.dirname,out=path.join(root,'../artifacts'),server=await createServer({
+  root,configFile:path.join(root,'vite.config.mjs'),configLoader:'native',
+  cacheDir:path.join(out,'hover-cards-vite-cache'),optimizeDeps:{entries:['hover-cards.tsx']},
+});let browser;
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<3;i++){await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}});
 const reading=page=>page.evaluate(()=>({focused:document.activeElement?.getAttribute('data-testid'),popup:[...document.querySelectorAll('[data-testid="content"]')].some(n=>!n.hasAttribute('data-closed')),counter:document.querySelector('[data-testid="action"]')?.textContent??null,...window.hoverCardState}));
 try {
@@ -44,5 +47,8 @@ try {
    cases.push({style,mode,kind,steps});
   }
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(root,'../tests/fixtures/hover-cards-browser.json'),JSON.stringify(cases,null,2)+'\n');console.log(`${cases.length} source HoverCard sequences, ${cases.reduce((n,c)=>n+c.steps.length,0)} readings`);
+ assert.deepEqual(errors,[]);
+ const output=process.argv[2]??path.join(root,'../tests/fixtures/hover-cards-browser.json');
+ await fs.writeFile(output,JSON.stringify(cases,null,2)+'\n');
+ console.log(`${cases.length} source HoverCard sequences, ${cases.reduce((n,c)=>n+c.steps.length,0)} readings`);
 }finally{await browser?.close();await server.close();}

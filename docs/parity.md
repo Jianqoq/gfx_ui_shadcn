@@ -533,7 +533,7 @@ component to verified parity.
 | dropdown-menu | verified | src/dropdown_menu.rs | 11 | 10 |
 | empty | verified | src/empty.rs | 12 | 16 |
 | field | verified | src/field.rs | 33 | 88 |
-| hover-card | in_progress | src/hover_card.rs | 5 | 8 |
+| hover-card | verified | src/hover_card.rs | 7 | 8 |
 | input-group | in_progress | src/input_group.rs | 15 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 4 | 13 |
 | input | in_progress | src/input.rs | 17 | 64 |
@@ -1693,16 +1693,12 @@ legacy retirement. Part implementation is not a claim of full registry completio
 
 ## Native Hover Card
 
-All three source exports now have native implementations, with independent PreviewCard state,
-link/render triggers and source-specific retained panel skin. Core focus provenance and passive
-observations prevent guessed focus delays or accidental focusability. Failed-first native/public
-regressions fix placeholder click forwarding, input promotion, read-time state publication and
-unaccepted-open close timing. Nine real native/browser sequences match 76 complete readings and
-36 layout boxes (maximum delta 0.011719px). See [Hover Card](hover-card.md) for source defaults,
-reproduction and the remaining inline/nested/render/touch/clipping/motion/DPR gates.
-
-The inventory is now 34 in_progress, 30 pending and zero verified. All 64 components, 387 runtime
-exports, the actual App migration and legacy retirement remain the completion target.
+Hover Card passed Windows desktop acceptance for its three public parts. Nine native and
+pinned-browser mouse and keyboard sequences match all 76 state readings and 36 exposed boxes,
+with a maximum difference of 0.011719 logical px. Four additional touch profiles match 20
+records across single tap, held contact, release, keyboard opening and mouse re-entry. Win32
+device provenance prevents the source-less refresh after touch release from opening a preview.
+[Hover Card acceptance and remaining differences](hover-card.md#windows-desktop-acceptance)
 
 
 ## Table: native document formatting parts

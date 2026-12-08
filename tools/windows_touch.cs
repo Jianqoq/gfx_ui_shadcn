@@ -33,6 +33,45 @@ public static class WindowsTouch
         public uint orientation, pressure;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    struct MouseInput
+    {
+        public int dx, dy;
+        public uint mouseData, flags, time;
+        public UIntPtr extraInfo;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MouseInputEvent
+    {
+        public uint type;
+        public MouseInput mouse;
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    static extern uint SendInput(uint count, [In] MouseInputEvent[] events, int size);
+    [DllImport("user32.dll")]
+    static extern int GetSystemMetrics(int metric);
+
+    public static void MoveMouse(int x, int y)
+    {
+        int left = GetSystemMetrics(76), top = GetSystemMetrics(77);
+        int width = GetSystemMetrics(78), height = GetSystemMetrics(79);
+        if (x < left || x >= left + width || y < top || y >= top + height)
+            throw new ArgumentOutOfRangeException("Mouse target is outside the desktop");
+        var input = new MouseInputEvent
+        {
+            type = 0,
+            mouse = new MouseInput
+            {
+                dx = (int)(((2L * (x - left) + 1) * 32768) / width),
+                dy = (int)(((2L * (y - top) + 1) * 32768) / height),
+                flags = 0x0001 | 0x4000 | 0x8000,
+            },
+        };
+        Check(SendInput(1, new[] { input }, Marshal.SizeOf(typeof(MouseInputEvent))) == 1, "Mouse move");
+    }
+
     const uint Touch = 2;
     const uint NoTouchFeedback = 3;
     const uint ContactArea = 1;

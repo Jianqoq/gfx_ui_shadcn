@@ -51,6 +51,7 @@ pub(super) struct Hover {
     observer: Option<PointerObserver>,
     pending: Option<Task>,
     over_trigger: Option<ElementId>,
+    over_touch_trigger: Option<ElementId>,
     over_popup: bool,
     last_point: Option<(f64, f64)>,
     corridor: Option<crate::hover_corridor::Corridor>,
