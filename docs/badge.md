@@ -274,6 +274,13 @@ Reproduce with `node reference/capture-badge-default-selection.mjs` and
 `cargo run --release --features dx12 --example badge_default_selection` on Windows, using the
 same theme environment variables as above.
 
-Inactive-window and other platform default highlights, font-range extents, decorations
-authored only for a highlight, broader formatting and remaining host combinations remain open
-before verified parity.
+The same oracle checks the selected range before focus leaves the window, while the window is
+inactive and on return. In the 48 Chromium and Windows DX12 cases the inactive default is
+translucent gray with dark text. On reactivation the original colors return and the selected
+letters remain the same. Prior native draws kept using the active colors on blur. The renderer
+now chooses the paint palette from the recorded window focus state and preserves local color
+declarations, layout, selection cursors and copying.
+
+Other platform default highlights, font-range extents, decorations authored only for a
+highlight, broader formatting and remaining host combinations remain open before verified
+parity.

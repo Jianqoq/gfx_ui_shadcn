@@ -288,6 +288,11 @@ impl Skin {
                             background: Color::rgba(0, 65, 198, 0.8),
                             foreground: Some(Color::WHITE),
                         }),
+                        #[cfg(windows)]
+                        inactive_selection_colors: Some(gfx_ui::text::TextSelectionColors {
+                            background: Color::rgba(163, 163, 163, 0.6),
+                            foreground: Some(Color::rgb(50, 50, 50)),
+                        }),
                         ..Default::default()
                     }
                 },
