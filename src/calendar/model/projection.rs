@@ -1,5 +1,5 @@
 //! Exposes the civil-day data used by the retained native grid.
-use super::{CalendarContext, CalendarDay, Date};
+use super::{CalendarContext, CalendarDay, Config, Date, Model, Slot};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CalendarGridMonth {
@@ -50,17 +50,56 @@ impl CalendarContext {
         let model = self.model()?;
         model.refresh()?;
         let config = model.config()?;
+        Ok(model
+            .slot_at(&config, date, display_month)
+            .map(|slot| model.describe(slot)))
+    }
+
+    /// Activate the exact displayed instance of a date.
+    pub fn select_day_at(&self, date: Date, display_month: Date) -> anyhow::Result<bool> {
+        let model = self.model()?;
+        model.refresh()?;
+        let config = model.config()?;
+        let Some(slot) = model.interactive_slot_at(&config, date, display_month) else {
+            return Ok(false);
+        };
+        model.activate(slot, config.generation)?;
+        Ok(true)
+    }
+
+    /// Request native focus for the exact displayed instance of a date.
+    /// Accepted requests are delivered after the target slot has committed its layout.
+    pub fn focus_day_at(&self, date: Date, display_month: Date) -> anyhow::Result<bool> {
+        let model = self.model()?;
+        model.refresh()?;
+        let config = model.config()?;
+        let Some(slot) = model.interactive_slot_at(&config, date, display_month) else {
+            return Ok(false);
+        };
+        model.0.pending_focus.set(Some(slot.key));
+        model.invalidate();
+        Ok(true)
+    }
+}
+
+impl Model {
+    fn slot_at(&self, config: &Config, date: Date, display_month: Date) -> Option<Slot> {
         let month = display_month.first_of_month();
-        let months = model.0.month_data.borrow();
-        let day = months
-            .iter()
-            .find(|entry| entry.date == Some(month))
-            .and_then(|entry| {
-                entry.weeks.iter().find_map(|week| {
-                    let column = week.days.iter().position(|&day| day == date)?;
-                    Some(model.describe(config.slot(month, date, column, week.days.len())))
-                })
-            });
-        Ok(day)
+        let months = self.0.month_data.borrow();
+        let entry = months.iter().find(|entry| entry.date == Some(month))?;
+        entry.weeks.iter().find_map(|week| {
+            let column = week.days.iter().position(|&day| day == date)?;
+            Some(config.slot(month, date, column, week.days.len()))
+        })
+    }
+
+    fn interactive_slot_at(
+        &self,
+        config: &Config,
+        date: Date,
+        display_month: Date,
+    ) -> Option<Slot> {
+        self.slot_at(config, date, display_month)
+            .filter(|slot| config.interactive() && !slot.flags.hidden && !slot.flags.disabled)
     }
 }

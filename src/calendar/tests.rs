@@ -960,6 +960,8 @@ fn calendar_grid_reports_each_months_instance_of_a_day_in_display_order() {
         let in_september = context.day_at(october, september).unwrap().unwrap();
         assert_eq!(in_september.display_month, september);
         assert!(in_september.modifiers.outside && in_september.modifiers.hidden);
+        assert!(!context.select_day_at(october, september).unwrap());
+        assert!(!context.focus_day_at(october, september).unwrap());
         assert!(
             context
                 .day_at(disabled, october)
@@ -968,6 +970,7 @@ fn calendar_grid_reports_each_months_instance_of_a_day_in_display_order() {
                 .modifiers
                 .disabled
         );
+        assert!(!context.focus_day_at(disabled, october).unwrap());
         assert!(
             context
                 .day_at(hidden, october)

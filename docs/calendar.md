@@ -35,6 +35,10 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
 modifiers from the same model as the native grid. Reserved slots remain in the snapshot
 with `hidden` set. `day_at(date, display_month)` reads one instance, including when a date
 appears in two months as an outside date, without allocating the entire grid.
+Use `select_day_at` and `focus_day_at` to act on one displayed instance. These methods
+use the active Calendar grid and reject dates that are hidden, disabled or passive.
+When a date appears twice, a month's outside cell retains that month's identity in
+the activation callback and native focus.
 
 ## Native contracts
 

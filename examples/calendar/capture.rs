@@ -194,6 +194,30 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "grid-actions" => {
+            ui.invoke_command("calendar.focus-cell").await?;
+            ui.wait_for_id("month-0.day-2025-10-01")
+                .focused(true)
+                .await?;
+            record!("focus", true);
+            ui.invoke_command("calendar.select-cell").await?;
+            record!("select", true);
+            let state = &phases.last().unwrap()["state"];
+            anyhow::ensure!(
+                state["events"].as_array().unwrap().iter().any(|event| {
+                    event == &json!(["cell-activation", "2025-10-01", "2025-09-01"])
+                }),
+                "Calendar selected the wrong displayed instance"
+            );
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2025-10-01")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    == Some(true)
+            );
+        }
         "custom-passive" => {
             let initial = ui.semantics_snapshot().await?;
             let heading = initial

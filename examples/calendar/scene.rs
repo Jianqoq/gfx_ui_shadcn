@@ -77,6 +77,12 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "grid-actions" => {
+                initial = date("2025-09-15");
+                props.today = Some(initial);
+                props.mode = CalendarMode::Single { required: false };
+                props.number_of_months = 2;
+            }
             "custom-passive" => {
                 props.show_week_number = true;
                 props.hidden.push(CalendarMatcher::Date(date("2025-10-09")));
@@ -246,6 +252,16 @@ impl Scene {
             _ => anyhow::bail!("Unknown Calendar case {}", case.kind),
         }
         let state = CalendarState::new(initial).with_selection(selected);
+        let on_day_click = (case.kind == "grid-actions").then(|| -> CalendarDayHandler {
+            Rc::new(|day| {
+                EVENTS.lock().unwrap().push(json!([
+                    "cell-activation",
+                    day.date.to_string(),
+                    day.display_month.to_string()
+                ]));
+                Ok(())
+            })
+        });
         let mut next = month_event("next");
         let on_day_key_down = (case.kind == "keys").then(|| -> CalendarDayKeyHandler {
             use gfx_ui::input::{Key, NamedKey};
@@ -309,6 +325,7 @@ impl Scene {
                 on_previous: Some(month_event("previous")),
                 on_next: Some(next),
                 on_day_key_down,
+                on_day_click,
                 ..Default::default()
             },
         )?;
@@ -319,6 +336,32 @@ impl Scene {
             .inset_left(px(24.))
             .automation_id("calendar");
         let c = self.calendar.context();
+        if case.kind == "grid-actions" {
+            for (command, focus) in [
+                ("calendar.focus-cell", true),
+                ("calendar.select-cell", false),
+            ] {
+                let context = c.clone();
+                ctx.register_command(
+                    self.root.id(),
+                    &WindowCommand::new(
+                        command,
+                        "Act on the date in the September grid",
+                        move |_| {
+                            let day = date("2025-10-01");
+                            let displayed_month = date("2025-09-01");
+                            let accepted = if focus {
+                                context.focus_day_at(day, displayed_month)?
+                            } else {
+                                context.select_day_at(day, displayed_month)?
+                            };
+                            anyhow::ensure!(accepted, "Calendar rejected its displayed date");
+                            Ok(())
+                        },
+                    ),
+                )?;
+            }
+        }
         if case.kind.starts_with("motion-") {
             let calendar = self.calendar.id();
             ctx.register_command(

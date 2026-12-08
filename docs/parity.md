@@ -1934,6 +1934,7 @@ Caption and week-number visuals receive the current month and week through the s
 The focused date publishes native key presses and supports suppressing keyboard activation.
 Passive date cells and both kinds of column header accept native visuals with their retained names.
 The public grid snapshot exposes the displayed rows and each date instance's native modifiers.
+Selection and focus can target an exact displayed instance when dates repeat between months.
 The calendar entry remains `in_progress`. [Calendar contract and evidence](calendar.md)
 
 Card alignment inheritance now preserves authored Center/Left/Right across both directions,
