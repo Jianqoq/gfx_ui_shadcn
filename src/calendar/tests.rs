@@ -822,3 +822,96 @@ fn authored_caption_and_week_number_track_the_live_month_and_keep_their_names() 
         );
     });
 }
+
+#[test]
+fn authored_passive_dates_and_headings_keep_their_native_grid_semantics() {
+    use gfx_ui::{elements::Text, semantics::SemanticRole};
+
+    with_build_context(|ctx| {
+        let observed = Rc::new(RefCell::new(Vec::new()));
+        let days = observed.clone();
+        let headings = Rc::new(RefCell::new(Vec::new()));
+        let weekdays = headings.clone();
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let old_month = date("2025-10-01");
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &CalendarState::new(old_month),
+                CalendarProps {
+                    show_week_number: true,
+                    hidden: vec![CalendarMatcher::Date(date("2025-10-09"))],
+                    day_cell_content: Some(CalendarDayCellContent::new::<Text, _>(
+                        move |label, _, day| {
+                            label.text(day.map_state(|day| format!("Marker {}", day.date.day())));
+                            days.borrow_mut().push(day);
+                            Ok(())
+                        },
+                    )),
+                    weekday_content: Some(CalendarWeekdayContent::new::<Text, _>(
+                        move |label, _, day| {
+                            label.text(format!("Alternate {:?}", day.get_val()));
+                            weekdays.borrow_mut().push(day.get_val());
+                            Ok(())
+                        },
+                    )),
+                    week_number_header_content: Some(
+                        CalendarWeekNumberHeaderContent::new::<Text, _>(|label, _, value| {
+                            assert_eq!(value.get_val(), CalendarLabel::WeekNumber);
+                            label.text(String::from("Week index"));
+                            Ok(())
+                        }),
+                    ),
+                    ..Default::default()
+                },
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let size = (880., 640.);
+        let initial = idle(calendar.as_mut(), ctx, size).unwrap();
+        let heading = initial
+            .unique_node_by_automation_id("month-0.weekday-1")
+            .unwrap();
+        assert_eq!(heading.role, SemanticRole::ColumnHeader);
+        assert_eq!(heading.name.as_deref(), Some("Sunday"));
+        let week = initial
+            .unique_node_by_automation_id("month-0.weekday-0")
+            .unwrap();
+        assert_eq!(week.name.as_deref(), Some("Week Number"));
+        assert_eq!(headings.borrow().len(), 7);
+        let date_id = "month-0.cell-2025-10-20";
+        let passive = initial.unique_node_by_automation_id(date_id).unwrap();
+        assert_eq!(passive.role, SemanticRole::GridCell);
+        assert!(!passive.focusable);
+        assert!(
+            initial
+                .unique_node_by_automation_id("month-0.cell-2025-10-09")
+                .is_none()
+        );
+        assert!(
+            initial
+                .nodes
+                .iter()
+                .all(|node| node.name.as_deref() != Some("Marker 20"))
+        );
+        let source = observed
+            .borrow()
+            .iter()
+            .find(|day| day.get_val().date == date("2025-10-20"))
+            .unwrap()
+            .clone();
+        let count = observed.borrow().len();
+        calendar.context().next_month().unwrap();
+        let after = idle(calendar.as_mut(), ctx, size).unwrap();
+        assert_eq!(observed.borrow().len(), count);
+        assert_eq!(source.get_val().display_month, date("2025-11-01"));
+        assert_eq!(
+            after
+                .unique_node_by_automation_id("month-0.weekday-1")
+                .unwrap()
+                .id,
+            heading.id
+        );
+    });
+}

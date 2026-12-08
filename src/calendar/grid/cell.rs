@@ -1,6 +1,8 @@
 //! A physical grid slot keeps its layout identity while its civil date changes.
 use super::{MonthView, cell_size, display};
-use crate::calendar::{CalendarDay, CalendarDayButton, CalendarDayButtonProps};
+use crate::calendar::{
+    CalendarDay, CalendarDayButton, CalendarDayButtonProps, content::VisualSlot,
+};
 use crate::{bindings::Bindings, button::ButtonEvents, theme::FONT_FAMILY};
 use gfx_ui::{
     Brush, Color,
@@ -16,7 +18,7 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
-#[component(hierarchy:root {bridge button label},initialize:initialize)]
+#[component(hierarchy:root {bridge button label custom},initialize:initialize)]
 pub(super) struct DayCell {
     #[child]
     #[opacity]
@@ -27,6 +29,8 @@ pub(super) struct DayCell {
     button: CalendarDayButton,
     #[child]
     label: Text,
+    #[child]
+    custom: VisualSlot,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -218,9 +222,13 @@ impl DayCell {
             }
         }));
 
+        let ready = self.custom.ready.clone();
+        let show_label = show.clone();
         self.label
             .display(display(!interactive))
-            .visible(&show)
+            .visible(&b.cell([show.dependency(), ready.dependency()], move || {
+                show_label.get_val() && !ready.get_val()
+            }))
             .family(FONT_FAMILY)
             .font_size(14.)
             .line_height(20.)
@@ -235,6 +243,16 @@ impl DayCell {
             .visible(&show);
         let locale = view.config.props.locale.clone();
         if !interactive {
+            if let Some(content) = &view.config.props.day_cell_content {
+                self.custom.allowed = Some(show.as_state().clone());
+                self.custom
+                    .root
+                    .position(absolute())
+                    .inset(px(0.))
+                    .justify_content(justify_center())
+                    .align_items(align_center());
+                content.install(&self.custom.root.handle(), day.as_state())?;
+            }
             let loc = locale.clone();
             let d = day.clone();
             self.root

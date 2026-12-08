@@ -929,6 +929,7 @@
         "native_footer_content_publishes_live_text_and_restores_the_text_fallback_after_clear",
         "authored_date_button_content_follows_retained_dates_and_preserves_the_button_owner",
         "authored_caption_and_week_number_track_the_live_month_and_keep_their_names",
+        "authored_passive_dates_and_headings_keep_their_native_grid_semantics",
         "reference/check-calendar-tab-order.mjs",
         "reference/check-calendar-motion.mjs",
         "tools/compare_calendar_motion.py",

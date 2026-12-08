@@ -178,6 +178,28 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     }
     record!("initial", true);
     match case.kind.as_str() {
+        "custom-passive" => {
+            let initial = ui.semantics_snapshot().await?;
+            let heading = initial
+                .unique_node_by_automation_id("month-0.weekday-1")
+                .unwrap();
+            anyhow::ensure!(
+                heading.role == SemanticRole::ColumnHeader
+                    && heading.name.as_deref() == Some("Sunday")
+            );
+            let cell = initial
+                .unique_node_by_automation_id("month-0.cell-2025-10-20")
+                .unwrap();
+            anyhow::ensure!(cell.role == SemanticRole::GridCell && !cell.focusable);
+            anyhow::ensure!(
+                initial
+                    .unique_node_by_automation_id("month-0.cell-2025-10-09")
+                    .is_none()
+            );
+            click(&ui, "next").await?;
+            ui.wait_for_id("month-0.cell-2025-11-20").visible().await?;
+            record!("next", true);
+        }
         "keys" => {
             focus(&ui, "month-0.day-2025-10-15").await?;
             key(&ui, NamedKey::ArrowRight).await?;

@@ -77,6 +77,40 @@ impl Scene {
         let mut initial = date("2025-10-15");
         let mut selected = CalendarSelection::None;
         match case.kind.as_str() {
+            "custom-passive" => {
+                props.show_week_number = true;
+                props.hidden.push(CalendarMatcher::Date(date("2025-10-09")));
+                props.day_cell_content =
+                    Some(CalendarDayCellContent::new::<Text, _>(|label, _, day| {
+                        label
+                            .text(day.map_state(|day| day.date.day().to_string()))
+                            .color(Color::rgba(14, 146, 93, 1.))
+                            .font_size(12.);
+                        Ok(())
+                    }));
+                props.weekday_content = Some(CalendarWeekdayContent::new::<Text, _>(
+                    |label, _, weekday| {
+                        label
+                            .text(
+                                weekday
+                                    .map_state(|day| format!("{day:?}").chars().take(2).collect()),
+                            )
+                            .color(Color::rgba(36, 123, 236, 1.))
+                            .font_size(12.);
+                        Ok(())
+                    },
+                ));
+                props.week_number_header_content = Some(CalendarWeekNumberHeaderContent::new::<
+                    Text,
+                    _,
+                >(|label, _, _| {
+                    label
+                        .text(String::from("Wk"))
+                        .color(Color::rgba(205, 59, 102, 1.))
+                        .font_size(12.);
+                    Ok(())
+                }));
+            }
             "keys" => {
                 use gfx_ui::input::ElementState;
 

@@ -49,6 +49,8 @@ pub(super) struct VisualSlot {
     pub root: DynSlot,
     #[default(StateCell::default())]
     pub ready: StateCell<bool>,
+    #[default(None)]
+    pub allowed: Option<StateCell<bool>>,
 }
 
 impl VisualSlot {
@@ -63,7 +65,7 @@ impl VisualSlot {
     }
 
     fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let mounted = !self.root.is_empty();
+        let mounted = !self.root.is_empty() && self.allowed.as_ref().is_none_or(StateCell::get_val);
         if self.ready.get_val() != mounted {
             self.ready.set_if_changed(mounted);
             self.root

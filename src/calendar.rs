@@ -31,8 +31,11 @@ use gfx_ui::{
 use std::rc::Rc;
 
 pub type CalendarDayButtonContent = CalendarVisual<CalendarDay>;
+pub type CalendarDayCellContent = CalendarVisual<CalendarDay>;
 pub type CalendarCaptionContent = CalendarVisual<CalendarDate>;
 pub type CalendarWeekNumberContent = CalendarVisual<Option<CalendarWeek>>;
+pub type CalendarWeekdayContent = CalendarVisual<CalendarWeekday>;
+pub type CalendarWeekNumberHeaderContent = CalendarVisual<CalendarLabel>;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CalendarCaption {
@@ -114,8 +117,12 @@ pub struct CalendarProps {
     pub day_button_style: Option<Rc<dyn CalendarDayButtonStyle>>,
     /// Optional native content for each interactive date.
     pub day_button_content: Option<CalendarDayButtonContent>,
+    /// Optional native content for passive dates.
+    pub day_cell_content: Option<CalendarDayCellContent>,
     pub caption_content: Option<CalendarCaptionContent>,
     pub week_number_content: Option<CalendarWeekNumberContent>,
+    pub weekday_content: Option<CalendarWeekdayContent>,
+    pub week_number_header_content: Option<CalendarWeekNumberHeaderContent>,
     pub auto_focus: bool,
     /// Animate month changes when the theme allows motion.
     pub animate: bool,
@@ -152,8 +159,11 @@ impl Default for CalendarProps {
             chevrons: CalendarChevrons::default(),
             day_button_style: None,
             day_button_content: None,
+            day_cell_content: None,
             caption_content: None,
             week_number_content: None,
+            weekday_content: None,
+            week_number_header_content: None,
             auto_focus: false,
             animate: false,
             iso_week: false,

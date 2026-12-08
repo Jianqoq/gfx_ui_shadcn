@@ -4,7 +4,7 @@ mod motion;
 
 use super::{
     CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarNavigationLayout,
-    CalendarSelection, CalendarWeek,
+    CalendarSelection, CalendarVisual, CalendarWeek,
     caption::Caption,
     content::VisualSlot,
     dates::{self, Month},
@@ -20,7 +20,7 @@ use crate::{
 };
 use cell::DayCell;
 use gfx_ui::{
-    Brush,
+    Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
@@ -214,8 +214,7 @@ impl MonthWidget {
                 let v = view.clone();
                 batch
                     .push_with::<Heading, _>(move |text, _| {
-                        text.configure(&v, column, number, weekday);
-                        Ok(())
+                        text.configure(&v, column, number, weekday)
                     })
                     .map_err(anyhow::Error::new)?;
             }
@@ -240,10 +239,12 @@ impl MonthWidget {
     }
 }
 
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root {custom},initialize:initialize)]
 struct Heading {
     #[child]
     root: Text,
+    #[child]
+    custom: VisualSlot,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -257,7 +258,7 @@ impl Heading {
         column: usize,
         number: bool,
         weekday: super::CalendarWeekday,
-    ) {
+    ) -> gfx_ui::errors::Result<()> {
         let b = &self.bindings;
         let locale = &view.config.props.locale;
         muted_text(&mut self.root, b, &view.theme);
@@ -270,6 +271,9 @@ impl Heading {
                 .width(&width)
                 .flex_shrink(0.)
                 .accessible_name(locale.control_label(CalendarLabel::WeekNumber));
+            if let Some(content) = &view.config.props.week_number_header_content {
+                self.configure_custom(view, content, CalendarLabel::WeekNumber)?;
+            }
         } else {
             self.root
                 .flex_grow(1.)
@@ -277,7 +281,39 @@ impl Heading {
                 .min_width(px(0.))
                 .accessible_name(locale.weekday(weekday, false))
                 .text(locale.weekday(weekday, true));
+            if let Some(content) = &view.config.props.weekday_content {
+                self.configure_custom(view, content, weekday)?;
+            }
         }
+        Ok(())
+    }
+
+    fn configure_custom<T: Copy + 'static>(
+        &mut self,
+        view: &MonthView,
+        content: &CalendarVisual<T>,
+        value: T,
+    ) -> gfx_ui::errors::Result<()> {
+        self.custom
+            .root
+            .position(absolute())
+            .inset(px(0.))
+            .justify_content(justify_center())
+            .align_items(align_center());
+        let ready = self.custom.ready.clone();
+        let tokens = view.theme.tokens.clone();
+        // Preserve the native heading's intrinsic dimensions while the authored child paints.
+        self.root.color(self.bindings.value(
+            [ready.dependency(), tokens.dependency()],
+            move || {
+                Brush::Solid(if ready.get_val() {
+                    Color::TRANSPARENT
+                } else {
+                    tokens.get_val().muted_foreground
+                })
+            },
+        ));
+        content.install(&self.custom.root.handle(), &StateCell::new(value))
     }
 }
 

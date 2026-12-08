@@ -89,6 +89,9 @@ corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jif
   civil day of the month. Week-number widgets read the current number and first and last dates.
   The native caption and row header continue to publish their localized names. Four Windows
   windows emitted the updated month event and exposed the new name on the same week header.
+  `day_cell_content`, `weekday_content` and `week_number_header_content` apply the interface
+  to passive dates and the two column-header roles. Authored visuals follow each cell's
+  visibility and leave localized names on the real grid cells and headers.
   The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
   model. Its calendar caption supplies the text and chevron.
 - `CalendarProps::chevrons` takes optional parsed SVG documents for left, right and down.
