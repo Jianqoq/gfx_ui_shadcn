@@ -10,8 +10,9 @@ Configure a DropdownMenu with the window theme, DropdownMenuState and a typed po
 factory. Place a DropdownMenuTrigger in the same window and pass the menu context. Use
 DropdownMenuTrigger<Button> for the shadcn button recipe or another DialogAction for an
 application-owned trigger. DropdownMenuContent exposes the real surface and a typed body.
-DynChildren is available for runtime composition. Use DropdownMenuGroup and its label_by method
-when the group has a label, and DropdownMenuShortcut for trailing shortcut text. Place a
+DynChildren is available for runtime composition. Place a DropdownMenuLabel inside the relevant
+DropdownMenuGroup or DropdownMenuRadioGroup. Use `label_by` to provide an explicit accessible
+name source. Use DropdownMenuShortcut for trailing shortcut text. Place a
 DropdownMenuSub inside its parent popup and bind a DropdownMenuSubTrigger to its context.
 Use DropdownMenuProps::submenu() for the source's Right, Start and -3px alignment defaults.
 DropdownMenuPortal is also available for explicitly portaled native composition.
@@ -39,8 +40,12 @@ change leaves the source value and the menu state available for the next input.
   independently drive the authored accent and indicator states.
 - Shortcut tracking is authored as 0.1em. Native Text takes em values directly. Converting to
   pixels before calling it applied the font-size factor twice and clipped the shortcut text.
+- A menu label names the nearest committed logical menu group, including radio groups and
+  wrappers. An explicit `label_by` takes precedence. Previously, the native parts relied
+  solely on manual label wiring, leaving the ordinary composition unnamed in Windows UI
+  Automation. The link follows native attachment and is cleared when the label retires.
 
-## Verification
+## Windows desktop acceptance
 
 Run node reference/capture-dropdown-menu.mjs for the browser and build the dropdown_menu example
 with cargo build --release --locked --features dx12 --example dropdown_menu. Run the native
@@ -50,12 +55,25 @@ Run python tools/compare_dropdown_menu.py to check the focus sequence, state and
 committed actions, bounds and shortcut ink. Use --freeze to retain the measured evidence and
 the four paired screenshots.
 
-The port remains in_progress. The current evidence covers the default settled recipes and
-Windows pointer and keyboard interaction. The sample's browser submenu emits duplicate close
-callbacks on item activation. The native transaction emits one committed close. Browser
-scrollbar visuals, the non-default translucent and accent recipes, browser touch gestures,
-automatic GroupLabel association and motion-frame comparisons remain outside the measured
-surface. [Native and browser evidence](dropdown-menu-native.json)
+The 12 DX12/Chromium desktop profiles compare 252 states and 2,256 bounds, with a maximum
+geometry difference of 0.01172 logical px. The profiles cover Nova and Vega in both modes,
+including LTR modal, LTR nonmodal and RTL modal menus. Four LTR modal profiles with native
+Motion enabled also matched 84 settled states. The native automation waits for the entrance
+geometry to settle before resolving a hover target, matching Chromium's locator behavior.
+[Desktop evidence](dropdown-menu-native.json)
+
+Run `node reference/capture-dropdown-menu-touch.mjs`,
+`pwsh -File tools/capture_dropdown_menu_touch.ps1 -Executable <release-example> -CheckGroupLabel`,
+and `python tools/compare_dropdown_menu.py --touch --freeze` for the touch evidence. The 12
+configurations match 72 focus, checked and open-state readings through opening, disabled rows,
+checkbox and radio selection, submenu entry and focus return. Each Windows test also reads
+the automatic Editing group name through UI Automation. [Touch evidence](dropdown-menu-touch.json)
+
+### Remaining differences
+
+The pinned browser submenu reports duplicate close callbacks on item activation. The native
+transaction emits one committed close. Browser scrollbar paint, other translucent and accent
+recipes, frame-by-frame motion and other platforms remain outside this verification scope.
 
 ## Calculated positioning
 

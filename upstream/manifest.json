@@ -2146,6 +2146,8 @@
         "tests/dropdown_menu.rs",
         "src/dropdown_menu/model.rs",
         "examples/dropdown_menu/capture.rs",
+        "reference/capture-dropdown-menu-touch.mjs",
+        "tools/capture_dropdown_menu_touch.ps1",
         "tools/compare_dropdown_menu.py",
         "cli/tests/source_install.rs",
         "tests/portal_css_boundaries.rs"
@@ -2162,7 +2164,7 @@
         "docs/screenshots/browser-dropdown-menu-vega-dark-submenu-key.png",
         "docs/screenshots/native-dropdown-menu-vega-dark-submenu-key.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

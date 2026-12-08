@@ -1,5 +1,5 @@
 {
-  "chromium": "156.0.8078.82",
+  "chromium": "158.0.8127.108",
   "scenes": [
     {
       "name": "nova-light-ltr-modal",
@@ -1802,12 +1802,12 @@
         139
       ],
       "native_shortcut_ink_x": [
-        99,
+        98,
         139
       ],
       "files": {
-        "browser-dropdown-menu-nova-light-submenu-key.png": "aeaec8dbc71239fd61cf1b81adb103b2af8cb688837d00820dfed38ede4f7290",
-        "native-dropdown-menu-nova-light-submenu-key.png": "b9f757c6ba3883e3cc2a2092f7f001b319d3e232b6cfaddfec4a7b31b350e33c"
+        "browser-dropdown-menu-nova-light-submenu-key.png": "d00ecc9ba7d0d9507184c8be984574245c539eeda98322e040736a4657d3880a",
+        "native-dropdown-menu-nova-light-submenu-key.png": "9804acbe07c5188a6d45db356463de5508e184efcef27f8e2bc9697f67515178"
       }
     },
     {
@@ -1821,8 +1821,8 @@
         139
       ],
       "files": {
-        "browser-dropdown-menu-nova-dark-submenu-key.png": "c835c6264e29142d67397d6b439dc3c3863d676c483ccceee9cd04931122cd53",
-        "native-dropdown-menu-nova-dark-submenu-key.png": "13a8104ff98e7c6e1dbef840f434e3cb3522ec0fb91e0b975f6cad14f611f603"
+        "browser-dropdown-menu-nova-dark-submenu-key.png": "3d977b6c2a9723bb51b98b418cba1907790b46e3c0428cd280ef738740f13078",
+        "native-dropdown-menu-nova-dark-submenu-key.png": "d70c18998db7ee5bd7ac4b82ec4dafabb89f13970f3d8628a227341db5bcbe5f"
       }
     },
     {
@@ -1832,12 +1832,12 @@
         137
       ],
       "native_shortcut_ink_x": [
-        97,
+        96,
         137
       ],
       "files": {
-        "browser-dropdown-menu-vega-light-submenu-key.png": "50dfba85581e8e32233c748189475d7c9e195c90a03a38d199a4dcba4de2e340",
-        "native-dropdown-menu-vega-light-submenu-key.png": "5da41b5d80d7e0e6eb94ffdf67ed276b6180cd2eabeda54f296a5925c47737e4"
+        "browser-dropdown-menu-vega-light-submenu-key.png": "f1df5b2746f4ab3b5a1f876c7a45bd70d5abccda70c51786e81e5dd87d279492",
+        "native-dropdown-menu-vega-light-submenu-key.png": "65843ce1db6f39c7142bf6bb24c10cc94890a5c9f6c0f482460af2dabf2d89c6"
       }
     },
     {
@@ -1851,31 +1851,32 @@
         137
       ],
       "files": {
-        "browser-dropdown-menu-vega-dark-submenu-key.png": "fbd7b4f292044a4e831f56cadd0b89308dfa16cb13e081c56beab82ae3ad2ad7",
-        "native-dropdown-menu-vega-dark-submenu-key.png": "673c5545e526f3d40509147fc8450e4d5f49fc3bbaadf9f786930384f97ec80e"
+        "browser-dropdown-menu-vega-dark-submenu-key.png": "90154956664bcd3d2525780681ea4f390a613b547d403e3e977f2e9bc98c0e81",
+        "native-dropdown-menu-vega-dark-submenu-key.png": "d068f138c4205e8d09ea11a0b31101689f909ea15d09e360a1bb377368954df4"
       }
     }
   ],
   "sources": {
     "src/dropdown_menu/bar.rs": "ec1a4cb4dd16ae7a647225f191f4792cb99a9dea7bea6cf5eda0e004dbe82176",
+    "src/dropdown_menu/group_name.rs": "fce630f4d4d7c4d90f21d77c80bd2aca30f7748bff64e5c679fb4610f42b3a8b",
     "src/dropdown_menu/model.rs": "087320bbc0a31ddb6a9d972eff5156b8a3ad9261020ce7bfbee2b3d9a366ffee",
-    "src/dropdown_menu/parts.rs": "84001ed4fdba071490f5a9419c03141b339128d706b96007834e3370175d6b97",
-    "src/dropdown_menu/root.rs": "f5cf712aef800e024b6d9b331513570f417171d849121acb0f6b42b243a3dadf",
-    "src/dropdown_menu/row/paint.rs": "28964c8a64c8431acf241e79591d30d82e89726a2aef5c4d052f1d0249e55d89",
+    "src/dropdown_menu/parts.rs": "6bf44b615a3b26e1ec23b41655da6d398702f00d8c8fea81f3d200da17d210bc",
+    "src/dropdown_menu/root.rs": "b0273cb1b67eb5aab1d71bf3c37d672bb904f4f97f7f4be19f97a5ce559d50b4",
+    "src/dropdown_menu/row/paint.rs": "8e4f2e8e7da6821724e735b2fbf929ce86be97cbb2dbe96ffca9412a832d9a61",
     "src/dropdown_menu/row/variants.rs": "465607edc6d276e34540bece0d0b0e4591817ba505be345f94f61f91b1255a8f",
-    "src/dropdown_menu/row.rs": "b0f12d053aeaab78bc0d760cb0d12238e5d31bb9e317e8a8dfe681485c5f35cd",
-    "src/dropdown_menu/surface.rs": "e842232b8b3393724ae49ce3102d8de1df1e21ce5aea6dbb653b571cd4b6b170",
-    "src/dropdown_menu/trigger.rs": "1bfe87943e79e81a986f8a8eb34bcc11a5bbef530c23b657976f6f5dc831939d",
-    "examples/dropdown_menu/capture.rs": "40f78915ff2dc036a7fe357b04f26fbd79b6dcf23932696be2e168457bef2ce7",
+    "src/dropdown_menu/row.rs": "84f6489e8008e11d05bde0afdc11e3d367ea23a417cc95a4e3cb8afe6fd35f9a",
+    "src/dropdown_menu/surface.rs": "f017cd9560f77823f8db432752bd0a95dc8a413e6f53cb0f0b86adf5cf7c46f2",
+    "src/dropdown_menu/trigger.rs": "a67e7f55c8a0d00f82b199ca4c7e747669670d08a0ccf88fafddadf11449e583",
+    "examples/dropdown_menu/capture.rs": "727ed213f24a66860b0368c204e4f0f23abd59c87adbfc2fd5ddf6a27eb2216a",
     "examples/dropdown_menu/scene.rs": "d2098f0a75f786cc843b2de96bc1bf956df5ed367d04c42f0c8e2d0f163e4eae",
-    "src/dropdown_menu.rs": "df0b5a8b00159f2f0da031dfcb788997dd9ce36a306653e928982f5a99886aaf",
-    "src/anchored_view.rs": "f9068c74936a6cd4c296fa9c6a5650454acf878277e460301cbcbf1b7f53ecba",
-    "src/dialog/dismiss.rs": "2c100e706496b1304d07e0b5a511a8784d9a696ee712081db635d7f4d4c5a4c5",
-    "src/dialog/lifecycle.rs": "3839870ea3fbab15240dccdb4d63d0f0806ac671c641de1547066a994472576e",
-    "src/dialog/model.rs": "851914e5dee7cb6284f38b14b509f8ac64bcee9af0871f12dfa85a135446917f",
+    "src/dropdown_menu.rs": "c6655f4d30311632290ae2e9694610732fe42ba4d4663e2cf74f08f43f548971",
+    "src/anchored_view.rs": "0a8f4fc1c1ebd4457ab537118a6f1987a742fd848e2cc932791be2704d7ed207",
+    "src/dialog/dismiss.rs": "8207bdea40194ec1a1c4fd18d66bc8aa563a7f34f7354652a02c43233f8e7035",
+    "src/dialog/lifecycle.rs": "3457f0aafd063298ae31916c8856f542af72e8d7a578cb0697662ad5a7cb2760",
+    "src/dialog/model.rs": "c94abae6bb6e3d073c3afd51ffb43dc5d53a0dce3e0c3c98b8db34e890fa6b1f",
     "examples/dropdown_menu.rs": "d70ac01ef820d93420fe362c90559d43f70092ad9ac0170b37dc2ce8bdadb0b0",
-    "reference/capture-dropdown-menu.mjs": "a974e8801a4840f511640fe577354d4cd848970942c66980ef227a5ef9b473de",
-    "reference/dropdown-menu.tsx": "6701f73e361aded87c899190430e1f524614faa9500b2ee6b97a3fb30274f401",
+    "reference/capture-dropdown-menu.mjs": "707feb445b7d3a8a5159721ee246837028d57cd1d78d32230f8c673c34410734",
+    "reference/dropdown-menu.tsx": "f3d32cfe040a0b3ad5fc73901cff31b9938af60db2ea381730bd71837b84a0fa",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "upstream/base/dropdown-menu.tsx": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503"
   }

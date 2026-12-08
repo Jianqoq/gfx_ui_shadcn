@@ -27,6 +27,109 @@ struct Scene {
     trigger: DropdownMenuTrigger<Button>,
 }
 
+#[component(hierarchy:root {group})]
+struct LabelScene {
+    #[child]
+    root: Rect,
+    #[child]
+    group: DropdownMenuGroup,
+}
+
+#[test]
+fn group_label_follows_the_nearest_group_and_its_committed_lifetime() {
+    with_build_context(|ctx| {
+        let mut scene = LabelScene::build(ctx).unwrap();
+        scene.group.automation_id("editing");
+        let theme = Theme::default();
+        let body = scene.group.body();
+        let label_theme = theme.clone();
+        let (text, _) = body
+            .push_with::<DropdownMenuLabel, _>(move |label, _| {
+                label.configure(&label_theme, "Editing", false);
+                label.automation_id("editing-label");
+                Ok(())
+            })
+            .unwrap();
+        let explicit_label = Rc::new(Cell::new(None));
+        let label_element = explicit_label.clone();
+        body.push_with::<DropdownMenuRadioGroup, _>(move |radio, _| {
+            radio.automation_id("order");
+            radio
+                .body()
+                .push_with::<DropdownMenuLabel, _>(move |label, _| {
+                    label.configure(&theme, "Sort order", false);
+                    label.automation_id("order-label");
+                    label_element.set(Some(label.id()));
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })
+        .unwrap();
+
+        let frame =
+            |scene: &mut LabelScene, ctx: &mut _| frames::idle(scene, ctx, (480.0, 320.0)).unwrap();
+        let snapshot = frame(&mut scene, ctx);
+        let editing = snapshot.unique_node_by_automation_id("editing").unwrap();
+        let editing_label = snapshot
+            .unique_node_by_automation_id("editing-label")
+            .unwrap();
+        let order = snapshot.unique_node_by_automation_id("order").unwrap();
+        let order_label = snapshot
+            .unique_node_by_automation_id("order-label")
+            .unwrap();
+        assert_eq!(editing.labelled_by, [editing_label.id]);
+        assert_eq!(order.labelled_by, [order_label.id]);
+
+        body.remove(text).unwrap();
+        let snapshot = frame(&mut scene, ctx);
+        assert!(
+            snapshot
+                .unique_node_by_automation_id("editing")
+                .unwrap()
+                .labelled_by
+                .is_empty()
+        );
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("order")
+                .unwrap()
+                .labelled_by,
+            [order_label.id]
+        );
+
+        let label_theme = Theme::default();
+        body.push_with::<DropdownMenuLabel, _>(move |label, _| {
+            label.configure(&label_theme, "File actions", false);
+            label.automation_id("replacement-label");
+            Ok(())
+        })
+        .unwrap();
+        let snapshot = frame(&mut scene, ctx);
+        let replacement = snapshot
+            .unique_node_by_automation_id("replacement-label")
+            .unwrap();
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("editing")
+                .unwrap()
+                .labelled_by,
+            [replacement.id]
+        );
+
+        // Explicit attribution is author-controlled, even when an automatic label is present.
+        scene.group.label_by(explicit_label.get().unwrap());
+        let snapshot = frame(&mut scene, ctx);
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("editing")
+                .unwrap()
+                .labelled_by,
+            [order_label.id]
+        );
+    });
+}
+
 #[test]
 fn committed_groups_publish_named_roles_and_reactive_selection_without_recreating_rows() {
     with_build_context(|ctx| {

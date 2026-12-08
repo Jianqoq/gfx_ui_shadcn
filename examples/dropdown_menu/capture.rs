@@ -108,6 +108,9 @@ async fn exercise(
     record(ui, report, choice, "activate").await?;
     trigger.click().await?;
     ui.wait_for_id("more").visible().await?;
+    // Visibility precedes stable geometry during the entrance transition.
+    // Match the browser locator by resolving the pointer target after that transition.
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
     ui.find_by_id("more").await?.hover().await?;
     ui.wait_for_id("submenu").visible().await?;
     record(ui, report, choice, "submenu-hover").await?;
@@ -124,6 +127,7 @@ async fn exercise(
     record(ui, report, choice, "tab").await?;
     trigger.click().await?;
     ui.wait_for_id("copy").visible().await?;
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
     ui.find_by_id("copy").await?.hover().await?;
     ui.set_modifiers(ModifiersState::SHIFT).await?;
     let reverse = key(ui, NamedKey::Tab).await;

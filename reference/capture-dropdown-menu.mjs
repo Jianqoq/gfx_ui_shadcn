@@ -10,6 +10,8 @@ const port = 4197
 const server = await createServer({
   root,
   configFile: path.join(root, "vite.config.mjs"),
+  configLoader: "native",
+  cacheDir: path.join(artifacts, "dropdown-menu-vite-cache"),
   optimizeDeps: { entries: ["dropdown-menu.html"] },
   server: { port, strictPort: true },
 })

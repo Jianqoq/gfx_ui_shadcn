@@ -28,6 +28,14 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_hashes(paths):
+    return {
+        path.relative_to(ROOT).as_posix():
+        hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        for path in paths
+    }
+
+
 def aria_bool(value):
     return None if value is None else value == "true"
 
@@ -147,13 +155,62 @@ def compare(freeze):
             "reference/capture-dropdown-menu.mjs", "reference/dropdown-menu.tsx",
             "reference/package-lock.json", "upstream/base/dropdown-menu.tsx",
         )]
-        summary["sources"] = {path.relative_to(ROOT).as_posix(): sha(path) for path in paths}
+        summary["sources"] = source_hashes(paths)
         (ROOT / "docs/dropdown-menu-native.json").write_text(
             json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n",
+        )
+
+
+def compare_touch(freeze):
+    native = load(ARTIFACTS / "native-dropdown-menu-touch.json")
+    browser = load(ARTIFACTS / "browser-dropdown-menu-touch.json")
+    assert native["group_checked"], "The capture must check the Windows group name"
+    assert len(native["executable"]) == 64
+    expected = {
+        (style, mode, direction, modal)
+        for style in ("nova", "vega") for mode in ("light", "dark")
+        for direction, modal in CASES
+    }
+    keys = ("style", "mode", "direction", "modal")
+    assert {tuple(case[key] for key in keys) for case in browser["profiles"]} == expected
+    pairs = list(zip(browser["profiles"], native["profiles"], strict=True))
+    assert len(pairs) == len(expected)
+    for web, desktop in pairs:
+        assert all(web[key] == desktop[key] for key in keys), (web, desktop)
+        states = [{key: value for key, value in state.items() if key != "events"} for state in web["states"]]
+        assert states == desktop["states"], (web, desktop)
+    report = {
+        "chromium": browser["chromium"],
+        "executable": native["executable"],
+        "profiles": len(pairs),
+        "matched_states": sum(len(case["states"]) for case in native["profiles"]),
+        "named_windows_groups": len(native["profiles"]),
+    }
+    print(json.dumps(report))
+    if freeze:
+        paths = [
+            ROOT / path for path in (
+                "Cargo.toml", "Cargo.lock", "src/dropdown_menu.rs", "src/dropdown_menu/group_name.rs",
+                "src/dropdown_menu/parts.rs", "tests/dropdown_menu.rs", "examples/dropdown_menu.rs",
+                "examples/dropdown_menu/scene.rs", "examples/dropdown_menu/capture.rs",
+                "reference/capture-dropdown-menu-touch.mjs",
+                "reference/dropdown-menu.tsx", "tools/capture_dropdown_menu_touch.ps1",
+                "tools/compare_dropdown_menu.py", "tools/windows_touch.cs", "upstream/base/dropdown-menu.tsx",
+            )
+        ]
+        report["sources"] = source_hashes(paths)
+        report["cases"] = native["profiles"]
+        (ROOT / "docs/dropdown-menu-touch.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n",
         )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--freeze", action="store_true")
-    compare(parser.parse_args().freeze)
+    parser.add_argument("--touch", action="store_true")
+    args = parser.parse_args()
+    if args.touch:
+        compare_touch(args.freeze)
+    else:
+        compare(args.freeze)

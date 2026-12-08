@@ -521,7 +521,7 @@ component to verified parity.
 | dialog | verified | src/dialog.rs | 14 | 25 |
 | direction | verified | src/direction.rs | 5 | 48 |
 | drawer | verified | src/drawer.rs | 9 | 6 |
-| dropdown-menu | in_progress | src/dropdown_menu.rs | 9 | 10 |
+| dropdown-menu | verified | src/dropdown_menu.rs | 11 | 10 |
 | empty | verified | src/empty.rs | 12 | 16 |
 | field | in_progress | src/field.rs | 32 | 84 |
 | hover-card | in_progress | src/hover_card.rs | 5 | 8 |
@@ -1890,9 +1890,10 @@ a source-install path. The four Nova and Vega light and dark comparisons cover
 96 interaction states. The inventory has 48 in progress, 16 pending and zero
 verified. See [Input OTP](input-otp.md) for the verified scope and remaining gaps.
 
-Dropdown Menu has native root and submenu composition, window-scoped keyboard and pointer
-navigation, and the default Nova and Vega recipes. See [Dropdown Menu](dropdown-menu.md) for
-browser and Windows interaction evidence and open fidelity gaps.
+Dropdown Menu passed Windows desktop acceptance across the Nova and Vega recipes. The
+comparison covers 252 mouse and keyboard states and 72 touch states, including automatic
+group naming in Windows UI Automation. See [Dropdown Menu](dropdown-menu.md) for the evidence
+and remaining differences.
 
 Context Menu shares the native menu parts with Dropdown Menu. The Windows desktop acceptance
 covers right-click, keyboard and long-press entry, focus containment and return, edge placement,

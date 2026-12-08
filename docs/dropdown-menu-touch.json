@@ -1,0 +1,698 @@
+{
+  "chromium": "158.0.8127.108",
+  "executable": "9d6ff567a3773f16a052c73aeec65c3d2b962588d981deb6e0a201622182162a",
+  "profiles": 12,
+  "matched_states": 72,
+  "named_windows_groups": 12,
+  "sources": {
+    "Cargo.toml": "7d258f57c01d2af9be1cc261952b585bb00da1aba86447c5362d48243e37f4ec",
+    "Cargo.lock": "1f033fb6dae56eabd9800409e24c54bd600045818b2927ac383c2a7a6c613714",
+    "src/dropdown_menu.rs": "c6655f4d30311632290ae2e9694610732fe42ba4d4663e2cf74f08f43f548971",
+    "src/dropdown_menu/group_name.rs": "fce630f4d4d7c4d90f21d77c80bd2aca30f7748bff64e5c679fb4610f42b3a8b",
+    "src/dropdown_menu/parts.rs": "6bf44b615a3b26e1ec23b41655da6d398702f00d8c8fea81f3d200da17d210bc",
+    "tests/dropdown_menu.rs": "1e11179dfaa4ac94b2101cdfe1e40acbae12759d3983dcf9befaefa0c4d88581",
+    "examples/dropdown_menu.rs": "d70ac01ef820d93420fe362c90559d43f70092ad9ac0170b37dc2ce8bdadb0b0",
+    "examples/dropdown_menu/scene.rs": "d2098f0a75f786cc843b2de96bc1bf956df5ed367d04c42f0c8e2d0f163e4eae",
+    "examples/dropdown_menu/capture.rs": "727ed213f24a66860b0368c204e4f0f23abd59c87adbfc2fd5ddf6a27eb2216a",
+    "reference/capture-dropdown-menu-touch.mjs": "e7a8d7110f7fc5686b5763d670f6007c2007267b9ccf4dcbcbb522f3e70cc2ac",
+    "reference/dropdown-menu.tsx": "f3d32cfe040a0b3ad5fc73901cff31b9938af60db2ea381730bd71837b84a0fa",
+    "tools/capture_dropdown_menu_touch.ps1": "c94ae4d1eb75cbf8bdb7228e0efb3c8e67d77d8b9753706d47f42cdd5d4d4b3c",
+    "tools/compare_dropdown_menu.py": "835166ddf548dfb80b3d6bbad6b396e22a34be45e540a08ff9281b3e8f2dcc0c",
+    "tools/windows_touch.cs": "ecb226dbe5042ac0217ce658f5c35f48a41c8fca3924ab66a66ceb8749ed8fb3",
+    "upstream/base/dropdown-menu.tsx": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503"
+  },
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "ltr",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "ltr",
+      "modal": false,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "rtl",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "ltr",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "ltr",
+      "modal": false,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "rtl",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "ltr",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "ltr",
+      "modal": false,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "rtl",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "ltr",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "ltr",
+      "modal": false,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "rtl",
+      "modal": true,
+      "states": [
+        {
+          "operation": "open",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "disabled",
+          "focus": "menu",
+          "open": true,
+          "checked": "true",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "checkbox",
+          "focus": "grid",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "false",
+          "submenu": false
+        },
+        {
+          "operation": "radio",
+          "focus": "alphabetical",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": false
+        },
+        {
+          "operation": "submenu",
+          "focus": "more",
+          "open": true,
+          "checked": "false",
+          "alphabetical": "true",
+          "submenu": true
+        },
+        {
+          "operation": "select",
+          "focus": "trigger",
+          "open": false,
+          "checked": null,
+          "alphabetical": null,
+          "submenu": false
+        }
+      ]
+    }
+  ]
+}

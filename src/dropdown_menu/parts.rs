@@ -1,4 +1,7 @@
-use super::DropdownMenuContext;
+use super::{
+    DropdownMenuContext,
+    group_name::{LabelAssociation, bind_group},
+};
 use crate::{
     bindings::Bindings,
     checkable::ChangeDecision,
@@ -33,11 +36,11 @@ pub struct DropdownMenuGroup {
     pub root: DynChildren,
 }
 impl DropdownMenuGroup {
-    fn initialize(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root
             .flex_direction(flex_column())
             .semantic_role(SemanticRole::Group);
-        Ok(())
+        bind_group(ctx, self.root.as_mut())
     }
     pub fn body(&self) -> DynChildrenHandle {
         self.root.handle()
@@ -164,6 +167,7 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioGroup<T> {
         self.root
             .flex_direction(flex_column())
             .semantic_role(SemanticRole::Group);
+        bind_group(ctx, self.root.as_mut())?;
         self.bindings.attach(ctx, self.id())?;
         self.group = Some(Rc::new(RadioGroup {
             owner: Owner::new(ctx, self.root.as_ref(), "Menu radio group")?,
@@ -210,17 +214,20 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioGroup<T> {
     }
 }
 
-#[component(hierarchy:root {label},initialize:initialize)]
+#[component(hierarchy:root {label},initialize:initialize,prepare:prepare)]
 pub struct DropdownMenuLabel {
     #[child]
     pub root: Rect,
     #[child]
     pub label: Text,
+    #[default(None)]
+    association: Option<LabelAssociation>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl DropdownMenuLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.association = Some(LabelAssociation::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())?;
         self.root
             .color(Color::TRANSPARENT)
@@ -233,6 +240,9 @@ impl DropdownMenuLabel {
             .weight(TextWeight::MEDIUM)
             .wrap(TextWrap::None);
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.association.as_mut().unwrap().prepare(ctx)
     }
     pub fn configure(&mut self, theme: &Theme, text: &str, inset: bool) {
         self.bindings.clear();
@@ -266,7 +276,8 @@ impl DropdownMenuLabel {
             .pad_top(&vertical)
             .pad_bottom(&vertical)
             .pad_left(&left)
-            .pad_right(&normal);
+            .pad_right(&normal)
+            .accessible_name(text.to_owned());
         let tokens = theme.tokens.clone();
         self.label
             .text(text.to_owned())
